@@ -99,7 +99,7 @@ Most of the discussion below is in respect of a property at 53, Woodbine Close; 
 
 In addition to this example, we use another row of the sample in order to have values for **StoreysCount** and **FlatLevel**.  For this we choose 49 Napoleons Landing, Esplanade, Sandown, PO36 8JS.  At this location we have a Flat on the 3rd floor of a 9 storey building.  These values will be the subject of Delta 7 below.
 
-## Theme 1: Structure, Space, AddressableLocation
+## Feature: Precisely identify structures in the built environment
 
 IES 4.3rc has `ies:RealEstate` which is both an `ies:Location` and `ies:Asset`.  The as-is extract for this is shown in the figure below:
 
@@ -109,7 +109,7 @@ We identified two issues with this.  Not all buildings meet the requirement to b
 
 Our solution to this is to recommend a new `rdfs:subClassOf ies:Entity`, `building:Structure`.  `building:Structure` is defined more generally as *"An `ies:Entity` that is human-made, has a defined shape and stability and is meant to protect a region of space from atmospheric agents; a structure can exist in different states over time.  The `building:Space` that is enclosed by a structure is often divided into smaller `building:Space`s by various arrangement of `building:BuiltElement`s."*.  This more general entity allows us to accommodate many different configurations and purposes, including mobile homes, sites offices etc.  These two constructs are shown in the diagram below:
 
-![Structure and Space](./generated_diagrams/StructureAndState.png)
+![Structure and Space](./generated_diagrams/StructureAndSpace.png)
 
 
 ### A brief diversion into UPRN
