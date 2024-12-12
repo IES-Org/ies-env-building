@@ -109,7 +109,7 @@ We identified two issues with this.  Not all buildings meet the requirement to b
 
 Our solution to this is to recommend a new `rdfs:subClassOf ies:Entity`, `building:Structure`.  `building:Structure` is defined more generally as *"An `ies:Entity` that is human-made, has a defined shape and stability and is meant to protect a region of space from atmospheric agents; a structure can exist in different states over time.  The `building:Space` that is enclosed by a structure is often divided into smaller `building:Space`s by various arrangement of `building:BuiltElement`s."*.  This more general entity allows us to accommodate many different configurations and purposes, including mobile homes, sites offices etc.  These two constructs are shown in the diagram below:
 
-![Structure and Space](/Users/simonshapiro/dbt/Sprint_2/ies-building/qa_submission_documentation/StructureAndState.png)
+![Structure and Space](./generated_diagrams/StructureAndState.png)
 
 
 ### A brief diversion into UPRN
@@ -118,22 +118,22 @@ The UK's Unique Property Reference Number (UPRN) system is an integral part of t
 
 UPRNs are also assigned to non-buildings like post-boxes, bus stops, and even defibrillators.  We thus, propose `building:UPRN` as an `ies:GeoIdentity` used to identify some `building:AddressableLocation` which we propose adding as `rdfs:subClassOf ies:Location`. The relationship to `ies` is shown below.
 
-![UPRN and Addressable Location](/Users/simonshapiro/dbt/Sprint_2/ies-building/qa_submission_documentation/AddressableLocation.png)
+![UPRN and Addressable Location](./generated_diagrams/AddressableLocation.png)
 
 ### Putting it together
 
 We can now identify an `building:AddressableLocation` by its `building:UPRN`, as shown in the example below.  We have additionally added `ies:PostalCode` and `ies:FirstLineOfAddress`.
 
-![UPRN Example](Sprint_2/ies-building/qa_submission_documentation/UPRNExample.png)
+![UPRN Example](./generated_diagrams/UPRNExample.png)
 
 What can we expect to find at that `building:AddressableLocation`?  This is where we need the more nuanced aspects of `building:Structure` and `building:Space`.
 
 The area in the UK corresponding to PO30 1AE is displayed in the Google earth image below.
 
-![Google Earth View](/Users/simonshapiro/dbt/Sprint_2/ies-building/qa_submission_documentation/google_earth_PO30_1AE.png)
+![Google Earth View](./supporting_assets/google_earth_PO30_1AE.png)
 
 Our sample data refers to a specific `building:AddressableLocation` which requires either the `building:UPRN` or the `ies:FirstLineOfAddress` namely "53 Woodbine Close".  As you can see from the Google street view of the residence it is part of a multi-residence structure.
 
-![Google Street View](/Users/simonshapiro/dbt/Sprint_2/ies-building/qa_submission_documentation/google_street_view_PO30_1AE.png)
+![Google Street View](./supporting_assets/google_street_view_PO30_1AE.png)
 
 The homes are clearly joined up sharing some parts of walls between them.  Since we are not concerned about that, we regard 53 Woodbine as a `building:Structure`.  Later in this document we describe an apartment, which is handled differently.
