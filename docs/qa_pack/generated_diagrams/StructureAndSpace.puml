@@ -1,0 +1,22 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "Space" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+class "SpaceState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "Structure" << (C,#ccccff) building:StructureState >> #ebe134;text:000000
+}
+package ies {
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+}
+"StructureState" -[#blue]up-|> "State"
+"Space" -[#blue]up-|> "Entity"
+"SpaceState" -[#blue]up-|> "State"
+"Structure" -[#blue]up-|> "StructureState"
+"Space" -[#blue]up-|> "SpaceState"
+"Structure" -[#blue]up-|> "Entity"
+
+hide members
+@enduml

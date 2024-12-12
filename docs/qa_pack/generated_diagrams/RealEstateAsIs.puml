@@ -1,0 +1,32 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Element" << (C,#ccccff) ies:Thing >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "Asset" << (C,#ccccff) ies:AssetState >> #ebe134;text:000000
+class "Location" << (C,#ccccff) ies:LocationState >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) http://www.w3.org/2000/01/rdf-schema#:Resource >> #eeeeee;text:000000
+class "AssetState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "State" << (C,#ccccff) ies:Element >> #f5c720;text:000000
+class "RealEstate" << (C,#ccccff) ies:Asset >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) ies:Element >> #ebe134;text:000000
+}
+package http {
+class "Resource" << (I,#ccccff) >> #eeeeee;text:000000
+}
+"Thing" -[#blue]up-|> "Resource"
+"RealEstate" -[#blue]up-|> "Location"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"Entity" -[#blue]up-|> "Element"
+"Asset" -[#blue]up-|> "Entity"
+"RealEstate" -[#blue]up-|> "Asset"
+"AssetState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Entity"
+"Element" -[#blue]up-|> "Thing"
+"Asset" -[#blue]up-|> "AssetState"
+"LocationState" -[#blue]up-|> "State"
+
+hide members
+@enduml
