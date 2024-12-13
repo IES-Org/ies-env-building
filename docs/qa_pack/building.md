@@ -126,7 +126,7 @@ We can now identify an `building:AddressableLocation` by its `building:UPRN`, as
 
 ![UPRN Example](./generated_diagrams/UPRNExample.png)
 
-What can we expect to find at that `building:AddressableLocation`?  This is where we need the more nuanced aspects of `building:Structure` and `building:Space`.
+What can we expect to find at that `building:AddressableLocation`?  This is where we need the more nuanced aspects of `building:Structure`, `building:Building`, `building:StructureUnit`, and `building:Space`.
 
 The area in the UK corresponding to PO30 1AE is displayed in the Google earth image below.
 
@@ -136,4 +136,50 @@ Our sample data refers to a specific `building:AddressableLocation` which requir
 
 ![Google Street View](./supporting_assets/google_street_view_PO30_1AE.png)
 
-The homes are clearly joined up sharing some parts of walls between them.  Since we are not concerned about that, we regard 53 Woodbine as a `building:Structure`.  Later in this document we describe an apartment, which is handled differently.
+The homes are clearly joined up sharing some parts of walls between them. How are we to describe these and deal with other matters like apartments in multi-use, multi-storey buildings?
+
+The diagram below shows a large and complex building and some of the floor plans of units within it.  This will act as the backdrop for the exposition that follows.
+
+![Context of buildings](./supporting_assets/buildings_context.png)
+
+We introduce `building:Structure` as *"An `ies:Entity` that is human-made, has a defined shape and stability and is meant to protect a region of space from atmospheric agents; a structure can exist in different states over time. The `building:Space` that is enclosed by a structure is often divided into smaller `building:Space`s by various arrangement of `building:BuiltElement`s."*  We then subClass `building:Structure` with the `building:Building` class; which is defined as *"A `building:Structure` that is created to serve specific functions, typically for human occupation or use, such as residential, commercial, industrial, or public purposes. Like other structures, a building can exist in various states over time and is characterized by aspects like architectural design, construction methods, and materials used."*
+
+In the case of the `building:Building` being spread across multiple horizontal layers, we additionally need `building:Storey`; *"An `ies:Entity` that is a (primarily) horizontal aggregation of `building:Space`s, vertically delimited by structural boundaries such as floors and ceilings."*
+
+The diagram below shows the basic building blocks.
+
+![Structue, Building, and Storey](./generated_diagrams/BuildingBasic.png)
+
+Returning to the sample data at 53 Woodbine Close.  From the street level it is difficult to tell how integrated it is into the surrounding units.  The aerial view provides more detail, clearly showing that multiple units are joined together.  This is the case with most terraces.  So we need to describe the `building:Building` and the `building:StructureUnit` that is part of it.
+
+The diagram below shows this detail for our sample of 53 Woodbine Close.
+
+![Constructed State Example](./generated_diagrams/ConstructedStateExample.png)
+
+Notice that we differentiate in location, and construction state between the building and the part of it that is 53 Woodbine Close.  There may be many modelling situations where this level of detail is not needed and users of the ontology will need to make informed choices in this regard.
+
+In most cases construction takes place *in situ* and we need to recognize the association of a `building:Building` to its `ies:Location` identified by the postal code only, and the `building:StructureUnit` to the `building;AddressableLocation` which can be identified by postal code and one of UPRN or first line of address.  This is achieved by instances of `ies:ConstructedState`, which can carry construction start and end dates.  An alternative for `building:Structures` (like site offices or park homes) is a simpler `ies:State` that has the `building:Structure` with an `ies:inLocation` relationship with the  `building:AddressableLocation`.
+
+The data asserts that there is a state of the `building:Building` that was a `building:ConstructedState` between the illustrative dates of 1 January 2003 and 31 December 2006 in the `ies:Location` - in fact we only know somewhere with the area defined by the postal code at this stage.  In addition, we have a similar `building:StructureUnit` which is what we would recognize as  53 Woodbine Close.  Other features of this domain will address the energy efficiency assessments of this `building:StructureUnit.`
+
+We now turn our attention to flats, apartments and other designated spaces within a `buildingBuilding`. 
+
+The image below is another row of the sample data, namely 49 Napoleons Landing.
+
+![Aerial view of Napoleons Landing](./supporting_assets/google_earth_PO36_8JS.png)
+
+49 is on the third floor of the 9 storey building second from the left in the image.  To record this information we need some additional classes: `building:Storey` - the mainly horizontal group of `building:StructureUnit`s or `building:Space`s; and the count of `building:Storey`s that are part of the building; which is achieved by grouping them into a finite set of `building:Storey`s.
+
+The classes for this shown in the diagram below:
+
+![Multi-storey Building](./generated_diagrams/MultiStoreyBuilding.png)
+
+Adding the sample data, we get
+
+![Multi-storey Building Example](./generated_diagrams/MultiStoreyBuildingExample.png)
+
+Inspecting the above diagram together with the Google Earth view showing the area covered by the postal code below, we get the following English like description read from 49 Napoleons Landing.
+
+49 Napoleons Landing is a `building:StructureUnit` which is part of the 3rd `building:LevelInStructure`, which is a `building:Storey` that part of the 9 `building:AllStoreysOfInStructure` which are part of Napoleons Landing which is a `building:Building` located in the area of land identified by the `ies:PostalCode` PO36 8JS.  We have used the very stilted language above to show the utility of the ontology snippet covered here.
+
+![Area covered by postal code PO36 8JS](./supporting_assets/google_searth_PO36_8JS_area.png)

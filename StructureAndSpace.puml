@@ -1,0 +1,50 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "StructureUnitOrSpace" << (C,#ccccff) ies:Element >> #ebe134;text:000000
+class "StructureUnit" << (C,#ccccff) ies:Asset >> #ebe134;text:000000
+class "Structure" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+class "StructureUnitState" << (C,#ccccff) building:StructureUnitOrSpaceState >> #f5c720;text:000000
+class "Space" << (C,#ccccff) building:SpaceState >> #ebe134;text:000000
+class "StructureUnitOrSpaceState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "SpaceState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+}
+package ies {
+class "Asset" << (C,#ccccff) ies:AssetState >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) http://www.w3.org/2000/01/rdf-schema#:Resource >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) ies:Element >> #ebe134;text:000000
+class "Element" << (C,#ccccff) ies:Thing >> #eeeeee;text:000000
+class "State" << (C,#ccccff) ies:Element >> #f5c720;text:000000
+class "AssetState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+}
+package http {
+class "Resource" << (I,#ccccff) >> #eeeeee;text:000000
+}
+"State" -[#blue]up-|> "Element"
+"Space" -[#blue]up-|> "Entity"
+"Space" -[#blue]up-|> "SpaceState"
+"StructureUnitOrSpace" -[#blue]up-|> "Element"
+"Asset" -[#blue]up-|> "AssetState"
+"Asset" -[#blue]up-|> "Entity"
+"StructureUnit" -[#blue]up-|> "StructureUnitOrSpace"
+"Space" -[#blue]up-|> "StructureUnitOrSpace"
+"StructureUnit" -[#blue]up-|> "Asset"
+"Thing" -[#blue]up-|> "Resource"
+"StructureUnitOrSpaceState" -[#blue]up-|> "State"
+"StructureUnitOrSpaceState" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Structure" -[#blue]up-|> "Entity"
+"Structure" -[#blue]up-|> "StructureState"
+"StructureState" -[#blue]up-|> "State"
+"AssetState" -[#blue]up-|> "State"
+"Entity" -[#blue]up-|> "Element"
+"StructureUnitState" -[#blue]up-|> "State"
+"StructureUnitState" -[#blue]up-|> "StructureUnitOrSpaceState"
+"StructureUnit" -[#blue]up-|> "StructureUnitState"
+"StructureUnitOrSpace" -[#blue]up-|> "Entity"
+"SpaceState" -[#blue]up-|> "State"
+
+hide members
+@enduml

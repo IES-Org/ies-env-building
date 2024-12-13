@@ -431,8 +431,9 @@ building:Space a rdfs:Class ;
     ies:powertype building:ClassOfSpace ;
     rdfs:comment "An `ies:Entity` that is a volume or area bounded by part of (`building:isBoundedByPartOf`) some `building:BuiltEntity` or other conventionally agreed (fiat) bonudary.  'Space' is a common term in architecture." ;
     rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> ;
-    rdfs:subClassOf building:SpaceState,
-        ies:Entity .
+    rdfs:subClassOf building:SpaceState, 
+        ies:Entity ,
+        building:StructureUnitOrSpace .
 
 building:SpaceState a rdfs:Class ;
     rdfs:label "Space State" ;
@@ -445,7 +446,7 @@ building:Storey a rdfs:Class ;
     building:eachMemberHasPartSomeMemberOf building:Space ;
     building:eachMemberIsPartOf building:StructureState ;
     ies:powertype building:ClassOfStorey ;
-    rdfs:comment "An `ies:Entity` that is a (nearly) horizontal aggregation of `building:Space`s that are vertically bound."@en ;
+    rdfs:comment "An `ies:Entity` that is a (primarily) horizontal aggregation of `building:Space`s, vertically delimited by structural boundaries such as floors and ceilings."@en ;
     rdfs:seeAlso <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuildingStorey> ;
     rdfs:subClassOf building:StoreyState,
         ies:Entity .

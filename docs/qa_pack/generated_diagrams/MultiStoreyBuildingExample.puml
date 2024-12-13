@@ -1,0 +1,64 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "PostalCode" << (I,#ccccff) >> #34a5eb;text:000000
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "FiniteClassOfElement" << (I,#ccccff) >> #34a5eb;text:000000
+class "GeoIdentity" << (I,#ccccff) >> #34a5eb;text:000000
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+}
+package data {
+class "_636" << (I,#ccccff) >> #000000;text:ffffff
+class "NL3_d59" << (I,#ccccff) >> #000000;text:ffffff
+class "NL_a2a" << (I,#ccccff) >> #000000;text:ffffff
+class "FE_e53" << (I,#ccccff) >> #000000;text:ffffff
+class "PCODE_PO36_8JS" << (I,#ccccff) >> #000000;text:ffffff
+class "8179" << (I,#ccccff) >> #000000;text:ffffff
+class "Loc_566a9b9c" << (I,#ccccff) >> #000000;text:ffffff
+note bottom of "NL3_d59": 'label:\n3rd floor Napoleons Landing'
+note bottom of "_636": 'label:\n49 Napoleons Landing'
+note bottom of "PCODE_PO36_8JS": 'label:\nPO36 8JS'
+note bottom of "FE_e53": 'finiteMembershipCount:\n9'
+note bottom of "Loc_566a9b9c": 'label:\nThe area covered by UK postal code PO36 8JS'
+note bottom of "FE_e53": 'label:\nThe collection of storeys making up Napoleons Landing'
+note bottom of "NL_a2a": 'label:\nNapoleons Landing'
+}
+package building {
+class "Building" << (C,#ccccff) building:BuildingState >> #ebe134;text:000000
+class "AllStoreysInAStructure" << (I,#ccccff) ies:FiniteClassOfElement >> #34a5eb;text:000000
+class "BuildingState" << (C,#ccccff) building:StructureState >> #f5c720;text:000000
+class "LevelInStructure" << (C,#ccccff) ies:GeoIdentity >> #34a5eb;text:000000
+class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "StructureUnit" << (C,#ccccff) building:StructureUnitOrSpace >> #ebe134;text:000000
+class "StoreyState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "Structure" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+class "Storey" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+}
+"FE_e53" --> "NL_a2a" : "isPartOf"
+"Building" -[#blue]up-|> "BuildingState"
+"Structure" -[#blue]up-|> "StructureState"
+"_636" -[#red,dashed]up-> "StructureUnit"
+"StoreyState" -[#blue]up-|> "State"
+"PCODE_PO36_8JS" -[#red,dashed]up-> "PostalCode"
+"_636" --> "NL3_d59" : "isPartOf"
+"AllStoreysInAStructure" -[#blue]up-|> "FiniteClassOfElement"
+"Structure" -[#blue]up-|> "Entity"
+"NL3_d59" -[#red,dashed]up-> "Storey"
+"Storey" -[#blue]up-|> "StoreyState"
+"Storey" -[#blue]up-|> "Entity"
+"Building" -[#blue]up-|> "Structure"
+"BuildingState" -[#blue]up-|> "StructureState"
+"Loc_566a9b9c" -[#red,dashed]up-> "Location"
+"NL_a2a" -[#red,dashed]up-> "Building"
+"NL3_d59" --> "FE_e53" : "isPartOf"
+"StructureState" -[#blue]up-|> "State"
+"NL_a2a" --> "Loc_566a9b9c" : "inLocation"
+"FE_e53" -[#red,dashed]up-> "AllStoreysInAStructure"
+"LevelInStructure" -[#blue]up-|> "GeoIdentity"
+"NL3_d59" --> "8179" : "isIdentifiedBy"
+"Loc_566a9b9c" --> "PCODE_PO36_8JS" : "isIdentifiedBy"
+
+hide members
+@enduml

@@ -1,0 +1,52 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Entity" << (C,#ccccff) ies:Element >> #ebe134;text:000000
+class "Location" << (C,#ccccff) ies:LocationState >> #ebe134;text:000000
+class "Element" << (C,#ccccff) ies:Thing >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) http://www.w3.org/2000/01/rdf-schema#:Resource >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "State" << (C,#ccccff) ies:Element >> #f5c720;text:000000
+class "ClassOfElement" << (C,#ccccff) http://www.w3.org/2000/01/rdf-schema#:Class >> #34a5eb;text:000000
+class "FiniteClassOfElement" << (C,#ccccff) ies:ClassOfElement >> #34a5eb;text:000000
+}
+package building {
+class "BuildingState" << (C,#ccccff) building:StructureState >> #f5c720;text:000000
+class "Storey" << (C,#ccccff) building:StoreyState >> #ebe134;text:000000
+class "StoreyState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "AddressableLocationState" << (C,#ccccff) ies:LocationState >> #f5c720;text:000000
+class "AllStoreysInAStructure" << (I,#ccccff) ies:FiniteClassOfElement >> #34a5eb;text:000000
+class "Building" << (C,#ccccff) building:Structure >> #ebe134;text:000000
+class "Structure" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "AddressableLocation" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package http {
+class "Resource" << (I,#ccccff) >> #eeeeee;text:000000
+}
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+"LocationState" -[#blue]up-|> "State"
+"Storey" -[#blue]up-|> "StoreyState"
+"StoreyState" -[#blue]up-|> "State"
+"Building" -[#blue]up-|> "BuildingState"
+"Element" -[#blue]up-|> "Thing"
+"AddressableLocation" -[#blue]up-|> "AddressableLocationState"
+"Location" -[#blue]up-|> "LocationState"
+"Structure" -[#blue]up-|> "Entity"
+"BuildingState" -[#blue]up-|> "StructureState"
+"StructureState" -[#blue]up-|> "State"
+"AddressableLocationState" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Entity"
+"Storey" -[#blue]up-|> "Entity"
+"Building" -[#blue]up-|> "Structure"
+"AllStoreysInAStructure" -[#blue]up-|> "FiniteClassOfElement"
+"State" -[#blue]up-|> "Element"
+"AddressableLocation" -[#blue]up-|> "Location"
+"FiniteClassOfElement" -[#blue]up-|> "ClassOfElement"
+"ClassOfElement" -[#blue]up-|> "Thing"
+"Structure" -[#blue]up-|> "StructureState"
+
+hide members
+@enduml
