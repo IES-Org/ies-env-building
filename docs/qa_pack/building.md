@@ -142,7 +142,7 @@ The diagram below shows a large and complex building and some of the floor plans
 
 ![Context of buildings](./supporting_assets/buildings_context.png)
 
-We introduce `building:Structure` as *"An `ies:Entity` that is human-made, has a defined shape and stability and is meant to protect a region of space from atmospheric agents; a structure can exist in different states over time. The `building:Space` that is enclosed by a structure is often divided into smaller `building:Space`s by various arrangement of `building:BuiltElement`s."*  We then subClass `building:Structure` with the `building:Building` class; which is defined as *"A `building:Structure` that is created to serve specific functions, typically for human occupation or use, such as residential, commercial, industrial, or public purposes. Like other structures, a building can exist in various states over time and is characterized by aspects like architectural design, construction methods, and materials used."*
+We subClass `building:Structure` with the `building:Building` class; which is defined as *"A `building:Structure` that is created to serve specific functions, typically for human occupation or use, such as residential, commercial, industrial, or public purposes. Like other structures, a building can exist in various states over time and is characterized by aspects like architectural design, construction methods, and materials used."*
 
 In the case of the `building:Building` being spread across multiple horizontal layers, we additionally need `building:Storey`; *"An `ies:Entity` that is a (primarily) horizontal aggregation of `building:Space`s, vertically delimited by structural boundaries such as floors and ceilings."*
 
