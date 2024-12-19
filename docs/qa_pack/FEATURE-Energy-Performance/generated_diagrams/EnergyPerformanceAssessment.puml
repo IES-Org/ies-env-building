@@ -1,0 +1,23 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-core {
+class "Thing" << (C,#ccccff) http://www.w3.org/2000/01/rdf-schema#:Resource >> #eeeeee;text:000000
+class "Assessment" << (C,#ccccff) ies-core:Event >> #FFC0CB;text:000000
+class "Event" << (C,#ccccff) ies-core:Element >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) ies-core:Thing >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (I,#ccccff) >> #eeeeee;text:000000
+}
+package ies-building {
+class "EPCAssessment" << (C,#ccccff) ies-core:Assessment >> #FFC0CB;text:000000
+}
+"Event" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Assessment" -[#blue]up-|> "Event"
+"Thing" -[#blue]up-|> "Resource"
+"EPCAssessment" -[#blue]up-|> "Assessment"
+
+hide members
+@enduml

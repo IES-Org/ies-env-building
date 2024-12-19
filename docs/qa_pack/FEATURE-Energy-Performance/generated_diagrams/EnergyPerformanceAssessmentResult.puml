@@ -1,0 +1,66 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-core {
+class "Entity" << (C,#ccccff) ies-core:Element >> #ebe134;text:000000
+class "ClassOfElement" << (C,#ccccff) ies-core:Thing >> #34a5eb;text:000000
+class "EventParticipant" << (C,#ccccff) ies-core:State >> #f5c720;text:000000
+class "ClassOfEntity" << (C,#ccccff) ies-core:ClassOfElement >> #34a5eb;text:000000
+class "Representation" << (C,#ccccff) ies-core:ClassOfEntity >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) http://www.w3.org/2000/01/rdf-schema#:Resource >> #eeeeee;text:000000
+class "State" << (C,#ccccff) ies-core:Element >> #f5c720;text:000000
+class "AssetState" << (C,#ccccff) ies-core:State >> #f5c720;text:000000
+class "Asset" << (C,#ccccff) ies-core:AssetState >> #ebe134;text:000000
+class "ClassOfIndividualDocument" << (C,#ccccff) ies-core:Representation >> #34a5eb;text:000000
+class "WorkOfDocumentation" << (C,#ccccff) ies-core:ClassOfIndividualDocument >> #34a5eb;text:000000
+class "IndividualDocument" << (C,#ccccff) ies-core:Asset >> #ebe134;text:000000
+class "Element" << (C,#ccccff) ies-core:Thing >> #eeeeee;text:000000
+}
+package ies-building {
+class "EnergyPerformanceAssessmentResult" << (C,#ccccff) ies-core:IndividualDocument >> #34a5eb;text:000000
+class "UK_DOM_EPC_F" << (C,#ccccff) ies-building:UKDomesticEPC >> #34a5eb;text:000000
+class "UK_DOM_EPC_C" << (C,#ccccff) ies-building:UKDomesticEPC >> #34a5eb;text:000000
+class "UK_DOM_EPC_A" << (C,#ccccff) ies-building:UKDomesticEPC >> #34a5eb;text:000000
+class "UK_DOM_EPC_B" << (C,#ccccff) ies-building:UKDomesticEPC >> #34a5eb;text:000000
+class "UK_DOM_EPC_D" << (C,#ccccff) ies-building:UKDomesticEPC >> #34a5eb;text:000000
+class "UKNonDomesticEPC" << (C,#ccccff) ies-building:UK_EPC >> #34a5eb;text:000000
+class "UK_DOM_EPC_E" << (C,#ccccff) ies-building:UKDomesticEPC >> #34a5eb;text:000000
+class "EnergyPerformanceCertificate" << (C,#ccccff) ies-building:EnergyPerformanceAssessmentResult >> #34a5eb;text:000000
+class "UK_DOM_EPC_G" << (C,#ccccff) ies-building:UKDomesticEPC >> #34a5eb;text:000000
+class "UK_EPC" << (C,#ccccff) ies-building:EnergyPerformanceCertificate >> #34a5eb;text:000000
+class "UKDomesticEPC" << (C,#ccccff) ies-building:UK_EPC >> #34a5eb;text:000000
+}
+package http {
+class "Resource" << (I,#ccccff) >> #eeeeee;text:000000
+}
+"IndividualDocument" -[#blue]up-|> "Asset"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+"UK_DOM_EPC_C" -[#blue]up-|> "UKDomesticEPC"
+"State" -[#blue]up-|> "Element"
+"AssetState" -[#blue]up-|> "State"
+"WorkOfDocumentation" -[#blue]up-|> "ClassOfIndividualDocument"
+"EnergyPerformanceAssessmentResult" -[#blue]up-|> "IndividualDocument"
+"Asset" -[#blue]up-|> "Entity"
+"EnergyPerformanceAssessmentResult" -[#blue]up-|> "EventParticipant"
+"EnergyPerformanceCertificate" -[#blue]up-|> "EnergyPerformanceAssessmentResult"
+"UK_DOM_EPC_G" -[#blue]up-|> "UKDomesticEPC"
+"UKNonDomesticEPC" -[#blue]up-|> "UK_EPC"
+"ClassOfElement" -[#blue]up-|> "Thing"
+"UK_DOM_EPC_F" -[#blue]up-|> "UKDomesticEPC"
+"Representation" -[#blue]up-|> "ClassOfEntity"
+"ClassOfIndividualDocument" -[#blue]up-|> "Representation"
+"Asset" -[#blue]up-|> "AssetState"
+"EnergyPerformanceAssessmentResult" -[#blue]up-|> "WorkOfDocumentation"
+"UK_DOM_EPC_E" -[#blue]up-|> "UKDomesticEPC"
+"UK_DOM_EPC_D" -[#blue]up-|> "UKDomesticEPC"
+"Entity" -[#blue]up-|> "Element"
+"EventParticipant" -[#blue]up-|> "State"
+"UK_EPC" -[#blue]up-|> "EnergyPerformanceCertificate"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"UK_DOM_EPC_A" -[#blue]up-|> "UKDomesticEPC"
+"UKDomesticEPC" -[#blue]up-|> "UK_EPC"
+"UK_DOM_EPC_B" -[#blue]up-|> "UKDomesticEPC"
+
+hide members
+@enduml

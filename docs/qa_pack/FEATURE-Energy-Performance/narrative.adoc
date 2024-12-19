@@ -1,0 +1,25 @@
+= FEATURE - Energy Performance Certificates
+
+== Description
+
+We need to be able to identify an energy performance assessment with the `building:StructureUnit` being assessed.
+
+== Accredited Energy Assessor
+
+While the data does not explicitly make reference to the performance certificates, we are aware that the data has been drawn from the UKs EPC (Energy Performance Certificate) database.  Certainly, the EPC lodgement date _is_ a property from the sample data, and therefore we start by adding the accreditation of a `ies:CommercialOrganisation` as a subclass of `ies:ResponsibleActorState` with the `building:AccreditedEnergyAssessor` state as shown below:
+
+image:generated_diagrams/Accredited Assessor.png[Accredited Assessor]
+
+Adding the imaginary Acme as an Accredited Energy Assessor, we get the diagram below:
+
+image:generated_diagrams/AccreditedAssessorExample.png[Acme as an Accredited Energy Assessor]
+
+We subClass `ies:Assessment` to create `building:EPCAssessment` as shown below:
+
+image:generated_diagrams/EnergyPerformanceAssessment.png[Energy Performance Assessment]
+
+In the UK the energy performance certificate is awarded in a number of grades A-G.  This extension has modelled the results of the assessment as a `rdfs:subClassOf` of `ies:IndividualDocument` used to document the observed `ies:State` of the `building:StructureUnit`.  These are shown in the diagram below:
+
+image:generated_diagrams/EnergyPerformanceAssessmentResult.png[Energy Performance Assessment Result]
+
+Notice that the `building:EnergyPerformanceAssessmentResult` is a `rdfs:subClassOf` both `ies:IndividualDocument` and `ies:WorkOfDocumentation` because the `ies:IndividualDocument` will be an `ies:Participant` in the `ies:Assessment` event, but the resulting 
