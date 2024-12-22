@@ -1,0 +1,49 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-core {
+class "IndividualDocument" << (I,#ccccff) >> #ebe134;text:000000
+class "WorkOfDocumentation" << (I,#ccccff) >> #34a5eb;text:000000
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+}
+package data {
+class "EnglandWales" << (I,#ccccff) >> #000000;text:ffffff
+class "PROTO_da6be1e8" << (I,#ccccff) >> #000000;text:ffffff
+class "EPC_6dcca6c8" << (I,#ccccff) >> #000000;text:ffffff
+class "769214a3" << (I,#ccccff) >> #000000;text:ffffff
+class "PROTO_ST_5a5" << (I,#ccccff) >> #000000;text:ffffff
+note bottom of "769214a3": 'label:\nA terrace of units in Woodbine Close'
+note bottom of "PROTO_da6be1e8": 'label:\nThe StructureUnit regarded as 53, Woodbine'
+note bottom of "EPC_6dcca6c8": 'label:\nA specific UK domestic epc certificate level c'
+note bottom of "PROTO_ST_5a5": 'label:\nThe State of the structure at the time of EPC assesment'
+}
+package ies-building {
+class "EnergyPerformanceCertificate" << (C,#ccccff) ies-building:EnergyPerformanceAssessmentResult >> #34a5eb;text:000000
+class "StructureUnit" << (C,#ccccff) ies-core:Asset >> #ebe134;text:000000
+class "EnergyPerformanceAssessmentResult" << (C,#ccccff) ies-core:WorkOfDocumentation >> #34a5eb;text:000000
+class "UKDomesticEPC" << (C,#ccccff) ies-building:UK_EPC >> #34a5eb;text:000000
+class "StructureUnitOrSpaceState" << (C,#ccccff) ies-core:Element >> #f5c720;text:000000
+class "StructureUnitState" << (C,#ccccff) ies-building:StructureUnitOrSpaceState >> #f5c720;text:000000
+class "UK_DOM_EPC_C" << (I,#ccccff) ies-core:IndividualDocument >> #ebe134;text:000000
+class "Building" << (C,#ccccff) ies-building:BuildingState >> #ebe134;text:000000
+class "UK_EPC" << (C,#ccccff) ies-building:EnergyPerformanceCertificate >> #34a5eb;text:000000
+}
+"PROTO_ST_5a5" -[#red,dashed]up-> "StructureUnitState"
+"PROTO_da6be1e8" -[#red,dashed]up-> "StructureUnit"
+"PROTO_ST_5a5" --> "EPC_6dcca6c8" : "documentedBy"
+"UK_DOM_EPC_C" -[#blue]up-|> "IndividualDocument"
+"EnergyPerformanceCertificate" -[#blue]up-|> "EnergyPerformanceAssessmentResult"
+"PROTO_da6be1e8" --> "769214a3" : "isPartOf"
+"EnergyPerformanceAssessmentResult" -[#blue]up-|> "WorkOfDocumentation"
+"UK_DOM_EPC_C" -[#red,dashed]up-> "UKDomesticEPC"
+"EPC_6dcca6c8" --> "EnglandWales" : "inLocation"
+"UKDomesticEPC" -[#blue]up-|> "UK_EPC"
+"StructureUnitState" -[#blue]up-|> "StructureUnitOrSpaceState"
+"769214a3" -[#red,dashed]up-> "Building"
+"StructureUnitState" -[#blue]up-|> "State"
+"UK_EPC" -[#blue]up-|> "EnergyPerformanceCertificate"
+"EPC_6dcca6c8" -[#red,dashed]up-> "UK_DOM_EPC_C"
+"PROTO_ST_5a5" --> "PROTO_da6be1e8" : "isStateOf"
+
+hide members
+@enduml

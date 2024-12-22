@@ -232,7 +232,7 @@ ex:ST_8f5545ae a ies:AssessToBeTrue ;
 ex:EPCAssertions_e5a a building:EPCAssertions ;
     rdfs:label "A possible world that describes all the facts asserted on the EPC" .
 
-ex:PROTO_ST_5a5 a ies:StructureState;
+ex:PROTO_ST_5a5 a building:StructureUnitState;
     rdfs:label "The State of the structure at the time of EPC assesment" ;
     ies:isStateOf ex:PROTO_da6be1e8 ;
     ies:documentedBy ex:EPC_6dcca6c8 .
@@ -276,7 +276,7 @@ ex:ST_255cc2f0 a building:ResidentialDwelling,   # ex hasCharacteristic
 
 ex:EPC_6dcca6c8 a building:UK_DOM_EPC_C ;
     ies:inLocation ex:EnglandWales ;
-    rdfs:label "A specific UK domestic epc certificate level  c" .
+    rdfs:label "A specific UK domestic epc certificate identified in the register as 8835-7022-4639-9107-7906" .
 
 ex:EPC_2fca1963 a ies:Created ;  # the event participant and boundning state
     skos:note "ies:Created is both an EventParticipant and BoundingState" ;
@@ -296,11 +296,11 @@ ex:EnglandWales a ies:Location ;
 #     ies:isParticipantIn ex:EV_4d3a20ce ;
 #     ies:inPeriod iso8601:2015-02-03 .
 
-ex:BST_194635b2 a ies:BoundingState ;
+ex:BST_194635b2 a building:EPCValidity ;
     rdfs:label "The bounding state of the EPC certificate's assertions." ;
     ies:isStartOf iso8601:2015-02-03 ;
     ies:isEndOf iso8601:2025-02-02 ;
-    ies:isStateOf ex:PROTO_ST_5a5 .
+    building:isValidPeriodOf ex:EPC_6dcca6c8 .
 
 iso8601:2015-02-03 a ies:ParticularPeriod ;
     rdfs:label "2015-02-03" .

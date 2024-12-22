@@ -1,0 +1,46 @@
+@startuml
+skinparam linetype ortho
+left to right direction 
+package ies-core {
+class "IndividualDocument" << (C,#ccccff) ies-core:Asset >> #ebe134;text:000000
+class "Asset" << (C,#ccccff) ies-core:Entity >> #ebe134;text:000000
+class "ClassOfIndividualDocument" << (C,#ccccff) ies-core:Representation >> #34a5eb;text:000000
+}
+package ies-building {
+class "UK_DOM_EPC_C" << (I,#ccccff) ies-core:IndividualDocument >> #ebe134;text:000000
+class "UK_DOM_EPC_B" << (I,#ccccff) ies-core:IndividualDocument >> #ebe134;text:000000
+class "UK_DOM_EPC_A" << (I,#ccccff) ies-core:IndividualDocument >> #ebe134;text:000000
+class "UK_DOM_EPC_E" << (I,#ccccff) ies-core:IndividualDocument >> #ebe134;text:000000
+class "UK_DOM_EPC_G" << (I,#ccccff) ies-core:IndividualDocument >> #ebe134;text:000000
+class "UK_DOM_EPC_D" << (I,#ccccff) ies-core:IndividualDocument >> #ebe134;text:000000
+class "UKDomesticEPC" << (C,#ccccff) ies-building:UK_EPC >> #34a5eb;text:000000
+class "UK_DOM_EPC_F" << (I,#ccccff) ies-core:IndividualDocument >> #ebe134;text:000000
+class "UK_EPC" << (C,#ccccff) ies-building:EnergyPerformanceCertificate >> #34a5eb;text:000000
+note bottom of "UK_DOM_EPC_C": 'comment:\nAn `ies:IndividualDocument` that is an instance\n`building:UKDomesticEPC`having been assessed as grade C,\ncorresponding to a `building:SAPRating` of between 69 and\n80.'
+note bottom of "UK_DOM_EPC_E": 'comment:\nAn `ies:IndividualDocument` that is an instance\n`building:UKDomesticEPC`having been assessed as grade E,\ncorresponding to a `building:SAPRating` of between 39 and\n54.'
+note bottom of "UK_DOM_EPC_A": 'comment:\nAn `ies:IndividualDocument` that is an instance\n`building:UKDomesticEPC`having been assessed as grade A,\ncorresponding to a `building:SAPRating` of between 92 and\n100.'
+note bottom of "UK_DOM_EPC_G": 'comment:\nAn `ies:IndividualDocument` that is an instance\n`building:UKDomesticEPC`having been assessed as grade G,\ncorresponding to a `building:SAPRating` of between 1 and 20.'
+note bottom of "UK_DOM_EPC_F": 'comment:\nAn `ies:IndividualDocument` that is an instance\n`building:UKDomesticEPC`having been assessed as grade F,\ncorresponding to a `building:SAPRating` of between 21 and\n38.'
+note bottom of "UK_DOM_EPC_D": 'comment:\nAn `ies:IndividualDocument` that is an instance\n`building:UKDomesticEPC`having been assessed as grade D,\ncorresponding to a `building:SAPRating` of between 55 and\n68.'
+note bottom of "UK_DOM_EPC_B": 'comment:\nAn `ies:IndividualDocument` that is an instance\n`building:UKDomesticEPC`having been assessed as grade B,\ncorresponding to a `building:SAPRating` of between 81 and\n91.'
+}
+"UK_DOM_EPC_C" -[#red,dashed]up-> "UKDomesticEPC"
+"UK_DOM_EPC_D" -[#blue]up-|> "IndividualDocument"
+"UK_DOM_EPC_E" -[#red,dashed]up-> "UKDomesticEPC"
+"UK_DOM_EPC_B" -[#blue]up-|> "IndividualDocument"
+"UKDomesticEPC" -[#blue]up-|> "UK_EPC"
+"UK_DOM_EPC_E" -[#blue]up-|> "IndividualDocument"
+"UK_DOM_EPC_A" -[#red,dashed]up-> "UKDomesticEPC"
+"UK_DOM_EPC_C" -[#blue]up-|> "IndividualDocument"
+"UK_DOM_EPC_G" -[#blue]up-|> "IndividualDocument"
+"UK_DOM_EPC_A" -[#blue]up-|> "IndividualDocument"
+"UK_DOM_EPC_G" -[#red,dashed]up-> "UKDomesticEPC"
+"UK_DOM_EPC_B" -[#red,dashed]up-> "UKDomesticEPC"
+"IndividualDocument" -[#blue]up-|> "Asset"
+"UK_DOM_EPC_D" -[#red,dashed]up-> "UKDomesticEPC"
+"UK_DOM_EPC_F" -[#red,dashed]up-> "UKDomesticEPC"
+"IndividualDocument" -[#red,thickness=2]up-> "ClassOfIndividualDocument"
+"UK_DOM_EPC_F" -[#blue]up-|> "IndividualDocument"
+
+hide members
+@enduml
