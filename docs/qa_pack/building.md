@@ -20,9 +20,9 @@ We received two files as sample data for the "retrofit" use case.  The first rel
 
 Each of these has been passed through a profiling tool and the results are linked below:
 
-[Address Base](../sample_data/address_base_prototype.html)
+[Address Base](../../src/data/address_base_prototype.html) 
 
-[EPC Profile](../sample_data/address_profiling_prototype.html)
+[EPC Profile](../../src/data/address_profiling_prototype.html)
 
 Where there are relatively few categorical options, we include all of the options indicated by the sample data.
 
