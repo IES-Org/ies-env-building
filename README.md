@@ -80,14 +80,21 @@ poetry run gh-tools setup-repo
 
 6. If this ontology repository is _not_ `ies-core`, then commit and push the submodule changes.
 ```bash
-# We're in `develop` branch
+# Make sure we're in `main` branch
+git switch main
+# Add and commit submodule changes
 git add .
 git commit -m "chore(project): add IES Core submodule"
+# Push changes to remote
 git push origin develop
-# Merge to `main` branch
-git switch main
-git merge develop
-git push origin main
+# Merge to `develop` branch
+git switch develop
+git merge main
+git push origin develop
+# Merge to `rc` branch
+git switch rc
+git merge main
+git push origin rc
 ```
 
 7. If necessary, install GitHub CLI, `gh`
@@ -215,15 +222,11 @@ Please see [Contributing Guide][docs-contrib] for guidelines on how to contribut
 
 ## Licensing
 
-Unless stated otherwise, the ontology definitions and codebase are released under [the MIT License][mit].
-This covers both the [ontology src][src] and any sample code in the [documentation][docs].
-
-The documentation is [© Crown copyright][copyright] and available under the terms
-of the [Open Government 3.0][ogl] licence.
+### MIT License
+Unless stated otherwise, the ontology definitions, codebase, and documentation are released under [the MIT License][mit]. This covers both the [ontology src][src] and any sample code in the [documentation][docs].
 
 ### Attribution
-When using this ontology, please include the attribution:
-> © Crown Copyright 2024, Department for Business and Trade
+When using this ontology, you must include the attribution: [© Crown Copyright 2020-2024 (Department for Business and Trade)][copyright].
 
 ### Third Party Components
 This project includes third party software and tools under different licenses. See individual dependency documentation for details.
@@ -246,7 +249,7 @@ GOV.UK Pay aims to stay secure for everyone. If you are a security researcher an
 [docs]: docs/README.md
 [docs-contrib]: docs/CONTRIBUTING.md
 [docs-readme]: docs/README.md
-[gh-readme]: .github/README.md
+[gh-readme]: .github/github-README.md
 [ies-core]: core/README.md
 [ies-tools]: ies-tools/README.md
 [mit]: LICENCE
