@@ -155,9 +155,10 @@ def get_project_id() -> Optional[str]:
 def setup_submodules() -> bool:
     """Initialize and update required git submodules"""
     try:
-        # Skip if we are in the ies-core repository
-        if get_repo_name() == "ies-core":
-            click.echo("ℹ️  Skipping submodule setup in ies-core repository")
+        # Skip if we are in the ies-core or ies-ontology-template repository
+        repo_name = get_repo_name()
+        if repo_name == "ies-core" or repo_name == "ies-ontology-template":
+            click.echo(f"ℹ️  Skipping submodule setup in {repo_name} repository")
             return True
 
         core_repo = "https://github.com/IES-Org/ies-core.git"
@@ -222,6 +223,8 @@ def setup_develop_branch() -> bool:
             click.echo("✨ Develop branch created and pushed successfully")
         else:
             click.echo("ℹ️  Develop branch already exists")
+
+        # Return `True` either because `develop` already exists or was created successfully
         return True
 
     except subprocess.CalledProcessError as e:
@@ -445,6 +448,8 @@ def setup_branches() -> bool:
                 check=True,
                 capture_output=True,
             )
+        else:
+            click.echo("ℹ️  Develop branch already exists")
 
         # Setup rc branch
         if 'rc' not in existing_branches:
@@ -465,14 +470,15 @@ def setup_branches() -> bool:
                 check=True,
                 capture_output=True,
             )
+        else:
+            click.echo("ℹ️  RC branch already exists")
 
         # Ensure we end up on develop branch
-        if not 'develop' in existing_branches:
-            subprocess.run(
-                ["git", "checkout", "develop"],
-                check=True,
-                capture_output=True,
-            )
+        subprocess.run(
+            ["git", "checkout", "develop"],
+            check=True,
+            capture_output=True,
+        )
 
         click.echo("✨ Branches setup completed")
         return True
@@ -705,8 +711,9 @@ def create_feature(
             f"✨ Feature request '{title}' created as issue #{metadata.number}"
         )
 
-        # Set up development branch
+        # Set up development branch (if it doesn't already exist)
         setup_develop_branch()
+
         click.echo(
             f"🌿 Created and switched to branch '{metadata.branch_name}'"
         )
