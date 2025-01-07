@@ -20,9 +20,9 @@ We received two files as sample data for the "retrofit" use case.  The first rel
 
 Each of these has been passed through a profiling tool and the results are linked below:
 
-[Address Base](../sample_data/address_base_prototype.html)
+[Address Base](../../src/data/address_base_prototype.html) 
 
-[EPC Profile](../sample_data/address_profiling_prototype.html)
+[EPC Profile](../../src/data/address_profiling_prototype.html)
 
 Where there are relatively few categorical options, we include all of the options indicated by the sample data.
 
@@ -158,7 +158,7 @@ The diagram below shows this detail for our sample of 53 Woodbine Close.
 
 Notice that we differentiate in location, and construction state between the building and the part of it that is 53 Woodbine Close.  There may be many modelling situations where this level of detail is not needed and users of the ontology will need to make informed choices in this regard.
 
-In most cases construction takes place *in situ* and we need to recognize the association of a `building:Building` to its `ies:Location` identified by the postal code only, and the `building:StructureUnit` to the `building;AddressableLocation` which can be identified by postal code and one of UPRN or first line of address.  This is achieved by instances of `ies:ConstructedState`, which can carry construction start and end dates.  An alternative for `building:Structures` (like site offices or park homes) is a simpler `ies:State` that has the `building:Structure` with an `ies:inLocation` relationship with the  `building:AddressableLocation`.
+In most cases construction takes place *in situ* and we need to recognize the association of a `building:Building` to its `ies:Location` identified by the postal code only, and the `building:StructureUnit` to the `building:AddressableLocation` which can be identified by postal code and one of UPRN or first line of address.  This is achieved by instances of `ies:ConstructedState`, which can carry construction start and end dates.  An alternative for `building:Structures` (like site offices or park homes) is a simpler `ies:State` that has the `building:Structure` with an `ies:inLocation` relationship with the  `building:AddressableLocation`.
 
 The data asserts that there is a state of the `building:Building` that was a `building:ConstructedState` between the illustrative dates of 1 January 2003 and 31 December 2006 in the `ies:Location` - in fact we only know somewhere within the area defined by the postal code at this stage.  In addition, we have a similar `building:StructureUnit` which is what we would recognize as  53 Woodbine Close.  Other features of this domain will address the energy efficiency assessments of this `building:StructureUnit.`
 
