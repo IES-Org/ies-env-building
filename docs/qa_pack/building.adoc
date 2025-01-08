@@ -1,8 +1,8 @@
-# `ies-building` A Domain Ontology of `ies`
+= `ies-building` A Domain Ontology of `ies`
 
 In this document we set out an exposition of how the `ies-building` domain ontology arose through reference to  IES 4.2 and later 4.3 release candidate, and the IRIS (retrofit) demonstrator within the National Digital Twin Project (NDTP).
 
-## Background
+== Background
 
 The National Digital Twin Project (NDTP) is building a series of demonstrator applications to illustrate various use cases and benefits to be gained from an integration architecture that is grounded in a formal data standard.  The data standard used is based on the IES (Information Exchange Standard).
 
@@ -10,11 +10,11 @@ The IES standard is currently at version 4.2. However, review includes version 4
 
 Retrofit involves combining data from a number of data sources, which are elaborated in the section below.  The specific use case is to facilitate the identification of residential dwellings that meet certain energy and household criteria.
 
-## Interpretation Notes and Diagrams
+== Interpretation Notes and Diagrams
 
 All the diagrams in this document follow the basic nomenclature that is standard in the IES community by way of colours and use of stereotypes.  When it comes to sample data we reject meaningful human readable URIs in favour of using and displaying the corresponding `rdfs:label` instead.
 
-## Sample Dataset
+== Sample Dataset
 
 We received two files as sample data for the "retrofit" use case.  The first relates to the base address data; the second is constructed from the EPC (Energy Performance Certificate) database.  
 
@@ -99,48 +99,48 @@ Most of the discussion below is in respect of a property at 53, Woodbine Close; 
 
 In addition to this example, we use another row of the sample in order to have values for **StoreysCount** and **FlatLevel**.  For this we choose 49 Napoleons Landing, Esplanade, Sandown, PO36 8JS.  At this location we have a Flat on the 3rd floor of a 9 storey building.  These values will be the subject of Delta 7 below.
 
-## Feature: Precisely identify structures in the built environment
+== Feature: Precisely identify structures in the built environment
 
 IES 4.3rc has `ies:RealEstate` which is both an `ies:Location` and `ies:Asset`.  The as-is extract for this is shown in the figure below:
 
-![Real Estate in v4.3rc](./generated_diagrams/RealEstateAsIs.png)
+image::./generated_diagrams/RealEstateAsIs.png[Real Estate in v4.3rc]
 
 We identified two issues with this.  Not all buildings meet the requirement to be both permanently located and available for sale as suggested by the definition of `ies:RealEstate` *"A Location (and an Asset) that has been defined or constructed for the purpose of ownership"*.  Also, some of our sample data clearly related to parts of a building (like a flat or maisonette within a larger building).
 
 Our solution to this is to recommend a new `rdfs:subClassOf ies:Entity`, `building:Structure`.  `building:Structure` is defined more generally as *"An `ies:Entity` that is human-made, has a defined shape and stability and is meant to protect a region of space from atmospheric agents; a structure can exist in different states over time.  The `building:Space` that is enclosed by a structure is often divided into smaller `building:Space`s by various arrangement of `building:BuiltElement`s."*.  This more general entity allows us to accommodate many different configurations and purposes, including mobile homes, sites offices etc.  These two constructs are shown in the diagram below:
 
-![Structure and Space](./generated_diagrams/StructureAndSpace.png)
+image::./generated_diagrams/StructureAndSpace.png[Structure and Space]
 
 
-### A brief diversion into UPRN
+=== A brief diversion into UPRN
 
 The UK's Unique Property Reference Number (UPRN) system is an integral part of the nation's address management infrastructure. Each UPRN is a unique identifier assigned to every spatial address in the United Kingdom. This system, managed by [GeoPlace](https://www.geoplace.co.uk/), ensures that every property, from residential homes to commercial buildings, can be precisely identified and referenced. UPRNs are widely used by government bodies, emergency services, and businesses for various applications including planning, development, and service delivery. By providing a consistent and unambiguous way to identify properties, the UPRN system plays a crucial role in improving the efficiency and accuracy of location-based services across the UK.
 
 UPRNs are also assigned to non-buildings like post-boxes, bus stops, and even defibrillators.  We thus, propose `building:UPRN` as an `ies:GeoIdentity` used to identify some `building:AddressableLocation` which we propose adding as `rdfs:subClassOf ies:Location`. The relationship to `ies` is shown below.
 
-![UPRN and Addressable Location](./generated_diagrams/AddressableLocation.png)
+image::./generated_diagrams/AddressableLocation.png[UPRN and Addressable Location]
 
-### Putting it together
+=== Putting it together
 
 We can now identify an `building:AddressableLocation` by its `building:UPRN`, as shown in the example below.  We have additionally added `ies:PostalCode` and `ies:FirstLineOfAddress`.
 
-![UPRN Example](./generated_diagrams/UPRNExample.png)
+image::./generated_diagrams/UPRNExample.png[UPRN Example]
 
 What can we expect to find at that `building:AddressableLocation`?  This is where we need the more nuanced aspects of `building:Structure`, `building:Building`, `building:StructureUnit`, and `building:Space`.
 
 The area in the UK corresponding to PO30 1AE is displayed in the Google earth image below.
 
-![Google Earth View](./supporting_assets/google_earth_PO30_1AE.png)
+image::./supporting_assets/google_earth_PO30_1AE.png[Google Earth View]
 
 Our sample data refers to a specific `building:AddressableLocation` which requires either the `building:UPRN` or the `ies:FirstLineOfAddress` namely "53 Woodbine Close".  As you can see from the Google street view of the residence it is part of a multi-residence structure.
 
-![Google Street View](./supporting_assets/google_street_view_PO30_1AE.png)
+image::./supporting_assets/google_street_view_PO30_1AE.png[Google Street View]
 
 The homes are clearly joined up sharing some parts of walls between them. How are we to describe these and deal with other matters like apartments in multi-use, multi-storey buildings?
 
 The diagram below shows a large and complex building and some of the floor plans of units within it.  This will act as the backdrop for the exposition that follows.
 
-![Context of buildings](./supporting_assets/buildings_context.png)
+image::./supporting_assets/buildings_context.png[Context of buildings]
 
 We subClass `building:Structure` with the `building:Building` class; which is defined as *"A `building:Structure` that is created to serve specific functions, typically for human occupation or use, such as residential, commercial, industrial, or public purposes. Like other structures, a building can exist in various states over time and is characterized by aspects like architectural design, construction methods, and materials used."*
 
@@ -148,13 +148,13 @@ In the case of the `building:Building` being spread across multiple horizontal l
 
 The diagram below shows the basic building blocks.
 
-![Structue, Building, and Storey](./generated_diagrams/BuildingBasic.png)
+image::./generated_diagrams/BuildingBasic.png[Structue, Building, and Storey]
 
 Returning to the sample data at 53 Woodbine Close.  From the street level it is difficult to tell how integrated it is into the surrounding units.  The aerial view provides more detail, clearly showing that multiple units are joined together.  This is the case with most terraces.  So we need to describe the `building:Building` and the `building:StructureUnit` that is part of it.
 
 The diagram below shows this detail for our sample of 53 Woodbine Close.
 
-![Constructed State Example](./generated_diagrams/ConstructedStateExample.png)
+image::./generated_diagrams/ConstructedStateExample.png[Constructed State Example]
 
 Notice that we differentiate in location, and construction state between the building and the part of it that is 53 Woodbine Close.  There may be many modelling situations where this level of detail is not needed and users of the ontology will need to make informed choices in this regard.
 
@@ -166,20 +166,20 @@ We now turn our attention to flats, apartments and other designated spaces withi
 
 The image below is another row of the sample data, namely 49 Napoleons Landing.
 
-![Aerial view of Napoleons Landing](./supporting_assets/google_earth_PO36_8JS.png)
+image::./supporting_assets/google_earth_PO36_8JS.png[Aerial view of Napoleons Landing]
 
 49 is on the third floor of the 9 storey building second from the left in the image.  To record this information we need some additional classes: `building:Storey` - the mainly horizontal group of `building:StructureUnit`s or `building:Space`s; and the count of `building:Storey`s that are part of the building; which is achieved by grouping them into a finite set of `building:Storey`s.
 
 The classes for this shown in the diagram below:
 
-![Multi-storey Building](./generated_diagrams/MultiStoreyBuilding.png)
+image::./generated_diagrams/MultiStoreyBuilding.png[Multi-storey Building]
 
 Adding the sample data, we get
 
-![Multi-storey Building Example](./generated_diagrams/MultiStoreyBuildingExample.png)
+image::./generated_diagrams/MultiStoreyBuildingExample.png[Multi-storey Building Example]
 
 Inspecting the above diagram together with the Google Earth view showing the area covered by the postal code below, we get the following English like description read from 49 Napoleons Landing.
 
 49 Napoleons Landing is a `building:StructureUnit` which is part of the 3rd `building:LevelInStructure`, which is a `building:Storey` that part of the 9 `building:AllStoreysOfInStructure` which are part of Napoleons Landing which is a `building:Building` located in the area of land identified by the `ies:PostalCode` PO36 8JS.  We have used the very stilted language above to show the utility of the ontology snippet covered here.
 
-![Area covered by postal code PO36 8JS](./supporting_assets/google_searth_PO36_8JS_area.png)
+image::./supporting_assets/google_searth_PO36_8JS_area.png[Area covered by postal code PO36 8JS]
