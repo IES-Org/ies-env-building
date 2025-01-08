@@ -14,6 +14,10 @@ Retrofit involves combining data from a number of data sources, which are elabor
 
 All the diagrams in this document follow the basic nomenclature that is standard in the IES community by way of colours and use of stereotypes.  When it comes to sample data we reject meaningful human readable URIs in favour of using and displaying the corresponding `rdfs:label` instead.
 
+include::../../tests/README.adoc[leveloffset=+1]
+
+include::../requirements/requirements.adoc[leveloffset=+1]
+
 == Sample Dataset
 
 We received two files as sample data for the "retrofit" use case.  The first relates to the base address data; the second is constructed from the EPC (Energy Performance Certificate) database.  
@@ -111,7 +115,6 @@ Our solution to this is to recommend a new `rdfs:subClassOf ies:Entity`, `buildi
 
 image::./generated_diagrams/StructureAndSpace.png[Structure and Space]
 
-
 === A brief diversion into UPRN
 
 The UK's Unique Property Reference Number (UPRN) system is an integral part of the nation's address management infrastructure. Each UPRN is a unique identifier assigned to every spatial address in the United Kingdom. This system, managed by [GeoPlace](https://www.geoplace.co.uk/), ensures that every property, from residential homes to commercial buildings, can be precisely identified and referenced. UPRNs are widely used by government bodies, emergency services, and businesses for various applications including planning, development, and service delivery. By providing a consistent and unambiguous way to identify properties, the UPRN system plays a crucial role in improving the efficiency and accuracy of location-based services across the UK.
@@ -183,3 +186,16 @@ Inspecting the above diagram together with the Google Earth view showing the are
 49 Napoleons Landing is a `building:StructureUnit` which is part of the 3rd `building:LevelInStructure`, which is a `building:Storey` that part of the 9 `building:AllStoreysOfInStructure` which are part of Napoleons Landing which is a `building:Building` located in the area of land identified by the `ies:PostalCode` PO36 8JS.  We have used the very stilted language above to show the utility of the ontology snippet covered here.
 
 image::./supporting_assets/google_searth_PO36_8JS_area.png[Area covered by postal code PO36 8JS]
+
+== Partially addressing competency questions
+
+As seen in the requirements above, competency questions CQ3, CQ4 and CQ9 depend on being able to identify a `building:Structure`.  We derive three feature related competency questions:
+
+1. Identify all `building:Structure` within a certain `ies:PostalCode`.
+
+2. Identify all `building:Structure` within a group of `ies:PostalCode`.
+
+3. Identify all `building:Structure` that can be addressed via a `building:UPRN`
+
+== Test Results
+
