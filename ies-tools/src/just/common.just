@@ -37,12 +37,12 @@ setup-repo: check-tools
     echo "🔧 Setting up repository..."
 
     # Setup submodules
-    if [[ "$(basename $(git rev-parse --show-toplevel))" != "ies-core" ]]; then
+    if [[ "$(basename $(git rev-parse --show-toplevel))" != "ies-common" ]]; then
         echo "🔗 Setting up submodules..."
-        git submodule add https://github.com/IES-Org/ies-core.git core || true
+        git submodule add https://github.com/IES-Org/ies-common.git core || true
         git submodule update --init --recursive
     else
-        echo "ℹ️ Skipping submodule setup in ies-core repository"
+        echo "ℹ️ Skipping submodule setup in ies-common repository"
     fi
 
     # Setup branches

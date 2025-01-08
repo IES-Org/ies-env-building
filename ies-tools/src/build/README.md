@@ -184,7 +184,7 @@ Common issues and solutions:
 
 ## Contributing
 
-1. Navigate to the [GitHub IES Core repository][ies-core-repo]
+1. Navigate to the [GitHub IES Core repository][ies-common-repo]
 2. Follow the standard development workflow
 2. Add tests for new features
 3. Update documentation as needed
@@ -194,5 +194,5 @@ Common issues and solutions:
 
 This project is licensed under MIT - see the [LICENCE][LICENCE] file for details.
 
-[ies-core-repo]: https://github.com/IES-Org/ies-core
+[ies-common-repo]: https://github.com/IES-Org/ies-common
 [LICENCE]: ../../../LICENCE

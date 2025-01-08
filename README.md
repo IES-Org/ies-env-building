@@ -78,7 +78,7 @@ git push origin main
 poetry run gh-tools setup-repo
 ```
 
-6. If this ontology repository is _not_ `ies-core`, then commit and push the submodule changes.
+6. If this ontology repository is _not_ `ies-common`, then commit and push the submodule changes.
 ```bash
 # Make sure we're in `main` branch
 git switch main
@@ -191,7 +191,7 @@ This ontology repository uses IES Core as a submodule. To update IES Core, run t
 git submodule update --remote --merge
 ```
 
-For further details on IES Core, see the [IES Core README.md][ies-core].
+For further details on IES Core, see the [IES Core README.md][ies-common].
 
 ## IES Tools
 
@@ -250,7 +250,7 @@ GOV.UK Pay aims to stay secure for everyone. If you are a security researcher an
 [docs-contrib]: docs/CONTRIBUTING.md
 [docs-readme]: docs/README.md
 [gh-readme]: .github/github-README.md
-[ies-core]: core/README.md
+[ies-common]: core/README.md
 [ies-tools]: ies-tools/README.md
 [mit]: LICENCE
 [ogl]: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
