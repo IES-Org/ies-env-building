@@ -8,10 +8,12 @@ prefix ex: <http://example.com>
 select ?s ?o {
     ?uprn a building:UPRN .
     ?uprn ies:representationValue "10023713141" .
-    ?location a building:AddressableLocation .
     ?location ies:isIdentifiedBy ?uprn .
+    ?location a ?loc_type .
+    ?loc_type rdfs:subClassOf* ies:Location .
     ?s ies:inLocation ?location .
     ?s a ?o .
+    ?o rdfs:subClassOf* building:StructureUnit .
     }
 
 ```             
@@ -21,4 +23,5 @@ When the above query is run against the sample data in the appendix, it will yie
 |===
 |s|o|
 |http://example.com/PROTO_da6be1e8|http://ies.data.gov.uk/ontology/ies-building1#StructureUnit|
+
 |===

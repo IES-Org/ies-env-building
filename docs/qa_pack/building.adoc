@@ -191,11 +191,17 @@ image::./supporting_assets/google_searth_PO36_8JS_area.png[Area covered by posta
 
 As seen in the requirements above, competency questions CQ3, CQ4 and CQ9 depend on being able to identify a `building:Structure`.  We derive three feature related competency questions:
 
-1. Identify all `building:Structure` within a certain `ies:PostalCode`.
+**Feature:Identity-CQ1:** Identify all `building:Structure` within a certain `ies:PostalCode`.
 
-2. Identify all `building:Structure` within a group of `ies:PostalCode`.
+**Feature:Identity-CQ2:** Identify all `building:Structure` within a group of `ies:PostalCode`.
 
-3. Identify all `building:Structure` that can be addressed via a `building:UPRN`
+**Feature:Identity-CQ3:** Identify all `building:Structure` that can be addressed via a `building:UPRN`
+
+**Feature:Identity-CQ3:**
+
+The query below shows how this competency question is translated into a `sparql` query.  It has been added to the test suite and reported on in the section Test Results below:
+
+include::../../tests/unit/mustrd_specs/structures_at_a_uprn.adoc[]
 
 == Test Results
 

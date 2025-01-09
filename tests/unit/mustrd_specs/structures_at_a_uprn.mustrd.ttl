@@ -7,9 +7,20 @@
 
 test-data:structures_at_a_uprn
     a          must:TestSpec ;
-    must:given [ a must:FileDataset ;
+    must:given 
+     
+    [ a must:FileDataset ;
                     must:file "identifier_data.ttl" ;
-                ] ;
+                ] , 
+     
+    [ a must:FileDataset ;
+                    must:file "../../core/src/ontology/ontology.ttl" ;
+                ] , 
+     
+    [ a must:FileDataset ;
+                    must:file "../../src/ontology/ies-building1.ttl" ;
+                ]  ; 
+    
     must:when  [ a must:TextSparqlSource ;
                     must:queryText """
 
@@ -19,10 +30,12 @@ prefix ex: <http://example.com>
 select ?s ?o {
     ?uprn a building:UPRN .
     ?uprn ies:representationValue "10023713141" .
-    ?location a building:AddressableLocation .
     ?location ies:isIdentifiedBy ?uprn .
+    ?location a ?loc_type .
+    ?loc_type rdfs:subClassOf* ies:Location .
     ?s ies:inLocation ?location .
     ?s a ?o .
+    ?o rdfs:subClassOf* building:StructureUnit .
     }
 
                     """ ;
@@ -30,20 +43,20 @@ select ?s ?o {
                 ];
     must:then [
         a must:TableDataset ;
-        
         must:hasRow [ 
+        
             must:hasBinding 
         
                 [
                 must:variable "s" ;
                 must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
-                ], 
+                ] , 
         
                 [
                 must:variable "o" ;
                 must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#StructureUnit> ; 
-                ]
+                
         
-        ]
+         ]] 
         
     ] . 
