@@ -1,0 +1,49 @@
+
+@prefix must: <https://mustrd.com/model/> . 
+@prefix test-data: <https://ttp://ies.data.gov.uk/ontology/test/> . 
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> . 
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> . 
+@prefix ex: <http://example.com> . 
+
+test-data:structures_at_a_uprn
+    a          must:TestSpec ;
+    must:given [ a must:FileDataset ;
+                    must:file "identifier_data.ttl" ;
+                ] ;
+    must:when  [ a must:TextSparqlSource ;
+                    must:queryText """
+
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
+prefix ies: <http://ies.data.gov.uk/ontology/ies4#>
+prefix ex: <http://example.com>
+select ?s ?o {
+    ?uprn a building:UPRN .
+    ?uprn ies:representationValue "10023713141" .
+    ?location a building:AddressableLocation .
+    ?location ies:isIdentifiedBy ?uprn .
+    ?s ies:inLocation ?location .
+    ?s a ?o .
+    }
+
+                    """ ;
+                    must:queryType must:SelectSparql ;
+                ];
+    must:then [
+        a must:TableDataset ;
+        
+        must:hasRow [ 
+            must:hasBinding 
+        
+                [
+                must:variable "s" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ], 
+        
+                [
+                must:variable "o" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#StructureUnit> ; 
+                ]
+        
+        ]
+        
+    ] . 

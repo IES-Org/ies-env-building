@@ -2,7 +2,7 @@
 @prefix triplestore:<https://mustrd.com/triplestore/> .
 
 :test_example a :MustrdTest;
-                :hasSpecPath "./unit";
-                :hasDataPath "./test-data";
+                :hasSpecPath "./tests/unit/mustrd_specs";
+                :hasDataPath "./src/data";
                 :hasPytestPath "rdflib";
                 :filterOnTripleStore triplestore:RdfLib .

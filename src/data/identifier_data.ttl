@@ -18,7 +18,8 @@
 
 
 ex:UPRN_10023713141 a building:UPRN ;
-    rdfs:label "10023713141" .
+    rdfs:label "10023713141" ;
+    ies:representationValue "10023713141" .
 
 ex:_6c60c62a a ies:FirstLineOfAddress ;
     rdfs:label "53, Woodbine Close" .
@@ -29,7 +30,7 @@ ex:PCODE_PO30_1AE a ies:PostalCode ;
 ex:LOC_f48d60dd a building:AddressableLocation ;
     rdfs:label "An AddressableLocation corresponding to 53 Woodbine." ;
 #    skos:seeAlso <https://www.geoplace.co.uk/blog/2020/so-what-are-these-uprns-and-usrns-that-everyone-is-talking-about> ;
-    ies:isIdentifiedBy ex:UPRN_10023713141, ex:_6c60c62a, ex:PCODE_PO30_1AE .
+    ies:isIdentifiedBy ex:UPRN_10023713141 .
 
 ex:LOC_1e9467 a ies:Location ;
     rdfs:label "A location within PO30 1AE" ;
@@ -37,7 +38,7 @@ ex:LOC_1e9467 a ies:Location ;
 
 ex:ST_ee9d13da a building:ConstructedState ;
     ies:isStateOf ex:769214a3 ;
-    rdfs:label "A State of the a building in Woodbine Close where it completes construction at the given location." ;
+    rdfs:label "A State of the building in Woodbine Close where it completes construction at the given location." ;
     # ies:isPartOf ex:COMMON_ST_5dc89517 ;
     ies:inPeriod ex:P_b12ea97e ;
     ies:inLocation ex:LOC_1e9467 .
@@ -45,7 +46,7 @@ ex:ST_ee9d13da a building:ConstructedState ;
 ex:ST_6a894473 a building:ConstructedState ;
     ies:isStateOf ex:PROTO_da6be1e8 ;
     ies:isPartOf ex:ST_ee9d13da ;
-    rdfs:label "A ContructedState relating to completion of the unit known as 53 Woddbine" ;
+    rdfs:label "A ContructedState relating to completion of the unit known as 53 Woodbine" ;
     ies:inPeriod ex:P_b12ea97e ;
     ies:inLocation ex:LOC_1e9467 .
 
@@ -59,11 +60,14 @@ iso8601:2003-01-01 a ies:ParticularPeriod .
 iso8601:2006-12-31 a ies:ParticularPeriod .
 
 ex:769214a3 a building:Building ;
-    rdfs:label "A terrace of units in Woodbine Close" .
+    rdfs:label "A terrace of units in Woodbine Close";
+    ies:inLocation ex:PCODE_PO30_1AE .
 
 ex:PROTO_da6be1e8 a building:StructureUnit ;
     ies:isPartOf ex:769214a3 ;
-    rdfs:label "The StructureUnit regarded as 53, Woodbine" .
+    rdfs:label "The StructureUnit regarded as 53, Woodbine" ; 
+    ies:inLocation ex:LOC_f48d60dd, ex:LOC_1e9467 ;
+    ies:isIdentifiedBy  ex:UPRN_10023713141, ex:_6c60c62a, ex:PCODE_PO30_1AE .
 
 ex:PCODE_PO36_8JS a ies:PostalCode ;
     rdfs:label "PO36 8JS" .
@@ -71,7 +75,6 @@ ex:PCODE_PO36_8JS a ies:PostalCode ;
 ex:Loc_566a9b9c a ies:Location ;
     rdfs:label "The area covered by UK postal code PO36 8JS" ;
     ies:isIdentifiedBy ex:PCODE_PO36_8JS .
-
 
 ex:NL_a2a a building:Building ;
     rdfs:label "Napoleons Landing" ;
