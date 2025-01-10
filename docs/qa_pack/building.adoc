@@ -205,6 +205,10 @@ As seen in the requirements above, competency questions CQ3, CQ4 and CQ9 depend 
 
 **Feature:Identity-CQ1:** Identify all `building:Structure` within a certain `ies:PostalCode`.
 
+**Feature:Identity-CQ2:** Identify all `building:Structure` within a group of `ies:PostalCode`.
+
+**Feature:Identity-CQ3:** Identify all `building:Structure` that can be addressed via a `building:UPRN`
+
 **Feature:Identity-CQ1:**
 
 The query below shows how this competency question is translated into a `sparql` query.  It has been added to the test suite and reported on in the section Test Results below:
@@ -215,15 +219,11 @@ The query proceeds as follows: find all postal codes represented by the provided
 
 An important point is the use of the construct `rdfs:subClassOf*`, this returns everything at or below that on the subClass hierarchy.  In situations where inference is turned on in the rdf data store, the appropriate statements may already be present and we would have `rdfs:subClassOf`.
 
-**Feature:Identity-CQ2:** Identify all `building:Structure` within a group of `ies:PostalCode`.
-
 **Feature:Identity-CQ2:**
 
 The query below shows how this competency question is translated into a `sparql` query.  It has been added to the test suite and reported on in the section Test Results below:
 
 include::../../tests/unit/mustrd_specs/structures_at_a_postal_code_collection.adoc[]
-
-**Feature:Identity-CQ3:** Identify all `building:Structure` that can be addressed via a `building:UPRN`
 
 **Feature:Identity-CQ3:**
 
@@ -233,7 +233,7 @@ include::../../tests/unit/mustrd_specs/structures_at_a_uprn.adoc[]
 
 == Test Results
 
-Test results are kept up to date in link:file://../../tests/test_run_log [this] folder.
+Test results are kept up to date and can be found in the folder under the tests directory - test_run_log.
 
 As of the commit associated with this report, all test were passed or met their technical thresholds
 
