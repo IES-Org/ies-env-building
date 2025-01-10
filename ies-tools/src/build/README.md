@@ -1,24 +1,25 @@
 # IES Build Tools
 
-This package provides build tools for IES Ontology development, including diagram generation and documentation building. It's part of the `ies-tools` package and integrates with the existing development workflow.
+A toolkit for IES Ontology development providing diagram generation, format conversion, and validation capabilities.
 
 ## Features
 
-- Automatic diagram generation from source files
+- Diagram generation from source files
   - Mermaid (.mmd, .mermaid) diagrams
   - Graphviz (.dot) diagrams
   - Multiple output formats (SVG, PNG)
+- Ontology format conversion and validation
+  - SHACL shape generation from Turtle files
+  - RDF format conversion (RDF/XML, N3, JSON-LD)
 - Build directory management
-- Comprehensive error handling and logging
-- Integration with poetry and project workflow
+- Error handling and logging
+- Poetry integration
 
 ## Prerequisites
 
-The build tools require the following dependencies:
-
-1. Python 3.9 or higher
-2. Poetry for package management
-3. Node.js and NPM:
+1. Python 3.9+
+2. Poetry
+3. Node.js and NPM (for Mermaid):
    ```bash
    # Ubuntu/Debian
    curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
@@ -29,22 +30,14 @@ The build tools require the following dependencies:
 
    # Windows
    winget install OpenJS.NodeJS
-   # or
-   choco install nodejs
    ```
 
-4. Mermaid CLI (requires Node.js/NPM):
+4. Mermaid CLI:
    ```bash
    npm install -g @mermaid-js/mermaid-cli
    ```
 
-   To verify installation:
-   ```bash
-   node --version
-   npm --version
-   mmdc --version
-   ```
-4. Graphviz for DOT diagrams:
+5. Graphviz:
    ```bash
    # Ubuntu/Debian
    sudo apt-get install graphviz
@@ -54,43 +47,47 @@ The build tools require the following dependencies:
 
    # Windows
    winget install graphviz
-   # or
-   choco install graphviz
    ```
 
 ## Installation
 
-The build tools are part of the `ies-tools` package and are installed via poetry using the `pyproject.toml` configuration:
-
 ```bash
-# In your ontology repository root directory
 poetry install
 ```
 
-This installs the `ies-build` command along with other `ies-tools` commands defined in `pyproject.toml`.
-
 ## Usage
 
-### Command Line Interface
-
-The build tools provide a CLI interface that should be run using poetry:
+### Diagram Generation
 
 ```bash
-# Generate all diagrams from docs/diagrams/
+# Generate all diagrams
 poetry run ies-build build-diagrams
 
-# Specify custom docs directory location
+# Custom docs directory
 poetry run ies-build build-diagrams --docs-dir /path/to/docs
-
-Note: The tool expects to find diagram source files in a 'diagrams/' subdirectory 
-under the specified docs directory.
 ```
 
-Note: All `ies-tools` commands must be run using `poetry run` to ensure they execute in the correct environment with all dependencies available.
+### SHACL Shape Generation
+
+```bash
+# Generate SHACL shapes on default `/src/ontology/ontology.ttl` file
+poetry run ies-build build-shacl
+
+# From custom location
+poetry run ies-build build-shacl path/to/ontology.ttl
+```
+
+### RDF Format Conversion
+
+```bash
+# Convert to all formats (RDF/XML, N3, JSON-LD) from the default `src/ontology/ontology.ttl` source file
+poetry run ies-build build-ontology
+
+# ... or use an alternative source and specific formats
+poetry run ies-build build-ontology /path/to/ontology.ttl -f xml -f n3
+```
 
 ### Directory Structure
-
-The build tools expect the following directory structure:
 
 ```
 ontology-repo/
@@ -98,101 +95,75 @@ ontology-repo/
 │   └── diagrams/           # Source diagram files
 │       ├── diagram1.mmd    # Mermaid diagram
 │       └── diagram2.dot    # Graphviz diagram
+├── src/
+│   └── ontology/          # Source ontology files
+│       └── ontology.ttl    # Input ontology
 └── build/
-    └── docs/
-        └── diagrams/       # Generated diagram files
-            ├── diagram1.svg
-            ├── diagram1.png
-            ├── diagram2.svg
-            └── diagram2.png
+    ├── docs/
+    │   └── diagrams/      # Generated diagrams
+    └── ontology/          # Generated files
+        ├── ontology.shacl  # SHACL shapes
+        ├── ontology.rdf    # RDF/XML format
+        ├── ontology.n3     # N3 format
+        └── ontology.json   # JSON-LD format
 ```
 
-### Diagram Generation
+### SHACL Shape Generation Details
 
-1. **Mermaid Diagrams**
-   - Place your Mermaid diagram files in `docs/diagrams/` with `.mmd` or `.mermaid` extension
-   - Example Mermaid file:
-     ```mermaid
-     graph TD
-         A[Start] --> B[Process]
-         B --> C[End]
-     ```
+Generates SHACL shapes including:
+- `sh:targetClass` for classes
+- `sh:targetSubjectsOf` and `sh:targetObjectsOf` for properties
 
-2. **Graphviz Diagrams**
-   - Place your Graphviz DOT files in `docs/diagrams/` with `.dot` extension
-   - Example DOT file:
-     ```dot
-     digraph G {
-         rankdir=LR;
-         A -> B;
-         B -> C;
-     }
-     ```
+Example:
+```ttl
+# Input ontology.ttl
+@prefix ies-common: <http://ies.data.gov.uk/ontology/ies-common#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-The build process will:
-1. Create the build directory if it doesn't exist
-2. Generate both SVG and PNG versions of each diagram
-3. Maintain the original filename with new extensions
-4. Provide detailed logging of the process
+ies-common:aCopyOf a owl:ObjectProperty ;
+    rdfs:domain ies-common:IndividualDocument ;
+    rdfs:range ies-common:WorkOfDocumentation .
+```
 
-### Error Handling
+```ttl
+# Output ontology.shacl
+@prefix ies-common: <http://ies.data.gov.uk/ontology/ies-common#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
 
-The build tools include comprehensive error handling:
+ies-common:aCopyOfDomainShape a sh:NodeShape ;
+    sh:class ies-common:IndividualDocument ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf ies-common:aCopyOf .
 
-- Missing dependencies are reported with installation instructions
-- File access issues are reported with clear error messages
-- Failed diagram generation is logged but doesn't stop the build process
-- Summary of successful and failed generations is provided
-
-## Development
-
-### Adding New Build Features
-
-To add new build features:
-
-1. Create a new class in `build.py` for the feature
-2. Add a new Click command to the CLI group
-3. Update tests and documentation
-4. Update `pyproject.toml` if new dependencies are required
-
-### Running Tests
-
-```bash
-poetry run pytest tests/unit/test_build.py
+ies-common:aCopyOfRangeShape a sh:NodeShape ;
+    sh:class ies-common:WorkOfDocumentation ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf ies-common:aCopyOf .
 ```
 
 ## Troubleshooting
 
-Common issues and solutions:
+1. **Dependency Issues**
+   - Verify installations: `node --version`, `mmdc --version`, `dot -V`
+   - Reinstall if needed using package manager
 
-1. **Mermaid CLI not found**
-   ```bash
-   npm install -g @mermaid-js/mermaid-cli
-   ```
-
-2. **Graphviz not found**
-   - Install using your system's package manager
-   - Ensure `dot` command is available in your PATH
-
-3. **Permission Issues**
-   - Ensure you have write permissions in the build directory
-   - Run with elevated privileges if necessary
-
-4. **Build Directory Issues**
-   - Check that the directory structure matches the expected layout
-   - Ensure no processes have locked the output files
+2. **Build Issues**
+   - Check directory structure matches expected layout
+   - Verify write permissions in build directory
+   - Check file locks
 
 ## Contributing
 
-1. Navigate to the [GitHub IES Core repository][ies-core-repo]
-2. Follow the standard development workflow
-2. Add tests for new features
-3. Update documentation as needed
-4. Submit a PR for review
+1. Navigate to [IES Common repository][ies-common-repo]
+2. Add new features in `build.py`
+3. Add tests under `tests/unit/`
+4. Update documentation
+5. Submit PR
 
 ## License
 
-This project is licensed under MIT - see the [LICENCE][LICENCE] file for details.
+MIT - see [LICENCE][LICENSE]
 
-[ies-core-repo]: https://github.com/IES-Org/ies-core
-[LICENCE]: ../../../LICENCE
+[ies-common-repo]: https://github.com/IES-Org/ies-common
+[LICENSE]: ../../../LICENCE
