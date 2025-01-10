@@ -155,22 +155,22 @@ def get_project_id() -> Optional[str]:
 def setup_submodules() -> bool:
     """Initialize and update required git submodules"""
     try:
-        # Skip if we are in the ies-core or ies-ontology-template repository
+        # Skip if we are in the ies-common or ies-ontology-template repository
         repo_name = get_repo_name()
-        if repo_name == "ies-core" or repo_name == "ies-ontology-template":
+        if repo_name == "ies-common" or repo_name == "ies-ontology-template":
             click.echo(f"ℹ️  Skipping submodule setup in {repo_name} repository")
             return True
 
-        core_repo = "https://github.com/IES-Org/ies-core.git"
-        submodule_path = "core"
+        common_repo = "https://github.com/IES-Org/ies-common.git"
+        submodule_path = "common"
 
         click.echo("🔍 Checking submodules...")
 
         # Check if submodule already exists
         if not os.path.exists(os.path.join(submodule_path, ".git")):
-            click.echo("🔗 Adding core submodule...")
+            click.echo("🔗 Adding common submodule...")
             subprocess.run(
-                ["git", "submodule", "add", core_repo, submodule_path],
+                ["git", "submodule", "add", common_repo, submodule_path],
                 check=True,
                 capture_output=True,
             )
