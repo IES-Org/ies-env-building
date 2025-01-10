@@ -163,6 +163,18 @@ Notice that we differentiate in location, and construction state between the bui
 
 In most cases construction takes place *in situ* and we need to recognize the association of a `building:Building` to its `ies:Location` identified by the postal code only, and the `building:StructureUnit` to the `building:AddressableLocation` which can be identified by postal code and one of UPRN or first line of address.  This is achieved by instances of `ies:ConstructedState`, which can carry construction start and end dates.  An alternative for `building:Structures` (like site offices or park homes) is a simpler `ies:State` that has the `building:Structure` with an `ies:inLocation` relationship with the  `building:AddressableLocation`.
 
+We include below the `turtle` snippet for the 53 Woodbine.
+
+```turtle
+ex:PROTO_da6be1e8 a building:StructureUnit ;
+    ies:isPartOf ex:769214a3 ;
+    rdfs:label "The StructureUnit regarded as 53, Woodbine" ; 
+    ies:inLocation ex:LOC_f48d60dd, ex:LOC_1e9467 ;
+    ies:isIdentifiedBy  ex:UPRN_10023713141, ex:_6c60c62a, ex:PCODE_PO30_1AE .
+```
+
+Notice the difference between `ies:inLocation` and `ies:isIdentifiedBy`.  In this case the `building:StructureUnit` has three identifiers.  The URPN identifies both this `building:StructureUnit` as well as the associated `building:AddressableLocation`.  Similarly, for the `ies:PostalCode` which (partially) identifies this `building:StructureUnit` as well as the general area `ies:Location`, which will have many other `building:Structure` in it.
+
 The data asserts that there is a state of the `building:Building` that was a `building:ConstructedState` between the illustrative dates of 1 January 2003 and 31 December 2006 in the `ies:Location` - in fact we only know somewhere within the area defined by the postal code at this stage.  In addition, we have a similar `building:StructureUnit` which is what we would recognize as  53 Woodbine Close.  Other features of this domain will address the energy efficiency assessments of this `building:StructureUnit.`
 
 We now turn our attention to flats, apartments and other designated spaces within a `buildingBuilding`. 
@@ -193,7 +205,23 @@ As seen in the requirements above, competency questions CQ3, CQ4 and CQ9 depend 
 
 **Feature:Identity-CQ1:** Identify all `building:Structure` within a certain `ies:PostalCode`.
 
+**Feature:Identity-CQ1:**
+
+The query below shows how this competency question is translated into a `sparql` query.  It has been added to the test suite and reported on in the section Test Results below:
+
+include::../../tests/unit/mustrd_specs/structures_at_a_postal_code.adoc[]
+
+The query proceeds as follows: find all postal codes represented by the provided sequence of character; for each of those, find all `ies:Locations`; find all the structures at those locations.
+
+An important point is the use of the construct `rdfs:subClassOf*`, this returns everything at or below that on the subClass hierarchy.  In situations where inference is turned on in the rdf data store, the appropriate statements may already be present and we would have `rdfs:subClassOf`.
+
 **Feature:Identity-CQ2:** Identify all `building:Structure` within a group of `ies:PostalCode`.
+
+**Feature:Identity-CQ2:**
+
+The query below shows how this competency question is translated into a `sparql` query.  It has been added to the test suite and reported on in the section Test Results below:
+
+include::../../tests/unit/mustrd_specs/structures_at_a_postal_code_collection.adoc[]
 
 **Feature:Identity-CQ3:** Identify all `building:Structure` that can be addressed via a `building:UPRN`
 
@@ -205,3 +233,10 @@ include::../../tests/unit/mustrd_specs/structures_at_a_uprn.adoc[]
 
 == Test Results
 
+Test results are kept up to date in link:file://../../tests/test_run_log [this] folder.
+
+As of the commit associated with this report, all test were passed or met their technical thresholds
+
+== Conclusion
+
+The report described the first feature of the ies-building domain ontology: Identifying structures.  It incorporates a number of tests that have been successfully passed.
