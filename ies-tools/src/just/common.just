@@ -39,7 +39,7 @@ setup-repo: check-tools
     # Setup submodules
     if [[ "$(basename $(git rev-parse --show-toplevel))" != "ies-common" ]]; then
         echo "🔗 Setting up submodules..."
-        git submodule add https://github.com/IES-Org/ies-common.git core || true
+        git submodule add https://github.com/IES-Org/ies-common.git common || true
         git submodule update --init --recursive
     else
         echo "ℹ️ Skipping submodule setup in ies-common repository"

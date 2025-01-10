@@ -161,16 +161,16 @@ def setup_submodules() -> bool:
             click.echo(f"ℹ️  Skipping submodule setup in {repo_name} repository")
             return True
 
-        core_repo = "https://github.com/IES-Org/ies-common.git"
-        submodule_path = "core"
+        common_repo = "https://github.com/IES-Org/ies-common.git"
+        submodule_path = "common"
 
         click.echo("🔍 Checking submodules...")
 
         # Check if submodule already exists
         if not os.path.exists(os.path.join(submodule_path, ".git")):
-            click.echo("🔗 Adding core submodule...")
+            click.echo("🔗 Adding common submodule...")
             subprocess.run(
-                ["git", "submodule", "add", core_repo, submodule_path],
+                ["git", "submodule", "add", common_repo, submodule_path],
                 check=True,
                 capture_output=True,
             )
