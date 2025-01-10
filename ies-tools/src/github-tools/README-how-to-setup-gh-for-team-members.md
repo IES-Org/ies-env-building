@@ -1,143 +1,225 @@
-# Team Member Setup Guide
+# GitHub Tools
 
-This guide explains how to set up team members to use the GitHub tools script in an organizational context.
+A command-line tool for managing GitHub issues, project boards, and development workflows. This tool integrates with your GitHub repository to automate common development tasks.
 
-## Organization Admin Setup
+## Features
 
-The organization admin needs to configure several settings to ensure team members have the correct permissions.
+- Create feature requests with standardized templates
+- Automatically add issues to GitHub project boards
+- Create and manage feature branches
+- Synchronize local and remote branches
+- Create pull requests linked to issues
 
-### 1. Organization Member Privileges
+## Prerequisites
 
-Go to `Organization Settings -> Member privileges`:
+- Python 3.9 or higher
+- Poetry for dependency management
+- GitHub CLI (`gh`) installed and authenticated
+- Git configured with your repository
 
-- Set Base permissions to `Write`
-- Repository creation:
-  - [x] Allow members to create public repositories
-  - [x] Allow members to create private repositories
-- Repository forking:
-  - [ ] Disable forking (unchecked)
-- Repository discussions:
-  - [x] Allow members to enable/disable discussions (checked)
-- Projects base permissions: `Write`
+### GitHub CLI Setup
 
-### 2. Project Access Settings
-
-For each project that team members need to access:
-
-1. Go to `Project -> Settings -> Manage access`
-2. Under "Base Role", ensure "Organization members" is set to `Write`
-3. This provides the baseline access needed for the script to work
-
-## Team Member Setup
-
-Each team member needs to perform these steps to use the script:
-
-### 1. Install Prerequisites
-
-```bash
-# Install GitHub CLI
-# macOS
-brew install gh
-
-# Windows
-winget install --id GitHub.cli
-
-# Linux (Ubuntu/Debian)
-type -p curl >/dev/null || sudo apt install curl -y
-curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg \
-&& sudo chmod go+r /usr/share/keyrings/githubcli-archive-keyring.gpg \
-&& echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null \
-&& sudo apt update \
-&& sudo apt install gh -y
-```
-
-### 2. Configure GitHub CLI
-
-1. Log out of any existing authentication:
+1. Install the GitHub CLI:
    ```bash
+   # macOS
+   brew install gh
+
+   # Windows
+   winget install --id GitHub.cli
+
+   # Linux
+   type -p curl >/dev/null || apt install curl -y
+   curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg \
+   && chmod go+r /usr/share/keyrings/githubcli-archive-keyring.gpg \
+   && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | tee /etc/apt/sources.list.d/github-cli.list > /dev/null \
+   && apt update \
+   && apt install gh -y
+   ```
+
+2. Configure Authentication:
+   ```bash
+   # Log out of any existing auth
    gh auth logout
-   ```
 
-2. Login with required scopes:
-   ```bash
+   # Login with browser
    gh auth login
-   ```
-   - Select "GitHub.com"
-   - Select "HTTPS"
-   - Select "Login with a web browser"
-   - Complete the web authentication process
+   # Select "GitHub.com"
+   # Select "HTTPS"
+   # Select "Login with a web browser"
 
-3. Add required scopes:
-   ```bash
+   # Add required scopes
    gh auth refresh --scopes "repo,project"
-   ```
 
-4. Verify setup:
-   ```bash
+   # Verify setup
    gh auth status
    ```
-   You should see scopes including 'repo' and 'project'
 
-### 3. Verify Access
+## Organization Setup
 
-Test your setup by:
+### Admin Configuration
 
-1. Clone the repository:
+Organization administrators need to configure:
+
+1. Organization Member Privileges (`Organization Settings -> Member privileges`):
+   - Base permissions: `Write`
+   - Allow repository creation
+   - Enable repository discussions
+   - Projects base permissions: `Write`
+
+2. Project Access:
+   - Set "Base Role" to `Write` for organization members
+   - Ensure project visibility matches repository settings
+
+### Repository Setup
+
+1. Ensure the PROJECT_ID is set as a repository variable (this is done if the repository is created with the workflow [create-ontology-repo.yml][create-repo], or manually:
+
    ```bash
-   git clone <repository-url>, e.g. https://github.com/IES-Org/ies-building
-   cd <repository-name>, e.g. ies-building
+   gh variable set PROJECT_ID --body "PVT_xxx..."
    ```
 
-2. Install dependencies:
-   ```bash
-   poetry install
-   ```
+2. The required repository labels can be installed using the [setup-labels.yml][setup-labels] workflow:
 
-3. Try creating a feature:
-   ```bash
-   poetry run gh-tools create-feature
-   ```
+```bash
+poetry run gh-tools setup-labels
+```
+
+The standard labels can be viewed with:
+
+```bash
+gh label list
+```
+
+## Installation
+
+```bash
+# Clone the repository
+git clone <repository-url>
+cd <repository>
+
+# Install dependencies
+poetry install
+```
+
+## Usage
+
+### Creating a Feature Request
+
+```bash
+# Interactive mode
+poetry run gh-tools create-feature
+
+# With direct arguments
+poetry run gh-tools create-feature \
+  --title "My New Feature" \
+  --description "Feature description" \
+  --acceptance "Done when..." \
+  --priority medium \
+  --size m
+```
+
+This will:
+1. Create a new issue with the [Feature] prefix
+2. Add it to your project board
+3. Create a feature branch
+4. Set up initial development files
+5. Push the branch to remote
+
+### Syncing Branches
+
+```bash
+# Sync current branch
+poetry run gh-tools sync
+
+# Sync specific branch
+poetry run gh-tools sync feature/issue-123-my-feature
+
+# Force sync (stashing local changes)
+poetry run gh-tools sync --force
+```
+
+### Creating Pull Requests
+
+```bash
+# Create PR to develop branch
+poetry run gh-tools create-pr
+
+# Create as draft PR
+poetry run gh-tools create-pr --draft
+
+# Target different base branch
+poetry run gh-tools create-pr --base main
+```
+
+## Branch Strategy
+
+The tool supports:
+- `main` - Production branch
+- `rc` - Release candidate branch
+- `develop` - Integration branch
+- `feature/*` - Feature development branches
+- `hotfix/*` - Production hotfix branches
+- `bugfix/*` - Non-urgent bug fixes
 
 ## Troubleshooting
 
-### Permission Errors
+### Authentication Issues
 
 If you see permission errors:
+```bash
+# Check status
+gh auth status
 
-1. Check your authentication status:
+# Refresh token
+gh auth refresh --scopes "repo,project"
+
+# Verify organization membership
+gh org list
+```
+
+### Project Board Issues
+
+If issues aren't being added:
+1. Verify your PROJECT_ID:
    ```bash
-   gh auth status
+   gh variable list
    ```
-
-2. Ensure you have the correct scopes:
-   ```bash
-   gh auth refresh --scopes "repo,project"
-   ```
-
-3. Verify organization membership:
-   ```bash
-   gh org list
-   ```
-
-### Project Access Issues
-
-If issues aren't being added to projects:
-
-1. Ask your organization admin to verify:
-   - Your organization membership is active
-   - The project's base role is set to `Write` for organization members
-   - You have `Write` access to the repository
-
-2. Try refreshing your token with additional scopes:
+2. Ensure:
+   - Organization membership is active
+   - Project's base role is set to `Write`
+   - You have `Write` repository access
+3. Try refreshing with additional scopes:
    ```bash
    gh auth refresh --scopes "repo,project,write:org"
    ```
 
-## Need Help?
+### Branch Sync Issues
 
-If you encounter issues:
-1. Confirm your organization membership status
-2. Verify your local gh CLI configuration
-3. Contact your organization admin if permission issues persist
+If branch sync fails:
+1. Check for local changes:
+   ```bash
+   git status
+   ```
+2. Use force sync if needed:
+   ```bash
+   poetry run gh-tools sync --force
+   ```
 
-Contact [insert-support-contact] for additional assistance.
+## Contributing
+
+1. Create a feature branch:
+   ```bash
+   poetry run gh-tools create-feature
+   ```
+2. Make your changes
+3. Create a pull request:
+   ```bash
+   poetry run gh-tools create-pr
+   ```
+
+## License
+These scripts are licensed under the MIT License. See [LICENCE][LICENCE] for details.
+
+[create-repo]: ../../../.github/workflows/create-ontology-repo.yml
+[licence]: ../../../LICENCE
+[setup-labels]: ../../../.github/workflows/setup-labels.yml

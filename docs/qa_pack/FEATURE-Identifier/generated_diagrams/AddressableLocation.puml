@@ -1,15 +1,15 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-core {
+package ies-common {
 class "LocationState" << (I,#ccccff) >> #f5c720;text:000000
 class "GeoIdentity" << (I,#ccccff) >> #34a5eb;text:000000
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
 package ies-building {
 class "AddressableLocation" << (C,#ccccff) ies-building:AddressableLocationState >> #ebe134;text:000000
-class "AddressableLocationState" << (C,#ccccff) ies-core:LocationState >> #f5c720;text:000000
-class "UPRN" << (C,#ccccff) ies-core:GeoIdentity >> #34a5eb;text:000000
+class "AddressableLocationState" << (C,#ccccff) ies-common:LocationState >> #f5c720;text:000000
+class "UPRN" << (C,#ccccff) ies-common:GeoIdentity >> #34a5eb;text:000000
 }
 "AddressableLocation" -[#blue]up-|> "Location"
 "UPRN" -[#blue]up-|> "GeoIdentity"
