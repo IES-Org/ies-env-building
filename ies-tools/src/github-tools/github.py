@@ -714,13 +714,41 @@ def create_feature(
         # Set up development branch (if it doesn't already exist)
         setup_develop_branch()
 
-        click.echo(
-            f"🌿 Created and switched to branch '{metadata.branch_name}'"
-        )
+        # Create and switch to the feature branch
+        try:
+            # Create new branch from develop
+            subprocess.run(
+                ["git", "checkout", "develop"],
+                check=True,
+                capture_output=True,
+            )
+            subprocess.run(
+                ["git", "pull", "origin", "develop"],
+                check=True,
+                capture_output=True,
+            )
+            subprocess.run(
+                ["git", "checkout", "-b", metadata.branch_name],
+                check=True,
+                capture_output=True,
+            )
+
+            # Push the branch to remote and set upstream
+            subprocess.run(
+                ["git", "push", "-u", "origin", metadata.branch_name],
+                check=True,
+                capture_output=True,
+            )
+
+            click.echo(
+                f"🌿 Created and switched to branch '{metadata.branch_name}'"
+            )
+        except subprocess.CalledProcessError as e:
+            click.echo(f"Error creating branch: {e.stderr}", err=True)
+            raise click.ClickException("Failed to create feature branch")
 
     except click.ClickException as e:
         click.echo(f"Error: {e}", err=True)
-
 
 @cli.command()
 @click.option(
