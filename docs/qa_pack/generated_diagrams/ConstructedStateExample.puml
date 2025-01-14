@@ -1,0 +1,96 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "Structure" << (C,#ccccff) building:StructureState >> #ebe134;text:000000
+class "StructureUnitOrSpace" << (C,#ccccff) ies:Element >> #ebe134;text:000000
+class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "BuildingState" << (C,#ccccff) building:StructureState >> #f5c720;text:000000
+class "StructureUnitOrSpaceState" << (C,#ccccff) ies:Element >> #f5c720;text:000000
+class "ConstructedState" << (C,#ccccff) ies:BoundingState >> #f5c720;text:000000
+class "StructureUnitState" << (C,#ccccff) building:StructureUnitOrSpaceState >> #f5c720;text:000000
+class "AddressableLocationState" << (C,#ccccff) ies:LocationState >> #f5c720;text:000000
+class "Building" << (C,#ccccff) building:Structure >> #ebe134;text:000000
+class "AddressableLocation" << (C,#ccccff) building:AddressableLocationState >> #ebe134;text:000000
+class "ConstructedInPeriod" << (C,#ccccff) ies:ArbitraryPeriod >> #FFA500;text:000000
+class "StructureUnit" << (C,#ccccff) building:StructureUnitState >> #ebe134;text:000000
+}
+package data {
+class "PROTO_da6be1e8" << (I,#ccccff) >> #000000;text:ffffff
+class "UPRN_10023713141" << (I,#ccccff) >> #000000;text:ffffff
+class "_6c60c62a" << (I,#ccccff) >> #000000;text:ffffff
+class "ST_ee9d13da" << (I,#ccccff) >> #000000;text:ffffff
+class "P_b12ea97e" << (I,#ccccff) >> #000000;text:ffffff
+class "LOC_1e9467" << (I,#ccccff) >> #000000;text:ffffff
+class "2006-12-31" << (I,#ccccff) >> #eeeeee;text:000000
+class "LOC_f48d60dd" << (I,#ccccff) >> #000000;text:ffffff
+class "769214a3" << (I,#ccccff) >> #000000;text:ffffff
+class "ST_6a894473" << (I,#ccccff) >> #000000;text:ffffff
+class "PCODE_PO30_1AE" << (I,#ccccff) >> #000000;text:ffffff
+class "2003-01-01" << (I,#ccccff) >> #eeeeee;text:000000
+note bottom of "P_b12ea97e": 'label:\n2003-2006'
+note bottom of "LOC_1e9467": 'label:\nA location within PO30 1AE'
+note bottom of "ST_ee9d13da": 'label:\nA State of the building in Woodbine Close where it completes\nconstruction at the given location.'
+note bottom of "LOC_f48d60dd": 'label:\nAn AddressableLocation corresponding to 53 Woodbine.'
+note bottom of "ST_6a894473": 'label:\nA ContructedState relating to completion of the unit known\nas 53 Woodbine'
+note bottom of "769214a3": 'label:\nA terrace of units in Woodbine Close'
+note bottom of "PROTO_da6be1e8": 'label:\nThe StructureUnit regarded as 53, Woodbine'
+}
+package ies {
+class "LocationState" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "ArbitraryPeriod" << (I,#ccccff) >> #FFA500;text:000000
+class "Asset" << (I,#ccccff) >> #ebe134;text:000000
+class "BoundingState" << (I,#ccccff) >> #f5c720;text:000000
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Element" << (I,#ccccff) >> #eeeeee;text:000000
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"LOC_f48d60dd" -[#red,dashed]up-> "AddressableLocation"
+"ConstructedInPeriod" -[#blue]up-|> "ArbitraryPeriod"
+"PROTO_da6be1e8" --> "LOC_1e9467" : "inLocation"
+"P_b12ea97e" --> "2006-12-31" : "endsIn"
+"Building" -[#blue]up-|> "Structure"
+"LOC_f48d60dd" --> "UPRN_10023713141" : "isIdentifiedBy"
+"ST_6a894473" --> "P_b12ea97e" : "inPeriod"
+"PROTO_da6be1e8" --> "UPRN_10023713141" : "isIdentifiedBy"
+"StructureUnitOrSpace" -[#blue]up-|> "Element"
+"AddressableLocation" -[#blue]up-|> "Location"
+"PROTO_da6be1e8" --> "PCODE_PO30_1AE" : "isIdentifiedBy"
+"769214a3" --> "LOC_1e9467" : "inLocation"
+"ST_6a894473" --> "LOC_1e9467" : "inLocation"
+"P_b12ea97e" --> "2003-01-01" : "startsIn"
+"StructureUnitOrSpace" -[#blue]up-|> "Entity"
+"Structure" -[#blue]up-|> "StructureState"
+"ST_6a894473" -[#red,dashed]up-> "ConstructedState"
+"ST_ee9d13da" --> "769214a3" : "isStateOf"
+"PROTO_da6be1e8" --> "LOC_f48d60dd" : "inLocation"
+"Building" -[#blue]up-|> "BuildingState"
+"ST_6a894473" --> "PROTO_da6be1e8" : "isStateOf"
+"PROTO_da6be1e8" --> "_6c60c62a" : "isIdentifiedBy"
+"PROTO_da6be1e8" -[#red,dashed]up-> "StructureUnit"
+"ST_ee9d13da" --> "P_b12ea97e" : "inPeriod"
+"P_b12ea97e" -[#red,dashed]up-> "ConstructedInPeriod"
+"PROTO_da6be1e8" --> "769214a3" : "isPartOf"
+"StructureUnitState" -[#blue]up-|> "StructureUnitOrSpaceState"
+"StructureState" -[#blue]up-|> "State"
+"LOC_1e9467" --> "PCODE_PO30_1AE" : "isIdentifiedBy"
+"StructureUnitOrSpaceState" -[#blue]up-|> "Element"
+"StructureUnit" -[#blue]up-|> "Asset"
+"StructureUnitOrSpaceState" -[#blue]up-|> "State"
+"AddressableLocation" -[#blue]up-|> "AddressableLocationState"
+"ST_6a894473" --> "ST_ee9d13da" : "isPartOf"
+"ST_ee9d13da" --> "LOC_1e9467" : "inLocation"
+"StructureUnit" -[#blue]up-|> "StructureUnitOrSpace"
+"769214a3" -[#red,dashed]up-> "Building"
+"StructureUnitState" -[#blue]up-|> "State"
+"AddressableLocationState" -[#blue]up-|> "LocationState"
+"Structure" -[#blue]up-|> "Entity"
+"ST_ee9d13da" -[#red,dashed]up-> "ConstructedState"
+"BuildingState" -[#blue]up-|> "StructureState"
+"LOC_1e9467" -[#red,dashed]up-> "Location"
+"ConstructedState" -[#blue]up-|> "BoundingState"
+"StructureUnit" -[#blue]up-|> "StructureUnitState"
+
+hide members
+@enduml

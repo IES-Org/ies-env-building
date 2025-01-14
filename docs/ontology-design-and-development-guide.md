@@ -3,7 +3,7 @@
 ## ToDo
 
 - [ ] Add DOCUMENT_ID and DOCUMENT_DRAFT_STATUS_ID to project secrets
-- [ ] Add ies-core as submodule to all domain ontologies; can it be done automatically? Or using a one-off workflow or just script (yes, use a just script to add the submodule)
+- [ ] Add ies-common as submodule to all domain ontologies; can it be done automatically? Or using a one-off workflow or just script (yes, use a just script to add the submodule)
 - [ ] Make issue-feature work in a domain ontology repo
 - [ ] Make issue-bug work in a domain ontology repo
 - [ ] Make issue-doc work in a domain ontology repo
