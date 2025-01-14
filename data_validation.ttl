@@ -1,0 +1,71 @@
+@prefix : <http://ies.data.gov.uk/data_validation/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a :RangeError ;
+    :actualRange "http://ies.data.gov.uk/ontology/ies4#NormalCalendarYear" ;
+    :expectedRange "http://ies.data.gov.uk/ontology/ies4#Characteristic" ;
+    :object <http://example.com/TypicalYear> ;
+    :predicate <http://ies.data.gov.uk/ontology/ies4#hasCharacteristic> ;
+    :reason "no subClass or powertype" ;
+    :subject <http://example.com/HeatingCost_b11> .
+
+[] a :DomainError ;
+    :actualDomain "http://ies.data.gov.uk/ontology/ies-building1#MoneyTransferEstimate" ;
+    :expectedDomain "http://ies.data.gov.uk/ontology/ies4#Assessment" ;
+    :object <http://example.com/LightingCost_1ee> ;
+    :predicate <http://ies.data.gov.uk/ontology/ies4#assessed> ;
+    :reason "no subClass or powertype" ;
+    :subject <http://example.com/GBP_ES_4a3> .
+
+[] a :RangeError ;
+    :actualRange "http://ies.data.gov.uk/ontology/ies4#NormalCalendarYear" ;
+    :expectedRange "http://ies.data.gov.uk/ontology/ies4#Characteristic" ;
+    :object <http://example.com/TypicalYear> ;
+    :predicate <http://ies.data.gov.uk/ontology/ies4#hasCharacteristic> ;
+    :reason "no subClass or powertype" ;
+    :subject <http://example.com/LightingCost_1ee> .
+
+[] a :DomainError ;
+    :actualDomain "http://ies.data.gov.uk/ontology/ies-building1#MoneyTransferEstimate" ;
+    :expectedDomain "http://ies.data.gov.uk/ontology/ies4#Assessment" ;
+    :object <http://example.com/WaterHeatingCost_fd9> ;
+    :predicate <http://ies.data.gov.uk/ontology/ies4#assessed> ;
+    :reason "no subClass or powertype" ;
+    :subject <http://example.com/GBP_ES_4a3> .
+
+[] a :RangeError ;
+    :actualRange "http://ies.data.gov.uk/ontology/ies-building1#ChemicalCompound" ;
+    :expectedRange "http://ies.data.gov.uk/ontology/ies4#Characteristic" ;
+    :object <http://ies.data.gov.uk/ontology/ies-building1#CO2> ;
+    :predicate <http://ies.data.gov.uk/ontology/ies4#hasCharacteristic> ;
+    :reason "no subClass or powertype" ;
+    :subject <ne5ee14b49ba64a0c810709b981047c19b4> .
+
+[] a :RangeError ;
+    :actualRange "http://ies.data.gov.uk/ontology/ies4#NormalCalendarYear" ;
+    :expectedRange "http://ies.data.gov.uk/ontology/ies4#Characteristic" ;
+    :object <http://example.com/TypicalYear> ;
+    :predicate <http://ies.data.gov.uk/ontology/ies4#hasCharacteristic> ;
+    :reason "no subClass or powertype" ;
+    :subject <http://example.com/WaterHeatingCost_fd9> .
+
+[] a :DomainError ;
+    :actualDomain "http://ies.data.gov.uk/ontology/ies-building1#MoneyTransferEstimate" ;
+    :expectedDomain "http://ies.data.gov.uk/ontology/ies4#AssessToBeTrue" ;
+    :object <HIGH> ;
+    :predicate <http://ies.data.gov.uk/ontology/ies4#hmlConfidence> ;
+    :reason "no subClass or powertype" ;
+    :subject <http://example.com/GBP_ES_4a3> .
+
+[] a :DataValidationReport ;
+    :conforms false ;
+    :numberOfErrors 8 .
+
+[] a :DomainError ;
+    :actualDomain "http://ies.data.gov.uk/ontology/ies-building1#MoneyTransferEstimate" ;
+    :expectedDomain "http://ies.data.gov.uk/ontology/ies4#Assessment" ;
+    :object <http://example.com/HeatingCost_b11> ;
+    :predicate <http://ies.data.gov.uk/ontology/ies4#assessed> ;
+    :reason "no subClass or powertype" ;
+    :subject <http://example.com/GBP_ES_4a3> .
+
