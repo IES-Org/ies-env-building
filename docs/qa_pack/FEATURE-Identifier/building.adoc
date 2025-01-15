@@ -14,9 +14,9 @@ Retrofit involves combining data from a number of data sources, which are elabor
 
 All the diagrams in this document follow the basic nomenclature that is standard in the IES community by way of colours and use of stereotypes.  When it comes to sample data we reject meaningful human readable URIs in favour of using and displaying the corresponding `rdfs:label` instead.
 
-include::./README_copy_from_tests.adoc[leveloffset=+1]
+include::../README_copy_from_tests.adoc[leveloffset=+1]
 
-include::./requirements_copy_from_requirements.adoc[leveloffset=+1]
+include::../requirements_copy_from_requirements.adoc[leveloffset=+1]
 
 == Sample Dataset
 
@@ -213,7 +213,7 @@ As seen in the requirements above, competency questions CQ3, CQ4 and CQ9 depend 
 
 The query below shows how this competency question is translated into a `sparql` query.  It has been added to the test suite and reported on in the section Test Results below:
 
-include::./examples/structures_at_a_postal_code.adoc[]
+include::../examples/structures_at_a_postal_code.adoc[]
 
 The query proceeds as follows: find all postal codes represented by the provided sequence of character; for each of those, find all `ies:Locations`; find all the structures at those locations.
 
@@ -223,13 +223,13 @@ An important point is the use of the construct `rdfs:subClassOf*`, this returns 
 
 The query below shows how this competency question is translated into a `sparql` query.  It has been added to the test suite and reported on in the section Test Results below:
 
-include::./examples/structures_at_a_postal_code_collection.adoc[]
+include::../examples/structures_at_a_postal_code_collection.adoc[]
 
 **Feature:Identity-CQ3:**
 
 The query below shows how this competency question is translated into a `sparql` query.  It has been added to the test suite and reported on in the section Test Results below:
 
-include::./examples/structures_at_a_uprn.adoc[]
+include::../examples/structures_at_a_uprn.adoc[]
 
 == Test Results
 
