@@ -1,25 +1,25 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "ResponsibleActorState" << (C,#ccccff) ies:ActorState >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) http://www.w3.org/2000/01/rdf-schema#:Resource >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) ies:Thing >> #eeeeee;text:000000
+class "State" << (C,#ccccff) ies:Element >> #f5c720;text:000000
+class "ActorState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+}
 package http {
 class "Resource" << (I,#ccccff) >> #eeeeee;text:000000
 }
-package ies-core {
-class "Element" << (C,#ccccff) ies-core:Thing >> #eeeeee;text:000000
-class "ResponsibleActorState" << (C,#ccccff) ies-core:ActorState >> #f5c720;text:000000
-class "ActorState" << (C,#ccccff) ies-core:State >> #f5c720;text:000000
-class "Thing" << (C,#ccccff) http://www.w3.org/2000/01/rdf-schema#:Resource >> #eeeeee;text:000000
-class "State" << (C,#ccccff) ies-core:Element >> #f5c720;text:000000
-}
 package ies-building {
-class "AccreditedEnergyAssessor" << (C,#ccccff) ies-core:ResponsibleActorState >> #f5c720;text:000000
+class "AccreditedEnergyAssessor" << (C,#ccccff) ies:ResponsibleActorState >> #f5c720;text:000000
 }
+"Element" -[#blue]up-|> "Thing"
+"ResponsibleActorState" -[#blue]up-|> "ActorState"
+"AccreditedEnergyAssessor" -[#blue]up-|> "ResponsibleActorState"
+"Thing" -[#blue]up-|> "Resource"
 "ActorState" -[#blue]up-|> "State"
 "State" -[#blue]up-|> "Element"
-"Thing" -[#blue]up-|> "Resource"
-"AccreditedEnergyAssessor" -[#blue]up-|> "ResponsibleActorState"
-"ResponsibleActorState" -[#blue]up-|> "ActorState"
-"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

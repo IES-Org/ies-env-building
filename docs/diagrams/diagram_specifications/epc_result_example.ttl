@@ -16,6 +16,16 @@
             ies:powertype ,
             sparx:guid .
 
+:detail_exclusions a :EdgeExclusionList ;
+    :consistsOf skos:note,
+            rdfs:comment ,
+            rdfs:seeAlso ,
+            ies:powertype ,
+            sparx:guid ,
+            ies:inLocation ,
+            ies:isIdentifiedBy,
+            ies:isPartOf .
+
 [] a :DiagramSpecification ;
     rdfs:label "Energy Performance Assessment Result Example" ;
     :diagramDirection "TB" ;
@@ -23,7 +33,7 @@
 
 :ies_container a :DiagramContainer ;
     :basedOnNamespace ies: ;
-    rdfs:label "ies-core" ;
+    rdfs:label "ies" ;
     :containerColour "#eeffff" .
 
 :building_container a :DiagramContainer ;
@@ -31,30 +41,36 @@
     rdfs:label "ies-building" ;
     :containerColour "#eeffff" .
 
-[] a :HierarchySpecification ;
-    :focusNode building:UKDomesticEPC ;
-    :direction "up" .
+# [] a :HierarchySpecification ;
+#     :focusNode building:UKDomesticEPC ;
+#     :direction "up" .
 
-[] a :NodeDetailSpecification ;
-    :focusNode ies:IndividualDocument ;
-    :excludes :common_exclusions .
+# [] a :NodeDetailSpecification ;
+#     :focusNode building:StructureUnitState ;
+#     :excludes :common_exclusions .
 
-[] a :NodeDetailSpecification ;
-    :focusNode building:StructureUnitState ;
-    :excludes :common_exclusions .
-
-[] a :NodeDetailSpecification ;
-    :focusNode building:UK_DOM_EPC_C ;
-    :excludes :common_exclusions .
+# [] a :NodeDetailSpecification ;
+#     :focusNode building:UK_DOM_EPC_C ;
+#     :excludes :common_exclusions .
 
 [] a :NodeDetailSpecification ;
     :focusNode ex:PROTO_ST_5a5 .
 
 [] a :NodeDetailSpecification ;
-    :focusNode ex:PROTO_da6be1e8 .
+    :focusNode ex:PROTO_da6be1e8 ;
+    :excludes :detail_exclusions .
 
 [] a :NodeDetailSpecification ;
     :focusNode ex:EPC_6dcca6c8 .
 
+# [] a :NodeDetailSpecification ;
+#     :focusNode ex:769214a3 .
+
 [] a :NodeDetailSpecification ;
-    :focusNode ex:769214a3 .
+    :focusNode ex:EV_4d3a20ce .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:EPC_2fca1963 .
+
+[] a :NodeDetailSpecification  ;
+    :focusNode ex:AR_604 .

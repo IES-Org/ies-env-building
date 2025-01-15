@@ -22,16 +22,23 @@ In the UK the energy performance certificate is awarded in a number of grades A-
 
 image:generated_diagrams/EnergyPerformanceAssessmentResult.png[Energy Performance Assessment Result]
 
-Notice that because `building:UK_DOM_EPC_A` is ultimately an instance of `ies:ClassOfIndividualDocument` it is also an `rdfs:subClassOf` `ies:IndividualDocument`.  We follow the same pattern for all the other certificate categories A-G, as shown below.  Note, the diagram has been intentionally rotated to make the definitions easier to read.
+We follow the same pattern for all the other certificate categories A-G, as shown below.  Note, the diagram has been intentionally rotated to make the definitions easier to read.
 
 image:generated_diagrams/AllUKDomesticEPC.png[All UK Domestic EPC Categories]
 
 We will now join up the various pieces to show in data our sample 53 Woodbine Close, which had a UK Domestic EPC of class C.
 
-    ies:documentedBy ex:EPC_6dcca6c8 .
-The diagram below shows a state of 53 Woodbine Close, that existed at the time of the lodgement of the energy performance certificate by the accredited energy performance assessor.  It indicates that the state of 53 Woodbine was `ies:documentedBy` an instance `ex:EPC_6dcca6c8` of `building:UK_DOM_EPC_C`.
+In the diagram below, we set out statements relating to the `building:EPCAssessment` event.
+
+image:generated_diagrams/EnergyPerformanceAssessmentResultExampleAssessment.png[EnergyPerformance Assessment Result Example Assessment Setup]
+
+It describes that 53 Woodbine is within a building located with postal code PO30 1AE and assessment which which took place to assess the state of 53 Woodbine.
+
+We now turn our attention to the basic details of the EPC Assessment. The diagram below shows a state of 53 Woodbine Close, that existed at the time of the lodgement of the energy performance certificate by the accredited energy performance assessor.
 
 image:generated_diagrams/EnergyPerformanceAssessmentResultExample.png[Energy Performance Certificate C].
+
+We separate the `building:EnergyPerformanceAssessmentResult` from the `building:EnergyPerformanceCertificate`.  In this example, both are tied to the same date.  The rationale for the split is that we anticipate energy performance assessments that do not result in a certificate.
 
 Notice that the certificate is `ies:inLocation` `ex:EnglandAndWales`.  This recognizes that the register holding the electronic record of this certificate is for England and Wales; Scotland and Northern Ireland have their own separate registers.  The nuances of electronic documents are beyond the scope of this extension.
 

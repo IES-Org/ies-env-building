@@ -2,39 +2,35 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies-building {
-class "EnergyPerformanceAssessmentResult" << (C,#ccccff) ies-core:WorkOfDocumentation >> #34a5eb;text:000000
-class "UKDomesticEPC" << (C,#ccccff) ies-building:UK_EPC >> #34a5eb;text:000000
-class "UK_DOM_EPC_A" << (I,#ccccff) ies-core:IndividualDocument >> #ebe134;text:000000
-class "EnergyPerformanceCertificate" << (C,#ccccff) ies-building:EnergyPerformanceAssessmentResult >> #34a5eb;text:000000
-class "UK_EPC" << (C,#ccccff) ies-building:EnergyPerformanceCertificate >> #34a5eb;text:000000
+class "UKDomesticEPC" << (C,#ccccff) ies-building:UK_EPC >> #ebe134;text:000000
+class "UK_EPC" << (C,#ccccff) ies-building:EnergyPerformanceCertificate >> #ebe134;text:000000
+class "EnergyPerformanceCertificate" << (C,#ccccff) ies:IndividualDocument >> #ebe134;text:000000
+class "UK_DOM_EPC_A" << (C,#ccccff) ies-building:UKDomesticEPC >> #ebe134;text:000000
 }
-package ies-core {
-class "Asset" << (C,#ccccff) ies-core:Entity >> #ebe134;text:000000
-class "WorkOfDocumentation" << (C,#ccccff) ies-core:ClassOfIndividualDocument >> #34a5eb;text:000000
-class "Representation" << (C,#ccccff) ies-core:ClassOfEntity >> #34a5eb;text:000000
+package ies {
+class "Element" << (C,#ccccff) ies:Thing >> #eeeeee;text:000000
+class "IndividualDocument" << (C,#ccccff) ies:Asset >> #ebe134;text:000000
+class "State" << (C,#ccccff) ies:Element >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) ies:Element >> #ebe134;text:000000
 class "Thing" << (C,#ccccff) http://www.w3.org/2000/01/rdf-schema#:Resource >> #eeeeee;text:000000
-class "ClassOfIndividualDocument" << (C,#ccccff) ies-core:Representation >> #34a5eb;text:000000
-class "ClassOfEntity" << (C,#ccccff) ies-core:ClassOfElement >> #34a5eb;text:000000
-class "ClassOfElement" << (C,#ccccff) http://www.w3.org/2000/01/rdf-schema#:Class >> #34a5eb;text:000000
-class "IndividualDocument" << (C,#ccccff) ies-core:Asset >> #ebe134;text:000000
+class "AssetState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "Asset" << (C,#ccccff) ies:AssetState >> #ebe134;text:000000
 }
 package http {
 class "Resource" << (I,#ccccff) >> #eeeeee;text:000000
 }
-"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
 "Thing" -[#blue]up-|> "Resource"
-"ClassOfElement" -[#blue]up-|> "Thing"
-"IndividualDocument" -[#blue]up-|> "Asset"
-"UKDomesticEPC" -[#blue]up-|> "UK_EPC"
-"EnergyPerformanceCertificate" -[#blue]up-|> "EnergyPerformanceAssessmentResult"
-"ClassOfIndividualDocument" -[#blue]up-|> "Representation"
-"WorkOfDocumentation" -[#blue]up-|> "ClassOfIndividualDocument"
-"IndividualDocument" -[#red,thickness=2]up-> "ClassOfIndividualDocument"
-"EnergyPerformanceAssessmentResult" -[#blue]up-|> "WorkOfDocumentation"
+"Element" -[#blue]up-|> "Thing"
+"Asset" -[#blue]up-|> "AssetState"
+"Asset" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"EnergyPerformanceCertificate" -[#blue]up-|> "IndividualDocument"
 "UK_EPC" -[#blue]up-|> "EnergyPerformanceCertificate"
-"UK_DOM_EPC_A" -[#red,dashed]up-> "UKDomesticEPC"
-"Representation" -[#blue]up-|> "ClassOfEntity"
-"UK_DOM_EPC_A" -[#blue]up-|> "IndividualDocument"
+"IndividualDocument" -[#blue]up-|> "Asset"
+"UK_DOM_EPC_A" -[#blue]up-|> "UKDomesticEPC"
+"UKDomesticEPC" -[#blue]up-|> "UK_EPC"
+"Entity" -[#blue]up-|> "Element"
+"AssetState" -[#blue]up-|> "State"
 
 hide members
 @enduml

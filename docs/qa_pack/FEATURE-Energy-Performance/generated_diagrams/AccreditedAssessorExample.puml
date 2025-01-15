@@ -1,49 +1,49 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-core {
-class "ResponsibleActor" << (C,#ccccff) ies-core:Actor >> #ebe134;text:000000
-class "ResponsibleActorState" << (C,#ccccff) ies-core:ActorState >> #f5c720;text:000000
+package ies {
+class "Entity" << (C,#ccccff) ies:Element >> #ebe134;text:000000
+class "State" << (C,#ccccff) ies:Element >> #f5c720;text:000000
+class "Actor" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+class "ResponsibleActorState" << (C,#ccccff) ies:ActorState >> #f5c720;text:000000
+class "Element" << (C,#ccccff) ies:Thing >> #eeeeee;text:000000
+class "OrganisationState" << (C,#ccccff) ies:ResponsibleActorState >> #f5c720;text:000000
+class "Organisation" << (C,#ccccff) ies:OrganisationState >> #ebe134;text:000000
+class "ActorState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "CommercialOrganisation" << (C,#ccccff) ies:Organisation >> #ebe134;text:000000
+class "ResponsibleActor" << (C,#ccccff) ies:ResponsibleActorState >> #ebe134;text:000000
 class "Thing" << (C,#ccccff) http://www.w3.org/2000/01/rdf-schema#:Resource >> #eeeeee;text:000000
-class "Organisation" << (C,#ccccff) ies-core:OrganisationState >> #ebe134;text:000000
-class "Element" << (C,#ccccff) ies-core:Thing >> #eeeeee;text:000000
-class "State" << (C,#ccccff) ies-core:Element >> #f5c720;text:000000
-class "ActorState" << (C,#ccccff) ies-core:State >> #f5c720;text:000000
-class "OrganisationState" << (C,#ccccff) ies-core:ResponsibleActorState >> #f5c720;text:000000
-class "Entity" << (C,#ccccff) ies-core:Element >> #ebe134;text:000000
-class "Actor" << (C,#ccccff) ies-core:Entity >> #ebe134;text:000000
-class "CommercialOrganisation" << (C,#ccccff) ies-core:Organisation >> #ebe134;text:000000
-}
-package data {
-class "EPC_Acme" << (I,#ccccff) >> #000000;text:ffffff
-class "EPC_Acme_as_EnergyAssessor" << (I,#ccccff) >> #000000;text:ffffff
-note bottom of "EPC_Acme_as_EnergyAssessor": "label:\nAcme's certification as an accredited energy assessor."
-note bottom of "EPC_Acme": 'label:\nAcme Ltd - An illustrative commercial firm'
 }
 package ies-building {
-class "AccreditedEnergyAssessor" << (C,#ccccff) ies-core:ResponsibleActorState >> #f5c720;text:000000
+class "AccreditedEnergyAssessor" << (C,#ccccff) ies:ResponsibleActorState >> #f5c720;text:000000
+}
+package data {
+class "EPC_Acme_as_EnergyAssessor" << (I,#ccccff) >> #000000;text:ffffff
+class "EPC_Acme" << (I,#ccccff) >> #000000;text:ffffff
+note bottom of "EPC_Acme_as_EnergyAssessor": "label:\nAcme's certification as an accredited energy assessor."
+note bottom of "EPC_Acme": 'label:\nAcme Ltd - An illustrative commercial firm'
 }
 package http {
 class "Resource" << (I,#ccccff) >> #eeeeee;text:000000
 }
-"Actor" -[#blue]up-|> "ActorState"
-"Organisation" -[#blue]up-|> "OrganisationState"
-"ActorState" -[#blue]up-|> "State"
-"ResponsibleActorState" -[#blue]up-|> "ActorState"
-"EPC_Acme_as_EnergyAssessor" -[#red,dashed]up-> "AccreditedEnergyAssessor"
+"ResponsibleActor" -[#blue]up-|> "Actor"
+"Organisation" -[#blue]up-|> "ResponsibleActor"
+"EPC_Acme_as_EnergyAssessor" --> "EPC_Acme" : "isStateOf"
+"ResponsibleActor" -[#blue]up-|> "ResponsibleActorState"
 "OrganisationState" -[#blue]up-|> "ResponsibleActorState"
 "Element" -[#blue]up-|> "Thing"
+"Organisation" -[#blue]up-|> "OrganisationState"
 "AccreditedEnergyAssessor" -[#blue]up-|> "ResponsibleActorState"
-"EPC_Acme" -[#red,dashed]up-> "CommercialOrganisation"
-"Thing" -[#blue]up-|> "Resource"
-"ResponsibleActor" -[#blue]up-|> "Actor"
-"Entity" -[#blue]up-|> "Element"
-"CommercialOrganisation" -[#blue]up-|> "Organisation"
-"State" -[#blue]up-|> "Element"
-"ResponsibleActor" -[#blue]up-|> "ResponsibleActorState"
-"Organisation" -[#blue]up-|> "ResponsibleActor"
+"ActorState" -[#blue]up-|> "State"
 "Actor" -[#blue]up-|> "Entity"
-"EPC_Acme_as_EnergyAssessor" --> "EPC_Acme" : "isStateOf"
+"Entity" -[#blue]up-|> "Element"
+"EPC_Acme" -[#red,dashed]up-> "CommercialOrganisation"
+"EPC_Acme_as_EnergyAssessor" -[#red,dashed]up-> "AccreditedEnergyAssessor"
+"State" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"ResponsibleActorState" -[#blue]up-|> "ActorState"
+"CommercialOrganisation" -[#blue]up-|> "Organisation"
+"Actor" -[#blue]up-|> "ActorState"
 
 hide members
 @enduml

@@ -21,7 +21,7 @@
 
 :ies_container a :DiagramContainer ;
     :basedOnNamespace ies: ;
-    rdfs:label "ies-core" ;
+    rdfs:label "ies" ;
     :containerColour "#eeffff" .
 
 :building_container a :DiagramContainer ;
@@ -30,12 +30,8 @@
     :containerColour "#eeffff" .
 
 [] a :HierarchySpecification ;
-    :focusNode building:UKDomesticEPC ;
+    :focusNode building:UK_DOM_EPC_A ;
     :direction "up" .
-
-[] a :NodeDetailSpecification ;
-    :focusNode ies:IndividualDocument ;
-    :excludes :common_exclusions .
 
 [] a :NodeDetailSpecification ;
     :focusNode building:UK_DOM_EPC_A ;

@@ -41,7 +41,7 @@ ex:EPCAssertions_e5a a building:EPCAssertions ;
     rdfs:label "A possible world that describes all the facts asserted on the EPC" .
 
 ex:EPC_2fca1963 a ies:Created ;
-    rdfs:label "The bounding state that creates the EPC" ;
+    rdfs:label "Creation of the EPC" ;
     ies:inPeriod iso8601:2015-02-03 ;
     ies:isParticipantIn ex:EV_4d3a20ce ;  # consider building:isResultOf
     ies:isStateOf ex:EPC_6dcca6c8 ;
@@ -115,11 +115,11 @@ ex:ST_8f5545ae a ies:AssessToBeTrue ;
                     ies:representationValue 74 ] ] ;
     ies:isPartOf ex:PROTO_ST_5a5 .
 
-ex:ST_9f77b1c1 a ies:EventParticipant,
-        building:StructureState ;
-    rdfs:label "The state of the structure as Participant in Assessment" ;
-    ies:isParticipantIn ex:EV_4d3a20ce ;
-    ies:isStateOf ex:PROTO_da6be1e8 .
+# ex:ST_9f77b1c1 a ies:EventParticipant,
+#         building:StructureState ;
+#     rdfs:label "The state of the structure as Participant in Assessment" ;
+#     ies:isParticipantIn ex:EV_4d3a20ce ;
+#     ies:isStateOf ex:PROTO_da6be1e8 .
 
 ex:ST_9f9e6b33 a ies:Assessor ;
     rdfs:label "The state of Acme when it performs the EPC assessment." ;
@@ -280,8 +280,8 @@ ex:PROTO_da6be1e8 a building:StructureUnit ;
         ex:_6c60c62a ;
     ies:isPartOf ex:769214a3 .
 
-# ex:PROTO_ST_5a5 a building:StructureUnitState ;
-#     rdfs:label "The State of the structure at the time of EPC assesment" ;
-#     ies:documentedBy ex:EPC_6dcca6c8 ;
-#     ies:isStateOf ex:PROTO_da6be1e8 .
+ex:PROTO_ST_5a5 a building:StructureUnitState ;
+    rdfs:label "The State of the structure at the time of EPC assesment" ;
+    # ies:documentedBy ex:EPC_6dcca6c8 ;
+    ies:isStateOf ex:PROTO_da6be1e8 .
 
