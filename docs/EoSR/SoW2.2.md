@@ -1,6 +1,6 @@
-# End of Sprint Review 2.1
+# End of Sprint Review 2.2
 
-## ies-building
+## ies-building as-at 2025-01-16
 
 ---
 
@@ -27,7 +27,7 @@
 
 # Objective
 
-Publish v1.0.0 of the `ies-building` domain ontology under the IES governance and publication mechanisms
+Publish v1.0.0 of the `ies-building` domain ontology under the new IES governance and publication mechanisms
 
 We envisage three packets of work arranged in 'features':
 
