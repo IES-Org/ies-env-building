@@ -16,7 +16,23 @@ check-tools:
     # Check gh CLI
     if ! command -v gh &> /dev/null; then
         echo "❌ GitHub CLI (gh) is not installed"
-        echo "Please install it from: https://cli.github.com/"
+
+        # Get platform-specific instructions
+        if [[ "$OSTYPE" == "darwin"* ]]; then
+            echo "To install on macOS:"
+            echo "  brew install gh"
+        elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
+            echo "To install on Linux:"
+            echo "  curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg"
+            echo "  echo \"deb [signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main\" | sudo tee /etc/apt/sources.list.d/github-cli.list"
+            echo "  sudo apt update"
+            echo "  sudo apt install gh"
+        elif [[ "$OSTYPE" == "msys"* ]]; then
+            echo "To install on Windows:"
+            echo "  winget install GitHub.cli"
+            echo "  # or"
+            echo "  choco install gh"
+        fi
         exit 1
     else
         echo "✓ GitHub CLI is installed"
@@ -37,33 +53,14 @@ setup-repo: check-tools
     echo "🔧 Setting up repository..."
 
     # Setup submodules
-    if [[ "$(basename $(git rev-parse --show-toplevel))" != "ies-common" ]]; then
+    repo_name=$(basename $(git rev-parse --show-toplevel))
+    if [[ "$repo_name" != "ies-common" && "$repo_name" != "ies-ontology-template" ]]; then
         echo "🔗 Setting up submodules..."
         git submodule add https://github.com/IES-Org/ies-common.git common || true
         git submodule update --init --recursive
     else
-        echo "ℹ️ Skipping submodule setup in ies-common repository"
+        echo "ℹ️ Skipping submodule setup in $repo_name repository"
     fi
-
-    # Setup branches
-    echo "🌱 Setting up branches..."
-    DEFAULT_BRANCH=$(gh repo view --json defaultBranchRef --jq .defaultBranchRef.name)
-
-    # Create develop branch if it doesn't exist
-    if ! git rev-parse --verify develop &> /dev/null; then
-        git checkout -b develop origin/${DEFAULT_BRANCH} || git checkout -b develop
-        git push -u origin develop
-    fi
-
-    # Create rc branch if it doesn't exist
-    if ! git rev-parse --verify rc &> /dev/null; then
-        git checkout ${DEFAULT_BRANCH}
-        git checkout -b rc
-        git push -u origin rc
-    fi
-
-    # Return to develop branch
-    git checkout develop
 
     # Setup labels
     echo "🏷️ Setting up labels..."
@@ -71,10 +68,24 @@ setup-repo: check-tools
 
     echo "✨ Repository setup completed"
 
-# Create a new feature request
-feature *args:
+# Validate branch name safety
+validate-branch-name branch_name:
     #!/usr/bin/env bash
-    echo "📝 Creating new feature request..."
+    pattern="^(develop|bugfix|hotfix)/[a-zA-Z0-9][-a-zA-Z0-9]*-[0-9]+$"
+    if ! [[ "$branch_name" =~ $pattern ]]; then
+        echo "❌ Invalid branch name: $branch_name"
+        echo "Branch names must:"
+        echo "- Start with develop/, bugfix/, or hotfix/"
+        echo "- Contain only letters, numbers, and hyphens"
+        echo "- Not start with a hyphen after the prefix"
+        echo "- End with an issue number"
+        exit 1
+    fi
+
+# Create a new issue and associated branches
+issue:
+    #!/usr/bin/env bash
+    echo "📝 Creating new issue request..."
 
     # Check for clean working directory
     if [[ -n $(git status --porcelain) ]]; then
@@ -84,18 +95,93 @@ feature *args:
         fi
     fi
 
-    # Prompt for feature details
-    read -p "Feature title: " title
-    read -p "Feature description: " description
+    # Prompt for issue details
+    PS3="Select type: "
+    select type in "develop" "bugfix" "hotfix"; do
+        if [[ -n "$type" ]]; then break; fi
+    done
+
+    read -p "Title: " title
+    read -p "Description: " description
     read -p "Acceptance criteria: " acceptance
-    read -p "Priority (low/medium/high): " priority
-    read -p "Size (xs/s/m/l/xl): " size
+
+    if [[ "$type" != "hotfix" ]]; then
+        read -p "Review branch suffix (leave empty to use title): " review
+    fi
+
+    PS3="Select priority: "
+    select priority in "low" "medium" "high"; do
+        if [[ -n "$priority" ]]; then break; fi
+    done
+
+    PS3="Select size: "
+    select size in "xs" "s" "m" "l" "xl"; do
+        if [[ -n "$size" ]]; then break; fi
+    done
+
+    # Generate branch-safe title
+    safe_title=$(echo "$title" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-zA-Z0-9]/-/g')
+
+    # Validate that title will create valid branch names
+    test_branch="$type/$safe_title-123"
+    just validate-branch-name "$test_branch"
+
+    # Set up required branches if not hotfix
+    if [[ "$type" != "hotfix" ]]; then
+        echo "🌱 Creating required branches..."
+        git fetch origin main
+
+        # Use review suffix if provided, otherwise use safe title
+        branch_suffix="${review:-$safe_title}"
+
+        qa_branch="qa-ready/$branch_suffix"
+        rc_branch="rc-ready/$branch_suffix"
+
+        # Create qa-ready branch if it doesn't exist
+        if ! git ls-remote --heads origin "$qa_branch" | grep -q "$qa_branch"; then
+            git checkout -b "$qa_branch" origin/main
+            git push -u origin "$qa_branch"
+            echo "✨ Created $qa_branch"
+        else
+            echo "ℹ️ Branch $qa_branch already exists"
+        fi
+
+        # Create rc-ready branch if it doesn't exist
+        if ! git ls-remote --heads origin "$rc_branch" | grep -q "$rc_branch"; then
+            git checkout -b "$rc_branch" origin/main
+            git push -u origin "$rc_branch"
+            echo "✨ Created $rc_branch"
+        else
+            echo "ℹ️ Branch $rc_branch already exists"
+        fi
+    fi
 
     # Create issue with labels
+    type_prefix="[Development]"
+    type_label="enhancement"
+    if [[ "$type" == "bugfix" ]]; then
+        type_prefix="[Bugfix]"
+        type_label="bug"
+    elif [[ "$type" == "hotfix" ]]; then
+        type_prefix="[Hotfix]"
+        type_label="hotfix"
+    fi
+
+    # Prepare implementation text based on type
+    if [[ "$type" == "hotfix" ]]; then
+        impl_text="🔄 Implementation branch will be created and linked to the issue.\n🔄 PRs should target \`main\` branch."
+    else
+        review_branch="${review:-$safe_title}"
+        impl_text="🔄 Implementation branch will be created and linked to the issue.\n🔄 PRs should target \`qa-ready/$review_branch\` branch."
+    fi
+
     issue_data=$(gh issue create \
-        --title "[FEATURE] $title" \
-        --body "## Problem Statement
+        --title "$type_prefix $title" \
+        --body "## Description
 $description
+
+## Type
+$type
 
 ## Acceptance Criteria
 $acceptance
@@ -106,39 +192,81 @@ ${priority^^}
 ## Size
 ${size^^}
 
-## Development
-🔄 Development branch will be created after issue creation." \
-        --label "enhancement" \
+## Implementation
+$impl_text" \
+        --label "$type_label" \
         --label "priority:$priority" \
         --label "size:$size" \
         --json number,url)
 
-    # Extract issue number and create branch
+    # Extract issue number
     issue_number=$(echo $issue_data | jq -r .number)
-    branch_name="feature/issue-$issue_number-$(echo $title | tr '[:upper:]' '[:lower:]' | tr ' ' '-' | tr -cd '[:alnum:]-')"
 
-    # Create and switch to feature branch
-    git checkout develop
-    git checkout -b "$branch_name"
-    git push -u origin "$branch_name"
+    # Use gh issue develop to create and link implementation branch
+    if [[ "$type" == "hotfix" ]]; then
+        base_branch="main"
+    else
+        base_branch="$qa_branch"
+    fi
 
-    echo "✨ Feature created: Issue #$issue_number"
-    echo "🌿 Branch created: $branch_name"
+    impl_branch="$type/$safe_title-$issue_number"
+    gh issue develop "$issue_number" --base "$base_branch" --name "$impl_branch" --checkout
+
+    # Create implementation file
+    impl_file="$type-implementation-$issue_number.md"
+    echo "# ${type^} Implementation for Issue #$issue_number" > "$impl_file"
+    echo "" >> "$impl_file"
+    echo "Implements #$issue_number" >> "$impl_file"
+    echo "" >> "$impl_file"
+    echo "## Overview" >> "$impl_file"
+    echo "This branch implements the $([[ "$type" == "develop" ]] && echo "feature request" || echo "$type") from issue #$issue_number." >> "$impl_file"
+    echo "" >> "$impl_file"
+    echo "## Implementation Status" >> "$impl_file"
+    echo "🚧 In Progress" >> "$impl_file"
+
+    git add "$impl_file"
+    git commit -m "$([[ "$type" == "develop" ]] && echo "feat" || echo "fix"): initial commit for #$issue_number"
+    git push origin "$impl_branch"
+
+    echo "✨ Issue created: #$issue_number"
+    if [[ "$type" != "hotfix" ]]; then
+        echo "🌿 Created branches:"
+        echo "   - $qa_branch"
+        echo "   - $rc_branch"
+        echo "   - $impl_branch (current)"
+    else
+        echo "🌿 Created implementation branch: $impl_branch (current)"
+    fi
 
 # Create a pull request
-create-pr base="develop" draft="false":
+create-pr base="" draft="false":
     #!/usr/bin/env bash
     echo "📝 Creating pull request..."
 
     # Get current branch
     current_branch=$(git rev-parse --abbrev-ref HEAD)
 
-    # Extract issue number from branch name
-    if [[ ! "$current_branch" =~ ^(feature|bugfix|docs)/issue-([0-9]+) ]]; then
+    # Extract branch type and issue number
+    if [[ ! "$current_branch" =~ ^(develop|bugfix|hotfix)/([^-]+)-([0-9]+)$ ]]; then
         echo "❌ Current branch doesn't follow the naming convention"
         exit 1
     fi
-    issue_number="${BASH_REMATCH[2]}"
+
+    branch_type="${BASH_REMATCH[1]}"
+    issue_number="${BASH_REMATCH[3]}"
+
+    # Determine target branch based on type
+    if [[ -z "$base" ]]; then
+        if [[ "$branch_type" == "hotfix" ]]; then
+            base="main"
+        else
+            read -p "Target qa-ready/* branch: " base
+            if [[ ! "$base" =~ ^qa-ready/ ]]; then
+                echo "❌ Invalid target branch. ${branch_type}/* branches must target a qa-ready/* branch"
+                exit 1
+            fi
+        fi
+    fi
 
     # Get issue details
     issue_title=$(gh issue view $issue_number --json title --jq .title)
@@ -149,10 +277,20 @@ create-pr base="develop" draft="false":
         draft_flag="--draft"
     fi
 
+    # Add appropriate labels
+    type_label="enhancement"
+    if [[ "$branch_type" == "bugfix" ]]; then
+        type_label="bug"
+    elif [[ "$branch_type" == "hotfix" ]]; then
+        type_label="hotfix"
+    fi
+
     gh pr create \
         --base "$base" \
         --title "$issue_title" \
         --body "Closes #$issue_number" \
+        --label "$type_label" \
+        --label "ready-for-review" \
         $draft_flag
 
 # Sync current branch with remote
@@ -185,6 +323,23 @@ sync branch="" force="false":
         fi
     fi
 
+    # Check for unpushed commits
+    if [[ -n $(git log @{u}..HEAD) ]]; then
+        if [[ "$force" == "true" ]]; then
+            echo "⚠️ Resetting to remote branch..."
+            git reset --hard "origin/$branch"
+        else
+            echo "❌ You have unpushed commits. Push them or use --force to proceed"
+            exit 1
+        fi
+    fi
+
+    # Check for unmerged changes
+    if [[ -n $(git diff --name-only --diff-filter=U) ]]; then
+        echo "❌ You have unmerged changes. Resolve conflicts first"
+        exit 1
+    fi
+
     # Sync branch
     git checkout -B "$branch" "origin/$branch"
 
@@ -197,19 +352,16 @@ sync branch="" force="false":
     echo "✨ Branch synchronized successfully"
 
 # Validate ontology files
-# ToDo Implement the workflow file for ontology validation, `ontology-validation.yml`
 validate:
     @echo "Validating ontology files..."
     gh workflow run ontology-validation.yml
 
 # Run all tests
-# ToDo - write the workflow file for tests, `tests.yml`
 test: validate
     @echo "Running tests..."
     gh workflow run tests.yml
 
 # Build documentation
-# ToDo - write the workflow file for documentation, `doc-build.yml`
 docs:
     @echo "Building documentation..."
     gh workflow run doc-build.yml

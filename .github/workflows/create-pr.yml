@@ -1,0 +1,168 @@
+# .github/workflows/create-pr.yml
+
+# Note: This workflow requires the Organization-level secret 'IES_ONTOLOGIES_PAT'
+# with the following permissions:
+# - read/write 'repo' for branch creation
+# - read/write 'project' for adding issues to projects
+
+name: Create Pull Request
+
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: 'Target branch (leave empty to auto-detect)'
+        required: false
+        type: string
+        default: ''
+      draft:
+        description: 'Create as draft PR'
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  create_pr:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate current branch
+        id: validate_branch
+        run: |
+          # Get current branch name
+          CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
+          
+          # Extract branch type, title and issue number
+          if ! [[ "$CURRENT_BRANCH" =~ ^(develop|bugfix|hotfix)/([^-]+)-([0-9]+)$ ]]; then
+            echo "Error: Current branch '$CURRENT_BRANCH' doesn't follow the naming convention"
+            echo "Expected format: develop/title-number, bugfix/title-number, or hotfix/title-number"
+            exit 1
+          fi
+          
+          BRANCH_TYPE="${BASH_REMATCH[1]}"
+          BRANCH_TITLE="${BASH_REMATCH[2]}"
+          ISSUE_NUMBER="${BASH_REMATCH[3]}"
+          
+          echo "branch_type=$BRANCH_TYPE" >> $GITHUB_OUTPUT
+          echo "branch_title=$BRANCH_TITLE" >> $GITHUB_OUTPUT
+          echo "issue_number=$ISSUE_NUMBER" >> $GITHUB_OUTPUT
+          echo "current_branch=$CURRENT_BRANCH" >> $GITHUB_OUTPUT
+
+      - name: Determine target branch
+        id: get_target
+        run: |
+          BRANCH_TYPE="${{ steps.validate_branch.outputs.branch_type }}"
+          BRANCH_TITLE="${{ steps.validate_branch.outputs.branch_title }}"
+          
+          # Use provided base or determine automatically
+          if [[ -n "${{ inputs.base }}" ]]; then
+            TARGET_BRANCH="${{ inputs.base }}"
+          else
+            if [[ "$BRANCH_TYPE" == "hotfix" ]]; then
+              TARGET_BRANCH="main"
+            else
+              TARGET_BRANCH="qa-ready/$BRANCH_TITLE"
+            fi
+          fi
+          
+          # Validate target branch exists
+          if ! git show-ref --verify --quiet "refs/remotes/origin/$TARGET_BRANCH"; then
+            echo "Error: Target branch '$TARGET_BRANCH' does not exist"
+            exit 1
+          fi
+          
+          echo "target_branch=$TARGET_BRANCH" >> $GITHUB_OUTPUT
+
+      - name: Check for commits
+        id: check_commits
+        run: |
+          # Check if there are any commits between target and current
+          COMMIT_COUNT=$(git rev-list --count "origin/${{ steps.get_target.outputs.target_branch }}..${{ steps.validate_branch.outputs.current_branch }}")
+          
+          if [ "$COMMIT_COUNT" -eq 0 ]; then
+            echo "Creating initial WIP commit..."
+            
+            # Create empty WIP commit
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit --allow-empty -m "wip: start PR for #${{ steps.validate_branch.outputs.issue_number }}"
+            git push
+          fi
+
+      - name: Create pull request
+        id: create_pr
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const branchType = '${{ steps.validate_branch.outputs.branch_type }}';
+            const issueNumber = '${{ steps.validate_branch.outputs.issue_number }}';
+            const isDraft = ${{ inputs.draft }};
+            
+            try {
+              // Get issue details
+              const issue = await github.rest.issues.get({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: parseInt(issueNumber)
+              });
+              
+              // Determine labels
+              const typeLabel = branchType === 'develop' ? 'enhancement' : branchType === 'bugfix' ? 'bug' : 'hotfix';
+              const statusLabel = isDraft ? 'wip' : 'ready-for-review';
+              
+              // Create PR
+              const pr = await github.rest.pulls.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title: issue.data.title,
+                body: `Closes #${issueNumber}`,
+                head: '${{ steps.validate_branch.outputs.current_branch }}',
+                base: '${{ steps.get_target.outputs.target_branch }}',
+                draft: isDraft
+              });
+              
+              // Add labels
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: pr.data.number,
+                labels: [typeLabel, statusLabel]
+              });
+              
+              // If draft, remove any auto-added review labels
+              if (isDraft) {
+                try {
+                  await github.rest.issues.removeLabel({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    issue_number: pr.data.number,
+                    name: 'needs-review'
+                  });
+                } catch (error) {
+                  // Ignore error if label doesn't exist
+                }
+              }
+              
+              console.log(`Created PR #${pr.data.number}: ${pr.data.html_url}`);
+              return { prNumber: pr.data.number, prUrl: pr.data.html_url };
+              
+            } catch (error) {
+              console.error('Error creating pull request:', error);
+              core.setFailed(error.message);
+            }
+
+      - name: Show results
+        if: success()
+        run: |
+          echo "✨ Pull request created: ${{ fromJson(steps.create_pr.outputs.result).prUrl }}"
