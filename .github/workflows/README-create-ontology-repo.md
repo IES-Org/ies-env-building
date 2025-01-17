@@ -1,12 +1,10 @@
-# .github/workflows/README-create-ontology-repo.md
-
-# Create Repository from Template Workflow
+# Create a New Repository from Template
 
 ⚠️ **WARNING**: This workflow should only be executed from the `ies-ontology-template` repository. Do not attempt to run it from ontology repositories that were created using this workflow, as it may lead to unexpected results.
 
 ## Overview
 
-This GitHub Actions workflow automates the process of creating new ontology repositories from the `ies-ontology-template` template. It performs the following tasks:
+This [GitHub Actions][github-actions] workflow automates the process of creating a new ontology repository from the `ies-ontology-template` template. It performs the following tasks:
 
 1. Creates a new repository from the template
 2. Sets up a standard set of repository labels for issue tracking
@@ -43,19 +41,22 @@ The workflow itself requires:
 
 ```yaml
 permissions:
-  contents: write    # For creating repository content
+  contents: write        # For creating repository content
   pull-requests: write   # For potential future PR creation features
 ```
 
 ## Maintenance Considerations
 
 ### Token Management
+
 - Ensure the `IES_ONTOLOGIES_PAT` token expires, e.g. 366 days
 - Regularly audit token permissions
 - Have a process for token rotation
 
 ### Error Handling
+
 The workflow includes error handling for:
+
 - Project creation
 - Variable setting
 - Repository creation
@@ -63,7 +64,9 @@ The workflow includes error handling for:
 Failed steps will output relevant information to the workflow logs for debugging.
 
 ### Template Updates
+
 When updating the template repository:
+
 - Test the workflow after significant changes
 - Ensure new template features don't break the repository creation process
 - Update workflow permissions if new features require additional access
@@ -73,16 +76,19 @@ When updating the template repository:
 Common issues and their solutions:
 
 1. Permission Errors
+
    - Verify PAT permissions
    - Check organization membership roles
    - Ensure the PAT hasn't expired
 
 2. Variable Creation Failures
+
    - Check workflow logs for specific error messages
    - Verify repository settings allow variable creation
    - Ensure PAT has correct scope
 
 3. Project Creation Issues
+
    - Verify organization project settings
    - Check project quota limits
    - Ensure project templates (if used) exist
@@ -131,3 +137,5 @@ When modifying this workflow:
 2. Document any new inputs or variables
 3. Update error handling for new functionality
 4. Keep this documentation in sync with changes
+
+[github-actions]: https://docs.github.com/IES-Org/ieso-ontology-template/actions
