@@ -67,7 +67,7 @@ jobs:
               owner: context.repo.owner,
               name: context.payload.inputs.repo_name,
               description: context.payload.inputs.repo_description,
-              include_all_branches: true,
+              include_all_branches: false,
               private: context.payload.inputs.is_public === 'false'
             });
 

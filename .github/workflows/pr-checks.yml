@@ -4,17 +4,18 @@
 # ==============================================================================
 #
 # This workflow manages the Pull Request process across IES repositories by:
+#
 # 1. Validating PR target branches according to established branch flow rules
 # 2. Automatically applying and managing PR labels
 # 3. Enforcing issue linking for feature, bugfix, and hotfix branches
 # 4. Cleaning up process labels after PR merge
 #
 # Branch Flow Rules:
-# - feature/* -> develop  : Feature development
-# - bugfix/*  -> develop  : Bug fixes in development
-# - hotfix/*  -> main    : Critical production fixes
-# - develop   -> rc      : Release candidate preparation
-# - rc        -> main    : Production release
+# - qa-ready/* -> rc-ready/* : QA-ready branches are prepared for release candidates
+# - rc-ready/* -> main       : Production release candidates
+# - develop/* -> qa-ready/*  : development of new classes and relationships
+# - bugfix/*  -> qa-ready/*  : Bug fixes that require QA review
+# - hotfix/*  -> main        : Critical production fixes
 #
 # Labels:
 # - Process: needs-review, needs-link, invalid-target
@@ -27,43 +28,21 @@
 # - pull-requests: write
 #
 # Author: Dave Dyke (IES Ontology Team)
-# Last Updated: 2024-12-28
+# Last Updated: 2025-01-14
 # ==============================================================================
 
-name: Pull Request Workflow
-
-# Future development considerations:
-# 1. Add checks for required approvals based on target branch
-#    - Different approval requirements for develop vs rc vs main
-#    - Consider minimum number of reviewers per target
-#
-# 2. Enforce different code coverage requirements per target branch
-#    - Stricter coverage requirements for rc and main
-#    - Consider blocking merges if coverage decreases
-#
-# 3. Add automated changelog generation based on PR labels
-#    - Group changes by type (feature, bugfix, etc.)
-#    - Auto-update changelog file with merge
-#
-# 4. Implement automated reviewer assignments
-#    - Based on PR type and target branch
-#    - Consider code ownership rules
-#
-# 5. Add conventional commit message enforcement
-#    - Validate PR title/commits follow conventional format
-#    - Block merge if format is incorrect
-#
-# 6. Configure branch protection rules per target
-#    - Stricter rules for rc and main branches
-#    - Consider status checks and merge requirements
+name: Pull Request Checks (Automated)
 
 on:
   pull_request:
     types: [opened, closed, reopened, edited]
     branches:
-      - develop
-      - rc
       - main
+      - 'qa-ready/**'
+      - 'rc-ready/**'
+      - 'develop/**'
+      - 'bugfix/**'
+      - 'hotfix/**'
 
 permissions:
   contents: read
@@ -93,26 +72,32 @@ jobs:
               
               // Define allowed branch flows with prefix indicators
               const allowedFlows = [
-                { source: 'feature/', target: 'develop', isPrefix: true },
-                { source: 'bugfix/', target: 'develop', isPrefix: true },
-                { source: 'hotfix/', target: 'main', isPrefix: true },
-                { source: 'sync-ies-tools-', target: 'main', isPrefix: true },
-                { source: 'develop', target: 'rc', isPrefix: false },
-                { source: 'rc', target: 'main', isPrefix: false }
+                { source: 'qa-ready/', target: 'rc-ready/', targetIsPrefix: true, isPrefix: true },
+                { source: 'rc-ready/', target: 'main', targetIsPrefix: false, isPrefix: true },
+                { source: 'develop/', target: 'qa-ready/', targetIsPrefix: true, isPrefix: true },
+                { source: 'bugfix/', target: 'qa-ready/', targetIsPrefix: true, isPrefix: true },
+                { source: 'hotfix/', target: 'main', targetIsPrefix: false, isPrefix: true },
+                { source: 'sync-ies-tools-', target: 'main', targetIsPrefix: false, isPrefix: true }
               ];
               
               // Check if PR is targeting the correct branch
               let isValidFlow = false;
               let matchedFlow = null;
               
-              // Check for matches considering prefix vs exact matches
+              // Check for matches considering both source and target prefixes
               for (const flow of allowedFlows) {
-                const matches = flow.isPrefix 
+                const sourceMatches = flow.isPrefix 
                   ? sourceBranch.startsWith(flow.source)
                   : sourceBranch === flow.source;
                 
-                if (matches) {
-                  isValidFlow = targetBranch === flow.target;
+                if (sourceMatches) {
+                  if (flow.targetIsPrefix) {
+                    // For prefix targets, check if target branch starts with the required prefix
+                    isValidFlow = targetBranch.startsWith(flow.target);
+                  } else {
+                    // For exact targets, require exact match
+                    isValidFlow = targetBranch === flow.target;
+                  }
                   matchedFlow = flow;
                   break;
                 }
@@ -121,7 +106,10 @@ jobs:
               if (!isValidFlow) {
                 let message = '';
                 if (matchedFlow) {
-                  message = `⚠️ Invalid target branch. ${matchedFlow.source} ${matchedFlow.isPrefix ? 'branches' : 'branch'} should target \`${matchedFlow.target}\` branch, not \`${targetBranch}\`.`;
+                  const targetDesc = matchedFlow.targetIsPrefix 
+                    ? `a branch starting with \`${matchedFlow.target}\``
+                    : `the \`${matchedFlow.target}\` branch`;
+                  message = `⚠️ Invalid target branch. ${matchedFlow.source} ${matchedFlow.isPrefix ? 'branches' : 'branch'} should target ${targetDesc}, not \`${targetBranch}\`.`;
                 } else {
                   message = `⚠️ Invalid branch flow. Unable to determine the correct target branch for \`${sourceBranch}\`.`;
                 }
@@ -160,20 +148,20 @@ jobs:
                 let labels = ['needs-review'];
                 
                 // Add appropriate flow label
-                if (sourceBranch.startsWith('feature/')) {
+                if (sourceBranch.startsWith('develop/')) {
                   labels.push('enhancement');
                 } else if (sourceBranch.startsWith('bugfix/')) {
                   labels.push('bug');
                 } else if (sourceBranch.startsWith('hotfix/')) {
                   labels.push('hotfix');
-                } else if (sourceBranch === 'develop' && targetBranch === 'rc') {
+                } else if (sourceBranch.startsWith('qa-ready/') && targetBranch.startsWith('rc-ready/')) {
                   labels.push('release-candidate');
-                } else if (sourceBranch === 'rc' && targetBranch === 'main') {
+                } else if (sourceBranch.startsWith('rc-ready/') && targetBranch === 'main') {
                   labels.push('production-release');
                 }
                 
-                // Check if PR is linked to an issue (for feature/, bugfix/, hotfix/ branches)
-                if (['feature/', 'bugfix/', 'hotfix/'].some(prefix => sourceBranch.startsWith(prefix))) {
+                // Check if PR is linked to an issue (for develop/, bugfix/, hotfix/ branches)
+                if (['develop/', 'bugfix/', 'hotfix/'].some(prefix => sourceBranch.startsWith(prefix))) {
                   const bodyMatch = pr.body?.match(/(closes|fixes|resolves) #(\d+)/i);
                   if (bodyMatch) {
                     const issueNumber = bodyMatch[2];

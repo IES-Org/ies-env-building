@@ -49,7 +49,7 @@ The github-tools package provides a CLI for managing GitHub issues and workflows
     
 ```bash
 # Create a new feature request
-poetry run gh-tools create-feature
+poetry run gh-tools create-issue
 
 # Create a pull request
 poetry run gh-tools create-pr
