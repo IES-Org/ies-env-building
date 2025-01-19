@@ -10,7 +10,9 @@ import rdflib
 from rdflib import Graph, Namespace
 from rdflib.namespace import OWL
 import click
+import shutil
 
+# ToDo - move this to ies-tools/src/utils.py
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s'
@@ -294,6 +296,10 @@ class Builder:
 
         build_dir = self.root_dir / 'build' / 'ontology'
         build_dir.mkdir(parents=True, exist_ok=True)
+
+        # Copy the TTL file to build directory
+        output_ttl = build_dir / ttl_file.name
+        shutil.copy2(ttl_file, output_ttl)
 
         g = Graph()
         g.parse(ttl_file, format='turtle')
