@@ -18,6 +18,8 @@ We subClass `ies:Assessment` to create `building:EPCAssessment` as shown below:
 
 image:generated_diagrams/EnergyPerformanceAssessment.png[Energy Performance Assessment]
 
+== UK Energy Performance Certificate
+
 In the UK the energy performance certificate is awarded in a number of grades A-G.  This extension has modelled the results of the assessment as a `rdfs:subClassOf` of `ies:IndividualDocument` used to document the observed `ies:State` of the `building:StructureUnit`.  These are shown in the diagram below:
 
 image:generated_diagrams/EnergyPerformanceAssessmentResult.png[Energy Performance Assessment Result]
@@ -46,4 +48,49 @@ The final piece of information before we delve into the details of the make up o
 
 image:generated_diagrams/EnergyPerformanceAssessmentResultExample2.png[Energy Performance Certificate Validity]
 
+== Partially addressing competency questions
+
+We can now provide full examples of the following competency questions
+
+* **CQ2 (Complete)**
++
+As a retrofit agent, I want to know all the residential properties with a particular energy performance score above or below a certain level based on a particular EPC letter (A-G)
+
+* **CQ3 (Partial - ignores CQ1 at this stage)**
++
+As CQ2, but restricted to a single UK postal code
+
+* **CQ4 (Partial - ignores CQ1 at this stage)**
++
+As in CQ2-3, but for a group of postal codes
+
+=== CQ2 (Complete)
+
+As a retrofit agent, I want to know all the residential properties with a particular energy performance score above or below a certain level based on a particular EPC letter (A-G)
+
+We start with a query that yields all EPC Letter values.  The query below retrieves all building:EPCAssessment events for anything that is ultimately a `building:StructureUnit`; then then it finds the creation of the epc of each; finally we retrieve the letters representing the class of EPC awarded.
+
+include::../examples/all_epcs_of_structure_units.adoc[]
+
+The we filter out those that do not meet the range we are interested in.  In SPARQL, you can use the FILTER clause with the `>` operator to compare string values lexicographically.  This query is set out below:
+
+include::../examples/all_structure_units_with_epcs_values_greater_than_or_equal_x.adoc[]
+
+This completes CQ2.
+
+=== CQ3 (Partial)
+
+We now add back the identifier part of the queries as set out in Feature 1: Identifier.
+
+While the query is long, it simply incorporates the appropriate examples from Feature 1.  The query below satisfies this partial completion of CQ3.
+
+include::../examples/epc_at_a_postal_code_greater_than_x.adoc[]
+
+=== CQ4 (Partial)
+
+We now add back the identifier part of the queries as set out in Feature 1: Identifier.
+
+While the query is long, it simply incorporates the appropriate examples from Feature 1.  The query below satisfies this partial completion of CQ4.
+
+include::../examples/epc_at_a_collection_of_postal_codes_less_than_or_equal_x.adoc[]
 

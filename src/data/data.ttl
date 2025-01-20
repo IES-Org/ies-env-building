@@ -45,6 +45,7 @@ ex:EPC_2fca1963 a ies:Created ;
     ies:inPeriod iso8601:2015-02-03 ;
     ies:isParticipantIn ex:EV_4d3a20ce ;  # consider building:isResultOf
     ies:isStateOf ex:EPC_6dcca6c8 ;
+    ies:isPartOf ex:AR_604 ;
     skos:note "ies:Created is both an EventParticipant and BoundingState" .
 
 ex:EPC_Acme_as_EnergyAssessor a building:AccreditedEnergyAssessor ;
@@ -249,6 +250,7 @@ ex:UPRN_10023713141 a building:UPRN ;
 
 ex:EPC_6dcca6c8 a building:UK_DOM_EPC_C ;
     rdfs:label "A specific UK domestic epc certificate identified in the register as 8835-7022-4639-9107-7906" ;
+    ies:representationValue "8835-7022-4639-9107-7906" ;
     ies:inLocation ex:EnglandWales .
 
 ex:GBP a ies:Currency .
