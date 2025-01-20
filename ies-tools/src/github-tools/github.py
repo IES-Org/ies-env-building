@@ -1,5 +1,6 @@
 import os
 import sys
+import platform
 import json
 import re
 import subprocess
