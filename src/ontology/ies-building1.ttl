@@ -73,7 +73,7 @@ building:BuiltEntityState a rdfs:Class ;
 
 building:BuiltForm a rdfs:Class ;
     rdfs:label "Built Form" ;
-    rdfs:comment "A classifier of `building:StructureState` that defines the built form of a Structure.  Instances of this class are `rdfs:subClass(es)Of` `building:StructureUnit`." ;
+    rdfs:comment "A `building:ClassOfStructureUnit` that is a classifier of `building:StructureUnit` that defines the built form of a Structure.  Instances of this class are `rdfs:subClass(es)Of` `building:StructureUnit`." ;
     rdfs:subClassOf building:ClassOfStructureUnit .
 
 building:CO2Emission a rdfs:Class ;
@@ -230,6 +230,11 @@ building:ClassOfStructureUnit a rdfs:Class ;
     rdfs:comment "An `ies:ClassOfEntity` that is a classifier of `building:StructureUntit`. Instances of this class are `rdfs:subClass(es)Of` `building:StructureUnit`." ;
     rdfs:subClassOf ies:ClassOfEntity .
 
+building:ClassOfStructureUnitState a rdfs:Class ;
+    rdfs:label "Class Of Structure Unit State" ;
+    rdfs:comment "An `ies:ClassOfState` that is a classifier of `building:StructureUnitState`. Instances of this class are `rdfs:subClass(es)Of` `building:StructureUnitState`." ;
+    rdfs:subClassOf ies:ClassOfState .
+
 building:ClassOfStuff a rdfs:Class ;
     rdfs:label "Class Of Stuff" ;
     rdfs:comment """An `ies:ClassOfElement` that is a classifier of `ies:Stuff`. Instances of this class are `rdfs:subClass(es)Of` `ies:Stuff`.
@@ -274,17 +279,14 @@ building:CostEstimate a rdfs:Class ;
     rdfs:subClassOf ies:Assessment .
 
 building:EPCAssessment a rdfs:Class ;
-    rdfs:label "Energy Performance Certificate (EPC) Assessment" ;
-    rdfs:comment "An `ies:AssessedToBeTrue` that is the various states of a building in the UK at the time of the assessment. " ;
+    rdfs:label "UK Energy Performance Certificate (EPC) Assessment" ;
+    rdfs:comment "An `ies:Assessment` that assesses the various states of a building in the UK at the time of the assessment. " ;
     rdfs:subClassOf ies:Assessment .
 
 building:EnergyPerformanceAssessmentResult a rdfs:Class ;
     rdfs:label "Energy Performance Assessment Result" ;
-    rdfs:comment "An `ies:IndividualDocument` that is the result of a `building:EPCAssessment` and was thus an `ies:EventParticpant` in the assessment." ;
-    rdfs:subClassOf ies:EventParticipant,
-        ies:IndividualDocument,
-        ies:WorkOfDocumentation ;
-    skos:note "A document that is the result of an Energy Performance Assessment and was thus a particpant in the event." .
+    rdfs:comment "An `ies:EventParticipant` that is the result of an `building:EnergyPerformanceAssessment`.";
+    rdfs:subClassOf ies:EventParticipant .
 
 building:EnergyPerformanceAssessmentResultState a rdfs:Class ;
     rdfs:label "Energy Performance Assessment Result State" ;
@@ -294,8 +296,21 @@ building:EnergyPerformanceAssessmentResultState a rdfs:Class ;
 
 building:EnergyPerformanceCertificate a rdfs:Class ;
     rdfs:label "Energy Performance Certificate" ;
-    rdfs:comment "A `building:EnergyPerformanceAssessmentResult` that is a certificate issued in the UK to provide evidence of a `building:EPCAssessment`." ;
-    rdfs:subClassOf building:EnergyPerformanceAssessmentResult .
+    rdfs:comment "A `ies:IndividualDocument` that is a certificate issued in the UK to provide evidence of a `building:EPCAssessment`." ;
+    rdfs:subClassOf ies:IndividualDocument .
+
+building:isValidPeriodOf a owl:ObjectProperty ;
+    rdfs:label "is the valid period of (EPC)" ;
+    rdfs:subPropertyOf ies:isStateOf ;
+    rdfs:domain ies:BoundingState ;
+    rdfs:range building:EnergyPerformanceCertificate ;
+    rdfs:comment "An `ies:isStateOf` relationship that asserts the start and end `ies:ParticularPeriod`s during which the certificate can be considered to be valid." ;
+    skos:note "This differs from the treatment in IES 4.3 RC in that it establishes a `ies:State` for the `EPCAssessment`." . 
+
+building:EPCValidity a rdfs:Class ;
+    rdfs:label "Energy Performance Certificate Validity" ;
+    rdfs:comment "An `ies:BoundingState` that asserts that an `building:EnergyPerformanceCertificate` is valid." ;
+    rdfs:subClassOf ies:BoundingState .
 
 building:EnvironmentalImpactRating a rdfs:Class ;
     rdfs:label "Environmental Impact Rating" ;
@@ -470,9 +485,9 @@ building:StructureState a rdfs:Class ;
     rdfs:comment "An `ies:State` that is the temporal state of a `building:Structure`." ;
     rdfs:subClassOf ies:State .
 
-building:StructureType a rdfs:Class ;
-    rdfs:label "Structure Type" ;
-    rdfs:comment "A `building:ClassOfStructureUnit` that is a classifier of `building:StructureState` that defines the type of the `building:Structure`." ;
+building:StructureUnitType a rdfs:Class ;
+    rdfs:label "Structure Unit Type" ;
+    rdfs:comment "A `building:ClassOfStructureUnit` that is a classifier of `building:StructureUnitState` that defines the type of the `building:StructureUnit`." ;
     rdfs:subClassOf building:ClassOfStructureUnit .
 
 building:StructureUnit a rdfs:Class ;
@@ -505,46 +520,47 @@ building:UKNonDomesticEPC a rdfs:Class ;
     rdfs:comment "A `building:UK_EPC` that is for commercial properties, such as offices, shops, or industrial buildings. If a commercial property is being sold, rented, or built, a Non-Domestic EPC is usually required." ;
     rdfs:subClassOf building:UK_EPC .
 
-building:UK_DOM_EPC_A a rdfs:Class ;
-    rdfs:label "UK Domestic EPC A",
-        "UK_ DOM_ EPC_ A" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is grade A, corresponding to a `building:SAPRating` of between 92 and 100." ;
-    rdfs:subClassOf building:UKDomesticEPC .
-
-building:UK_DOM_EPC_B a rdfs:Class ;
-    rdfs:label "UK Domestic EPC B",
-        "UK_ DOM_ EPC_ B" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is grade B, corresponding to a `building:SAPRating` of between 81 and 91." ;
-    rdfs:subClassOf building:UKDomesticEPC .
-
-building:UK_DOM_EPC_C a rdfs:Class ;
-    rdfs:label "UK Domestic EPC C",
-        "UK_ DOM_ EPC_ C" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is grade C, corresponding to a `building:SAPRating` of between 69 and 80." ;
-    rdfs:subClassOf building:UKDomesticEPC .
-
-building:UK_DOM_EPC_D a rdfs:Class ;
-    rdfs:label "UK Domestic EPC D",
-        "UK_ DOM_ EPC_ D" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is grade D, corresponding to a `building:SAPRating` of between 55 and 68." ;
-    rdfs:subClassOf building:UKDomesticEPC .
-
-building:UK_DOM_EPC_E a rdfs:Class ;
-    rdfs:label "UK Domestic EPC E",
-        "UK_ DOM_ EPC_ E" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is grade E, corresponding to a `building:SAPRating` of between 39 and 54." ;
-    rdfs:subClassOf building:UKDomesticEPC .
+building:UK_DOM_EPC_G a rdfs:Class ;
+    ies:representationValue "G" ;
+    rdfs:label "UK Domestic EPC G" ;
+    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade G, corresponding to a `building:SAPRating` of between 1 and 20.  " ;
+    rdfs:subClassOf  building:UKDomesticEPC .
 
 building:UK_DOM_EPC_F a rdfs:Class ;
-    rdfs:label "UK Domestic EPC F",
-        "UK_ DOM_ EPC_ F" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is grade F, corresponding to a `building:SAPRating` of between 21 and 38." ;
-    rdfs:subClassOf building:UKDomesticEPC .
+    rdfs:label "UK Domestic EPC F" ;
+    ies:representationValue "F" ;
+    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade F, corresponding to a `building:SAPRating` of between 21 and 38.  " ;
+    rdfs:subClassOf  building:UKDomesticEPC .
 
-building:UK_DOM_EPC_G a rdfs:Class ;
-    rdfs:label "UK Domestic EPC G" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is grade G, corresponding to a `building:SAPRating` of between 1 and 20." ;
-    rdfs:subClassOf building:UKDomesticEPC .
+building:UK_DOM_EPC_E a rdfs:Class ;
+    rdfs:label "UK Domestic EPC E" ;
+    ies:representationValue "E" ;
+    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade E, corresponding to a `building:SAPRating` of between 39 and 54." ;
+    rdfs:subClassOf  building:UKDomesticEPC .
+
+building:UK_DOM_EPC_A a rdfs:Class ;
+    rdfs:label "UK Domestic EPC A" ;
+    ies:representationValue "A" ;
+    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade A, corresponding to a `building:SAPRating` of between 92 and 100.  " ;
+    rdfs:subClassOf  building:UKDomesticEPC .
+
+building:UK_DOM_EPC_B a rdfs:Class ;
+    rdfs:label "UK Domestic EPC B" ;
+    ies:representationValue "B" ;
+    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade B, corresponding to a `building:SAPRating` of between 81 and 91.  " ;
+    rdfs:subClassOf  building:UKDomesticEPC .
+
+building:UK_DOM_EPC_C a rdfs:Class ;
+    rdfs:label "UK Domestic EPC C" ;
+    ies:representationValue "C" ;
+    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade C, corresponding to a `building:SAPRating` of between 69 and 80.  " ;
+    rdfs:subClassOf  building:UKDomesticEPC .
+
+building:UK_DOM_EPC_D a rdfs:Class ;
+    rdfs:label "UK Domestic EPC D" ;
+    ies:representationValue "D" ;
+    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade D, corresponding to a `building:SAPRating` of between 55 and 68.  " ;
+    rdfs:subClassOf  building:UKDomesticEPC .
 
 building:UK_EPC a rdfs:Class ;
     rdfs:label "UK Energy Performance Certificate" ;
@@ -664,7 +680,7 @@ building:AnotherDwellingBelow a building:FloorConstruction ;
     rdfs:label "Another Dwelling Below" ;
     rdfs:comment "An instance of `building:FloorConstruction` indicating that the floor is in fact another dwelling on the level below." .
 
-building:Bungalow a building:StructureType ;
+building:Bungalow a building:StructureUnitType ;
     rdfs:label "Bungalow" ;
     rdfs:comment "An instance of `building:StructureType` that is a type of low-rise residential building, typically consisting of a single story or a partial second story built into a sloped roof. Bungalows are characterised by their compact layout, often featuring a broad, covered porch, wide eaves, and a low-pitched roof." .
 
@@ -731,7 +747,7 @@ building:ExternalInsulation a building:WallInsulation ;
     rdfs:label "External Insulation" ;
     rdfs:comment "An instance of `building:WallInsulation` that is a layer of insulating material applied to the exterior surface of a building's walls, typically covered with a protective and decorative finish. " .
 
-building:Flat a building:StructureType ;
+building:Flat a building:StructureUnitType ;
     rdfs:label "Flat" ;
     rdfs:comment "An instance `building:StructureType` that is a class of self-contained residential `building:StructureUnit` within a larger building, typically consisting of multiple rooms such as a living area, kitchen, bathroom, and one or more bedrooms. " .
 
@@ -790,7 +806,7 @@ building:LoftInsulation a building:RoofInsulationLocation ;
     rdfs:label "Loft Insulation" ;
     rdfs:comment "An instance of `building:RoofInsulationLocation` that is the class of `building:Roof` with a loft that is insulated. A loft is a space located directly under the roof of a building, often referred to as an attic or garret." .
 
-building:Maisonette a building:StructureType ;
+building:Maisonette a building:StructureUnitType ;
     rdfs:label "Maisonette" ;
     rdfs:comment "An instance of `building:StructureType` that is the class of `StructureUnit`. A maisonette is a self-contained residential `building:StructureUnit` that occupies part of a larger `building:Building` and typically spans two or more floors." .
 
@@ -914,10 +930,10 @@ building:TripleGlazing a building:GlazingType ;
     rdfs:label "Triple Glazing" ;
     rdfs:comment "An instance of `building:GlazingType` that is a type of window that incorporates three panes of glass separated by air or gas-filled spaces, providing enhanced thermal insulation, soundproofing, and energy efficiency compared to single or double glazed windows. " .
 
-building:UK_EPC_lodgementDate a owl:ObjectProperty ;
-    rdfs:label "UK EPC Lodgement Date" ;
-    rdfs:comment "An `ies: ParticularPeriod ` that is the date on which the `buildng:UK_EPC` was lodged into the Register." ;
-    rdfs:domain building:UK_EPC ;
+building:lodgementDate a owl:ObjectProperty ;
+    rdfs:label "Lodgement Date" ;
+    rdfs:comment "An `ies: ParticularPeriod ` that is the date on which the `building:EnergyPerformanceResult` was lodged into the Register." ;
+    rdfs:domain building:EnergyPerformanceAssessmentResult ;
     rdfs:range ies:ParticularPeriod ;
     rdfs:subPropertyOf ies:relationship .
 

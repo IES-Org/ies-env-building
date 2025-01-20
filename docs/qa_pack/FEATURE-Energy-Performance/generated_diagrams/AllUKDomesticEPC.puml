@@ -1,0 +1,38 @@
+@startuml
+skinparam linetype ortho
+left to right direction 
+package ies-building {
+class "UK_DOM_EPC_E" << (C,#ccccff) ies-building:UKDomesticEPC >> #ebe134;text:000000
+class "UK_DOM_EPC_A" << (C,#ccccff) ies-building:UKDomesticEPC >> #ebe134;text:000000
+class "UK_DOM_EPC_B" << (C,#ccccff) ies-building:UKDomesticEPC >> #ebe134;text:000000
+class "UK_DOM_EPC_C" << (C,#ccccff) ies-building:UKDomesticEPC >> #ebe134;text:000000
+class "UK_DOM_EPC_G" << (C,#ccccff) ies-building:UKDomesticEPC >> #ebe134;text:000000
+class "EnergyPerformanceCertificate" << (C,#ccccff) ies:IndividualDocument >> #ebe134;text:000000
+class "UKDomesticEPC" << (C,#ccccff) ies-building:UK_EPC >> #ebe134;text:000000
+class "UK_DOM_EPC_D" << (C,#ccccff) ies-building:UKDomesticEPC >> #ebe134;text:000000
+class "UK_DOM_EPC_F" << (C,#ccccff) ies-building:UKDomesticEPC >> #ebe134;text:000000
+class "UK_EPC" << (C,#ccccff) ies-building:EnergyPerformanceCertificate >> #ebe134;text:000000
+note bottom of "UK_DOM_EPC_A": 'comment:\nA `building:UKDomesticEPC` that is the result of a\n`building:EPCAssessment` assessed as grade A, corresponding\nto a `building:SAPRating` of between 92 and 100.'
+note bottom of "UK_DOM_EPC_F": 'comment:\nA `building:UKDomesticEPC` that is the result of a\n`building:EPCAssessment` assessed as grade F, corresponding\nto a `building:SAPRating` of between 21 and 38.'
+note bottom of "UK_DOM_EPC_G": 'comment:\nA `building:UKDomesticEPC` that is the result of a\n`building:EPCAssessment` assessed as grade G, corresponding\nto a `building:SAPRating` of between 1 and 20.'
+note bottom of "UK_DOM_EPC_E": 'comment:\nA `building:UKDomesticEPC` that is the result of a\n`building:EPCAssessment` assessed as grade E, corresponding\nto a `building:SAPRating` of between 39 and 54.'
+note bottom of "UK_DOM_EPC_D": 'comment:\nA `building:UKDomesticEPC` that is the result of a\n`building:EPCAssessment` assessed as grade D, corresponding\nto a `building:SAPRating` of between 55 and 68.'
+note bottom of "UK_DOM_EPC_C": 'comment:\nA `building:UKDomesticEPC` that is the result of a\n`building:EPCAssessment` assessed as grade C, corresponding\nto a `building:SAPRating` of between 69 and 80.'
+note bottom of "UK_DOM_EPC_B": 'comment:\nA `building:UKDomesticEPC` that is the result of a\n`building:EPCAssessment` assessed as grade B, corresponding\nto a `building:SAPRating` of between 81 and 91.'
+}
+package ies {
+class "IndividualDocument" << (I,#ccccff) >> #ebe134;text:000000
+}
+"UK_EPC" -[#blue]up-|> "EnergyPerformanceCertificate"
+"UK_DOM_EPC_E" -[#blue]up-|> "UKDomesticEPC"
+"EnergyPerformanceCertificate" -[#blue]up-|> "IndividualDocument"
+"UK_DOM_EPC_F" -[#blue]up-|> "UKDomesticEPC"
+"UK_DOM_EPC_D" -[#blue]up-|> "UKDomesticEPC"
+"UKDomesticEPC" -[#blue]up-|> "UK_EPC"
+"UK_DOM_EPC_A" -[#blue]up-|> "UKDomesticEPC"
+"UK_DOM_EPC_C" -[#blue]up-|> "UKDomesticEPC"
+"UK_DOM_EPC_B" -[#blue]up-|> "UKDomesticEPC"
+"UK_DOM_EPC_G" -[#blue]up-|> "UKDomesticEPC"
+
+hide members
+@enduml
