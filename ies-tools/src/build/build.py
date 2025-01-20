@@ -12,6 +12,7 @@ from rdflib.namespace import OWL
 import click
 import shutil
 
+# ToDo - move this to ies-tools/src/utils.py
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s'
