@@ -2,11 +2,11 @@
 
 A command-line tool for managing GitHub issues, project boards, and development workflows. This tool integrates with your GitHub repository to automate common development tasks.
 
-## Features
+## Development
 
-- Create feature requests with standardized templates
+- Create development issues and branches with standardized templates
 - Automatically add issues to GitHub project boards
-- Create and manage feature branches
+- Create and manage `qa-ready/*`, `rc-ready/*`, `develop/*` and `bugfix/*` branches
 - Synchronize local and remote branches
 - Create pull requests linked to issues
 
@@ -20,6 +20,7 @@ A command-line tool for managing GitHub issues, project boards, and development 
 ### GitHub CLI Setup
 
 1. Install the GitHub CLI:
+
    ```bash
    # macOS
    brew install gh
@@ -37,22 +38,23 @@ A command-line tool for managing GitHub issues, project boards, and development 
    ```
 
 2. Configure Authentication:
-   ```bash
-   # Log out of any existing auth
-   gh auth logout
 
-   # Login with browser
-   gh auth login
-   # Select "GitHub.com"
-   # Select "HTTPS"
-   # Select "Login with a web browser"
+```bash
+# Log out of any existing auth
+gh auth logout
 
-   # Add required scopes
-   gh auth refresh --scopes "repo,project"
+# Login with browser
+gh auth login
+# Select "GitHub.com"
+# Select "HTTPS"
+# Select "Login with a web browser"
 
-   # Verify setup
-   gh auth status
-   ```
+# Add required scopes
+gh auth refresh --scopes "repo,project"
+
+# Verify setup
+gh auth status
+```
 
 ## Organization Setup
 
@@ -61,12 +63,14 @@ A command-line tool for managing GitHub issues, project boards, and development 
 Organization administrators need to configure:
 
 1. Organization Member Privileges (`Organization Settings -> Member privileges`):
+
    - Base permissions: `Write`
    - Allow repository creation
    - Enable repository discussions
    - Projects base permissions: `Write`
 
 2. Project Access:
+
    - Set "Base Role" to `Write` for organization members
    - Ensure project visibility matches repository settings
 
@@ -74,9 +78,9 @@ Organization administrators need to configure:
 
 1. Ensure the PROJECT_ID is set as a repository variable (this is done if the repository is created with the workflow [create-ontology-repo.yml][create-repo], or manually:
 
-   ```bash
-   gh variable set PROJECT_ID --body "PVT_xxx..."
-   ```
+```bash
+gh variable set PROJECT_ID --body "PVT_xxx..."
+```
 
 2. The required repository labels can be installed using the [setup-labels.yml][setup-labels] workflow:
 
@@ -107,23 +111,25 @@ poetry install
 
 ```bash
 # Interactive mode
-poetry run gh-tools create-feature
+poetry run gh-tools create-issue
 
 # With direct arguments
-poetry run gh-tools create-feature \
-  --title "My New Feature" \
-  --description "Feature description" \
+poetry run gh-tools create-issue \
+  --title "abc-def" \
+  --type develop \
+  --description "Development description" \
+  --review "abc-def"
   --acceptance "Done when..." \
   --priority medium \
   --size m
 ```
 
 This will:
-1. Create a new issue with the [Feature] prefix
-2. Add it to your project board
-3. Create a feature branch
-4. Set up initial development files
-5. Push the branch to remote
+
+1. Create a new issue with the `develop` prefix and associated issue number
+2. Add it to the repo project board
+3. Create `qa-ready/abc-def`, `rc-ready/abc-def`, and `develop/abc-def` (or `bugfix/abc-def`) branches
+4. Push the branch to remote
 
 ### Syncing Branches
 
@@ -132,7 +138,7 @@ This will:
 poetry run gh-tools sync
 
 # Sync specific branch
-poetry run gh-tools sync feature/issue-123-my-feature
+poetry run gh-tools sync develop/abc-def
 
 # Force sync (stashing local changes)
 poetry run gh-tools sync --force
@@ -141,31 +147,32 @@ poetry run gh-tools sync --force
 ### Creating Pull Requests
 
 ```bash
-# Create PR to develop branch
+# Create PR to `qa-ready/*` branch
 poetry run gh-tools create-pr
 
 # Create as draft PR
 poetry run gh-tools create-pr --draft
 
 # Target different base branch
-poetry run gh-tools create-pr --base main
+poetry run gh-tools create-pr --base-suffix "qa-ready/xyz"
 ```
 
 ## Branch Strategy
 
 The tool supports:
 - `main` - Production branch
-- `rc` - Release candidate branch
-- `develop` - Integration branch
-- `feature/*` - Feature development branches
-- `hotfix/*` - Production hotfix branches
+- `qa-ready/*` - QA Review branch
+- `rc-ready/*` - Release candidate branch
+- `develop/*` - Ontology enhancement branches
 - `bugfix/*` - Non-urgent bug fixes
+- `hotfix/*` - Production hotfix branches
 
 ## Troubleshooting
 
 ### Authentication Issues
 
 If you see permission errors:
+
 ```bash
 # Check status
 gh auth status
@@ -180,44 +187,58 @@ gh org list
 ### Project Board Issues
 
 If issues aren't being added:
+
 1. Verify your PROJECT_ID:
-   ```bash
-   gh variable list
-   ```
+
+```bash
+gh variable list
+```
+
 2. Ensure:
-   - Organization membership is active
-   - Project's base role is set to `Write`
-   - You have `Write` repository access
+
+- Organization membership is active
+- Project's base role is set to `Write`
+- You have `Write` repository access
+
 3. Try refreshing with additional scopes:
-   ```bash
-   gh auth refresh --scopes "repo,project,write:org"
-   ```
+
+```bash
+gh auth refresh --scopes "repo,project,write:org"
+```
 
 ### Branch Sync Issues
 
 If branch sync fails:
+
 1. Check for local changes:
-   ```bash
-   git status
-   ```
+
+```bash
+git status
+```
+
 2. Use force sync if needed:
-   ```bash
-   poetry run gh-tools sync --force
-   ```
+
+```bash
+poetry run gh-tools sync --force
+```
 
 ## Contributing
 
 1. Create a feature branch:
-   ```bash
-   poetry run gh-tools create-feature
-   ```
+
+```bash
+poetry run gh-tools create-feature
+```
+
 2. Make your changes
 3. Create a pull request:
-   ```bash
-   poetry run gh-tools create-pr
-   ```
+
+```bash
+poetry run gh-tools create-pr
+```
 
 ## License
+
 These scripts are licensed under the MIT License. See [LICENCE][LICENCE] for details.
 
 [create-repo]: ../../../.github/workflows/create-ontology-repo.yml
