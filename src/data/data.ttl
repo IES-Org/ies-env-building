@@ -96,8 +96,7 @@ ex:ST_5807b526a a building:FloorState ;
 
 ex:ST_5a3e3f54 a building:CO2EmissionEstimate ;
     ies:assessed [ a building:CO2Emission ;
-            ies:hasCharacteristic building:CO2,
-                building:TypicalYear ;
+            ies:hasCharacteristic building:TypicalYear ;
             ies:hasQuantity [ a qudt:Quantity ;
                     qudt:unit unit:TONNE ;
                     qudt:value "2.3"^^xsd:float ] ] ;
@@ -258,7 +257,7 @@ ex:EPC_6dcca6c8 a building:UK_DOM_EPC_C ;
 
 ex:GBP a ies:Currency .
 
-ex:TypicalYear a ies:NormalCalendarYear .
+ex:TypicalYear a building:NormalCalendarYear .
 
 iso8601:2015-02-03 a ies:ParticularPeriod ;
     rdfs:label "2015-02-03" .
