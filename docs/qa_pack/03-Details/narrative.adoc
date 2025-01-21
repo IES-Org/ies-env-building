@@ -24,3 +24,25 @@ Notice that we use the device the calculation is an assessment (event) that asse
 image::generated_diagrams/EnergyPerformanceCalculationExample.png[Energy Performance Calculation Example]
 
 Notice that the detail `ies:Assessment` in the form of the two calculations form part of (`ies:issPartOf`) the overall `building:EPCAssessment`, a pattern used for all the assessments and states on which the EPC is based.
+
+== 03.2 Classifiers that denote the target or impact the EPC determination 
+
+The sample data is exclusively for residential dwellings.  However, we recognize that there are different purposes, so here we develop a classifier for the Main Purpose of Use.  At this stage we only distinguish between residential dwellings and commercial use.  Since, the use of a structure can change, we subclass `ies:ClassOfStructureState` and explicitly make the classifications subclasses of `ies:StructureState`.
+
+These recommendations are illustrated in the diagram below:
+
+image:generated_diagrams/MainPurposeOfUse.png[Main Purpose Of Use]
+
+Notice the use of `ies:powertype` which is the IES standard for complex classifiers.  We explicity add the appropriate `rdfs:subClassOf`.  The sample data for this classifier is as shown below.
+
+[start here tomorrow]
+
+## Delta 4: Balance of Structure Classifiers Recommended by the Sample Data
+
+There are two other broad classifiers for `ies:StructureState` that exactly follows the pattern above: `ndt:BuiltForm`, `ndt:Structure`, and `ndt:Ventilation`.  These are illustrated in the diagram below.
+
+![Classifiers on StructureState](real-estate-v0.7/60-qa-ready-documents/ClassesOfStructureState.png)
+
+**Note:** The data corresponding to the classifiers above is displayed as part of the discussion on Delta 5 below.
+
+!include /Users/simonshapiro/geospatial/Delta4.md

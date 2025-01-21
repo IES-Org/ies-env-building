@@ -512,7 +512,7 @@ building:StructureUnit a rdfs:Class ;
 building:StructureUnitState a rdfs:Class ;
     rdfs:label "Structure Unit State" ;
     rdfs:comment "An ies:State` that is the temporal state of `building:StructureUnit`" ;
-    ies:powertype building:ClassOfStructureUnitState ;
+   ies:powertype building:ClassOfStructureUnitState ;
     rdfs:subClassOf ies:State, building:StructureUnitOrSpaceState .
 
 building:UDPRN a rdfs:Class ;
@@ -713,7 +713,8 @@ building:Cob a building:WallConstruction ;
 
 building:Commercial a building:MainPurposeOfUse ;
     rdfs:label "Commercial" ;
-    rdfs:comment "An instance of `building:MainPurposeOfUse` that states that the `building:StructureUnit` is used for business or commercial activities." .
+    rdfs:comment "An instance of `building:MainPurposeOfUse` that states that the `building:StructureUnit` is used for business or commercial activities." ;
+    rdfs:subClassOf building:StructureUnitState .
 
 building:Detached a building:BuiltForm ;
     rdfs:label "Detached" ;
@@ -887,7 +888,8 @@ building:PitchedRoof a building:RoofConstruction ;
 
 building:ResidentialDwelling a building:MainPurposeOfUse ;
     rdfs:label "Residential Dwelling" ;
-    rdfs:comment "An instance of `building:MainPurposeOfUse` that is a class of `building:StructureUnitState` that is used primarily as a place for people to live. " .
+    rdfs:comment "An instance of `building:MainPurposeOfUse` that is a class of `building:StructureUnitState` that is used primarily as a place for people to live. " ;
+    rdfs:subClassOf building:StructureUnitState .
 
 building:RoofInsulation rdfs:label "Roof Insulation" ;
     rdfs:comment "A `building:ClassOfRoof` that is a classifier of `building:Roof` by the construction methods used. Instances of this class are `rdfs:subClass(es)Of` `building:Roof`." ;
