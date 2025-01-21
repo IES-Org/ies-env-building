@@ -317,6 +317,11 @@ building:EnvironmentalImpactRating a rdfs:Class ;
     rdfs:comment "A `building:MeasureOfTheEnvironment` that is the rating of the environmental impact assessed by the UK EPC assessment process." ;
     rdfs:subClassOf building:MeasureOfTheEnvironment .
 
+building:EnvironmentalImpactRatingCalculation a rdfs:Class ;
+    rdfs:label "Environmental Impact Rating Calculation" ;
+    rdfs:comment "An `ies:Assessment` that is the calculation of the environmental impact based on information provided during a `building:EPCAssessment`." ;
+    rdfs:subClassOf ies:Assessment .
+
 building:Fireplace a rdfs:Class ;
     rdfs:label "Fireplace"@en ;
     ies:powertype building:ClassOfFireplace ;
@@ -440,6 +445,11 @@ building:SAPRating a rdfs:Class ;
         "SAPRating" ;
     rdfs:comment "A `building:MeasureOfTheEnvironment`.  The Standard Assessment Procedure (SAP) rating is a numerical measure used in the United Kingdom to assess and communicate the energy efficiency and environmental performance of residential buildings. It takes into account factors like insulation, heating systems, ventilation, and renewable energy sources to determine a building's energy efficiency. The higher the SAP rating, the more energy-efficient the building is, with the aim of reducing carbon emissions and promoting sustainable construction practices." ;
     rdfs:subClassOf building:MeasureOfTheEnvironment .
+
+building:SAPRatingCalculation a rdfs:Class ;
+    rdfs:label "SAP Rating Calculation" ;
+    rdfs:comment "An `ies:Assessment` that is the calculation of the SAP Rating based on details provide during the `building:EPCAssessment`." ;
+    rdfs:subClassOf ies:Assessment .
 
 building:Space a rdfs:Class ;
     rdfs:label "Space" ;

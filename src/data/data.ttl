@@ -109,7 +109,7 @@ ex:ST_6a894473 a building:ConstructedState ;
     ies:isPartOf ex:ST_ee9d13da ;
     ies:isStateOf ex:PROTO_da6be1e8 .
 
-ex:ST_8f5545ae a ies:AssessToBeTrue ;
+ex:ST_8f5545ae a building:SAPRatingCalculation ;
     ies:assessed [ a building:SAPRating ;
             ies:hasValue [ a ies:MeasureValue ;
                     ies:representationValue 74 ] ] ;
@@ -126,7 +126,7 @@ ex:ST_9f9e6b33 a ies:Assessor ;
     ies:isParticipationOf ex:EPC_Acme ;
     ies:isParticpantIn ex:EV_4d3a20ce .
 
-ex:ST_c5a6f036 a ies:AssessToBeTrue ;
+ex:ST_c5a6f036 a building:EnvironmentalImpactRatingCalculation ;
     ies:assessed [ a building:EnvironmentalImpactRating ;
             ies:hasValue [ a ies:MeasureValue ;
                     ies:representationValue 73 ] ] ;

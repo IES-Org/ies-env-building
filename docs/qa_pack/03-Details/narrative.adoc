@@ -1,0 +1,16 @@
+= 03 - Energy Performance Certificate Details
+
+In this section we look at the details that make up the energy performance beyond the simple letters, A through G, of the previous section.
+
+Most of the detail values are implemented as `rdfs:subClassOf` `ies:Assessment` or classifiers via the `ies:powertype` construct.  We proceed with logical groupings of each.
+
+== 03.1 SAP Ratings
+
+The UK Energy Performance Certificate (EPC) is determined by assessing the energy efficiency of a property, using a Standard Assessment Procedure (SAP) rating as its basis. SAP evaluates the energy performance of buildings on a scale from 1 to 100+ based on factors such as insulation, heating systems, ventilation, and renewable energy installations. The resulting SAP score translates into an EPC rating, ranging from A (most efficient) to G (least efficient), offering homeowners and buyers an insight into energy costs and environmental impact.
+
+Additionally there is a Reduced Data Standard Assessment Procedure (RdSAP).  RdSAP is a simplified version of the Standard Assessment Procedure (SAP) used to evaluate the energy performance of existing buildings. Unlike SAP, which requires detailed construction data, RdSAP relies on default values and limited property information, such as building age, type, insulation, heating systems, and windows. This streamlined approach allows for quicker and cost-effective energy assessments while still producing reliable Energy Performance Certificates (EPCs).  Sample data used for this domain ontology is based on the RdSAP information.
+
+There are two measures in addition to the letters A-G that summarize the energy performance:
+
+- Environmental Impact Rating
+- SAP Rating
