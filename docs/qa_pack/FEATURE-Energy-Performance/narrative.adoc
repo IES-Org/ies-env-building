@@ -42,6 +42,8 @@ image:generated_diagrams/EnergyPerformanceAssessmentResultExample.png[Energy Per
 
 We separate the `building:EnergyPerformanceAssessmentResult` from the `building:EnergyPerformanceCertificate`.  In this example, both are tied to the same date.  The rationale for the split is that we anticipate energy performance assessments that do not result in a certificate.
 
+The certificate `ies:Created` `ies:isPartOf` the `building:EPCAssessment`. 
+
 Notice that the certificate is `ies:inLocation` `ex:EnglandAndWales`.  This recognizes that the register holding the electronic record of this certificate is for England and Wales; Scotland and Northern Ireland have their own separate registers.  The nuances of electronic documents are beyond the scope of this extension.
 
 The final piece of information before we delve into the details of the make up of 53 Woodbine that resulted in the assessment as category C, is the validity date of the awarded certificate.  This extension models EPC valid dates as an `ies:BoundingState` via `building:isValidPeriodOf`.  As noted in the diagram, this approach differs from that implied by IES of `ies:validFromDate` and `ies:validToDate` which are relationships between various `ies:Entity` like `ies:IdentityDocument` and `ies:TravelTicket`. This approach explicitly recognizes the `ies:State` of being "valid". footnote:[An issue has been raised to revisit this with the IES technical committee.]  The diagram below shows the detail of this and the sample data for 53 Woodbine Close.
