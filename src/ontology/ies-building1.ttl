@@ -568,6 +568,11 @@ building:UK_EPC a rdfs:Class ;
     rdfs:subClassOf building:EnergyPerformanceCertificate ;
     skos:note "The same methodologies (SAP and RdSAP) are used across the UK, the EPC ratings and values assigned are comparable." .
 
+building:UK_EPC_Identifier a rdfs:Class ;
+    rdfs:label "UK EPC Identifier" ;
+    rdfs:comment "A `ies:Identifier` that is used to identify a `building:UK_EPC`" ;
+    rdfs:subClassOf ies:Identifier .
+
 building:UPRN a rdfs:Class ;
     rdfs:label "UPRN" ;
     rdfs:comment "An `ies: GeoIdentity` that is a unique numeric identifier for every addressable location in Great Britain. The UPRN is the persistent identifier providing consistency across the AddressBase product range. Each address record has a UPRN, assigned by Local Authorities in England, Wales and Scotland or Ordnance Survey depending on the type of address. This is the primary key of the AddressBase product. Throughout its lifecycle, information on the address of a property can change. This may be due to a change of name, change of use, or the eventual demolition of the property. Independent of any changes being made the UPRN associated to an address is never changed, meaning the unique identifier remains persistent and reliable" ;

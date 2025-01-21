@@ -1,0 +1,39 @@
+@prefix : <http://ies.data.gov.uk/data_validation/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a :DataValidationReport ;
+    :conforms false ;
+    :numberOfErrors 4 .
+
+[] a :RangeError ;
+    :actualRange "http://ies.data.gov.uk/ontology/ies4#NormalCalendarYear" ;
+    :expectedRange "http://ies.data.gov.uk/ontology/ies4#Characteristic" ;
+    :object <http://example.com/TypicalYear> ;
+    :predicate <http://ies.data.gov.uk/ontology/ies4#hasCharacteristic> ;
+    :reason "no subClass or powertype" ;
+    :subject <http://example.com/WaterHeatingCost_fd9> .
+
+[] a :RangeError ;
+    :actualRange "http://ies.data.gov.uk/ontology/ies-building1#ChemicalCompound" ;
+    :expectedRange "http://ies.data.gov.uk/ontology/ies4#Characteristic" ;
+    :object <http://ies.data.gov.uk/ontology/ies-building1#CO2> ;
+    :predicate <http://ies.data.gov.uk/ontology/ies4#hasCharacteristic> ;
+    :reason "no subClass or powertype" ;
+    :subject <nbc8f47e6aa2f4c938d9b08a1f833f04fb4> .
+
+[] a :RangeError ;
+    :actualRange "http://ies.data.gov.uk/ontology/ies4#NormalCalendarYear" ;
+    :expectedRange "http://ies.data.gov.uk/ontology/ies4#Characteristic" ;
+    :object <http://example.com/TypicalYear> ;
+    :predicate <http://ies.data.gov.uk/ontology/ies4#hasCharacteristic> ;
+    :reason "no subClass or powertype" ;
+    :subject <http://example.com/LightingCost_1ee> .
+
+[] a :RangeError ;
+    :actualRange "http://ies.data.gov.uk/ontology/ies4#NormalCalendarYear" ;
+    :expectedRange "http://ies.data.gov.uk/ontology/ies4#Characteristic" ;
+    :object <http://example.com/TypicalYear> ;
+    :predicate <http://ies.data.gov.uk/ontology/ies4#hasCharacteristic> ;
+    :reason "no subClass or powertype" ;
+    :subject <http://example.com/HeatingCost_b11> .
+
