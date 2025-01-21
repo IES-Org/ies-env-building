@@ -14,3 +14,13 @@ There are two measures in addition to the letters A-G that summarize the energy 
 
 - Environmental Impact Rating
 - SAP Rating
+
+The diagram below shows the placement of the calculation and the measure in the domain ontology.
+
+image::generated_diagrams/EnergyPerformanceCalculation.png[Energy Performance Calculation]
+
+Notice that we use the device the calculation is an assessment (event) that assesses the value of the measure.  This usage is shown using the example data below:
+
+image::generated_diagrams/EnergyPerformanceCalculationExample.png[Energy Performance Calculation Example]
+
+Notice that the detail `ies:Assessment` in the form of the two calculations form part of (`ies:issPartOf`) the overall `building:EPCAssessment`, a pattern used for all the assessments and states on which the EPC is based.
