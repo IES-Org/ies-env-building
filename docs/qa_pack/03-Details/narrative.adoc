@@ -33,16 +33,14 @@ These recommendations are illustrated in the diagram below:
 
 image:generated_diagrams/MainPurposeOfUse.png[Main Purpose Of Use]
 
-Notice the use of `ies:powertype` which is the IES standard for complex classifiers.  We explicity add the appropriate `rdfs:subClassOf`.  The sample data for this classifier is as shown below.
+Notice the use of `ies:powertype` which is the IES standard for complex classifiers.  We explicitly add the appropriate `rdfs:subClassOf`.  The sample data using this classifier is as shown below.
 
-[start here tomorrow]
+image:generated_diagrams/MainPurposeOfUseExample.png[Main Purpose Of Use Example]
 
-## Delta 4: Balance of Structure Classifiers Recommended by the Sample Data
+Notice that the state of being a `building:ResidentialDwelling` is both `ies:isStateOf` 53 Woodbine, and confirmed by the `building:EPCAssessment` of which it is a part (`ies:isPartOf`).
 
-There are two other broad classifiers for `ies:StructureState` that exactly follows the pattern above: `ndt:BuiltForm`, `ndt:Structure`, and `ndt:Ventilation`.  These are illustrated in the diagram below.
+There are two other broad classifiers for `building:StructureUnitState` that exactly follows the pattern above: `building:BuiltForm`, and `building:Ventilation`footnote:[While we could model the ventilation systems in some detail, the sample data only sets out some basic categories of ventilation].  These are illustrated in the diagram below.  The diagram has been intentionally rotated to make it easier to fit this document.
 
-![Classifiers on StructureState](real-estate-v0.7/60-qa-ready-documents/ClassesOfStructureState.png)
+image:generated_diagrams/AllStructureUnitClassifiers.png[All Structure Unit Classifiers]
 
-**Note:** The data corresponding to the classifiers above is displayed as part of the discussion on Delta 5 below.
-
-!include /Users/simonshapiro/geospatial/Delta4.md
+Notice the we include the previously mentioned `building:StructureUnitState` for 53 Woodbine which picks off the classifiers needed.

@@ -8,7 +8,7 @@ building: a owl:Ontology .
 
 building:AccreditedEnergyAssessor a rdfs:Class ;
     rdfs:label "Accredited Energy Assessor" ;
-    rdfs:comment "An `ies:ResponsibleActorState` of a professional who has been trained and certified to evaluate the energy performance of buildings and to produce an authorised result setting out the findings. In the UK, they must be a member of a government-approved accreditation scheme, which ensures that they meet specific competency standards and adhere to a code of conduct. Accreditation schemes also provide quality assurance for the work undertaken by their members, and they ensure that energy assessors maintain their skills and knowledge up to date through continuing professional development." ;
+    rdfs:comment "An `ies:ResponsibleActorState` of a professional who has been trained and certified to evaluate the energy performance of  buildings and to produce an authorised result setting out the findings. In the UK, they must be a member of a government-approved accreditation scheme, which ensures that they meet specific competency standards and adhere to a code of conduct. Accreditation schemes also provide quality assurance for the work undertaken by their members, and they ensure that energy assessors maintain their skills and knowledge up to date through continuing professional development." ;
     rdfs:subClassOf ies:ResponsibleActorState .
 
 building:AddressableLocation a rdfs:Class ;
@@ -74,7 +74,7 @@ building:BuiltEntityState a rdfs:Class ;
 building:BuiltForm a rdfs:Class ;
     rdfs:label "Built Form" ;
     rdfs:comment "A `building:ClassOfStructureUnit` that is a classifier of `building:StructureUnit` that defines the built form of a Structure.  Instances of this class are `rdfs:subClass(es)Of` `building:StructureUnit`." ;
-    rdfs:subClassOf building:ClassOfStructureUnit .
+    rdfs:subClassOf building:ClassOfStructureUnitState .
 
 building:CO2Emission a rdfs:Class ;
     rdfs:label "CO2 Emission" ;
@@ -498,7 +498,7 @@ building:StructureState a rdfs:Class ;
 building:StructureUnitType a rdfs:Class ;
     rdfs:label "Structure Unit Type" ;
     rdfs:comment "A `building:ClassOfStructureUnit` that is a classifier of `building:StructureUnitState` that defines the type of the `building:StructureUnit`." ;
-    rdfs:subClassOf building:ClassOfStructureUnit .
+    rdfs:subClassOf building:ClassOfStructureUnitState .
 
 building:StructureUnit a rdfs:Class ;
     rdfs:label "Structure Unit (Collection of building:Space)" ;
@@ -595,7 +595,7 @@ building:UPRN a rdfs:Class ;
 building:Ventilation a rdfs:Class ;
     rdfs:label "StructureUnit by Ventilation" ;
     rdfs:comment "A `building:ClassOfStructureUnit` that is a classifier of `building:StructureUnit` by the type of ventilation of the `building:StructureUnit`." ;
-    rdfs:subClassOf building:ClassOfStructureUnit .
+    rdfs:subClassOf building:ClassOfStructureUnitState .
 
 building:Wall a rdfs:Class ;
     rdfs:label "Wall"@en ;
@@ -697,7 +697,8 @@ building:AnotherDwellingBelow a building:FloorConstruction ;
 
 building:Bungalow a building:StructureUnitType ;
     rdfs:label "Bungalow" ;
-    rdfs:comment "An instance of `building:StructureType` that is a type of low-rise residential building, typically consisting of a single story or a partial second story built into a sloped roof. Bungalows are characterised by their compact layout, often featuring a broad, covered porch, wide eaves, and a low-pitched roof." .
+    rdfs:comment "An instance of `building:StructureType` that is a type of low-rise residential building, typically consisting of a single story or a partial second story built into a sloped roof. Bungalows are characterised by their compact layout, often featuring a broad, covered porch, wide eaves, and a low-pitched roof." ;
+    rdfs:subClassOf building:StructureUnitState .
 
 building:CavityWall a building:WallConstruction ;
     rdfs:label "Cavity Wall" ;
@@ -718,7 +719,8 @@ building:Commercial a building:MainPurposeOfUse ;
 
 building:Detached a building:BuiltForm ;
     rdfs:label "Detached" ;
-    rdfs:comment "An instance of `building:BuiltForm` that is a standalone residential building that is not attached to any other building or structure. It is typically designed for a single family, offering privacy and exclusive use of the surrounding land, which may include a garden, driveway, or garage. " .
+    rdfs:comment "An instance of `building:BuiltForm` that is a standalone residential building that is not attached to any other building or structure. It is typically designed for a single family, offering privacy and exclusive use of the surrounding land, which may include a garden, driveway, or garage. " ;
+    rdfs:subClassOf building:StructureUnitState .
 
 building:DomesticHeatingCostEstimate a building:DomesticEnergyRelatedCosts ;
     rdfs:label "Domestic Heating Cost Estimate" ;
@@ -749,15 +751,18 @@ building:DoubleGlazingBefore2002 a building:GlazingType ;
 
 building:EnclosedEndOfTerrace a building:BuiltForm ;
     rdfs:label "Enclosed End Of Terrace" ;
-    rdfs:comment "An instance of `building:BuiltForm` that is a `building:StructureUnit` that is at the end of a row, but has two rather than three external walls.  This could be through some addition like a conservatory." .
+    rdfs:comment "An instance of `building:BuiltForm` that is a `building:StructureUnit` that is at the end of a row, but has two rather than three external walls.  This could be through some addition like a conservatory." ;
+    rdfs:subClassOf building:StructureUnitState .
 
 building:EnclosedMidTerrace a building:BuiltForm ;
     rdfs:label "Enclosed Mid Terrace" ;
-    rdfs:comment "An instance of `building:BuiltForm` that is a `building:StructureUnit` that is not at the end of a row, but has one rather than two external walls.  This could be through some addition like a conservatory." .
+    rdfs:comment "An instance of `building:BuiltForm` that is a `building:StructureUnit` that is not at the end of a row, but has one rather than two external walls.  This could be through some addition like a conservatory." ;
+    rdfs:subClassOf building:StructureUnitState .
 
 building:EndOfTerrace a building:BuiltForm ;
     rdfs:label "End Of Terrace" ;
-    rdfs:comment "An instance of `building:BuiltForm` that is a `building:StructureUnit` that is at the end of a row with three external walls." .
+    rdfs:comment "An instance of `building:BuiltForm` that is a `building:StructureUnit` that is at the end of a row with three external walls." ;
+    rdfs:subClassOf building:StructureUnitState .
 
 building:ExternalInsulation a building:WallInsulation ;
     rdfs:label "External Insulation" ;
@@ -765,7 +770,8 @@ building:ExternalInsulation a building:WallInsulation ;
 
 building:Flat a building:StructureUnitType ;
     rdfs:label "Flat" ;
-    rdfs:comment "An instance `building:StructureType` that is a class of self-contained residential `building:StructureUnit` within a larger building, typically consisting of multiple rooms such as a living area, kitchen, bathroom, and one or more bedrooms. " .
+    rdfs:comment "An instance `building:StructureType` that is a class of self-contained residential `building:StructureUnit` within a larger building, typically consisting of multiple rooms such as a living area, kitchen, bathroom, and one or more bedrooms. " ;
+    rdfs:subClassOf building:StructureUnitState .
 
 building:FlatRoof a building:RoofConstruction ;
     rdfs:label "Flat Roof" ;
@@ -775,9 +781,10 @@ building:GraniteOrWhinstone a building:WallConstruction ;
     rdfs:label "Granite Or Whinstone" ;
     rdfs:comment "An instance of `building:WallConstruction` that is a type of masonry wall constructed using granite blocks or stones. Granite is a hard, durable, and aesthetically appealing igneous rock known for its strength and resistance to weathering. " .
 
-building:House a building:ClassOfStructure ;
+building:House a building:StructureUnitType ;
     rdfs:label "House" ;
-    rdfs:comment "An instance `building:StructureType` that is a class of self-contained residential `building:StructureUnit` which is a residential building designed primarily for living purposes, typically intended to accommodate a single household or family." .
+    rdfs:comment "An instance `building:StructureType` that is a class of self-contained residential `building:StructureUnit` which is a residential building designed primarily for living purposes, typically intended to accommodate a single household or family." ;
+    rdfs:subClassOf building:StructureUnitState .
 
 building:Insulated a building:RoofInsulationLocation ;
     rdfs:label "Insulated (Roof)" ;
@@ -824,19 +831,23 @@ building:LoftInsulation a building:RoofInsulationLocation ;
 
 building:Maisonette a building:StructureUnitType ;
     rdfs:label "Maisonette" ;
-    rdfs:comment "An instance of `building:StructureType` that is the class of `StructureUnit`. A maisonette is a self-contained residential `building:StructureUnit` that occupies part of a larger `building:Building` and typically spans two or more floors." .
+    rdfs:comment "An instance of `building:StructureType` that is the class of `StructureUnit`. A maisonette is a self-contained residential `building:StructureUnit` that occupies part of a larger `building:Building` and typically spans two or more floors." ;
+    rdfs:subClassOf building:StructureUnitState .
 
 building:MechanicalExtractOnly a building:Ventilation ;
     rdfs:label "Mechanical Extract Only" ;
-    rdfs:comment "An instance of `building:Ventilation` that is a class of `building:StructureUnit` that has mechanical extract only ventilation." .
+    rdfs:comment "An instance of `building:Ventilation` that is a class of `building:StructureUnit` that has mechanical extract only ventilation." ;
+    rdfs:subClassOf building:StructureUnitState .
 
 building:MechanicalSupplyAndExtract a building:Ventilation ;
     rdfs:label "Mechanical Supply And Extract" ;
-    rdfs:comment "An instance of `building:Ventilation` that is a class of `building:StructureUnit` that has both mechanical supply and mechanisms methods ventilation." .
+    rdfs:comment "An instance of `building:Ventilation` that is a class of `building:StructureUnit` that has both mechanical supply and mechanisms methods ventilation." ;
+    rdfs:subClassOf building:StructureUnitState .
 
 building:MidTerrace a building:BuiltForm ;
     rdfs:label "Mid Terrace" ;
-    rdfs:comment "An instance of `building:BuiltForm` that is a `building:StructureUnit` that is not at the end of a row, and has two external walls." .
+    rdfs:comment "An instance of `building:BuiltForm` that is a `building:StructureUnit` that is not at the end of a row, and has two external walls." ;
+    rdfs:subClassOf building:StructureUnitState .
 
 building:MoreThan300mm_Insulation a building:RoofInsulationThickness ;
     rdfs:label "More Than300mm_ Insulation" ;
@@ -848,7 +859,8 @@ building:MoreThan400mm_Insulation a building:RoofInsulationThickness ;
 
 building:NaturalVentilation a building:Ventilation ;
     rdfs:label "Natural Ventilation" ;
-    rdfs:comment "An instance of `building:Ventilation` that is a class of `building:StructureUnit` that has natural ventilation." .
+    rdfs:comment "An instance of `building:Ventilation` that is a class of `building:StructureUnit` that has natural ventilation." ;
+    rdfs:subClassOf building:StructureUnitState .
 
 building:NoInsulationAssumedInRoof a building:RoofInsulationLocation ;
     rdfs:label "No Insulation Assumed In Roof" ;
@@ -909,7 +921,8 @@ building:SecondaryGlazing a building:GlazingType ;
 
 building:SemiDetached a building:BuiltForm ;
     rdfs:label "Semi Detached" ;
-    rdfs:comment "An instance of `building:BuiltForm` that is a `building:StructureUnit` that shares one common wall with an adjacent `building:StructureUnit`. This configuration means that the two `building:StructureUnit`s are mirror images of each other or designed similarly, each having its own separate entrance and private living space." .
+    rdfs:comment "An instance of `building:BuiltForm` that is a `building:StructureUnit` that shares one common wall with an adjacent `building:StructureUnit`. This configuration means that the two `building:StructureUnit`s are mirror images of each other or designed similarly, each having its own separate entrance and private living space." ;
+    rdfs:subClassOf building:StructureUnitState .
 
 building:SingleGlazing a building:GlazingType ;
     rdfs:label "Single Glazing" ;

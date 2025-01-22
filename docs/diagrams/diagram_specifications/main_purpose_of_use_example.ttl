@@ -1,0 +1,78 @@
+@prefix : <http://ies.data.gov.uk/diagram-specification/> .
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sparx: <http://data.sparxsystems.com#> .
+
+[] a :DiagramSpecification ;
+    rdfs:label "Main Purpose Of Use Example" ;
+    :diagramDirection "TB" ;
+    :outputTo "MainPurposeOfUseExample" .
+
+:ies_container a :DiagramContainer ;
+    :basedOnNamespace ies: ;
+    rdfs:label "ies" ;
+    :containerColour "#eeffff" .
+
+:building_container a :DiagramContainer ;
+    :basedOnNamespace building: ;
+    rdfs:label "building" ;
+    :containerColour "#eeffff" .
+
+
+:common_exclusions a :EdgeExclusionList ;
+    :consistsOf skos:note,
+            rdfs:comment,
+            rdfs:label,
+            rdfs:seeAlso ,
+            ies:powertype ,
+            sparx:guid .
+
+[] a :HierarchySpecification ;
+    :focusNode building:MainPurposeOfUse ;
+    :direction "both" .
+
+[] a :HierarchySpecification ;
+    :focusNode building:StructureUnitState ;
+    :direction "Up" .
+
+[] a :NodeDetailSpecification ;
+    :focusNode building:StructureUnitState ;
+    :excludes :common_exclusions .
+
+[] a :NodeDetailSpecification ;
+    :focusNode building:Commercial ;
+    :excludes :common_exclusions .
+
+[] a :NodeDetailSpecification ;
+    :focusNode building:ResidentialDwelling ;
+    :excludes :common_exclusions .
+
+[] a :HierarchySpecification ;
+    :focusNode building:ResidentialDwelling ;
+    :basedOn rdf:type ;
+    :direction "down" .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:PROTO_ST_5a5 .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:ST_255cc2f0 ;
+    :excludes [
+        a :EdgeExclusionList ;
+        :consistsOf rdf:type ,
+                    skos:note 
+    ].
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:PROTO_da6be1e8 ;
+    :excludes [
+        a :EdgeExclusionList ;
+        :consistsOf ies:isPartOf,
+                    ies:inLocation,
+                    ies:isIdentifiedBy 
+    ].

@@ -1,0 +1,41 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "Commercial" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
+class "ClassOfStructureUnitState" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
+class "StructureUnit" << (C,#ccccff) ies:Asset >> #ebe134;text:000000
+class "StructureUnitState" << (C,#ccccff) building:StructureUnitOrSpaceState >> #f5c720;text:000000
+class "ResidentialDwelling" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
+class "StructureUnitOrSpaceState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "MainPurposeOfUse" << (C,#ccccff) building:ClassOfStructureUnitState >> #34a5eb;text:000000
+}
+package data {
+class "PROTO_da6be1e8" << (I,#ccccff) >> #000000;text:ffffff
+class "ST_255cc2f0" << (4,#ccccff) >> #000000;text:ffffff
+class "PROTO_ST_5a5" << (I,#ccccff) >> #000000;text:ffffff
+note bottom of "ST_255cc2f0": 'label:\nThe base state of 53, Woodbine.'
+note bottom of "PROTO_ST_5a5": 'label:\nThe State of the structure at the time of EPC assesment'
+note bottom of "PROTO_da6be1e8": 'label:\nThe StructureUnit regarded as 53, Woodbine'
+}
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
+}
+"ResidentialDwelling" -[#red,dashed]up-> "MainPurposeOfUse"
+"PROTO_da6be1e8" -[#red,dashed]up-> "StructureUnit"
+"StructureUnitState" -[#blue]up-|> "State"
+"StructureUnitState" -[#blue]up-|> "StructureUnitOrSpaceState"
+"ST_255cc2f0" --> "PROTO_ST_5a5" : "isPartOf"
+"ST_255cc2f0" --> "PROTO_da6be1e8" : "isStateOf"
+"PROTO_ST_5a5" --> "PROTO_da6be1e8" : "isStateOf"
+"ST_255cc2f0" -[#red,dashed]up-> "ResidentialDwelling"
+"PROTO_ST_5a5" -[#red,dashed]up-> "StructureUnitState"
+"MainPurposeOfUse" -[#blue]up-|> "ClassOfStructureUnitState"
+"Commercial" -[#red,dashed]up-> "MainPurposeOfUse"
+"ResidentialDwelling" -[#blue]up-|> "StructureUnitState"
+"ClassOfStructureUnitState" -[#blue]up-|> "ClassOfState"
+"Commercial" -[#blue]up-|> "StructureUnitState"
+
+hide members
+@enduml
