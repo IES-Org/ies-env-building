@@ -44,3 +44,33 @@ There are two other broad classifiers for `building:StructureUnitState` that exa
 image:generated_diagrams/AllStructureUnitClassifiers.png[All Structure Unit Classifiers]
 
 Notice the we include the previously mentioned `building:StructureUnitState` for 53 Woodbine which picks off the classifiers needed.
+
+== 03.3 Monetary Estimates
+
+The concept of money in IES 4.3 is summarized in the as-is diagram below.  It mainly relates to the transfer of an amount of money - `ies:MoneyTransfer` and `ies:AmountOfMoney`.
+
+image:generated_diagrams/MoneyTransferAsIs.png[Money Transfer As-Is]
+
+The data in the sample is either a summary of the past year's energy costs or an overall estimate of the energy costs.  We have chosen to regard the cost proved as **estimates** of costs.  Our approach is described in the sections that follow.
+
+In the diagram below, we add `building:CostEstimate` as a sub class of `ies:Assessment` and the various estimates as as sub classes of `building:CostEstimate`.  This gives us an ability to additionally attach a confidence level to the estimates.
+
+image:generated_diagrams/MonetaryEstimates.png[Monetary Estimates]
+
+Before turning to the data, we need a method of describing 'per year'.  We subClass `ies:Duration` for this purpose, describing an `ies:NormalCalendarYear` as consisting of 356 days.
+
+image:generated_diagrams/NormalCalendarYear.png[Normal Calendar Year]
+
+=== Domestic Heating Cost Estimate
+
+Our data shows domestic heating cost of £381.00 per annum at 53 Woodbine.  The diagram below illustrates this.
+
+image:generated_diagrams/DomesticHeatingCostExample.png[Domestic Heating Cost Example]
+
+Notice that we continue the pattern of attaching these `ies:Assessments` to the main `ies:State` that is the overall `building:EPCAssessment`.
+
+The balance all fall into the same pattern and are shown in bulk below:
+
+image:generated_diagrams/AllCostEstimatesExample.png[All Cost Estimates Example]
+![All Energy Costs at 53 Woodbine](/Users/simonshapiro/geospatial/real-estate-v0.7/60-qa-ready-documents/AllCostsAt53.png)
+

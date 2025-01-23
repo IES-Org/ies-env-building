@@ -1,0 +1,52 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-building {
+class "DomesticLightingCostEstimate" << (I,#ccccff) ies-building:CostEstimate >> #FFC0CB;text:000000
+class "DomesticWaterHeatingCostEstimate" << (I,#ccccff) ies-building:CostEstimate >> #FFC0CB;text:000000
+class "DomesticHeatingCostEstimate" << (I,#ccccff) ies-building:CostEstimate >> #FFC0CB;text:000000
+class "CostEstimate" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
+}
+package ies {
+class "AssetState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "Asset" << (C,#ccccff) ies:AssetState >> #ebe134;text:000000
+class "Element" << (C,#ccccff) ies:Thing >> #eeeeee;text:000000
+class "Assessment" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
+class "Entity" << (C,#ccccff) ies:Element >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) http://www.w3.org/2000/01/rdf-schema#:Resource >> #eeeeee;text:000000
+class "BusinessEvent" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
+class "TradeEvent" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
+class "transferValue" << (P,#ccccff) >> #D3D3D3;text:000000
+class "MoneyTransfer" << (C,#ccccff) ies:BusinessEvent >> #FFC0CB;text:000000
+class "Event" << (C,#ccccff) ies:Element >> #FFC0CB;text:000000
+class "State" << (C,#ccccff) ies:Element >> #f5c720;text:000000
+class "AmountOfMoney" << (C,#ccccff) ies:Asset >> #ebe134;text:000000
+}
+package http {
+class "ObjectProperty" << (I,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (I,#ccccff) >> #eeeeee;text:000000
+}
+"DomesticWaterHeatingCostEstimate" -[#blue]up-|> "CostEstimate"
+"DomesticLightingCostEstimate" -[#blue]up-|> "CostEstimate"
+"Asset" -[#blue]up-|> "Entity"
+"AmountOfMoney" -[#blue]up-|> "Asset"
+"Thing" -[#blue]up-|> "Resource"
+"MoneyTransfer" -[#blue]up-|> "BusinessEvent"
+"Entity" -[#blue]up-|> "Element"
+"transferValue" --> "MoneyTransfer" : "domain"
+"DomesticHeatingCostEstimate" -[#blue]up-|> "CostEstimate"
+"CostEstimate" -[#blue]up-|> "Assessment"
+"BusinessEvent" -[#blue]up-|> "Event"
+"State" -[#blue]up-|> "Element"
+"transferValue" -[#red,dashed]up-> "ObjectProperty"
+"transferValue" --> "AmountOfMoney" : "range"
+"AssetState" -[#blue]up-|> "State"
+"MoneyTransfer" -[#blue]up-|> "TradeEvent"
+"Element" -[#blue]up-|> "Thing"
+"Event" -[#blue]up-|> "Element"
+"Asset" -[#blue]up-|> "AssetState"
+"Assessment" -[#blue]up-|> "Event"
+"TradeEvent" -[#blue]up-|> "Event"
+
+hide members
+@enduml
