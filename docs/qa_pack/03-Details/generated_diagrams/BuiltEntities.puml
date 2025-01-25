@@ -1,0 +1,87 @@
+@startuml
+skinparam linetype ortho
+left to right direction 
+package building {
+class "Window" << (C,#ccccff) building:BuiltEntity >> #ebe134;text:000000
+class "BuiltEntity" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+class "WallState" << (C,#ccccff) building:BuiltEntityState >> #f5c720;text:000000
+class "isBoundedByPartOf" << (P,#ccccff) >> #D3D3D3;text:000000
+class "RoofPortion" << (C,#ccccff) building:BuiltEntity >> #ebe134;text:000000
+class "PhysicallyBoundedSpace" << (C,#ccccff) building:Space >> #ebe134;text:000000
+class "WindowState" << (C,#ccccff) building:BuiltEntityState >> #f5c720;text:000000
+class "FloorPortion" << (C,#ccccff) building:FloorPortionState >> #ebe134;text:000000
+class "CeilingPortion" << (C,#ccccff) building:CeilingPortionState >> #ebe134;text:000000
+class "WallPortionState" << (C,#ccccff) building:BuiltEntityState >> #f5c720;text:000000
+class "StructureUnitOrSpace" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+class "SpaceState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "Wall" << (C,#ccccff) building:BuiltEntity >> #ebe134;text:000000
+class "Fireplace" << (C,#ccccff) building:BuiltEntity >> #ebe134;text:000000
+class "FloorState" << (C,#ccccff) building:BuiltEntityState >> #f5c720;text:000000
+class "RoofState" << (C,#ccccff) building:BuiltEntityState >> #f5c720;text:000000
+class "Floor" << (C,#ccccff) building:FloorState >> #ebe134;text:000000
+class "FireplaceState" << (C,#ccccff) building:BuiltEntityState >> #f5c720;text:000000
+class "WallPortion" << (C,#ccccff) building:WallPortionState >> #ebe134;text:000000
+class "Roof" << (C,#ccccff) building:BuiltEntity >> #ebe134;text:000000
+class "RoofPortionState" << (C,#ccccff) building:BuiltEntityState >> #f5c720;text:000000
+class "Space" << (C,#ccccff) building:StructureUnitOrSpace >> #ebe134;text:000000
+class "FloorPortionState" << (C,#ccccff) building:BuiltEntityState >> #f5c720;text:000000
+class "BuiltEntityState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "CeilingPortionState" << (C,#ccccff) building:BuiltEntityState >> #f5c720;text:000000
+note bottom of "isBoundedByPartOf": 'comment:\nThe relation that obtains between a\n`building:PhysicallyBoundedSpace` A and\n`building:BuiltEntity` B if and only if A has part of B as a\nboundary.'
+note bottom of "PhysicallyBoundedSpace": 'label:\nPhysically Bounded Space'
+note bottom of "isBoundedByPartOf": 'label:\nis bounded by part Of'
+note bottom of "PhysicallyBoundedSpace": 'comment:\nA `building:Space` that has physical boundaries. Usually, in\nthe form of Walls, Roof, and Floor.'
+}
+package http {
+class "ObjectProperty" << (I,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Element" << (I,#ccccff) >> #eeeeee;text:000000
+}
+"CeilingPortionState" -[#blue]up-|> "BuiltEntityState"
+"RoofPortionState" -[#blue]up-|> "BuiltEntityState"
+"WallState" -[#blue]up-|> "BuiltEntityState"
+"BuiltEntityState" -[#blue]up-|> "State"
+"isBoundedByPartOf" --> "PhysicallyBoundedSpace" : "domain"
+"Floor" -[#blue]up-|> "BuiltEntity"
+"Window" -[#blue]up-|> "WindowState"
+"WallPortion" -[#blue]up-|> "WallPortionState"
+"Fireplace" -[#blue]up-|> "FireplaceState"
+"Window" -[#blue]up-|> "BuiltEntity"
+"Space" -[#blue]up-|> "SpaceState"
+"Space" -[#blue]up-|> "Entity"
+"StructureUnitOrSpace" -[#blue]up-|> "Entity"
+"WallPortion" -[#blue]up-|> "BuiltEntity"
+"WallPortionState" -[#blue]up-|> "BuiltEntityState"
+"Wall" -[#blue]up-|> "WallState"
+"SpaceState" -[#blue]up-|> "State"
+"Roof" -[#blue]up-|> "RoofState"
+"Space" -[#blue]up-|> "StructureUnitOrSpace"
+"isBoundedByPartOf" -[#red,dashed]up-> "ObjectProperty"
+"FloorState" -[#blue]up-|> "BuiltEntityState"
+"isBoundedByPartOf" --> "Wall" : "range"
+"Wall" -[#blue]up-|> "BuiltEntity"
+"isBoundedByPartOf" --> "Roof" : "range"
+"RoofPortion" -[#blue]up-|> "BuiltEntity"
+"FloorPortion" -[#blue]up-|> "BuiltEntity"
+"PhysicallyBoundedSpace" -[#blue]up-|> "Space"
+"BuiltEntity" -[#blue]up-|> "BuiltEntityState"
+"StructureUnitOrSpace" -[#blue]up-|> "Element"
+"CeilingPortion" -[#blue]up-|> "BuiltEntity"
+"RoofState" -[#blue]up-|> "BuiltEntityState"
+"FloorPortion" -[#blue]up-|> "FloorPortionState"
+"CeilingPortion" -[#blue]up-|> "CeilingPortionState"
+"FireplaceState" -[#blue]up-|> "BuiltEntityState"
+"isBoundedByPartOf" --> "Floor" : "range"
+"BuiltEntity" -[#blue]up-|> "Entity"
+"WindowState" -[#blue]up-|> "BuiltEntityState"
+"Roof" -[#blue]up-|> "BuiltEntity"
+"RoofPortion" -[#blue]up-|> "RoofPortionState"
+"Floor" -[#blue]up-|> "FloorState"
+"FloorPortionState" -[#blue]up-|> "BuiltEntityState"
+"Fireplace" -[#blue]up-|> "BuiltEntity"
+
+hide members
+@enduml

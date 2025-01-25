@@ -74,3 +74,34 @@ The balance all fall into the same pattern and are shown in bulk below:
 image:generated_diagrams/AllCostEstimatesExample.png[All Cost Estimates Example]
 ![All Energy Costs at 53 Woodbine](/Users/simonshapiro/geospatial/real-estate-v0.7/60-qa-ready-documents/AllCostsAt53.png)
 
+== 03.4 Spaces and Built Entities
+
+The definition of `building:Structure` implies some additional classes that are described here.
+
+=== `building:Space`
+
+As we set out in 01-Identifier of this pack, the `building:Space` that is enclosed by a structure is often divided into smaller `building:Space`s by various arrangement of `building:BuiltElements`."*.  `building:Space` has subclasses (`rdfs:subClassOf`): `building:PhysicallyBoundedSpace`.  This is the `building:Space` on which the energy performance is performed.  As illustrated in the diagram below, which has been rotated to make it easier to read:
+
+image:generated_diagrams/BuiltEntities.png[Built Entities]
+
+There are three important ideas to highlight: 
+
+- As set out in 01-Identifier above, we have a new `rdfs:subClassOf` `ies:Entity`, being the conventional parts of buildings.  This is consistent with the conventional architecture models see link:https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuiltElement>[Ifc Built Element]
+
+- We introduce the idea that `building:BuiltEntities` are indeed `ies:Entity` and that parts (sections) of them can be the boundaries of some `building:PhysicallyBoundSpace`; conventionally walls, floors and roofs.
+
+- We introduce the notion of a *section of* wall, floor, roof.  This is need to handle those situations where a `building:Building` has a `building:Wall`, and we need to recognize part of it as the boundary of an `building:PhysicallyBoundedSpace`.
+
+=== Walls and their sections
+
+The image below shows the google street view from the front of the building in a main two rows of sample data.
+
+image:supporting_assets/DefiningAWall.png[Front of 53 Woodbine and Napoleon's Landing]
+
+In the upper image we see The front of Napoleon's Landing.  It could be argued from the image that the front of the building consists of a number of walls as there are clear concrete separators between each storey.  In this sort of construction, the skeleton is cast for the whole building and then the walls are built between them footnote:[Of course we may not care about that based on the level of detail we are trying to convey.  We are trying to recreate the engineering artifacts, we merely need as much precision as necessary for our specific use case.].  It is more difficult to argue that the is a separate wall in front of each flat/apartment on each storey.  We would rather create as sections of the wall, the boundaries of each flat.
+
+In the case of the lower panel, the wall between units 51 and 53 also have some nuance.  Is it one wall with each unit sharing a section of it, or do we regard them as separate walls?  Ultimately, is a question of modelling at an appropriate level of grain.
+
+=== Flooring
+
+`building:PhysicallyBoundedSpaces` often share flooring and it becomes hard to distinguish as individual floors those pieces that bound a particular space.

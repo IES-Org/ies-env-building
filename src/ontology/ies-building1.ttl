@@ -38,12 +38,16 @@ building:AllStoreysInAStructure a building:ClassOfStorey ;
     rdfs:subClassOf 
         ies:FiniteClassOfElement .
 
-building:AllWindowsInAStructure a building:ClassOfWindowState ;
+building:AllWindowsInAStructure a rdfs:Class ;
     rdfs:label "All Windows In A Structure" ;
     building:eachIsPartOf building:StructureState ;
     rdfs:comment "A `ies:FiniteClassOfElement` and `ClassOfWindowState` that is the class of all the `building:Window`s in a `building:Structure`." ;
     rdfs:subClassOf 
-        ies:FiniteClassOfElement .
+        ies:FiniteClassOfElement, building:ClassOfWindowState  .
+
+building:AllWallsOfAStructureUnit a rdfs:Class ;
+    building:eachMemberIsPartOf building:StructureUnitState ;
+    rdfs:subClassOf ies:FiniteClassOfElement, building:ClassOfWallState .
 
 building:Building a rdfs:Class ;
     rdfs:label "Building" ;
@@ -118,11 +122,11 @@ building:ClassOfAddressableLocationState a rdfs:Class ;
 """ ;
     rdfs:subClassOf ies:ClassOfLocationState .
 
-building:ClassOfAssetState a rdfs:Class ;
-    rdfs:label "Class Of Asset State" ;
-    ies:powertype ies:AssetState ;
-    rdfs:comment "An`ies:ClassOfState` that classifies `ies:AssetState`.  Instances of this class are `rdfs:subClass(es)Of` `ies:AssetState`." ;
-    rdfs:subClassOf ies:ClassOfState .
+# building:ClassOfAssetState a rdfs:Class ;
+#     rdfs:label "Class Of Asset State" ;
+#     ies:powertype ies:ClassOfAssetState ;
+#     rdfs:comment "An`ies:ClassOfState` that classifies `ies:AssetState`.  Instances of this class are `rdfs:subClass(es)Of` `ies:AssetState`." ;
+#     rdfs:subClassOf ies:ClassOfState .
 
 building:ClassOfBuilding a rdfs:Class ;
     rdfs:label "Class Of Building" ;
@@ -339,7 +343,13 @@ building:FireplaceState a rdfs:Class ;
 building:Floor a rdfs:Class ;
     rdfs:label "Floor"@en ;
     ies:powertype building:ClassOfFloor ;
-    rdfs:comment "A `building:BuiltEntity` that is a horizontal structural component of a building that provides a surface for occupants to walk on and supports the load of furniture, fixtures, and other elements within a `building:Space`." ;
+    rdfs:comment """A `building:BuiltEntity` that is a horizontal structural component of a building that provides a surface for occupants to walk on and supports the load of furniture, fixtures, and other elements within a `building:Space`. Floors serve as physical boundaries between vertical levels in a multistory building and may also act as thermal, acoustic, or fire-resistant barriers. 
+    A floor is considered distinct when it:
+	  •	Separates different vertical levels in the building;
+	  •	Is constructed as an independent structural element;
+	  •	Serves a distinct function (e.g., parking deck, mezzanine);
+	  •	Uses a different material or construction method; or
+	  •	Is divided by a significant opening or void that results in independent sections.""" ;
     rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringFLOORING>,
         <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSlabFLOOR> ;
     rdfs:subClassOf building:BuiltEntity,
@@ -405,9 +415,6 @@ building:NormalCalendarYear a rdfs:Class ;
 building:PhysicallyBoundedSpace a rdfs:Class ;
     rdfs:label "Physically Bounded Space" ;
     rdfs:comment "A `building:Space` that has physical boundaries.  Usually, in the form of Walls, Roof, and Floor." ;
-    rdfs:isBoundedByPartOf building:Floor,
-        building:Roof,
-        building:Wall ;
     rdfs:subClassOf building:Space .
 
 building:Roof a rdfs:Class ;
@@ -451,10 +458,16 @@ building:SAPRatingCalculation a rdfs:Class ;
     rdfs:comment "An `ies:Assessment` that is the calculation of the SAP Rating based on details provide during the `building:EPCAssessment`." ;
     rdfs:subClassOf ies:Assessment .
 
+building:isBoundedBy a owl:ObjectProperty ;
+    rdfs:label "is bounded by" ;
+    rdfs:comment "A relationship that obtains between an instance of `building:PhysicallyBoundedSpace` and `building:BuiltEntitySection` in which they enclose the `building:PhysicallyBoundedSpace`." ;
+    rdfs:domain building:PhysicallyBoundedSpace ;
+    rdfs:range building:BuiltEntitySection .
+
 building:Space a rdfs:Class ;
     rdfs:label "Space" ;
     ies:powertype building:ClassOfSpace ;
-    rdfs:comment "An `ies:Entity` that is a volume or area bounded by part of (`building:isBoundedByPartOf`) some `building:BuiltEntity` or other conventionally agreed (fiat) bonudary.  'Space' is a common term in architecture." ;
+    rdfs:comment "An `ies:Entity` that is a volume or area bounded some `building:WallSection`, `building:FloorSection`, or `building:RoofSection`. 'Space' is a common term in architecture." ;
     rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> ;
     rdfs:subClassOf building:SpaceState, 
         ies:Entity ,
@@ -600,10 +613,68 @@ building:Ventilation a rdfs:Class ;
 building:Wall a rdfs:Class ;
     rdfs:label "Wall"@en ;
     ies:powertype building:ClassOfWall ;
-    rdfs:comment "A `building:BuiltEntity` that is a vertical structure that defines and encloses spaces within a building, providing support, shelter, and separation. Walls can be load-bearing, contributing to the structural integrity of the building, or non-load-bearing, primarily serving to divide interior spaces." ;
+    rdfs:comment "A `building:BuiltEntity` that is a vertical structure that defines and encloses spaces within a building, providing support, shelter, and separation. Walls can be load-bearing, contributing to the structural integrity of the building, or non-load-bearing, primarily serving to divide interior spaces.  While openings (e.g., doors, windows) modify the geometry of a wall, they do not inherently divide it into separate entities unless the sections on either side of the opening are structurally, functionally, or materially distinct." ;
+    skos:example """
+    A Long Facade Wall With Windows:
+	
+    A 20m-long external wall contains 5 windows, is still one wall because:
+	  •	The material, structure, and function are consistent throughout.
+	  •	The windows are just modifications (openings) in the wall’s geometry.
+    """ ;
+    skos:example """
+    A Wall with a Large Sliding Door:
+	
+    An internal partition wall contains a large sliding door opening (e.g., 4m wide), is still one wall unless:
+	  •	The sections on either side of the opening are made of different materials (e.g., drywall on one side, glass on the other).
+	  •	The wall is structurally independent on either side of the opening.
+    """ ;
+    skos:example """
+    """ ;
+    skos:note "Treat walls as divided only when there’s a clear structural, functional, or material reason." ;
     rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWall> ;
     rdfs:subClassOf building:BuiltEntity,
         building:WallState .
+
+building:BuiltEntitySection a rdfs:Class ;
+    rdfs:comment "A `building:BuiltEntity that is a section of `building:Wall` contained within a boundary, according to some coordinate reference system. A `building:BuiltEntitySection` is part of the `building:BuiltEntity` and may be distinguished based on geometry, material, or function, but remains part of the overall `building:BuiltEntity`." ;
+    rdfs:label "Built Entity Section" ;
+    building:eachMemberIsPartOfSomeMemberOf building:BuiltEntity ;
+    rdfs:subClassOf building:BuiltEntity, building:BuiltEntitySectionState .
+
+building:BuiltEntitySectionState a rdfs:Class ;
+    rdfs:label "Wall Section State" ;
+    rdfs:comment "A `building:BuiltEntityState` that is the state of the `building:BuiltEntitySection` from time to time." ;
+    rdfs:subClassOf building:BuiltEntityState .
+
+building:WallSection a rdfs:Class ;
+    rdfs:comment "A `building:BuiltEntity that is a section of `building:Wall` contained within a boundary, according to some coordinate reference system. A `building:WallSection` is part of the `building:Wall` and may be distinguished based on geometry, material, or function, but remains part of the overall `building:Wall`." ;
+    rdfs:label "Wall Section" ;
+    rdfs:subClassOf building:BuiltEntitySection, building:WallSectionState .
+
+building:WallSectionState a rdfs:Class ;
+    rdfs:label "Wall Section State" ;
+    rdfs:comment "A `building:BuiltEntityState` that is the state of the `building:WallSection` from time to time." ;
+    rdfs:subClassOf building:BuiltEntitySectionState .
+
+building:FloorSection a rdfs:Class ;
+    rdfs:comment "A `building:BuiltEntity that is a section of `building:Floor` contained within a boundary, according to some coordinate reference system. A `building:FloorSection` is part of the `building:Floor` and may be distinguished based on geometry, material, or function, but remains part of the overall `building:Floor`." ;
+    rdfs:label "Floor Section" ;
+    rdfs:subClassOf building:BuiltEntitySection, building:FloorSectionState .
+
+building:FloorSectionState a rdfs:Class ;
+    rdfs:label "Floor Section State" ;
+    rdfs:comment "A `building:BuiltEntityState` that is the state of the `building:FloorSection` from time to time." ;
+    rdfs:subClassOf building:BuiltEntityState .
+
+building:RoofSection a rdfs:Class ;
+    rdfs:comment "A `building:BuiltEntity that is a section of `building:Roof` contained within a boundary, according to some coordinate reference system. A `building:RoofSection` is part of the `building:Roof` and may be distinguished based on geometry, material, or function, but remains part of the overall `building:Roof`." ;
+    rdfs:label "Roof Section" ;
+    rdfs:subClassOf building:BuiltEntityState, building:RoofSectionState .
+
+building:RoofSectionState a rdfs:Class ;
+    rdfs:label "Roof Section State" ;
+    rdfs:comment "A `building:BuiltEntityState` that is the state of the `building:RoofSection` from time to time." ;
+    rdfs:subClassOf building:BuiltEntitySectionState .
 
 building:WallConstruction a rdfs:Class ;
     rdfs:label "Wall By Construction"@en ;
@@ -630,7 +701,7 @@ building:Window a rdfs:Class ;
         building:WindowState .
 
 building:WindowState a rdfs:Class ;
-    rdfs:label "WindowState"@en ;
+    rdfs:label "Window State"@en ;
     ies:powertype building:ClassOfWindowState ;
     rdfs:comment "A `building:BuiltEntityState` that is the temporal State of a `building:Window`." ;
     rdfs:subClassOf building:BuiltEntityState .
@@ -1012,10 +1083,12 @@ building:hasQuantity a owl:ObjectProperty ;
     skos:note "Expected in IES 4.4" .
 
 building:isBoundedByPartOf a owl:ObjectProperty ;
-    rdfs:label "Is Bounded By Part Of" ;
+    rdfs:label "is bounded by part Of" ;
     rdfs:comment "The relation that obtains between a `building:PhysicallyBoundedSpace` A and `building:BuiltEntity` B if and only if A has part of B as a boundary." ;
-    rdfs:domain ies:PhysicallyBoundedSpace ;
-    rdfs:range ies:BuiltEntity .
+    rdfs:domain building:PhysicallyBoundedSpace ;
+    rdfs:range building:Floor,
+        building:Roof,
+        building:Wall .
 
 building:CO2 a building:ChemicalCompound ;
     rdfs:label "CO2" ;
@@ -1314,7 +1387,7 @@ building:FlowStream a rdfs:Class ;
 
 building:EnergySupply a rdfs:Class ;
     rdfs:label "Energy Supply" ;
-    rdfs:comment "An instance of `ies:ClassOfEvent` that is the supply of a portion usable energy. " ;
+    rdfs:comment "An instance of `ies:ClassOfEvent` that is the supply of a section usable energy. " ;
     rdfs:subClassOf ies:Event .
 
 building:MainsGasSupply a rdfs:Class ;

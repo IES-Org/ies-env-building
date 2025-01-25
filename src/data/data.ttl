@@ -138,11 +138,6 @@ ex:ST_c5a6f036 a building:EnvironmentalImpactRatingCalculation ;
 #     ies:isStateOf ex:PROTO_da6be1e8 ;
 #     skos:note "We have nothing to say about any floor" .
 
-# ex:WALL_ST_eb6 a building:InsulatedWall ;
-#     ies:isPartOf ex:PROTO_ST_5a5,
-#         building:WallStateInPluriverse ;
-#     ies:isStateOf ex:PROTO_da6be1e8 ;
-#     skos:note "We have nothing to say about any wall" .
 
 # ex:WALL_ST_f74 a building:TimberFrame ;
 #     ies:isPartOf ex:PROTO_ST_5a5,
@@ -231,6 +226,19 @@ ex:769214a3 a building:Building ;
     rdfs:label "A terrace of units in Woodbine Close" ;
     ies:inLocation ex:LOC_1e9467 .
 
+ex:Wall_51_53 a building:Wall ;
+    rdfs:label "The wall between units 51 and 53" ;
+    ies:isPartOf ex:PROTO_da6be1e8 .
+
+ex:Space_53 a building:PhysicallyBoundedSpace ;
+    rdfs:label "A `building:Space` within 53 Woodside" ;
+    ies:isPartOf ex:PROTO_da6be1e8 ;
+    building:isBoundedBy ex:Wall_Section_LHS .
+
+ex:Wall_Section_LHS a building:WallSection ;
+    rdfs:label "A section of the wall between 51 and 53 woodbine that is shared between them" ;
+    ies:isPartOf ex:Wall_51_53 .
+    
 ex:EPC_Acme a ies:CommercialOrganisation ;
     rdfs:label "Acme Ltd - An illustrative commercial firm" .
 
