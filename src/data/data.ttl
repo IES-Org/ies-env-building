@@ -226,7 +226,7 @@ ex:769214a3 a building:Building ;
     rdfs:label "A terrace of units in Woodbine Close" ;
     ies:inLocation ex:LOC_1e9467 .
 
-ex:Wall_51_53 a building:InsulatedWall ;
+ex:Wall_51_53 a building:InsulatedWall, building:TimberFrame ;
     rdfs:label "The wall between units 51 and 53" ;
     ies:isPartOf ex:769214a3 .
 
@@ -240,6 +240,12 @@ ex:AllWallsAt53Insulated a building:AllAssessedWall, building:InsulatedWall ;
 
 ex:AllWallSectionsAt53Insulated a building:WallSection ;
     ies:isPartOf ex:AllWallsAt53Insulated .
+
+ex:AllWallsAt53TimberFrame a building:AllAssessedWall, building:TimberFrame ;
+    ies:isPartOf ex:PROTO_da6be1e8 .
+
+ex:AllWallSectionsAt53TimberFrame a building:WallSection ;
+    ies:isPartOf ex:AllWallsAt53TimberFrame .
 
 ex:Wall_Section_LHS a building:WallSection ;
     rdfs:label "A section of the wall between 51 and 53 woodbine that is shared between them" ;

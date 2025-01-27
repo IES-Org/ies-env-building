@@ -122,8 +122,15 @@ In the example, we describe, mainly using part-hood (`ies:isPartOf`) the fact th
 
 Having a method for representing in some detail specific walls, we turn our attention to the energy performance sample data.  This gives values for *all* walls rather than a specific wall.  In order to model this, we will use `ies:FiniteClassOfElement` as follows:
 
-We establish a `building:AllAssessedWall` and a `building:AllAssessedWallSections` as respective instances of `building:ClassOfWall` and `building:ClassOfWallSection` that are also `rdfs:subClassOf` `ies:FiniteClassOfElement`.  This allows individual `building:Wall` and `building:WallSections` to be "aggregated" following the IES pattern for finite collections.  Doing so, creates via the the `ies:powertype`, an `rdfs:subClassOf` `building:Wall` or `building:WallSection`.  The sample data instance `ex:AllWallsAt53Insulated` of `building:AllAssessedWall`, in a sense "fuses" all sections of `building:InsulatedWall` into a single `building:Wall`, a section of which is the boundary of the `building:InteriorOfAStructureUnit` of 53 Woodbine. This rather complicated arrangement is show in the diagram below:
+We establish a `building:AllAssessedWall` and a `building:AllAssessedWallSections` as respective instances of `building:ClassOfWall` and `building:ClassOfWallSection` that are also `rdfs:subClassOf` `ies:FiniteClassOfElement`.  This allows individual `building:Wall` and `building:WallSections` to be "aggregated" following the IES pattern for finite collections.  Doing so, creates via the the `ies:powertype`, an `rdfs:subClassOf` `building:Wall` or `building:WallSection`.  The sample data instance `ex:AllWallsAt53Insulated` of `building:AllAssessedWall`, in a sense "fuses" all `building:InsulatedWalls` into a single `building:Wall`, a section of which is the boundary of the `building:InteriorOfAStructureUnit` of 53 Woodbine. This rather complicated arrangement is show in the diagram below:
 
+image:generated_diagrams/AllAssessedWallsExample.png[Insulated Walls as a collection]
+
+`building:InsulatedWall` is one of the classifications via `building:WallInsulation`, the other one is `building:WallConstruction`.  All available values from the sample data are shown in the diagram below:
+
+image:generated_diagrams/WallClassifiers.png[Wall Classifiers and Example]
+
+We have also added the appropriate data for `building:WallConstruction` to our example and diagram.footnote:[The sample data stated this is a "TimberFrame" which is hard to believe looking at the photo of 53 Woodbine.]
 
 
 === Flooring
