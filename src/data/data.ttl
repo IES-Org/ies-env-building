@@ -226,18 +226,24 @@ ex:769214a3 a building:Building ;
     rdfs:label "A terrace of units in Woodbine Close" ;
     ies:inLocation ex:LOC_1e9467 .
 
-ex:Wall_51_53 a building:Wall ;
+ex:Wall_51_53 a building:InsulatedWall ;
     rdfs:label "The wall between units 51 and 53" ;
-    ies:isPartOf ex:PROTO_da6be1e8 .
+    ies:isPartOf ex:769214a3 .
 
-ex:Space_53 a building:PhysicallyBoundedSpace ;
+ex:Space_53 a building:InteriorOfAStructureUnit ;
     rdfs:label "A `building:Space` within 53 Woodside" ;
     ies:isPartOf ex:PROTO_da6be1e8 ;
-    building:isBoundedBy ex:Wall_Section_LHS .
+    building:isBoundedBy ex:Wall_Section_LHS, ex:AllWallSectionsAt53Insulated .
+
+ex:AllWallsAt53Insulated a building:AllAssessedWall, building:InsulatedWall ;
+    ies:isPartOf ex:PROTO_da6be1e8 .
+
+ex:AllWallSectionsAt53Insulated a building:WallSection ;
+    ies:isPartOf ex:AllWallsAt53Insulated .
 
 ex:Wall_Section_LHS a building:WallSection ;
     rdfs:label "A section of the wall between 51 and 53 woodbine that is shared between them" ;
-    ies:isPartOf ex:Wall_51_53 .
+    ies:isPartOf ex:Wall_51_53, ex:AllWallSectionsAt53Insulated .
     
 ex:EPC_Acme a ies:CommercialOrganisation ;
     rdfs:label "Acme Ltd - An illustrative commercial firm" .

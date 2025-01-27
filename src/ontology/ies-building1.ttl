@@ -1,3 +1,4 @@
+@prefix : <file:///Users/simonshapiro/ies-building/src/ontology/ies-building1.ttl#> .
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
 @prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -27,9 +28,19 @@ building:AddressableLocationState a rdfs:Class ;
 building:AllFireplacesInAStructure a building:ClassOfFireplaceState ;
     rdfs:label "All Fireplaces In A Structure" ;
     building:eachIsPartOf building:StructureState ;
-    rdfs:comment "A `ies:FiniteClassOfElement` and `building:ClassOfFireplaceState` that is the class of all the `building:Fireplace`s in a `building:Structure`." ;
+    rdfs:comment "An `ies:FiniteClassOfElement` and `building:ClassOfFireplaceState` that is the class of all the `building:Fireplace`s in a `building:Structure`." ;
     rdfs:subClassOf 
         ies:FiniteClassOfElement .
+
+building:AllAssessedWall a building:ClassOfWall ;
+    rdfs:label "All Assessed Walls" ;
+    rdfs:label "An `ies:FiniteClassOfElement` that is the class of all the `building:Walls` assessed (during an ies:Assessment)." ;
+    rdfs:subClassOf ies:FiniteClassOfElement .
+
+building:AllAssessedWallSection a building:ClassOfWallSection ;
+    rdfs:label "All Assessed Wall Sections" ;
+    rdfs:label "An `ies:FiniteClassOfElement` that is the class of all the `building:WallSections` assessed (during an ies:Assessment)." ;
+    rdfs:subClassOf ies:FiniteClassOfElement .
 
 building:AllStoreysInAStructure a building:ClassOfStorey ;
     rdfs:label "All Storeys In A Structure" ;
@@ -417,6 +428,12 @@ building:PhysicallyBoundedSpace a rdfs:Class ;
     rdfs:comment "A `building:Space` that has physical boundaries.  Usually, in the form of Walls, Roof, and Floor." ;
     rdfs:subClassOf building:Space .
 
+building:InteriorOfAStructureUnit a rdfs:Class ;
+    rdfs:label "Interior Of A Structure Unit" ;
+    rdfs:comment "A `building:PhysicallyBoundedSpace` that is the complete interior space of some `building:StructureUnit`." ;
+    building:eachMemberIsPartOfSomeMemberOf building:StructureUnit ;
+    rdfs:subClassOf building:PhysicallyBoundedSpace .
+
 building:Roof a rdfs:Class ;
     rdfs:label "Roof"@en ;
     ies:powertype building:ClassOfRoof ;
@@ -649,12 +666,24 @@ building:BuiltEntitySectionState a rdfs:Class ;
 building:WallSection a rdfs:Class ;
     rdfs:comment "A `building:BuiltEntity that is a section of `building:Wall` contained within a boundary, according to some coordinate reference system. A `building:WallSection` is part of the `building:Wall` and may be distinguished based on geometry, material, or function, but remains part of the overall `building:Wall`." ;
     rdfs:label "Wall Section" ;
+    ies:powertype building:ClassOfWallSection ;
     rdfs:subClassOf building:BuiltEntitySection, building:WallSectionState .
+
+building:ClassOfWallSection a rdfs:Class ;
+    rdfs:comment "A `building:ClassOfBuiltEntity` that classifies `building:WallSection`.  Instances of this class are `rdfs:subClassOf` `building:WallSection` " ;
+    rdfs:label "Class Of Wall Section" ;
+    rdfs:subClassOf building:ClassOfBuiltEntity .
 
 building:WallSectionState a rdfs:Class ;
     rdfs:label "Wall Section State" ;
     rdfs:comment "A `building:BuiltEntityState` that is the state of the `building:WallSection` from time to time." ;
+    ies:powertype building:ClassOfWallSectionState ;
     rdfs:subClassOf building:BuiltEntitySectionState .
+
+building:ClassOfWallSectionState a rdfs:Class ;
+    rdfs:comment "A `building:ClassOfBuiltEntity` that classifies `building:WallSectionState`.  Instances of this class are `rdfs:subClassOf` `building:WallSectionState` " ;
+    rdfs:label "Class Of Wall Section State" ;
+    rdfs:subClassOf building:ClassOfBuiltEntity .
 
 building:FloorSection a rdfs:Class ;
     rdfs:comment "A `building:BuiltEntity that is a section of `building:Floor` contained within a boundary, according to some coordinate reference system. A `building:FloorSection` is part of the `building:Floor` and may be distinguished based on geometry, material, or function, but remains part of the overall `building:Floor`." ;
@@ -875,6 +904,7 @@ building:InsulatedFloor a building:FloorInsulation ;
 building:InsulatedWall a building:WallInsulation ;
     rdfs:label "Insulated Wall" ;
     rdfs:comment "An instance of `building:WallInsulation` that is the class of `building:Wall` that are insulated." .
+    # rdfs:subClassOf building:Wall .
 
 building:InsulatedWithThatched a building:RoofInsulationLocation ;
     rdfs:label "Insulated With Thatched" ;

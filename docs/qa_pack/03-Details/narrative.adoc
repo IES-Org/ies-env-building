@@ -80,7 +80,7 @@ The definition of `building:Structure` implies some additional classes that are 
 
 === `building:Space`
 
-As we set out in 01-Identifier of this pack, the `building:Space` that is enclosed by a structure is often divided into smaller `building:Space`s by various arrangement of `building:BuiltElements`."*.  `building:Space` has subclasses (`rdfs:subClassOf`): `building:PhysicallyBoundedSpace`.  This is the `building:Space` on which the energy performance is performed.  As illustrated in the diagram below, which has been rotated to make it easier to read:
+As we set out in 01-Identifier of this pack, the `building:Space` that is enclosed by a structure is often divided into smaller `building:Space`s by various arrangement of `building:BuiltElements`.  `building:Space` has subclasses (`rdfs:subClassOf`): `building:PhysicallyBoundedSpace`.  As illustrated in the diagram below:
 
 image:generated_diagrams/BuiltEntities.png[Built Entities]
 
@@ -90,7 +90,7 @@ There are three important ideas to highlight:
 
 - We introduce the idea that `building:BuiltEntities` are indeed `ies:Entity` and that parts (sections) of them can be the boundaries of some `building:PhysicallyBoundSpace`; conventionally walls, floors and roofs.
 
-- We introduce the notion of a *section of* wall, floor, roof.  This is need to handle those situations where a `building:Building` has a `building:Wall`, and we need to recognize part of it as the boundary of an `building:PhysicallyBoundedSpace`.
+- We introduce the notion of a *section of* wall, floor, roof.  This is needed to handle those situations where a `building:Building` has a `building:Wall`, and we need to recognize part of it as the boundary of an `building:PhysicallyBoundedSpace`.
 
 === Walls and their sections
 
@@ -98,9 +98,33 @@ The image below shows the google street view from the front of the building in a
 
 image:supporting_assets/DefiningAWall.png[Front of 53 Woodbine and Napoleon's Landing]
 
-In the upper image we see The front of Napoleon's Landing.  It could be argued from the image that the front of the building consists of a number of walls as there are clear concrete separators between each storey.  In this sort of construction, the skeleton is cast for the whole building and then the walls are built between them footnote:[Of course we may not care about that based on the level of detail we are trying to convey.  We are trying to recreate the engineering artifacts, we merely need as much precision as necessary for our specific use case.].  It is more difficult to argue that the is a separate wall in front of each flat/apartment on each storey.  We would rather create as sections of the wall, the boundaries of each flat.
+In the upper image we see The front of Napoleon's Landing.  It could be argued from the image that the front of the building consists of a number of walls as there are clear concrete separators between each storey.  In this sort of construction, the skeleton is cast for the whole building and then the walls are built between them footnote:[Of course we may not care about that based on the level of detail we are trying to convey.  We are trying to recreate the engineering artifacts, we merely need as much precision as necessary for our specific use case.].  It is more difficult to argue that there is a separate wall in front of each flat/apartment on each storey.  We would rather create sections of the wall that are the boundaries of each flat.
 
 In the case of the lower panel, the wall between units 51 and 53 also have some nuance.  Is it one wall with each unit sharing a section of it, or do we regard them as separate walls?  Ultimately, is a question of modelling at an appropriate level of grain.
+
+The diagram below isolates the classes describing walls.
+
+image:generated_diagrams/WallEntities.png[Wall Entities]
+
+Notice we have two `building:ClassOfWall` whose in instances will set out walls by insulation method, and walls by construction method.
+
+==== A specific Wall
+
+In the example data we have modelled the wall between 51 and 53 Woodbine, as shown below:
+
+image:generated_diagrams/WallExample.png[Wall Example]
+
+Notice that we have introduced the `rdfs:subClassOf` `building:PhysicallyBoundedSpace` `building:InteriorOfAStructureUnit` as the complete interior space, the boundary of which is the subject of certain energy performance analyses.
+
+In the example, we describe, mainly using part-hood (`ies:isPartOf`) the fact the a section of the wall between units 51 and 53 is part of the boundary of 53 Woodbine's interior space.
+
+==== Assessing All Walls
+
+Having a method for representing in some detail specific walls, we turn our attention to the energy performance sample data.  This gives values for *all* walls rather than a specific wall.  In order to model this, we will use `ies:FiniteClassOfElement` as follows:
+
+We establish a `building:AllAssessedWall` and a `building:AllAssessedWallSections` as respective instances of `building:ClassOfWall` and `building:ClassOfWallSection` that are also `rdfs:subClassOf` `ies:FiniteClassOfElement`.  This allows individual `building:Wall` and `building:WallSections` to be "aggregated" following the IES pattern for finite collections.  Doing so, creates via the the `ies:powertype`, an `rdfs:subClassOf` `building:Wall` or `building:WallSection`.  The sample data instance `ex:AllWallsAt53Insulated` of `building:AllAssessedWall`, in a sense "fuses" all sections of `building:InsulatedWall` into a single `building:Wall`, a section of which is the boundary of the `building:InteriorOfAStructureUnit` of 53 Woodbine. This rather complicated arrangement is show in the diagram below:
+
+
 
 === Flooring
 
