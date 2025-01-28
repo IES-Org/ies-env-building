@@ -53,7 +53,7 @@ ex:EPC_Acme_as_EnergyAssessor a building:AccreditedEnergyAssessor ;
     ies:isStateOf ex:EPC_Acme .
 
 # ex:GBP_ES_4a3 a building:MoneyTransferEstimate ;
-#     ies:assessed ex:HeatingCost_b11,
+#     building:assessedStateForEnergyPerformance ex:HeatingCost_b11,
 #         ex:LightingCost_1ee,
 #         ex:WaterHeatingCost_fd9 ;
 #     ies:hmlConfidence "HIGH" ;
@@ -95,7 +95,7 @@ ex:ST_5807b526a a building:FloorState ;
     ies:isPartOf ex:PROTO_ST_5a5 .
 
 ex:ST_5a3e3f54 a building:CO2EmissionEstimate ;
-    ies:assessed [ a building:CO2Emission ;
+    building:assessedStateForEnergyPerformance [ a building:CO2Emission ;
             ies:hasCharacteristic building:TypicalYear ;
             ies:hasQuantity [ a qudt:Quantity ;
                     qudt:unit unit:TONNE ;
@@ -109,11 +109,30 @@ ex:ST_6a894473 a building:ConstructedState ;
     ies:isPartOf ex:ST_ee9d13da ;
     ies:isStateOf ex:PROTO_da6be1e8 .
 
+ex:SAPRating74 a building:SAPRating ;
+    ies:allHaveCharacteristic [
+                        a building:SAPRatingValue ;
+                        ies:hasValue [ 
+                            a ies:MeasureValue ;
+                            ies:representationValue 74 
+                            ] 
+    ].
+
+ex:EnvironmentalImpact73 a building:EnvironmentalImpactRating ;
+    ies:allHaveCharacteristic [
+        a building:EnvironmentalImpactRatingValue ;
+        ies:hasValue [
+            a ies:MeasureValue ;
+            ies:representationValue 73 
+        ]
+    ] .
+
 ex:ST_8f5545ae a building:SAPRatingCalculation ;
-    ies:assessed [ a building:SAPRating ;
-            ies:hasValue [ a ies:MeasureValue ;
-                    ies:representationValue 74 ] ] ;
-    ies:isPartOf ex:PROTO_ST_5a5 .
+    building:assessedStateForEnergyPerformance [
+                a ex:SAPRating74 ;
+                ies:isPartOf ex:PROTO_ST_5a5 ;
+                ies:isStateOf ex:PROTO_da6be1e8 ;
+                ] .
 
 # ex:ST_9f77b1c1 a ies:EventParticipant,
 #         building:StructureState ;
@@ -127,10 +146,11 @@ ex:ST_9f9e6b33 a ies:Assessor ;
     ies:isParticpantIn ex:EV_4d3a20ce .
 
 ex:ST_c5a6f036 a building:EnvironmentalImpactRatingCalculation ;
-    ies:assessed [ a building:EnvironmentalImpactRating ;
-            ies:hasValue [ a ies:MeasureValue ;
-                    ies:representationValue 73 ] ] ;
-    ies:isPartOf ex:PROTO_ST_5a5 .
+    building:assessedStateForEnergyPerformance [
+                    a ex:EnvironmentalImpact73 ;
+                    ies:isPartOf ex:PROTO_ST_5a5 ;
+                    ies:isStateOf ex:PROTO_da6be1e8 ; 
+                ].
 
 # ex:ST_f9a96ce8 a building:Suspended ;
 #     ies:isPartOf ex:PROTO_ST_5a5,
@@ -165,22 +185,34 @@ ex:FE_e53 a building:AllStoreysInAStructure ;
     ies:isPartOf ex:NL_a2a .
 
 ex:HeatingCost_b11 a building:DomesticHeatingCostEstimate ;
-    ies:assessed [ a ies:AmountOfMoney ;
+    building:assessedStateForEnergyPerformance [
+        a building:StructureUnitState ;
+        ies:isPartOf ex:PROTO_ST_5a5 ;
+        ies:isStateOf ex:PROTO_da6be1e8 ;
+        building:estimateOfEnergyCost [ 
+            a ies:AmountOfMoney ;
             ies:currencyAmount 381.0 ;
-            ies:currencyDenomination ex:GBP ] ;
-    ies:hasCharacteristic ex:TypicalYear ;
-    ies:isPartOf ex:PROTO_ST_5a5 .
+            ies:currencyDenomination ex:GBP ;
+            ies:hasCharacteristic ex:TypicalYear 
+        ] ;
+    ].
 
 ex:LOC_f48d60dd a building:AddressableLocation ;
     rdfs:label "An AddressableLocation corresponding to 53 Woodbine." ;
     ies:isIdentifiedBy ex:UPRN_10023713141 .
 
 ex:LightingCost_1ee a building:DomesticLightingCostEstimate ;
-    ies:assessed [ a ies:AmountOfMoney ;
+    building:assessedStateForEnergyPerformance [
+        a building:StructureUnitState ;
+        ies:isPartOf ex:PROTO_ST_5a5 ;
+        ies:isStateOf ex:PROTO_da6be1e8 ;
+        building:estimateOfEnergyCost [ 
+            a ies:AmountOfMoney ;
             ies:currencyAmount 81.0 ;
-            ies:currencyDenomination ex:GBP ] ;
-    ies:hasCharacteristic ex:TypicalYear ;
-    ies:isPartOf ex:PROTO_ST_5a5 .
+            ies:currencyDenomination ex:GBP ; 
+            ies:hasCharacteristic ex:TypicalYear 
+        ] ;
+    ] .
 
 ex:Loc_566a9b9c a ies:Location ;
     rdfs:label "The area covered by UK postal code PO36 8JS" ;
@@ -206,11 +238,17 @@ ex:ST_ee9d13da a building:ConstructedState ;
     ies:isStateOf ex:769214a3 .
 
 ex:WaterHeatingCost_fd9 a building:DomesticWaterHeatingCostEstimate ;
-    ies:assessed [ a ies:AmountOfMoney ;
+    building:assessedStateForEnergyPerformance [
+        a building:StructureUnitState ;
+        ies:isPartOf ex:PROTO_ST_5a5 ;
+        ies:isStateOf ex:PROTO_da6be1e8 ; 
+        building:estimateOfEnergyCost [ 
+            a ies:AmountOfMoney ;
             ies:currencyAmount 122.0 ;
-            ies:currencyDenomination ex:GBP ] ;
-    ies:hasCharacteristic ex:TypicalYear ;
-    ies:isPartOf ex:PROTO_ST_5a5 .
+            ies:currencyDenomination ex:GBP ;
+            ies:hasCharacteristic ex:TypicalYear 
+        ] ;
+    ].
 
 ex:_6c60c62a a ies:FirstLineOfAddress ;
     rdfs:label "53, Woodbine Close" .
@@ -288,7 +326,7 @@ ex:LOC_1e9467 a ies:Location ;
 
 ex:EV_4d3a20ce a building:EPCAssessment ;
     rdfs:label "The energy performance assessment of 53 Woodbine." ;
-    ies:assessed ex:PROTO_ST_5a5 .
+    building:assessedStateForEnergyPerformance ex:PROTO_ST_5a5 .
 
 ex:AR_604 a building:EnergyPerformanceAssessmentResult ;
     rdfs:label "The result of the assessment of 53 Woodbine" ;

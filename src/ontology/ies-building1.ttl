@@ -1,5 +1,6 @@
 @prefix : <file:///Users/simonshapiro/ies-building/src/ontology/ies-building1.ttl#> .
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix ex: <http://example.com/> .
 @prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -99,7 +100,7 @@ building:CO2Emission a rdfs:Class ;
 building:CO2EmissionEstimate a rdfs:Class ;
     rdfs:label "CO2 Emission Estimate" ;
     rdfs:comment "An `ies:Assessment` that estimates the release of carbon dioxide (CO2)." ;
-    rdfs:subClassOf ies:Assessment .
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
 
 building:CO2Emitted a rdfs:Class ;
     rdfs:label "CO2 Emitted" ;
@@ -159,10 +160,10 @@ building:ClassOfBuiltEntityState a rdfs:Class ;
     rdfs:comment "A `building:ClassOfEntityState` that is a classifier of `building:BuiltEntityState`. Instances of this class are `rdfs:subClass(es)Of` `building:BuiltEntityState`. " ;
     rdfs:subClassOf ies:ClassOfEntityState .
 
-building:ClassOfEnergyPerformanceAssessmentResultState a rdfs:Class ;
-    rdfs:label "Class Of Energy Performance Assessment Result State" ;
-    rdfs:comment "A `building:ClassOfIndividualDocumentState` that is a classifier on `building:EnergyPerformanceAssessmentResultState`.  Instances of this class are `rdfs:subClass(es)Of` `building:EnergyPerformanceAssessmentResultState`." ;
-    rdfs:subClassOf building:ClassOfIndividualDocumentState .
+# building:ClassOfEnergyPerformanceAssessmentResultState a rdfs:Class ;
+#     rdfs:label "Class Of Energy Performance Assessment Result State" ;
+#     rdfs:comment "A `building:ClassOfIndividualDocumentState` that is a classifier on `building:EnergyPerformanceAssessmentResultState`.  Instances of this class are `rdfs:subClass(es)Of` `building:EnergyPerformanceAssessmentResultState`." ;
+#     rdfs:subClassOf building:ClassOfIndividualDocumentState .
 
 building:ClassOfEnergyPerformanceCertificate a rdfs:Class ;
     rdfs:label "Class Of Energy Performance Certificate" ;
@@ -291,23 +292,36 @@ building:ConstructedState a rdfs:Class ;
 building:CostEstimate a rdfs:Class ;
     rdfs:label "Cost Estimate" ;
     rdfs:comment "An `ies:Assessment` that estimates a cost." ;
-    rdfs:subClassOf ies:Assessment .
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
 
 building:EPCAssessment a rdfs:Class ;
     rdfs:label "UK Energy Performance Certificate (EPC) Assessment" ;
     rdfs:comment "An `ies:Assessment` that assesses the various states of a building in the UK at the time of the assessment. " ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:EnergyPerformanceAssessment a rdfs:Class ;
+    rdfs:label "Energy Performance Assessment" ;
+    rdfs:comment "An `ies:Assessment` that is the assessment of the energy performance of a `building:StructureState` or `building:StructureUnitState`" ;
     rdfs:subClassOf ies:Assessment .
+
+building:assessedStateForEnergyPerformance a owl:ObjectProperty ;
+    rdfs:label "assessed state for EPC" ;
+    rdfs:comment "assessed for the purpose of determining the energy performance" ;
+    rdfs:domain building:EnergyPerformanceAssessment ;
+    rdfs:range ies:State ;
+    rdfs:comment "A relation that holds between a `building:EnergyPerformanceAssessment` and a `building:StructureUnitState` that is the `ies:assessed` target of the assessment." ;
+    rdfs:subPropertyOf ies:assessed .
 
 building:EnergyPerformanceAssessmentResult a rdfs:Class ;
     rdfs:label "Energy Performance Assessment Result" ;
     rdfs:comment "An `ies:EventParticipant` that is the result of an `building:EnergyPerformanceAssessment`.";
     rdfs:subClassOf ies:EventParticipant .
 
-building:EnergyPerformanceAssessmentResultState a rdfs:Class ;
-    rdfs:label "Energy Performance Assessment Result State" ;
-    ies:powertype building:ClassOfEnergyPerformanceCertificateState ;
-    rdfs:comment "A temporal state of a `building:EnergyPerformanceAssessmentResult`." ;
-    rdfs:subClassOf building:IndividualDocumentState .
+# building:EnergyPerformanceAssessmentResultState a rdfs:Class ;
+#     rdfs:label "Energy Performance Assessment Result State" ;
+#     ies:powertype building:ClassOfEnergyPerformanceCertificateState ;
+#     rdfs:comment "A temporal state of a `building:EnergyPerformanceAssessmentResult`." ;
+#     rdfs:subClassOf building:IndividualDocumentState .
 
 building:EnergyPerformanceCertificate a rdfs:Class ;
     rdfs:label "Energy Performance Certificate" ;
@@ -327,7 +341,7 @@ building:EPCValidity a rdfs:Class ;
     rdfs:comment "An `ies:BoundingState` that asserts that an `building:EnergyPerformanceCertificate` is valid." ;
     rdfs:subClassOf ies:BoundingState .
 
-building:EnvironmentalImpactRating a rdfs:Class ;
+building:EnvironmentalImpactRatingValue a rdfs:Class ;
     rdfs:label "Environmental Impact Rating" ;
     rdfs:comment "A `building:MeasureOfTheEnvironment` that is the rating of the environmental impact assessed by the UK EPC assessment process." ;
     rdfs:subClassOf building:MeasureOfTheEnvironment .
@@ -335,7 +349,7 @@ building:EnvironmentalImpactRating a rdfs:Class ;
 building:EnvironmentalImpactRatingCalculation a rdfs:Class ;
     rdfs:label "Environmental Impact Rating Calculation" ;
     rdfs:comment "An `ies:Assessment` that is the calculation of the environmental impact based on information provided during a `building:EPCAssessment`." ;
-    rdfs:subClassOf ies:Assessment .
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
 
 building:Fireplace a rdfs:Class ;
     rdfs:label "Fireplace"@en ;
@@ -370,6 +384,13 @@ building:FloorArea a rdfs:Class ;
     rdfs:label "Floor Area" ;
     rdfs:comment "An `ies:Measure` that is the area of the `building:Floor` of a  `building:Structure`." ;
     rdfs:subClassOf ies:Measure .
+
+building:estimateOfEnergyCost a owl:ObjectProperty ;
+    rdfs:label "Estimated Energy Cost" ;
+    rdfs:comment "An `ies:transferValue` that is the estimated cost associated with energy provision, such as the projected domestic heating cost." ;
+    rdfs:domain building:StructureUnitState ;
+    rdfs:range ies:AmountOfMoney ;
+    rdfs:subPropertyOf ies:transferValue .
 
 building:FloorConstruction a rdfs:Class ;
     rdfs:label "Floor By Construction"@en ;
@@ -464,16 +485,23 @@ building:RoofState a rdfs:Class ;
     rdfs:comment "A `building:BuiltEntityState` that is the temporal state of the `building:BuiltEntity`." ;
     rdfs:subClassOf building:BuiltEntityState .
 
+building:EnvironmentalImpactRating a rdfs:Class ;
+    rdfs:label "Environmental Impact Rating" ;
+    rdfs:comment "A `building:ClassOfStructureUnitState` that is a classifier `building:StructureUnitState` by the 'building:EnvironmentalImpactValue'" ;
+    rdfs:subClassOf building:ClassOfStructureUnitState .
+
 building:SAPRating a rdfs:Class ;
-    rdfs:label "SAP Rating",
-        "SAPRating" ;
-    rdfs:comment "A `building:MeasureOfTheEnvironment`.  The Standard Assessment Procedure (SAP) rating is a numerical measure used in the United Kingdom to assess and communicate the energy efficiency and environmental performance of residential buildings. It takes into account factors like insulation, heating systems, ventilation, and renewable energy sources to determine a building's energy efficiency. The higher the SAP rating, the more energy-efficient the building is, with the aim of reducing carbon emissions and promoting sustainable construction practices." ;
+    rdfs:label "SAPRating" ;
+    rdfs:comment "A `building:ClassOfStructureUnitState`.  The Standard Assessment Procedure (SAP) rating is a numerical measure used in the United Kingdom to assess and communicate the energy efficiency and environmental performance of residential buildings. It takes into account factors like insulation, heating systems, ventilation, and renewable energy sources to determine a building's energy efficiency. The higher the SAP rating, the more energy-efficient the building is, with the aim of reducing carbon emissions and promoting sustainable construction practices." ;
+    rdfs:subClassOf  building:ClassOfStructureUnitState . # building:MeasureOfTheEnvironment .
+
+building:SAPRatingValue a rdfs:Class ;
     rdfs:subClassOf building:MeasureOfTheEnvironment .
 
 building:SAPRatingCalculation a rdfs:Class ;
     rdfs:label "SAP Rating Calculation" ;
     rdfs:comment "An `ies:Assessment` that is the calculation of the SAP Rating based on details provide during the `building:EPCAssessment`." ;
-    rdfs:subClassOf ies:Assessment .
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
 
 building:isBoundedBy a owl:ObjectProperty ;
     rdfs:label "is bounded by" ;

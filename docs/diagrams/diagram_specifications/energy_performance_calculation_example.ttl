@@ -27,6 +27,16 @@
     :direction "both" .
 
 [] a :HierarchySpecification ;
+    :focusNode building:SAPRating ;
+    :basedOn rdf:type ;
+    :direction "down" .
+
+[] a :HierarchySpecification ;
+    :focusNode building:EnvironmentalImpactRating ;
+    :basedOn rdf:type ;
+    :direction "down" .
+
+[] a :HierarchySpecification ;
     :focusNode building:SAPRatingCalculation ;
     :direction "up" .
 
@@ -39,3 +49,9 @@
 
 [] a :NodeDetailSpecification ;
     :focusNode ex:ST_c5a6f036 .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:SAPRating74 .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:EnvironmentalImpact73 .

@@ -2,7 +2,9 @@
 
 In this section we look at the details that make up the energy performance beyond the simple letters, A through G, of the previous section.
 
-Most of the detail values are implemented as `rdfs:subClassOf` `ies:Assessment` or classifiers via the `ies:powertype` construct.  We proceed with logical groupings of each.
+The energy performance assessment is a point in time view of the state of each `building:StructureUnit`.  In order to give some flexibility to recording the diversity of the various parts of the assessment, we use a number of `rdfs:subClass(es)Of` `building:EPCAssessment`. As the `rdfs:range` of `ies:assessed` is `rdfs:Resource` we find it too general for this purpose.  We introduce a `rdfs:subPropertyOf` of it, `building:assessedStateForEPC`, with a range of `ies:State` to ensure that the EPC Assessment is based on states.
+
+We further introduce `building:EnergyPerformanceAssessment` as a `rdfs:subClassOf` `ies:Assessment`.  Details are added as `rdfs:subClass(es)Of`.
 
 == 03.1 SAP Ratings
 
@@ -10,20 +12,20 @@ The UK Energy Performance Certificate (EPC) is determined by assessing the energ
 
 Additionally there is a Reduced Data Standard Assessment Procedure (RdSAP).  RdSAP is a simplified version of the Standard Assessment Procedure (SAP) used to evaluate the energy performance of existing buildings. Unlike SAP, which requires detailed construction data, RdSAP relies on default values and limited property information, such as building age, type, insulation, heating systems, and windows. This streamlined approach allows for quicker and cost-effective energy assessments while still producing reliable Energy Performance Certificates (EPCs).  Sample data used for this domain ontology is based on the RdSAP information.
 
-There are two measures in addition to the letters A-G that summarize the energy performance:
+In the sample data, there are two measures in addition to the letters A-G that summarize the energy performance:
 
 - Environmental Impact Rating
 - SAP Rating
 
-The diagram below shows the placement of the calculation and the measure in the domain ontology.
+The diagram below shows the placement of the calculation (assessment), the state being assessed, and the value in the domain ontology.  Notice that the state is achieved through the `building:ClassOfStructureUnitState` and the `ies:powertype` mechanism.
 
 image::generated_diagrams/EnergyPerformanceCalculation.png[Energy Performance Calculation]
 
-Notice that we use the device the calculation is an assessment (event) that assesses the value of the measure.  This usage is shown using the example data below:
+The basic pattern for the details of the EPC is: A `building:EnergyPerformanceAssessment` `building:assessedStateForEnergyPerformance` an `ies:State` of interest.  We additionally implement the `building:StructureUnitState` via the appropriate `building:ClassOfStructureState`. To make example more concise we have a re-usable `rdfs:Class` for each of possible values.  The `building:EnergyPerformanceAssessment` becomes `ies:isPartOf` the overall `building:EPCAssessment`.  This usage is shown using the example data below:
 
 image::generated_diagrams/EnergyPerformanceCalculationExample.png[Energy Performance Calculation Example]
 
-Notice that the detail `ies:Assessment` in the form of the two calculations form part of (`ies:issPartOf`) the overall `building:EPCAssessment`, a pattern used for all the assessments and states on which the EPC is based.
+Notice that instead of using the general purpose `building:EPCAssessment`, we have specific `ies:Assessments` so they are part of the main assessment.  In some cases, we can re-use the main assessment.
 
 == 03.2 Classifiers that denote the target or impact the EPC determination 
 
@@ -131,6 +133,11 @@ image:generated_diagrams/AllAssessedWallsExample.png[Insulated Walls as a collec
 image:generated_diagrams/WallClassifiers.png[Wall Classifiers and Example]
 
 We have also added the appropriate data for `building:WallConstruction` to our example and diagram.footnote:[The sample data stated this is a "TimberFrame" which is hard to believe looking at the photo of 53 Woodbine.]
+
+==== Adding the data to the EPCAssessment
+
+In order to attach these classifications to the EPCAssessment we simply create an instance of the `building:EPCDetailAssessment` with these values and make it part of the overall EPCAssessment as shown below:
+
 
 
 === Flooring

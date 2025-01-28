@@ -1,37 +1,31 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Element" << (C,#ccccff) ies:Thing >> #eeeeee;text:000000
-class "Event" << (C,#ccccff) ies:Element >> #FFC0CB;text:000000
-class "Measure" << (C,#ccccff) ies:Characteristic >> #34a5eb;text:000000
-class "Thing" << (C,#ccccff) http://www.w3.org/2000/01/rdf-schema#:Resource >> #eeeeee;text:000000
-class "ClassOfElement" << (C,#ccccff) ies:Thing >> #34a5eb;text:000000
-class "Assessment" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
-class "Characteristic" << (C,#ccccff) ies:ClassOfElement >> #34a5eb;text:000000
-}
 package building {
-class "EnvironmentalImpactRatingCalculation" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
+class "SAPRatingValue" << (C,#ccccff) building:MeasureOfTheEnvironment >> #34a5eb;text:000000
+class "EnvironmentalImpactRating" << (C,#ccccff) building:ClassOfStructureUnitState >> #34a5eb;text:000000
+class "SAPRatingCalculation" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
+class "EnvironmentalImpactRatingValue" << (C,#ccccff) building:MeasureOfTheEnvironment >> #34a5eb;text:000000
 class "MeasureOfTheEnvironment" << (C,#ccccff) ies:Measure >> #34a5eb;text:000000
-class "SAPRating" << (C,#ccccff) building:MeasureOfTheEnvironment >> #34a5eb;text:000000
-class "SAPRatingCalculation" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
-class "EnvironmentalImpactRating" << (C,#ccccff) building:MeasureOfTheEnvironment >> #34a5eb;text:000000
+class "ClassOfStructureUnitState" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
+class "EnvironmentalImpactRatingCalculation" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
+class "SAPRating" << (C,#ccccff) building:ClassOfStructureUnitState >> #34a5eb;text:000000
 }
-package http {
-class "Resource" << (I,#ccccff) >> #eeeeee;text:000000
+package ies {
+class "Measure" << (I,#ccccff) >> #34a5eb;text:000000
+class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
+class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
 }
-"Assessment" -[#blue]up-|> "Event"
-"SAPRatingCalculation" -[#blue]up-|> "Assessment"
-"Element" -[#blue]up-|> "Thing"
-"Event" -[#blue]up-|> "Element"
-"ClassOfElement" -[#blue]up-|> "Thing"
-"EnvironmentalImpactRatingCalculation" -[#blue]up-|> "Assessment"
-"EnvironmentalImpactRating" -[#blue]up-|> "MeasureOfTheEnvironment"
-"SAPRating" -[#blue]up-|> "MeasureOfTheEnvironment"
-"Measure" -[#blue]up-|> "Characteristic"
+"SAPRating" -[#blue]up-|> "ClassOfStructureUnitState"
+"SAPRatingValue" -[#blue]up-|> "MeasureOfTheEnvironment"
+"ClassOfStructureUnitState" -[#blue]up-|> "ClassOfState"
+"EnvironmentalImpactRatingCalculation" -[#blue]up-|> "EnergyPerformanceAssessment"
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"EnvironmentalImpactRating" -[#blue]up-|> "ClassOfStructureUnitState"
+"EnvironmentalImpactRatingValue" -[#blue]up-|> "MeasureOfTheEnvironment"
+"SAPRatingCalculation" -[#blue]up-|> "EnergyPerformanceAssessment"
 "MeasureOfTheEnvironment" -[#blue]up-|> "Measure"
-"Thing" -[#blue]up-|> "Resource"
-"Characteristic" -[#blue]up-|> "ClassOfElement"
 
 hide members
 @enduml
