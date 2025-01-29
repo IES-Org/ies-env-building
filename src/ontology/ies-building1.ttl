@@ -291,9 +291,29 @@ building:ConstructedState a rdfs:Class ;
 
 building:CostEstimate a rdfs:Class ;
     rdfs:label "Cost Estimate" ;
-    rdfs:comment "An `ies:Assessment` that estimates a cost." ;
+    rdfs:comment "An `building:EnergyPerformanceAssessment` that estimates a cost." ;
     rdfs:subClassOf building:EnergyPerformanceAssessment .
 
+building:AssessPerformanceOfInsulation a rdfs:Class ;
+    rdfs:label "Assess Performance Of Insulation" ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` that assesses the relative performance of the insulation of a `building:StructureUnit`" ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:AssessWallInsulation a rdfs:Class ;
+    rdfs:subClassOf building:AssessPerformanceOfInsulation ;
+    rdfs:label "Assess Wall Insulation" ;
+    rdfs:comment "A `building:AssessPerformanceOfInsulation` that assesses the nature of wall insulation of a `building:StructureUnit" .
+
+building:AssessConstructionMethod a rdfs:Class ;
+    rdfs:label "AssessConstructionMethod" ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` that assesses the method of construction of the `built:Entities` that are part of a `building:StructureUnit`" ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:AssessWallConstruction a rdfs:Class ;
+    rdfs:label "AssessWallConstruction" ;
+    rdfs:comment "A `building:AssessConstructionMethod` that assesses the method of construction of the `building:Wall` of a `building:StructureUnit`" ;
+    rdfs:subClassOf building:AssessConstructionMethod .
+    
 building:EPCAssessment a rdfs:Class ;
     rdfs:label "UK Energy Performance Certificate (EPC) Assessment" ;
     rdfs:comment "An `ies:Assessment` that assesses the various states of a building in the UK at the time of the assessment. " ;

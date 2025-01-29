@@ -296,19 +296,35 @@ ex:Wall_51_53 a building:InsulatedWall, building:TimberFrame ;
 ex:Space_53 a building:InteriorOfAStructureUnit ;
     rdfs:label "A `building:Space` within 53 Woodside" ;
     ies:isPartOf ex:PROTO_da6be1e8 ;
-    building:isBoundedBy ex:Wall_Section_LHS, ex:AllWallSectionsAt53Insulated .
+    building:isBoundedBy ex:Wall_Section_LHS, ex:AllWallSections_53Ex .
+
+ex:EV_0875 a building:AssessWallInsulation ;
+    ies:isPartOf ex:EV_4d3a20ce ;
+    building:assessedStateForEnergyPerformance ex:AllWallSectionsAt53Insulated .
+
+ex:AllWalls_53Ex a building:AllAssessedWall ;
+    ies:isPartOf ex:769214a3 .
+
+ex:AllWallSections_53Ex a building:AllAssessedWallSection ;
+    ies:isPartOf ex:AllWalls_53Ex .
 
 ex:AllWallsAt53Insulated a building:AllAssessedWall, building:InsulatedWall ;
-    ies:isPartOf ex:PROTO_da6be1e8 .
+    ies:isStateOf ex:AllWalls_53Ex ; 
+    ies:isPartOf  ex:PROTO_ST_5a5 .
 
-ex:AllWallSectionsAt53Insulated a building:WallSection ;
-    ies:isPartOf ex:AllWallsAt53Insulated .
+ex:AllWallSectionsAt53Insulated a building:AllAssessedWallSection ;
+    ies:isPartOf ex:AllWallsAt53Insulated, ex:AllWallSections_53Ex .
+
+ex:EV_9072 a building:AssessWallConstruction ;
+    ies:isPartOf ex:EV_4d3a20ce ;
+    building:assessedStateForEnergyPerformance ex:AllWallSectionsAt53TimberFrame .
 
 ex:AllWallsAt53TimberFrame a building:AllAssessedWall, building:TimberFrame ;
-    ies:isPartOf ex:PROTO_da6be1e8 .
+    ies:isStateOf ex:AllWalls_53Ex ;
+    ies:isPartOf ex:PROTO_ST_5a5 .
 
-ex:AllWallSectionsAt53TimberFrame a building:WallSection ;
-    ies:isPartOf ex:AllWallsAt53TimberFrame .
+ex:AllWallSectionsAt53TimberFrame a building:AllAssessedWallSection ;
+    ies:isPartOf ex:AllWallsAt53TimberFrame, ex:AllWallSections_53Ex .
 
 ex:Wall_Section_LHS a building:WallSection ;
     rdfs:label "A section of the wall between 51 and 53 woodbine that is shared between them" ;

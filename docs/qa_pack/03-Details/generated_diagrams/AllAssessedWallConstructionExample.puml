@@ -1,0 +1,49 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package data {
+class "Wall_Section_LHS" << (I,#ccccff) >> #000000;text:ffffff
+class "AllWallSectionsAt53TimberFrame" << (I,#ccccff) >> #000000;text:ffffff
+class "AllWallsAt53TimberFrame" << (2,#ccccff) >> #000000;text:ffffff
+class "AllWallSections_53Ex" << (I,#ccccff) >> #000000;text:ffffff
+class "Space_53" << (I,#ccccff) >> #000000;text:ffffff
+class "PROTO_ST_5a5" << (I,#ccccff) >> #000000;text:ffffff
+class "EV_9072" << (I,#ccccff) >> #000000;text:ffffff
+class "EV_4d3a20ce" << (I,#ccccff) >> #000000;text:ffffff
+class "PROTO_da6be1e8" << (I,#ccccff) >> #000000;text:ffffff
+class "769214a3" << (I,#ccccff) >> #000000;text:ffffff
+class "AllWalls_53Ex" << (I,#ccccff) >> #000000;text:ffffff
+note bottom of "Space_53": 'label:\nA `building:Space` within 53 Woodside'
+note bottom of "PROTO_da6be1e8": 'label:\nThe StructureUnit regarded as 53, Woodbine'
+}
+package building {
+class "StructureUnit" << (C,#ccccff) building:StructureUnitOrSpace >> #ebe134;text:000000
+class "AllAssessedWallSection" << (I,#ccccff) ies:FiniteClassOfElement >> #34a5eb;text:000000
+class "TimberFrame" << (I,#ccccff) >> #eeeeee;text:000000
+class "InteriorOfAStructureUnit" << (C,#ccccff) building:PhysicallyBoundedSpace >> #ebe134;text:000000
+class "AllAssessedWall" << (I,#ccccff) ies:FiniteClassOfElement >> #34a5eb;text:000000
+class "AssessWallConstruction" << (C,#ccccff) building:AssessConstructionMethod >> #FFC0CB;text:000000
+}
+"AllWallsAt53TimberFrame" --> "AllWalls_53Ex" : "isStateOf"
+"PROTO_da6be1e8" --> "769214a3" : "isPartOf"
+"AllWallsAt53TimberFrame" -[#red,dashed]up-> "AllAssessedWall"
+"EV_9072" -[#red,dashed]up-> "AssessWallConstruction"
+"EV_9072" --> "EV_4d3a20ce" : "isPartOf"
+"EV_9072" --> "AllWallSectionsAt53TimberFrame" : "assessedStateForEnergyPerformance"
+"AllWalls_53Ex" --> "769214a3" : "isPartOf"
+"AllWallSectionsAt53TimberFrame" --> "AllWallSections_53Ex" : "isPartOf"
+"AllWallSectionsAt53TimberFrame" --> "AllWallsAt53TimberFrame" : "isPartOf"
+"AllWallsAt53TimberFrame" -[#red,dashed]up-> "TimberFrame"
+"AllWallSectionsAt53TimberFrame" -[#red,dashed]up-> "AllAssessedWallSection"
+"AllWallSections_53Ex" --> "AllWalls_53Ex" : "isPartOf"
+"PROTO_da6be1e8" -[#red,dashed]up-> "StructureUnit"
+"AllWallSections_53Ex" -[#red,dashed]up-> "AllAssessedWallSection"
+"AllWallsAt53TimberFrame" --> "PROTO_ST_5a5" : "isPartOf"
+"Space_53" --> "AllWallSections_53Ex" : "isBoundedBy"
+"Space_53" -[#red,dashed]up-> "InteriorOfAStructureUnit"
+"Space_53" --> "Wall_Section_LHS" : "isBoundedBy"
+"Space_53" --> "PROTO_da6be1e8" : "isPartOf"
+"AllWalls_53Ex" -[#red,dashed]up-> "AllAssessedWall"
+
+hide members
+@enduml

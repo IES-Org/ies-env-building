@@ -2,52 +2,43 @@
 skinparam linetype ortho
 left to right direction 
 package building {
-class "InternalInsulation" << (I,#ccccff) >> #eeeeee;text:000000
-class "Sandstone" << (I,#ccccff) >> #eeeeee;text:000000
-class "InsulatedWall" << (I,#ccccff) >> #eeeeee;text:000000
-class "NoInsulationInWall" << (I,#ccccff) >> #eeeeee;text:000000
-class "TimberFrame" << (I,#ccccff) >> #eeeeee;text:000000
-class "ExternalInsulation" << (I,#ccccff) >> #eeeeee;text:000000
-class "Cob" << (I,#ccccff) >> #eeeeee;text:000000
 class "SystemBuilt" << (I,#ccccff) >> #eeeeee;text:000000
-class "CavityWall" << (I,#ccccff) >> #eeeeee;text:000000
-class "ClassOfBuiltEntity" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
-class "WallInsulation" << (C,#ccccff) building:ClassOfWall >> #34a5eb;text:000000
+class "TimberFrame" << (I,#ccccff) >> #eeeeee;text:000000
 class "ParkHomeWall" << (I,#ccccff) >> #eeeeee;text:000000
-class "PartialInsulation" << (I,#ccccff) >> #eeeeee;text:000000
-class "SolidBrick" << (I,#ccccff) >> #eeeeee;text:000000
 class "WallConstruction" << (C,#ccccff) building:ClassOfWall >> #34a5eb;text:000000
-class "GraniteOrWhinstone" << (I,#ccccff) >> #eeeeee;text:000000
+class "ExternalInsulation" << (I,#ccccff) >> #eeeeee;text:000000
+class "WallInsulation" << (C,#ccccff) building:ClassOfWall >> #34a5eb;text:000000
+class "Sandstone" << (I,#ccccff) >> #eeeeee;text:000000
 class "ClassOfWall" << (C,#ccccff) building:ClassOfBuiltEntity >> #34a5eb;text:000000
-}
-package data {
-class "AllWallsAt53Insulated" << (2,#ccccff) >> #000000;text:ffffff
-class "Wall_51_53" << (2,#ccccff) >> #000000;text:ffffff
-class "AllWallsAt53TimberFrame" << (2,#ccccff) >> #000000;text:ffffff
+class "InsulatedWall" << (I,#ccccff) >> #eeeeee;text:000000
+class "InternalInsulation" << (I,#ccccff) >> #eeeeee;text:000000
+class "ClassOfBuiltEntity" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
+class "CavityWall" << (I,#ccccff) >> #eeeeee;text:000000
+class "NoInsulationInWall" << (I,#ccccff) >> #eeeeee;text:000000
+class "GraniteOrWhinstone" << (I,#ccccff) >> #eeeeee;text:000000
+class "SolidBrick" << (I,#ccccff) >> #eeeeee;text:000000
+class "Cob" << (I,#ccccff) >> #eeeeee;text:000000
+class "PartialInsulation" << (I,#ccccff) >> #eeeeee;text:000000
 }
 package ies {
 class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
 }
-"TimberFrame" -[#red,dashed]up-> "WallConstruction"
-"ParkHomeWall" -[#red,dashed]up-> "WallConstruction"
-"ClassOfBuiltEntity" -[#blue]up-|> "ClassOfEntity"
-"SystemBuilt" -[#red,dashed]up-> "WallConstruction"
 "WallInsulation" -[#blue]up-|> "ClassOfWall"
-"NoInsulationInWall" -[#red,dashed]up-> "WallInsulation"
-"AllWallsAt53TimberFrame" -[#red,dashed]up-> "TimberFrame"
-"Wall_51_53" -[#red,dashed]up-> "TimberFrame"
-"ExternalInsulation" -[#red,dashed]up-> "WallInsulation"
-"Cob" -[#red,dashed]up-> "WallConstruction"
-"InternalInsulation" -[#red,dashed]up-> "WallInsulation"
-"AllWallsAt53Insulated" -[#red,dashed]up-> "InsulatedWall"
-"ClassOfWall" -[#blue]up-|> "ClassOfBuiltEntity"
-"Sandstone" -[#red,dashed]up-> "WallConstruction"
-"Wall_51_53" -[#red,dashed]up-> "InsulatedWall"
-"CavityWall" -[#red,dashed]up-> "WallConstruction"
-"GraniteOrWhinstone" -[#red,dashed]up-> "WallConstruction"
-"PartialInsulation" -[#red,dashed]up-> "WallInsulation"
-"WallConstruction" -[#blue]up-|> "ClassOfWall"
 "SolidBrick" -[#red,dashed]up-> "WallConstruction"
+"TimberFrame" -[#red,dashed]up-> "WallConstruction"
+"SystemBuilt" -[#red,dashed]up-> "WallConstruction"
+"PartialInsulation" -[#red,dashed]up-> "WallInsulation"
+"InternalInsulation" -[#red,dashed]up-> "WallInsulation"
+"CavityWall" -[#red,dashed]up-> "WallConstruction"
+"ParkHomeWall" -[#red,dashed]up-> "WallConstruction"
+"ExternalInsulation" -[#red,dashed]up-> "WallInsulation"
+"GraniteOrWhinstone" -[#red,dashed]up-> "WallConstruction"
+"Sandstone" -[#red,dashed]up-> "WallConstruction"
+"NoInsulationInWall" -[#red,dashed]up-> "WallInsulation"
+"WallConstruction" -[#blue]up-|> "ClassOfWall"
+"ClassOfWall" -[#blue]up-|> "ClassOfBuiltEntity"
+"ClassOfBuiltEntity" -[#blue]up-|> "ClassOfEntity"
+"Cob" -[#red,dashed]up-> "WallConstruction"
 "InsulatedWall" -[#red,dashed]up-> "WallInsulation"
 
 hide members
