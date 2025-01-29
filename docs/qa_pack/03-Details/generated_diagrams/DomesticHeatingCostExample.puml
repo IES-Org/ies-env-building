@@ -2,33 +2,43 @@
 skinparam linetype ortho
 top to bottom direction 
 package data {
+circle " " as n7e046ea65c84408482daf987ffca922ab12
 class "TypicalYear" << (I,#ccccff) >> #000000;text:ffffff
 class "GBP" << (I,#ccccff) >> #000000;text:ffffff
+class "EV_4d3a20ce" << (I,#ccccff) >> #000000;text:ffffff
 class "PROTO_ST_5a5" << (I,#ccccff) >> #000000;text:ffffff
-circle " " as n3ba8765f145048f582af3890d36e8f91b10
+circle " " as n7e046ea65c84408482daf987ffca922ab13
+class "PROTO_da6be1e8" << (I,#ccccff) >> #000000;text:ffffff
 class "HeatingCost_b11" << (I,#ccccff) >> #000000;text:ffffff
-note bottom of "n3ba8765f145048f582af3890d36e8f91b10": 'currencyAmount:\n381.0'
-}
-package ies-building {
-class "DomesticHeatingCostEstimate" << (I,#ccccff) ies-building:CostEstimate >> #FFC0CB;text:000000
-class "CostEstimate" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
-class "NormalCalendarYear" << (C,#ccccff) ies:Duration >> #34a5eb;text:000000
+note bottom of "n7e046ea65c84408482daf987ffca922ab13": 'currencyAmount:\n381.0'
 }
 package ies {
 class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
 class "AmountOfMoney" << (I,#ccccff) >> #ebe134;text:000000
 class "Duration" << (I,#ccccff) >> #34a5eb;text:000000
 }
-"CostEstimate" -[#blue]up-|> "Assessment"
+package ies-building {
+class "CostEstimate" << (C,#ccccff) ies-building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
+class "DomesticHeatingCostEstimate" << (I,#ccccff) ies-building:CostEstimate >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
+class "StructureUnitState" << (C,#ccccff) ies-building:StructureUnitOrSpaceState >> #f5c720;text:000000
+class "NormalCalendarYear" << (C,#ccccff) ies:Duration >> #34a5eb;text:000000
+}
+"HeatingCost_b11" --> "EV_4d3a20ce" : "isPartOf"
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"n7e046ea65c84408482daf987ffca922ab13" --> "GBP" : "currencyDenomination"
 "TypicalYear" -[#red,dashed]up-> "NormalCalendarYear"
+"n7e046ea65c84408482daf987ffca922ab13" --> "TypicalYear" : "hasCharacteristic"
+"CostEstimate" -[#blue]up-|> "EnergyPerformanceAssessment"
+"n7e046ea65c84408482daf987ffca922ab12" -[#red,dashed]up-> "StructureUnitState"
 "HeatingCost_b11" -[#red,dashed]up-> "DomesticHeatingCostEstimate"
-"HeatingCost_b11" --> "PROTO_ST_5a5" : "isPartOf"
-"NormalCalendarYear" -[#blue]up-|> "Duration"
-"n3ba8765f145048f582af3890d36e8f91b10" -[#red,dashed]up-> "AmountOfMoney"
-"n3ba8765f145048f582af3890d36e8f91b10" --> "GBP" : "currencyDenomination"
+"HeatingCost_b11" --> "n7e046ea65c84408482daf987ffca922ab12" : "assessedStateForEnergyPerformance"
+"n7e046ea65c84408482daf987ffca922ab12" --> "PROTO_da6be1e8" : "isStateOf"
+"n7e046ea65c84408482daf987ffca922ab13" -[#red,dashed]up-> "AmountOfMoney"
+"n7e046ea65c84408482daf987ffca922ab12" --> "n7e046ea65c84408482daf987ffca922ab13" : "estimateOfEnergyCost"
 "DomesticHeatingCostEstimate" -[#blue]up-|> "CostEstimate"
-"HeatingCost_b11" --> "n3ba8765f145048f582af3890d36e8f91b10" : "assessed"
-"HeatingCost_b11" --> "TypicalYear" : "hasCharacteristic"
+"NormalCalendarYear" -[#blue]up-|> "Duration"
+"n7e046ea65c84408482daf987ffca922ab12" --> "PROTO_ST_5a5" : "isPartOf"
 
 hide members
 @enduml

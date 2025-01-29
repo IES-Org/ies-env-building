@@ -59,7 +59,7 @@ image:generated_diagrams/MoneyTransferAsIs.png[Money Transfer As-Is]
 
 The data in the sample is either a summary of the past year's energy costs or an overall estimate of the energy costs.  We have chosen to regard the cost proved as **estimates** of costs.  Our approach is described in the sections that follow.
 
-In the diagram below, we add `building:CostEstimate` as a sub class of `ies:Assessment` and the various estimates as as sub classes of `building:CostEstimate`.  This gives us an ability to additionally attach a confidence level to the estimates.
+In the diagram below, we add `building:CostEstimate` as a sub class of `building:EnergyPerformanceAssessment` and the various estimates as as sub classes of `building:CostEstimate`. 
 
 image:generated_diagrams/MonetaryEstimates.png[Monetary Estimates]
 
@@ -78,7 +78,7 @@ Notice that we continue the pattern of attaching these `ies:Assessments` to the 
 The balance all fall into the same pattern and are shown in bulk below:
 
 image:generated_diagrams/AllCostEstimatesExample.png[All Cost Estimates Example]
-![All Energy Costs at 53 Woodbine](/Users/simonshapiro/geospatial/real-estate-v0.7/60-qa-ready-documents/AllCostsAt53.png)
+
 
 == 03.4 Spaces and Built Entities
 
