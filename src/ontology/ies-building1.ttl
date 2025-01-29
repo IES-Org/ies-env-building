@@ -33,6 +33,11 @@ building:AllFireplacesInAStructure a building:ClassOfFireplaceState ;
     rdfs:subClassOf 
         ies:FiniteClassOfElement .
 
+building:AllAssessedWindows a building:ClassOfWindow ;
+    rdfs:label "All Assessed Windows" ;
+    rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:Windows` assessed (during an ies:Assessment)." ;
+    rdfs:subClassOf ies:FiniteClassOfElement .
+
 building:AllAssessedWall a building:ClassOfWall ;
     rdfs:label "All Assessed Walls" ;
     rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:Walls` assessed (during an ies:Assessment)." ;
@@ -70,8 +75,8 @@ building:AllStoreysInAStructure a building:ClassOfStorey ;
     rdfs:subClassOf 
         ies:FiniteClassOfElement .
 
-building:AllWindowsInAStructure a rdfs:Class ;
-    rdfs:label "All Windows In A Structure" ;
+building:AllWindowsInAStructureUnit a rdfs:Class ;
+    rdfs:label "All Windows In A Structure Unit" ;
     building:eachIsPartOf building:StructureState ;
     rdfs:comment "A `ies:FiniteClassOfElement` and `ClassOfWindowState` that is the class of all the `building:Window`s in a `building:Structure`." ;
     rdfs:subClassOf 
@@ -337,6 +342,11 @@ building:DetermineRoofInsulationLocation a rdfs:Class ;
     rdfs:subClassOf building:AssessPerformanceOfInsulation ;
     rdfs:label "Determine Roof Insulation Location" ;
     rdfs:comment "A `building:AssessPerformanceOfInsulation` that assesses the the location of roof insulation of a `building:StructureOrStructureUnit" .
+
+building:AssessWindowInsulation a rdfs:Class ;
+    rdfs:subClassOf building:AssessPerformanceOfInsulation ;
+    rdfs:label "Assess Window Insulation" ;
+    rdfs:comment "A `building:AssessPerformanceOfInsulation` that assesses the glazing of a `building:StructureUnit" .
 
 building:AssessConstructionMethod a rdfs:Class ;
     rdfs:label "AssessConstructionMethod" ;

@@ -183,3 +183,34 @@ image:generated_diagrams/AllAssessedRoofConstructionExample.png[All Assessed Roo
 Treating roof insulation location we get:
 
 image:generated_diagrams/AllAssessedRoofInsulationLocationExample.png[All Assessed Roof Insulation Location Example]
+
+=== Windows
+
+Window insulation is through the degree of double glazing.  The glazing categories in the sample data are set out in the diagram below:
+
+image:generated_diagrams/GlazingClassifiers.png[Glazing Classifiers]
+
+As `building:Window(s)` cannot be shared between `building:StructureUnit(s)`, the "fusion" is much simpler.  The sample data for 53 Woodbine is shown in the diagram below:
+
+
+
+// TODO
+
+**tCO2:** 2.3
+
+**ConstructionAgeBand:** 2003-2006
+
+**MainHeatingCategory:** BoilerRadiatorsMainsGas ['ElectricHeaters', 'BoilerRadiatorsMainsGas', nan, 'Other', 'BoilerRadiatorsLPG', 'BoilerRadiatorsDualFuel', 'BoilerUnderfloorMainsGas', 'BoilerRadiatorsOil', 'BoilerRadiatorsWood', 'BoilerRadiatorsElectric' 'NoSystemPresent', 'CommunityScheme', 'AirSourceHeatPump' 'GroundSourceHeatPump', 'RoomHeatersMainsGas', 'WarmAirMainsGas', 'ElectricUnderfloor', 'WaterSourceHeatPump']
+
+**MainFuelType:** MainsGas ['Electricity', 'MainsGas', nan, 'Coal', 'LPG', 'DualFuel', 'Oil', 'WoodLogs', 'NoSystem', 'Biomass', 'WoodPellets', 'Invalid', 'SmokelessCoal', 'Anthracite', 'WoodChips']
+
+**MainHeatingControl:** 2106 [87 values]
+
+**MultipleGlazingType:** DoubleGlazingAfter2002 ['SecondaryGlazing', 'DoubleGlazingAfter2002', 'DoubleGlazingBefore2002', nan, 'DoubleGlazing', 'SingleGlazing', 'TripleGlazing']
+
+**OpenFireplacesCount:** 0
+
+**Renewables:** 0
+
+**TotalFloorArea:** 84.0
+

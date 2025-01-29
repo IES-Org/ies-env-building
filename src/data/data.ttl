@@ -17,12 +17,6 @@ ex:FP_ST_d71 a rdfs:Class ;
     rdfs:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
     rdfs:subClassOf building:OpenFireplaceState .
 
-ex:GL_ST_f05 a rdfs:Class ;
-    ies:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
-    rdfs:comment "The fusion (collection) of all windows with double glazing after 2002 that were assessed during the EPC assessment." ;
-    rdfs:subClassOf building:DoubleGlazingAfter2002 ;
-    skos:note "Indicates that the assessment found some windows had double glazing installed after 2002" .
-
 ex:BST_194635b2 a building:EPCValidity ;
     rdfs:label "The bounding state of the EPC certificate's assertions." ;
     building:isValidPeriodOf ex:EPC_6dcca6c8 ;
@@ -53,22 +47,6 @@ ex:EPC_Acme_as_EnergyAssessor a building:AccreditedEnergyAssessor ;
     ies:isStateOf ex:EPC_Acme .
 
 ex:MyBathroomWindow a ex:GL_ST_f05 .
-
-# ex:ROOF_ST_6e1 a building:200mm_Insulation ;
-#     ies:isPartOf ex:PROTO_ST_5a5,
-#         building:RoofStateInPluriverse ;
-#     ies:isStateOf ex:PROTO_da6be1e8 .
-
-# ex:ROOF_ST_c2c a building:PitchedRoof ;
-#     ies:isPartOf ex:PROTO_ST_5a5,
-#         building:RoofStateInPluriverse ;
-#     ies:isStateOf ex:PROTO_da6be1e8 .
-
-# ex:ROOF_ST_caa a building:LoftInsulation ;
-#     ies:isPartOf ex:PROTO_ST_5a5,
-#         building:RoofStateInPluriverse ;
-#     ies:isStateOf ex:PROTO_da6be1e8 ;
-#     skos:note "We have nothing to say about the actual roof" .
 
 ex:EV_4a4 a building:DetermineMainPurposeOfUse ;
     ies:isPartOf ex:EV_4d3a20ce ;
@@ -403,6 +381,25 @@ ex:AllRoofsAt53Pitched a building:AllAssessedRoof, building:PitchedRoof ;
 
 ex:AllRoofSectionsAt53Pitched a building:AllAssessedRoofSection ;
     ies:isPartOf ex:AllRoofsAt53Pitched, ex:AllRoofSections_53Ex .
+
+########################  Windows  #########################
+ex:EV_0d6a a building:AssessWindowInsulation ;
+    ies:isPartOf ex:EV_4d3a20ce ;
+    building:assessedStateForEnergyPerformance ex:AllWindowsAt53DoubleGlazedAfter2002 .
+
+ex:AllWindowsAt53DoubleGlazedAfter2002 a building:AllAssessedWindows, building:DoubleGlazingAfter2002 ;
+    ies:isStateOf ex:AllWindows_53Ex ;
+    ies:isPartOf ex:PROTO_ST_5a5 .
+
+ex:AllWindows_53Ex a building:AllAssessedWindows ;
+    ies:isPartOf ex:PROTO_da6be1e8 .
+
+# ex:GL_ST_f05 a building:AllWindowsInAStructureUnit ;
+#     rdfs:label "All Windows In A Structure Unit" ;
+#     rdfs:comment "The fusion (collection) of all windows with double glazing after 2002 that were assessed during the EPC assessment." ;
+#     rdfs:subClassOf building:DoubleGlazingAfter2002 ;
+#     skos:note "Indicates that the assessment found some windows had double glazing installed after 2002" .
+
 
 ####################################################################################
 ex:Wall_Section_LHS a building:WallSection ;
