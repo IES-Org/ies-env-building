@@ -180,13 +180,6 @@ ex:ST_c5a6f036 a building:EnvironmentalImpactRatingCalculation ;
 #     ies:isStateOf ex:PROTO_da6be1e8 ;
 #     skos:note "We have nothing to say about any floor" .
 
-
-# ex:WALL_ST_f74 a building:TimberFrame ;
-#     ies:isPartOf ex:PROTO_ST_5a5,
-#         building:WallStateInPluriverse ;
-#     ies:isStateOf ex:PROTO_da6be1e8 ;
-#     skos:note "We have nothing to say about any wall" .
-
 ex:_636 a building:StructureUnit ;
     rdfs:label "49 Napoleons Landing" ;
     ies:isPartOf ex:NL3_d59 .
@@ -296,7 +289,7 @@ ex:Wall_51_53 a building:InsulatedWall, building:TimberFrame ;
 ex:Space_53 a building:InteriorOfAStructureUnit ;
     rdfs:label "A `building:Space` within 53 Woodside" ;
     ies:isPartOf ex:PROTO_da6be1e8 ;
-    building:isBoundedBy ex:Wall_Section_LHS, ex:AllWallSections_53Ex .
+    building:isBoundedBy ex:Wall_Section_LHS, ex:AllWallSections_53Ex, ex:AllFloorSections_53Ex .
 
 ex:EV_0875 a building:AssessWallInsulation ;
     ies:isPartOf ex:EV_4d3a20ce ;
@@ -325,6 +318,34 @@ ex:AllWallsAt53TimberFrame a building:AllAssessedWall, building:TimberFrame ;
 
 ex:AllWallSectionsAt53TimberFrame a building:AllAssessedWallSection ;
     ies:isPartOf ex:AllWallsAt53TimberFrame, ex:AllWallSections_53Ex .
+
+ex:EV_de72 a building:AssessFloorInsulation ;
+    ies:isPartOf ex:EV_4d3a20ce ;
+    building:assessedStateForEnergyPerformance ex:AllFloorSectionsAt53Insulated .
+
+ex:AllFloors_53Ex a building:AllAssessedFloor ;
+    ies:isPartOf ex:769214a3 .
+
+ex:AllFloorSections_53Ex a building:AllAssessedFloorSection ;
+    ies:isPartOf ex:AllFloors_53Ex .
+
+ex:AllFloorsAt53Insulated a building:AllAssessedFloor, building:InsulatedFloor ;
+    ies:isStateOf ex:AllFloors_53Ex ; 
+    ies:isPartOf  ex:PROTO_ST_5a5 .
+
+ex:AllFloorSectionsAt53Insulated a building:AllAssessedFloorSection ;
+    ies:isPartOf ex:AllFloorsAt53Insulated, ex:AllFloorSections_53Ex .
+
+ex:EV_1878 a building:AssessFloorConstruction ;
+    ies:isPartOf ex:EV_4d3a20ce ;
+    building:assessedStateForEnergyPerformance ex:AllFloorSectionsAt53Suspended .
+
+ex:AllFloorsAt53Suspended a building:AllAssessedFloor, building:Suspended ;
+    ies:isStateOf ex:AllFloors_53Ex ;
+    ies:isPartOf ex:PROTO_ST_5a5 .
+
+ex:AllFloorSectionsAt53Suspended a building:AllAssessedFloorSection ;
+    ies:isPartOf ex:AllFloorsAt53Suspended, ex:AllFloorSections_53Ex .
 
 ex:Wall_Section_LHS a building:WallSection ;
     rdfs:label "A section of the wall between 51 and 53 woodbine that is shared between them" ;

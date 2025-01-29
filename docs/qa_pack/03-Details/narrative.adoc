@@ -142,7 +142,21 @@ We have also added the appropriate data for `building:WallConstruction` in the d
 
 image:generated_diagrams/AllAssessedWallConstructionExample.png[All Assessed Wall Construction Example]
 
-
 === Flooring
 
-`building:PhysicallyBoundedSpaces` often share flooring and it becomes hard to distinguish as individual floors those pieces that bound a particular space.
+Flooring follows the same pattern as above.  The sample data as set out in Section 03.1 Identifier did not have any details of specific walls, floors, roofs etc.  We introduced a made-up wall to illustrate the interplay between walls and section of walls.  The situation for floors is analogous and we do not provide made-up data about any single floor.
+
+We move to the classification of `building:Floor(s)` suggested by the provided data.  The diagram below shows the classifications.
+
+image:generated_diagrams/FloorClassifiers.png[Floor Classifiers]
+
+53 Woodbine has entries for both floor construction as well as floor insulation.  We start with the example for floor insulation.
+
+image:generated_diagrams/AllAssessedFloorInsulationExample.png[All Assessed Floor Insulation Example]
+
+As in the floor example we have four "fusions" that follow the `ies:FiniteClassOfElement` pattern: two for floors (assessed floors of 53 Woodbine and those assessed as insulated), and two for floor section (floor sections of 53 Woodbine and those that are insulated). 
+
+Treating floor construction in a similar way we get:
+
+image:generated_diagrams/AllAssessedFloorConstructionExample.png[All Assessed Floor Construction Example]
+

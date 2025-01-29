@@ -43,6 +43,16 @@ building:AllAssessedWallSection a building:ClassOfWallSection ;
     rdfs:label "An `ies:FiniteClassOfElement` that is the class of all the `building:WallSections` assessed (during an ies:Assessment)." ;
     rdfs:subClassOf ies:FiniteClassOfElement .
 
+building:AllAssessedFloor a building:ClassOfFloor ;
+    rdfs:label "All Assessed Floors" ;
+    rdfs:label "An `ies:FiniteClassOfElement` that is the class of all the `building:Floors` assessed (during an ies:Assessment)." ;
+    rdfs:subClassOf ies:FiniteClassOfElement .
+
+building:AllAssessedFloorSection a building:ClassOfFloorSection ;
+    rdfs:label "All Assessed Floor Sections" ;
+    rdfs:label "An `ies:FiniteClassOfElement` that is the class of all the `building:FloorSection(s)` assessed (during an ies:Assessment)." ;
+    rdfs:subClassOf ies:FiniteClassOfElement .
+
 building:AllStoreysInAStructure a building:ClassOfStorey ;
     rdfs:label "All Storeys In A Structure" ;
     building:eachIsPartOf building:StructureState ;
@@ -303,6 +313,10 @@ building:AssessWallInsulation a rdfs:Class ;
     rdfs:subClassOf building:AssessPerformanceOfInsulation ;
     rdfs:label "Assess Wall Insulation" ;
     rdfs:comment "A `building:AssessPerformanceOfInsulation` that assesses the nature of wall insulation of a `building:StructureUnit" .
+building:AssessFloorInsulation a rdfs:Class ;
+    rdfs:subClassOf building:AssessPerformanceOfInsulation ;
+    rdfs:label "Assess Floor Insulation" ;
+    rdfs:comment "A `building:AssessPerformanceOfInsulation` that assesses the nature of floor insulation of a `building:StructureUnit" .
 
 building:AssessConstructionMethod a rdfs:Class ;
     rdfs:label "AssessConstructionMethod" ;
@@ -310,10 +324,15 @@ building:AssessConstructionMethod a rdfs:Class ;
     rdfs:subClassOf building:EnergyPerformanceAssessment .
 
 building:AssessWallConstruction a rdfs:Class ;
-    rdfs:label "AssessWallConstruction" ;
+    rdfs:label "Assess Wall Construction" ;
     rdfs:comment "A `building:AssessConstructionMethod` that assesses the method of construction of the `building:Wall` of a `building:StructureUnit`" ;
     rdfs:subClassOf building:AssessConstructionMethod .
-    
+
+building:AssessFloorConstruction a rdfs:Class ;
+    rdfs:label "Assess Floor Construction" ;
+    rdfs:comment "A `building:AssessConstructionMethod` that assesses the method of construction of the `building:Floor` of a `building:StructureUnit`" ;
+    rdfs:subClassOf building:AssessConstructionMethod .
+
 building:EPCAssessment a rdfs:Class ;
     rdfs:label "UK Energy Performance Certificate (EPC) Assessment" ;
     rdfs:comment "An `ies:Assessment` that assesses the various states of a building in the UK at the time of the assessment. " ;
@@ -442,11 +461,11 @@ building:FloorInsulation a rdfs:Class ;
     rdfs:comment "A `building:ClassOfFloor` that is classifier of `building:Floor` by the type of insultation.  Instances of this class are `rdfs:subClass(es)Of` `building:Floor`." ;
     rdfs:subClassOf building:ClassOfFloor .
 
-building:FloorOfAStructureUnit a rdfs:Class ;
-    rdfs:label "The floor of a structure unit" ;
-    building:eachIsPartOf building:StructureUnitState ;
-    rdfs:comment "A `building:ClassOfFloor` whose elements are the parts of the `building:Floor`s which bound all the `building:PhysicallyBoundedSpaces`s of a `building:StructureUnit`." ;
-    rdfs:subClassOf building:ClassOfFloor .
+# building:FloorOfAStructureUnit a rdfs:Class ;
+#     rdfs:label "The floor of a structure unit" ;
+#     building:eachIsPartOf building:StructureUnitState ;
+#     rdfs:comment "A `building:ClassOfFloor` whose elements are the parts of the `building:Floor`s which bound all the `building:PhysicallyBoundedSpaces`s of a `building:StructureUnit`." ;
+#     rdfs:subClassOf building:ClassOfFloor .
 
 building:FloorState a rdfs:Class ;
     rdfs:label "Floor State"@en ;
@@ -756,6 +775,7 @@ building:ClassOfWallSectionState a rdfs:Class ;
 building:FloorSection a rdfs:Class ;
     rdfs:comment "A `building:BuiltEntity that is a section of `building:Floor` contained within a boundary, according to some coordinate reference system. A `building:FloorSection` is part of the `building:Floor` and may be distinguished based on geometry, material, or function, but remains part of the overall `building:Floor`." ;
     rdfs:label "Floor Section" ;
+    ies:powertype building:ClassOfFloorSection ;
     rdfs:subClassOf building:BuiltEntitySection, building:FloorSectionState .
 
 building:FloorSectionState a rdfs:Class ;
