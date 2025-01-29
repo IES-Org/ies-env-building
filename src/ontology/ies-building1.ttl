@@ -35,32 +35,32 @@ building:AllFireplacesInAStructure a building:ClassOfFireplaceState ;
 
 building:AllAssessedWall a building:ClassOfWall ;
     rdfs:label "All Assessed Walls" ;
-    rdfs:label "An `ies:FiniteClassOfElement` that is the class of all the `building:Walls` assessed (during an ies:Assessment)." ;
+    rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:Walls` assessed (during an ies:Assessment)." ;
     rdfs:subClassOf ies:FiniteClassOfElement .
 
 building:AllAssessedWallSection a building:ClassOfWallSection ;
     rdfs:label "All Assessed Wall Sections" ;
-    rdfs:label "An `ies:FiniteClassOfElement` that is the class of all the `building:WallSections` assessed (during an ies:Assessment)." ;
+    rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:WallSections` assessed (during an ies:Assessment)." ;
     rdfs:subClassOf ies:FiniteClassOfElement .
 
 building:AllAssessedFloor a building:ClassOfFloor ;
     rdfs:label "All Assessed Floors" ;
-    rdfs:label "An `ies:FiniteClassOfElement` that is the class of all the `building:Floors` assessed (during an ies:Assessment)." ;
+    rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:Floors` assessed (during an ies:Assessment)." ;
     rdfs:subClassOf ies:FiniteClassOfElement .
 
 building:AllAssessedFloorSection a building:ClassOfFloorSection ;
     rdfs:label "All Assessed Floor Sections" ;
-    rdfs:label "An `ies:FiniteClassOfElement` that is the class of all the `building:FloorSection(s)` assessed (during an ies:Assessment)." ;
+    rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:FloorSection(s)` assessed (during an ies:Assessment)." ;
     rdfs:subClassOf ies:FiniteClassOfElement .
 
 building:AllAssessedRoof a building:ClassOfRoof ;
     rdfs:label "All Assessed Roofs" ;
-    rdfs:label "An `ies:FiniteClassOfElement` that is the class of all the `building:Roofs` assessed (during an ies:Assessment)." ;
+    rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:Roofs` assessed (during an ies:Assessment)." ;
     rdfs:subClassOf ies:FiniteClassOfElement .
 
 building:AllAssessedRoofSection a building:ClassOfRoofSection ;
     rdfs:label "All Assessed Roof Sections" ;
-    rdfs:label "An `ies:FiniteClassOfElement` that is the class of all the `building:RoofSection(s)` assessed (during an ies:Assessment)." ;
+    rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:RoofSection(s)` assessed (during an ies:Assessment)." ;
     rdfs:subClassOf ies:FiniteClassOfElement .
 
 building:AllStoreysInAStructure a building:ClassOfStorey ;
@@ -812,12 +812,22 @@ building:RoofSection a rdfs:Class ;
     rdfs:comment "A `building:BuiltEntity that is a section of `building:Roof` contained within a boundary, according to some coordinate reference system. A `building:RoofSection` is part of the `building:Roof` and may be distinguished based on geometry, material, or function, but remains part of the overall `building:Roof`." ;
     rdfs:label "Roof Section" ;
     ies:powertype building:ClassOfRoofSection ;
-    rdfs:subClassOf building:BuiltEntityState, building:RoofSectionState .
+    rdfs:subClassOf building:BuiltEntitySection, building:RoofSectionState .
+
+building:ClassOfRoofSection a rdfs:Class ;
+    rdfs:comment "A `building:ClassOfBuiltEntity` that classifies `building:RoofSection`.  Instances of this class are `rdfs:subClassOf` `building:RoofSection` " ;
+    rdfs:label "Class Of Roof Section" ;
+    rdfs:subClassOf building:ClassOfBuiltEntity .
 
 building:RoofSectionState a rdfs:Class ;
     rdfs:label "Roof Section State" ;
     rdfs:comment "A `building:BuiltEntityState` that is the state of the `building:RoofSection` from time to time." ;
     rdfs:subClassOf building:BuiltEntitySectionState .
+
+building:ClassOfRoofSectionState a rdfs:Class ;
+    rdfs:comment "A `building:ClassOfBuiltEntityState` that classifies `building:RoofSectionState`.  Instances of this class are `rdfs:subClassOf` `building:RoofSectionState` " ;
+    rdfs:label "Class Of Roof Section" ;
+    rdfs:subClassOf building:ClassOfBuiltEntityState .
 
 building:WallConstruction a rdfs:Class ;
     rdfs:label "Wall By Construction"@en ;
