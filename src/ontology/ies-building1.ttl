@@ -304,6 +304,26 @@ building:EnergyPerformanceAssessment a rdfs:Class ;
     rdfs:comment "An `ies:Assessment` that is the assessment of the energy performance of a `building:StructureState` or `building:StructureUnitState`" ;
     rdfs:subClassOf ies:Assessment .
 
+building:DetermineMainPurposeOfUse a rdfs:Class ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment ;
+    rdfs:label "Determine Main Purpose Of Use" ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` in which the primary purpose of use of the `building:StructureUnit`." .
+
+building:DetermineStructureUnitType a rdfs:Class ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment ;
+    rdfs:label "Determine Structure Unit Type" ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` to establish the type of the `building:StructureUnit`." .
+
+building:DetermineBuiltForm a rdfs:Class ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment ;
+    rdfs:label "Determine Built Form" ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` to establish the built form of the `building:StructureUnit`." .
+
+building:DetermineTypeOfVentilation a rdfs:Class ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment ;
+    rdfs:label "Determine Type Of Ventilation" ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` to establish the type of ventilation of the `building:StructureUnit`." .
+
 building:assessedStateForEnergyPerformance a owl:ObjectProperty ;
     rdfs:label "assessed state for EPC" ;
     rdfs:comment "assessed for the purpose of determining the energy performance" ;

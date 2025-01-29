@@ -1,0 +1,54 @@
+@prefix : <http://ies.data.gov.uk/diagram-specification/> .
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sparx: <http://data.sparxsystems.com#> .
+
+[] a :DiagramSpecification ;
+    rdfs:label "All Structure Unit Classifiers Example" ;
+    :diagramDirection "TB" ;
+    :outputTo "AllStructureUnitClassifiersExample" .
+
+:ies_container a :DiagramContainer ;
+    :basedOnNamespace ies: ;
+    rdfs:label "ies" ;
+    :containerColour "#eeffff" .
+
+:building_container a :DiagramContainer ;
+    :basedOnNamespace building: ;
+    rdfs:label "building" ;
+    :containerColour "#eeffff" .
+
+:common_exclusions a :EdgeExclusionList ;
+    :consistsOf skos:note,
+            rdfs:comment,
+            rdfs:label,
+            rdfs:seeAlso ,
+            ies:powertype ,
+            sparx:guid .
+
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:EV_4d3a20ce .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:ST_ac8c .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:ST_2cfc .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:ST_52c5 .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:EV_1a3 .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:EV_049 .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:EV_20f .

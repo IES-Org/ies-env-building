@@ -11,7 +11,8 @@
 [] a :DiagramSpecification ;
     rdfs:label "All Structure Unit Classifiers" ;
     :diagramDirection "LR" ;
-    :outputTo "AllStructureUnitClassifiers" .
+    :outputTo "AllStructureUnitClassifiers" ;
+    skos:note "This should be run without data".
 
 :ies_container a :DiagramContainer ;
     :basedOnNamespace ies: ;
@@ -47,30 +48,42 @@
     :focusNode building:StructureUnitState ;
     :excludes :common_exclusions .
 
-[] a :NodeDetailSpecification ;
-    :focusNode building:Commercial ;
-    :excludes :common_exclusions .
+# [] a :NodeDetailSpecification ;
+#     :focusNode building:Commercial ;
+#     :excludes :common_exclusions .
 
-[] a :NodeDetailSpecification ;
-    :focusNode building:ResidentialDwelling ;
-    :excludes :common_exclusions .
+# [] a :NodeDetailSpecification ;
+#     :focusNode building:ResidentialDwelling ;
+#     :excludes :common_exclusions .
 
 [] a :HierarchySpecification ;
     :focusNode building:BuiltForm ;
     :basedOn rdf:type ;
-    :direction "down" .
+    :direction "both" .
 
 [] a :HierarchySpecification ;
     :focusNode building:StructureUnitType ;
     :basedOn rdf:type ;
-    :direction "down" .
+    :direction "both" .
 
 [] a :HierarchySpecification ;
     :focusNode building:Ventilation ;
     :basedOn rdf:type ;
-    :direction "down" .
+    :direction "both" .
 
 [] a :HierarchySpecification ;
     :focusNode building:MainPurposeOfUse ;
     :basedOn rdf:type ;
-    :direction "down" .
+    :direction "both" .
+
+# [] a :NodeDetailSpecification ;
+#     :focusNode ex:EV_4d3a20ce .
+
+# [] a :NodeDetailSpecification ;
+#     :focusNode ex:ST_ac8c .
+
+# [] a :NodeDetailSpecification ;
+#     :focusNode ex:ST_2cfc .
+
+# [] a :NodeDetailSpecification ;
+#     :focusNode ex:ST_52c5 .

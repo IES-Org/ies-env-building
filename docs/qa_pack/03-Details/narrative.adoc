@@ -25,11 +25,11 @@ The basic pattern for the details of the EPC is: A `building:EnergyPerformanceAs
 
 image::generated_diagrams/EnergyPerformanceCalculationExample.png[Energy Performance Calculation Example]
 
-Notice that instead of using the general purpose `building:EPCAssessment`, we have specific `ies:Assessments` so they are part of the main assessment.  In some cases, we can re-use the main assessment.
+Notice that instead of using the general purpose `building:EPCAssessment`, we have specific `ies:Assessments` which are part of the main assessment.  In some cases, we can re-use the main assessment.
 
 == 03.2 Classifiers that denote the target or impact the EPC determination 
 
-The sample data is exclusively for residential dwellings.  However, we recognize that there are different purposes, so here we develop a classifier for the Main Purpose of Use.  At this stage we only distinguish between residential dwellings and commercial use.  Since, the use of a structure can change, we subclass `ies:ClassOfStructureState` and explicitly make the classifications subclasses of `ies:StructureState`.
+The sample data is exclusively for residential dwellings.  However, we recognize that there are different purposes. We develop a classifier for the Main Purpose of Use.  At this stage we only distinguish between residential dwellings and commercial use.  Since, the use of a structure can change, we subclass `building:ClassOfStructureUnitState` and explicitly make the classifications subclasses of `building:StructureUnitState`.
 
 These recommendations are illustrated in the diagram below:
 
@@ -39,13 +39,17 @@ Notice the use of `ies:powertype` which is the IES standard for complex classifi
 
 image:generated_diagrams/MainPurposeOfUseExample.png[Main Purpose Of Use Example]
 
-Notice that the state of being a `building:ResidentialDwelling` is both `ies:isStateOf` 53 Woodbine, and confirmed by the `building:EPCAssessment` of which it is a part (`ies:isPartOf`).
+We create an instance of the assessment event `building:DetermineMainPurposeOfUse` which is part of the overall `building:EPCAssessment`. It assessed the state of being a `building:ResidentialDwelling` is both `ies:isStateOf` 53 Woodbine.
 
-There are two other broad classifiers for `building:StructureUnitState` that exactly follows the pattern above: `building:BuiltForm`, and `building:Ventilation`footnote:[While we could model the ventilation systems in some detail, the sample data only sets out some basic categories of ventilation].  These are illustrated in the diagram below.  The diagram has been intentionally rotated to make it easier to fit this document.
+There are three other broad classifiers for `building:StructureUnitState` that exactly follows the pattern above: `building:StructureUnitType`, `building:BuiltForm`, and `building:Ventilation`footnote:[While we could model the ventilation systems in some detail, the sample data only sets out some basic categories of ventilation].  These are illustrated in the diagram below.  The diagram has been intentionally rotated to make it easier to fit this document.
 
 image:generated_diagrams/AllStructureUnitClassifiers.png[All Structure Unit Classifiers]
 
-Notice the we include the previously mentioned `building:StructureUnitState` for 53 Woodbine which picks off the classifiers needed.
+The values from the sample data for 53 Woodbine are shown below:
+
+image:generated_diagrams/AllStructureUnitClassifiersExample.png[All Structure Unit Classifiers Example]
+
+Notice the repeating pattern of `ies:isPartOf` `building:EnergyPerformanceAssessment` and the `building:StructureUnitState` being `building:assessedStateForEnergyPerformance`.
 
 == 03.3 Monetary Estimates
 

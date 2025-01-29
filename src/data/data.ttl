@@ -77,14 +77,41 @@ ex:MyBathroomWindow a ex:GL_ST_f05 .
 #     ies:isStateOf ex:PROTO_da6be1e8 ;
 #     skos:note "We have nothing to say about the actual roof" .
 
-ex:ST_255cc2f0 a building:House,
-        building:MidTerrace,
-        building:NaturalVentilation,
-        building:ResidentialDwelling ;
-    rdfs:label "The base state of 53, Woodbine." ;
+ex:EV_4a4 a building:DetermineMainPurposeOfUse ;
+    ies:isPartOf ex:EV_4d3a20ce ;
+    building:assessedStateForEnergyPerformance ex:ST_255cc2f0 .
+
+ex:ST_255cc2f0 a building:ResidentialDwelling ;
+    rdfs:label "At the time of  assessment, 53 Woodbine is residential dwelling." ;
     ies:isPartOf ex:PROTO_ST_5a5 ;
-    ies:isStateOf ex:PROTO_da6be1e8 ;
-    skos:note "Should it be 4 individual states?" .
+    ies:isStateOf ex:PROTO_da6be1e8 .
+
+ex:EV_1a3 a building:DetermineStructureUnitType ;
+    ies:isPartOf ex:EV_4d3a20ce ;
+    building:assessedStateForEnergyPerformance ex:ST_ac8c .
+
+ex:ST_ac8c a building:House ;
+    rdfs:label "At the time of assessment, 53 Woodbine is a house." ;
+    ies:isPartOf ex:PROTO_ST_5a5 ;
+    ies:isStateOf ex:PROTO_da6be1e8 .
+
+ex:EV_049 a building:DetermineBuiltForm ;
+    ies:isPartOf ex:EV_4d3a20ce ;
+    building:assessedStateForEnergyPerformance ex:ST_2cfc .
+
+ex:ST_2cfc a building:MidTerrace ;
+    rdfs:label "At the time of assessment, 53 Woodbine is a mid-terrace." ;
+    ies:isPartOf ex:PROTO_ST_5a5 ;
+    ies:isStateOf ex:PROTO_da6be1e8 .
+
+ex:EV_20f a building:DetermineTypeOfVentilation ;
+    ies:isPartOf ex:EV_4d3a20ce ;
+    building:assessedStateForEnergyPerformance ex:ST_2cfc .
+
+ex:ST_52c5 a building:NaturalVentilation ;
+    rdfs:label "At the time of assessment, 53 Woodbine had natural ventilation." ;
+    ies:isPartOf ex:PROTO_ST_5a5 ;
+    ies:isStateOf ex:PROTO_da6be1e8 .
 
 ex:ST_5807b526a a building:FloorState ;
     ies:hasCharacteristic [ a building:FloorArea ;
@@ -128,6 +155,7 @@ ex:EnvironmentalImpact73 a building:EnvironmentalImpactRating ;
     ] .
 
 ex:ST_8f5545ae a building:SAPRatingCalculation ;
+    ies:isPartOf ex:EV_4d3a20ce ;
     building:assessedStateForEnergyPerformance [
                 a ex:SAPRating74 ;
                 ies:isPartOf ex:PROTO_ST_5a5 ;
@@ -146,6 +174,7 @@ ex:ST_9f9e6b33 a ies:Assessor ;
     ies:isParticpantIn ex:EV_4d3a20ce .
 
 ex:ST_c5a6f036 a building:EnvironmentalImpactRatingCalculation ;
+    ies:isPartOf ex:EV_4d3a20ce ;
     building:assessedStateForEnergyPerformance [
                     a ex:EnvironmentalImpact73 ;
                     ies:isPartOf ex:PROTO_ST_5a5 ;
@@ -185,6 +214,7 @@ ex:FE_e53 a building:AllStoreysInAStructure ;
     ies:isPartOf ex:NL_a2a .
 
 ex:HeatingCost_b11 a building:DomesticHeatingCostEstimate ;
+    ies:isPartOf ex:EV_4d3a20ce ;
     building:assessedStateForEnergyPerformance [
         a building:StructureUnitState ;
         ies:isPartOf ex:PROTO_ST_5a5 ;
@@ -202,6 +232,7 @@ ex:LOC_f48d60dd a building:AddressableLocation ;
     ies:isIdentifiedBy ex:UPRN_10023713141 .
 
 ex:LightingCost_1ee a building:DomesticLightingCostEstimate ;
+    ies:isPartOf ex:EV_4d3a20ce ;
     building:assessedStateForEnergyPerformance [
         a building:StructureUnitState ;
         ies:isPartOf ex:PROTO_ST_5a5 ;
@@ -238,6 +269,7 @@ ex:ST_ee9d13da a building:ConstructedState ;
     ies:isStateOf ex:769214a3 .
 
 ex:WaterHeatingCost_fd9 a building:DomesticWaterHeatingCostEstimate ;
+    ies:isPartOf ex:EV_4d3a20ce ;
     building:assessedStateForEnergyPerformance [
         a building:StructureUnitState ;
         ies:isPartOf ex:PROTO_ST_5a5 ;

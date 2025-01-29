@@ -2,82 +2,79 @@
 skinparam linetype ortho
 left to right direction 
 package building {
-class "EnclosedMidTerrace" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
-class "MechanicalExtractOnly" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
-class "BuiltForm" << (C,#ccccff) building:ClassOfStructureUnitState >> #34a5eb;text:000000
-class "Bungalow" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
-class "StructureUnitState" << (C,#ccccff) building:StructureUnitOrSpaceState >> #f5c720;text:000000
-class "StructureUnitType" << (C,#ccccff) building:ClassOfStructureUnitState >> #34a5eb;text:000000
-class "MainPurposeOfUse" << (C,#ccccff) building:ClassOfStructureUnitState >> #34a5eb;text:000000
-class "StructureUnitOrSpaceState" << (C,#ccccff) ies:Element >> #f5c720;text:000000
-class "SemiDetached" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
-class "MechanicalSupplyAndExtract" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
-class "EnclosedEndOfTerrace" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
-class "Flat" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
-class "ClassOfStructureUnitState" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
-class "Commercial" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
-class "Ventilation" << (C,#ccccff) building:ClassOfStructureUnitState >> #34a5eb;text:000000
-class "Detached" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
-class "MidTerrace" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
-class "NaturalVentilation" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
-class "StructureUnit" << (C,#ccccff) building:StructureUnitOrSpace >> #ebe134;text:000000
-class "House" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
-class "Maisonette" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
-class "EndOfTerrace" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
 class "ResidentialDwelling" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
-}
-package data {
-class "ST_255cc2f0" << (4,#ccccff) >> #000000;text:ffffff
+class "BuiltForm" << (C,#ccccff) building:ClassOfStructureUnitState >> #34a5eb;text:000000
+class "StructureUnit" << (C,#ccccff) building:StructureUnitState >> #ebe134;text:000000
+class "Ventilation" << (C,#ccccff) building:ClassOfStructureUnitState >> #34a5eb;text:000000
+class "Commercial" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
+class "ClassOfStructureUnitState" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
+class "EnclosedMidTerrace" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
+class "StructureUnitState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "MainPurposeOfUse" << (C,#ccccff) building:ClassOfStructureUnitState >> #34a5eb;text:000000
+class "House" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
+class "EndOfTerrace" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
+class "StructureUnitType" << (C,#ccccff) building:ClassOfStructureUnitState >> #34a5eb;text:000000
+class "MechanicalSupplyAndExtract" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
+class "Maisonette" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
+class "MechanicalExtractOnly" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
+class "EnclosedEndOfTerrace" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
+class "EnvironmentalImpactRating" << (C,#ccccff) building:ClassOfStructureUnitState >> #34a5eb;text:000000
+class "Detached" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
+class "NaturalVentilation" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
+class "MidTerrace" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
+class "Bungalow" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
+class "Flat" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
+class "SemiDetached" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
+class "SAPRating" << (C,#ccccff) building:ClassOfStructureUnitState >> #34a5eb;text:000000
+class "StructureUnitOrSpaceState" << (C,#ccccff) ies:State >> #f5c720;text:000000
 }
 package ies {
 class "State" << (I,#ccccff) >> #f5c720;text:000000
 class "Element" << (I,#ccccff) >> #eeeeee;text:000000
 class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
 }
-"Detached" -[#red,dashed]up-> "BuiltForm"
-"Commercial" -[#blue]up-|> "StructureUnitState"
-"ResidentialDwelling" -[#blue]up-|> "StructureUnitState"
-"ST_255cc2f0" -[#red,dashed]up-> "MidTerrace"
-"EndOfTerrace" -[#blue]up-|> "StructureUnitState"
-"SemiDetached" -[#blue]up-|> "StructureUnitState"
-"Detached" -[#blue]up-|> "StructureUnitState"
-"ST_255cc2f0" -[#red,dashed]up-> "House"
-"StructureUnitState" -[#blue]up-|> "State"
-"House" -[#blue]up-|> "StructureUnitState"
-"ST_255cc2f0" -[#red,dashed]up-> "ResidentialDwelling"
-"ClassOfStructureUnitState" -[#blue]up-|> "ClassOfState"
-"MechanicalExtractOnly" -[#red,dashed]up-> "Ventilation"
-"StructureUnit" -[#blue]up-|> "StructureUnitState"
-"MechanicalSupplyAndExtract" -[#red,dashed]up-> "Ventilation"
-"StructureUnitOrSpaceState" -[#blue]up-|> "State"
-"StructureUnitOrSpaceState" -[#blue]up-|> "Element"
-"StructureUnitState" -[#blue]up-|> "StructureUnitOrSpaceState"
+"NaturalVentilation" -[#blue]up-|> "StructureUnitState"
+"MidTerrace" -[#red,dashed]up-> "BuiltForm"
+"SAPRating" -[#blue]up-|> "ClassOfStructureUnitState"
 "NaturalVentilation" -[#red,dashed]up-> "Ventilation"
 "Bungalow" -[#blue]up-|> "StructureUnitState"
-"House" -[#red,dashed]up-> "StructureUnitType"
-"Commercial" -[#red,dashed]up-> "MainPurposeOfUse"
-"ResidentialDwelling" -[#red,dashed]up-> "MainPurposeOfUse"
-"EnclosedMidTerrace" -[#red,dashed]up-> "BuiltForm"
-"MidTerrace" -[#red,dashed]up-> "BuiltForm"
-"Maisonette" -[#blue]up-|> "StructureUnitState"
-"MechanicalExtractOnly" -[#blue]up-|> "StructureUnitState"
+"Commercial" -[#blue]up-|> "StructureUnitState"
+"Detached" -[#blue]up-|> "StructureUnitState"
 "MechanicalSupplyAndExtract" -[#blue]up-|> "StructureUnitState"
-"EnclosedMidTerrace" -[#blue]up-|> "StructureUnitState"
-"EnclosedEndOfTerrace" -[#red,dashed]up-> "BuiltForm"
-"ST_255cc2f0" -[#red,dashed]up-> "NaturalVentilation"
-"MainPurposeOfUse" -[#blue]up-|> "ClassOfStructureUnitState"
-"Bungalow" -[#red,dashed]up-> "StructureUnitType"
-"StructureUnitType" -[#blue]up-|> "ClassOfStructureUnitState"
-"BuiltForm" -[#blue]up-|> "ClassOfStructureUnitState"
-"EndOfTerrace" -[#red,dashed]up-> "BuiltForm"
-"MidTerrace" -[#blue]up-|> "StructureUnitState"
-"NaturalVentilation" -[#blue]up-|> "StructureUnitState"
-"Maisonette" -[#red,dashed]up-> "StructureUnitType"
+"EndOfTerrace" -[#blue]up-|> "StructureUnitState"
+"StructureUnitOrSpaceState" -[#blue]up-|> "Element"
+"EnclosedMidTerrace" -[#red,dashed]up-> "BuiltForm"
+"StructureUnit" -[#blue]up-|> "StructureUnitState"
 "Flat" -[#blue]up-|> "StructureUnitState"
+"BuiltForm" -[#blue]up-|> "ClassOfStructureUnitState"
+"MechanicalSupplyAndExtract" -[#red,dashed]up-> "Ventilation"
+"SemiDetached" -[#blue]up-|> "StructureUnitState"
+"ClassOfStructureUnitState" -[#blue]up-|> "ClassOfState"
+"MainPurposeOfUse" -[#blue]up-|> "ClassOfStructureUnitState"
+"House" -[#red,dashed]up-> "StructureUnitType"
+"EnclosedEndOfTerrace" -[#red,dashed]up-> "BuiltForm"
+"Maisonette" -[#red,dashed]up-> "StructureUnitType"
+"StructureUnitType" -[#blue]up-|> "ClassOfStructureUnitState"
+"StructureUnitOrSpaceState" -[#blue]up-|> "State"
+"ResidentialDwelling" -[#red,dashed]up-> "MainPurposeOfUse"
+"StructureUnitState" -[#blue]up-|> "State"
+"MidTerrace" -[#blue]up-|> "StructureUnitState"
+"Detached" -[#red,dashed]up-> "BuiltForm"
+"Commercial" -[#red,dashed]up-> "MainPurposeOfUse"
+"MechanicalExtractOnly" -[#blue]up-|> "StructureUnitState"
+"EnvironmentalImpactRating" -[#blue]up-|> "ClassOfStructureUnitState"
+"EndOfTerrace" -[#red,dashed]up-> "BuiltForm"
+"Bungalow" -[#red,dashed]up-> "StructureUnitType"
 "EnclosedEndOfTerrace" -[#blue]up-|> "StructureUnitState"
-"SemiDetached" -[#red,dashed]up-> "BuiltForm"
 "Ventilation" -[#blue]up-|> "ClassOfStructureUnitState"
+"ResidentialDwelling" -[#blue]up-|> "StructureUnitState"
+"House" -[#blue]up-|> "StructureUnitState"
+"SemiDetached" -[#red,dashed]up-> "BuiltForm"
+"MechanicalExtractOnly" -[#red,dashed]up-> "Ventilation"
+"EnclosedMidTerrace" -[#blue]up-|> "StructureUnitState"
+"Maisonette" -[#blue]up-|> "StructureUnitState"
 "Flat" -[#red,dashed]up-> "StructureUnitType"
+"StructureUnitState" -[#blue]up-|> "StructureUnitOrSpaceState"
 
 hide members
 @enduml
