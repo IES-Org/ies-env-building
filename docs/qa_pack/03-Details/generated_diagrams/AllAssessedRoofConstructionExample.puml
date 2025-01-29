@@ -1,0 +1,53 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "AssessRoofConstruction" << (C,#ccccff) building:AssessConstructionMethod >> #FFC0CB;text:000000
+class "PitchedRoof" << (I,#ccccff) >> #eeeeee;text:000000
+class "AllAssessedRoofSection" << (I,#ccccff) ies:FiniteClassOfElement >> #34a5eb;text:000000
+class "StructureUnit" << (C,#ccccff) ies:Asset >> #ebe134;text:000000
+class "InteriorOfAStructureUnit" << (C,#ccccff) building:PhysicallyBoundedSpace >> #ebe134;text:000000
+class "AllAssessedRoof" << (I,#ccccff) ies:FiniteClassOfElement >> #34a5eb;text:000000
+}
+package data {
+class "AllRoofsAt53Pitched" << (2,#ccccff) >> #000000;text:ffffff
+class "AllRoofSections_53Ex" << (I,#ccccff) >> #000000;text:ffffff
+class "AllFloorSections_53Ex" << (I,#ccccff) >> #000000;text:ffffff
+class "Wall_Section_LHS" << (I,#ccccff) >> #000000;text:ffffff
+class "EV_4d3a20ce" << (I,#ccccff) >> #000000;text:ffffff
+class "PROTO_ST_5a5" << (I,#ccccff) >> #000000;text:ffffff
+class "AllWallSections_53Ex" << (I,#ccccff) >> #000000;text:ffffff
+class "AllRoofSectionsAt53Pitched" << (I,#ccccff) >> #000000;text:ffffff
+class "Space_53" << (I,#ccccff) >> #000000;text:ffffff
+class "PROTO_da6be1e8" << (I,#ccccff) >> #000000;text:ffffff
+class "EV_c5cd" << (I,#ccccff) >> #000000;text:ffffff
+class "AllRoofs_53Ex" << (I,#ccccff) >> #000000;text:ffffff
+class "769214a3" << (I,#ccccff) >> #000000;text:ffffff
+note bottom of "Space_53": 'label:\nA `building:Space` within 53 Woodside'
+note bottom of "PROTO_da6be1e8": 'label:\nThe StructureUnit regarded as 53, Woodbine'
+}
+"Space_53" --> "AllFloorSections_53Ex" : "isBoundedBy"
+"EV_c5cd" --> "EV_4d3a20ce" : "isPartOf"
+"AllRoofSections_53Ex" --> "AllRoofs_53Ex" : "isPartOf"
+"PROTO_da6be1e8" --> "769214a3" : "isPartOf"
+"AllRoofsAt53Pitched" --> "AllRoofs_53Ex" : "isStateOf"
+"AllRoofs_53Ex" --> "769214a3" : "isPartOf"
+"AllRoofSectionsAt53Pitched" --> "AllRoofSections_53Ex" : "isPartOf"
+"Space_53" --> "AllRoofSections_53Ex" : "isBoundedBy"
+"EV_c5cd" --> "AllRoofSectionsAt53Pitched" : "assessedStateForEnergyPerformance"
+"PROTO_da6be1e8" -[#red,dashed]up-> "StructureUnit"
+"AllRoofsAt53Pitched" --> "PROTO_ST_5a5" : "isPartOf"
+"Space_53" --> "PROTO_da6be1e8" : "isPartOf"
+"AllRoofs_53Ex" -[#red,dashed]up-> "AllAssessedRoof"
+"EV_c5cd" -[#red,dashed]up-> "AssessRoofConstruction"
+"Space_53" -[#red,dashed]up-> "InteriorOfAStructureUnit"
+"Space_53" --> "AllWallSections_53Ex" : "isBoundedBy"
+"AllRoofsAt53Pitched" -[#red,dashed]up-> "AllAssessedRoof"
+"AllRoofSectionsAt53Pitched" -[#red,dashed]up-> "AllAssessedRoofSection"
+"Space_53" --> "Wall_Section_LHS" : "isBoundedBy"
+"AllRoofSectionsAt53Pitched" --> "AllRoofsAt53Pitched" : "isPartOf"
+"AllRoofsAt53Pitched" -[#red,dashed]up-> "PitchedRoof"
+"AllRoofSections_53Ex" -[#red,dashed]up-> "AllAssessedRoofSection"
+
+hide members
+@enduml

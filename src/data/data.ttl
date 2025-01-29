@@ -289,7 +289,10 @@ ex:Wall_51_53 a building:InsulatedWall, building:TimberFrame ;
 ex:Space_53 a building:InteriorOfAStructureUnit ;
     rdfs:label "A `building:Space` within 53 Woodside" ;
     ies:isPartOf ex:PROTO_da6be1e8 ;
-    building:isBoundedBy ex:Wall_Section_LHS, ex:AllWallSections_53Ex, ex:AllFloorSections_53Ex .
+    building:isBoundedBy ex:Wall_Section_LHS, 
+                        ex:AllWallSections_53Ex, 
+                        ex:AllFloorSections_53Ex, 
+                        ex:AllRoofSections_53Ex .
 
 ex:EV_0875 a building:AssessWallInsulation ;
     ies:isPartOf ex:EV_4d3a20ce ;
@@ -347,6 +350,61 @@ ex:AllFloorsAt53Suspended a building:AllAssessedFloor, building:Suspended ;
 ex:AllFloorSectionsAt53Suspended a building:AllAssessedFloorSection ;
     ies:isPartOf ex:AllFloorsAt53Suspended, ex:AllFloorSections_53Ex .
 
+############################  Change to roof and new EV_??? ########################
+### insulationThickness
+ex:EV_59b4 a building:AssessRoofInsulationThickness ;
+    ies:isPartOf ex:EV_4d3a20ce ;
+    building:assessedStateForEnergyPerformance ex:AllRoofSectionsAt53_200mm_Insulation .
+
+ex:AllRoofs_53Ex a building:AllAssessedRoof ;
+    ies:isPartOf ex:769214a3 .
+
+ex:AllRoofSections_53Ex a building:AllAssessedRoofSection ;
+    ies:isPartOf ex:AllRoofs_53Ex .
+
+ex:AllRoofsAt53_200mm_Insulation a building:AllAssessedRoof, building:200mm_Insulation ;
+    ies:isStateOf ex:AllRoofs_53Ex ; 
+    ies:isPartOf  ex:PROTO_ST_5a5 .
+
+ex:AllRoofSectionsAt53_200mm_Insulation a building:AllAssessedRoofSection ;
+    ies:isPartOf ex:AllRoofsAt53_200mm_Insulation, ex:AllRoofSections_53Ex .
+
+### Insulation Location
+ex:EV_6a4f a building:DetermineRoofInsulationLocation ;
+    ies:isPartOf ex:EV_4d3a20ce ;
+    building:assessedStateForEnergyPerformance ex:AllRoofSectionsAt53LoftInsulated .
+
+ex:AllRoofs_53Ex a building:AllAssessedRoof ; # Potential Duplicate
+    ies:isPartOf ex:769214a3 .
+
+ex:AllRoofSections_53Ex a building:AllAssessedRoofSection ; # Potential Duplicate
+    ies:isPartOf ex:AllRoofs_53Ex .
+
+ex:AllRoofsAt53LoftInsulated a building:AllAssessedRoof, building:LoftInsulation ;
+    ies:isStateOf ex:AllRoofs_53Ex ; 
+    ies:isPartOf  ex:PROTO_ST_5a5 .
+
+ex:AllRoofSectionsAt53LoftInsulated a building:AllAssessedRoofSection ;
+    ies:isPartOf ex:AllRoofsAt53LoftInsulated, ex:AllRoofSections_53Ex .
+#### Construction
+ex:EV_c5cd a building:AssessRoofConstruction ;
+    ies:isPartOf ex:EV_4d3a20ce ;
+    building:assessedStateForEnergyPerformance ex:AllRoofSectionsAt53Pitched .
+
+ex:AllRoofs_53Ex a building:AllAssessedRoof ;  # Potential Duplicate
+    ies:isPartOf ex:769214a3 .
+
+ex:AllRoofSections_53Ex a building:AllAssessedRoofSection ; # Potential Duplicate
+    ies:isPartOf ex:AllRoofs_53Ex .
+
+ex:AllRoofsAt53Pitched a building:AllAssessedRoof, building:PitchedRoof ;
+    ies:isStateOf ex:AllRoofs_53Ex ;
+    ies:isPartOf ex:PROTO_ST_5a5 .
+
+ex:AllRoofSectionsAt53Pitched a building:AllAssessedRoofSection ;
+    ies:isPartOf ex:AllRoofsAt53Pitched, ex:AllRoofSections_53Ex .
+
+####################################################################################
 ex:Wall_Section_LHS a building:WallSection ;
     rdfs:label "A section of the wall between 51 and 53 woodbine that is shared between them" ;
     ies:isPartOf ex:Wall_51_53, ex:AllWallSectionsAt53Insulated .

@@ -53,6 +53,16 @@ building:AllAssessedFloorSection a building:ClassOfFloorSection ;
     rdfs:label "An `ies:FiniteClassOfElement` that is the class of all the `building:FloorSection(s)` assessed (during an ies:Assessment)." ;
     rdfs:subClassOf ies:FiniteClassOfElement .
 
+building:AllAssessedRoof a building:ClassOfRoof ;
+    rdfs:label "All Assessed Roofs" ;
+    rdfs:label "An `ies:FiniteClassOfElement` that is the class of all the `building:Roofs` assessed (during an ies:Assessment)." ;
+    rdfs:subClassOf ies:FiniteClassOfElement .
+
+building:AllAssessedRoofSection a building:ClassOfRoofSection ;
+    rdfs:label "All Assessed Roof Sections" ;
+    rdfs:label "An `ies:FiniteClassOfElement` that is the class of all the `building:RoofSection(s)` assessed (during an ies:Assessment)." ;
+    rdfs:subClassOf ies:FiniteClassOfElement .
+
 building:AllStoreysInAStructure a building:ClassOfStorey ;
     rdfs:label "All Storeys In A Structure" ;
     building:eachIsPartOf building:StructureState ;
@@ -318,6 +328,16 @@ building:AssessFloorInsulation a rdfs:Class ;
     rdfs:label "Assess Floor Insulation" ;
     rdfs:comment "A `building:AssessPerformanceOfInsulation` that assesses the nature of floor insulation of a `building:StructureUnit" .
 
+building:AssessRoofInsulationThickness a rdfs:Class ;
+    rdfs:subClassOf building:AssessPerformanceOfInsulation ;
+    rdfs:label "Assess Roof Insulation Thickness" ;
+    rdfs:comment "A `building:AssessPerformanceOfInsulation` that assesses the the thickness of roof insulation of a `building:StructureOrStructureUnit" .
+
+building:DetermineRoofInsulationLocation a rdfs:Class ;
+    rdfs:subClassOf building:AssessPerformanceOfInsulation ;
+    rdfs:label "Determine Roof Insulation Location" ;
+    rdfs:comment "A `building:AssessPerformanceOfInsulation` that assesses the the location of roof insulation of a `building:StructureOrStructureUnit" .
+
 building:AssessConstructionMethod a rdfs:Class ;
     rdfs:label "AssessConstructionMethod" ;
     rdfs:comment "A `building:EnergyPerformanceAssessment` that assesses the method of construction of the `built:Entities` that are part of a `building:StructureUnit`" ;
@@ -331,6 +351,11 @@ building:AssessWallConstruction a rdfs:Class ;
 building:AssessFloorConstruction a rdfs:Class ;
     rdfs:label "Assess Floor Construction" ;
     rdfs:comment "A `building:AssessConstructionMethod` that assesses the method of construction of the `building:Floor` of a `building:StructureUnit`" ;
+    rdfs:subClassOf building:AssessConstructionMethod .
+
+building:AssessRoofConstruction a rdfs:Class ;
+    rdfs:label "Assess Roof Construction" ;
+    rdfs:comment "A `building:AssessConstructionMethod` that assesses the method of construction of the `building:Roof` of a `building:StructureOrStructureUnit`" ;
     rdfs:subClassOf building:AssessConstructionMethod .
 
 building:EPCAssessment a rdfs:Class ;
@@ -517,7 +542,7 @@ building:InteriorOfAStructureUnit a rdfs:Class ;
 building:Roof a rdfs:Class ;
     rdfs:label "Roof"@en ;
     ies:powertype building:ClassOfRoof ;
-    rdfs:comment "A `building:BuiltEntity` that is the uppermost part of a `building:Structure` that provides protection against weather elements such as rain, snow, sunlight, and wind. It serves as a barrier between the interior of the `building:Structure` and the external environment, contributing to the structural integrity, thermal insulation, and aesthetic appearance." ;
+    rdfs:comment "A `building:BuiltEntity` that is the uppermost part of a `building:StructureOrStructureUnit` that provides protection against weather elements such as rain, snow, sunlight, and wind. It serves as a barrier between the interior of the `building:Structure` and the external environment, contributing to the structural integrity, thermal insulation, and aesthetic appearance.  In the case of a `building:StructureUnit`, it may only separate from the `building:StructureUnit` above." ;
     rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringROOFING>,
         <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSlabROOF> ;
     rdfs:subClassOf building:BuiltEntity,
@@ -786,6 +811,7 @@ building:FloorSectionState a rdfs:Class ;
 building:RoofSection a rdfs:Class ;
     rdfs:comment "A `building:BuiltEntity that is a section of `building:Roof` contained within a boundary, according to some coordinate reference system. A `building:RoofSection` is part of the `building:Roof` and may be distinguished based on geometry, material, or function, but remains part of the overall `building:Roof`." ;
     rdfs:label "Roof Section" ;
+    ies:powertype building:ClassOfRoofSection ;
     rdfs:subClassOf building:BuiltEntityState, building:RoofSectionState .
 
 building:RoofSectionState a rdfs:Class ;

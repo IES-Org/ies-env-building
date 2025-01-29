@@ -144,7 +144,7 @@ image:generated_diagrams/AllAssessedWallConstructionExample.png[All Assessed Wal
 
 === Flooring
 
-Flooring follows the same pattern as above.  The sample data as set out in Section 03.1 Identifier did not have any details of specific walls, floors, roofs etc.  We introduced a made-up wall to illustrate the interplay between walls and section of walls.  The situation for floors is analogous and we do not provide made-up data about any single floor.
+Flooring follows the same pattern as above.  The sample data as set out in Section 01 - Identifier did not have any details of specific walls, floors, roofs etc.  We introduced a made-up wall to illustrate the interplay between floors and section of floors.  The situation for floors is analogous and we do not provide made-up data about any single floor.
 
 We move to the classification of `building:Floor(s)` suggested by the provided data.  The diagram below shows the classifications.
 
@@ -160,3 +160,26 @@ Treating floor construction in a similar way we get:
 
 image:generated_diagrams/AllAssessedFloorConstructionExample.png[All Assessed Floor Construction Example]
 
+=== Roofing
+
+Roofing follows the same pattern as above.  The sample data as set out in Section 01 - Identifier did not have any details of specific walls, floors, roofs etc.  We introduced a made-up wall to illustrate the interplay between roofs and section of roofs.  The situation for roofs is analogous and we do not provide made-up data about any single Roof.
+
+We move to the classification of `building:Roof(s)` suggested by the provided data.  The two diagrams below shows the classifications.  First, roof thickness, because it has the most values; then roof insulation and roof construction.
+
+image:generated_diagrams/RoofClassifiersInsulationThickness.png[Roof Classifiers Insulation Thickness]
+
+image:generated_diagrams/RoofClassifiersConstructionAndInsulationLocation.png[Roof Classifiers Construction And Insulation Location]
+
+53 Woodbine has entries for both roof construction, roof insulation thickness, and roof insulation location.  We start with the example for roof insulation thickness.
+
+We have four "fusions" that follow the `ies:FiniteClassOfElement` pattern: two for roofs (assessed roofs of 53 Woodbine and those assessed at 200m), and two for roof section (roof sections of 53 Woodbine and those that are (indirectly) assessed at 200m). 
+
+image:generated_diagrams/AllAssessedRoofInsulationThicknessExample.png[All Assessed Roof Insulation Thickness Example]
+
+Treating roof construction in a similar way we get:
+
+image:generated_diagrams/AllAssessedRoofConstructionExample.png[All Assessed Roof Construction Example]
+
+Treating roof insulation location we get:
+
+image:generated_diagrams/AllAssessedRoofInsulationLocationExample.png[All Assessed Roof Insulation Location Example]
