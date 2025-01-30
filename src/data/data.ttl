@@ -92,13 +92,25 @@ ex:ST_5807b526a a building:FloorState ;
                     qudt:value 84 ] ] ;
     ies:isPartOf ex:PROTO_ST_5a5 .
 
-ex:ST_5a3e3f54 a building:CO2EmissionEstimate ;
-    building:assessedStateForEnergyPerformance [ a building:CO2Emission ;
-            ies:hasCharacteristic building:TypicalYear ;
-            ies:hasQuantity [ a qudt:Quantity ;
+ex:EV_5a3e3f54 a building:CO2EmissionEstimate ;   # assessment
+    ies:isPartOf ex:EV_4d3a20ce ;
+    building:assessedStateForEnergyPerformance ex:ST_2ab7 .
+
+ex:ST_2ab7 a building:CO2Released ;   # bounding state being the end of the emission
+        ies:isPartOf ex:PROTO_ST_5a5 ;
+        ies:isStateOf ex:EV_41f8 ; # the release event
+        ies:hasCharacteristic building:TypicalYear ;
+        building:emitsChemical ex:CO2Tonnes2Point3 . # A relationship that asserts the end of the emission event of a chemical compound
+
+ex:EV_41f8 a building:CO2Release .
+
+ex:CO2Tonnes2Point3 a building:ChemicalCompoundPortion ;   # stuff portion
+                ies:isPartOf building:CO2 ;
+                ies:hasQuantity  ex:Tonnes2Point3 .  
+
+ex:Tonnes2Point3 a qudt:Quantity ;
                     qudt:unit unit:TONNE ;
-                    qudt:value "2.3"^^xsd:float ] ] ;
-    ies:isPartOf ex:PROTO_ST_5a5 .
+                    qudt:value "2.3"^^xsd:float . 
 
 ex:ST_6a894473 a building:ConstructedState ;
     rdfs:label "A ContructedState relating to completion of the unit known as 53 Woodbine" ;
@@ -412,6 +424,13 @@ ex:EPC_Acme a ies:CommercialOrganisation ;
 ex:PCODE_PO30_1AE a ies:PostalCode ;
     rdfs:label "PO30 1AE" ;
     ies:representationValue "PO30 1AE" .
+
+ex:EV_f493 a building:DetermineConstructionAgeBand ;
+    ies:isPartOf ex:EV_4d3a20ce ;
+    building:assessedStateForEnergyPerformance [
+        a building:ConstructedState ;
+        ies:inPeriod ex:P_b12ea97e
+    ] .
 
 ex:P_b12ea97e a building:ConstructedInPeriod ;
     rdfs:label "2003-2006" ;

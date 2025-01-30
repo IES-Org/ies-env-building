@@ -192,10 +192,35 @@ image:generated_diagrams/GlazingClassifiers.png[Glazing Classifiers]
 
 As `building:Window(s)` cannot be shared between `building:StructureUnit(s)`, the "fusion" is much simpler.  The sample data for 53 Woodbine is shown in the diagram below:
 
+image:generated_diagrams/AllAssessedWindowInsulationExample.png[All Assessed Window Insulation Example]
+
+=== CO2 Emissions
+
+IES provides a generalized "stuff" pattern for "an element that is highly dissectivefootnote:[dissective is not a common word and can better be understood as divisible, fragmented, or granular] or generally uncountable. For example, sand, water, gas and coffee.".
+
+For example, if coffee is an instance of stuff it means all coffee ever.  My bottle of instant coffee is part of that.  But we need to be able to refer to a specific portion of coffee, as we want to ascribe characteristics to it - like weight.  This leads us to `building:StuffPortion` as "part of some stuff and has the composition or origin that is characteristic of that stuff".  In our example, the instant coffee in my jar is a portion of coffee.
+
+We have modelled CO2 using this pattern as illustrated in the diagram:
+
+image:generated_diagrams/CO2AsStuff.png[CO2 As Stuff]
+
+Notice that the portion of CO2 in the diagram is defined in data (not domain ontology) as an instance of `building:ChemicalCompoundPortion`.
+
+We additionally need to consider what we are measuring and how that translates into the ontology.  As in many of the previous examples, we are dealing with part of an `building:EPCAssessment`.  Like the previous cases we need an `ies:State` as the range of `building:assessedStateForEnergyPerformance`.  We have modelled the applicable state as `building:CO2Released` which is the `ies:BoundingState` for the `building:CO2Release` event.  The idea is that the release event starts at the beginning of a `building:TypicalYear` ("An `ies:Duration` that is 365 days long") and is assessed at the `building:Released` bounding state.
+
+The diagram below isolates the `ies:Event` and the `ies:BoundingState`.
+
+image:generated_diagrams/CO2EventsAndStates.png[CO2 Events And States]
+
+We now have everything we need for our sample data for 53 Woodbine with an assessed CO2 Emission of 23 tonnes.  This is shown in the diagram below:
+
+image:generated_diagrams/CO2EmissionExample.png[CO2 Emission Example]
+
+=== Construction Age Band
+
+Following the established pattern of assessment of a state and some
 
 // TODO
-
-**tCO2:** 2.3
 
 **ConstructionAgeBand:** 2003-2006
 

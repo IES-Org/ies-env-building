@@ -127,26 +127,36 @@ building:CO2EmissionEstimate a rdfs:Class ;
     rdfs:comment "An `ies:Assessment` that estimates the release of carbon dioxide (CO2)." ;
     rdfs:subClassOf building:EnergyPerformanceAssessment .
 
-building:CO2Emitted a rdfs:Class ;
-    rdfs:label "CO2 Emitted" ;
-    building:eachMemberIsPartOf building:CO2 ;
+building:CO2Released a rdfs:Class ;
+    rdfs:label "A release of CO2 event" ;
     rdfs:comment "A `building:ChemicalCompoundReleased` that is the release of `building:CO2`." ;
     rdfs:subClassOf building:ChemicalCompoundReleased .
+
+building:StuffPortion a rdfs:Class ;
+    rdfs:label "A Portion Of Stuff" ;
+    rdfs:comment "An `ies:Element` that is part of some stuff (`ies:Stuff`) and has the composition or origin that is characteristic of that stuff" ;
+    building:eachMemberIsPartOf building:Stuff ;
+    rdfs:subClassOf ies:Element .
 
 building:ChemicalCompound a rdfs:Class ;
     rdfs:label "Chemical Compound" ;
     rdfs:comment "An `ies:Stuff` that consists of two or more different chemical elements." ;
     rdfs:subClassOf ies:Stuff .
 
+building:ChemicalCompoundPortion a rdfs:CLass ;
+    rdfs:label "A Portion Of Chemical Compound" ;
+    rdfs:comment "A `building:StuffPortion` that is part of some `buildilng:ChemicalCompound`" ;
+    rdfs:subClassOf building:StuffPortion .
+
 building:ChemicalCompoundRelease a rdfs:Class ;
-    rdfs:label "Chemical Compund Release" ;
+    rdfs:label "Chemical Compound Release" ;
     rdfs:comment "An `ies:Event` that is the release of some `building:ChemicalCompound`" ;
     rdfs:subClassOf ies:Event .
 
 building:ChemicalCompoundReleased a rdfs:Class ;
-    rdfs:label "Chemical Compund Released" ;
-    rdfs:comment "An `ies:Entity` that is the `building:ChemicalCompound` released" ;
-    rdfs:subClassOf ies:Entity .
+    rdfs:label "Chemical Compound Released" ;
+    rdfs:comment "An `ies:BoundingState` that marks the end of the is the `building:ChemicalCompound` released" ;
+    rdfs:subClassOf ies:BoundingState .
 
 building:ClassOfAddressableLocation a rdfs:Class ;
     rdfs:label "Class Of Addressable Location" ;
@@ -393,6 +403,11 @@ building:DetermineBuiltForm a rdfs:Class ;
     rdfs:label "Determine Built Form" ;
     rdfs:comment "A `building:EnergyPerformanceAssessment` to establish the built form of the `building:StructureUnit`." .
 
+building:DetermineConstructionAgeBand a rdfs:Class ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment ;
+    rdfs:label "Determine Construction Age Band" ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` to establish the approximate age of the `building:StructureOrStructureUnit`" .
+
 building:DetermineTypeOfVentilation a rdfs:Class ;
     rdfs:subClassOf building:EnergyPerformanceAssessment ;
     rdfs:label "Determine Type Of Ventilation" ;
@@ -485,6 +500,12 @@ building:estimateOfEnergyCost a owl:ObjectProperty ;
     rdfs:domain building:StructureUnitState ;
     rdfs:range ies:AmountOfMoney ;
     rdfs:subPropertyOf ies:transferValue .
+
+building:emitsChemical a owl:ObjectProperty ;
+    rdfs:label "emits the chemical" ;
+    rdfs:comment "A relationship that asserts the end of the emission event of a chemical compound" ;
+    rdfs:domain ies:BoundingState ;
+    rdfs:range building:ChemicalCompoundPortion .
 
 building:FloorConstruction a rdfs:Class ;
     rdfs:label "Floor By Construction"@en ;
