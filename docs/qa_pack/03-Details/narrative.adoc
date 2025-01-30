@@ -218,13 +218,23 @@ image:generated_diagrams/CO2EmissionExample.png[CO2 Emission Example]
 
 === Construction Age Band
 
-Following the established pattern of assessment of a state, we setup `building:DetermineConstructionAgeBand` as the `ies:subClassOf` `building:EPCAssessment` which is part of the overall assessment.
+Following the established pattern of assessment of a state, we set up `building:DetermineConstructionAgeBand` as the `ies:subClassOf` `building:EPCAssessment` which is part of the overall assessment.
 
 The state we are assessing is an instance of `building:ConstructedState` which is associated with an `ies:ArbitraryPeriod` which `ies:startsIn` the beginning of 2003 and `ies:endsIn` the end of 2006.
 
 The example is set out below:
 
 image:/generated_diagrams/ConstructionAgeBandExample.png[Construction Age Band Example]
+
+=== Floor Area
+
+To record total floor area we set up `building:DetermineTotalFloorArea` as the `ies:subClassOf` `building:EPCAssessment` which is part of the overall assessment.
+
+In this case we are assessing the state of the "fused" floor sections of 53 Woodbine from our flooring examples above.
+
+The diagram below shows the total floor area of our sample data:
+
+image:generated_diagrams/TotalFloorAreaExample.png[Total Floor Area Example]
 
 // TODO
 
@@ -237,6 +247,3 @@ image:/generated_diagrams/ConstructionAgeBandExample.png[Construction Age Band E
 **OpenFireplacesCount:** 0
 
 **Renewables:** 0
-
-**TotalFloorArea:** 84.0
-

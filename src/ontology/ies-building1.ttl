@@ -388,6 +388,11 @@ building:EnergyPerformanceAssessment a rdfs:Class ;
     rdfs:comment "An `ies:Assessment` that is the assessment of the energy performance of a `building:StructureState` or `building:StructureUnitState`" ;
     rdfs:subClassOf ies:Assessment .
 
+building:DetermineTotalFloorArea a rdfs:Class ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment ;
+    rdfs:label "Determine Total Floor Area" ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` which measures or estimates the area of flooring of a `building:StructureUnit`" .
+
 building:DetermineMainPurposeOfUse a rdfs:Class ;
     rdfs:subClassOf building:EnergyPerformanceAssessment ;
     rdfs:label "Determine Main Purpose Of Use" ;
