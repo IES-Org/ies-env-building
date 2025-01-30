@@ -218,11 +218,15 @@ image:generated_diagrams/CO2EmissionExample.png[CO2 Emission Example]
 
 === Construction Age Band
 
-Following the established pattern of assessment of a state and some
+Following the established pattern of assessment of a state, we setup `building:DetermineConstructionAgeBand` as the `ies:subClassOf` `building:EPCAssessment` which is part of the overall assessment.
+
+The state we are assessing is an instance of `building:ConstructedState` which is associated with an `ies:ArbitraryPeriod` which `ies:startsIn` the beginning of 2003 and `ies:endsIn` the end of 2006.
+
+The example is set out below:
+
+image:/generated_diagrams/ConstructionAgeBandExample.png[Construction Age Band Example]
 
 // TODO
-
-**ConstructionAgeBand:** 2003-2006
 
 **MainHeatingCategory:** BoilerRadiatorsMainsGas ['ElectricHeaters', 'BoilerRadiatorsMainsGas', nan, 'Other', 'BoilerRadiatorsLPG', 'BoilerRadiatorsDualFuel', 'BoilerUnderfloorMainsGas', 'BoilerRadiatorsOil', 'BoilerRadiatorsWood', 'BoilerRadiatorsElectric' 'NoSystemPresent', 'CommunityScheme', 'AirSourceHeatPump' 'GroundSourceHeatPump', 'RoomHeatersMainsGas', 'WarmAirMainsGas', 'ElectricUnderfloor', 'WaterSourceHeatPump']
 
