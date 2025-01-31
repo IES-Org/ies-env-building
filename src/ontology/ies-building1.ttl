@@ -393,6 +393,16 @@ building:DetermineTotalFloorArea a rdfs:Class ;
     rdfs:label "Determine Total Floor Area" ;
     rdfs:comment "A `building:EnergyPerformanceAssessment` which measures or estimates the area of flooring of a `building:StructureUnit`" .
 
+building:AssessHeatingSystem a rdfs:Class ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment ;
+    rdfs:label "AssessHeatingSystems" ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` which assesses the energy performance of the heating system." .
+
+building:CountNumberOfOpenFireplaces a rdfs:Class ;
+    rdfs:subClassOf building:AssessHeatingSystems ;
+    rdfs:label "Count Number Of Open Fireplaces" ;
+    rdfs:comment "A `building:AssessHeatingSystem` that counts the number of open fireplaces." .
+
 building:DetermineMainPurposeOfUse a rdfs:Class ;
     rdfs:subClassOf building:EnergyPerformanceAssessment ;
     rdfs:label "Determine Main Purpose Of Use" ;
