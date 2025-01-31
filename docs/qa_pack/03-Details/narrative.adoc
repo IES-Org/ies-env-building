@@ -236,6 +236,30 @@ The diagram below shows the total floor area of our sample data:
 
 image:generated_diagrams/TotalFloorAreaExample.png[Total Floor Area Example]
 
+== 03.5 - Heating Systems
+
+There is prior work no Heating Systemsfootnote:[The work was carried out under a previous Scope Of Work].  The justification for the ontology are documented in the sub-folder "0-HeatingSystems Prior Work.  The folder contains a Microsoft Word narrative and .trig file which is the recommended changes or addition to the ontology.
+
+We have edited these recommendations to better fit in the style of this domain ontology without compromising the semantics of the original work. 
+
+While IES 4.3 has notion of System as a subClassOf Device, we have maintained `building:TechnicalSystem` as a parallel definition in this domain ontology.footnote:[We have raised an issue #30 on `ies-common` to determine if they are ready for merging]
+
+Here we will provide a very short summary and a few diagrams for reference.
+
+As our domain is mainly focused on energy performance, only `building:TechnicalSystems` dealing with heating are listed as shown in the diagram below:
+
+image:generated_diagrams/HeatingSystems.png[Heating Systems]
+
+The model for energy sources makes extensive use of the "Stuff" pattern described earlier.  For completeness the details are provided in the diagram below:
+
+image:generated_diagrams/EnergySource.png[Energy Source]
+
+Notice that some energy source are both fuels as well as renewable fuels.  Also, the part-hood of some of them, for example "wood pellets" isPartOf "wood".
+
+
+// fireplaces need to be prt of heating systems
+
+
 // TODO
 
 **MainHeatingCategory:** BoilerRadiatorsMainsGas ['ElectricHeaters', 'BoilerRadiatorsMainsGas', nan, 'Other', 'BoilerRadiatorsLPG', 'BoilerRadiatorsDualFuel', 'BoilerUnderfloorMainsGas', 'BoilerRadiatorsOil', 'BoilerRadiatorsWood', 'BoilerRadiatorsElectric' 'NoSystemPresent', 'CommunityScheme', 'AirSourceHeatPump' 'GroundSourceHeatPump', 'RoomHeatersMainsGas', 'WarmAirMainsGas', 'ElectricUnderfloor', 'WaterSourceHeatPump']

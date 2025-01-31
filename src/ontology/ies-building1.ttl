@@ -26,12 +26,10 @@ building:AddressableLocationState a rdfs:Class ;
     rdfs:comment "A temporal state of a AddressableLocation." ;
     rdfs:subClassOf ies:LocationState .
 
-building:AllFireplacesInAStructure a building:ClassOfFireplaceState ;
+building:AllOpenFireplacesInAStructureUnit a building:ClassOfOpenFireplace ;  # seems to be too high up the hierarchy, but then all layers would need to be defined
     rdfs:label "All Fireplaces In A Structure" ;
-    building:eachIsPartOf building:StructureState ;
-    rdfs:comment "An `ies:FiniteClassOfElement` and `building:ClassOfFireplaceState` that is the class of all the `building:Fireplace`s in a `building:Structure`." ;
-    rdfs:subClassOf 
-        ies:FiniteClassOfElement .
+    rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:Fireplace`s in a `building:StructureUnit`." ;
+    rdfs:subClassOf ies:FiniteClassOfElement .
 
 building:AllAssessedWindows a building:ClassOfWindow ;
     rdfs:label "All Assessed Windows" ;
@@ -205,17 +203,12 @@ building:ClassOfEnergyPerformanceCertificate a rdfs:Class ;
     rdfs:comment "An `ies: ClassOfWorkOfDocumentation` that classifies `building:EnergyPerformanceCertificate`.  Instances of this class are `rdfs:subClass(es)Of `building:EnergyPerformanceCertificate`." ;
     rdfs:subClassOf ies:ClassOfWorkOfDocumentation .
 
-building:ClassOfFireplace a rdfs:Class ;
+building:ClassOfOpenFireplace a rdfs:Class ;
     rdfs:label "Class Of Fireplace" ;
-    rdfs:comment """A `building:ClassOfBuiltEntity` that is a classifier of `building:Fireplace`.  Instances of this class are `rdfs:subClass(es)Of `building:Fireplace`.
+    rdfs:comment """A `building:ClassOfTechnicalSystem` that is a classifier of `building:Fireplace`.  Instances of this class are `rdfs:subClass(es)Of `building:Fireplace`.
       """ ;
-    rdfs:subClassOf building:ClassOfBuiltEntity .
-
-building:ClassOfFireplaceState a rdfs:Class ;
-    rdfs:label "ClassOfFireplaceState"@en ;
-    rdfs:comment """A `building:ClassOfBuiltEntityState` that is a classifier of `building:FireplaceState`. Instances of this class are `rdfs:subClass(es)Of `building:FireplaceState`.
-      """ ;
-    rdfs:subClassOf building:ClassOfBuiltEntityState .
+    skos:note "This is a short-cut and we eventually need to have ClassOf for all the other layers" ;
+    rdfs:subClassOf building:ClassOfTechnicalSystem .
 
 building:ClassOfFloor a rdfs:Class ;
     rdfs:label "Class Of Floor" ;
@@ -399,7 +392,7 @@ building:AssessHeatingSystem a rdfs:Class ;
     rdfs:comment "A `building:EnergyPerformanceAssessment` which assesses the energy performance of the heating system." .
 
 building:CountNumberOfOpenFireplaces a rdfs:Class ;
-    rdfs:subClassOf building:AssessHeatingSystems ;
+    rdfs:subClassOf building:AssessHeatingSystem ;
     rdfs:label "Count Number Of Open Fireplaces" ;
     rdfs:comment "A `building:AssessHeatingSystem` that counts the number of open fireplaces." .
 
@@ -475,19 +468,12 @@ building:EnvironmentalImpactRatingCalculation a rdfs:Class ;
     rdfs:comment "An `ies:Assessment` that is the calculation of the environmental impact based on information provided during a `building:EPCAssessment`." ;
     rdfs:subClassOf building:EnergyPerformanceAssessment .
 
-building:Fireplace a rdfs:Class ;
+building:OpenFireplace a rdfs:Class ;
     rdfs:label "Fireplace"@en ;
-    ies:powertype building:ClassOfFireplace ;
-    rdfs:comment """A `building:Entity` that is designed to contain a fire for heating, ambiance, or cooking. Traditionally a fireplace is built into the wall of a room, and typically includes a firebox where the fire burns, a chimney or flue to vent smoke outside, and a hearth that extends into the room to protect the floor from heat.
+    rdfs:comment """A `building:TechnicalSystem` that is designed to contain a fire for heating, ambiance, or cooking. Traditionally a fireplace is built into the wall of a room, and typically includes a firebox where the fire burns, a chimney or flue to vent smoke outside, and a hearth that extends into the room to protect the floor from heat.
       """ ;
-    rdfs:subClassOf building:BuiltEntity,
-        building:FireplaceState .
-
-building:FireplaceState a rdfs:Class ;
-    rdfs:label "Fireplace State"@en ;
-    ies:powertype building:ClassOfFireplaceState ;
-    rdfs:comment "The temporal State of a `building:Fireplace`." ;
-    rdfs:subClassOf building:BuiltEntityState .
+    ies:powertype building:ClassOfOpenFireplace ;
+    rdfs:subClassOf building:HeatProductionSystem .
 
 building:Floor a rdfs:Class ;
     rdfs:label "Floor"@en ;
@@ -1305,6 +1291,7 @@ building:pluriverse a ies:Element ;
 building:TechnicalSystem a rdfs:Class ;
     rdfs:label "Technical System" ;
     rdfs:comment "An `ies:Entity` that is a human-made system (consisting of parts interacting with each other according to some rule or pattern) that is intended to serve a certain function.  A TechnicalSystem can exist in various states over time." ;
+    ies:powertype building:ClassOfTechnicalSystem ;
     rdfs:subClassOf building:TechnicalSystemState,
         ies:Entity .
 
@@ -1314,10 +1301,6 @@ building:TechnicalSystemState a rdfs:Class ;
     rdfs:subClassOf ies:State .
 
 ##################### from prior work on heating systems (edited) ##############################
-@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
-@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 building:AirSourceHeatPump a rdfs:Class ;
     rdfs:label "Air Source Heat Pump" ;
@@ -1361,7 +1344,7 @@ building:Fuel a rdfs:Class ;
 
 building:FurnaceHeatProductionSystem a rdfs:Class ;
     rdfs:label "Furnace Heat Production System" ;
-    rdfs:comment "A heat production system that operates by boiling an amount of air" ;
+    rdfs:comment "A heat production system that operates by boiling an amount of water" ;
     rdfs:subClassOf building:HeatProductionSystem .
 
 building:GasSpaceHeater a rdfs:Class ;
@@ -1383,6 +1366,11 @@ building:HeatProductionSystem a rdfs:Class ;
     rdfs:label "Heat Production System" ;
     rdfs:comment "A technical system that is designed to be the sub-system of a central heating system that produces the heat to heat up a structure unit or a group of structure units" ;
     rdfs:subClassOf building:TechnicalSystem .
+
+building:ClassOfTechnicalSystem a rdfs:Class ;
+    rdfs:label "Class Of Technical System" ;
+    rdfs:comment "" ;
+    rdfs:subClassOf building:ClassOfEntity .
 
 building:HeatPump a rdfs:Class ;
     rdfs:label "Heat Pump" ;

@@ -1,0 +1,55 @@
+@startuml
+skinparam linetype ortho
+left to right direction 
+package building {
+class "WoodLogs" << (2,#ccccff) >> #eeeeee;text:000000
+class "EnergySource" << (C,#ccccff) ies:Stuff >> #eeeeee;text:000000
+class "WoodPellets" << (2,#ccccff) >> #eeeeee;text:000000
+class "NaturalFuelGas" << (I,#ccccff) >> #eeeeee;text:000000
+class "Electricity" << (I,#ccccff) >> #eeeeee;text:000000
+class "Wood" << (2,#ccccff) >> #eeeeee;text:000000
+class "Oil" << (I,#ccccff) >> #eeeeee;text:000000
+class "WoodChips" << (2,#ccccff) >> #eeeeee;text:000000
+class "SmokelessCoal" << (I,#ccccff) >> #eeeeee;text:000000
+class "FuelGas" << (I,#ccccff) >> #eeeeee;text:000000
+class "Anthracite" << (I,#ccccff) >> #eeeeee;text:000000
+class "RenewableEnergySource" << (C,#ccccff) building:EnergySource >> #eeeeee;text:000000
+class "Coal" << (I,#ccccff) >> #eeeeee;text:000000
+class "LPG" << (I,#ccccff) >> #eeeeee;text:000000
+class "Fuel" << (C,#ccccff) building:EnergySource >> #eeeeee;text:000000
+class "Biomass" << (2,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "Stuff" << (I,#ccccff) >> #eeeeee;text:000000
+}
+"Fuel" -[#blue]up-|> "EnergySource"
+"WoodChips" -[#red,dashed]up-> "Fuel"
+"Anthracite" -[#red,dashed]up-> "Fuel"
+"Electricity" -[#red,dashed]up-> "EnergySource"
+"LPG" --> "FuelGas" : "isPartOf"
+"WoodLogs" -[#red,dashed]up-> "Fuel"
+"RenewableEnergySource" -[#blue]up-|> "EnergySource"
+"Biomass" -[#red,dashed]up-> "RenewableEnergySource"
+"WoodPellets" -[#red,dashed]up-> "RenewableEnergySource"
+"Biomass" -[#red,dashed]up-> "Fuel"
+"WoodPellets" --> "Wood" : "isPartOf"
+"Wood" -[#red,dashed]up-> "Fuel"
+"Coal" -[#red,dashed]up-> "Fuel"
+"FuelGas" -[#red,dashed]up-> "Fuel"
+"EnergySource" -[#blue]up-|> "Stuff"
+"LPG" -[#red,dashed]up-> "Fuel"
+"SmokelessCoal" -[#red,dashed]up-> "Fuel"
+"WoodChips" -[#red,dashed]up-> "RenewableEnergySource"
+"Anthracite" --> "Coal" : "isPartOf"
+"WoodPellets" -[#red,dashed]up-> "Fuel"
+"WoodLogs" -[#red,dashed]up-> "RenewableEnergySource"
+"NaturalFuelGas" --> "FuelGas" : "isPartOf"
+"WoodChips" --> "Wood" : "isPartOf"
+"WoodLogs" --> "Wood" : "isPartOf"
+"SmokelessCoal" --> "Coal" : "isPartOf"
+"Wood" -[#red,dashed]up-> "RenewableEnergySource"
+"Oil" -[#red,dashed]up-> "Fuel"
+"NaturalFuelGas" -[#red,dashed]up-> "Fuel"
+
+hide members
+@enduml

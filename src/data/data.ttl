@@ -9,14 +9,6 @@
 @prefix unit: <http://qudt.org/vocab/unit/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-ex:FP_ST_d71 a rdfs:Class ;
-    ies:hasQuantity [ a qudt:Quantity ;
-            qudt:unit qudt:CountingUnit ;
-            qudt:value 1 ] ;
-    rdfs:comment "The fusion (collection) of all open fireplaces that were assessed during the EPC assessment." ;
-    rdfs:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
-    rdfs:subClassOf building:OpenFireplaceState .
-
 ex:BST_194635b2 a building:EPCValidity ;
     rdfs:label "The bounding state of the EPC certificate's assertions." ;
     building:isValidPeriodOf ex:EPC_6dcca6c8 ;
@@ -315,6 +307,17 @@ ex:AllWallSectionsAt53TimberFrame a building:AllAssessedWallSection ;
 ex:EV_de72 a building:AssessFloorInsulation ;
     ies:isPartOf ex:EV_4d3a20ce ;
     building:assessedStateForEnergyPerformance ex:AllFloorSectionsAt53Insulated .
+
+ex:AllOpenFirePl_53 a building:AllOpenFireplacesInAStructureUnit ;
+    ies:isPartOf ex:PROTO_da6be1e8 .
+
+ex:NoOpenFireplaces_53 a building:AllOpenFireplacesInAStructureUnit ;
+    ies:isStateOf ex:AllOpenFirePl_53 ;
+    ies:finiteMembershipCount 0 .
+
+ex:EV_92a6 a building:CountNumberOfOpenFireplaces ;
+    ies:isPartOf ex:EV_4d3a20ce ;
+    building:assessedStateForEnergyPerformance ex:NoOpenFireplaces_53 .
 
 ex:AllFloors_53Ex a building:AllAssessedFloor ;
     ies:isPartOf ex:769214a3 .
