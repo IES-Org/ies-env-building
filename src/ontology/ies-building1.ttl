@@ -1302,8 +1302,6 @@ building:pluriverse a ies:Element ;
       """@en ;
     skos:note "Expected in IES 4.3" .
 
-########################################## ex matteob on fuel systems #########################
-
 building:TechnicalSystem a rdfs:Class ;
     rdfs:label "Technical System" ;
     rdfs:comment "An `ies:Entity` that is a human-made system (consisting of parts interacting with each other according to some rule or pattern) that is intended to serve a certain function.  A TechnicalSystem can exist in various states over time." ;
@@ -1315,267 +1313,263 @@ building:TechnicalSystemState a rdfs:Class ;
     rdfs:comment "An `ies:State` that is a temporal state of `building:TechnicalSystem`." ;
     rdfs:subClassOf ies:State .
 
-    building:HeatingSystem a rdfs:Class ;
-        rdfs:label "Heating System" ;
-        rdfs:comment "A technical system that is designed for heating one structure unit, a group of structure units, or a space" ;
-        rdfs:subClassOf building:TechnicalSystem .
+##################### from prior work on heating systems (edited) ##############################
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-    building:CentralHeatingSystem a rdfs:Class ;
-        rdfs:label "Central Heating System" ;
-        rdfs:comment "A heating system that is designed for producing heat and distributing it across a structure unit or a group of structure units in order to heat them up; it has as sub-systems a heat production system and a heat distribution system" ;
-        rdfs:subClassOf building:HeatingSystem .
+building:AirSourceHeatPump a rdfs:Class ;
+    rdfs:label "Air Source Heat Pump" ;
+    rdfs:comment "A heat pump that operates by absorbing heat from external air" ;
+    rdfs:subClassOf building:HeatPump .
 
-    building:SingleUnitCentralHeatingSystem a rdfs:Class ;
-        rdfs:label "Single Unit Central Heating System" ;
-        rdfs:comment "A central heating system that is designed for heating one structure unit" ;
-        rdfs:subClassOf building:CentralHeatingSystem .
+building:BoilerHeatProductionSystem a rdfs:Class ;
+    rdfs:label "Boiler Heat Production System" ;
+    rdfs:comment "A heat production system that operates by boiling an amount of water" ;
+    rdfs:subClassOf building:HeatProductionSystem .
 
-    building:CommunityCentralHeatingSystem a rdfs:Class ;
-        rdfs:label "Community Central Heating System" ;
-        rdfs:comment "A central heating system that is designed for heating a group of structure units" ;
-        rdfs:subClassOf building:CentralHeatingSystem .
+building:CentralHeatingSystem a rdfs:Class ;
+    rdfs:label "Central Heating System" ;
+    rdfs:comment "A heating system that is designed for producing heat and distributing it across a structure unit or a group of structure units in order to heat them up; it has as sub-systems a heat production system and a heat distribution system" ;
+    rdfs:subClassOf building:HeatingSystem .
 
-    building:HeatProductionSystem a rdfs:Class ;
-        rdfs:label "Heat Production System" ;
-        rdfs:comment "A technical system that is designed to be the sub-system of a central heating system that produces the heat to heat up a structure unit or a group of structure units" ;
-        rdfs:subClassOf building:TechnicalSystem .
+building:CommunityCentralHeatingSystem a rdfs:Class ;
+    rdfs:label "Community Central Heating System" ;
+    rdfs:comment "A central heating system that is designed for heating a group of structure units" ;
+    rdfs:subClassOf building:CentralHeatingSystem .
 
-    building:BoilerHeatProductionSystem a rdfs:Class ;
-        rdfs:label "Boiler Heat Production System" ;
-        rdfs:comment "A heat production system that operates by boiling an amount of water" ;
-        rdfs:subClassOf building:HeatProductionSystem .
+building:ElectricHeatProductionSystem a rdfs:Class ;
+    rdfs:label "Electric Heat Production System" ;
+    rdfs:comment "A heat production system that operates by turning electricity into heat" ;
+    rdfs:subClassOf building:HeatProductionSystem .
 
-    building:FurnaceHeatProductionSystem a rdfs:Class ;
-        rdfs:label "Furnace Heat Production System" ;
-        rdfs:comment "A heat production system that operates by boiling an amount of air" ;
-        rdfs:subClassOf building:HeatProductionSystem .
+building:ElectricRadiantHeatingSystem a rdfs:Class ;
+    rdfs:label "Electric Radiant Heating System" ;
+    rdfs:comment "A radiant system that produces heat by means of electric heating coils or wires" ;
+    rdfs:subClassOf building:RadiantHeatingSystem .
 
-    building:ElectricHeatProductionSystem a rdfs:Class ;
-        rdfs:label "Electric Heat Production System" ;
-        rdfs:comment "A heat production system that operates by turning electricity into heat" ;
-        rdfs:subClassOf building:HeatProductionSystem .
+building:EnergySource a rdfs:Class ;
+    rdfs:label "Energy Source" ;
+    rdfs:comment "A stuff - ies:Stuff - that can be used for releasing energy for various usages" ;
+    rdfs:subClassOf ies:Stuff .
 
-    building:HeatPump a rdfs:Class ;
-        rdfs:label "Heat Pump" ;
-        rdfs:comment "A heat production system that operates by absorbing heat from the external environment" ;
-        rdfs:subClassOf building:HeatProductionSystem .
+building:Fuel a rdfs:Class ;
+    rdfs:label "Fuel" ;
+    rdfs:comment "An energy source that can be used for releasing thermal energy by making it undergo certain chemical reactions" ;
+    rdfs:subClassOf building:EnergySource .
 
-    building:AirSourceHeatPump a rdfs:Class ;
-        rdfs:label "AirSourceHeatPump" ;
-        rdfs:comment "A heat pump that operates by absorbing heat from external air" ;
-        rdfs:subClassOf building:HeatPump .
+building:FurnaceHeatProductionSystem a rdfs:Class ;
+    rdfs:label "Furnace Heat Production System" ;
+    rdfs:comment "A heat production system that operates by boiling an amount of air" ;
+    rdfs:subClassOf building:HeatProductionSystem .
 
-    building:WaterSourceHeatPump a rdfs:Class ;
-        rdfs:label "Water Source Heat Pump" ;
-        rdfs:comment "A heat pump that operates by absorbing heat from an external body of water" ;
-        rdfs:subClassOf building:HeatPump .
+building:GasSpaceHeater a rdfs:Class ;
+    rdfs:label "Gas Space Heater" ;
+    rdfs:comment "A space heater that operates by burning gas" ;
+    rdfs:subClassOf building:SpaceHeater .
 
-    building:GroundSourceHeatPump a rdfs:Class ;
-        rdfs:label "Ground Source Heat Pump" ;
-        rdfs:comment "A heat pump that operates by absorbing heat from the ground" ;
-        rdfs:subClassOf building:HeatPump .
+building:GroundSourceHeatPump a rdfs:Class ;
+    rdfs:label "Ground Source Heat Pump" ;
+    rdfs:comment "A heat pump that operates by absorbing heat from the ground" ;
+    rdfs:subClassOf building:HeatPump .
 
-    building:HeatDistributionSystem a rdfs:Class ;
-        rdfs:label "HeatDistributionSystem" ;
-        rdfs:comment "A technical system that is designed to be the sub-system of a central heating system that distributes the produced heat across a structure unit or a group of structure units in order to heat them up; it operates by circulating a warm fluid as a medium for delivering heat" ;
-        rdfs:subClassOf building:TechnicalSystem .
+building:HeatDistributionSystem a rdfs:Class ;
+    rdfs:label "Heat Distribution System" ;
+    rdfs:comment "A technical system that is designed to be the sub-system of a central heating system that distributes the produced heat across a structure unit or a group of structure units in order to heat them up; it operates by circulating a warm fluid as a medium for delivering heat" ;
+    rdfs:subClassOf building:TechnicalSystem .
 
-    building:HydronicHeatDistributionSystem a rdfs:Class ;
-        rdfs:label "Hydronic Heat Distribution System" ;
-        rdfs:comment "A heat distribution system that operates by circulating hot liquid water through a network of pipes" ;
-        rdfs:subClassOf building:HeatDistributionSystem .
+building:HeatProductionSystem a rdfs:Class ;
+    rdfs:label "Heat Production System" ;
+    rdfs:comment "A technical system that is designed to be the sub-system of a central heating system that produces the heat to heat up a structure unit or a group of structure units" ;
+    rdfs:subClassOf building:TechnicalSystem .
 
-    building:RadiatorHydronicHeatDistributionSystem a rdfs:Class ;
-        rdfs:label "Radiator Hydronic Heat Distribution System" ;
-        rdfs:comment "A hydronic heat distribution system that operates by circulating hot liquid water through a network of pipes and radiators" ;
-        rdfs:subClassOf building:HydronicHeatDistributionSystem .
+building:HeatPump a rdfs:Class ;
+    rdfs:label "Heat Pump" ;
+    rdfs:comment "A heat production system that operates by absorbing heat from the external environment" ;
+    rdfs:subClassOf building:HeatProductionSystem .
 
-    building:UnderfloorHydronicHeatDistributionSystem a rdfs:Class ;
-        rdfs:label "Underfloor Hydronic Heat Distribution System" ;
-        rdfs:comment "A hydronic heat distribution system that operates by circulating hot liquid water through a network of pipes that are positioned beneath the floor" ;
-        rdfs:subClassOf building:HydronicHeatDistributionSystem .
+building:HeatingControlSystem a rdfs:Class ;
+    rdfs:label "Heating Control System" ;
+    rdfs:comment "A technical system that is designed to be the sub-system of a heating system that regulates the operations of the whole heating system in order to maintain a desired temperature in the serviced area" ;
+    rdfs:subClassOf building:TechnicalSystem .
 
-    building:SteamHeatDistributionSystem a rdfs:Class ;
-        rdfs:label "Steam Heat Distribution System" ;
-        rdfs:comment "A heat distribution system that operates by circulating hot water steam through a network of pipes" ;
-        rdfs:subClassOf building:HeatDistributionSystem .
+building:HeatingSystem a rdfs:Class ;
+    rdfs:label "Heating System" ;
+    rdfs:comment "A technical system that is designed for heating one structure unit, a group of structure units, or a space" ;
+    rdfs:subClassOf building:TechnicalSystem .
 
-    building:RadiatorSteamHeatDistributionSystem a rdfs:Class ;
-        rdfs:label "Radiator Steam Heat Distribution System" ;
-        rdfs:comment "A steam heat distribution system that operates by circulating hot water steam through a network of pipes and radiators" ;
-        rdfs:subClassOf building:SteamHeatDistributionSystem .
+building:HydronicHeatDistributionSystem a rdfs:Class ;
+    rdfs:label "Hydronic Heat Distribution System" ;
+    rdfs:comment "A heat distribution system that operates by circulating hot liquid water through a network of pipes" ;
+    rdfs:subClassOf building:HeatDistributionSystem .
 
-    building:UnderfloorSteamHeatDistributionSystem a rdfs:Class ;
-        rdfs:label "Underfloor Steam Heat Distribution System" ;
-        rdfs:comment "A steam heat distribution system that operates by circulating hot water steam through a network of pipes that are positioned beneath the floor" ;
-        rdfs:subClassOf building:SteamHeatDistributionSystem .
+building:NonServicedWithHeating a rdfs:Class ;
+    rdfs:label "Non Serviced With Heating" ;
+    rdfs:comment "The characteristic of states of structure units or spaces that consists in having no heating system in place for heating it" ;
+    rdfs:subClassOf building:StructureUnitOrSpaceState .
 
-    building:WarmAirHeatDistributionSystem a rdfs:Class ;
-        rdfs:label "Warm Air Heat Distribution System" ;
-        rdfs:comment "A heat distribution system that operates by circulating warm air through a network of ducts" ;
-        rdfs:subClassOf building:HeatDistributionSystem .
+building:RadiantHeatingSystem a rdfs:Class ;
+    rdfs:label "Radiant Heating System" ;
+    rdfs:comment "A heating system that radiates heat directly into one or more spaces of a structure unit to heat them up, without employing a dedicated heat distribution sub-system for circulating a warm fluid" ;
+    rdfs:subClassOf building:HeatingSystem .
 
-    building:RadiantHeatingSystem a rdfs:Class ;
-        rdfs:label "Radiant Heating System" ;
-        rdfs:comment "A heating system that radiates heat directly into one or more spaces of a structure unit to heat them up, without employing a dedicated heat distribution sub-system for circulating a warm fluid" ;
-        rdfs:subClassOf building:HeatingSystem .
+building:RadiatorHydronicHeatDistributionSystem a rdfs:Class ;
+    rdfs:label "Radiator Hydronic Heat Distribution System" ;
+    rdfs:comment "A hydronic heat distribution system that operates by circulating hot liquid water through a network of pipes and radiators" ;
+    rdfs:subClassOf building:HydronicHeatDistributionSystem .
 
-    building:ElectricRadiantHeatingSystem a rdfs:Class ;
-        rdfs:label "Electric Radiant Heating System" ;
-        rdfs:comment "A radiant system that produces heat by means of electric heating coils or wires" ;
-        rdfs:subClassOf building:RadiantHeatingSystem .
+building:RadiatorSteamHeatDistributionSystem a rdfs:Class ;
+    rdfs:label "Radiator Steam Heat Distribution System" ;
+    rdfs:comment "A steam heat distribution system that operates by circulating hot water steam through a network of pipes and radiators" ;
+    rdfs:subClassOf building:SteamHeatDistributionSystem .
 
-    building:UnderfloorElectricRadiantSystem a rdfs:Class ;
-        rdfs:label "Underfloor Electric Radiant System" ;
-        rdfs:comment "An electric radiant heating system that is installed beneath a floor and radiates heat through the floor surface" ;
-        rdfs:subClassOf building:ElectricRadiantHeatingSystem .
+building:RenewableEnergySource a rdfs:Class ;
+    rdfs:label "Renewable Energy Source" ;
+    rdfs:comment "An energy source that can be replenished at a higher rate than it is consumed" ;
+    rdfs:subClassOf building:EnergySource .
 
-    building:SpaceHeater a rdfs:Class ;
-        rdfs:label "Space Heater" ;
-        rdfs:comment "A heating system that is designed for heating a space of a structure unit" ;
-        rdfs:subClassOf building:HeatingSystem .
+building:ServicedWithHeating a rdfs:Class ;
+    rdfs:label "Serviced With Heating" ;
+    rdfs:comment "The characteristic of states of structure units or spaces that consists in having some heating system in place for heating it" ;
+    rdfs:subClassOf building:StructureUnitOrSpaceState .
 
-    building:GasSpaceHeater a rdfs:Class ;
-        rdfs:label "Gas Space Heater" ;
-        rdfs:comment "A space heater that operates by burning gas" ;
-        rdfs:subClassOf building:SpaceHeater .
+building:SingleUnitCentralHeatingSystem a rdfs:Class ;
+    rdfs:label "Single Unit Central Heating System" ;
+    rdfs:comment "A central heating system that is designed for heating one structure unit" ;
+    rdfs:subClassOf building:CentralHeatingSystem .
 
-    building:HeatingControlSystem a rdfs:Class ;
-        rdfs:label "Heating Control System" ;
-        rdfs:comment "A technical system that is designed to be the sub-system of a heating system that regulates the operations of the whole heating system in order to maintain a desired temperature in the serviced area" ;
-        rdfs:subClassOf building:TechnicalSystem .
+building:SpaceHeater a rdfs:Class ;
+    rdfs:label "Space Heater" ;
+    rdfs:comment "A heating system that is designed for heating a space of a structure unit" ;
+    rdfs:subClassOf building:HeatingSystem .
 
-    building:EnergySource a rdfs:Class ;
-        rdfs:label "Energy Source" ;
-        rdfs:comment "An `ies:Stuff` that can be used for releasing energy for various usages" ;
-        ies:powertype building:ClassOfEnergySource ;
-        rdfs:subClassOf ies:Stuff .
+building:SteamHeatDistributionSystem a rdfs:Class ;
+    rdfs:label "Steam Heat Distribution System" ;
+    rdfs:comment "A heat distribution system that operates by circulating hot water steam through a network of pipes" ;
+    rdfs:subClassOf building:HeatDistributionSystem .
 
-    building:ClassOfEnergySource a rdfs:Class ;
-        rdfs:label "Class Of Energy Source" ;
-        rdfs:comment "An `ies:ClassOfElement` that classifies `building:EnergySource`.  Instances of this class are `rdfs:subClass(es)Of` `building:EnergySource`." ;
-        skos:note "The choice of `ies:ClassOfElement` is in lieu of ClassOfStuff, which is not in IES 4.3rc" ;
-        rdfs:subClassOf ies:ClassOfElement .
+building:UnderfloorElectricRadiantSystem a rdfs:Class ;
+    rdfs:label "Underfloor Electric Radiant System" ;
+    rdfs:comment "An electric radiant heating system that is installed beneath a floor and radiates heat through the floor surface" ;
+    rdfs:subClassOf building:ElectricRadiantHeatingSystem .
 
-    building:RenewableEnergySource a rdfs:Class ;
-        rdfs:label "Renewable Energy Source" ;
-        rdfs:comment "A `building:EnergySource` that can be replenished at a rate equal to or greater than its rate of consumption, ensuring sustainable energy supply over time." ;
-        ies:powertype building:ClassOfRenewableEnergySource ;
-        rdfs:subClassOf building:EnergySource .
+building:UnderfloorHydronicHeatDistributionSystem a rdfs:Class ;
+    rdfs:label "Underfloor Hydronic Heat Distribution System" ;
+    rdfs:comment "A hydronic heat distribution system that operates by circulating hot liquid water through a network of pipes that are positioned beneath the floor" ;
+    rdfs:subClassOf building:HydronicHeatDistributionSystem .
 
-building:ClassOfRenewableEnergySource a rdfs:Class ;
-    rdfs:label "Class Of Renewable Energy Source" ;
-    rdfs:comment "A `building:ClassOfEnergySource` that classifies `building:RenewableEnergySource`.  Instances of this class are `rdfs:subClass(es)Of` `building:RenewableEnergySource`." ;
-    rdfs:subClassOf building:ClassOfEnergySource .
+building:UnderfloorSteamHeatDistributionSystem a rdfs:Class ;
+    rdfs:label "Underfloor Steam Heat Distribution System" ;
+    rdfs:comment "A steam heat distribution system that operates by circulating hot water steam through a network of pipes that are positioned beneath the floor" ;
+    rdfs:subClassOf building:SteamHeatDistributionSystem .
 
-    building:Fuel a rdfs:Class ;
-        rdfs:label "Fuel" ;
-        rdfs:comment "A `building:EnergySource` that can be used for releasing thermal energy by making it undergo certain chemical reactions" ;
-        ies:powertype building:ClassOfFuel ;
-        rdfs:subClassOf building:EnergySource .
+building:WarmAirHeatDistributionSystem a rdfs:Class ;
+    rdfs:label "Warm Air Heat Distribution System" ;
+    rdfs:comment "A heat distribution system that operates by circulating warm air through a network of ducts" ;
+    rdfs:subClassOf building:HeatDistributionSystem .
 
-    building:ClassOfFuel a rdfs:Class ;
-        rdfs:label "Class Of Fuel" ;
-        rdfs:comment "A `building:ClassOfEnergySource` that classifies `building:Fuel`.  Instances of this class are `rdfs:subClass(es)Of` `building:Fuel`." ;
-        rdfs:subClassOf building:ClassOfEnergySource .
+building:WaterSourceHeatPump a rdfs:Class ;
+    rdfs:label "Water Source Heat Pump" ;
+    rdfs:comment "A heat pump that operates by absorbing heat from an external body of water" ;
+    rdfs:subClassOf building:HeatPump .
 
-    building:isOperableWithEnergySource a owl:ObjectProperty ;
-        rdfs:label "is operable with energy source" ;
-        rdfs:comment "The relation that obtains between a technical system and an energy source on which that technical system can operate" ;
-        rdfs:domain building:TechnicalSystem ;
-        rdfs:range building:ClassOfEnergySource .
+building:Anthracite a building:Fuel ;
+    rdfs:label "Anthracite" ;
+    ies:isPartOf building:Coal ;
+    rdfs:comment "The part of building:Coal that has 86 percent or more of fixed carbon" .
 
-    building:isOperableWithFuel a owl:ObjectProperty ;
-        rdfs:label "is operable with fuel" ;
-        rdfs:comment "The sub-relation of building:isOperableWithEnergySource that obtains between a technical system and a fuel on which that technical system can operate" ;
-        rdfs:domain building:TechnicalSystem ;
-        rdfs:range building:ClassOfFuel ;
-        rdfs:subPropertyOf building:isOperableWithEnergySource . 
+building:Biomass a building:Fuel ,
+        building:RenewableEnergySource ;
+    rdfs:label "Biomass" ;
+    rdfs:comment "The fuel that consists of materials coming from animal waste or from the tissues of plants or algae" .
 
-    building:Electricity a building:ClassOfEnergySource ;
-        rdfs:comment "An instance of `building:ClassOfEnergySource` that uses a flow of electrons in a conductor to transfer energy, enabling various applications such as lighting, heating, and powering electronic devices." .
+building:Electricity a building:EnergySource ;
+    rdfs:label "Electricity" ;
+    rdfs:comment "The energy source - building:EnergySource - that consists of all the elements that are electrically charged" .
 
-    building:Oil a building:ClassOfFuel ;
-        rdfs:comment "An instance of `building:ClassOfFuel` that is a complex mixture of hydrocarbons that comes from geological formations and occurs in liquid state" .
+building:LPG a building:Fuel ;
+    rdfs:label "Liquid Petroleum Gas" ;
+    ies:isPartOf building:FuelGas ;
+    rdfs:comment "The part of building:FuelGas that is mostly composed of a mixture of propene, propane, butene, and butane, with common additions of ethane, ethylene, and mercaptan; it is stored in liquid form by means of pressurisation, and it quickly evaporates under normal temperature and pressure" .
 
-    building:FuelGas a building:ClassOfFuel ;
-        rdfs:comment "An instance of `building:ClassOfFuel` that under normal temperature and pressure occurs in gas state" .
+building:NaturalFuelGas a building:Fuel ;
+    rdfs:label "Natural Fuel Gas" ;
+    ies:isPartOf building:FuelGas ;
+    rdfs:comment "The part of building:FuelGas that has natural origin and is composed of a mixture of gaseous hydrocarbons - mostly methane" .
 
-    building:NaturalFuelGas a building:ClassOfFuel ;
-        rdfs:comment "An instance of `building:ClassOfFuel` that `ies:isPartOf` `building:FuelGas` that has natural origin and is composed of a mixture of gaseous hydrocarbons - mostly methane" ;
-        ies:isPartOf building:FuelGas .
+building:Oil a building:Fuel ;
+    rdfs:label "Oil" ;
+    rdfs:comment "The fuel that consists of a complex mixture of hydrocarbons that comes from geological formations and occurs in liquid state" .
 
-    building:LPG a building:ClassOfFuel ;
-        rdfs:comment "An instance of `building:ClassOfFuel` that `ies:isPartOf` `building:FuelGas` that is mostly composed of a mixture of propene, propane, butene, and butane, with common additions of ethane, ethylene, and mercaptan; it is stored in liquid form by means of pressurisation, and it quickly evaporates under normal temperature and pressure" ;
-        ies:isPartOf building:FuelGas .
+building:SmokelessCoal a building:Fuel ;
+    rdfs:label "Smokeless Coal" ;
+    ies:isPartOf building:Coal ;
+    rdfs:comment "The part of building:Coal that has the tendency to emit no visible smoke or minimal amounts of smoke during combustion" .
 
-    building:Coal a building:ClassOfFuel ;
-        rdfs:comment "An instance of `building:ClassOfFuel` that is a solid carbon-rich material with more than 50 percent by mass - or 70 percent by volume - of carbonaceous matter" .
+building:WoodChips a building:Fuel,
+        building:RenewableEnergySource ;
+    rdfs:label "Wood Chips" ;
+    ies:isPartOf building:Wood ;
+    rdfs:comment "The part of building:Wood that consists of small bits resulted from the cutting of larger chunks of wood" .
 
-    building:Anthracite a building:ClassOfFuel ;
-        rdfs:comment "An instance of `building:ClassOfFuel` that `ies:isPartOf` `building:Coal` that has 86 percent or more of fixed carbon" ;
-        ies:isPartOf building:Coal .
+building:WoodLogs a building:Fuel,
+        building:RenewableEnergySource ;
+    rdfs:label "Wood Logs" ;
+    ies:isPartOf building:Wood ;
+    rdfs:comment "The part of building:Wood that consists of mid-sized portable chunks" .
 
-    building:SmokelessCoal a building:ClassOfFuel ;
-        rdfs:comment "An instance of `building:ClassOfFuel` that `ies:isPartOf` `building:Coal` that has the tendency to emit no visible smoke or minimal amounts of smoke during combustion" ;
-        ies:isPartOf building:Coal .
+building:WoodPellets a building:Fuel,
+        building:RenewableEnergySource ;
+    rdfs:label "Wood Pellets" ;
+    ies:isPartOf building:Wood ;
+    rdfs:comment "The part of building:Wood that consists of small cylindrical units produced by compressing wood fibres" .
 
-    building:Wood a building:ClassOfFuel, building:ClassOfRenewableEnergySource ;
-        rdfs:comment "A `building:ClassOfFuel` and `building:ClassOfRenewableEnergySource` that originates from the nutrient-conducting tissues of trees, shrubs, or lianas; it can be used for releasing thermal energy by making it undergo combustion" .
+building:isEquipmentOf a owl:ObjectProperty ;
+    rdfs:label "is Equipment Of" ;
+    rdfs:comment "The relation that obtains between an element e and a technical system t if and only if (i) e is not part of t, and (ii) e enhances or completes t's capabilities" ;
+    rdfs:domain ies:Element ;
+    rdfs:range building:TechnicalSystem .
 
-    building:WoodLogs a building:ClassOfFuel, building:ClassOfRenewableEnergySource ;
-        rdfs:comment "A `building:ClassOfFuel` and `building:ClassOfRenewableEnergySource` that `ies:isPartOf` `building:Wood` that consists of mid-sized portable chunks" ;
-        ies:isPartOf building:Wood .
+building:isHeatedBy a owl:ObjectProperty ;
+    rdfs:label "is Heated By" ;
+    rdfs:comment "The sub-relation of building:isServicedBy that obtains between a state of a structure unit or space and the heating system that is put in place for heating it; a structure unit or space state can be heated even by a heating system that is located far away from it: for example, a flat can be heated by a community heating system whose heat production system is installed in another part of the building; when a heating system heats an entire structure unit, the relation building:isHeatedBy obtains between the entire structure unit state and the heating system, as well as between each individual space and the heating system" ;
+    rdfs:domain building:StructureUnitOrSpaceState ;
+    rdfs:range building:HeatingSystem ;
+    rdfs:subPropertyOf building:isServicedBy .
 
-    building:WoodChips a building:ClassOfFuel, building:ClassOfRenewableEnergySource ;
-        rdfs:comment "A `building:ClassOfFuel` and `building:ClassOfRenewableEnergySource` that `ies:isPartOf` `building:Wood` that consists of small bits from the cutting of larger chunks of wood" ;
-        ies:isPartOf building:Wood .
+building:isOperableWithFuel a owl:ObjectProperty ;
+    rdfs:label "is Operable With Fuel" ;
+    rdfs:comment "The sub-relation of building:isOperableWithEnergySource that obtains between a technical system and a fuel on which that technical system can operate" ;
+    rdfs:domain building:TechnicalSystem ;
+    rdfs:range building:Fuel ;
+    rdfs:subPropertyOf building:isOperableWithEnergySource .
 
-    building:WoodPellets a building:ClassOfFuel, building:ClassOfRenewableEnergySource ;
-        rdfs:comment "A `building:ClassOfFuel` and `building:ClassOfRenewableEnergySource` that `ies:isPartOf` `building:Wood` that consists of small cylindrical units produced by compressing wood fibres" ;
-        ies:isPartOf building:Wood .
+building:isOperableWithEnergySource a owl:ObjectProperty ;
+    rdfs:label "is Operable With Energy Source" ;
+    rdfs:comment "The relation that obtains between a technical system and an energy source on which that technical system can operate" ;
+    rdfs:domain building:TechnicalSystem ;
+    rdfs:range building:EnergySource .
 
-    building:Biomass a building:ClassOfFuel, building:ClassOfRenewableEnergySource ;
-        rdfs:comment "A `building:ClassOfFuel` and `building:ClassOfRenewableEnergySource` that consists of organic materials derived from plant, animal, or algal tissues, including waste products. Biomass can be used for energy production and has the potential for renewable energy generation when sourced sustainably." .
+building:isServicedBy a owl:ObjectProperty ;
+    rdfs:label "is Serviced By" ;
+    rdfs:comment "The relation that obtains between a state of a structure unit or space s and a technical system t if and only if t is put in place for enhancing the capabilities of s or benefiting the occupiers of s; examples of technical systems that service structure units or space include heating systems, power supply systems, and plumbing systems" ;
+    rdfs:domain building:StructureUnitOrSpaceState ;
+    rdfs:range building:TechnicalSystem .
 
-    building:isEquipmentOf a owl:ObjectProperty ;
-        rdfs:label "is equipment of" ;
-        rdfs:comment "The relation that obtains between an element e and a technical system t if and only if (i) e is not part of t, and (ii) e enhances or completes t's capabilities" ;
-        rdfs:domain ies:Element ;
-        rdfs:range building:TechnicalSystem .
+building:Coal a building:Fuel ;
+    rdfs:label "Coal" ;
+    rdfs:comment "The fuel that consists of a solid carbon-rich material with more than 50 percent by mass - or 70 percent by volume - of carbonaceous matter" .
 
-    building:StructureUnitOrSpace a rdfs:Class ;
-        rdfs:label "Structure Unit Or Space" ;
-        rdfs:comment "An entity that is either a structure unit or a space" ;
-        rdfs:subClassOf ies:Entity, ies:Element .
+building:FuelGas a building:Fuel ;
+    rdfs:label "Fuel Gas" ;
+    rdfs:comment "The fuel that under normal temperature and pressure occurs in gas state" .
 
-     building:StructureUnitOrSpaceState a rdfs:Class ;
-        rdfs:label "Structure Unit Or Space State" ;
-        rdfs:comment "A state of either a structure unit or a space" ;
-        rdfs:subClassOf ies:State, ies:Element .
-    
-    building:isServicedBy a owl:ObjectProperty ;
-        rdfs:label "is serviced by" ;
-        rdfs:comment "The relation that obtains between a state of a structure unit or space s and a technical system t if and only if t is put in place for enhancing the capabilities of s or benefiting the occupiers of s; examples of technical systems that service structure units or space include heating systems, power supply systems, and plumbing systems" ;
-        rdfs:domain building:StructureUnitOrSpaceState ;
-        rdfs:range building:TechnicalSystem .
+building:Wood a building:Fuel,
+        building:RenewableEnergySource ;
+    rdfs:label "Wood" ;
+    rdfs:comment "The stuff - ies:Stuff - that consists of all the matter that is part of or originates from the nutrient-conducting tissues of trees, shrubs, or lianas; it is a fuel, since it can be used for releasing thermal energy by making it undergo combustion" .
 
-    building:isHeatedBy a owl:ObjectProperty ;
-        rdfs:label "is heated by" ;
-        rdfs:comment "The sub-relation of building:isServicedBy that obtains between a state of a structure unit or space and the heating system that is put in place for heating it; a structure unit or space state can be heated even by a heating system that is located far away from it: for example, a flat can be heated by a community heating system whose heat production system is installed in another part of the building; when a heating system heats an entire structure unit, the relation building:isHeatedBy obtains between the entire structure unit state and the heating system, as well as between each individual space and the heating system" ;
-        rdfs:domain building:StructureUnitOrSpaceState ;
-        rdfs:range building:HeatingSystem ;
-        rdfs:subPropertyOf building:isServicedBy .
-
-    building:ServicedWithHeating a rdfs:Class ;
-        rdfs:label "Serviced With Heating" ;
-        rdfs:comment "The characteristic of states of structure units or spaces that consists in having some heating system in place for heating it" ;
-        rdfs:subClassOf building:StructureUnitOrSpaceState .
-
-    building:NonServicedWithHeating a rdfs:Class ;
-        rdfs:label "Non-Serviced With Heating" ;
-        rdfs:comment "The characteristic of states of structure units or spaces that consists in having no heating system in place for heating it" ;
-        rdfs:subClassOf building:StructureUnitOrSpaceState .
 
 ##################### Nature of supply ###############
 
