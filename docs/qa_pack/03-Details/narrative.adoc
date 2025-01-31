@@ -256,8 +256,17 @@ image:generated_diagrams/EnergySource.png[Energy Source]
 
 Notice that some energy source are both fuels as well as renewable fuels.  Also, the part-hood of some of them, for example "wood pellets" isPartOf "wood".
 
+=== Open Fireplaces
 
-// fireplaces need to be prt of heating systems
+The sample data suggests a need to have a count of the number of open fireplaces.  We use the `ies:FiniteElement` pattern to achieve this as set out below:
+
+image:generated_diagrams/CountOfFireplaces.png[Count Of Fireplaces]
+
+=== Describing the Heating System
+
+The form of the supplied data for heating systems and fuel needed a little unpacking into `building:EnergySource`, `building:HeatProductionSystem`, `building:HeatDistributionSystem` and `building:HeatControlSystem`.  In the sample data for 53 Woodbine we have main gas (energy source), boiler (heat producer), radiators (heat distribution), and "2106" (heat controller).
+
+We show this data in the diagram below:
 
 
 // TODO
@@ -267,7 +276,5 @@ Notice that some energy source are both fuels as well as renewable fuels.  Also,
 **MainFuelType:** MainsGas ['Electricity', 'MainsGas', nan, 'Coal', 'LPG', 'DualFuel', 'Oil', 'WoodLogs', 'NoSystem', 'Biomass', 'WoodPellets', 'Invalid', 'SmokelessCoal', 'Anthracite', 'WoodChips']
 
 **MainHeatingControl:** 2106 [87 values]
-
-**OpenFireplacesCount:** 0
 
 **Renewables:** 0

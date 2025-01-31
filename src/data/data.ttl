@@ -499,3 +499,28 @@ ex:PROTO_ST_5a5 a building:StructureUnitState ;
     # ies:documentedBy ex:EPC_6dcca6c8 ;
     ies:isStateOf ex:PROTO_da6be1e8 .
 
+ex:HS_3156 a building:CentralHeatingSystem ;
+    ies:isPartOf ex:PROTO_da6be1e8 .
+
+ex:B_002 a building:BoilerHeatProductionSystem ;
+        building:isOperableWithFuel building:FuelGas ;
+        ies:isPartOf ex:HS_3156 .
+
+ex:R_6f92 a building:RadiatorHydronicHeatDistributionSystem ;
+    ies:isPartOf ex:HS_3156 .
+
+ex:CTL_40d a building:UKCtrl_2106 ;
+    ies:isPartOf ex:HS_3156 .
+
+ex:EV_7e26 a building:DescribeHeatingSystem ;
+    ies:isPartOf ex:EV_4d3a20ce ;
+    building:assessedStateForEnergyPerformance [
+        a building:StructureUnitState ;
+        ies:isStateOf ex:PROTO_ST_5a5 ;
+        building:isHeatedBy ex:HS_3156
+    ], [
+        a ies:EventState ;
+        ies:isStateOf [
+            a building:MainsGasSupply 
+        ]
+    ] .
