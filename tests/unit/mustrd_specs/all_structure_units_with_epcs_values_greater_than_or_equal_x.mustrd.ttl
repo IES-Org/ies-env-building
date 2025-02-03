@@ -31,7 +31,7 @@ select ?subj ?epcLetter {
     ?type rdfs:subClassOf* building:StructureUnit .
     ?subj a ?type .
     ?subjState ies:isStateOf ?subj .
-    ?assessment building:assessedStateForEnergyPerformance?subjState .
+    ?assessment building:assessedStateForEnergyPerformance ?subjState .
     ?assessment a building:EPCAssessment .  # assessment event
     ?result a building:EnergyPerformanceAssessmentResult .
     ?result ies:isParticipantIn ?assessment .  # assessment result

@@ -339,28 +339,88 @@ Which completes CQ4.
 
 **Context:** As in CQ1-3, but for an area defined by a latitude/longitude boundary 
 
+On-hold pending geo-location QA
+
 === CQ6
 
 **Context:** As in CQ1-3, but for an area defined by an UK Ordnance Survey boundary
 
+On-hold pending geo-location QA
+
 === CQ7
 
-**Context:** As in any of CQ1-6, with the specific details of:
+**Context:** As in any of CQ1-6, with the specific details of all insulation.
 
-- Window Insulation
-- Wall Insulation
-- Floor Insulation
-- Ceiling Insulation
+We have arranged the assessment in such a way that all insulation related assessments are `rdfs:subClass(es)Of` `building:AssessPerformanceOfInsulation`.  This makes this competency question easy:
+
+include::../examples/insulation_related_assessments.adoc[]
+
+Remember each of these has a slightly different structure.  For example, our sample includes.
+
+```turtle
+ex:EV_6a4f a building:DetermineRoofInsulationLocation ;
+    ies:isPartOf ex:EV_4d3a20ce ;
+    building:assessedStateForEnergyPerformance ex:AllRoofSectionsAt53LoftInsulated .
+
+ex:AllRoofs_53Ex a building:AllAssessedRoof ; # Potential Duplicate
+    ies:isPartOf ex:769214a3 .
+
+ex:AllRoofSections_53Ex a building:AllAssessedRoofSection ; # Potential Duplicate
+    ies:isPartOf ex:AllRoofs_53Ex .
+
+ex:AllRoofsAt53LoftInsulated a building:AllAssessedRoof, building:LoftInsulation ;
+    ies:isStateOf ex:AllRoofs_53Ex ; 
+    ies:isPartOf  ex:PROTO_ST_5a5 .
+
+ex:AllRoofSectionsAt53LoftInsulated a building:AllAssessedRoofSection ;
+    ies:isPartOf ex:AllRoofsAt53LoftInsulated, ex:AllRoofSections_53Ex .
+```
+
+where the roof (more accurately all the assessed sections of the roof) are loft insulated.
+
+Unpacking each of these requires the nuanced approach used in this narrative.  What we have illustrated here is how to get to the list of the various insulation sub-assessments used.
+
+Appropriate filters should be set as illustrated earlier for the conditions:
+
+- single postal code
+- group of postal codes
+- rating greater than a certain level
+- letter ratings less that a certain value
+- boundary determined by latitude/longitude
+- boundary set with reference to the ordnance survey
+
+This complete CQ7.
 
 === CQ8
 
 **Context:** As in any of CQ1-6, with specific details of the heating systems installed with particular emphasis on the fuel types used
 
+In the sample query and results below we find a boiler based heat production system that requires fuel gas.
+
+include::../examples/heating_system_fuel_used.adoc[]
+
+Appropriate filters should be set as illustrated earlier for the conditions:
+
+- single postal code
+- group of postal codes
+- rating greater than a certain level
+- letter ratings less that a certain value
+- boundary determined by latitude/longitude
+- boundary set with reference to the ordnance survey
+
+This completes CQ8.
+
 === CQ9
 
 **Context** Provide the details of the energy performance review for a single property identified by the UPRN for that property
 
+The query below returns the 22 parts of the overall assessment for the UPRN of 53 Woodbine Close.
 
+include::../examples/structures_at_a_uprn.adoc[]
+
+As each is specialised in its own way, we don't go any further here as the details simply need to be retrieved for each according to the definition discussed throughout this document.
+
+This complete CQ9.
 
 == Test Results
 

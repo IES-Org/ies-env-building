@@ -8,7 +8,6 @@
 test-data:all_epcs_of_structure_units
     a          must:TestSpec ;
     must:given 
-     
     [ a must:FileDataset ;
                     must:file "data.ttl" ;
                 ] , 
@@ -23,15 +22,15 @@ test-data:all_epcs_of_structure_units
     
     must:when  [ a must:TextSparqlSource ;
                     must:queryText """
-
 prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
 prefix ies: <http://ies.data.gov.uk/ontology/ies4#>
 prefix ex: <http://example.com>
+
 select ?subj ?epcLetter {
     ?type rdfs:subClassOf* building:StructureUnit .
     ?subj a ?type .
     ?subjState ies:isStateOf ?subj .
-    ?assessment building:assessedStateForEnergyPerformance?subjState .
+    ?assessment building:assessedStateForEnergyPerformance ?subjState .
     ?assessment a building:EPCAssessment .  # assessment event
     ?result a building:EnergyPerformanceAssessmentResult .
     ?result ies:isParticipantIn ?assessment .  # assessment result

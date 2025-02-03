@@ -27,7 +27,7 @@ test-data:retrieve_all_epc_ratings_greater_than_x_for_a_collection_of_postal_cod
 prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
 prefix ies: <http://ies.data.gov.uk/ontology/ies4#>
 prefix ex: <http://example.com>
-select ?subj ?postal_code ?assessment ?rating ?rating_class ?rating_value ?rating_value_repr {
+select ?subj ?postal_code ?assessment ?rating ?rating_class ?rating_value_repr {
     ?postal_code a ies:PostalCode .
     ?location ies:isIdentifiedBy ?postal_code .  # location must be a postal code
     ?postal_code ies:representationValue ?postal_code_repr .
@@ -81,11 +81,6 @@ select ?subj ?postal_code ?assessment ?rating ?rating_class ?rating_value ?ratin
                 [
                 must:variable "rating_class" ;
                 must:boundValue  <http://example.com/SAPRating74> ; 
-                ] , 
-        
-                [
-                must:variable "rating_value" ;
-                must:boundValue  _:n522a3e6a0b40435db55ff76c499562d0b4 ; 
                 ] , 
         
                 [
