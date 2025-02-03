@@ -1,0 +1,34 @@
+
+
+```
+
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
+prefix ies: <http://ies.data.gov.uk/ontology/ies4#>
+prefix ex: <http://example.com>
+select ?subj ?location ?assessment {
+    bind("PO30 1AE" as ?postal_code_repr) .
+    ?postal_code a ies:PostalCode .
+    ?postal_code ies:representationValue ?postal_code_repr .
+    ?location a ies:Location .
+    ?location ies:isIdentifiedBy ?postal_code .
+    ?location a ?loc_type .
+    ?loc_type rdfs:subClassOf* ies:Location .
+    ?subj ies:inLocation ?location .
+    ?subj a ?type .
+    ?type rdfs:subClassOf* building:StructureUnit .
+    ?subjState ies:isStateOf ?subj .
+    ?assessment building:assessedStateForEnergyPerformance ?subjState .
+    ?assessment a building:EPCAssessment .  # assessment event    
+    }
+
+
+
+```             
+
+When the above query is run against the sample data in the appendix, it will yield the following result:
+
+|===
+|subj|location|assessment|
+|http://example.com/PROTO_da6be1e8|http://example.com/LOC_1e9467|http://example.com/EV_4d3a20ce|
+
+|===

@@ -274,12 +274,96 @@ We apply this to our familiar pattern for parts of `building:EPCAssessment` as s
 
 image:generated_diagrams/HeatingSystemsExample.png[Heating Systems Example]
 
+
 // TODO
 
-**MainHeatingCategory:** BoilerRadiatorsMainsGas ['ElectricHeaters', 'BoilerRadiatorsMainsGas', nan, 'Other', 'BoilerRadiatorsLPG', 'BoilerRadiatorsDualFuel', 'BoilerUnderfloorMainsGas', 'BoilerRadiatorsOil', 'BoilerRadiatorsWood', 'BoilerRadiatorsElectric' 'NoSystemPresent', 'CommunityScheme', 'AirSourceHeatPump' 'GroundSourceHeatPump', 'RoomHeatersMainsGas', 'WarmAirMainsGas', 'ElectricUnderfloor', 'WaterSourceHeatPump']
-
-**MainFuelType:** MainsGas ['Electricity', 'MainsGas', nan, 'Coal', 'LPG', 'DualFuel', 'Oil', 'WoodLogs', 'NoSystem', 'Biomass', 'WoodPellets', 'Invalid', 'SmokelessCoal', 'Anthracite', 'WoodChips']
-
-**MainHeatingControl:** 2106 [87 values]
-
 **Renewables:** 0
+
+== Competency Questions
+
+To retrieve the details of the energy performance evaluation, we firstly need to retrieve the top-level event as all other details have been arranges as parts of (`ies:isPartOf`) this main assessment event.  We will use the retrieval by postal code as the illustration of the progression of the queries.
+
+The query below returns (the URIs of) the subject, the postal code, and the EPC Assessment Event that contains all the details as parts.
+
+include::../examples/retrieve_all_epc_assessments_with_postal_codes.adoc[]
+
+
+=== CQ1
+
+**Context:** As a retrofit agent, I want to know all the residential properties with a particular energy performance score above or below a certain level.
+
+For CQ1, we can remove the postal code and we will get all EPC Assessment Events as shown below:
+
+include::../examples/all_epcs_of_structure_units.adoc[]
+
+We now add the event that is the calculation of the EPC Rating and retrieve their rating values.
+
+include::../examples/retrieve_all_epc_ratings.adoc[]
+
+Notice that we have implemented the rating of 74 as a class rather than just its value.
+
+We now simply filer these results for any rating greater than a certain amount.
+
+include::../examples/retrieve_all_epc_ratings_greater_than_x.adoc[]
+
+Which complete CQ1.
+
+
+=== CQ2
+
+**Context:** Same as CQ1, but based on a particular EPC letter (A-G)
+
+CQ2 completed in section 02-Basic above.
+
+=== CQ3
+
+**Context:** As CQ1 and CQ2, but restricted to a single UK postal code
+
+Section 02-Basic above had the example of the letter value of the EPC for a postal code.  Below we show the query for the rating value.
+
+include::../examples/retrieve_all_epc_ratings_greater_than_x_for_a_postal_code.adoc[]
+
+Which completes CQ3.
+
+=== CQ4
+
+**Context:** As in CQ1-3, but for a group of postal codes
+
+Simply be replacing the `bind(...)` statement with the appropriate filer, we complete CQ4.
+
+include::../examples/retrieve_all_epc_ratings_greater_than_x_for_a_collection_of_postal_code.adoc[]
+
+Which completes CQ4.
+
+=== CQ5
+
+**Context:** As in CQ1-3, but for an area defined by a latitude/longitude boundary 
+
+=== CQ6
+
+**Context:** As in CQ1-3, but for an area defined by an UK Ordnance Survey boundary
+
+=== CQ7
+
+**Context:** As in any of CQ1-6, with the specific details of:
+
+- Window Insulation
+- Wall Insulation
+- Floor Insulation
+- Ceiling Insulation
+
+=== CQ8
+
+**Context:** As in any of CQ1-6, with specific details of the heating systems installed with particular emphasis on the fuel types used
+
+=== CQ9
+
+**Context** Provide the details of the energy performance review for a single property identified by the UPRN for that property
+
+
+
+== Test Results
+
+Test results are kept up to date and can be found in the folder under the tests directory - test_run_log.
+
+As of the commit associated with this report, all test were passed or met their technical thresholds
