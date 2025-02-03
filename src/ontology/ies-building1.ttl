@@ -81,6 +81,8 @@ building:AllWindowsInAStructureUnit a rdfs:Class ;
         ies:FiniteClassOfElement, building:ClassOfWindowState  .
 
 building:AllWallsOfAStructureUnit a rdfs:Class ;
+    rdfs:label "All Walls Of A Structure Unit" ;
+    rdfs:comment "An `ies:FiniteClassOfElement` that is the collection of all the walls of `building:StructureUnit`" ;
     building:eachMemberIsPartOf building:StructureUnitState ;
     rdfs:subClassOf ies:FiniteClassOfElement, building:ClassOfWallState .
 
@@ -428,10 +430,9 @@ building:DetermineTypeOfVentilation a rdfs:Class ;
 
 building:assessedStateForEnergyPerformance a owl:ObjectProperty ;
     rdfs:label "assessed state for EPC" ;
-    rdfs:comment "assessed for the purpose of determining the energy performance" ;
     rdfs:domain building:EnergyPerformanceAssessment ;
     rdfs:range ies:State ;
-    rdfs:comment "A relation that holds between a `building:EnergyPerformanceAssessment` and a `building:StructureUnitState` that is the `ies:assessed` target of the assessment." ;
+    rdfs:comment "A relation that holds between a `building:EnergyPerformanceAssessment` and a `building:StructureUnitState` that is the target of the assessment." ;
     rdfs:subPropertyOf ies:assessed .
 
 building:EnergyPerformanceAssessmentResult a rdfs:Class ;
@@ -617,6 +618,8 @@ building:SAPRating a rdfs:Class ;
     rdfs:subClassOf  building:ClassOfStructureUnitState . # building:MeasureOfTheEnvironment .
 
 building:SAPRatingValue a rdfs:Class ;
+    rdfs:label "SAP Rating Value" ;
+    rdfs:comment "A `building:MeasureOfTheEnvironment` that is the result SAP Rating Calculation" ;
     rdfs:subClassOf building:MeasureOfTheEnvironment .
 
 building:SAPRatingCalculation a rdfs:Class ;
