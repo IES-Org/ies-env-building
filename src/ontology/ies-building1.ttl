@@ -1540,6 +1540,13 @@ building:isEquipmentOf a owl:ObjectProperty ;
     rdfs:domain ies:Element ;
     rdfs:range building:TechnicalSystem .
 
+building:isEquipmentOfStructureUnitOrSpace a owl:ObjectProperty ;
+    rdfs:label "is Equipment Of" ;
+    rdfs:comment "The relation that obtains between an element e and a struture unit or space t if and only if (i) e is not part of t, and (ii) e enhances or completes t's capabilities" ;
+    rdfs:domain ies:Element ;
+    rdfs:range building:StructureUnitOrSpace ;
+    rdfs:subPropertyOf building:isEquipmentOf .
+
 building:isHeatedBy a owl:ObjectProperty ;
     rdfs:label "is Heated By" ;
     rdfs:comment "The sub-relation of building:isServicedBy that obtains between a state of a structure unit or space and the heating system that is put in place for heating it; a structure unit or space state can be heated even by a heating system that is located far away from it: for example, a flat can be heated by a community heating system whose heat production system is installed in another part of the building; when a heating system heats an entire structure unit, the relation building:isHeatedBy obtains between the entire structure unit state and the heating system, as well as between each individual space and the heating system" ;
@@ -1590,3 +1597,13 @@ building:MainsGasSupply a rdfs:Class ;
     rdfs:label "Mains Gas Supply" ;
     rdfs:comment "A `building:EnergySupply` which is the direct supply of `building:FuelGas` to a `building:StructureUnitOrSpace`." ;
     rdfs:subClassOf building:EnergySupply .
+
+############# Geography #####################
+
+building:locationBoundaryPoint a owl:ObjectProperty ;
+    rdfs:label "location boundary point" ;
+    rdfs:comment "A relationship between an `ies:Location` and an `ies:GeoPoint` that holds when the point is on the boundary of the location." ;
+    skos:note "we need a more thourough description of regions and boundaries" ;
+    rdfs:domain ies:Location ;
+    rdfs:range ies:GeoPoint .
+

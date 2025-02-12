@@ -1,0 +1,66 @@
+@startuml
+skinparam linetype ortho
+left to right direction 
+package data {
+circle " " as n23c019148d5e452994dbdba90bbf0ec0b34
+circle " " as n23c019148d5e452994dbdba90bbf0ec0b36
+circle " " as n23c019148d5e452994dbdba90bbf0ec0b37
+circle " " as n23c019148d5e452994dbdba90bbf0ec0b41
+circle " " as n23c019148d5e452994dbdba90bbf0ec0b35
+class "LOC_e851" << (I,#ccccff) >> #000000;text:ffffff
+circle " " as n23c019148d5e452994dbdba90bbf0ec0b30
+circle " " as n23c019148d5e452994dbdba90bbf0ec0b29
+circle " " as n23c019148d5e452994dbdba90bbf0ec0b40
+circle " " as n23c019148d5e452994dbdba90bbf0ec0b31
+circle " " as n23c019148d5e452994dbdba90bbf0ec0b38
+circle " " as n23c019148d5e452994dbdba90bbf0ec0b39
+circle " " as n23c019148d5e452994dbdba90bbf0ec0b32
+circle " " as n23c019148d5e452994dbdba90bbf0ec0b33
+note bottom of "n23c019148d5e452994dbdba90bbf0ec0b41": 'representationValue:\nPOLYGON ((-1.2977988 50.6945303, -1.2971497 50.6929161,\n-1.2940062 50.6937759, -1.2977988 50.6945303))'
+note bottom of "n23c019148d5e452994dbdba90bbf0ec0b32": 'representationValue:\nPOINT ( -1.2977988 50.6945303 )'
+note bottom of "n23c019148d5e452994dbdba90bbf0ec0b36": 'representationValue:\nPOINT ( -1.2971497 50.6929161 )'
+note bottom of "n23c019148d5e452994dbdba90bbf0ec0b34": 'representationValue:\n50.6929161'
+note bottom of "n23c019148d5e452994dbdba90bbf0ec0b38": 'representationValue:\n50.6937759'
+note bottom of "n23c019148d5e452994dbdba90bbf0ec0b31": 'representationValue:\n-1.2977988'
+note bottom of "n23c019148d5e452994dbdba90bbf0ec0b39": 'representationValue:\n-1.2940062'
+note bottom of "n23c019148d5e452994dbdba90bbf0ec0b35": 'representationValue:\n-1.2971497'
+note bottom of "n23c019148d5e452994dbdba90bbf0ec0b30": 'representationValue:\n50.6945303'
+note bottom of "n23c019148d5e452994dbdba90bbf0ec0b40": 'representationValue:\nPOINT ( -1.2940062 50.6937759 )'
+}
+package ies {
+class "Latitude" << (I,#ccccff) >> #34a5eb;text:000000
+class "PointOnEarthSurface" << (I,#ccccff) >> #ebe134;text:000000
+class "ISO19125-WKT" << (I,#ccccff) >> #34a5eb;text:000000
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "Longitude" << (I,#ccccff) >> #34a5eb;text:000000
+}
+"n23c019148d5e452994dbdba90bbf0ec0b33" -[#red,dashed]up-> "PointOnEarthSurface"
+"n23c019148d5e452994dbdba90bbf0ec0b37" -[#red,dashed]up-> "PointOnEarthSurface"
+"LOC_e851" --> "n23c019148d5e452994dbdba90bbf0ec0b33" : "locationBoundaryPoint"
+"LOC_e851" --> "n23c019148d5e452994dbdba90bbf0ec0b29" : "locationBoundaryPoint"
+"n23c019148d5e452994dbdba90bbf0ec0b37" --> "n23c019148d5e452994dbdba90bbf0ec0b38" : "isIdentifiedBy"
+"n23c019148d5e452994dbdba90bbf0ec0b31" -[#red,dashed]up-> "Longitude"
+"LOC_e851" --> "n23c019148d5e452994dbdba90bbf0ec0b41" : "isRepresentedAs"
+"n23c019148d5e452994dbdba90bbf0ec0b37" --> "n23c019148d5e452994dbdba90bbf0ec0b39" : "isIdentifiedBy"
+"LOC_e851" -[#red,dashed]up-> "Location"
+"n23c019148d5e452994dbdba90bbf0ec0b33" --> "n23c019148d5e452994dbdba90bbf0ec0b36" : "isRepresentedAs"
+"n23c019148d5e452994dbdba90bbf0ec0b34" -[#red,dashed]up-> "Latitude"
+"n23c019148d5e452994dbdba90bbf0ec0b33" --> "n23c019148d5e452994dbdba90bbf0ec0b35" : "isIdentifiedBy"
+"n23c019148d5e452994dbdba90bbf0ec0b29" --> "n23c019148d5e452994dbdba90bbf0ec0b30" : "isIdentifiedBy"
+"n23c019148d5e452994dbdba90bbf0ec0b29" --> "n23c019148d5e452994dbdba90bbf0ec0b31" : "isIdentifiedBy"
+"n23c019148d5e452994dbdba90bbf0ec0b29" --> "n23c019148d5e452994dbdba90bbf0ec0b32" : "isRepresentedAs"
+"n23c019148d5e452994dbdba90bbf0ec0b36" -[#red,dashed]up-> "ISO19125-WKT"
+"n23c019148d5e452994dbdba90bbf0ec0b38" -[#red,dashed]up-> "Latitude"
+"n23c019148d5e452994dbdba90bbf0ec0b41" -[#red,dashed]up-> "ISO19125-WKT"
+"n23c019148d5e452994dbdba90bbf0ec0b29" -[#red,dashed]up-> "PointOnEarthSurface"
+"n23c019148d5e452994dbdba90bbf0ec0b39" -[#red,dashed]up-> "Longitude"
+"n23c019148d5e452994dbdba90bbf0ec0b30" -[#red,dashed]up-> "Latitude"
+"n23c019148d5e452994dbdba90bbf0ec0b35" -[#red,dashed]up-> "Longitude"
+"n23c019148d5e452994dbdba90bbf0ec0b33" --> "n23c019148d5e452994dbdba90bbf0ec0b34" : "isIdentifiedBy"
+"LOC_e851" --> "n23c019148d5e452994dbdba90bbf0ec0b37" : "locationBoundaryPoint"
+"n23c019148d5e452994dbdba90bbf0ec0b37" --> "n23c019148d5e452994dbdba90bbf0ec0b40" : "isRepresentedAs"
+"n23c019148d5e452994dbdba90bbf0ec0b40" -[#red,dashed]up-> "ISO19125-WKT"
+"n23c019148d5e452994dbdba90bbf0ec0b32" -[#red,dashed]up-> "ISO19125-WKT"
+
+hide members
+@enduml

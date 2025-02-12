@@ -1,0 +1,60 @@
+= 04 - Integrating geosparql and ies-geo
+
+== Background
+
+CQ5 requires that we are able to return data based on an area defined by a latitude/longitude boundary.  While constructs for "being in a region" are defined in `ies-geo`, most geographic aware triple-stores footnote:[At the time of writing, the following triple-stores support geosparql natively or via an extension: GraphDB, Stardog, Apache Jena+Fuseki, RDF4j, Strbon, and Vituoso] require queries that respond to either geo-json or wkt (well-known text format).  Some provision for these are in IES4.3 via the subClassOf `ies:GeoRepresentation` or `ies:GEOJson`.
+
+In this section we demonstrate how the `ies-geo` domain ontology together with the appropriate wkt string can be used for achieving the requirements of CQ5.
+
+== Adding Latitude/Longitude to our sample data.
+
+In our two sample rows 53 Woodbine is located at 50.6939124320759, -1.29733397421866 as shown on the diagram below:
+
+image::supporting_assets/53_lat_long.png[53 Woodbine Latitude Longitude]
+
+and 49, Napoleon Landing at 50.6516028668554, -1.15782709203389 as shown in the diagram below:
+
+image::supporting_assets/49_lat_lon.png[49 Napoleon's Landing Latitude Longitude]
+
+We establish two new locations corresponding to these and attach the sample structure units 53 Woodbine and 49 Napoleon's Landing.
+
+```turtle
+ex:LOC_a332 a ies:Location ;
+    ies:isIdentifiedBy [
+            a ies:Latitude ;
+            ies:representationValue "50.6939124320759"
+        ], 
+        [
+            a ies:Longitude ;
+            ies:representationValue "-1.29733397421866"
+        ] ;
+    ies:isRepresentedAs [
+        a ies:ISO19125-WKT ;
+        ies:representationValue "POINT ( -1.29733397421866 50.6939124320759 )" 
+    ] .
+
+ex:PROTO_da6be1e8 ies:inLocation ex:LOC_a332 .
+
+ex:LOC_7d44 a ies:Location ;
+    ies:isIdentifiedBy [
+            a ies:Latitude ;
+            ies:representationValue "50.6516028668554"
+        ], 
+        [
+            a ies:Longitude ;
+            ies:representationValue "-1.15782709203389"
+        ] ;
+    ies:isRepresentedAs [
+        a ies:ISO19125-WKT ;
+        ies:representationValue "POINT ( -1.15782709203389 50.6516028668554 )" 
+    ] .
+
+ex:_636 ies:inLocation ex:LOC_7d44 .
+```
+
+=== Defining an arbitrary boundary
+
+CQ5 calls for data to be selected from an arbitrarily defined area.  Most geographic systems establish this boundary in the user interface though a polygon made up of a sequence of point.  We use the relationship `building:locationBoundaryPoint` which allows an `ies:Location` to be associated with a number of `ies:GeoPoints`.  A typical example that includes 53 Woodbine is show below:
+
+image::supporting_assets/arbitrary_boundary.png[An arbirary boundary]
+

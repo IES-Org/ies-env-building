@@ -1,3 +1,4 @@
+@prefix : <file:///Users/simonshapiro/ies-building/src/data/data.ttl#> .
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
 @prefix ex: <http://example.com/> .
 @prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
@@ -500,7 +501,7 @@ ex:PROTO_ST_5a5 a building:StructureUnitState ;
     ies:isStateOf ex:PROTO_da6be1e8 .
 
 ex:HS_3156 a building:CentralHeatingSystem ;
-    building:isEquipmentOf ex:PROTO_da6be1e8 .
+    building:isEquipmentOfStructureUnitOrSpace ex:PROTO_da6be1e8 .
 
 ex:B_002 a building:BoilerHeatProductionSystem ;
         building:isOperableWithFuel building:FuelGas ;
@@ -519,6 +520,94 @@ ex:EV_7e26 a building:DescribeHeatingSystem ;
         ies:isPartOf ex:PROTO_ST_5a5 ;
         building:isHeatedBy ex:HS_3156
     ], [
-        a building:MainsGasSupply ;
-        ies:isPartOf ex:PROTO_ST_5a5 ;
+        a building:StructureUnitState ;
+        ies:isPartOf ex:Supply_4cd ;
     ] .
+
+ex:Supply_4cd a ies:EventParticipant ;
+        ies:isParticipantIn [
+            a building:MainsGasSupply ;
+        ] .
+
+ex:LOC_a332 a ies:PointOnEarthSurface ;
+    ies:isIdentifiedBy [
+            a ies:Latitude ;
+            ies:representationValue "50.6939124320759"
+        ], 
+        [
+            a ies:Longitude ;
+            ies:representationValue "-1.29733397421866"
+        ] ;
+    ies:isRepresentedAs [
+        a ies:ISO19125-WKT ;
+        ies:representationValue "POINT ( -1.29733397421866 50.6939124320759 )" 
+    ] .
+
+ex:PROTO_da6be1e8 ies:inLocation ex:LOC_a332 .
+
+ex:LOC_7d44 a ies:PointOnEarthSurface ;
+    ies:isIdentifiedBy [
+            a ies:Latitude ;
+            ies:representationValue "50.6516028668554"
+        ], 
+        [
+            a ies:Longitude ;
+            ies:representationValue "-1.15782709203389"
+        ] ;
+    ies:isRepresentedAs [
+        a ies:ISO19125-WKT ;
+        ies:representationValue "POINT ( -1.15782709203389 50.6516028668554 )" 
+    ] .
+
+ex:_636 ies:inLocation ex:LOC_7d44 .
+
+ex:LOC_e851 a ies:Location ;
+    building:locationBoundaryPoint [
+            a ies:PointOnEarthSurface ;
+                ies:isIdentifiedBy [
+                    a ies:Latitude ;
+                    ies:representationValue "50.6945303"
+                ], 
+                [
+                    a ies:Longitude ;
+                    ies:representationValue "-1.2977988"
+                ] ;
+                ies:isRepresentedAs [
+                    a ies:ISO19125-WKT ;
+                    ies:representationValue "POINT ( -1.2977988 50.6945303 )"
+                ]
+            ], 
+            [
+                a ies:PointOnEarthSurface ;
+                    ies:isIdentifiedBy [
+                        a ies:Latitude ;
+                        ies:representationValue "50.6929161"
+                    ], 
+                    [
+                        a ies:Longitude ;
+                        ies:representationValue "-1.2971497"
+                    ] ;
+                    ies:isRepresentedAs [
+                        a ies:ISO19125-WKT ;
+                        ies:representationValue "POINT ( -1.2971497 50.6929161 )"
+                    ]
+            ], 
+            [
+                a ies:PointOnEarthSurface ;
+                ies:isIdentifiedBy [
+                    a ies:Latitude ;
+                    ies:representationValue "50.6937759"
+                ], 
+                [
+                    a ies:Longitude ;
+                    ies:representationValue "-1.2940062"
+                ] ;
+                ies:isRepresentedAs [
+                    a ies:ISO19125-WKT ;
+                    ies:representationValue "POINT ( -1.2940062 50.6937759 )"
+                ]
+            ] ;
+            ies:isRepresentedAs [
+                a ies:ISO19125-WKT ;
+                ies:representationValue "POLYGON ((-1.2977988 50.6945303, -1.2971497 50.6929161, -1.2940062 50.6937759, -1.2977988 50.6945303))"
+            ] .

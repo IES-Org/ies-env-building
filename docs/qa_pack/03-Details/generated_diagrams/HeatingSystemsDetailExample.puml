@@ -1,35 +1,35 @@
 @startuml
 skinparam linetype ortho
-left to right direction 
-package data {
-class "R_6f92" << (I,#ccccff) >> #000000;text:ffffff
-class "PROTO_da6be1e8" << (I,#ccccff) >> #000000;text:ffffff
-class "HS_3156" << (I,#ccccff) >> #000000;text:ffffff
-class "B_002" << (I,#ccccff) >> #000000;text:ffffff
-class "CTL_40d" << (I,#ccccff) >> #000000;text:ffffff
-}
+top to bottom direction 
 package building {
 class "Fuel" << (C,#ccccff) building:EnergySource >> #eeeeee;text:000000
-class "CentralHeatingSystem" << (C,#ccccff) building:HeatingSystem >> #ebe134;text:000000
-class "ClassOfHeatingControlSystem" << (C,#ccccff) building:ClassOfTechnicalSystem >> #eeeeee;text:000000
-class "BoilerHeatProductionSystem" << (C,#ccccff) building:HeatProductionSystem >> #ebe134;text:000000
 class "UKCtrl_2106" << (I,#ccccff) >> #eeeeee;text:000000
-class "FuelGas" << (I,#ccccff) >> #eeeeee;text:000000
+class "BoilerHeatProductionSystem" << (C,#ccccff) building:HeatProductionSystem >> #ebe134;text:000000
+class "CentralHeatingSystem" << (C,#ccccff) building:HeatingSystem >> #ebe134;text:000000
 class "RadiatorHydronicHeatDistributionSystem" << (C,#ccccff) building:HydronicHeatDistributionSystem >> #ebe134;text:000000
-note bottom of "FuelGas": 'comment:\nThe fuel that under normal temperature and pressure occurs\nin gas state'
+class "FuelGas" << (I,#ccccff) >> #eeeeee;text:000000
+class "ClassOfHeatingControlSystem" << (C,#ccccff) building:ClassOfTechnicalSystem >> #eeeeee;text:000000
 note bottom of "UKCtrl_2106": 'comment:\nControl code 2106 for `building:StructureUnits` with\nprogrammer, room thermostat and TRVs'
+note bottom of "FuelGas": 'comment:\nThe fuel that under normal temperature and pressure occurs\nin gas state'
 }
-"B_002" -[#red,dashed]up-> "BoilerHeatProductionSystem"
+package data {
+class "B_002" << (I,#ccccff) >> #000000;text:ffffff
+class "R_6f92" << (I,#ccccff) >> #000000;text:ffffff
+class "HS_3156" << (I,#ccccff) >> #000000;text:ffffff
+class "PROTO_da6be1e8" << (I,#ccccff) >> #000000;text:ffffff
+class "CTL_40d" << (I,#ccccff) >> #000000;text:ffffff
+}
 "B_002" --> "FuelGas" : "isOperableWithFuel"
-"R_6f92" --> "HS_3156" : "isPartOf"
-"CTL_40d" --> "HS_3156" : "isPartOf"
-"FuelGas" -[#red,dashed]up-> "Fuel"
-"UKCtrl_2106" -[#red,dashed]up-> "ClassOfHeatingControlSystem"
-"HS_3156" -[#red,dashed]up-> "CentralHeatingSystem"
 "B_002" --> "HS_3156" : "isPartOf"
 "R_6f92" -[#red,dashed]up-> "RadiatorHydronicHeatDistributionSystem"
-"HS_3156" --> "PROTO_da6be1e8" : "isEquipmentOf"
+"CTL_40d" --> "HS_3156" : "isPartOf"
+"UKCtrl_2106" -[#red,dashed]up-> "ClassOfHeatingControlSystem"
+"FuelGas" -[#red,dashed]up-> "Fuel"
+"R_6f92" --> "HS_3156" : "isPartOf"
 "CTL_40d" -[#red,dashed]up-> "UKCtrl_2106"
+"B_002" -[#red,dashed]up-> "BoilerHeatProductionSystem"
+"HS_3156" -[#red,dashed]up-> "CentralHeatingSystem"
+"HS_3156" --> "PROTO_da6be1e8" : "isEquipmentOfStructureUnitOrSpace"
 
 hide members
 @enduml
