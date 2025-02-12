@@ -56,5 +56,40 @@ ex:_636 ies:inLocation ex:LOC_7d44 .
 
 CQ5 calls for data to be selected from an arbitrarily defined area.  Most geographic systems establish this boundary in the user interface though a polygon made up of a sequence of point.  We use the relationship `building:locationBoundaryPoint` which allows an `ies:Location` to be associated with a number of `ies:GeoPoints`.  A typical example that includes 53 Woodbine is show below:
 
-image::supporting_assets/arbitrary_boundary.png[An arbirary boundary]
+image::supporting_assets/arbitrary_boundary.png[An arbitrary boundary]
 
+The diagram below illustrates this triangle shaped boundary.
+
+image::generated_diagrams/ArbitraryBoundaryExample.png[Arbitrary Boundary Example]
+
+== Competency Question CQ5
+
+On the assumption that the user interface only works with the wkt defined boundary from the previous section, this would be the geosparql that returns all locations within the boundary.
+
+```sparql
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX ies: <http://ies.data.gov.uk/ontology/ies4#> 
+PREFIX ex: <http://example.com/>
+
+SELECT ?structureUnit ?point ?wkt
+WHERE {
+    ?structureUnit a building:StructureUnit ;
+        ies:inLocation ?point .
+    ?point a ies:PointOnEarthSurface ;
+           ies:isRepresentedAs [ 
+               a ies:ISO19125-WKT ;
+               ies:representationValue ?wkt
+           ] .
+    
+    FILTER(geof:sfWithin(?wkt, "POLYGON ((-1.2977988 50.6945303, -1.2971497 50.6929161, -1.2940062 50.6937759, -1.2977988 50.6945303))"^^geo:wktLiteral))
+}
+```
+
+Notice the use of the `geosparql`` function `geof:sfWithin` which needs to be available in the chosen triple store.
+
+== Test Results
+
+Test results are kept up to date and can be found in the folder under the tests directory - test_run_log.
+
+As of the commit associated with this report, all test were passed or met their technical thresholds
