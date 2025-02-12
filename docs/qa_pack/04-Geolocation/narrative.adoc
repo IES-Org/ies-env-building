@@ -54,7 +54,7 @@ ex:_636 ies:inLocation ex:LOC_7d44 .
 
 === Defining an arbitrary boundary
 
-CQ5 calls for data to be selected from an arbitrarily defined area.  Most geographic systems establish this boundary in the user interface though a polygon made up of a sequence of point.  We use the relationship `building:locationBoundaryPoint` which allows an `ies:Location` to be associated with a number of `ies:GeoPoints`.  A typical example that includes 53 Woodbine is show below:
+CQ5 calls for data to be selected from an arbitrarily defined area.  Most geographic systems establish this boundary in the user interface though a polygon made up of a sequence of points.  We use the relationship `building:locationBoundaryPoint` which allows an `ies:Location` to be associated with a number of `ies:GeoPoints`.  A typical example that includes 53 Woodbine is show below:
 
 image::supporting_assets/arbitrary_boundary.png[An arbitrary boundary]
 
@@ -64,7 +64,7 @@ image::generated_diagrams/ArbitraryBoundaryExample.png[Arbitrary Boundary Exampl
 
 == Competency Question CQ5
 
-On the assumption that the user interface only works with the wkt defined boundary from the previous section, this would be the geosparql that returns all locations within the boundary.
+On the assumption that the user interface only works with the wkt defined boundary from the previous section, this is the geosparql that returns all locations within the boundary.
 
 ```sparql
 PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
@@ -86,7 +86,7 @@ WHERE {
 }
 ```
 
-Notice the use of the `geosparql`` function `geof:sfWithin` which needs to be available in the chosen triple store.
+Notice the use of the `geosparql` function `geof:sfWithin` which needs to be available in the chosen triple store.
 
 == Test Results
 
