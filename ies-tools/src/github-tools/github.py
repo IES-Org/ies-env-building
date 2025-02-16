@@ -16,12 +16,16 @@ class PriorityLevel(str, Enum):
     MEDIUM = "medium"
     HIGH = "high"
 
-
 class IssueType(str, Enum):
-    DEVELOP = "develop"
+    DEV = "dev"
     BUGFIX = "bugfix"
     HOTFIX = "hotfix"
 
+class PRType(str, Enum):
+    DEV = "dev"      # dev/* or bugfix/* -> qa/*
+    QA = "qa"        # qa/* -> rc/vX.Y.Z
+    RC = "rc"        # rc/vX.Y.Z -> main
+    HOTFIX = "hotfix"  # hotfix/* -> main
 
 @dataclass
 class IssueMetadata:
@@ -48,45 +52,76 @@ def verify_gh_cli():
         )
 
 
-def debug_graphql(cmd: List[str], error: subprocess.CalledProcessError):
-    """Debug a GraphQL command failure"""
-    click.echo("\nDebug Information:")
-    click.echo("Command:", " ".join(cmd))
-    click.echo("\nError Output:", error.stderr)
-    click.echo("\nStandard Output:", error.stdout)
-
-    # Try to get more info about the current state
-    try:
-        owner = get_repo_owner()
-        repo = get_repo_name()
-        click.echo(f"\nRepository: {owner}/{repo}")
-
-        # Test basic API access
-        test_cmd = ["gh", "api", f"/repos/{owner}/{repo}"]
-        result = subprocess.run(test_cmd, capture_output=True, text=True)
-        if result.returncode != 0:
-            click.echo("\nAPI Access Test Failed:")
-            click.echo(result.stderr)
-        else:
-            click.echo("\nAPI Access Test Succeeded")
-    except Exception as e:
-        click.echo(f"Could not get repository info: {e}")
-
-
 def verify_git_clean():
-    """Verify git working directory is clean"""
+    """
+    Verify git working directory is clean and provide detailed status about any changes.
+    Uses git status porcelain v2 format for detailed information.
+    """
+    # Get status in porcelain v2 format for detailed info
     result = subprocess.run(
-        ["git", "status", "--porcelain"],
+        ["git", "status", "--porcelain=v2"],
         capture_output=True,
         text=True,
         check=True,
     )
-    if result.stdout.strip():
-        if not click.confirm(
-                "Working directory has uncommitted changes. Continue anyway?",
-                default=False,
-        ):
-            raise click.Abort()
+
+    if not result.stdout.strip():
+        return  # Working directory is clean
+
+    # Initialize counters
+    untracked = []
+    unstaged = []
+    staged = []
+
+    # Parse the porcelain v2 output
+    for line in result.stdout.splitlines():
+        if line.startswith('?'):  # Untracked files
+            untracked.append(line[2:].strip())
+        elif line.startswith('1') or line.startswith('2'):  # Changed or renamed files
+            entry = line.split()
+            status = entry[1]  # Status is the second field
+            path = entry[-1]  # Path is the last field
+
+            # Check staged and unstaged changes
+            staged_status = status[0]
+            unstaged_status = status[1]
+
+            if staged_status != '.':
+                staged.append(path)
+            if unstaged_status != '.':
+                unstaged.append(path)
+
+    # Build the status message
+    status_msg = []
+    if untracked:
+        status_msg.append(f"Untracked files ({len(untracked)}):")
+        for file in untracked:
+            status_msg.append(f"  • {file}")
+
+    if unstaged:
+        if status_msg:
+            status_msg.append("")
+        status_msg.append(f"Unstaged changes ({len(unstaged)}):")
+        for file in unstaged:
+            status_msg.append(f"  • {file}")
+
+    if staged:
+        if status_msg:
+            status_msg.append("")
+        status_msg.append(f"Staged changes ({len(staged)}):")
+        for file in staged:
+            status_msg.append(f"  • {file}")
+
+    # Print the status message
+    click.echo("\nWorking directory has uncommitted changes:")
+    click.echo("\n".join(status_msg))
+
+    # Ask for confirmation
+    if not click.confirm(
+            "\nDo you want to continue anyway?",
+            default=False,
+    ):
+        raise click.Abort()
 
 
 def get_default_branch() -> str:
@@ -101,7 +136,55 @@ def get_default_branch() -> str:
         data = json.loads(result.stdout)
         return data["defaultBranchRef"]["name"]
     except (subprocess.CalledProcessError, KeyError, json.JSONDecodeError):
-        return "develop"  # Fallback to develop
+        # ToDo this may not be safe
+        return "main"  # Fallback to main if default branch not found
+
+
+def get_default_target_branch(current_branch: str) -> str:
+    """
+    Determine the default target branch based on the current branch name.
+    For dev/*, bugfix/*, and qa/* branches, use the same suffix for the target branch.
+    For hotfix/*, always target main.
+
+    Args:
+        current_branch (str): Current branch name (e.g. 'dev/new-feat-1' or 'qa/new-feat')
+    Returns:
+        str: Default target branch name (e.g. 'qa/new-feat' or 'rc/new-feat')
+    Raises:
+        click.ClickException: If the branch name pattern is invalid
+    """
+    # Extract branch type and suffix from current branch
+    match = re.match(r"(dev|develop|bugfix|hotfix|qa-ready|qa|rc-ready|rc)/(.*)", current_branch)
+    if not match:
+        return ""  # No default if pattern doesn't match
+
+    branch_type = match.group(1)
+    full_suffix = match.group(2)
+
+    # Strip issue number from suffix if present
+    suffix_match = re.match(r"(.*?)-?\d*$", full_suffix)
+    if not suffix_match:
+        return ""  # Invalid suffix pattern
+
+    suffix = suffix_match.group(1)
+
+    # Handle legacy branch names
+    if branch_type == "develop":
+        branch_type = "dev"
+    elif branch_type == "qa-ready":
+        branch_type = "qa"
+    elif branch_type == "rc-ready":
+        branch_type = "rc"
+
+    # Define target branch type based on source branch type
+    if branch_type == "hotfix":
+        return "main"
+    elif branch_type in ["dev", "bugfix"]:
+        return f"qa/{suffix}"
+    elif branch_type == "qa":
+        return f"rc/{suffix}"
+
+    return ""
 
 
 def get_repo_owner() -> str:
@@ -133,6 +216,44 @@ def get_repo_name() -> str:
         return name
     except (subprocess.CalledProcessError, IndexError):
         raise click.ClickException("Could not determine repository name")
+
+
+def get_current_repo_info():
+    """Get the current repository name and organization from git remote URL.
+
+    Returns:
+        tuple: (org_name, repo_name) or (None, None) if not in a git repo
+    """
+    try:
+        # Get the remote URL
+        result = subprocess.run(
+            ['git', 'config', '--get', 'remote.origin.url'],
+            capture_output=True,
+            text=True,
+            check=True
+        )
+        remote_url = result.stdout.strip()
+
+        # Parse GitHub URL to get org and repo
+        # Handles both HTTPS and SSH URLs:
+        # https://github.com/org/repo.git
+        # git@github.com:org/repo.git
+        if 'github.com' not in remote_url:
+            return None, None
+
+        if remote_url.startswith('git@'):
+            path = remote_url.split('github.com:')[1]
+        else:
+            path = remote_url.split('github.com/')[1]
+
+        # Remove .git suffix if present and split into org/repo
+        path = path.replace('.git', '')
+        org, repo = path.split('/')
+        return org, repo
+    except subprocess.CalledProcessError:
+        return None, None
+    except Exception:
+        return None, None
 
 
 def get_project_id() -> Optional[str]:
@@ -191,15 +312,243 @@ def setup_submodules() -> bool:
         return False
 
 
+def create_github_branch_rules(repo, org, dry_run):
+    """Create branch protection rules for a repository"""
+
+    try:
+        # Verify GitHub CLI authentication
+        verify_gh_cli()
+
+        # Check if repository exists and is accessible
+        click.echo("🔍 Checking repository access...")
+        result = subprocess.run(
+            ["gh", "repo", "view", f"{org}/{repo}"],
+            capture_output=True,
+            text=True
+        )
+        if result.returncode != 0:
+            raise click.ClickException(f"Repository '{org}/{repo}' not found or not accessible")
+
+        # Get existing branch protection rules
+        click.echo("🔍 Checking existing branch protection rules...")
+        result = subprocess.run(
+            ["gh", "api", f"/repos/{org}/{repo}/branches/main/protection"],
+            capture_output=True,
+            text=True
+        )
+        has_existing_rules = result.returncode == 0
+
+        if has_existing_rules and not dry_run:
+            if not click.confirm("Branch protection rules already exist. Do you want to proceed and overwrite them?"):
+                raise click.Abort()
+
+        if dry_run:
+            click.echo("\nDRY RUN - Would create the following branch protection rules:")
+            click.echo("\nMain branch protection:")
+            click.echo("  - No direct pushes")
+            click.echo("  - Requires PR from rc/vX.Y.Z or hotfix/* branches")
+            click.echo("  - Required reviewers: IES Ontology Managers")
+
+            click.echo("\nRelease Candidate (rc/v*) branch protection:")
+            click.echo("  - No direct pushes")
+            click.echo("  - Requires PR from qa/* branches")
+            click.echo("  - Required reviewers: IES TGG")
+
+            click.echo("\nQA (qa/*) branch protection:")
+            click.echo("  - No direct pushes")
+            click.echo("  - Requires PR from dev/* or bugfix/* branches")
+            click.echo("  - Required reviewers: IES Ontology QA")
+
+            click.echo("\nHotfix (hotfix/*) branch protection:")
+            click.echo("  - Direct pushes allowed by IES Ontology Developers")
+            click.echo("  - Can only target main branch")
+            return
+
+        # Setup branch protection rules using GitHub API
+        click.echo("\n🔧 Setting up branch protection rules...")
+
+        # Main branch protection
+        click.echo("📝 Configuring main branch protection...")
+        main_protection = {
+            "name": "Main Branch Protection",
+            "target": "branch",
+            "enforcement": "active",
+            "conditions": {
+                "ref_name": {
+                    "include": ["refs/heads/main"],
+                    "exclude": []
+                },
+                "repository_name": {
+                    "exclude": ["ies-building"]
+                }
+            },
+            "rules": [
+                {
+                    "type": "required_pull_request_reviews",
+                    "parameters": {
+                        "dismiss_stale_reviews": True,
+                        "require_code_owner_reviews": False,
+                        "required_approving_review_count": 1
+                    }
+                }
+            ],
+            "bypass_actors": []
+        }
+
+        subprocess.run([
+            "gh", "api",
+            "/orgs/IES-Org/rulesets",
+            "--method", "POST",
+            "--input", "-",
+            "--header", "Accept: application/vnd.github+json",
+            "--header", "X-GitHub-Api-Version: 2022-11-28"
+        ], input=json.dumps(main_protection), text=True, check=True)
+
+        # RC branch pattern protection
+        click.echo("📝 Configuring RC branch pattern protection...")
+        rc_protection = {
+            "name": "RC Branch Protection",
+            "target": "branch",
+            "enforcement": "active",
+            "conditions": {
+                "ref_name": {
+                    "include": ["refs/heads/rc/v*"],
+                    "exclude": []
+                },
+                "repository_name": {
+                    "exclude": ["ies-building"]
+                }
+            },
+            "rules": [
+                {
+                    "type": "required_pull_request_reviews",
+                    "parameters": {
+                        "dismiss_stale_reviews": True,
+                        "require_code_owner_reviews": False,
+                        "required_approving_review_count": 1
+                    }
+                }
+            ],
+            "bypass_actors": []
+        }
+
+        subprocess.run([
+            "gh", "api",
+            "/orgs/IES-Org/rulesets",
+            "--method", "POST",
+            "--input", "-",
+            "--header", "Accept: application/vnd.github+json",
+            "--header", "X-GitHub-Api-Version: 2022-11-28"
+        ], input=json.dumps(rc_protection), text=True, check=True)
+
+        # QA branch pattern protection
+        click.echo("📝 Configuring QA branch pattern protection...")
+        qa_protection = {
+            "name": "QA Branch Protection",
+            "target": "branch",
+            "enforcement": "active",
+            "conditions": {
+                "ref_name": {
+                    "include": ["refs/heads/qa/*"],
+                    "exclude": []
+                },
+                "repository_name": {
+                    "exclude": ["ies-building"]
+                }
+            },
+            "rules": [
+                {
+                    "type": "required_pull_request_reviews",
+                    "parameters": {
+                        "dismiss_stale_reviews": True,
+                        "require_code_owner_reviews": False,
+                        "required_approving_review_count": 1
+                    }
+                }
+            ],
+            "bypass_actors": []
+        }
+
+        subprocess.run([
+            "gh", "api",
+            "/orgs/IES-Org/rulesets",
+            "--method", "POST",
+            "--input", "-",
+            "--header", "Accept: application/vnd.github+json",
+            "--header", "X-GitHub-Api-Version: 2022-11-28"
+        ], input=json.dumps(qa_protection), text=True, check=True)
+
+        # Hotfix branch pattern protection
+        click.echo("📝 Configuring Hotfix branch pattern protection...")
+        hotfix_protection = {
+            "name": "Hotfix Branch Protection",
+            "target": "branch",
+            "enforcement": "active",
+            "conditions": {
+                "ref_name": {
+                    "include": ["refs/heads/hotfix/*"],
+                    "exclude": []
+                },
+                "repository_name": {
+                    "exclude": ["ies-building"]
+                }
+            },
+            "rules": [
+                {
+                    "type": "required_pull_request_reviews",
+                    "parameters": {
+                        "dismiss_stale_reviews": True,
+                        "require_code_owner_reviews": False,
+                        "required_approving_review_count": 1
+                    }
+                }
+            ],
+            "bypass_actors": [
+                {
+                    "actor_id": "IES Ontology Developers",
+                    "actor_type": "Team",
+                    "bypass_mode": "always"
+                }
+            ]
+        }
+
+        subprocess.run([
+            "gh", "api",
+            "/orgs/IES-Org/rulesets",
+            "--method", "POST",
+            "--input", "-",
+            "--header", "Accept: application/vnd.github+json",
+            "--header", "X-GitHub-Api-Version: 2022-11-28"
+        ], input=json.dumps(hotfix_protection), text=True, check=True)
+
+    except subprocess.CalledProcessError as e:
+        error_msg = e.stderr.decode() if e.stderr else str(e)
+        raise click.ClickException(f"Failed to create branch protection rules: {error_msg}")
+    except click.Abort:
+        click.echo("Operation cancelled")
+        sys.exit(1)
+    except Exception as e:
+        raise click.ClickException(f"Unexpected error: {str(e)}")
+
+
 def setup_required_branches(title: str) -> Tuple[str, str]:
-    """Create and push qa-ready/* and rc-ready/* branches if they don't exist"""
+    """
+    Create and push qa/* and rc/* branches if they don't exist
+
+    Args:
+        title (str): Title of the issue
+    Returns:
+        Tuple[str, str]: Names of the created branches (qa, rc)
+    Raise:
+        click.ClickException: If branch setup fails
+    """
     try:
         # Get default branch (usually main)
         default_branch = get_default_branch()
 
         # Get list of existing branches
         result = subprocess.run(
-            ["git", "branch", "-a"],  # Include remote branches
+            ["git", "branch", "-a"],
             capture_output=True,
             text=True,
             check=True,
@@ -207,61 +556,103 @@ def setup_required_branches(title: str) -> Tuple[str, str]:
         existing_branches = result.stdout.strip().split('\n')
         existing_branches = [b.strip('* ').strip() for b in existing_branches]
 
-        # Create branch names from title
-        safe_title = re.sub(r"[^a-zA-Z0-9]", "-", title.lower())
-        qa_ready_branch = f"qa-ready/{safe_title}"
-        rc_ready_branch = f"rc-ready/{safe_title}"
-
-        # Setup qa-ready branch
-        if not any(b.endswith(qa_ready_branch) for b in existing_branches):
-            click.echo(f"🌱 Creating {qa_ready_branch} branch...")
-            subprocess.run(
-                ["git", "checkout", f"origin/{default_branch}"],
-                check=True,
-                capture_output=True,
-            )
-            subprocess.run(
-                ["git", "checkout", "-b", qa_ready_branch],
-                check=True,
-                capture_output=True,
-            )
-            click.echo(f"⬆️  Pushing {qa_ready_branch} branch to remote...")
-            subprocess.run(
-                ["git", "push", "-u", "origin", qa_ready_branch],
-                check=True,
-                capture_output=True,
-            )
+        # Extract issue number if present in title
+        title_parts = re.match(r"(.*?)-?\d*$", title)
+        if title_parts:
+            clean_title = title_parts.group(1)
         else:
-            click.echo(f"ℹ️  Branch {qa_ready_branch} already exists")
+            clean_title = title
 
-        # Setup rc-ready branch
-        if not any(b.endswith(rc_ready_branch) for b in existing_branches):
-            click.echo(f"🌱 Creating {rc_ready_branch} branch...")
-            subprocess.run(
-                ["git", "checkout", f"origin/{default_branch}"],
-                check=True,
-                capture_output=True,
-            )
-            subprocess.run(
-                ["git", "checkout", "-b", rc_ready_branch],
-                check=True,
-                capture_output=True,
-            )
-            click.echo(f"⬆️  Pushing {rc_ready_branch} branch to remote...")
-            subprocess.run(
-                ["git", "push", "-u", "origin", rc_ready_branch],
-                check=True,
-                capture_output=True,
-            )
-        else:
-            click.echo(f"ℹ️  Branch {rc_ready_branch} already exists")
+        # Create qa branch name from clean title
+        safe_title = re.sub(r"[^a-zA-Z0-9]", "-", clean_title.lower())
+        qa_branch = f"qa/{safe_title}"
 
-        click.echo("✨ Branches setup completed")
-        return qa_ready_branch, rc_ready_branch
+        def create_branch_if_missing(branch_name: str, existing_branches: list[str], base_branch: str) -> None:
+            if not any(b.endswith(branch_name) for b in existing_branches):
+                click.echo(f"🌱 Creating {branch_name} branch...")
+                subprocess.run(
+                    ["git", "checkout", f"origin/{base_branch}"],
+                    check=True,
+                    capture_output=True,
+                )
+                subprocess.run(
+                    ["git", "checkout", "-b", branch_name],
+                    check=True,
+                    capture_output=True,
+                )
+                click.echo(f"⬆️  Pushing {branch_name} branch to remote...")
+                subprocess.run(
+                    ["git", "push", "-u", "origin", branch_name],
+                    check=True,
+                    capture_output=True,
+                )
+            else:
+                click.echo(f"ℹ️  Branch {branch_name} already exists")
+
+        # Setup qa branch only
+        create_branch_if_missing(qa_branch, existing_branches, default_branch)
+        click.echo("✨ Branch setup completed")
+        return qa_branch
 
     except subprocess.CalledProcessError as e:
         click.echo(f"❌ Failed to setup branches: {e.stderr}", err=True)
-        return False
+        raise click.ClickException("Failed to setup required branches")
+
+
+def setup_rc_branch(version: str) -> str:
+    """
+    Create and push rc/vX.Y.Z branch if it doesn't exist.
+    Args:
+        version (str): Semantic version number (e.g. v1.2.3)
+    Returns:
+        str: Name of the created rc branch
+    """
+    try:
+        # Validate semantic version format
+        if not re.match(r"^v\d+\.\d+\.\d+$", version):
+            raise click.ClickException(
+                "Version must follow semantic versioning format (vX.Y.Z)"
+            )
+
+        rc_branch = f"rc/{version}"
+
+        # Check if branch exists
+        result = subprocess.run(
+            ["git", "branch", "-a"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        existing_branches = result.stdout.strip().split('\n')
+        existing_branches = [b.strip('* ').strip() for b in existing_branches]
+
+        if not any(b.endswith(rc_branch) for b in existing_branches):
+            click.echo(f"🌱 Creating {rc_branch} branch...")
+            # Create from main
+            subprocess.run(
+                ["git", "checkout", "origin/main"],
+                check=True,
+                capture_output=True,
+            )
+            subprocess.run(
+                ["git", "checkout", "-b", rc_branch],
+                check=True,
+                capture_output=True,
+            )
+            click.echo(f"⬆️  Pushing {rc_branch} branch to remote...")
+            subprocess.run(
+                ["git", "push", "-u", "origin", rc_branch],
+                check=True,
+                capture_output=True,
+            )
+        else:
+            click.echo(f"ℹ️  Branch {rc_branch} already exists")
+
+        return rc_branch
+
+    except subprocess.CalledProcessError as e:
+        click.echo(f"❌ Failed to setup RC branch: {e.stderr}", err=True)
+        raise click.ClickException("Failed to setup RC branch")
 
 
 def setup_implementation_branch(issue_number: str, title: str, issue_type: IssueType, qa_ready_branch: str) -> str:
@@ -390,12 +781,11 @@ def validate_branch_safe_title(title: str) -> bool:
     Validate that a title will result in a valid git branch name.
     Raises ClickException if invalid.
     """
-    # Convert title to branch-name format
     safe_title = re.sub(r"[^a-zA-Z0-9]", "-", title.lower())
 
-    # Test if it would make a valid branch name when combined with type prefix
-    test_branch = f"develop/{safe_title}-123"  # Using dummy issue number
-    pattern = r"^(?!.*\.\.)(develop|bugfix)/(?![-./])[-a-zA-Z0-9]+(?:[-a-zA-Z0-9]+)*-(\d+)(?<!\.lock)$"
+    # Updated pattern to use new "dev" prefix
+    test_branch = f"dev/{safe_title}-123"  # Using dummy issue number
+    pattern = r"^(?!.*\.\.)(dev|bugfix)/(?![-./])[-a-zA-Z0-9]+(?:[-a-zA-Z0-9]+)*-(\d+)(?<!\.lock)$"
 
     if not re.match(pattern, test_branch):
         raise click.ClickException(
@@ -409,6 +799,55 @@ def validate_branch_safe_title(title: str) -> bool:
     return True
 
 
+def validate_pr_target(source_branch: str, target_branch: str) -> bool:
+    """
+    Validate if the PR can target the specified branch based on branch naming rules.
+
+    Args:
+        source_branch (str): Source branch name
+        target_branch (str): Target branch name
+    Returns:
+        bool: True if the PR can target the branch
+    Raises:
+        click.ClickException: If the PR cannot target the branch
+    """
+    # Extract branch types from names
+    source_type = re.match(r"^(dev|bugfix|hotfix|qa-ready|qa|rc-ready|rc)/", source_branch)
+    target_type = re.match(r"^(qa-ready|qa|rc-ready|rc)/([^/]+)$|^main$", target_branch)
+
+    if not source_type or not target_type:
+        raise click.ClickException("Invalid branch naming pattern")
+
+    source_prefix = source_type.group(1)
+    target_prefix = target_type.group(1) if target_branch != "main" else "main"
+
+    # Handle legacy branch names
+    if source_prefix == "qa-ready":
+        source_prefix = "qa"
+    elif source_prefix == "rc-ready":
+        source_prefix = "rc"
+
+    # Define valid transitions
+    valid_transitions = {
+        "dev": ["qa"],
+        "bugfix": ["qa"],
+        "qa": ["rc"],
+        "hotfix": ["main"]
+    }
+
+    # Check if transition is valid
+    if source_prefix not in valid_transitions or target_prefix not in valid_transitions.get(source_prefix, []):
+        raise click.ClickException(
+            f"Invalid branch transition: {source_prefix} -> {target_prefix}\n"
+            f"Valid transitions are:\n"
+            f"- dev/* or bugfix/* -> qa/*\n"
+            f"- qa/* -> rc/*\n"
+            f"- hotfix/* -> main"
+        )
+
+    return True
+
+
 def create_github_issue(
         title: str, body: str, labels: List[str], issue_type: IssueType
 ) -> IssueMetadata:
@@ -419,6 +858,7 @@ def create_github_issue(
         title (str): Issue title
         body (str): Issue body
         labels (List[str]): List of labels to add to the issue
+        issue_type (IssueType): Type of issue being created
 
     Returns:
         IssueMetadata: Metadata for the created issue
@@ -427,25 +867,25 @@ def create_github_issue(
     validate_branch_safe_title(title)
 
     try:
-        # Create the issue with appropriate prefix
-        if issue_type == IssueType.DEVELOP:
-            type_prefix = "[Development]"
-        elif issue_type == IssueType.BUGFIX:
-            type_prefix = "[Bugfix]"
-        else:
-            type_prefix = "[Hotfix]"
+        # Construct the gh issue create command
+        cmd = [
+            "gh",
+            "issue",
+            "create",
+            "--title",
+            f"{title}",  # Removed the [Development]/[Bugfix]/[Hotfix] prefix
+            "--body",
+            body
+        ]
 
+        # Add labels
+        for label in labels:
+            cmd.extend(["-l", label])
+
+        # Execute the command with output capture
+        click.echo("Creating issue...")
         result = subprocess.run(
-            [
-                "gh",
-                "issue",
-                "create",
-                "--title",
-                f"{type_prefix} {title}",
-                "--body",
-                body,
-                *sum([["-l", label] for label in labels], []),  # Flatten label args
-            ],
+            cmd,
             capture_output=True,
             text=True,
             check=True,
@@ -453,7 +893,7 @@ def create_github_issue(
 
         # Extract issue number from the URL in the output
         issue_url = result.stdout.strip()
-        issue_number = issue_url.split("/")[-1]
+        issue_number = issue_url.split('/')[-1]
 
         # Get the Project ID and add to project board
         project_id = get_project_id()
@@ -498,7 +938,7 @@ def create_github_issue(
         else:
             click.echo("⚠️  Warning: PROJECT_ID not found. Issue won't be added to project board.")
 
-    # Generate branch name (this will be done in setup_implementation_branch)
+        # Generate branch name
         safe_title = re.sub(r"[^a-zA-Z0-9]", "-", title.lower())
         branch_name = f"{issue_type.value}/{safe_title}-{issue_number}"
 
@@ -510,12 +950,22 @@ def create_github_issue(
         )
 
     except subprocess.CalledProcessError as e:
-        click.echo(f"Error creating issue: {e.stderr}", err=True)
+        click.echo("Error creating issue. GitHub CLI output:", err=True)
+        if e.stdout:
+            click.echo(f"stdout: {e.stdout}", err=True)
+        if e.stderr:
+            click.echo(f"stderr: {e.stderr}", err=True)
+
         if "could not create issue" in str(e.stderr):
             click.echo(
                 "Please check that you're authenticated with 'gh auth status'"
             )
-        raise
+        # Add more specific error handling
+        elif "Validation Failed" in str(e.stderr):
+            click.echo("GitHub validation failed. Check if all required labels exist.")
+        elif "Not Found" in str(e.stderr):
+            click.echo("Repository not found or you don't have access.")
+        raise click.ClickException(f"Failed to create issue: {e.stderr}")
 
 
 def check_branch_status() -> Tuple[bool, bool, bool]:
@@ -666,6 +1116,31 @@ def setup_repo():
 
 
 @cli.command()
+@click.option('--repo', help='Repository name (defaults to current repo)')
+@click.option('--org', help='GitHub organization name (defaults to current repo org)')
+@click.option('--dry-run', is_flag=True, help='Print actions without executing them')
+def create_branch_rules(repo, org, dry_run):
+    """Create branch protection rules for a repository"""
+    # Get defaults from current git repo if not specified
+    default_org, default_repo = get_current_repo_info()
+
+    if not org and not default_org:
+        raise click.ClickException("No organization specified and not in a GitHub repository")
+    if not repo and not default_repo:
+        raise click.ClickException("No repository specified and not in a GitHub repository")
+
+    org = org or default_org
+    repo = repo or default_repo
+
+    try:
+        click.echo(f"Creating branch protection rules for {org}/{repo}")
+        create_github_branch_rules(repo, org, dry_run)
+
+    except click.ClickException as e:
+        click.echo(f"Error: {str(e)}", err=True)
+        sys.exit(1)
+
+@cli.command()
 @click.option(
     "--issue_type",
     "-t",
@@ -679,11 +1154,10 @@ def setup_repo():
     help="Title of the issue"
 )
 @click.option(
-    "--review",
-    "-r",
-    prompt="Review branch suffix (not required for hotfixes)",
+    "--qa_branch",
+    prompt="QA branch name (leave empty to use issue title)",
     default="",
-    help="Suffix for qa-ready and rc-ready branches. Uses issue title if not provided.",
+    help="Name for the qa/* branch (without qa/ prefix)",
 )
 @click.option(
     "--description",
@@ -714,38 +1188,38 @@ def setup_repo():
 def create_issue(
         issue_type: str,
         title: str,
-        review: str,
+        qa_branch: str,
         description: str,
         acceptance: str,
         priority: str,
         size: str,
 ):
     """Create a new issue and set up implementation branch"""
-    # Convert to enum first
     issue_type_enum = IssueType(issue_type)
-
-    # Warn if review provided for hotfix
-    if issue_type_enum == IssueType.HOTFIX and review:
-        click.echo("Note: --review option is ignored for hotfix issues", err=True)
-        review = ""  # Clear it
-
     verify_gh_cli()
     verify_git_clean()
 
-    issue_type = IssueType(issue_type)
-
-    # Use review suffix if provided, otherwise use title
-    branch_suffix = review if review else title
-
     # Create implementation section based on issue type
-    if issue_type == IssueType.HOTFIX:
+    if issue_type_enum == IssueType.HOTFIX:
         implementation_text = """## Implementation
 🔄 Implementation branch will be created and linked to the issue.
 🔄 PRs should target `main` branch."""
     else:
+        # Determine qa branch name
+        if qa_branch:
+            # Clean up provided qa branch name
+            qa_branch_name = re.sub(r"[^a-zA-Z0-9-]", "-", qa_branch.lower())
+        else:
+            # Extract feature name from title for qa branch
+            safe_title = re.sub(r"[^a-zA-Z0-9]", "-", title.lower())
+            feature_match = re.match(r"([^-]+)", safe_title)
+            if not feature_match:
+                raise click.ClickException("Could not extract feature name from title")
+            qa_branch_name = feature_match.group(1)
+
         implementation_text = f"""## Implementation
 🔄 Implementation branch will be created and linked to the issue.
-🔄 PRs should target `qa-ready/{branch_suffix}` branch."""
+🔄 PRs should target `qa/{qa_branch_name}` branch."""
 
     body = f"""## Description
 {description}
@@ -754,7 +1228,7 @@ def create_issue(
 {acceptance}
 
 ## Type
-{'Development' if issue_type == IssueType.DEVELOP else 'Bugfix' if issue_type == IssueType.BUGFIX else 'Hotfix'}
+{'Development' if issue_type_enum == IssueType.DEV else 'Bugfix' if issue_type_enum == IssueType.BUGFIX else 'Hotfix'}
 
 ## Priority
 {priority}
@@ -770,35 +1244,34 @@ def create_issue(
             title=title,
             body=body,
             labels=[
-                "enhancement" if issue_type == IssueType.DEVELOP else "bug" if issue_type == IssueType.BUGFIX else "hotfix",
+                "enhancement" if issue_type_enum == IssueType.DEV else "bug" if issue_type_enum == IssueType.BUGFIX else "hotfix",
                 f"priority:{priority}",
                 f"size:{size}",
             ],
-            issue_type=issue_type,
+            issue_type=issue_type_enum,
         )
         click.echo(
-            f"✨ {issue_type.value.title()} issue '{title}' created as issue #{metadata.number}"
+            f"✨ {issue_type_enum.value.title()} issue '{title}' created as issue #{metadata.number}"
         )
 
-        # For hotfixes, we don't create qa/rc branches, just the implementation branch
-        if issue_type == IssueType.HOTFIX:
+        if issue_type_enum == IssueType.HOTFIX:
             # Create and switch to hotfix branch from main
             branch_name = setup_implementation_branch(
                 qa_ready_branch="main",  # Use main as base for hotfixes
                 issue_number=metadata.number,
                 title=title,
-                issue_type=issue_type,
+                issue_type=issue_type_enum,
             )
         else:
-            # Set up required branches with provided suffix or title
-            qa_ready_branch, rc_ready_branch = setup_required_branches(branch_suffix)
+            # Use qa_branch_name instead of extracting from title again
+            qa_branch = setup_required_branches(qa_branch_name if qa_branch else title)
 
-            # Create and switch to the implementation branch from the qa-ready branch
+            # Create and switch to the implementation branch from the qa branch
             branch_name = setup_implementation_branch(
-                qa_ready_branch=qa_ready_branch,
+                qa_ready_branch=qa_branch,
                 issue_number=metadata.number,
                 title=title,
-                issue_type=issue_type,
+                issue_type=issue_type_enum,
             )
 
         click.echo(f"🌿 Created and switched to branch '{branch_name}'")
@@ -809,108 +1282,209 @@ def create_issue(
 
 @cli.command()
 @click.option(
-    "--base-suffix",
+    "--pr_type",
+    "-t",
+    type=click.Choice([t.value for t in PRType], case_sensitive=False),
+    prompt="PR type",
+    help="Type of PR to create (dev, qa, rc, or hotfix)",
+)
+@click.option(
+    "--base",
     "-b",
-    help="Suffix for qa-ready target branch (ignored for hotfix)",
-    default="",
-    prompt="Review suffix - leave blank for default (ignored for hotfix)"
+    help="Target branch (qa/*, rc/vX.Y.Z, or main)",
+)
+@click.option(
+    "--head",
+    "-h",
+    help="Source branch (e.g., dev/feat-x-1). Defaults to current branch",
 )
 @click.option("--draft/--no-draft", default=False, help="Create as draft PR")
-def create_pr(base_suffix: str = "", draft: bool = False):
-    """Create a pull request for the current branch"""
+def create_pr(pr_type: str, base: str, head: str, draft: bool = False):
+    """Create a pull request for the specified head branch"""
     verify_gh_cli()
 
     try:
-        # Get current branch name
-        current_branch = subprocess.check_output(
-            ["git", "rev-parse", "--abbrev-ref", "HEAD"], text=True
-        ).strip()
+        # Get head branch - either specified or current branch
+        if head:
+            source_branch = head
+            # Verify the branch exists
+            try:
+                subprocess.run(
+                    ["git", "rev-parse", "--verify", f"origin/{head}"],
+                    check=True,
+                    capture_output=True,
+                )
+            except subprocess.CalledProcessError:
+                raise click.ClickException(f"Head branch '{head}' does not exist")
+        else:
+            source_branch = subprocess.check_output(
+                ["git", "rev-parse", "--abbrev-ref", "HEAD"], text=True
+            ).strip()
 
-        # Extract branch type and title from branch name
-        match = re.match(r"(develop|bugfix|hotfix)/(.*)-(\d+)", current_branch)
+        # Extract branch type and issue number from head branch
+        match = re.match(r"(dev|develop|bugfix|hotfix|qa|rc)/(?:v(\d+\.\d+\.\d+)|([^/]+?)(?:-(\d+))?$)", source_branch)
         if not match:
             raise click.ClickException(
-                "Current branch doesn't follow the naming convention (develop/title-number, bugfix/title-number, or hotfix/title-number)"
+                f"Head branch '{source_branch}' doesn't follow the naming convention"
             )
 
         branch_type = match.group(1)
         title = match.group(2)
-        issue_number = match.group(3)
+        issue_number = match.group(3)  # May be None
 
-        # Determine target branch
-        if branch_type in ['develop', 'bugfix']:
-            # Use provided suffix or extract from current branch
-            suffix = base_suffix if base_suffix else title
-            target_branch = f"qa-ready/{suffix}"
+        # Handle legacy branch names
+        if branch_type == "develop":
+            branch_type = "dev"
 
-            # Check if target branch exists
-            check_branch = subprocess.run(
-                ["git", "rev-parse", "--verify", f"origin/{target_branch}"],
-                capture_output=True,
-                text=True,
-            )
-            if check_branch.returncode != 0:
+        # Validate PR type matches branch type
+        pr_type_enum = PRType(pr_type)
+        if pr_type_enum == PRType.DEV and branch_type not in ["dev", "bugfix"]:
+            raise click.ClickException("Dev PRs must come from dev/* or bugfix/* branches")
+        elif pr_type_enum == PRType.QA and branch_type != "qa":
+            raise click.ClickException("QA PRs must come from qa/* branches")
+        elif pr_type_enum == PRType.RC and not branch_type.startswith("rc"):
+            raise click.ClickException("RC PRs must come from rc/* branches")
+        elif pr_type_enum == PRType.HOTFIX and branch_type != "hotfix":
+            raise click.ClickException("Hotfix PRs must come from hotfix/* branches")
+
+        # Determine target branch if not specified
+        if not base:
+            if pr_type_enum == PRType.DEV:
+                # Extract feature name from head branch
+                feature_match = re.search(r"(?:dev|bugfix)/([^-]+)", source_branch)
+                if not feature_match:
+                    raise click.ClickException("Could not extract feature name from branch")
+                base = f"qa/{feature_match.group(1)}"
+            elif pr_type_enum == PRType.QA:
                 raise click.ClickException(
-                    f"Target branch '{target_branch}' does not exist"
+                    "QA PRs require target RC branch (--base rc/vX.Y.Z)"
                 )
-        else:  # hotfix
-            if base_suffix:
-                click.echo("Note: --base-suffix is ignored for hotfix PRs", err=True)
+            elif pr_type_enum in [PRType.RC, PRType.HOTFIX]:
+                base = "main"
+            else:
+                raise click.ClickException("Invalid PR type")
 
-            # Get default branch for hotfix target
-            result = subprocess.run(
-                ["gh", "repo", "view", "--json", "defaultBranchRef"],
-                capture_output=True,
-                text=True,
-                check=True,
-            )
-            default_branch = json.loads(result.stdout)["defaultBranchRef"]["name"]
-            target_branch = default_branch
+        # Handle base branch verification and creation if needed
+        try:
+            if pr_type_enum == PRType.QA and base.startswith('rc/v'):
+                # For QA PRs targeting RC, create the RC branch if it doesn't exist
+                version = base.replace('rc/', '')
+                base = setup_rc_branch(version)
+            else:
+                # For other PR types, verify the base branch exists
+                subprocess.run(
+                    ["git", "rev-parse", "--verify", f"origin/{base}"],
+                    check=True,
+                    capture_output=True,
+                )
+        except subprocess.CalledProcessError:
+            raise click.ClickException(f"Base branch '{base}' does not exist and could not be created")
 
-        # Get issue details
-        issue_data = subprocess.run(
-            ["gh", "issue", "view", issue_number, "--json", "title,labels"],
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-        issue = json.loads(issue_data.stdout)
+        # Extract feature name from target branch for PR title
+        feature_match = re.match(r"qa/([^/]+)", base)
+        if feature_match:
+            feature_name = feature_match.group(1)
+            pr_title = f"[{pr_type.upper()}] {feature_name.replace('-', ' ').title()}"
+        else:
+            # Fallback to branch name for title
+            pr_title = f"[{pr_type.upper()}] {title.replace('-', ' ').title()}"
 
-        # Create PR with reference to issue
+        # Base PR command
         cmd = [
             "gh",
             "pr",
             "create",
+            "--head",
+            source_branch,
             "--base",
-            target_branch,
+            base,
             "--title",
-            issue["title"],
-            "--body",
-            f"Closes #{issue_number}",
+            pr_title,
         ]
 
-        # Add appropriate labels based on branch type and draft status
-        type_label = "enhancement" if branch_type == "develop" else "bug" if branch_type == "bugfix" else "hotfix"
-        cmd.extend(["-l", type_label])
+        # Add body with issue reference if available
+        if issue_number:
+            try:
+                # Get issue details
+                issue_data = subprocess.run(
+                    ["gh", "issue", "view", issue_number, "--json", "title"],
+                    capture_output=True,
+                    text=True,
+                    check=True,
+                )
+                issue = json.loads(issue_data.stdout)
+
+                # Add issue reference
+                if pr_type_enum == PRType.RC:
+                    body = f"Closes #{issue_number}\n\n{issue['title']}"
+                else:
+                    body = f"Related to #{issue_number}\n\n{issue['title']}"
+
+                cmd.extend(["--body", body])
+
+            except (subprocess.CalledProcessError, json.JSONDecodeError) as e:
+                click.echo(f"⚠️  Warning: Could not fetch issue #{issue_number}: {e}")
+                # Continue with basic body
+                cmd.extend(["--body", "PR created without issue reference"])
+        else:
+            cmd.extend(["--body", "PR created from branch without associated issue"])
+
+        # Add appropriate labels based on PR type and state
+        if pr_type_enum == PRType.DEV:
+            type_label = "enhancement" if branch_type == "dev" else "bug"
+        elif pr_type_enum == PRType.HOTFIX:
+            type_label = "hotfix"
+        elif pr_type_enum == PRType.RC:
+            type_label = "enhancement"  # Default to enhancement for RC PRs
+        else:  # QA PRs
+            # Don't add type label for QA PRs as they may include multiple types
+            type_label = None
+
+        if type_label:
+            cmd.extend(["-l", type_label])
 
         if draft:
-            # Add WIP label and create PR as draft
             cmd.extend(["-l", "wip"])
             cmd.append("--draft")
         else:
-            # Add ready-for-review label
             cmd.extend(["-l", "ready-for-review"])
 
+        # Create PR
+        click.echo(f"Creating PR from {source_branch} to {base}...")
         result = subprocess.run(cmd, capture_output=True, text=True, check=True)
         pr_url = result.stdout.strip()
-
-        # Extract PR number from URL
         pr_number = pr_url.split('/')[-1]
 
-        click.echo(f"🎉 Pull request created: {pr_url}")
+        # Link PR to issue
+        if issue_number:
+            try:
+                owner = get_repo_owner()
+                repo = get_repo_name()
+
+                # Link by creating a reference comment
+                comment_cmd = [
+                    "gh", "api",
+                    f"/repos/{owner}/{repo}/issues/{issue_number}/comments",
+                    "--method", "POST",
+                    "-f", f"body=Linked to #{pr_number}"
+                ]
+
+                result = subprocess.run(comment_cmd, capture_output=True, text=True)
+                if result.returncode == 0:
+                    click.echo(f"✨ Linked to issue #{issue_number}")
+                else:
+                    click.echo(f"⚠️  Warning: Failed to link issue #{issue_number}")
+                    click.echo(f"Error: {result.stderr}")
+
+            except (subprocess.CalledProcessError, json.JSONDecodeError) as e:
+                click.echo(f"⚠️  Warning: Failed to link issue #{issue_number}")
+                click.echo(f"Error: {str(e)}")
+                if hasattr(e, 'stderr'):
+                    click.echo(f"stderr: {e.stderr}")
+
+        click.echo(f"✨ Pull request created: {pr_url}")
 
     except subprocess.CalledProcessError as e:
-        # Display the actual error message from GitHub CLI
         error_msg = e.stderr if e.stderr else str(e)
         click.echo(f"Error creating PR: {error_msg}", err=True)
     except json.JSONDecodeError as e:
