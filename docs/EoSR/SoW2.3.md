@@ -13,6 +13,7 @@ We envisage three packets of work arranged in 'features':
     - Feature 1: Identify a (residential) unit
     - Feature 2: Record basic energy performance certificate (EPC) data
     - Feature 3: Record details supporting the EPC awarded
+    - Feature 4: Record details of heating systems and fuel types
 
 For each of these work proceeds in three sequential activities:
 
