@@ -1,234 +1,154 @@
 @prefix : <http://ies.data.gov.uk/data_validation/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-[] a :OutOfOntologyWarning ;
-    :predicate <http://ies.data.gov.uk/ontology/ies4#hasQuantity> ;
-    :reason "predicate warning" ;
-    :warningAf <http://example.com/CO2Tonnes2Point3>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b1>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b17> .
-
-[] a :DataValidationReport ;
-    :conforms true ;
-    :numberOfWarnings 7 .
+[] a :RangeError ;
+    :actualRange "http://www.w3.org/2000/01/rdf-schema#Resource" ;
+    :expectedRange "http://ies.data.gov.uk/ontology/ies4#Characteristic" ;
+    :object <http://nationaldigitaltwin.gov.uk/data#quantity_ab3698169b36922a> ;
+    :predicate <http://ies.data.gov.uk/ontology/ies4#hasCharacteristic> ;
+    :reason "no subClass or powertype" ;
+    :subject <http://nationaldigitaltwin.gov.uk/data#state_2eaca8586f375a5bdf4e1aada9900191ea678c4b11757d5b365942f9b2b74104> .
 
 [] a :OutOfOntologyWarning ;
     :predicate rdf:type ;
     :reason "predicate warning" ;
-    :warningAf <http://example.com/769214a3>,
-        <http://example.com/8179>,
-        <http://example.com/AR_604>,
-        <http://example.com/AllFloorSectionsAt53Insulated>,
-        <http://example.com/AllFloorSectionsAt53Suspended>,
-        <http://example.com/AllFloorSections_53Ex>,
-        <http://example.com/AllFloorsAt53Insulated>,
-        <http://example.com/AllFloorsAt53Suspended>,
-        <http://example.com/AllFloors_53Ex>,
-        <http://example.com/AllOpenFirePl_53>,
-        <http://example.com/AllRoofSectionsAt53LoftInsulated>,
-        <http://example.com/AllRoofSectionsAt53Pitched>,
-        <http://example.com/AllRoofSectionsAt53_200mm_Insulation>,
-        <http://example.com/AllRoofSections_53Ex>,
-        <http://example.com/AllRoofsAt53LoftInsulated>,
-        <http://example.com/AllRoofsAt53Pitched>,
-        <http://example.com/AllRoofsAt53_200mm_Insulation>,
-        <http://example.com/AllRoofs_53Ex>,
-        <http://example.com/AllWallSectionsAt53Insulated>,
-        <http://example.com/AllWallSectionsAt53TimberFrame>,
-        <http://example.com/AllWallSections_53Ex>,
-        <http://example.com/AllWallsAt53Insulated>,
-        <http://example.com/AllWallsAt53TimberFrame>,
-        <http://example.com/AllWalls_53Ex>,
-        <http://example.com/AllWindowsAt53DoubleGlazedAfter2002>,
-        <http://example.com/AllWindows_53Ex>,
-        <http://example.com/BST_194635b2>,
-        <http://example.com/BST_c7ab596d>,
-        <http://example.com/BST_eb4bf4f5>,
-        <http://example.com/B_002>,
-        <http://example.com/CO2Tonnes2Point3>,
-        <http://example.com/CTL_40d>,
-        <http://example.com/EPCAssertions_e5a>,
-        <http://example.com/EPC_2fca1963>,
-        <http://example.com/EPC_6dcca6c8>,
-        <http://example.com/EPC_Acme>,
-        <http://example.com/EPC_Acme_as_EnergyAssessor>,
-        <http://example.com/EV_049>,
-        <http://example.com/EV_0875>,
-        <http://example.com/EV_0d6a>,
-        <http://example.com/EV_1878>,
-        <http://example.com/EV_1a3>,
-        <http://example.com/EV_20f>,
-        <http://example.com/EV_41f8>,
-        <http://example.com/EV_4a4>,
-        <http://example.com/EV_4d3a20ce>,
-        <http://example.com/EV_59b4>,
-        <http://example.com/EV_5a3e3f54>,
-        <http://example.com/EV_689ac7e5>,
-        <http://example.com/EV_6a4f>,
-        <http://example.com/EV_7e26>,
-        <http://example.com/EV_9072>,
-        <http://example.com/EV_92a6>,
-        <http://example.com/EV_c5cd>,
-        <http://example.com/EV_d8e6>,
-        <http://example.com/EV_de72>,
-        <http://example.com/EV_f493>,
-        <http://example.com/EnglandWales>,
-        <http://example.com/EnvironmentalImpact73>,
-        <http://example.com/FE_e53>,
-        <http://example.com/GBP>,
-        <http://example.com/HS_3156>,
-        <http://example.com/HeatingCost_b11>,
-        <http://example.com/LOC_1e9467>,
-        <http://example.com/LOC_7d44>,
-        <http://example.com/LOC_a332>,
-        <http://example.com/LOC_e851>,
-        <http://example.com/LOC_f48d60dd>,
-        <http://example.com/LightingCost_1ee>,
-        <http://example.com/Loc_566a9b9c>,
-        <http://example.com/MyBathroomWindow>,
-        <http://example.com/NL3_d59>,
-        <http://example.com/NL_a2a>,
-        <http://example.com/NoOpenFireplaces_53>,
-        <http://example.com/PCODE_PO30_1AE>,
-        <http://example.com/PCODE_PO36_8JS>,
-        <http://example.com/PROTO_ST_5a5>,
-        <http://example.com/PROTO_da6be1e8>,
-        <http://example.com/P_b12ea97e>,
-        <http://example.com/R_6f92>,
-        <http://example.com/SAPRating74>,
-        <http://example.com/ST_255cc2f0>,
-        <http://example.com/ST_2ab7>,
-        <http://example.com/ST_2cfc>,
-        <http://example.com/ST_52c5>,
-        <http://example.com/ST_5807b526a>,
-        <http://example.com/ST_6a894473>,
-        <http://example.com/ST_8f5545ae>,
-        <http://example.com/ST_9f9e6b33>,
-        <http://example.com/ST_ac8c>,
-        <http://example.com/ST_c5a6f036>,
-        <http://example.com/ST_ee9d13da>,
-        <http://example.com/Space_53>,
-        <http://example.com/Supply_4cd>,
-        <http://example.com/Tonnes2Point3>,
-        <http://example.com/TypicalYear>,
-        <http://example.com/UPRN_10023713141>,
-        <http://example.com/Wall_51_53>,
-        <http://example.com/Wall_Section_LHS>,
-        <http://example.com/WaterHeatingCost_fd9>,
-        <http://example.com/_636>,
-        <http://example.com/_6c60c62a>,
-        <http://iso8601.iso.org/2003-01-01>,
-        <http://iso8601.iso.org/2006-12-31>,
-        <http://iso8601.iso.org/2015-02-03>,
-        <http://iso8601.iso.org/2025-02-02>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b1>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b10>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b11>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b12>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b13>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b14>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b15>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b16>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b17>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b18>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b19>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b2>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b20>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b21>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b22>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b23>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b24>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b25>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b26>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b27>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b28>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b29>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b3>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b30>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b31>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b32>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b33>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b34>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b35>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b36>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b37>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b38>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b39>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b4>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b40>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b41>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b5>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b6>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b7>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b8>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b9> .
+    :warningAf <http://geohash.org/gcp0tcw9hn2>,
+        <http://geohash.org/gcp0tcw9hn2_LAT>,
+        <http://geohash.org/gcp0tcw9hn2_LON>,
+        <http://iso.org/iso8601#2023-12-30>,
+        <http://nationaldigitaltwin.gov.uk/data#address_45815802467c4ab58ef346fb21c18238ae4cb05a69a93f68260001986f98383d>,
+        <http://nationaldigitaltwin.gov.uk/data#anotherdwellingbelowfloorat10024246737_fusion>,
+        <http://nationaldigitaltwin.gov.uk/data#asbuiltwallinsulationat10024246737_fusion>,
+        <http://nationaldigitaltwin.gov.uk/data#building_10024246737>,
+        <http://nationaldigitaltwin.gov.uk/data#cavitywallat10024246737_fusion>,
+        <http://nationaldigitaltwin.gov.uk/data#doubleglazedafter2002windowat10024246737_fusion>,
+        <http://nationaldigitaltwin.gov.uk/data#firstlineofaddress_b595a8734f2291e095de10048971793744b7d1fb8358831606dff4c51f1207fc>,
+        <http://nationaldigitaltwin.gov.uk/data#loftinsulationat10024246737_fusion>,
+        <http://nationaldigitaltwin.gov.uk/data#pitchedroofat10024246737_fusion>,
+        <http://nationaldigitaltwin.gov.uk/data#postcode_25d1648845b62af9a9378e993598f625d9545966a0e218a18c4f310a8729893f>,
+        <http://nationaldigitaltwin.gov.uk/data#quantity_24119300d15e3ea0>,
+        <http://nationaldigitaltwin.gov.uk/data#quantity_ab3698169b36922a>,
+        <http://nationaldigitaltwin.gov.uk/data#state_2eaca8586f375a5bdf4e1aada9900191ea678c4b11757d5b365942f9b2b74104>,
+        <http://nationaldigitaltwin.gov.uk/data#toid_osgb1000002315354342>,
+        <http://nationaldigitaltwin.gov.uk/data#uprn_10024246737>,
+        <http://nationaldigitaltwin.gov.uk/ontology#SemiDetached> .
 
 [] a :OutOfOntologyWarning ;
-    :predicate <http://qudt.org/schema/qudt/value> ;
+    :predicate <http://qudt.org/2.1/schema/qudt/value> ;
     :reason "predicate warning" ;
-    :warningAf <http://example.com/Tonnes2Point3>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b18>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b2> .
+    :warningAf <http://nationaldigitaltwin.gov.uk/data#quantity_24119300d15e3ea0>,
+        <http://nationaldigitaltwin.gov.uk/data#quantity_ab3698169b36922a> .
 
 [] a :OutOfOntologyWarning ;
-    :predicate <http://qudt.org/schema/qudt/unit> ;
+    :predicate rdfs:subClassOf ;
     :reason "predicate warning" ;
-    :warningAf <http://example.com/Tonnes2Point3>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b18>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b2> .
+    :warningAf <http://nationaldigitaltwin.gov.uk/data#AnotherDwellingBelowFloorAt10024246737>,
+        <http://nationaldigitaltwin.gov.uk/data#AsBuiltWallInsulationAt10024246737>,
+        <http://nationaldigitaltwin.gov.uk/data#CavityWallAt10024246737>,
+        <http://nationaldigitaltwin.gov.uk/data#DoubleGlazedAfter2002WindowAt10024246737>,
+        <http://nationaldigitaltwin.gov.uk/data#LoftInsulationAt10024246737>,
+        <http://nationaldigitaltwin.gov.uk/data#PitchedRoofAt10024246737>,
+        <http://nationaldigitaltwin.gov.uk/ontology#AnotherDwellingBelowFloor>,
+        <http://nationaldigitaltwin.gov.uk/ontology#CavityWall>,
+        <http://nationaldigitaltwin.gov.uk/ontology#DoubleGlazedAfter2002Window>,
+        <http://nationaldigitaltwin.gov.uk/ontology#PitchedRoof> .
+
+[] a :DataValidationReport ;
+    :conforms false ;
+    :numberOfErrors 9 ;
+    :numberOfWarnings 7 .
 
 [] a :OutOfOntologyWarning ;
-    :predicate skos:note ;
+    :predicate <http://qudt.org/2.1/schema/qudt/unit> ;
     :reason "predicate warning" ;
-    :warningAf <http://example.com/8179>,
-        <http://example.com/EPC_2fca1963> .
+    :warningAf <http://nationaldigitaltwin.gov.uk/data#quantity_24119300d15e3ea0>,
+        <http://nationaldigitaltwin.gov.uk/data#quantity_ab3698169b36922a> .
+
+[] a :DomainError ;
+    :actualDomain "http://www.w3.org/2000/01/rdf-schema#Resource" ;
+    :expectedDomain "http://ies.data.gov.uk/ontology/ies4#Representation" ;
+    :object <-1.1444659177437055> ;
+    :predicate <http://ies.data.gov.uk/ontology/ies4#representationValue> ;
+    :reason "no subClass or powertype" ;
+    :subject <http://geohash.org/gcp0tcw9hn2_LON> .
+
+[] a :RangeError ;
+    :actualRange "http://www.w3.org/2000/01/rdf-schema#Resource" ;
+    :expectedRange "http://ies.data.gov.uk/ontology/ies4#Location" ;
+    :object <http://geohash.org/gcp0tcw9hn2> ;
+    :predicate <http://ies.data.gov.uk/ontology/ies4#inLocation> ;
+    :reason "no subClass or powertype" ;
+    :subject <http://nationaldigitaltwin.gov.uk/data#building_10024246737> .
+
+[] a :RangeError ;
+    :actualRange "http://www.w3.org/2000/01/rdf-schema#Resource" ;
+    :expectedRange "http://ies.data.gov.uk/ontology/ies4#Location" ;
+    :object <http://nationaldigitaltwin.gov.uk/data#address_45815802467c4ab58ef346fb21c18238ae4cb05a69a93f68260001986f98383d> ;
+    :predicate <http://ies.data.gov.uk/ontology/ies4#inLocation> ;
+    :reason "no subClass or powertype" ;
+    :subject <http://nationaldigitaltwin.gov.uk/data#building_10024246737> .
+
+[] a :RangeError ;
+    :actualRange "http://www.w3.org/2000/01/rdf-schema#Resource" ;
+    :expectedRange "http://ies.data.gov.uk/ontology/ies4#Identifier" ;
+    :object <http://geohash.org/gcp0tcw9hn2_LON> ;
+    :predicate <http://ies.data.gov.uk/ontology/ies4#isIdentifiedBy> ;
+    :reason "no subClass or powertype" ;
+    :subject <http://geohash.org/gcp0tcw9hn2> .
 
 [] a :OutOfOntologyWarning ;
-    :predicate rdfs:label ;
+    :predicate <http://telicent.io/ontology/primaryName> ;
     :reason "predicate warning" ;
-    :warningAf <http://example.com/769214a3>,
-        <http://example.com/AR_604>,
-        <http://example.com/BST_194635b2>,
-        <http://example.com/EPCAssertions_e5a>,
-        <http://example.com/EPC_2fca1963>,
-        <http://example.com/EPC_6dcca6c8>,
-        <http://example.com/EPC_Acme>,
-        <http://example.com/EPC_Acme_as_EnergyAssessor>,
-        <http://example.com/EV_4d3a20ce>,
-        <http://example.com/EnglandWales>,
-        <http://example.com/FE_e53>,
-        <http://example.com/LOC_1e9467>,
-        <http://example.com/LOC_f48d60dd>,
-        <http://example.com/Loc_566a9b9c>,
-        <http://example.com/NL3_d59>,
-        <http://example.com/NL_a2a>,
-        <http://example.com/PCODE_PO30_1AE>,
-        <http://example.com/PCODE_PO36_8JS>,
-        <http://example.com/PROTO_ST_5a5>,
-        <http://example.com/PROTO_da6be1e8>,
-        <http://example.com/P_b12ea97e>,
-        <http://example.com/ST_255cc2f0>,
-        <http://example.com/ST_2cfc>,
-        <http://example.com/ST_52c5>,
-        <http://example.com/ST_6a894473>,
-        <http://example.com/ST_9f9e6b33>,
-        <http://example.com/ST_ac8c>,
-        <http://example.com/ST_ee9d13da>,
-        <http://example.com/Space_53>,
-        <http://example.com/UPRN_10023713141>,
-        <http://example.com/Wall_51_53>,
-        <http://example.com/Wall_Section_LHS>,
-        <http://example.com/_636>,
-        <http://example.com/_6c60c62a>,
-        <http://iso8601.iso.org/2015-02-03>,
-        <http://iso8601.iso.org/2025-02-02> .
+    :warningAf <http://nationaldigitaltwin.gov.uk/data#address_45815802467c4ab58ef346fb21c18238ae4cb05a69a93f68260001986f98383d>,
+        <http://nationaldigitaltwin.gov.uk/data#building_10024246737> .
+
+[] a :RangeError ;
+    :actualRange "http://www.w3.org/2000/01/rdf-schema#Resource" ;
+    :expectedRange "http://ies.data.gov.uk/ontology/ies4#Characteristic" ;
+    :object <http://nationaldigitaltwin.gov.uk/data#quantity_24119300d15e3ea0> ;
+    :predicate <http://ies.data.gov.uk/ontology/ies4#hasCharacteristic> ;
+    :reason "no subClass or powertype" ;
+    :subject <http://nationaldigitaltwin.gov.uk/data#loftinsulationat10024246737_fusion> .
 
 [] a :OutOfOntologyWarning ;
-    :predicate <http://qudt.org/schema/qudt/hasQuantityKind> ;
+    :predicate <http://nationaldigitaltwin.gov.uk/ontology#fusedInto> ;
     :reason "predicate warning" ;
-    :warningAf <naaac1dd2e2ee428fb3bc54a910617b60b18>,
-        <naaac1dd2e2ee428fb3bc54a910617b60b2> .
+    :warningAf <http://nationaldigitaltwin.gov.uk/data#AnotherDwellingBelowFloorAt10024246737>,
+        <http://nationaldigitaltwin.gov.uk/data#AsBuiltWallInsulationAt10024246737>,
+        <http://nationaldigitaltwin.gov.uk/data#CavityWallAt10024246737>,
+        <http://nationaldigitaltwin.gov.uk/data#DoubleGlazedAfter2002WindowAt10024246737>,
+        <http://nationaldigitaltwin.gov.uk/data#LoftInsulationAt10024246737>,
+        <http://nationaldigitaltwin.gov.uk/data#PitchedRoofAt10024246737> .
+
+[] a :RangeError ;
+    :actualRange "https://www.geoplace.co.uk/addresses-streets/location-data/the-uprn#UniquePropertyReferenceNumber" ;
+    :expectedRange "http://ies.data.gov.uk/ontology/ies4#Identifier" ;
+    :object <http://nationaldigitaltwin.gov.uk/data#uprn_10024246737> ;
+    :predicate <http://ies.data.gov.uk/ontology/ies4#isIdentifiedBy> ;
+    :reason "no subClass or powertype" ;
+    :subject <http://nationaldigitaltwin.gov.uk/data#building_10024246737> .
+
+[] a :DomainError ;
+    :actualDomain "http://gov.uk/government/organisations/department-for-levelling-up-housing-and-communities/ontology/epc#BuildingWithEnergyRatingOfD" ;
+    :expectedDomain "http://ies.data.gov.uk/ontology/ies4#State" ;
+    :object <http://nationaldigitaltwin.gov.uk/data#building_10024246737> ;
+    :predicate <http://ies.data.gov.uk/ontology/ies4#isStateOf> ;
+    :reason "no subClass or powertype" ;
+    :subject <http://nationaldigitaltwin.gov.uk/data#state_2eaca8586f375a5bdf4e1aada9900191ea678c4b11757d5b365942f9b2b74104> .
+
+[] a :DomainError ;
+    :actualDomain "https://www.geoplace.co.uk/addresses-streets/location-data/the-uprn#UniquePropertyReferenceNumber" ;
+    :expectedDomain "http://ies.data.gov.uk/ontology/ies4#Representation" ;
+    :object <10024246737> ;
+    :predicate <http://ies.data.gov.uk/ontology/ies4#representationValue> ;
+    :reason "no subClass or powertype" ;
+    :subject <http://nationaldigitaltwin.gov.uk/data#uprn_10024246737> .
+
+[] a :OutOfOntologyWarning ;
+    :predicate <http://qudt.org/2.1/schema/qudt/hasQuantityKind> ;
+    :reason "predicate warning" ;
+    :warningAf <http://nationaldigitaltwin.gov.uk/data#quantity_24119300d15e3ea0>,
+        <http://nationaldigitaltwin.gov.uk/data#quantity_ab3698169b36922a> .
 
