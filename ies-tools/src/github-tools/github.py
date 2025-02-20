@@ -1291,7 +1291,7 @@ def create_issue(
 @click.option(
     "--base",
     "-b",
-    help="Target branch (qa/*, rc/vX.Y.Z, or main)",
+    help="Target branch (qa/*, rc/*, or main)",
 )
 @click.option(
     "--head",
@@ -1329,8 +1329,8 @@ def create_pr(pr_type: str, base: str, head: str, draft: bool = False):
             )
 
         branch_type = match.group(1)
-        title = match.group(2)
-        issue_number = match.group(3)  # May be None
+        branch_suffix = match.group(3) or match.group(2)  # version number or name part
+        issue_number = match.group(4)  # May be None
 
         # Handle legacy branch names
         if branch_type == "develop":
@@ -1357,37 +1357,108 @@ def create_pr(pr_type: str, base: str, head: str, draft: bool = False):
                 base = f"qa/{feature_match.group(1)}"
             elif pr_type_enum == PRType.QA:
                 raise click.ClickException(
-                    "QA PRs require target RC branch (--base rc/vX.Y.Z)"
+                    "QA PRs require target RC branch (--base rc/vX.YRC.Z)"
                 )
-            elif pr_type_enum in [PRType.RC, PRType.HOTFIX]:
-                base = "main"
+            elif pr_type_enum == PRType.RC:
+                # Extract major.minor version from RC branch
+                rc_match = re.search(r"rc/v(\d+\.\d+)RC\.\d+", source_branch)
+                if not rc_match:
+                    raise click.ClickException("Cannot determine version from RC branch name")
+                base = f"v{rc_match.group(1)}"
+            elif pr_type_enum == PRType.HOTFIX:
+                # Should specify which version to hotfix
+                raise click.ClickException(
+                    "Hotfix PRs require target release branch (--base vX.Y)"
+                )
             else:
                 raise click.ClickException("Invalid PR type")
 
-        # Handle base branch verification and creation if needed
+        # Validate base branch pattern based on PR type
+        if pr_type_enum == PRType.DEV:
+            if not re.match(r"^qa/[^/]+$", base):
+                raise click.ClickException("Dev PRs must target a qa/* branch")
+        elif pr_type_enum == PRType.QA:
+            if not re.match(r"^rc/v\d+\.\d+RC\.\d+$", base):
+                raise click.ClickException("QA PRs must target an rc/vX.YRC.Z branch")
+        elif pr_type_enum == PRType.RC:
+            if not re.match(r"^v\d+\.\d+$", base):
+                raise click.ClickException("RC PRs must target a vX.Y release branch")
+        elif pr_type_enum == PRType.HOTFIX:
+            if not re.match(r"^v\d+\.\d+$", base):
+                raise click.ClickException("Hotfix PRs must target a vX.Y release branch")
+
+        # Create or verify base branch exists
         try:
-            if pr_type_enum == PRType.QA and base.startswith('rc/v'):
-                # For QA PRs targeting RC, create the RC branch if it doesn't exist
-                version = base.replace('rc/', '')
-                base = setup_rc_branch(version)
-            else:
-                # For other PR types, verify the base branch exists
+            # Check if branch exists remotely
+            result = subprocess.run(
+                ["git", "ls-remote", "--heads", "origin", base],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+
+            if not result.stdout.strip():
+                # Branch doesn't exist, create it based on type
+                click.echo(f"🌱 Target branch '{base}' does not exist. Creating it...")
+
+                if base == "main":
+                    raise click.ClickException("Cannot create main branch - it should already exist")
+
+                # Determine base branch for creation
+                if base.startswith("qa/"):
+                    # Create qa branch from main
+                    create_from = "main"
+                elif base.startswith("rc/"):
+                    # Create rc branch from main
+                    create_from = "main"
+                elif re.match(r"^v\d+\.\d+$", base):
+                    # Create version release branch from main
+                    create_from = "main"
+                else:
+                    raise click.ClickException(f"Cannot determine how to create '{base}' branch")
+
+                # Create and push the branch
                 subprocess.run(
-                    ["git", "rev-parse", "--verify", f"origin/{base}"],
+                    ["git", "fetch", "origin", create_from],
                     check=True,
                     capture_output=True,
                 )
-        except subprocess.CalledProcessError:
-            raise click.ClickException(f"Base branch '{base}' does not exist and could not be created")
+
+                # Create a new branch from origin/main
+                subprocess.run(
+                    ["git", "checkout", "-b", base, f"origin/{create_from}"],
+                    check=True,
+                    capture_output=True,
+                )
+
+                # Push the new branch
+                subprocess.run(
+                    ["git", "push", "origin", base],
+                    check=True,
+                    capture_output=True,
+                )
+
+                # Go back to original branch
+                subprocess.run(
+                    ["git", "checkout", source_branch],
+                    check=True,
+                    capture_output=True,
+                )
+
+                click.echo(f"✨ Created and pushed branch '{base}'")
+
+        except subprocess.CalledProcessError as e:
+            raise click.ClickException(
+                f"Failed to verify or create base branch: {e.stderr if hasattr(e, 'stderr') else str(e)}")
 
         # Extract feature name from target branch for PR title
-        feature_match = re.match(r"qa/([^/]+)", base)
+        feature_match = re.match(r"qa/([^/]+)|rc/([^/]+)", base)
         if feature_match:
-            feature_name = feature_match.group(1)
+            feature_name = feature_match.group(1) or feature_match.group(2)
             pr_title = f"[{pr_type.upper()}] {feature_name.replace('-', ' ').title()}"
         else:
             # Fallback to branch name for title
-            pr_title = f"[{pr_type.upper()}] {title.replace('-', ' ').title()}"
+            pr_title = f"[{pr_type.upper()}] {branch_suffix.replace('-', ' ').title() if branch_suffix else 'Untitled'}"
 
         # Base PR command
         cmd = [
@@ -1403,6 +1474,12 @@ def create_pr(pr_type: str, base: str, head: str, draft: bool = False):
         ]
 
         # Add body with issue reference if available
+        # Extract issue number from head branch if not already set
+        if not issue_number:
+            issue_match = re.search(r"-(\d+)$", source_branch)
+            if issue_match:
+                issue_number = issue_match.group(1)
+
         if issue_number:
             try:
                 # Get issue details
