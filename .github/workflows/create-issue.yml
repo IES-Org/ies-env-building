@@ -1,58 +1,51 @@
-# .github/workflows/create-issue.yml
-
-# Note: This workflow requires the Organization-level secret 'IES_ONTOLOGIES_PAT'
-# with the following permissions:
-# - read/write 'repo' for branch creation
-# - read/write 'project' for adding issues to projects
-
 name: Create New Issue
 
 on:
   workflow_dispatch:
     inputs:
-      title:
-        description: 'Title'
-        required: true
-        type: string
-      description:
-        description: 'Description'
-        required: true
-        type: string
-      type:
-        description: 'Type of change'
+      issue_type:
+        description: 'Type of issue'
         required: true
         type: choice
         options:
-          - develop
+          - dev
           - bugfix
           - hotfix
-      review:
-        description: 'Review branch suffix (leave empty to use issue title)'
+      title:
+        description: 'Issue title'
+        required: true
+        type: string
+      qa_branch:
+        description: 'QA branch name (leave empty to use issue title)'
         required: false
         type: string
         default: ''
+      description:
+        description: 'Issue description'
+        required: true
+        type: string
+      acceptance:
+        description: 'Acceptance criteria'
+        required: true
+        type: string
       priority:
         description: 'Priority level'
         required: true
         type: choice
         options:
-          - priority:low
-          - priority:medium
-          - priority:high
+          - low
+          - medium
+          - high
       size:
-        description: 'Estimated size'
+        description: 'Size estimate'
         required: true
         type: choice
         options:
-          - size:xs
-          - size:s
-          - size:m
-          - size:l
-          - size:xl
-      acceptance:
-        description: 'Acceptance criteria (bullet points)'
-        required: true
-        type: string
+          - xs
+          - s
+          - m
+          - l
+          - xl
 
 permissions:
   contents: write
@@ -78,13 +71,13 @@ jobs:
           SAFE_TITLE=$(echo "${{ inputs.title }}" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-zA-Z0-9]/-/g')
           
           # Test if it would make a valid branch name
-          TEST_BRANCH="${{ inputs.type }}/$SAFE_TITLE-123"
+          TEST_BRANCH="${{ inputs.issue_type }}/$SAFE_TITLE-123"
           
           # Validate against pattern
-          if ! echo "$TEST_BRANCH" | grep -qE '^(develop|bugfix|hotfix)/[a-zA-Z0-9][-a-zA-Z0-9]*-[0-9]+$'; then
+          if ! echo "$TEST_BRANCH" | grep -qE '^(dev|bugfix|hotfix)/[a-zA-Z0-9][-a-zA-Z0-9]*-[0-9]+$'; then
             echo "Error: Title would result in invalid branch name"
             echo "Branch names must:"
-            echo "- Start with develop/, bugfix/, or hotfix/"
+            echo "- Start with dev/, bugfix/, or hotfix/"
             echo "- Contain only letters, numbers, and hyphens"
             echo "- Not start with a hyphen after the prefix"
             echo "- End with an issue number"
@@ -95,36 +88,29 @@ jobs:
 
       - name: Setup required branches
         id: setup_branches
-        if: inputs.type != 'hotfix'
+        if: inputs.issue_type != 'hotfix'
         run: |
-          # Use review suffix if provided, otherwise use title
-          BRANCH_SUFFIX="${{ inputs.review }}"
-          if [ -z "$BRANCH_SUFFIX" ]; then
-            BRANCH_SUFFIX="${{ steps.validate_branch.outputs.safe_title }}"
+          # Use qa_branch if provided, otherwise extract from title
+          if [ -n "${{ inputs.qa_branch }}" ]; then
+            BRANCH_SUFFIX=$(echo "${{ inputs.qa_branch }}" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-zA-Z0-9]/-/g')
+          else
+            # Extract feature name from title (first part before any hyphens)
+            BRANCH_SUFFIX=$(echo "${{ steps.validate_branch.outputs.safe_title }}" | cut -d'-' -f1)
           fi
           
           # Configure git
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           
-          # Create qa-ready branch if it doesn't exist
-          QA_BRANCH="qa-ready/$BRANCH_SUFFIX"
+          # Create qa branch if it doesn't exist
+          QA_BRANCH="qa/$BRANCH_SUFFIX"
           if ! git show-ref --verify --quiet "refs/remotes/origin/$QA_BRANCH"; then
-            echo "Creating new qa-ready branch: $QA_BRANCH"
+            echo "Creating new qa branch: $QA_BRANCH"
             git checkout -b "$QA_BRANCH"
             git push origin "$QA_BRANCH"
           fi
           
-          # Create rc-ready branch if it doesn't exist
-          RC_BRANCH="rc-ready/$BRANCH_SUFFIX"
-          if ! git show-ref --verify --quiet "refs/remotes/origin/$RC_BRANCH"; then
-            echo "Creating new rc-ready branch: $RC_BRANCH"
-            git checkout -b "$RC_BRANCH"
-            git push origin "$RC_BRANCH"
-          fi
-          
           echo "qa_branch=$QA_BRANCH" >> $GITHUB_OUTPUT
-          echo "rc_branch=$RC_BRANCH" >> $GITHUB_OUTPUT
 
       - name: Create issue
         id: create_issue
@@ -132,13 +118,9 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
-            const type = context.payload.inputs.type;
-            const typePrefix = type === 'develop' ? '[Development]' : type === 'bugfix' ? '[Bugfix]' : '[Hotfix]';
-            const title = `${typePrefix} ${context.payload.inputs.title}`;
-            
-            const implementationText = type === 'hotfix'
+            const implementationText = context.payload.inputs.issue_type === 'hotfix'
               ? '## Implementation\n🔄 Implementation branch will be created and linked to the issue.\n🔄 PRs should target `main` branch.'
-              : `## Implementation\n🔄 Implementation branch will be created and linked to the issue.\n🔄 PRs should target \`qa-ready/${context.payload.inputs.review || context.payload.inputs.title.toLowerCase().replace(/[^a-zA-Z0-9]/g, '-')}\` branch.`;
+              : `## Implementation\n🔄 Implementation branch will be created and linked to the issue.\n🔄 PRs should target \`${process.env.QA_BRANCH}\` branch.`;
             
             const body = `## Description
             ${context.payload.inputs.description}
@@ -147,7 +129,7 @@ jobs:
             ${context.payload.inputs.acceptance}
             
             ## Type
-            ${type === 'develop' ? 'Development' : type === 'bugfix' ? 'Bugfix' : 'Hotfix'}
+            ${context.payload.inputs.issue_type === 'dev' ? 'Development' : context.payload.inputs.issue_type === 'bugfix' ? 'Bugfix' : 'Hotfix'}
             
             ## Priority
             ${context.payload.inputs.priority}
@@ -161,13 +143,13 @@ jobs:
               const issue = await github.rest.issues.create({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
-                title: title,
+                title: context.payload.inputs.title,
                 body: body,
                 labels: [
-                  type === 'develop' ? 'enhancement' : 'bug',
-                  context.payload.inputs.priority,
-                  context.payload.inputs.size,
-                  type === 'hotfix' ? 'hotfix' : null
+                  context.payload.inputs.issue_type === 'dev' ? 'enhancement' : 'bug',
+                  `priority:${context.payload.inputs.priority}`,
+                  `size:${context.payload.inputs.size}`,
+                  context.payload.inputs.issue_type === 'hotfix' ? 'hotfix' : null
                 ].filter(Boolean)
               });
               
@@ -180,7 +162,7 @@ jobs:
             }
 
       - name: Add issue to project
-        if: success()
+        if: success() && env.PROJECT_ID != ''
         env:
           ISSUE_ID: ${{ fromJSON(steps.create_issue.outputs.result).issueNumber }}
         uses: actions/github-script@v7
@@ -232,14 +214,14 @@ jobs:
           ISSUE_NUMBER: ${{ fromJSON(steps.create_issue.outputs.result).issueNumber }}
         run: |
           # Get base branch based on issue type
-          if [ "${{ inputs.type }}" = "hotfix" ]; then
+          if [ "${{ inputs.issue_type }}" = "hotfix" ]; then
             BASE_BRANCH="main"
           else
             BASE_BRANCH="${{ steps.setup_branches.outputs.qa_branch }}"
           fi
           
           # Create implementation branch name
-          IMPL_BRANCH="${{ inputs.type }}/${{ steps.validate_branch.outputs.safe_title }}-${ISSUE_NUMBER}"
+          IMPL_BRANCH="${{ inputs.issue_type }}/${{ steps.validate_branch.outputs.safe_title }}-${ISSUE_NUMBER}"
           
           # Create and link branch to issue using gh issue develop
           gh issue develop ${ISSUE_NUMBER} \
@@ -247,23 +229,5 @@ jobs:
             --name "$IMPL_BRANCH" \
             --checkout
           
-          # Create implementation file
-          IMPL_FILE="${{ inputs.type }}-implementation-${ISSUE_NUMBER}.md"
-          
-          # Configure git for commit
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          
-          echo "# ${{ inputs.type == 'develop' && 'Development' || inputs.type == 'bugfix' && 'Bugfix' || 'Hotfix' }} Implementation for Issue #${ISSUE_NUMBER}" > "$IMPL_FILE"
-          echo "" >> "$IMPL_FILE"
-          echo "Implements #${ISSUE_NUMBER}" >> "$IMPL_FILE"
-          echo "" >> "$IMPL_FILE"
-          echo "## Overview" >> "$IMPL_FILE"
-          echo "This branch implements the ${{ inputs.type == 'develop' && 'feature request' || inputs.type == 'bugfix' && 'bugfix' || 'hotfix' }} from issue #${ISSUE_NUMBER}." >> "$IMPL_FILE"
-          echo "" >> "$IMPL_FILE"
-          echo "## Implementation Status" >> "$IMPL_FILE"
-          echo "🚧 In Progress" >> "$IMPL_FILE"
-          
-          git add "$IMPL_FILE"
-          git commit -m "${{ inputs.type == 'develop' && 'feat' || 'fix' }}: initial commit for #${ISSUE_NUMBER}"
+          # Push the branch
           git push origin "$IMPL_BRANCH"
