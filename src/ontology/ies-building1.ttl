@@ -11,7 +11,7 @@ building: a owl:Ontology .
 building:AccreditedEnergyAssessor a rdfs:Class ;
     rdfs:label "Accredited Energy Assessor" ;
     rdfs:comment "An `ies:ResponsibleActorState` of a professional who has been trained and certified to evaluate the energy performance of  buildings and to produce an authorised result setting out the findings. In the UK, they must be a member of a government-approved accreditation scheme, which ensures that they meet specific competency standards and adhere to a code of conduct. Accreditation schemes also provide quality assurance for the work undertaken by their members, and they ensure that energy assessors maintain their skills and knowledge up to date through continuing professional development." ;
-    rdfs:subClassOf ies:ResponsibleActorState .
+    rdfs:subClassOf ies:PersonState .
 
 building:AddressableLocation a rdfs:Class ;
     rdfs:label "Addressable Location" ;
@@ -89,7 +89,7 @@ building:AllWallsOfAStructureUnit a rdfs:Class ;
 building:Building a rdfs:Class ;
     rdfs:label "Building" ;
     ies:powertype building:ClassOfBuilding ;
-    rdfs:comment "A `building:Structure` that is created to serve specific functions, typically for human occupation or use, such as residential, commercial, industrial, or public purposes. Like other structures, a building can exist in various states over time and is characterized by aspects like architectural design, construction methods, and materials used." ;
+    rdfs:comment "A `building:Structure` that is created to serve specific functions, typically for human occupation or use, such as residential, commercial, industrial, or public purposes. Buildings are usually constructed in-place and are intended not to be regularly moved.  Like other structures, a building can exist in various states over time and is characterized by aspects like architectural design, construction methods, and materials used." ;
     rdfs:seeAlso <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuilding> ;
     rdfs:subClassOf building:BuildingState,
         building:Structure .
@@ -103,6 +103,7 @@ building:BuildingState a rdfs:Class ;
 building:BuiltEntity a rdfs:Class ;
     rdfs:label "Built Entity" ;
     rdfs:comment "An `ies:Entity` that is intended to be incorporated into a `building:Structure`.  A BuiltEntity can exist in various states over time." ;
+    skos:exmaple "Floor", "Wall", "Roof" ;
     rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuiltElement> ;
     rdfs:subClassOf building:BuiltEntityState,
         ies:Entity .
@@ -115,6 +116,7 @@ building:BuiltEntityState a rdfs:Class ;
 building:BuiltForm a rdfs:Class ;
     rdfs:label "Built Form" ;
     rdfs:comment "A `building:ClassOfStructureUnit` that is a classifier of `building:StructureUnit` that defines the built form of a Structure.  Instances of this class are `rdfs:subClass(es)Of` `building:StructureUnit`." ;
+    skos:example "Detached", "Semi-Detached", "End of Terrace" ;
     rdfs:subClassOf building:ClassOfStructureUnitState .
 
 building:CO2Emission a rdfs:Class ;
@@ -140,7 +142,7 @@ building:StuffPortion a rdfs:Class ;
 
 building:ChemicalCompound a rdfs:Class ;
     rdfs:label "Chemical Compound" ;
-    rdfs:comment "An `ies:Stuff` that consists of two or more different chemical elements." ;
+    rdfs:comment "An `ies:Stuff` that consists of atoms of two or more chemical elements." ;
     rdfs:subClassOf ies:Stuff .
 
 building:ChemicalCompoundPortion a rdfs:CLass ;
@@ -150,12 +152,12 @@ building:ChemicalCompoundPortion a rdfs:CLass ;
 
 building:ChemicalCompoundRelease a rdfs:Class ;
     rdfs:label "Chemical Compound Release" ;
-    rdfs:comment "An `ies:Event` that is the release of some `building:ChemicalCompound`" ;
+    rdfs:comment "An `ies:Event` that is the release of some `building:ChemicalCompoundPortion`" ;
     rdfs:subClassOf ies:Event .
 
 building:ChemicalCompoundReleased a rdfs:Class ;
     rdfs:label "Chemical Compound Released" ;
-    rdfs:comment "An `ies:BoundingState` that marks the end of the is the `building:ChemicalCompound` released" ;
+    rdfs:comment "An `ies:BoundingState` that marks the end of the `building:ChemicalCompound` released event." ;
     rdfs:subClassOf ies:BoundingState .
 
 building:ClassOfAddressableLocation a rdfs:Class ;
