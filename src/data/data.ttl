@@ -310,10 +310,10 @@ ex:EV_de72 a building:AssessFloorInsulation ;
     building:assessedStateForEnergyPerformance ex:AllFloorSectionsAt53Insulated .
 
 ex:AllOpenFirePl_53 a building:AllOpenFireplacesInAStructureUnit ;
-    ies:isPartOf ex:PROTO_da6be1e8 .   # building:eachMemberIsPartOf
+    ies:eachMemberIsPartOf ex:PROTO_da6be1e8 .
 
-ex:NoOpenFireplaces_53 a building:AllOpenFireplacesInAStructureUnit ;
-    ies:isStateOf ex:AllOpenFirePl_53 ;
+ex:OpenFireplaces_53_abc a building:AllOpenFireplaceStatesInAStructureUnitState ;
+    ies:eachMemberIsStateOfSomeMemberOf ex:AllOpenFirePl_53 ;
     ies:finiteMembershipCount 0 .
 
 ex:EV_92a6 a building:CountNumberOfOpenFireplaces ;

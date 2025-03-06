@@ -27,8 +27,13 @@ building:AddressableLocationState a rdfs:Class ;
     rdfs:subClassOf ies:LocationState .
 
 building:AllOpenFireplacesInAStructureUnit a building:ClassOfOpenFireplace ;  # seems to be too high up the hierarchy, but then all layers would need to be defined
-    rdfs:label "All Fireplaces In A Structure" ;
-    rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:Fireplace`s in a `building:StructureUnit`." ;
+    rdfs:label "All Open Fireplaces In A Structure" ;
+    rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:OpenFireplace`s in a `building:StructureUnit`." ;
+    rdfs:subClassOf ies:FiniteClassOfElement .
+
+building:AllOpenFireplaceStatesInAStructureUnitState a building:ClassOfOpenFireplaceState ;
+    rdfs:label "AllOpenFireplaceStates In A Structure Unit State" ;
+    rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:OpenFireplaceState`s in a `building:StructureUnit`." ;
     rdfs:subClassOf ies:FiniteClassOfElement .
 
 building:AllAssessedWindows a building:ClassOfWindow ;
@@ -208,11 +213,18 @@ building:ClassOfEnergyPerformanceCertificate a rdfs:Class ;
     rdfs:subClassOf ies:ClassOfWorkOfDocumentation .
 
 building:ClassOfOpenFireplace a rdfs:Class ;
-    rdfs:label "Class Of Fireplace" ;
-    rdfs:comment """A `building:ClassOfTechnicalSystem` that is a classifier of `building:Fireplace`.  Instances of this class are `rdfs:subClass(es)Of `building:Fireplace`.
+    rdfs:label "Class Of Open Fireplace" ;
+    rdfs:comment """A `building:ClassOfTechnicalSystem` that is a classifier of `building:OpenFireplace`.  Instances of this class are `rdfs:subClass(es)Of `building:Fireplace`.
       """ ;
     skos:note "This is a short-cut and we eventually need to have ClassOf for all the other layers" ;
     rdfs:subClassOf building:ClassOfTechnicalSystem .
+
+building:ClassOfOpenFireplaceState a rdfs:Class ;
+    rdfs:label "Class Of Open Fireplace" ;
+    rdfs:comment """A `building:ClassOfTechnicalSystemState` that is a classifier of `building:OpenFireplaceState`.  Instances of this class are `rdfs:subClass(es)Of `building:FireplaceState`.
+      """ ;
+    skos:note "This is a short-cut and we eventually need to have ClassOf for all the other layers" ;
+    rdfs:subClassOf building:ClassOfTechnicalSystemState .
 
 building:ClassOfFloor a rdfs:Class ;
     rdfs:label "Class Of Floor" ;
@@ -1234,6 +1246,12 @@ building:lodgementDate a owl:ObjectProperty ;
     rdfs:range ies:ParticularPeriod ;
     rdfs:subPropertyOf ies:relationship .
 
+building:eachMemberIsStateOfSomeMemberOf a owl:ObjectProperty ;
+    rdfs:label "each Member Is State Of Some Member Of" ;
+    rdfs:comment "The relation that obtains between a class of states c and a class of elements c' if and only if every member of c is a state of some member of c' " ;
+    rdfs:domain ies:ClassOfState ;
+    rdfs:range ies:ClassOfElement .
+
 building:eachMemberHasPartSomeMemberOf a owl:ObjectProperty ;
     rdfs:label "each Member Has Part Some Member Of" ;
     rdfs:comment "The relation that obtains between two classes of elements A and B if and only if each member of A has as part some member of B" ;
@@ -1379,8 +1397,13 @@ building:HeatProductionSystem a rdfs:Class ;
 
 building:ClassOfTechnicalSystem a rdfs:Class ;
     rdfs:label "Class Of Technical System" ;
-    rdfs:comment "" ;
+    rdfs:comment "An `ies:ClassOfEntity` that is the various classes of building:TechnicalSystem`." ;
     rdfs:subClassOf building:ClassOfEntity .
+
+building:ClassOfTechnicalSystemState a rdfs:Class ;
+    rdfs:label "Class Of Technical System" ;
+    rdfs:comment "An `ies:ClassOfEntityState` that is the various classes of building:TechnicalSystemState`." ;
+    rdfs:subClassOf building:ClassOfEntityState .
 
 building:HeatPump a rdfs:Class ;
     rdfs:label "Heat Pump" ;
