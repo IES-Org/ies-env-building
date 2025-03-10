@@ -22,6 +22,7 @@ wheel = "^0.40.0"
 [tool.poetry.scripts]
 ies-build = "ies-tools.src.build.build:cli"
 gh-tools = "ies-tools.src.github-tools.github:cli"
+domain-range-checker = "ies-tools.src.domain-range-checker.data_domain_range_use:main"
 
 [tool.poetry.group.dev.dependencies]
 pre-commit = "^4.0.1"
