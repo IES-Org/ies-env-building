@@ -1,0 +1,19 @@
+name: Trigger Docs Update
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'docs/**'  # adjust this path based on where docs are in source repos
+
+jobs:
+  trigger-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger documentation repository workflow
+        uses: peter-evans/repository-dispatch@v2
+        with:
+          token: ${{ secrets.IES_ONTOLOGIES_PAT }}
+          repository: your-org/docs-repository  # replace with your docs repo
+          event-type: update-docs
+          client-payload: '{"repo": "${{ github.repository }}", "ref": "${{ github.sha }}", "path": "docs"}'

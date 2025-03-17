@@ -15,13 +15,16 @@ repository = "https://github.com/IES-Org/ies-ontology-template"
 [tool.poetry.dependencies]
 python = "^3.9"
 click = "^8.1.3"
-rdflib = "^6.3.2"
+rdflib = "^7.1.3"
+pyshacl = "^0.30.0"
 setuptools = "^68.0.0"
 wheel = "^0.40.0"
 
 [tool.poetry.scripts]
 ies-build = "ies-tools.src.build.build:cli"
 gh-tools = "ies-tools.src.github-tools.github:cli"
+domain-range-checker = "ies-tools.src.domain-range-checker.data_domain_range_use:main"
+kpi-runner = "ies-tools.src.kpi_runner.ontology_kpi_test_runner:main"
 
 [tool.poetry.group.dev.dependencies]
 pre-commit = "^4.0.1"
