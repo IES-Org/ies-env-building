@@ -281,28 +281,28 @@ ex:EV_0875 a building:AssessWallInsulation ;
     ies:isPartOf ex:EV_4d3a20ce ;
     building:assessedStateForEnergyPerformance ex:AllWallSectionsAt53Insulated .
 
-ex:AllWalls_53Ex a building:AllAssessedWall ;
+ex:AllWalls_53Ex a building:AllAssessedWalls ;
     ies:isPartOf ex:769214a3 .
 
-ex:AllWallSections_53Ex a building:AllAssessedWallSection ;
+ex:AllWallSections_53Ex a building:AllAssessedWallSections ;
     ies:isPartOf ex:AllWalls_53Ex .
 
-ex:AllWallsAt53Insulated a building:AllAssessedWall, building:InsulatedWall ;
+ex:AllWallsAt53Insulated a building:AllAssessedWalls, building:InsulatedWall ;
     ies:isStateOf ex:AllWalls_53Ex ; 
     ies:isPartOf  ex:PROTO_ST_5a5 .
 
-ex:AllWallSectionsAt53Insulated a building:AllAssessedWallSection ;
+ex:AllWallSectionsAt53Insulated a building:AllAssessedWallSections ;
     ies:isPartOf ex:AllWallsAt53Insulated, ex:AllWallSections_53Ex .
 
 ex:EV_9072 a building:AssessWallConstruction ;
     ies:isPartOf ex:EV_4d3a20ce ;
     building:assessedStateForEnergyPerformance ex:AllWallSectionsAt53TimberFrame .
 
-ex:AllWallsAt53TimberFrame a building:AllAssessedWall, building:TimberFrame ;
+ex:AllWallsAt53TimberFrame a building:AllAssessedWalls, building:TimberFrame ;
     ies:isStateOf ex:AllWalls_53Ex ;
     ies:isPartOf ex:PROTO_ST_5a5 .
 
-ex:AllWallSectionsAt53TimberFrame a building:AllAssessedWallSection ;
+ex:AllWallSectionsAt53TimberFrame a building:AllAssessedWallSections ;
     ies:isPartOf ex:AllWallsAt53TimberFrame, ex:AllWallSections_53Ex .
 
 ex:EV_de72 a building:AssessFloorInsulation ;
@@ -320,17 +320,17 @@ ex:EV_92a6 a building:CountNumberOfOpenFireplaces ;
     ies:isPartOf ex:EV_4d3a20ce ;
     building:assessedStateForEnergyPerformance ex:NoOpenFireplaces_53 .
 
-ex:AllFloors_53Ex a building:AllAssessedFloor ;
+ex:AllFloors_53Ex a building:AllAssessedFloors ;
     ies:isPartOf ex:769214a3 .
 
-ex:AllFloorSections_53Ex a building:AllAssessedFloorSection ;
+ex:AllFloorSections_53Ex a building:AllAssessedFloorSections ;
     ies:isPartOf ex:AllFloors_53Ex .
 
-ex:AllFloorsAt53Insulated a building:AllAssessedFloor, building:InsulatedFloor ;
+ex:AllFloorsAt53Insulated a building:AllAssessedFloors, building:InsulatedFloor ;
     ies:isStateOf ex:AllFloors_53Ex ; 
     ies:isPartOf  ex:PROTO_ST_5a5 .
 
-ex:AllFloorSectionsAt53Insulated a building:AllAssessedFloorSection ;
+ex:AllFloorSectionsAt53Insulated a building:AllAssessedFloorSections ;
     ies:isPartOf ex:AllFloorsAt53Insulated, ex:AllFloorSections_53Ex .
 
 ex:EV_1878 a building:AssessFloorConstruction ;
@@ -341,7 +341,7 @@ ex:AllFloorsAt53Suspended a building:AllAssessedFloor, building:Suspended ;
     ies:isStateOf ex:AllFloors_53Ex ;
     ies:isPartOf ex:PROTO_ST_5a5 .
 
-ex:AllFloorSectionsAt53Suspended a building:AllAssessedFloorSection ;
+ex:AllFloorSectionsAt53Suspended a building:AllAssessedFloorSections ;
     ies:isPartOf ex:AllFloorsAt53Suspended, ex:AllFloorSections_53Ex .
 
 ############################  Change to roof and new EV_??? ########################
@@ -350,17 +350,17 @@ ex:EV_59b4 a building:AssessRoofInsulationThickness ;
     ies:isPartOf ex:EV_4d3a20ce ;
     building:assessedStateForEnergyPerformance ex:AllRoofSectionsAt53_200mm_Insulation .
 
-ex:AllRoofs_53Ex a building:AllAssessedRoof ;
+ex:AllRoofs_53Ex a building:AllAssessedRoofs ;
     ies:isPartOf ex:769214a3 .
 
-ex:AllRoofSections_53Ex a building:AllAssessedRoofSection ;
+ex:AllRoofSections_53Ex a building:AllAssessedRoofSections ;
     ies:isPartOf ex:AllRoofs_53Ex .
 
-ex:AllRoofsAt53_200mm_Insulation a building:AllAssessedRoof, building:200mm_Insulation ;
+ex:AllRoofsAt53_200mm_Insulation a building:AllAssessedRoofs, building:200mm_Insulation ;
     ies:isStateOf ex:AllRoofs_53Ex ; 
     ies:isPartOf  ex:PROTO_ST_5a5 .
 
-ex:AllRoofSectionsAt53_200mm_Insulation a building:AllAssessedRoofSection ;
+ex:AllRoofSectionsAt53_200mm_Insulation a building:AllAssessedRoofSections ;
     ies:isPartOf ex:AllRoofsAt53_200mm_Insulation, ex:AllRoofSections_53Ex .
 
 ### Insulation Location
@@ -368,34 +368,34 @@ ex:EV_6a4f a building:DetermineRoofInsulationLocation ;
     ies:isPartOf ex:EV_4d3a20ce ;
     building:assessedStateForEnergyPerformance ex:AllRoofSectionsAt53LoftInsulated .
 
-ex:AllRoofs_53Ex a building:AllAssessedRoof ; # Potential Duplicate
+ex:AllRoofs_53Ex a building:AllAssessedRoofs ; # Potential Duplicate
     ies:isPartOf ex:769214a3 .
 
-ex:AllRoofSections_53Ex a building:AllAssessedRoofSection ; # Potential Duplicate
+ex:AllRoofSections_53Ex a building:AllAssessedRoofSections ; # Potential Duplicate
     ies:isPartOf ex:AllRoofs_53Ex .
 
-ex:AllRoofsAt53LoftInsulated a building:AllAssessedRoof, building:LoftInsulation ;
+ex:AllRoofsAt53LoftInsulated a building:AllAssessedRoofs, building:LoftInsulation ;
     ies:isStateOf ex:AllRoofs_53Ex ; 
     ies:isPartOf  ex:PROTO_ST_5a5 .
 
-ex:AllRoofSectionsAt53LoftInsulated a building:AllAssessedRoofSection ;
+ex:AllRoofSectionsAt53LoftInsulated a building:AllAssessedRoofSections ;
     ies:isPartOf ex:AllRoofsAt53LoftInsulated, ex:AllRoofSections_53Ex .
 #### Construction
 ex:EV_c5cd a building:AssessRoofConstruction ;
     ies:isPartOf ex:EV_4d3a20ce ;
     building:assessedStateForEnergyPerformance ex:AllRoofSectionsAt53Pitched .
 
-ex:AllRoofs_53Ex a building:AllAssessedRoof ;  # Potential Duplicate
+ex:AllRoofs_53Ex a building:AllAssessedRoofs ;  # Potential Duplicate
     ies:isPartOf ex:769214a3 .
 
-ex:AllRoofSections_53Ex a building:AllAssessedRoofSection ; # Potential Duplicate
+ex:AllRoofSections_53Ex a building:AllAssessedRoofSections ; # Potential Duplicate
     ies:isPartOf ex:AllRoofs_53Ex .
 
-ex:AllRoofsAt53Pitched a building:AllAssessedRoof, building:PitchedRoof ;
+ex:AllRoofsAt53Pitched a building:AllAssessedRoofs, building:PitchedRoof ;
     ies:isStateOf ex:AllRoofs_53Ex ;
     ies:isPartOf ex:PROTO_ST_5a5 .
 
-ex:AllRoofSectionsAt53Pitched a building:AllAssessedRoofSection ;
+ex:AllRoofSectionsAt53Pitched a building:AllAssessedRoofSections ;
     ies:isPartOf ex:AllRoofsAt53Pitched, ex:AllRoofSections_53Ex .
 
 ########################  Windows  #########################

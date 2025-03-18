@@ -41,32 +41,32 @@ building:AllAssessedWindows a building:ClassOfWindow ;
     rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:Windows` assessed (during an ies:Assessment)." ;
     rdfs:subClassOf ies:FiniteClassOfElement .
 
-building:AllAssessedWall a building:ClassOfWall ;
+building:AllAssessedWalls a building:ClassOfWall ;
     rdfs:label "All Assessed Walls" ;
     rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:Walls` assessed (during an ies:Assessment)." ;
     rdfs:subClassOf ies:FiniteClassOfElement .
 
-building:AllAssessedWallSection a building:ClassOfWallSection ;
+building:AllAssessedWallSections a building:ClassOfWallSection ;
     rdfs:label "All Assessed Wall Sections" ;
     rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:WallSections` assessed (during an ies:Assessment)." ;
     rdfs:subClassOf ies:FiniteClassOfElement .
 
-building:AllAssessedFloor a building:ClassOfFloor ;
+building:AllAssessedFloors a building:ClassOfFloor ;
     rdfs:label "All Assessed Floors" ;
     rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:Floors` assessed (during an ies:Assessment)." ;
     rdfs:subClassOf ies:FiniteClassOfElement .
 
-building:AllAssessedFloorSection a building:ClassOfFloorSection ;
+building:AllAssessedFloorSections a building:ClassOfFloorSection ;
     rdfs:label "All Assessed Floor Sections" ;
     rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:FloorSection(s)` assessed (during an ies:Assessment)." ;
     rdfs:subClassOf ies:FiniteClassOfElement .
 
-building:AllAssessedRoof a building:ClassOfRoof ;
+building:AllAssessedRoofs a building:ClassOfRoof ;
     rdfs:label "All Assessed Roofs" ;
     rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:Roofs` assessed (during an ies:Assessment)." ;
     rdfs:subClassOf ies:FiniteClassOfElement .
 
-building:AllAssessedRoofSection a building:ClassOfRoofSection ;
+building:AllAssessedRoofSections a building:ClassOfRoofSection ;
     rdfs:label "All Assessed Roof Sections" ;
     rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:RoofSection(s)` assessed (during an ies:Assessment)." ;
     rdfs:subClassOf ies:FiniteClassOfElement .
@@ -565,7 +565,7 @@ building:LevelInStructure a rdfs:Class ;
     rdfs:comment "An `ies:GeoIdentity` used to identify the level of a `building:Storey` in a `building:Structure`." ;
     rdfs:subClassOf ies:GeoIdentity .
 
-building:MainPurposeOfUse a rdfs:Class ;
+building:FunctionalClassOfStructureUnitState a rdfs:Class ;
     rdfs:label "Main Purpose Of Use" ;
     rdfs:comment "A `building:ClassOfStructureUnitState` that is a classifier of `building:StructureUnitState` that defines the main purpose for which a `building:StructureUnit` is being used.  Instance of this class are `building:StructureUnitState`s." ;
     rdfs:subClassOf building:ClassOfStructureUnitState .
@@ -660,6 +660,20 @@ building:SpaceState a rdfs:Class ;
     rdfs:label "Space State" ;
     ies:powertype building:ClassOfSpaceState ;
     rdfs:comment "An `ies:State` that is the temporal state of `building:Space`." ;
+    rdfs:subClassOf ies:State .
+
+building:StructureUnitOrSpace a rdfs:Class ;
+    rdfs:label "Structure Unit Or Space" ;
+    ies:powertype building:ClassOfStructureUnitOrSpace ;
+    rdfs:comment "An `ies:Entity` that is either a `building:Space` or a `building:StructureUnit`." ;
+    rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> ;
+    rdfs:subClassOf ies:Entity,
+        building:StructureUnitOrSpaceState .
+
+building:StructureUnitOrSpaceState a rdfs:Class ;
+    rdfs:label "Space State" ;
+    ies:powertype building:ClassOfSpaceState ;
+    rdfs:comment "An `ies:State` that is the temporal state of `building:StructureUnitOrSpace`." ;
     rdfs:subClassOf ies:State .
 
 building:Storey a rdfs:Class ;
@@ -788,7 +802,7 @@ building:UPRN a rdfs:Class ;
     throughout its lifecycle, from planning through to demolition.'""" ;
     skos:seeAlso <https://www.geoplace.co.uk/blog/2020/so-what-are-these-uprns-and-usrns-that-everyone-is-talking-about> .
 
-building:Ventilation a rdfs:Class ;
+building:VentilationClass a rdfs:Class ;
     rdfs:label "StructureUnit by Ventilation" ;
     rdfs:comment "A `building:ClassOfStructureUnit` that is a classifier of `building:StructureUnit` by the type of ventilation of the `building:StructureUnit`." ;
     rdfs:subClassOf building:ClassOfStructureUnitState .
@@ -975,8 +989,8 @@ building:AnotherDwellingBelow a building:FloorConstruction ;
 
 building:Bungalow a building:StructureUnitType ;
     rdfs:label "Bungalow" ;
-    rdfs:comment "An instance of `building:StructureType` that is a type of low-rise residential building, typically consisting of a single story or a partial second story built into a sloped roof. Bungalows are characterised by their compact layout, often featuring a broad, covered porch, wide eaves, and a low-pitched roof." ;
-    rdfs:subClassOf building:StructureUnitState .
+    rdfs:comment "An instance of `building:StructureUnitType` that is a type of low-rise residential building, typically consisting of a single story or a partial second story built into a sloped roof. Bungalows are characterised by their compact layout, often featuring a broad, covered porch, wide eaves, and a low-pitched roof." ;
+    rdfs:subClassOf building:House .
 
 building:CavityWall a building:WallConstruction ;
     rdfs:label "Cavity Wall" ;
@@ -990,9 +1004,9 @@ building:Cob a building:WallConstruction ;
     rdfs:label "Cob" ;
     rdfs:comment "An instance of `building:WallConstruction` that is a type of wall construction made from a natural building material composed of subsoil, water, fibrous organic material (typically straw), and sometimes lime. Cob is a traditional building method, particularly common in regions with suitable soil, and is known for its durability, thermal mass, and ability to regulate humidity." .
 
-building:Commercial a building:MainPurposeOfUse ;
+building:Commercial a building:FunctionalClassOfStructureUnitState ;
     rdfs:label "Commercial" ;
-    rdfs:comment "An instance of `building:MainPurposeOfUse` that states that the `building:StructureUnit` is used for business or commercial activities." ;
+    rdfs:comment "An instance of `building:FunctionalClassOfStructureUnitState` that states that the `building:StructureUnit` is used for business or commercial activities." ;
     rdfs:subClassOf building:StructureUnitState .
 
 building:Detached a building:BuiltForm ;
@@ -1027,20 +1041,25 @@ building:DoubleGlazingBefore2002 a building:GlazingType ;
     rdfs:label "Double Glazing Before2002" ;
     rdfs:comment "An instance of `building:GlazingType` that was manufactured before 2002. In 2002 the UK, the government introduced changes to the Building Regulations, specifically Part L, which focused on energy conservation. These changes required that new or replacement windows (including double glazing) meet higher standards for thermal insulation." .
 
+building:TerraceHouse a building:BuiltForm ;
+    rdfs:label "Terrace House" ;
+    rdfs:comment "An instance of `building:BuiltForm` that is a `building:StructureUnit` that is part of a continuous row of identical or similar houses, sharing side walls with neighboring properties. These houses are typically built in a uniform architectural style and are common in densely populated urban areas." ;
+    rdfs:subClassOf building:StructureUnitState .
+
 building:EnclosedEndOfTerrace a building:BuiltForm ;
     rdfs:label "Enclosed End Of Terrace" ;
-    rdfs:comment "An instance of `building:BuiltForm` that is a `building:StructureUnit` that is at the end of a row, but has two rather than three external walls.  This could be through some addition like a conservatory." ;
-    rdfs:subClassOf building:StructureUnitState .
+    rdfs:comment "An instance of `building:BuiltForm` that is a `building:TerraceHouse` that is at the end of a row, but has two rather than three external walls.  This could be through some addition like a conservatory." ;
+    rdfs:subClassOf building:TerraceHouse .
 
 building:EnclosedMidTerrace a building:BuiltForm ;
     rdfs:label "Enclosed Mid Terrace" ;
-    rdfs:comment "An instance of `building:BuiltForm` that is a `building:StructureUnit` that is not at the end of a row, but has one rather than two external walls.  This could be through some addition like a conservatory." ;
-    rdfs:subClassOf building:StructureUnitState .
+    rdfs:comment "An instance of `building:BuiltForm` that is a `building:TerraceHouse` that is not at the end of a row, but has one rather than two external walls.  This could be through some addition like a conservatory." ;
+    rdfs:subClassOf building:TerraceHouse .
 
 building:EndOfTerrace a building:BuiltForm ;
     rdfs:label "End Of Terrace" ;
-    rdfs:comment "An instance of `building:BuiltForm` that is a `building:StructureUnit` that is at the end of a row with three external walls." ;
-    rdfs:subClassOf building:StructureUnitState .
+    rdfs:comment "An instance of `building:BuiltForm` that is a `building:TerraceHouse` that is at the end of a row with three external walls." ;
+    rdfs:subClassOf building:TerraceHouse .
 
 building:ExternalInsulation a building:WallInsulation ;
     rdfs:label "External Insulation" ;
@@ -1110,23 +1129,23 @@ building:LoftInsulation a building:RoofInsulationLocation ;
 
 building:Maisonette a building:StructureUnitType ;
     rdfs:label "Maisonette" ;
-    rdfs:comment "An instance of `building:StructureType` that is the class of `StructureUnit`. A maisonette is a self-contained residential `building:StructureUnit` that occupies part of a larger `building:Building` and typically spans two or more floors." ;
-    rdfs:subClassOf building:StructureUnitState .
+    rdfs:comment "An instance of `building:StructureType` that is the class of `StructureUnit`. A maisonette is a self-contained residential `building:StructureUnit` that occupies part of a larger `building:Building` and typically spans two or more floors. Maisonettes often have their own private entrance from the outside, rather than a shared hallway or lobby. It combines elements of both a house and an apartment, often featuring internal stairs and sometimes a small outdoor space like a balcony or garden." ;
+    rdfs:subClassOf building:Flat .
 
-building:MechanicalExtractOnly a building:Ventilation ;
+building:MechanicalExtractOnly a building:VentilationClass ;
     rdfs:label "Mechanical Extract Only" ;
-    rdfs:comment "An instance of `building:Ventilation` that is a class of `building:StructureUnit` that has mechanical extract only ventilation." ;
+    rdfs:comment "An instance of `building:VentilationClass` that is a class of `building:StructureUnit` that has mechanical extract only ventilation." ;
     rdfs:subClassOf building:StructureUnitState .
 
-building:MechanicalSupplyAndExtract a building:Ventilation ;
+building:MechanicalSupplyAndExtract a building:VentilationClass ;
     rdfs:label "Mechanical Supply And Extract" ;
-    rdfs:comment "An instance of `building:Ventilation` that is a class of `building:StructureUnit` that has both mechanical supply and mechanisms methods ventilation." ;
+    rdfs:comment "An instance of `building:VentilationClass` that is a class of `building:StructureUnit` that has both mechanical supply and mechanisms methods ventilation." ;
     rdfs:subClassOf building:StructureUnitState .
 
 building:MidTerrace a building:BuiltForm ;
     rdfs:label "Mid Terrace" ;
-    rdfs:comment "An instance of `building:BuiltForm` that is a `building:StructureUnit` that is not at the end of a row, and has two external walls." ;
-    rdfs:subClassOf building:StructureUnitState .
+    rdfs:comment "An instance of `building:BuiltForm` that is a `building:TerraceHouse` that is not at the end of a row, and has two external walls." ;
+    rdfs:subClassOf building:TerraceHouse .
 
 building:MoreThan300mm_Insulation a building:RoofInsulationThickness ;
     rdfs:label "More Than300mm_ Insulation" ;
@@ -1136,9 +1155,9 @@ building:MoreThan400mm_Insulation a building:RoofInsulationThickness ;
     rdfs:label "More Than 400mm Insulation" ;
     rdfs:comment "An instance of `building:RoofInsulationThickness` that is the class of `building:Roof` with insulation that meets the specification of being thicker than 300mm." .
 
-building:NaturalVentilation a building:Ventilation ;
+building:NaturalVentilation a building:VentilationClass ;
     rdfs:label "Natural Ventilation" ;
-    rdfs:comment "An instance of `building:Ventilation` that is a class of `building:StructureUnit` that has natural ventilation." ;
+    rdfs:comment "An instance of `building:VentilationClass` that is a class of `building:StructureUnit` that has natural ventilation." ;
     rdfs:subClassOf building:StructureUnitState .
 
 building:NoInsulationAssumedInRoof a building:RoofInsulationLocation ;
@@ -1177,9 +1196,10 @@ building:PitchedRoof a building:RoofConstruction ;
     rdfs:label "Pitched Roof" ;
     rdfs:comment "An instance of `building:RoofConstruction` that is is a `building:Roof` with sloping surfaces, typically inclined at an angle greater than 10 degrees, which allows for efficient water runoff and can provide additional space under the roof, such as an attic or loft. " .
 
-building:ResidentialDwelling a building:MainPurposeOfUse ;
+building:ResidentialDwelling a building:FunctionalClassOfStructureUnitState ;
     rdfs:label "Residential Dwelling" ;
-    rdfs:comment "An instance of `building:MainPurposeOfUse` that is a class of `building:StructureUnitState` that is used primarily as a place for people to live. " ;
+    skos:note "An instance of `building:FunctionalClassOfStructureUnitState` that is a class of `building:StructureUnitState` that is used primarily as a place for people to live. " ;
+    rdfs:comment "A structure unit state that is used primarily as a place for people to live" ;
     rdfs:subClassOf building:StructureUnitState .
 
 building:RoofInsulation rdfs:label "Roof Insulation" ;
