@@ -557,7 +557,8 @@ def setup_required_branches(title: str) -> Tuple[str, str]:
         existing_branches = [b.strip('* ').strip() for b in existing_branches]
 
         # Extract issue number if present in title
-        title_parts = re.match(r"(.*?)-?\d*$", title)
+        # Modified regex to only remove trailing issue number, preserving all other hyphens
+        title_parts = re.match(r"(.*?)(?:-\d+)?$", title)
         if title_parts:
             clean_title = title_parts.group(1)
         else:

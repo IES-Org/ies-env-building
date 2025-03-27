@@ -1,0 +1,40 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package data {
+class "Wall_Section_LHS" << (I,#ccccff) >> #000000;text:ffffff
+class "PROTO_da6be1e8" << (I,#ccccff) >> #000000;text:ffffff
+class "Wall_51_53" << (I,#ccccff) >> #000000;text:ffffff
+class "Space_53" << (I,#ccccff) >> #000000;text:ffffff
+class "769214a3" << (I,#ccccff) >> #000000;text:ffffff
+note bottom of "PROTO_da6be1e8": 'label:\nThe StructureUnit regarded as 53, Woodbine'
+note bottom of "769214a3": 'label:\nA terrace of units in Woodbine Close'
+note bottom of "Space_53": 'label:\nA `building:Space` within 53 Woodside'
+note bottom of "Wall_51_53": 'label:\nThe wall between units 51 and 53'
+note bottom of "Wall_Section_LHS": 'label:\nA section of the wall between 51 and 53 woodbine that is\nshared between them'
+}
+package building {
+class "InteriorOfAStructureUnit" << (C,#ccccff) building:PhysicallyBoundedSpace >> #ebe134;text:000000
+class "StructureUnit" << (C,#ccccff) ies:Asset >> #ebe134;text:000000
+class "Building" << (C,#ccccff) building:Structure >> #ebe134;text:000000
+class "PhysicallyBoundedSpace" << (C,#ccccff) building:Space >> #ebe134;text:000000
+class "WallSection" << (C,#ccccff) building:BuiltEntitySection >> #ebe134;text:000000
+class "Wall" << (C,#ccccff) building:WallState >> #ebe134;text:000000
+note bottom of "InteriorOfAStructureUnit": 'label:\nInterior Of A Structure Unit'
+note bottom of "InteriorOfAStructureUnit": 'comment:\nA `building:PhysicallyBoundedSpace` that is the complete\ninterior space of some `building:StructureUnit`.'
+}
+"769214a3" -[#red,dashed]up-> "Building"
+"InteriorOfAStructureUnit" --> "StructureUnit" : "eachMemberIsPartOfSomeMemberOf"
+"Space_53" --> "PROTO_da6be1e8" : "isPartOf"
+"Wall_Section_LHS" --> "Wall_51_53" : "isPartOf"
+"Wall_Section_LHS" -[#red,dashed]up-> "WallSection"
+"PROTO_da6be1e8" -[#red,dashed]up-> "StructureUnit"
+"Wall_51_53" -[#red,dashed]up-> "Wall"
+"Wall_51_53" --> "769214a3" : "isPartOf"
+"Space_53" -[#red,dashed]up-> "InteriorOfAStructureUnit"
+"Space_53" --> "Wall_Section_LHS" : "isBoundedBy"
+"InteriorOfAStructureUnit" -[#blue]up-|> "PhysicallyBoundedSpace"
+"PROTO_da6be1e8" --> "769214a3" : "isPartOf"
+
+hide members
+@enduml

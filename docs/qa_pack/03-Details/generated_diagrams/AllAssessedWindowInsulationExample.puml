@@ -1,0 +1,37 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "DoubleGlazingAfter2002" << (I,#ccccff) >> #eeeeee;text:000000
+class "AllAssessedWindows" << (I,#ccccff) ies:FiniteClassOfElement >> #34a5eb;text:000000
+class "StructureUnit" << (C,#ccccff) building:StructureUnitOrSpace >> #ebe134;text:000000
+class "AssessWindowInsulation" << (C,#ccccff) building:AssessPerformanceOfInsulation >> #FFC0CB;text:000000
+}
+package data {
+class "PROTO_da6be1e8" << (I,#ccccff) >> #000000;text:ffffff
+class "AllWindowsAt53DoubleGlazedAfter2002" << (2,#ccccff) >> #000000;text:ffffff
+class "EV_4d3a20ce" << (I,#ccccff) >> #000000;text:ffffff
+class "AllWindows_53Ex" << (I,#ccccff) >> #000000;text:ffffff
+class "769214a3" << (I,#ccccff) >> #000000;text:ffffff
+class "PROTO_ST_5a5" << (I,#ccccff) >> #000000;text:ffffff
+class "EV_0d6a" << (I,#ccccff) >> #000000;text:ffffff
+note bottom of "PROTO_da6be1e8": 'label:\nThe StructureUnit regarded as 53, Woodbine'
+}
+package ies {
+class "FiniteClassOfElement" << (I,#ccccff) >> #34a5eb;text:000000
+}
+"AllAssessedWindows" -[#blue]up-|> "FiniteClassOfElement"
+"PROTO_da6be1e8" --> "769214a3" : "isPartOf"
+"AllWindows_53Ex" -[#red,dashed]up-> "AllAssessedWindows"
+"AllWindowsAt53DoubleGlazedAfter2002" -[#red,dashed]up-> "AllAssessedWindows"
+"PROTO_da6be1e8" -[#red,dashed]up-> "StructureUnit"
+"AllWindows_53Ex" --> "PROTO_da6be1e8" : "isPartOf"
+"EV_0d6a" -[#red,dashed]up-> "AssessWindowInsulation"
+"AllWindowsAt53DoubleGlazedAfter2002" -[#red,dashed]up-> "DoubleGlazingAfter2002"
+"AllWindowsAt53DoubleGlazedAfter2002" --> "AllWindows_53Ex" : "isStateOf"
+"EV_0d6a" --> "AllWindowsAt53DoubleGlazedAfter2002" : "assessedStateForEnergyPerformance"
+"AllWindowsAt53DoubleGlazedAfter2002" --> "PROTO_ST_5a5" : "isPartOf"
+"EV_0d6a" --> "EV_4d3a20ce" : "isPartOf"
+
+hide members
+@enduml

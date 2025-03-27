@@ -1,0 +1,38 @@
+
+
+```
+
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
+prefix ies: <http://ies.data.gov.uk/ontology/ies4#>
+prefix ex: <http://example.com>
+select ?subj ?postal_code ?assessment ?rating ?rating_class ?rating_value_repr {
+    ?postal_code a ies:PostalCode .
+    ?location ies:isIdentifiedBy ?postal_code .  # location must be a postal code
+    ?postal_code ies:representationValue ?postal_code_repr .
+    ?type rdfs:subClassOf* building:StructureUnit .
+    ?subj a ?type .  # all structure units
+    ?subj ies:inLocation ?location .   # within the bound postal code
+    ?subjState ies:isStateOf ?subj .
+    ?assessment building:assessedStateForEnergyPerformance ?subjState .
+    ?assessment a building:EPCAssessment .  # assessment event 
+    ?rating ies:isPartOf ?assessment .
+    ?rating a building:SAPRatingCalculation . # the calculation event
+    ?rating building:assessedStateForEnergyPerformance ?rating_state .   # the rating state being assessed
+    ?rating_state a ?rating_class .  # the class of the rating
+    ?rating_class ies:allHaveCharacteristic ?rating_characteristic . # the characteristic
+    ?rating_characteristic ies:hasValue ?rating_value .
+    ?rating_value ies:representationValue ?rating_value_repr .
+    filter(?rating_value_repr > 70) .
+    filter(?postal_code_repr in ("PO30 1AE", "PO36 8JS")) .
+
+    }
+
+```             
+
+When the above query is run against the sample data in the appendix, it will yield the following result:
+
+|===
+|subj|postal_code|assessment|rating|rating_class|rating_value_repr|
+|http://example.com/PROTO_da6be1e8|http://example.com/PCODE_PO30_1AE|http://example.com/EV_4d3a20ce|http://example.com/ST_8f5545ae|http://example.com/SAPRating74|74|
+
+|===

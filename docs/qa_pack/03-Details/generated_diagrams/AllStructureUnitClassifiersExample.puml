@@ -1,0 +1,50 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package data {
+class "EV_1a3" << (I,#ccccff) >> #000000;text:ffffff
+class "ST_2cfc" << (I,#ccccff) >> #000000;text:ffffff
+class "PROTO_ST_5a5" << (I,#ccccff) >> #000000;text:ffffff
+class "EV_049" << (I,#ccccff) >> #000000;text:ffffff
+class "ST_52c5" << (I,#ccccff) >> #000000;text:ffffff
+class "EV_20f" << (I,#ccccff) >> #000000;text:ffffff
+class "PROTO_da6be1e8" << (I,#ccccff) >> #000000;text:ffffff
+class "ST_ac8c" << (I,#ccccff) >> #000000;text:ffffff
+class "EV_4d3a20ce" << (I,#ccccff) >> #000000;text:ffffff
+note bottom of "EV_4d3a20ce": 'label:\nThe energy performance assessment of 53 Woodbine.'
+note bottom of "ST_ac8c": 'label:\nAt the time of assessment, 53 Woodbine is a house.'
+note bottom of "ST_2cfc": 'label:\nAt the time of assessment, 53 Woodbine is a mid-terrace.'
+note bottom of "ST_52c5": 'label:\nAt the time of assessment, 53 Woodbine had natural\nventilation.'
+}
+package building {
+class "MidTerrace" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
+class "DetermineTypeOfVentilation" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
+class "DetermineBuiltForm" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
+class "House" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
+class "NaturalVentilation" << (I,#ccccff) building:StructureUnitState >> #f5c720;text:000000
+class "DetermineStructureUnitType" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
+class "EPCAssessment" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
+}
+"ST_52c5" --> "PROTO_da6be1e8" : "isStateOf"
+"ST_52c5" --> "PROTO_ST_5a5" : "isPartOf"
+"EV_049" -[#red,dashed]up-> "DetermineBuiltForm"
+"EV_049" --> "EV_4d3a20ce" : "isPartOf"
+"ST_2cfc" -[#red,dashed]up-> "MidTerrace"
+"ST_2cfc" --> "PROTO_ST_5a5" : "isPartOf"
+"EV_4d3a20ce" -[#red,dashed]up-> "EPCAssessment"
+"EV_20f" -[#red,dashed]up-> "DetermineTypeOfVentilation"
+"EV_4d3a20ce" --> "PROTO_ST_5a5" : "assessedStateForEnergyPerformance"
+"EV_1a3" -[#red,dashed]up-> "DetermineStructureUnitType"
+"ST_2cfc" --> "PROTO_da6be1e8" : "isStateOf"
+"EV_1a3" --> "ST_ac8c" : "assessedStateForEnergyPerformance"
+"ST_ac8c" --> "PROTO_da6be1e8" : "isStateOf"
+"ST_ac8c" --> "PROTO_ST_5a5" : "isPartOf"
+"ST_52c5" -[#red,dashed]up-> "NaturalVentilation"
+"ST_ac8c" -[#red,dashed]up-> "House"
+"EV_20f" --> "EV_4d3a20ce" : "isPartOf"
+"EV_20f" --> "ST_2cfc" : "assessedStateForEnergyPerformance"
+"EV_049" --> "ST_2cfc" : "assessedStateForEnergyPerformance"
+"EV_1a3" --> "EV_4d3a20ce" : "isPartOf"
+
+hide members
+@enduml

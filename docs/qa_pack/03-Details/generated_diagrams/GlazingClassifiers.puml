@@ -1,0 +1,29 @@
+@startuml
+skinparam linetype ortho
+left to right direction 
+package ies {
+class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
+}
+package building {
+class "DoubleGlazingAfter2002" << (I,#ccccff) >> #eeeeee;text:000000
+class "ClassOfBuiltEntity" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
+class "ClassOfWindow" << (C,#ccccff) building:ClassOfBuiltEntity >> #34a5eb;text:000000
+class "GlazingType" << (C,#ccccff) building:ClassOfWindow >> #34a5eb;text:000000
+class "TripleGlazing" << (I,#ccccff) >> #eeeeee;text:000000
+class "DoubleGlazing" << (I,#ccccff) >> #eeeeee;text:000000
+class "SingleGlazing" << (I,#ccccff) >> #eeeeee;text:000000
+class "SecondaryGlazing" << (I,#ccccff) >> #eeeeee;text:000000
+class "DoubleGlazingBefore2002" << (I,#ccccff) >> #eeeeee;text:000000
+}
+"DoubleGlazing" -[#red,dashed]up-> "GlazingType"
+"SingleGlazing" -[#red,dashed]up-> "GlazingType"
+"DoubleGlazingBefore2002" -[#red,dashed]up-> "GlazingType"
+"DoubleGlazingAfter2002" -[#red,dashed]up-> "GlazingType"
+"ClassOfBuiltEntity" -[#blue]up-|> "ClassOfEntity"
+"ClassOfWindow" -[#blue]up-|> "ClassOfBuiltEntity"
+"SecondaryGlazing" -[#red,dashed]up-> "GlazingType"
+"TripleGlazing" -[#red,dashed]up-> "GlazingType"
+"GlazingType" -[#blue]up-|> "ClassOfWindow"
+
+hide members
+@enduml

@@ -1,0 +1,51 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package data {
+class "AllFloorsAt53Suspended" << (2,#ccccff) >> #000000;text:ffffff
+class "EV_4d3a20ce" << (I,#ccccff) >> #000000;text:ffffff
+class "Wall_Section_LHS" << (I,#ccccff) >> #000000;text:ffffff
+class "EV_1878" << (I,#ccccff) >> #000000;text:ffffff
+class "PROTO_da6be1e8" << (I,#ccccff) >> #000000;text:ffffff
+class "Space_53" << (I,#ccccff) >> #000000;text:ffffff
+class "AllFloorSectionsAt53Suspended" << (I,#ccccff) >> #000000;text:ffffff
+class "769214a3" << (I,#ccccff) >> #000000;text:ffffff
+class "AllWallSections_53Ex" << (I,#ccccff) >> #000000;text:ffffff
+class "PROTO_ST_5a5" << (I,#ccccff) >> #000000;text:ffffff
+class "AllFloors_53Ex" << (I,#ccccff) >> #000000;text:ffffff
+class "AllFloorSections_53Ex" << (I,#ccccff) >> #000000;text:ffffff
+note bottom of "PROTO_da6be1e8": 'label:\nThe StructureUnit regarded as 53, Woodbine'
+note bottom of "Space_53": 'label:\nA `building:Space` within 53 Woodside'
+}
+package building {
+class "InteriorOfAStructureUnit" << (C,#ccccff) building:PhysicallyBoundedSpace >> #ebe134;text:000000
+class "StructureUnit" << (C,#ccccff) building:StructureUnitState >> #ebe134;text:000000
+class "AllAssessedFloor" << (I,#ccccff) ies:FiniteClassOfElement >> #34a5eb;text:000000
+class "AssessFloorConstruction" << (C,#ccccff) building:AssessConstructionMethod >> #FFC0CB;text:000000
+class "Suspended" << (I,#ccccff) >> #eeeeee;text:000000
+class "AllAssessedFloorSection" << (I,#ccccff) ies:FiniteClassOfElement >> #34a5eb;text:000000
+}
+"AllFloorSectionsAt53Suspended" --> "AllFloorSections_53Ex" : "isPartOf"
+"AllFloorsAt53Suspended" -[#red,dashed]up-> "AllAssessedFloor"
+"Space_53" -[#red,dashed]up-> "InteriorOfAStructureUnit"
+"Space_53" --> "Wall_Section_LHS" : "isBoundedBy"
+"EV_1878" --> "EV_4d3a20ce" : "isPartOf"
+"Space_53" --> "PROTO_da6be1e8" : "isPartOf"
+"EV_1878" --> "AllFloorSectionsAt53Suspended" : "assessedStateForEnergyPerformance"
+"AllFloorsAt53Suspended" -[#red,dashed]up-> "Suspended"
+"AllFloorSectionsAt53Suspended" --> "AllFloorsAt53Suspended" : "isPartOf"
+"AllFloors_53Ex" --> "769214a3" : "isPartOf"
+"AllFloorsAt53Suspended" --> "AllFloors_53Ex" : "isStateOf"
+"AllFloors_53Ex" -[#red,dashed]up-> "AllAssessedFloor"
+"AllFloorsAt53Suspended" --> "PROTO_ST_5a5" : "isPartOf"
+"EV_1878" -[#red,dashed]up-> "AssessFloorConstruction"
+"Space_53" --> "AllFloorSections_53Ex" : "isBoundedBy"
+"Space_53" --> "AllWallSections_53Ex" : "isBoundedBy"
+"AllFloorSections_53Ex" --> "AllFloors_53Ex" : "isPartOf"
+"PROTO_da6be1e8" --> "769214a3" : "isPartOf"
+"AllFloorSectionsAt53Suspended" -[#red,dashed]up-> "AllAssessedFloorSection"
+"PROTO_da6be1e8" -[#red,dashed]up-> "StructureUnit"
+"AllFloorSections_53Ex" -[#red,dashed]up-> "AllAssessedFloorSection"
+
+hide members
+@enduml

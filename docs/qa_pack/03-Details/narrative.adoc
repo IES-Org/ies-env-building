@@ -1,0 +1,429 @@
+= 03 - Energy Performance Certificate Details
+
+In this section we look at the details that make up the energy performance beyond the simple letters, A through G, of the previous section.
+
+The energy performance assessment is a point in time view of the state of each `building:StructureUnit`.  In order to give some flexibility to recording the diversity of the various parts of the assessment, we use a number of `rdfs:subClass(es)Of` `building:EPCAssessment`. As the `rdfs:range` of `ies:assessed` is `rdfs:Resource` we find it too general for this purpose.  We introduce a `rdfs:subPropertyOf` of it, `building:assessedStateForEPC`, with a range of `ies:State` to ensure that the EPC Assessment is based on states.
+
+We further introduce `building:EnergyPerformanceAssessment` as a `rdfs:subClassOf` `ies:Assessment`.  Details are added as `rdfs:subClass(es)Of`.
+
+== 03.1 SAP Ratings
+
+The UK Energy Performance Certificate (EPC) is determined by assessing the energy efficiency of a property, using a Standard Assessment Procedure (SAP) rating as its basis. SAP evaluates the energy performance of buildings on a scale from 1 to 100+ based on factors such as insulation, heating systems, ventilation, and renewable energy installations. The resulting SAP score translates into an EPC rating, ranging from A (most efficient) to G (least efficient), offering homeowners and buyers an insight into energy costs and environmental impact.
+
+Additionally there is a Reduced Data Standard Assessment Procedure (RdSAP).  RdSAP is a simplified version of the Standard Assessment Procedure (SAP) used to evaluate the energy performance of existing buildings. Unlike SAP, which requires detailed construction data, RdSAP relies on default values and limited property information, such as building age, type, insulation, heating systems, and windows. This streamlined approach allows for quicker and cost-effective energy assessments while still producing reliable Energy Performance Certificates (EPCs).  Sample data used for this domain ontology is based on the RdSAP information.
+
+In the sample data, there are two measures in addition to the letters A-G that summarize the energy performance:
+
+- Environmental Impact Rating
+- SAP Rating
+
+The diagram below shows the placement of the calculation (assessment), the state being assessed, and the value in the domain ontology.  Notice that the state is achieved through the `building:ClassOfStructureUnitState` and the `ies:powertype` mechanism.
+
+image::generated_diagrams/EnergyPerformanceCalculation.png[Energy Performance Calculation]
+
+The basic pattern for the details of the EPC is: A `building:EnergyPerformanceAssessment` `building:assessedStateForEnergyPerformance` an `ies:State` of interest.  We additionally implement the `building:StructureUnitState` via the appropriate `building:ClassOfStructureState`. To make example more concise we have a re-usable `rdfs:Class` for each of possible values.  The `building:EnergyPerformanceAssessment` becomes `ies:isPartOf` the overall `building:EPCAssessment`.  This usage is shown using the example data below:
+
+image::generated_diagrams/EnergyPerformanceCalculationExample.png[Energy Performance Calculation Example]
+
+Notice that instead of using the general purpose `building:EPCAssessment`, we have specific `ies:Assessments` which are part of the main assessment.  In some cases, we can re-use the main assessment.
+
+== 03.2 Classifiers that denote the target or impact the EPC determination 
+
+The sample data is exclusively for residential dwellings.  However, we recognize that there are different purposes. We develop a classifier for the Main Purpose of Use.  At this stage we only distinguish between residential dwellings and commercial use.  Since, the use of a structure can change, we subclass `building:ClassOfStructureUnitState` and explicitly make the classifications subclasses of `building:StructureUnitState`.
+
+These recommendations are illustrated in the diagram below:
+
+image:generated_diagrams/MainPurposeOfUse.png[Main Purpose Of Use]
+
+Notice the use of `ies:powertype` which is the IES standard for complex classifiers.  We explicitly add the appropriate `rdfs:subClassOf`.  The sample data using this classifier is as shown below.
+
+image:generated_diagrams/MainPurposeOfUseExample.png[Main Purpose Of Use Example]
+
+We create an instance of the assessment event `building:DetermineMainPurposeOfUse` which is part of the overall `building:EPCAssessment`. It assessed the state of being a `building:ResidentialDwelling` is both `ies:isStateOf` 53 Woodbine.
+
+There are three other broad classifiers for `building:StructureUnitState` that exactly follows the pattern above: `building:StructureUnitType`, `building:BuiltForm`, and `building:Ventilation`footnote:[While we could model the ventilation systems in some detail, the sample data only sets out some basic categories of ventilation].  These are illustrated in the diagram below.  The diagram has been intentionally rotated to make it easier to fit this document.
+
+image:generated_diagrams/AllStructureUnitClassifiers.png[All Structure Unit Classifiers]
+
+The values from the sample data for 53 Woodbine are shown below:
+
+image:generated_diagrams/AllStructureUnitClassifiersExample.png[All Structure Unit Classifiers Example]
+
+Notice the repeating pattern of `ies:isPartOf` `building:EnergyPerformanceAssessment` and the `building:StructureUnitState` being `building:assessedStateForEnergyPerformance`.
+
+== 03.3 Monetary Estimates
+
+The concept of money in IES 4.3 is summarized in the as-is diagram below.  It mainly relates to the transfer of an amount of money - `ies:MoneyTransfer` and `ies:AmountOfMoney`.
+
+image:generated_diagrams/MoneyTransferAsIs.png[Money Transfer As-Is]
+
+The data in the sample is either a summary of the past year's energy costs or an overall estimate of the energy costs.  We have chosen to regard the cost proved as **estimates** of costs.  Our approach is described in the sections that follow.
+
+In the diagram below, we add `building:CostEstimate` as a sub class of `building:EnergyPerformanceAssessment` and the various estimates as as sub classes of `building:CostEstimate`. 
+
+image:generated_diagrams/MonetaryEstimates.png[Monetary Estimates]
+
+Before turning to the data, we need a method of describing 'per year'.  We subClass `ies:Duration` for this purpose, describing an `ies:NormalCalendarYear` as consisting of 356 days.
+
+image:generated_diagrams/NormalCalendarYear.png[Normal Calendar Year]
+
+=== Domestic Heating Cost Estimate
+
+Our data shows domestic heating cost of £381.00 per annum at 53 Woodbine.  The diagram below illustrates this.
+
+image:generated_diagrams/DomesticHeatingCostExample.png[Domestic Heating Cost Example]
+
+Notice that we continue the pattern of attaching these `ies:Assessments` to the main `ies:State` that is the overall `building:EPCAssessment`.
+
+The balance all fall into the same pattern and are shown in bulk below:
+
+image:generated_diagrams/AllCostEstimatesExample.png[All Cost Estimates Example]
+
+
+== 03.4 Spaces and Built Entities
+
+The definition of `building:Structure` implies some additional classes that are described here.
+
+=== `building:Space`
+
+As we set out in 01-Identifier of this pack, the `building:Space` that is enclosed by a structure is often divided into smaller `building:Space`s by various arrangement of `building:BuiltElements`.  `building:Space` has subclasses (`rdfs:subClassOf`): `building:PhysicallyBoundedSpace`.  As illustrated in the diagram below:
+
+image:generated_diagrams/BuiltEntities.png[Built Entities]
+
+There are three important ideas to highlight: 
+
+- As set out in 01-Identifier above, we have a new `rdfs:subClassOf` `ies:Entity`, being the conventional parts of buildings.  This is consistent with the conventional architecture models see link:https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuiltElement>[Ifc Built Element]
+
+- We introduce the idea that `building:BuiltEntities` are indeed `ies:Entity` and that parts (sections) of them can be the boundaries of some `building:PhysicallyBoundSpace`; conventionally walls, floors and roofs.
+
+- We introduce the notion of a *section of* wall, floor, roof.  This is needed to handle those situations where a `building:Building` has a `building:Wall`, and we need to recognize part of it as the boundary of an `building:PhysicallyBoundedSpace`.
+
+=== Walls and their sections
+
+The image below shows the google street view from the front of the building in a main two rows of sample data.
+
+image:supporting_assets/DefiningAWall.png[Front of 53 Woodbine and Napoleon's Landing]
+
+In the upper image we see The front of Napoleon's Landing.  It could be argued from the image that the front of the building consists of a number of walls as there are clear concrete separators between each storey.  In this sort of construction, the skeleton is cast for the whole building and then the walls are built between them footnote:[Of course we may not care about that based on the level of detail we are trying to convey.  We are trying to recreate the engineering artifacts, we merely need as much precision as necessary for our specific use case.].  It is more difficult to argue that there is a separate wall in front of each flat/apartment on each storey.  We would rather create sections of the wall that are the boundaries of each flat.
+
+In the case of the lower panel, the wall between units 51 and 53 also have some nuance.  Is it one wall with each unit sharing a section of it, or do we regard them as separate walls?  Ultimately, is a question of modelling at an appropriate level of grain.
+
+The diagram below isolates the classes describing walls.
+
+image:generated_diagrams/WallEntities.png[Wall Entities]
+
+Notice we have two `building:ClassOfWall` whose in instances will set out walls by insulation method, and walls by construction method.
+
+==== A specific Wall
+
+In the example data we have modelled the wall between 51 and 53 Woodbine, as shown below:
+
+image:generated_diagrams/WallExample.png[Wall Example]
+
+Notice that we have introduced the `rdfs:subClassOf` `building:PhysicallyBoundedSpace` `building:InteriorOfAStructureUnit` as the complete interior space, the boundary of which is the subject of certain energy performance analyses.
+
+In the example, we describe, mainly using part-hood (`ies:isPartOf`) the fact the a section of the wall between units 51 and 53 is part of the boundary of 53 Woodbine's interior space.
+
+==== Assessing All Walls
+
+Having a method for representing in some detail specific walls, we turn our attention to the energy performance sample data.  This gives values for *all* walls rather than a specific wall.  In order to model this, we will use `ies:FiniteClassOfElement` as follows:
+
+We establish a `building:AllAssessedWalls` and a `building:AllAssessedWallSections` as respective instances of `building:ClassOfWall` and `building:ClassOfWallSection` that are also `rdfs:subClassOf` `ies:FiniteClassOfElement`.  This allows individual `building:Wall` and `building:WallSections` to be "aggregated" following the IES pattern for finite collections.  Doing so creates, via the the `ies:powertype`, an `rdfs:subClassOf` `building:Wall` or `building:WallSection`.  The sample data instance `ex:AllWallsAt53Insulated` of `building:AllAssessedWall`, in a sense "fuses" all `building:InsulatedWalls` into a single `building:Wall`, a section of which is the boundary of the `building:InteriorOfAStructureUnit` of 53 Woodbine. This rather complicated arrangement is show in the diagram below:
+
+image:generated_diagrams/AllAssessedWallsExample.png[Insulated Walls as a collection]
+
+Notice the we have four "fusions" that follow the `ies:FiniteClassOfElement` pattern: two for walls (assessed walls of 53 Woodbine and those assessed as insulated), and two for wall section (wall sections of 53 Woodbine and those that are insulated). 
+
+`building:InsulatedWall` is one of the classifications via `building:WallInsulation`, the other one is `building:WallConstruction`.  All available values from the sample data are shown in the diagram below:
+
+image:generated_diagrams/WallClassifiers.png[Wall Classifiers]
+
+We have also added the appropriate data for `building:WallConstruction` in the diagram below:footnote:[The sample data stated this is a "TimberFrame" which is hard to believe looking at the photo of 53 Woodbine.]
+
+image:generated_diagrams/AllAssessedWallConstructionExample.png[All Assessed Wall Construction Example]
+
+=== Flooring
+
+Flooring follows the same pattern as above.  The sample data as set out in Section 01 - Identifier did not have any details of specific walls, floors, roofs etc.  We introduced a made-up wall to illustrate the interplay between floors and section of floors.  The situation for floors is analogous and we do not provide made-up data about any single floor.
+
+We move to the classification of `building:Floor(s)` suggested by the provided data.  The diagram below shows the classifications.
+
+image:generated_diagrams/FloorClassifiers.png[Floor Classifiers]
+
+53 Woodbine has entries for both floor construction as well as floor insulation.  We start with the example for floor insulation.
+
+image:generated_diagrams/AllAssessedFloorInsulationExample.png[All Assessed Floor Insulation Example]
+
+As in the floor example we have four "fusions" that follow the `ies:FiniteClassOfElement` pattern: two for floors (assessed floors of 53 Woodbine and those assessed as insulated), and two for floor section (floor sections of 53 Woodbine and those that are insulated). 
+
+Treating floor construction in a similar way we get:
+
+image:generated_diagrams/AllAssessedFloorConstructionExample.png[All Assessed Floor Construction Example]
+
+=== Roofing
+
+Roofing follows the same pattern as above.  The sample data as set out in Section 01 - Identifier did not have any details of specific walls, floors, roofs etc.  We introduced a made-up wall to illustrate the interplay between roofs and section of roofs.  The situation for roofs is analogous and we do not provide made-up data about any single Roof.
+
+We move to the classification of `building:Roof(s)` suggested by the provided data.  The two diagrams below shows the classifications.  First, roof thickness, because it has the most values; then roof insulation and roof construction.
+
+image:generated_diagrams/RoofClassifiersInsulationThickness.png[Roof Classifiers Insulation Thickness]
+
+image:generated_diagrams/RoofClassifiersConstructionAndInsulationLocation.png[Roof Classifiers Construction And Insulation Location]
+
+53 Woodbine has entries for both roof construction, roof insulation thickness, and roof insulation location.  We start with the example for roof insulation thickness.
+
+We have four "fusions" that follow the `ies:FiniteClassOfElement` pattern: two for roofs (assessed roofs of 53 Woodbine and those assessed at 200m), and two for roof section (roof sections of 53 Woodbine and those that are (indirectly) assessed at 200m). 
+
+image:generated_diagrams/AllAssessedRoofInsulationThicknessExample.png[All Assessed Roof Insulation Thickness Example]
+
+Treating roof construction in a similar way we get:
+
+image:generated_diagrams/AllAssessedRoofConstructionExample.png[All Assessed Roof Construction Example]
+
+Treating roof insulation location we get:
+
+image:generated_diagrams/AllAssessedRoofInsulationLocationExample.png[All Assessed Roof Insulation Location Example]
+
+=== Windows
+
+Window insulation is through the degree of double glazing.  The glazing categories in the sample data are set out in the diagram below:
+
+image:generated_diagrams/GlazingClassifiers.png[Glazing Classifiers]
+
+As `building:Window(s)` cannot be shared between `building:StructureUnit(s)`, the "fusion" is much simpler.  The sample data for 53 Woodbine is shown in the diagram below:
+
+image:generated_diagrams/AllAssessedWindowInsulationExample.png[All Assessed Window Insulation Example]
+
+=== CO2 Emissions
+
+IES provides a generalized "stuff" pattern for "an element that is highly dissectivefootnote:[dissective is not a common word and can better be understood as divisible, fragmented, or granular] or generally uncountable. For example, sand, water, gas and coffee.".
+
+For example, if coffee is an instance of stuff it means all coffee ever.  My bottle of instant coffee is part of that.  But we need to be able to refer to a specific portion of coffee, as we want to ascribe characteristics to it - like weight.  This leads us to `building:StuffPortion` as "part of some stuff and has the composition or origin that is characteristic of that stuff".  In our example, the instant coffee in my jar is a portion of coffee.
+
+We have modelled CO2 using this pattern as illustrated in the diagram:
+
+image:generated_diagrams/CO2AsStuff.png[CO2 As Stuff]
+
+Notice that the portion of CO2 in the diagram is defined in data (not domain ontology) as an instance of `building:ChemicalCompoundPortion`.
+
+We additionally need to consider what we are measuring and how that translates into the ontology.  As in many of the previous examples, we are dealing with part of an `building:EPCAssessment`.  Like the previous cases we need an `ies:State` as the range of `building:assessedStateForEnergyPerformance`.  We have modelled the applicable state as `building:CO2Released` which is the `ies:BoundingState` for the `building:CO2Release` event.  The idea is that the release event starts at the beginning of a `building:TypicalYear` ("An `ies:Duration` that is 365 days long") and is assessed at the `building:Released` bounding state.
+
+The diagram below isolates the `ies:Event` and the `ies:BoundingState`.
+
+image:generated_diagrams/CO2EventsAndStates.png[CO2 Events And States]
+
+We now have everything we need for our sample data for 53 Woodbine with an assessed CO2 Emission of 23 tonnes.  This is shown in the diagram below:
+
+image:generated_diagrams/CO2EmissionExample.png[CO2 Emission Example]
+
+=== Construction Age Band
+
+Following the established pattern of assessment of a state, we set up `building:DetermineConstructionAgeBand` as the `ies:subClassOf` `building:EPCAssessment` which is part of the overall assessment.
+
+The state we are assessing is an instance of `building:ConstructedState` which is associated with an `ies:ArbitraryPeriod` which `ies:startsIn` the beginning of 2003 and `ies:endsIn` the end of 2006.
+
+The example is set out below:
+
+image:generated_diagrams/ConstructionAgeBandExample.png[Construction Age Band Example]
+
+=== Floor Area
+
+To record total floor area we set up `building:DetermineTotalFloorArea` as the `ies:subClassOf` `building:EPCAssessment` which is part of the overall assessment.
+
+In this case we are assessing the state of the "fused" floor sections of 53 Woodbine from our flooring examples above.
+
+The diagram below shows the total floor area of our sample data:
+
+image:generated_diagrams/TotalFloorAreaExample.png[Total Floor Area Example]
+
+== 03.5 - Heating Systems
+
+There is prior work no Heating Systemsfootnote:[The work was carried out under a previous Scope Of Work].  The justification for the ontology are documented in the sub-folder "0-HeatingSystems Prior Work.  The folder contains a Microsoft Word narrative and .trig file which is the recommended changes or addition to the ontology.
+
+We have edited these recommendations to better fit in the style of this domain ontology without compromising the semantics of the original work. 
+
+While IES 4.3 has notion of System as a subClassOf Device, we have maintained `building:TechnicalSystem` as a parallel definition in this domain ontology.footnote:[We have raised an issue #30 on `ies-common` to determine if they are ready for merging]
+
+Here we will provide a very short summary and a few diagrams for reference.
+
+As our domain is mainly focused on energy performance, only `building:TechnicalSystems` dealing with heating are listed as shown in the diagram below:
+
+image:generated_diagrams/HeatingSystems.png[Heating Systems]
+
+The model for energy sources makes extensive use of the "Stuff" pattern described earlier.  For completeness the details are provided in the diagram below:
+
+image:generated_diagrams/EnergySource.png[Energy Source]
+
+Notice that some energy source are both fuels as well as renewable fuels.  Also, the part-hood of some of them, for example "wood pellets" isPartOf "wood".
+
+=== Open Fireplaces
+
+The sample data suggests a need to have a count of the number of open fireplaces.  We use the `ies:FiniteElement` pattern to achieve this as set out below:
+
+image:generated_diagrams/CountOfFireplaces.png[Count Of Fireplaces]
+
+=== Describing the Heating System
+
+The form of the supplied data for heating systems and fuel needed a little unpacking into `building:EnergySource`, `building:HeatProductionSystem`, `building:HeatDistributionSystem` and `building:HeatControlSystem`.  In the sample data for 53 Woodbine we have main gas (energy source), boiler (heat producer), radiators (heat distribution), and "2106" (heat controller).
+
+We show this data in the diagram below:
+
+image:generated_diagrams/HeatingSystemsDetailExample.png[Heating Systems Detail Example]
+
+We apply this to our familiar pattern for parts of `building:EPCAssessment` as shown below:
+
+image:generated_diagrams/HeatingSystemsExample.png[Heating Systems Example]
+
+
+// TODO
+
+**Renewables:** 0
+
+== Competency Questions
+
+To retrieve the details of the energy performance evaluation, we firstly need to retrieve the top-level event as all other details have been arranges as parts of (`ies:isPartOf`) this main assessment event.  We will use the retrieval by postal code as the illustration of the progression of the queries.
+
+The query below returns (the URIs of) the subject, the postal code, and the EPC Assessment Event that contains all the details as parts.
+
+include::../examples/retrieve_all_epc_assessments_with_postal_codes.adoc[]
+
+
+=== CQ1
+
+**Context:** As a retrofit agent, I want to know all the residential properties with a particular energy performance score above or below a certain level.
+
+For CQ1, we can remove the postal code and we will get all EPC Assessment Events as shown below:
+
+include::../examples/all_epcs_of_structure_units.adoc[]
+
+We now add the event that is the calculation of the EPC Rating and retrieve their rating values.
+
+include::../examples/retrieve_all_epc_ratings.adoc[]
+
+Notice that we have implemented the rating of 74 as a class rather than just its value.
+
+We now simply filer these results for any rating greater than a certain amount.
+
+include::../examples/retrieve_all_epc_ratings_greater_than_x.adoc[]
+
+Which complete CQ1.
+
+
+=== CQ2
+
+**Context:** Same as CQ1, but based on a particular EPC letter (A-G)
+
+CQ2 completed in section 02-Basic above.
+
+=== CQ3
+
+**Context:** As CQ1 and CQ2, but restricted to a single UK postal code
+
+Section 02-Basic above had the example of the letter value of the EPC for a postal code.  Below we show the query for the rating value.
+
+include::../examples/retrieve_all_epc_ratings_greater_than_x_for_a_postal_code.adoc[]
+
+Which completes CQ3.
+
+=== CQ4
+
+**Context:** As in CQ1-3, but for a group of postal codes
+
+Simply be replacing the `bind(...)` statement with the appropriate filer, we complete CQ4.
+
+include::../examples/retrieve_all_epc_ratings_greater_than_x_for_a_collection_of_postal_code.adoc[]
+
+Which completes CQ4.
+
+=== CQ5
+
+**Context:** As in CQ1-3, but for an area defined by a latitude/longitude boundary 
+
+On-hold pending geo-location QA
+
+=== CQ6
+
+**Context:** As in CQ1-3, but for an area defined by an UK Ordnance Survey boundary
+
+On-hold pending geo-location QA
+
+=== CQ7
+
+**Context:** As in any of CQ1-6, with the specific details of all insulation.
+
+We have arranged the assessment in such a way that all insulation related assessments are `rdfs:subClass(es)Of` `building:AssessPerformanceOfInsulation`.  This makes this competency question easy:
+
+include::../examples/insulation_related_assessments.adoc[]
+
+Remember each of these has a slightly different structure.  For example, our sample includes.
+
+```turtle
+ex:EV_6a4f a building:DetermineRoofInsulationLocation ;
+    ies:isPartOf ex:EV_4d3a20ce ;
+    building:assessedStateForEnergyPerformance ex:AllRoofSectionsAt53LoftInsulated .
+
+ex:AllRoofs_53Ex a building:AllAssessedRoof ; # Potential Duplicate
+    ies:isPartOf ex:769214a3 .
+
+ex:AllRoofSections_53Ex a building:AllAssessedRoofSection ; # Potential Duplicate
+    ies:isPartOf ex:AllRoofs_53Ex .
+
+ex:AllRoofsAt53LoftInsulated a building:AllAssessedRoof, building:LoftInsulation ;
+    ies:isStateOf ex:AllRoofs_53Ex ; 
+    ies:isPartOf  ex:PROTO_ST_5a5 .
+
+ex:AllRoofSectionsAt53LoftInsulated a building:AllAssessedRoofSection ;
+    ies:isPartOf ex:AllRoofsAt53LoftInsulated, ex:AllRoofSections_53Ex .
+```
+
+where the roof (more accurately all the assessed sections of the roof) are loft insulated.
+
+Unpacking each of these requires the nuanced approach used in this narrative.  What we have illustrated here is how to get to the list of the various insulation sub-assessments used.
+
+Appropriate filters should be set as illustrated earlier for the conditions:
+
+- single postal code
+- group of postal codes
+- rating greater than a certain level
+- letter ratings less that a certain value
+- boundary determined by latitude/longitude
+- boundary set with reference to the ordnance survey
+
+This complete CQ7.
+
+=== CQ8
+
+**Context:** As in any of CQ1-6, with specific details of the heating systems installed with particular emphasis on the fuel types used
+
+In the sample query and results below we find a boiler based heat production system that requires fuel gas.
+
+include::../examples/heating_system_fuel_used.adoc[]
+
+Appropriate filters should be set as illustrated earlier for the conditions:
+
+- single postal code
+- group of postal codes
+- rating greater than a certain level
+- letter ratings less that a certain value
+- boundary determined by latitude/longitude
+- boundary set with reference to the ordnance survey
+
+This completes CQ8.
+
+=== CQ9
+
+**Context** Provide the details of the energy performance review for a single property identified by the UPRN for that property
+
+The query below returns the 22 parts of the overall assessment for the UPRN of 53 Woodbine Close.
+
+include::../examples/details_by_uprn.adoc[]
+
+As each is specialised in its own way, we don't go any further here as the details simply need to be retrieved for each according to the definition discussed throughout this document.
+
+This complete CQ9.
+
+== Test Results
+
+Test results are kept up to date and can be found in the folder under the tests directory - test_run_log.
+
+As of the commit associated with this report, all test were passed or met their technical thresholds

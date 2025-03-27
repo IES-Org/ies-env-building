@@ -1,0 +1,79 @@
+@prefix : <http://ies.data.gov.uk/diagram-specification/> .
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+[] a :DiagramSpecification ;
+    rdfs:label "Energy Source" ;
+    :diagramDirection "LR" ;
+    :outputTo "EnergySource" .
+
+:ies_container a :DiagramContainer ;
+    :basedOnNamespace ies: ;
+    rdfs:label "ies" ;
+    :containerColour "#eeffff" .
+
+:building_container a :DiagramContainer ;
+    :basedOnNamespace building: ;
+    rdfs:label "building" ;
+    :containerColour "#eeffff" .
+
+:exclusions a :EdgeExclusionList ;
+    :consistsOf rdfs:label,
+        rdfs:comment .
+
+[] a :HierarchySpecification ;
+    :focusNode building:EnergySource ;
+    :direction "both" .
+
+[] a :HierarchySpecification ;
+    :focusNode building:EnergySource ;
+    :direction "down" ;
+    :basedOn rdf:type .
+
+[] a :HierarchySpecification ;
+    :focusNode building:Fuel ;
+    :direction "down" ;
+    :basedOn rdf:type .
+
+[] a :HierarchySpecification ;
+    :focusNode building:RenewableEnergySource ;
+    :direction "down" ;
+    :basedOn rdf:type .
+
+[] a :NodeDetailSpecification ;
+    :focusNode building:Anthracite ;
+    :excludes :exclusions .
+
+[] a :NodeDetailSpecification ;
+    :focusNode building:LPG ;
+    :excludes :exclusions .
+
+[] a :NodeDetailSpecification ;
+    :focusNode building:NaturalFuelGas ;
+    :excludes :exclusions .
+
+[] a :NodeDetailSpecification ;
+    :focusNode building:SmokelessCoal ;
+    :excludes :exclusions .
+
+[] a :NodeDetailSpecification ;
+    :focusNode building:WoodChips ;
+    :excludes :exclusions .
+
+[] a :NodeDetailSpecification ;
+    :focusNode building:WoodLogs ;
+    :excludes :exclusions .
+
+[] a :NodeDetailSpecification ;
+    :focusNode building:WoodPellets ;
+    :excludes :exclusions .
+
+
+
+
+

@@ -1,0 +1,33 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "ChemicalCompoundReleased" << (C,#ccccff) ies:BoundingState >> #f5c720;text:000000
+class "CO2Emission" << (C,#ccccff) building:ChemicalCompoundRelease >> #FFC0CB;text:000000
+class "CO2Released" << (C,#ccccff) building:ChemicalCompoundReleased >> #f5c720;text:000000
+class "ChemicalCompoundRelease" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
+}
+package ies {
+class "Thing" << (C,#ccccff) http://www.w3.org/2000/01/rdf-schema#:Resource >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) ies:Thing >> #eeeeee;text:000000
+class "BoundingState" << (C,#ccccff) ies:ContinuousState >> #f5c720;text:000000
+class "State" << (C,#ccccff) ies:Element >> #f5c720;text:000000
+class "ContinuousState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "Event" << (C,#ccccff) ies:Element >> #FFC0CB;text:000000
+}
+package http {
+class "Resource" << (I,#ccccff) >> #eeeeee;text:000000
+}
+"ContinuousState" -[#blue]up-|> "State"
+"ChemicalCompoundReleased" -[#blue]up-|> "BoundingState"
+"ChemicalCompoundRelease" -[#blue]up-|> "Event"
+"CO2Emission" -[#blue]up-|> "ChemicalCompoundRelease"
+"Event" -[#blue]up-|> "Element"
+"State" -[#blue]up-|> "Element"
+"BoundingState" -[#blue]up-|> "ContinuousState"
+"CO2Released" -[#blue]up-|> "ChemicalCompoundReleased"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+
+hide members
+@enduml

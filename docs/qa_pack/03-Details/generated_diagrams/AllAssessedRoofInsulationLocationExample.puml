@@ -1,0 +1,53 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package data {
+class "769214a3" << (I,#ccccff) >> #000000;text:ffffff
+class "AllRoofSectionsAt53LoftInsulated" << (I,#ccccff) >> #000000;text:ffffff
+class "EV_6a4f" << (I,#ccccff) >> #000000;text:ffffff
+class "Space_53" << (I,#ccccff) >> #000000;text:ffffff
+class "EV_4d3a20ce" << (I,#ccccff) >> #000000;text:ffffff
+class "Wall_Section_LHS" << (I,#ccccff) >> #000000;text:ffffff
+class "AllRoofSections_53Ex" << (I,#ccccff) >> #000000;text:ffffff
+class "AllFloorSections_53Ex" << (I,#ccccff) >> #000000;text:ffffff
+class "PROTO_da6be1e8" << (I,#ccccff) >> #000000;text:ffffff
+class "PROTO_ST_5a5" << (I,#ccccff) >> #000000;text:ffffff
+class "AllRoofs_53Ex" << (I,#ccccff) >> #000000;text:ffffff
+class "AllWallSections_53Ex" << (I,#ccccff) >> #000000;text:ffffff
+class "AllRoofsAt53LoftInsulated" << (2,#ccccff) >> #000000;text:ffffff
+note bottom of "Space_53": 'label:\nA `building:Space` within 53 Woodside'
+note bottom of "PROTO_da6be1e8": 'label:\nThe StructureUnit regarded as 53, Woodbine'
+}
+package building {
+class "StructureUnit" << (C,#ccccff) building:StructureUnitOrSpace >> #ebe134;text:000000
+class "AllAssessedRoofSection" << (I,#ccccff) ies:FiniteClassOfElement >> #34a5eb;text:000000
+class "AllAssessedRoof" << (I,#ccccff) ies:FiniteClassOfElement >> #34a5eb;text:000000
+class "LoftInsulation" << (I,#ccccff) >> #eeeeee;text:000000
+class "InteriorOfAStructureUnit" << (C,#ccccff) building:PhysicallyBoundedSpace >> #ebe134;text:000000
+class "DetermineRoofInsulationLocation" << (C,#ccccff) building:AssessPerformanceOfInsulation >> #FFC0CB;text:000000
+}
+"Space_53" -[#red,dashed]up-> "InteriorOfAStructureUnit"
+"PROTO_da6be1e8" -[#red,dashed]up-> "StructureUnit"
+"Space_53" --> "Wall_Section_LHS" : "isBoundedBy"
+"PROTO_da6be1e8" --> "769214a3" : "isPartOf"
+"AllRoofsAt53LoftInsulated" -[#red,dashed]up-> "LoftInsulation"
+"AllRoofSectionsAt53LoftInsulated" --> "AllRoofSections_53Ex" : "isPartOf"
+"AllRoofsAt53LoftInsulated" --> "AllRoofs_53Ex" : "isStateOf"
+"AllRoofs_53Ex" -[#red,dashed]up-> "AllAssessedRoof"
+"AllRoofSectionsAt53LoftInsulated" -[#red,dashed]up-> "AllAssessedRoofSection"
+"Space_53" --> "PROTO_da6be1e8" : "isPartOf"
+"Space_53" --> "AllRoofSections_53Ex" : "isBoundedBy"
+"EV_6a4f" --> "AllRoofSectionsAt53LoftInsulated" : "assessedStateForEnergyPerformance"
+"AllRoofSections_53Ex" --> "AllRoofs_53Ex" : "isPartOf"
+"AllRoofsAt53LoftInsulated" -[#red,dashed]up-> "AllAssessedRoof"
+"AllRoofSectionsAt53LoftInsulated" --> "AllRoofsAt53LoftInsulated" : "isPartOf"
+"AllRoofsAt53LoftInsulated" --> "PROTO_ST_5a5" : "isPartOf"
+"AllRoofSections_53Ex" -[#red,dashed]up-> "AllAssessedRoofSection"
+"EV_6a4f" --> "EV_4d3a20ce" : "isPartOf"
+"Space_53" --> "AllFloorSections_53Ex" : "isBoundedBy"
+"AllRoofs_53Ex" --> "769214a3" : "isPartOf"
+"EV_6a4f" -[#red,dashed]up-> "DetermineRoofInsulationLocation"
+"Space_53" --> "AllWallSections_53Ex" : "isBoundedBy"
+
+hide members
+@enduml

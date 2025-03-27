@@ -1,0 +1,119 @@
+
+@prefix must: <https://mustrd.com/model/> . 
+@prefix test-data: <https://ttp://ies.data.gov.uk/ontology/test/> . 
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> . 
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> . 
+@prefix ex: <http://example.com> . 
+
+test-data:structures_at_a_postal_code_collection
+    a          must:TestSpec ;
+    must:given 
+     
+    [ a must:FileDataset ;
+                    must:file "data.ttl" ;
+                ] , 
+     
+    [ a must:FileDataset ;
+                    must:file "../../common/src/ontology/ontology.ttl" ;
+                ] , 
+     
+    [ a must:FileDataset ;
+                    must:file "../../src/ontology/ies-building1.ttl" ;
+                ]  ; 
+    
+    must:when  [ a must:TextSparqlSource ;
+                    must:queryText """
+
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
+prefix ies: <http://ies.data.gov.uk/ontology/ies4#>
+prefix ex: <http://example.com>
+select * {
+    ?postal_code a ies:PostalCode .
+    ?postal_code ies:representationValue ?postal_code_repr .
+    ?location a ies:Location .
+    ?location ies:isIdentifiedBy ?postal_code .
+    ?location a ?loc_type .
+    ?loc_type rdfs:subClassOf* ies:Location .
+    ?s ies:inLocation ?location .
+    ?s a ?o .
+    ?o rdfs:subClassOf* building:Structure .
+    filter (?postal_code_repr in ("PO30 1AE", "PO36 8JS"))
+    }
+
+
+                    """ ;
+                    must:queryType must:SelectSparql ;
+                ];
+    must:then [
+        a must:TableDataset ;
+        must:hasRow [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "loc_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies4#Location> ; 
+                ] , 
+        
+                [
+                must:variable "postal_code" ;
+                must:boundValue  <http://example.com/PCODE_PO30_1AE> ; 
+                ] , 
+        
+                [
+                must:variable "s" ;
+                must:boundValue  <http://example.com/769214a3> ; 
+                ] , 
+        
+                [
+                must:variable "location" ;
+                must:boundValue  <http://example.com/LOC_1e9467> ; 
+                ] , 
+        
+                [
+                must:variable "o" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#Building> ; 
+                ] , 
+        
+                [
+                must:variable "postal_code_repr" ;
+                must:boundValue  "PO30 1AE" ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "loc_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies4#Location> ; 
+                ] , 
+        
+                [
+                must:variable "postal_code" ;
+                must:boundValue  <http://example.com/PCODE_PO36_8JS> ; 
+                ] , 
+        
+                [
+                must:variable "s" ;
+                must:boundValue  <http://example.com/NL_a2a> ; 
+                ] , 
+        
+                [
+                must:variable "location" ;
+                must:boundValue  <http://example.com/Loc_566a9b9c> ; 
+                ] , 
+        
+                [
+                must:variable "o" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#Building> ; 
+                ] , 
+        
+                [
+                must:variable "postal_code_repr" ;
+                must:boundValue  "PO36 8JS" ; 
+                
+        
+         ]] 
+        
+    ] . 

@@ -1,0 +1,53 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package data {
+class "EPC_6dcca6c8" << (I,#ccccff) >> #000000;text:ffffff
+class "PROTO_ST_5a5" << (I,#ccccff) >> #000000;text:ffffff
+class "EV_4d3a20ce" << (I,#ccccff) >> #000000;text:ffffff
+class "EnglandWales" << (I,#ccccff) >> #000000;text:ffffff
+class "2015-02-03" << (I,#ccccff) >> #eeeeee;text:000000
+class "AR_604" << (I,#ccccff) >> #000000;text:ffffff
+circle " " as nf08b8ad001e04bbfa954dfee7fabf2d1b13
+class "EPC_2fca1963" << (I,#ccccff) >> #000000;text:ffffff
+class "PROTO_da6be1e8" << (I,#ccccff) >> #000000;text:ffffff
+note bottom of "PROTO_ST_5a5": 'label:\nThe State of the structure at the time of EPC assesment'
+note bottom of "nf08b8ad001e04bbfa954dfee7fabf2d1b13": 'representationValue:\n8835-7022-4639-9107-7906'
+note bottom of "EPC_2fca1963": 'label:\nCreation of the EPC'
+note bottom of "PROTO_da6be1e8": 'label:\nThe StructureUnit regarded as 53, Woodbine'
+note bottom of "EPC_2fca1963": 'note:\nies:Created is both an EventParticipant and BoundingState'
+note bottom of "AR_604": 'label:\nThe result of the assessment of 53 Woodbine'
+note bottom of "EPC_6dcca6c8": 'label:\nA specific UK domestic epc certificate identified in the\nregister as 8835-7022-4639-9107-7906'
+note bottom of "EV_4d3a20ce": 'label:\nThe energy performance assessment of 53 Woodbine.'
+}
+package ies-building {
+class "EnergyPerformanceAssessmentResult" << (C,#ccccff) ies:EventParticipant >> #f5c720;text:000000
+class "UK_DOM_EPC_C" << (C,#ccccff) ies-building:UKDomesticEPC >> #ebe134;text:000000
+class "EPCAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
+class "StructureUnitState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "StructureUnit" << (C,#ccccff) ies:Asset >> #ebe134;text:000000
+class "UK_EPC_Identifier" << (C,#ccccff) ies:Identifier >> #34a5eb;text:000000
+}
+package ies {
+class "Created" << (I,#ccccff) >> #f5c720;text:000000
+}
+"EPC_6dcca6c8" -[#red,dashed]up-> "UK_DOM_EPC_C"
+"EPC_6dcca6c8" --> "EnglandWales" : "inLocation"
+"AR_604" --> "EV_4d3a20ce" : "isParticipantIn"
+"EV_4d3a20ce" --> "PROTO_ST_5a5" : "assessed"
+"EPC_2fca1963" --> "2015-02-03" : "inPeriod"
+"EPC_2fca1963" --> "EPC_6dcca6c8" : "isStateOf"
+"EPC_2fca1963" --> "AR_604" : "isPartOf"
+"PROTO_ST_5a5" --> "PROTO_da6be1e8" : "isStateOf"
+"EPC_2fca1963" --> "EV_4d3a20ce" : "isParticipantIn"
+"AR_604" --> "2015-02-03" : "lodgementDate"
+"EPC_6dcca6c8" --> "nf08b8ad001e04bbfa954dfee7fabf2d1b13" : "isIdentifiedBy"
+"EV_4d3a20ce" -[#red,dashed]up-> "EPCAssessment"
+"PROTO_ST_5a5" -[#red,dashed]up-> "StructureUnitState"
+"AR_604" -[#red,dashed]up-> "EnergyPerformanceAssessmentResult"
+"EPC_2fca1963" -[#red,dashed]up-> "Created"
+"PROTO_da6be1e8" -[#red,dashed]up-> "StructureUnit"
+"nf08b8ad001e04bbfa954dfee7fabf2d1b13" -[#red,dashed]up-> "UK_EPC_Identifier"
+
+hide members
+@enduml
