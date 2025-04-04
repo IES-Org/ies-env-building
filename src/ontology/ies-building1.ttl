@@ -1,7 +1,7 @@
 @prefix : <file:///Users/simonshapiro/ies-building/src/ontology/ies-building1.ttl#> .
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
 @prefix ex: <http://example.com/> .
-@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix ies:     <http://informationexchangestandard.org/ont/ies#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -1265,38 +1265,47 @@ building:lodgementDate a owl:ObjectProperty ;
     rdfs:domain building:EnergyPerformanceAssessmentResult ;
     rdfs:range ies:ParticularPeriod ;
     rdfs:subPropertyOf ies:relationship .
-
-building:eachMemberIsStateOfSomeMemberOf a owl:ObjectProperty ;
-    rdfs:label "each Member Is State Of Some Member Of" ;
-    rdfs:comment "The relation that obtains between a class of states c and a class of elements c' if and only if every member of c is a state of some member of c' " ;
-    rdfs:domain ies:ClassOfState ;
-    rdfs:range ies:ClassOfElement .
-
-building:eachMemberHasPartSomeMemberOf a owl:ObjectProperty ;
-    rdfs:label "each Member Has Part Some Member Of" ;
-    rdfs:comment "The relation that obtains between two classes of elements A and B if and only if each member of A has as part some member of B" ;
-    rdfs:domain ies:ClassOfElement ;
-    rdfs:range ies:ClassOfElement ;
-    skos:note "The is a risk that `eachMemberHasPartSomeMemberOf` will not become part of ies." .
-
 building:eachMemberIsPartOf a owl:ObjectProperty ;
-    rdfs:label "each member is part of"@en ;
-    rdfs:comment """
-      A relationship linking a ClassOfElement to an Element; meaning each 
-      individual of type ClassOfElement is a part of an individual of type 
-      Element.
-      """@en ;
-    rdfs:domain ies:ClassOfElement ;
-    rdfs:range ies:Element ;
-    skos:note "Each individual of type ClassOfElement is a part of an individual of type Element",
-        "Expected in IES 4.4" .
+        rdfs:label "each Member Is Part Of" ;
+        rdfs:comment "The relation that obtains between a class of element C and an element e if and only every member of C is part of e" ;
+        rdfs:domain ies:ClassOfElement ;
+        rdfs:range ies:Element ;
+        rdfs:subPropertyOf ies:relationship .
+    
+building:eachMemberHasPartSomeMemberOf a owl:ObjectProperty ;
+        rdfs:label "each Member Has Part Some Member Of" ;
+        rdfs:comment "The relation that obtains between two classes of elements A and B if and only if each member of A has as part some member of B" ;
+        rdfs:domain ies:ClassOfElement ;
+        rdfs:range ies:ClassOfElement ;
+        rdfs:subPropertyOf ies:relationship .
 
 building:eachMemberIsPartOfSomeMemberOf a owl:ObjectProperty ;
-    rdfs:label "each Member Is Part Of Some Member Of" ;
-    rdfs:comment "The relation that obtains between two classes of elements A and B if and only if each member of A is part of some member of B" ;
-    rdfs:domain ies:ClassOfElement ;
-    rdfs:range ies:ClassOfElement .
+        rdfs:label "each Member Is Part Of Some Member Of" ;
+        rdfs:comment "The relation that obtains between two classes of elements A and B if and only if each member of A is part of some member of B" ;
+        rdfs:domain ies:ClassOfElement ;
+        rdfs:range ies:ClassOfElement ;
+        rdfs:subPropertyOf ies:relationship .
 
+building:eachMemberIsStateOf a owl:ObjectProperty ;
+        rdfs:label "each Member Is State Of" ;
+        rdfs:comment "The relation that obtains between a class of states C and an element e if and only if every member of C is state of e" ;
+        rdfs:domain ies:ClassOfState ;
+        rdfs:range ies:Element ;
+        rdfs:subPropertyOf ies:relationship .
+
+building:eachMemberIsStateOfSomeMemberOf a owl:ObjectProperty ;
+        rdfs:label "each Member Is State Of Some Member Of" ;
+        rdfs:comment "The relation that obtains between a class of states S and a class of elements E if and only if every member of S is a state of some member of E" ;
+        rdfs:domain ies:ClassOfState ;
+        rdfs:range ies:ClassOfElement ;
+        rdfs:subPropertyOf ies:relationship .
+
+building:eachMemberHasStateSomeMemberOf a owl:ObjectProperty ;
+        rdfs:label "each Member Has State Some Member Of" ;
+        rdfs:comment "The relation that obtains between a class of states S and a class of elements E if and only if every member of S has as state some member of E" ;
+        rdfs:domain ies:ClassOfState ;
+        rdfs:range ies:ClassOfElement ;
+        rdfs:subPropertyOf ies:relationship .
 building:hasParentUPRN a owl:ObjectProperty ;
     rdfs:label "has Parent UPRN" ;
     rdfs:comment "An `ies:isPartOf` relationship that allows for UPRNs to group into a hierarchy" ;
