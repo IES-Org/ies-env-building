@@ -26,57 +26,56 @@ building:AddressableLocationState a rdfs:Class ;
     rdfs:comment "A temporal state of a AddressableLocation." ;
     rdfs:subClassOf ies:LocationState .
 
-building:AllOpenFireplacesInAStructureUnit a building:ClassOfOpenFireplace ;  # seems to be too high up the hierarchy, but then all layers would need to be defined
+building:AllOpenFireplacesInAStructureUnit a rdfs:Class ;  # seems to be too high up the hierarchy, but then all layers would need to be defined
     rdfs:label "All Open Fireplaces In A Structure" ;
     rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:OpenFireplace`s in a `building:StructureUnit`." ;
-    rdfs:subClassOf ies:FiniteClassOfElement .
+    rdfs:subClassOf  building:FiniteClassOfElement, building:ClassOfOpenFireplace .
 
-building:AllOpenFireplaceStatesInAStructureUnitState a building:ClassOfOpenFireplaceState ;
+building:AllOpenFireplaceStatesInAStructureUnitState a rdfs:Class ;
     rdfs:label "AllOpenFireplaceStates In A Structure Unit State" ;
     rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:OpenFireplaceState`s in a `building:StructureUnit`." ;
-    rdfs:subClassOf ies:FiniteClassOfElement .
+    rdfs:subClassOf building:ClassOfOpenFireplaceState, ies:FiniteClassOfElement .
 
-building:AllAssessedWindows a building:ClassOfWindow ;
+building:AllAssessedWindows a rdfs:Class ;
     rdfs:label "All Assessed Windows" ;
     rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:Windows` assessed (during an ies:Assessment)." ;
-    rdfs:subClassOf ies:FiniteClassOfElement .
+    rdfs:subClassOf building:ClassOfWindow, ies:FiniteClassOfElement .
 
-building:AllAssessedWalls a building:ClassOfWall ;
+building:AllAssessedWalls a rdfs:Class ;
     rdfs:label "All Assessed Walls" ;
     rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:Walls` assessed (during an ies:Assessment)." ;
-    rdfs:subClassOf ies:FiniteClassOfElement .
+    rdfs:subClassOf building:ClassOfWall, ies:FiniteClassOfElement .
 
-building:AllAssessedWallSections a building:ClassOfWallSection ;
+building:AllAssessedWallSections a rdfs:Class ;
     rdfs:label "All Assessed Wall Sections" ;
     rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:WallSections` assessed (during an ies:Assessment)." ;
-    rdfs:subClassOf ies:FiniteClassOfElement .
+    rdfs:subClassOf building:ClassOfWallSection, ies:FiniteClassOfElement .
 
-building:AllAssessedFloors a building:ClassOfFloor ;
+building:AllAssessedFloors a rdfs:Class ;
     rdfs:label "All Assessed Floors" ;
     rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:Floors` assessed (during an ies:Assessment)." ;
-    rdfs:subClassOf ies:FiniteClassOfElement .
+    rdfs:subClassOf building:ClassOfFloor,  ies:FiniteClassOfElement .
 
-building:AllAssessedFloorSections a building:ClassOfFloorSection ;
+building:AllAssessedFloorSections a rdfs:Class ;
     rdfs:label "All Assessed Floor Sections" ;
     rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:FloorSection(s)` assessed (during an ies:Assessment)." ;
-    rdfs:subClassOf ies:FiniteClassOfElement .
+    rdfs:subClassOf building:ClassOfFloorSection, ies:FiniteClassOfElement .
 
-building:AllAssessedRoofs a building:ClassOfRoof ;
+building:AllAssessedRoofs a rdfs:Class ;
     rdfs:label "All Assessed Roofs" ;
     rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:Roofs` assessed (during an ies:Assessment)." ;
-    rdfs:subClassOf ies:FiniteClassOfElement .
+    rdfs:subClassOf building:ClassOfRoof, ies:FiniteClassOfElement .
 
-building:AllAssessedRoofSections a building:ClassOfRoofSection ;
+building:AllAssessedRoofSections a rdfs:Class ;
     rdfs:label "All Assessed Roof Sections" ;
     rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:RoofSection(s)` assessed (during an ies:Assessment)." ;
-    rdfs:subClassOf ies:FiniteClassOfElement .
+    rdfs:subClassOf building:ClassOfRoofSection, ies:FiniteClassOfElement .
 
-building:AllStoreysInAStructure a building:ClassOfStorey ;
+building:AllStoreysInAStructure a rdfs:Class ;
     rdfs:label "All Storeys In A Structure" ;
     building:eachIsPartOf building:StructureState ;
     rdfs:comment "A `ies:FiniteClassOfElement` and `ClassOfStorey` that is the class of all the `building:Storey`s in a `building:Structure`." ;
-    rdfs:subClassOf 
-        ies:FiniteClassOfElement .
+    rdfs:subClassOf ies:FiniteClassOfElement, building:ClassOfStorey .
 
 building:AllWindowsInAStructureUnit a rdfs:Class ;
     rdfs:label "All Windows In A Structure Unit" ;
@@ -89,7 +88,7 @@ building:AllWallsOfAStructureUnit a rdfs:Class ;
     rdfs:label "All Walls Of A Structure Unit" ;
     rdfs:comment "An `ies:FiniteClassOfElement` that is the collection of all the walls of `building:StructureUnit`" ;
     building:eachMemberIsPartOf building:StructureUnitState ;
-    rdfs:subClassOf ies:FiniteClassOfElement, building:ClassOfWallState .
+    rdfs:subClassOf building:ClassOfWallState, ies:FiniteClassOfElement .
 
 building:Building a rdfs:Class ;
     rdfs:label "Building" ;
@@ -200,7 +199,11 @@ building:ClassOfBuiltEntity a rdfs:Class ;
 building:ClassOfBuiltEntityState a rdfs:Class ;
     rdfs:label "Class Of Built Entity State" ;
     rdfs:comment "A `building:ClassOfEntityState` that is a classifier of `building:BuiltEntityState`. Instances of this class are `rdfs:subClass(es)Of` `building:BuiltEntityState`. " ;
-    rdfs:subClassOf ies:ClassOfEntityState .
+    rdfs:subClassOf building:ClassOfEntityState .
+
+building:ClassOfEntityState a rdfs:Class ;
+    rdfs:subClassOf ies:ClassOfState ;
+    skos:note "Missing for ies 4.3.3 " .
 
 # building:ClassOfEnergyPerformanceAssessmentResultState a rdfs:Class ;
 #     rdfs:label "Class Of Energy Performance Assessment Result State" ;
@@ -1306,12 +1309,13 @@ building:eachMemberHasStateSomeMemberOf a owl:ObjectProperty ;
         rdfs:domain ies:ClassOfState ;
         rdfs:range ies:ClassOfElement ;
         rdfs:subPropertyOf ies:relationship .
-building:hasParentUPRN a owl:ObjectProperty ;
-    rdfs:label "has Parent UPRN" ;
-    rdfs:comment "An `ies:isPartOf` relationship that allows for UPRNs to group into a hierarchy" ;
-    rdfs:domain building:UPRN ;
-    rdfs:range building:UPRN ;
-    rdfs:subProperty ies:isPartOf .
+
+building:assessedEachMemberOf a owl:ObjectProperty ;
+    rdfs:comment "The relation that obtains between an assessment a and a class of elements E if and only a has as target the members of E" ;
+    rdfs:domain ies:Assessment ;
+    rdfs:range ies:ClassOfElement .
+
+# building:assessedAs
 
 building:hasQuantity a owl:ObjectProperty ;
     rdfs:label "hasQuantity"@en ;
@@ -1324,6 +1328,13 @@ building:hasQuantity a owl:ObjectProperty ;
     rdfs:domain ies:Measure ;
     rdfs:range <http://qudt.org/schema/qudt/Quantity> ;
     skos:note "Expected in IES 4.4" .
+
+building:hasParentUPRN a owl:ObjectProperty ;
+    rdfs:label "has Parent UPRN" ;
+    rdfs:comment "An `ies:isPartOf` relationship that allows for UPRNs to group into a hierarchy" ;
+    rdfs:domain building:UPRN ;
+    rdfs:range building:UPRN ;
+    rdfs:subProperty ies:isPartOf .
 
 building:isBoundedByPartOf a owl:ObjectProperty ;
     rdfs:label "is bounded by part Of" ;
@@ -1427,7 +1438,7 @@ building:HeatProductionSystem a rdfs:Class ;
 building:ClassOfTechnicalSystem a rdfs:Class ;
     rdfs:label "Class Of Technical System" ;
     rdfs:comment "An `ies:ClassOfEntity` that is the various classes of building:TechnicalSystem`." ;
-    rdfs:subClassOf building:ClassOfEntity .
+    rdfs:subClassOf ies:ClassOfEntity .
 
 building:ClassOfTechnicalSystemState a rdfs:Class ;
     rdfs:label "Class Of Technical System" ;
