@@ -16,14 +16,6 @@ ex:BST_194635b2 a building:EPCValidity ;
     ies:isEndOf iso8601:2025-02-02 ;
     ies:isStartOf iso8601:2015-02-03 .
 
-ex:BST_c7ab596d a ies:BoundingState ;
-    ies:inPeriod ex:Period_2025-02-02 ;
-    ies:isEndOf ex:ST_e4ee2976 .
-
-ex:BST_eb4bf4f5 a ies:BoundingState ;
-    ies:inPeriod ex:Period_2015-02-03 ;
-    ies:isStartOf ex:ST_e4ee2976 .
-
 ex:EPCAssertions_e5a a building:EPCAssertions ;
     rdfs:label "A possible world that describes all the facts asserted on the EPC" .
 
@@ -77,14 +69,6 @@ ex:ST_52c5 a building:NaturalVentilation ;
     ies:isPartOf ex:PROTO_ST_5a5 ;
     ies:isStateOf ex:PROTO_da6be1e8 .
 
-ex:ST_5807b526a a building:FloorState ;
-    ies:hasCharacteristic [ a building:FloorArea ;
-            ies:hasQuantity [ a qudt:Quantity ;
-                    qudt:hasQuantityKind quantitykind:Area ;
-                    qudt:unit unit:M2 ;
-                    qudt:value 84 ] ] ;
-    ies:isPartOf ex:PROTO_ST_5a5 .
-
 ex:EV_5a3e3f54 a building:CO2EmissionEstimate ;   # assessment
     ies:isPartOf ex:EV_4d3a20ce ;
     building:assessedStateForEnergyPerformance ex:ST_2ab7 .
@@ -92,10 +76,10 @@ ex:EV_5a3e3f54 a building:CO2EmissionEstimate ;   # assessment
 ex:ST_2ab7 a building:CO2Released ;   # bounding state being the end of the emission
         ies:isPartOf ex:PROTO_ST_5a5 ;
         ies:isStateOf ex:EV_41f8 ; # the release event
-        ies:hasCharacteristic building:TypicalYear ;
+        ies:hasCharacteristic [a building:NormalCalendarYear] ;
         building:emitsChemical ex:CO2Tonnes2Point3 . # A relationship that asserts the end of the emission event of a chemical compound
 
-ex:EV_41f8 a building:CO2Release .
+ex:EV_41f8 a building:CO2Emission .
 
 ex:CO2Tonnes2Point3 a building:ChemicalCompoundPortion ;   # stuff portion
                 ies:isPartOf building:CO2 ;
@@ -149,9 +133,11 @@ ex:ST_9f9e6b33 a ies:Assessor ;
     ies:isParticipationOf ex:EPC_Acme ;
     ies:isParticipantIn ex:EV_4d3a20ce .
 
-ex:ST_c5a6f036 a building:EnvironmentalImpactRatingCalculation ;
+ex:ST_c5a6f036 a building:EnvironmentalImpactRatingCalculation ;  # event 
     ies:isPartOf ex:EV_4d3a20ce ;
-    building:assessedStateForEnergyPerformance ex:EnvironmentalImpact73 .
+    building:assessedStateForEnergyPerformance [
+                    a ies:State, ex:EnvironmentalImpact73 
+    ] .
     # [
     #                 a ex:EnvironmentalImpact73 ;
     #                 building:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
@@ -219,10 +205,9 @@ ex:Loc_566a9b9c a ies:Location ;
     rdfs:label "The area covered by UK postal code PO36 8JS" ;
     ies:isIdentifiedBy ex:PCODE_PO36_8JS .
 
-ex:NL3_d59 a building:Storey ;
+ex:NL3_d59 a building:Storey, ex:FE_e53 ;
     rdfs:label "3rd floor Napoleons Landing" ;
-    ies:isIdentifiedBy ex:8179 ;
-    ies:isPartOf ex:FE_e53 .
+    ies:isIdentifiedBy ex:8179 .
 
 ex:NL_a2a a building:Building ;
     rdfs:label "Napoleons Landing" ;
@@ -272,11 +257,7 @@ ex:Wall_51_53 a building:InsulatedWall, building:TimberFrame ;
 
 ex:Space_53 a building:InteriorOfAStructureUnit ;
     rdfs:label "A `building:Space` within 53 Woodside" ;
-    ies:isPartOf ex:PROTO_da6be1e8 ;
-    building:isBoundedBy ex:Wall_Section_LHS, 
-                        ex:AllWallSections_53Ex, 
-                        ex:AllFloorSections_53Ex, 
-                        ex:AllRoofSections_53Ex .
+    ies:isPartOf ex:PROTO_da6be1e8 .
 
 ex:EV_0875 a building:AssessWallInsulation ;
     ies:isPartOf ex:EV_4d3a20ce ;
@@ -297,18 +278,18 @@ ex:AllWallSectionsAt53Insulated a building:AllAssessedWallSections ;
 
 ex:EV_9072 a building:AssessWallConstruction ;
     ies:isPartOf ex:EV_4d3a20ce ;
-    building:assessedStateForEnergyPerformance ex:AllWallSectionsAt53TimberFrame .
+    building:assessed ex:AllWallSectionsAt53TimberFrame .
 
 ex:AllWallsAt53TimberFrame a building:AllAssessedWalls, building:TimberFrame ;
-    building:eachMemberIsPartOf ex:AllWalls_53Ex ;
-    ies:isPartOf ex:PROTO_ST_5a5 .
+    building:eachMemberIsPartOfSomeMemberOf ex:AllWalls_53Ex ;
+    building:eachMemberIsPartOf ex:PROTO_ST_5a5 .
 
 ex:AllWallSectionsAt53TimberFrame a building:AllAssessedWallSections ;
-    building:eachMemberHasPartSomeMemberOf ex:AllWallsAt53TimberFrame, ex:AllWallSections_53Ex .
+    building:eachMemberIsPartOfSomeMemberOf ex:AllWallsAt53TimberFrame, ex:AllWallSections_53Ex .
 
 ex:EV_de72 a building:AssessFloorInsulation ;
     ies:isPartOf ex:EV_4d3a20ce ;
-    building:assessedStateForEnergyPerformance ex:AllFloorSectionsAt53Insulated .
+    building:assessed ex:AllFloorSectionsAt53Insulated .
 
 ex:AllOpenFirePl_53 a building:AllOpenFireplacesInAStructureUnit ;
     building:eachMemberIsPartOf ex:PROTO_da6be1e8 .
@@ -319,17 +300,22 @@ ex:OpenFireplaces_53_abc a building:AllOpenFireplaceStatesInAStructureUnitState 
 
 ex:EV_92a6 a building:CountNumberOfOpenFireplaces ;
     ies:isPartOf ex:EV_4d3a20ce ;
-    building:assessedStateForEnergyPerformance ex:NoOpenFireplaces_53 .
+    building:assessed ex:NoOpenFireplaces_53 .
 
 ex:AllFloors_53Ex a building:AllAssessedFloors ;
+    building:hasClassCharacteristic [ a building:FloorArea ;
+            ies:hasQuantity [ a qudt:Quantity ;
+                    qudt:hasQuantityKind quantitykind:Area ;
+                    qudt:unit unit:M2 ;
+                    qudt:value 84 ] ] ;
     building:eachMemberIsPartOf ex:769214a3 .
 
 ex:AllFloorSections_53Ex a building:AllAssessedFloorSections ;
-    building:eachMemberIsPartOf ex:AllFloors_53Ex .
+    building:eachMemberIsPartOfSomeMemberOf ex:AllFloors_53Ex .
 
 ex:AllFloorsAt53Insulated a building:AllAssessedFloors, building:InsulatedFloor ;
-    building:eachMemberIsPartOf ex:AllFloors_53Ex ; 
-    ies:isPartOf  ex:PROTO_ST_5a5 .
+    building:eachMemberIsPartOfSomeMemberOf ex:AllFloors_53Ex ; 
+    building:eachMemberIsPartOf  ex:PROTO_ST_5a5 .
 
 ex:AllFloorSectionsAt53Insulated a building:AllAssessedFloorSections ;
     building:eachMemberIsPartOfSomeMemberOf ex:AllFloorsAt53Insulated, ex:AllFloorSections_53Ex .
@@ -349,40 +335,40 @@ ex:AllFloorSectionsAt53Suspended a building:AllAssessedFloorSections ;
 ### insulationThickness
 ex:EV_59b4 a building:AssessRoofInsulationThickness ;
     ies:isPartOf ex:EV_4d3a20ce ;
-    building:assessedStateForEnergyPerformance ex:AllRoofSectionsAt53_200mm_Insulation .
+    building:assessed ex:AllRoofSectionsAt53_200mm_Insulation .
 
-ex:AllRoofs_53Ex a building:AllAssessedRoofs ;
+ex:AllRoofs_53Ex a building:AllAssessedRoofs, building:LoftInsulation ;
     building:eachMemberIsPartOf ex:769214a3 .
 
 ex:AllRoofSections_53Ex a building:AllAssessedRoofSections ;
     building:eachMemberIsPartOfSomeMemberOf ex:AllRoofs_53Ex .
 
 ex:AllRoofsAt53_200mm_Insulation a building:AllAssessedRoofs, building:200mm_Insulation ;
-    ies:isStateOf ex:AllRoofs_53Ex ; 
-    ies:isPartOf  ex:PROTO_ST_5a5 .
+    building:eachMemberIsPartOfSomeMemberOf ex:AllRoofs_53Ex ; 
+    building:eachMemberIsPartOf  ex:PROTO_ST_5a5 .
 
-ex:AllRoofSectionsAt53_200mm_Insulation a building:AllAssessedRoofSections ;
+ex:AllRoofSectionsAt53_200mm_Insulation a building:AllAssessedRoofSections, building:200mm_Insulation  ;
     building:eachMemberIsPartOfSomeMemberOf ex:AllRoofsAt53_200mm_Insulation, ex:AllRoofSections_53Ex .
 
 ### Insulation Location
 ex:EV_6a4f a building:DetermineRoofInsulationLocation ;
     ies:isPartOf ex:EV_4d3a20ce ;
-    building:assessedStateForEnergyPerformance ex:AllRoofSectionsAt53LoftInsulated .
+    building:assessed ex:AllRoofSectionsAt53LoftInsulated .
 
 ex:AllRoofsAt53LoftInsulated a building:AllAssessedRoofs, building:LoftInsulation ;
-    ies:isStateOf ex:AllRoofs_53Ex ; 
-    ies:isPartOf  ex:PROTO_ST_5a5 .
+    building:eachMemberIsPartOfSomeMemberOf ex:AllRoofs_53Ex ; 
+    building:eachMemberIsPartOf  ex:PROTO_ST_5a5 .
 
 ex:AllRoofSectionsAt53LoftInsulated a building:AllAssessedRoofSections ;
     building:eachMemberIsPartOfSomeMemberOf ex:AllRoofsAt53LoftInsulated, ex:AllRoofSections_53Ex .
 #### Construction
 ex:EV_c5cd a building:AssessRoofConstruction ;
     ies:isPartOf ex:EV_4d3a20ce ;
-    building:assessedStateForEnergyPerformance ex:AllRoofSectionsAt53Pitched .
+    building:assessed ex:AllRoofSectionsAt53Pitched .
 
 ex:AllRoofsAt53Pitched a building:AllAssessedRoofs, building:PitchedRoof ;
-    building:eachMemberIsPartOf ex:AllRoofs_53Ex ;
-    ies:isPartOf ex:PROTO_ST_5a5 .
+    building:eachMemberIsPartOfSomeMemberOf ex:AllRoofs_53Ex ;
+    building:eachMemberIsPartOf ex:PROTO_ST_5a5 .
 
 ex:AllRoofSectionsAt53Pitched a building:AllAssessedRoofSections ;
     building:eachMemberIsPartOfSomeMemberOf ex:AllRoofsAt53Pitched, ex:AllRoofSections_53Ex .
@@ -390,10 +376,10 @@ ex:AllRoofSectionsAt53Pitched a building:AllAssessedRoofSections ;
 ########################  Windows  #########################
 ex:EV_0d6a a building:AssessWindowInsulation ;
     ies:isPartOf ex:EV_4d3a20ce ;
-    building:assessedStateForEnergyPerformance ex:AllWindowsAt53DoubleGlazedAfter2002 .
+    building:assessed ex:AllWindowsAt53DoubleGlazedAfter2002 .
 
 ex:AllWindowsAt53DoubleGlazedAfter2002 a building:AllAssessedWindows, building:DoubleGlazingAfter2002 ;
-    building:eachMemberIsPartOf ex:AllWindows_53Ex ;
+    building:eachMemberIsPartOfSomeMemberOf ex:AllWindows_53Ex ;
     building:eachMemberIsPartOf ex:PROTO_ST_5a5 .
 
 ex:AllWindows_53Ex a building:AllAssessedWindows ;
@@ -407,9 +393,9 @@ ex:AllWindows_53Ex a building:AllAssessedWindows ;
 
 
 ####################################################################################
-ex:Wall_Section_LHS a building:WallSection ;
+ex:Wall_Section_LHS a building:WallSection, ex:AllWallSectionsAt53Insulated ;
     rdfs:label "A section of the wall between 51 and 53 woodbine that is shared between them" ;
-    ies:isPartOf ex:Wall_51_53, ex:AllWallSectionsAt53Insulated .
+    ies:isPartOf ex:Wall_51_53 .
     
 ex:EPC_Acme a ies:CommercialOrganisation ;
     rdfs:label "Acme Ltd - An illustrative commercial firm" .
@@ -434,7 +420,7 @@ ex:EV_d8e6 a building:DetermineTotalFloorArea ;
     ies:isPartOf ex:EV_4d3a20ce ;
     building:assessedStateForEnergyPerformance [
         a building:FloorSectionState ;
-        ies:isStateOf ex:AllFloorSections_53Ex ;
+        building:is ex:AllFloorSections_53Ex ;
         ies:isPartOf ex:PROTO_ST_5a5 ;
         ies:hasCharacteristic [ a building:FloorArea ;
             ies:hasQuantity [ a qudt:Quantity ;

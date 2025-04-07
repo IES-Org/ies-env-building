@@ -5,8 +5,21 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 
 building: a owl:Ontology .
+
+building:hasClassCharacteristic a owl:ObjectProperty ;
+    rdfs:label "has Class Characteristic"^^xsd:string ;
+    rdfs:comment "An rdf:type relationship that asserts a ClassOfElement has a Characteristic or Measure; that is for the entire class not each individual member" ;
+    skos:example "Total Floor Area" ;
+    skos:note "Should be in ies-common" ;
+    rdfs:domain ies:ClassOfElement ;
+    rdfs:range ies:Characteristic ;
+    rdfs:subPropertyOf ies:relationship,
+        rdf:type .
 
 building:AccreditedEnergyAssessor a rdfs:Class ;
     rdfs:label "Accredited Energy Assessor" ;
