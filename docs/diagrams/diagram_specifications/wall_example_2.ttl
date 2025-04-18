@@ -1,16 +1,16 @@
 @prefix : <http://ies.data.gov.uk/diagram-specification/> .
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
 @prefix ex: <http://example.com/> .
-@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
 [] a :DiagramSpecification ;
-    rdfs:label "All Assessed Walls Example" ;
+    rdfs:label "Wall Assessment Example" ;
     :diagramDirection "TB" ;
-    :outputTo "AllAssessedWallsExample" .
+    :outputTo "WallAssessmentExample" .
 
 :ies_container a :DiagramContainer ;
     :basedOnNamespace ies: ;
@@ -29,96 +29,55 @@
                 skos:example, 
                 rdfs:seeAlso .
 
-[] a :HierarchySpecification ;
-    :focusNode building:AllAssessedWallSections ;
-    :direction "up" .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:EV_0875 .
+
+# [] a :NodeDetailSpecification ;
+#     :focusNode ex:Wall_51_53 .
+
+# [] a :NodeDetailSpecification ;
+#     :focusNode ex:Wall_Section_LHS .
+
+
+# [] a :NodeDetailSpecification ;
+#     :focusNode ex:Space_53 ;
+#     :excludes :exclusions .
+
+# [] a :HierarchySpecification ;
+#     :focusNode ex:InsulatedWallsAt53 ;
+#     :direction "both" .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:InsulatedWallsAt53 .
+
+
+# [] a :HierarchySpecification ;
+#     :focusNode ex:SectionOfInsulatedWallAt53 ;
+#     :direction "both" .
+
+# [] a :HierarchySpecification ;
+#     :focusNode ex:InsulatedWallsAt53 ;
+#     :basedOn rdf:type ;
+#     :direction "both" .
+
+
+# [] a :NodeDetailSpecification ;
+#     :focusNode ex:SectionOfInsulatedWallAt53 .
+
+# [] a :NodeDetailSpecification ;
+#     :focusNode building:InsulatedWall .
+
 
 # [] a :HierarchySpecification ;
 #     :focusNode building:WallInsulation ;
 #     :direction "up" .
 
 # [] a :HierarchySpecification ;
-#     :focusNode building:BuiltEntity ;
+#     :focusNode building:WallConstruction ;
 #     :direction "up" .
 
 # [] a :HierarchySpecification ;
-#     :focusNode building:BuiltEntityState ;
-#     :direction "up" .
-
-# [] a :HierarchySpecification ;
-#     :focusNode building:BuiltEntitySection ;
-#     :direction "up" .
-
-# [] a :HierarchySpecification ;
-#     :focusNode building:BuiltEntitySectionState ;
-#     :direction "up" .
-
-# [] a :HierarchySpecification ;
-#     :focusNode building:Space ;
-#     :direction "both" .
-
-# [] a :NodeDetailSpecification ;
-#     :focusNode building:PhysicallyBoundedSpace .
-
-# [] a :NodeDetailSpecification ;
-#     :focusNode building:WallSection ;
-#     :excludes :exclusions .
-# [] a :NodeDetailSpecification ;
-#     :focusNode building:InteriorOfAStructureUnit ;
-#     :excludes :exclusions .
-
-# [] a :NodeDetailSpecification ;
-#     :focusNode building:InsulatedWall ;
-#     :excludes :exclusions .
-
-# [] a :NodeDetailSpecification ;
-#     :focusNode ex:769214a3 ;
-#     :excludes :exclusions .
-
-# [] a :NodeDetailSpecification ;
-#     :focusNode ex:Wall_51_53 ;
-#     :excludes :exclusions .
-
-# [] a :NodeDetailSpecification ;
-#     :focusNode ex:Wall_Section_LHS ;
-#     :excludes :exclusions .
-
-[] a :NodeDetailSpecification ;
-    :focusNode ex:Space_53 ;
-    :excludes :exclusions .
-
-[] a :NodeDetailSpecification ;
-    :focusNode ex:PROTO_da6be1e8 ;
-    :excludes :exclusions .
-
-[] a :NodeDetailSpecification ;
-    :focusNode ex:AllWallsAt53Insulated ;
-    :excludes :exclusions .
-
-[] a :NodeDetailSpecification ;
-    :focusNode ex:AllWallSectionsAt53Insulated ;
-    :excludes :exclusions .
-
-[] a :NodeDetailSpecification ;
-    :focusNode ex:EV_0875 .
-
-[] a :NodeDetailSpecification ;
-    :focusNode ex:AllWallSections_53Ex .
-
-[] a :NodeDetailSpecification ;
-    :focusNode ex:AllWalls_53Ex .
-
-# [] a :NodeDetailSpecification ;
-#     :focusNode building:Building ;
-#     :excludes :exclusions .
-
-# [] a :HierarchySpecification ;
-#     :focusNode building:ClassOfWall ;
-#     :direction "both" .
-
-# [] a :NodeDetailSpecification ;
 #     :focusNode building:Wall ;
-#     :excludes :exclusions .
-
-# [] a :NodeDetailSpecification ;
-#     :focusNode building:isBoundedBy .
+#     :direction 'up' ;
+#     :basedOn ies:powertype .

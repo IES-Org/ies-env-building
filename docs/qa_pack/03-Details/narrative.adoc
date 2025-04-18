@@ -59,7 +59,7 @@ image:generated_diagrams/MoneyTransferAsIs.png[Money Transfer As-Is]
 
 The data in the sample is either a summary of the past year's energy costs or an overall estimate of the energy costs.  We have chosen to regard the cost proved as **estimates** of costs.  Our approach is described in the sections that follow.
 
-In the diagram below, we add `building:CostEstimate` as a sub class of `building:EnergyPerformanceAssessment` and the various estimates as as sub classes of `building:CostEstimate`. 
+In the diagram below, we add `building:CostEstimate` as a sub class of `building:EnergyPerformanceAssessment` and the various estimates as sub-classes of `building:CostEstimate`. 
 
 image:generated_diagrams/MonetaryEstimates.png[Monetary Estimates]
 
@@ -122,29 +122,75 @@ image:generated_diagrams/WallExample.png[Wall Example]
 
 Notice that we have introduced the `rdfs:subClassOf` `building:PhysicallyBoundedSpace` `building:InteriorOfAStructureUnit` as the complete interior space, the boundary of which is the subject of certain energy performance analyses.
 
-In the example, we describe, mainly using part-hood (`ies:isPartOf`) the fact the a section of the wall between units 51 and 53 is part of the boundary of 53 Woodbine's interior space.
+In the example, we describe, mainly using part-hood (`ies:isPartOf`) the fact the a section of the wall between units 51 and 53 is part of the boundary of 53 Woodbine's interior space.  Ignore for now the classes `ex:InsulatedWallsAt53`, `ex:TimberFrameWallsAt53`, and `ex:SectionOfInsulatedWallAt53`, which will be explained below.
 
 ==== Assessing All Walls
 
 Having a method for representing in some detail specific walls, we turn our attention to the energy performance sample data.  This gives values for *all* walls rather than a specific wall.  In order to model this, we will use `ies:FiniteClassOfElement` as follows:
 
-We establish a `building:AllAssessedWalls` and a `building:AllAssessedWallSections` as respective instances of `building:ClassOfWall` and `building:ClassOfWallSection` that are also `rdfs:subClassOf` `ies:FiniteClassOfElement`.  This allows individual `building:Wall` and `building:WallSections` to be "aggregated" following the IES pattern for finite collections.  Doing so creates, via the the `ies:powertype`, an `rdfs:subClassOf` `building:Wall` or `building:WallSection`.  The sample data instance `ex:AllWallsAt53Insulated` of `building:AllAssessedWall`, in a sense "fuses" all `building:InsulatedWalls` into a single `building:Wall`, a section of which is the boundary of the `building:InteriorOfAStructureUnit` of 53 Woodbine. This rather complicated arrangement is show in the diagram below:
+==== Wall Insulation
 
-image:generated_diagrams/AllAssessedWallsExample.png[Insulated Walls as a collection]
+We establish `ex:InsulatedWallsAt53` as an instance of `ies:FiniteClassOfElement` and `building:ClassOfWall`.  As a result we have a countable class that is also a `rdfs:subClassOf` `building:Wall`.  This class is further established as a `rdfs:subClassOf` `building:InsulatedWall`.
 
-Notice the we have four "fusions" that follow the `ies:FiniteClassOfElement` pattern: two for walls (assessed walls of 53 Woodbine and those assessed as insulated), and two for wall section (wall sections of 53 Woodbine and those that are insulated). 
+With this setup of our class we are able to establish a new relationship `building:allWallsMembersOf` which has a domain of `building:StructureUnitOrSpaceState` and a range of `building:InsulatedWall` with the definition "Relates a building:StructureUnitOrSpaceState to a building:ClassOfWall, with the intended semantics that in the given state, every wall associated with the structure is a member of the specified class (e.g., a finite class of insulated walls)."
+
+This is deployed for our sample data as follows:
+
+```turtle
+ex:EV_0875 a building:AssessWallInsulation; 
+    ies:isPartOf ex:EV_4d3a20ce ;
+    building:assessedStateForEnergyPerformance [
+        a building:StructureUnitOrSpaceState ;
+        ies:isPartOf ex:PROTO_ST_5a5 ;
+        ies:isStateOf ex:PROTO_da6be1e8 ; 
+        building:allWallsMembersOf ex:InsulatedWallsAt53
+    ] .
+```
+
+Here we assert the our energy performance assessment recognized a state in which all of the walls of 53 Woodbine were insulated.
+
+The setup is shown in the diagram below:
+
+image:generated_diagrams/WallExampleDetail.png[Wall Details]
+
+And the deployment in energy performance in the following diagram:
+
+image:generated_diagrams/WallAssessmentExample.png[Wall Assessment Example]
+
+==== Wall Classifiers
 
 `building:InsulatedWall` is one of the classifications via `building:WallInsulation`, the other one is `building:WallConstruction`.  All available values from the sample data are shown in the diagram below:
 
 image:generated_diagrams/WallClassifiers.png[Wall Classifiers]
 
-We have also added the appropriate data for `building:WallConstruction` in the diagram below:footnote:[The sample data stated this is a "TimberFrame" which is hard to believe looking at the photo of 53 Woodbine.]
+==== Wall Construction
 
-image:generated_diagrams/AllAssessedWallConstructionExample.png[All Assessed Wall Construction Example]
+We now add the appropriate data for `building:WallConstruction`.
+
+Establish the collection:
+
+```turtle
+ex:TimberFrameWallsAt53 a ies:FiniteClassOfElement, building:ClassOfWall ; 
+    rdfs:subClassOf building:TimberFrame ; 
+    building:eachMemberIsPartOf ex:PROTO_ST_5a5 .
+``` 
+
+Assert the state being assessed:
+
+```turtle
+ex:EV_9072 a building:AssessWallConstruction ;
+    ies:isPartOf ex:EV_4d3a20ce ;
+    building:assessedStateForEnergyPerformance [
+        a building:StructureUnitOrSpaceState ;
+        ies:isPartOf ex:PROTO_ST_5a5 ;
+        ies:isStateOf ex:PROTO_da6be1e8 ; 
+        building:allWallsMembersOf ex:TimberFrameWallsAt53
+    ] .
+```
 
 === Flooring
 
-Flooring follows the same pattern as above.  The sample data as set out in Section 01 - Identifier did not have any details of specific walls, floors, roofs etc.  We introduced a made-up wall to illustrate the interplay between floors and section of floors.  The situation for floors is analogous and we do not provide made-up data about any single floor.
+Flooring follows the same pattern as above.  The sample data as set out in Section 01 - Identifier did not have any details of specific walls, floors, roofs etc.  We introduced a made-up wall to illustrate the interplay between walls and section of walls.  The situation for floors is analogous and we do not provide made-up data about any single floor.
 
 We move to the classification of `building:Floor(s)` suggested by the provided data.  The diagram below shows the classifications.
 
@@ -152,13 +198,75 @@ image:generated_diagrams/FloorClassifiers.png[Floor Classifiers]
 
 53 Woodbine has entries for both floor construction as well as floor insulation.  We start with the example for floor insulation.
 
-image:generated_diagrams/AllAssessedFloorInsulationExample.png[All Assessed Floor Insulation Example]
+==== Floor Insulation
 
-As in the floor example we have four "fusions" that follow the `ies:FiniteClassOfElement` pattern: two for floors (assessed floors of 53 Woodbine and those assessed as insulated), and two for floor section (floor sections of 53 Woodbine and those that are insulated). 
+Create the collection:
 
-Treating floor construction in a similar way we get:
+```turtle
+ex:InsulatedFloorsAt53 a ies:FiniteClassOfElement, building:ClassOfFloor ;
+    rdfs:subClassOf building:InsulatedFloor, ex:AllFloors_53Ex ; 
+    building:eachMemberIsPartOf  ex:PROTO_ST_5a5 .
+```
 
-image:generated_diagrams/AllAssessedFloorConstructionExample.png[All Assessed Floor Construction Example]
+Notice the additional `ex:AllFloors_53ex` which is needed for total floor area irrespective of the insulation or construction (see section below). 
+
+Assert the state being assessed:
+
+```turtle
+ex:EV_de72 a building:AssessFloorInsulation ;
+    ies:isPartOf ex:EV_4d3a20ce ;
+    building:assessedStateForEnergyPerformance [
+        a building:StructureUnitOrSpaceState ;
+        ies:isPartOf ex:PROTO_ST_5a5 ;
+        ies:isStateOf ex:PROTO_da6be1e8 ; 
+        building:allFloorsMembersOf ex:InsulatedFloorsAt53 
+    ] .
+```
+
+==== Floor Construction
+
+Create the collection:
+
+```turtle
+ex:SuspendedFloorsAt53 a ies:FiniteClassOfElement, building:ClassOfFloor ;
+    rdfs:subClassOf building:Suspended, ex:AllFloors_53Ex ;
+    building:eachMemberIsPartOf ex:PROTO_ST_5a5 .
+```
+
+Assert the state being assessed:
+
+```turtle
+ex:EV_1878 a building:AssessFloorConstruction;
+    ies:isPartOf ex:EV_4d3a20ce ;
+    building:assessedStateForEnergyPerformance [
+        a building:StructureUnitOrSpaceState ;
+        ies:isPartOf ex:PROTO_ST_5a5 ;
+        ies:isStateOf ex:PROTO_da6be1e8 ; 
+        building:allFloorsMembersOf ex:SuspendedFloorsAt53 
+    ] .
+```
+
+==== Floor Area
+
+To record total floor area we set up `building:DetermineTotalFloorArea` as the `ies:subClassOf` `building:EPCAssessment` which is part of the overall assessment.
+
+In this case we are asserting a `ies:Characteristic` all floor of 53 Woodbine from our flooring examples above.  This requires the new class `ex:AllFloors_53Ex` as follows:
+
+```turtle
+ex:AllFloors_53Ex a ies:FiniteClassOfElement, building:ClassOfFloor ;
+    rdfs:subClassOf building:AllAssessedFloors ;
+    building:eachMemberIsPartOf ex:PROTO_ST_5a5, ex:769214a3 .
+```
+
+We need two new relationships to complete the picture: `building:assessedClassCharacteristicForEnergyPerformance` which is modelled on `building:assessedStateForEnergyPerformance`. In this case the `rdfs:range` is `ies:Characteristic`.
+
+Since, `ex:AllFloors_53Ex` is an instance of `building:ClassOfFloor`, we also need a replacement for `ies:hasCharacteristic`.  It suits our pattern to create `building:isCollectiveCharacteristicOf` with a `rdfs:domain` of `ies:Characteristic` and a `rdfs:range` of `ies:ClassOfElement`.  It is important to note that here we refer to an `ies:Characteristic` that applies to the collective as a whole rather than any instance.
+
+The diagram below shows the total floor area of our sample data:
+
+image:generated_diagrams/TotalFloorAreaExample.png[Total Floor Area Example]
+
+Notice that we are using a relationship `building:hasQuantity` to act as a bridge to `qudt`.  This was originally planned for IES 4.3.x in order to address deficiencies in IES measures system, but was later postponed.  It is introduced here in the `building` namespace.
 
 === Roofing
 
@@ -169,7 +277,7 @@ We move to the classification of `building:Roof(s)` suggested by the provided da
 image:generated_diagrams/RoofClassifiersInsulationThickness.png[Roof Classifiers Insulation Thickness]
 
 image:generated_diagrams/RoofClassifiersConstructionAndInsulationLocation.png[Roof Classifiers Construction And Insulation Location]
-
+???
 53 Woodbine has entries for both roof construction, roof insulation thickness, and roof insulation location.  We start with the example for roof insulation thickness.
 
 We have four "fusions" that follow the `ies:FiniteClassOfElement` pattern: two for roofs (assessed roofs of 53 Woodbine and those assessed at 200m), and two for roof section (roof sections of 53 Woodbine and those that are (indirectly) assessed at 200m). 
@@ -225,16 +333,6 @@ The state we are assessing is an instance of `building:ConstructedState` which i
 The example is set out below:
 
 image:generated_diagrams/ConstructionAgeBandExample.png[Construction Age Band Example]
-
-=== Floor Area
-
-To record total floor area we set up `building:DetermineTotalFloorArea` as the `ies:subClassOf` `building:EPCAssessment` which is part of the overall assessment.
-
-In this case we are assessing the state of the "fused" floor sections of 53 Woodbine from our flooring examples above.
-
-The diagram below shows the total floor area of our sample data:
-
-image:generated_diagrams/TotalFloorAreaExample.png[Total Floor Area Example]
 
 == 03.5 - Heating Systems
 

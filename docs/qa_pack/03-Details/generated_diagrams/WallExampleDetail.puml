@@ -1,0 +1,74 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "FiniteClassOfElement" << (I,#ccccff) >> #34a5eb;text:000000
+}
+package data {
+class "769214a3" << (I,#ccccff) >> #000000;text:ffffff
+class "PROTO_da6be1e8" << (I,#ccccff) >> #000000;text:ffffff
+class "PROTO_ST_5a5" << (I,#ccccff) >> #000000;text:ffffff
+class "TimberFrameWallsAt53" << (2,#ccccff) building:TimberFrame >> #000000;text:ffffff
+class "Wall_Section_LHS" << (I,#ccccff) >> #000000;text:ffffff
+class "InsulatedWallsAt53" << (2,#ccccff) building:InsulatedWall >> #000000;text:ffffff
+class "SectionOfInsulatedWallAt53" << (I,#ccccff) building:WallSection >> #000000;text:ffffff
+class "Wall_51_53" << (3,#ccccff) >> #000000;text:ffffff
+class "Space_53" << (I,#ccccff) >> #000000;text:ffffff
+note bottom of "Wall_51_53": 'label:\nThe wall between units 51 and 53'
+note bottom of "Wall_Section_LHS": 'label:\nA section of the wall between 51 and 53 woodbine that is\nshared between them'
+note bottom of "Space_53": 'label:\nA `building:Space` within 53 Woodside'
+}
+package building {
+class "Wall" << (C,#ccccff) building:WallState >> #ebe134;text:000000
+class "ClassOfWall" << (C,#ccccff) building:ClassOfBuiltEntity >> #34a5eb;text:000000
+class "WallSectionState" << (C,#ccccff) building:BuiltEntitySectionState >> #f5c720;text:000000
+class "InteriorOfAStructureUnit" << (C,#ccccff) building:PhysicallyBoundedSpace >> #ebe134;text:000000
+class "ClassOfBuiltEntity" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
+class "BuiltEntity" << (C,#ccccff) building:BuiltEntityState >> #ebe134;text:000000
+class "WallInsulation" << (C,#ccccff) building:ClassOfWall >> #34a5eb;text:000000
+class "WallSection" << (C,#ccccff) building:WallSectionState >> #ebe134;text:000000
+class "BuiltEntitySection" << (C,#ccccff) building:BuiltEntitySectionState >> #ebe134;text:000000
+class "InsulatedWall" << (I,#ccccff) >> #eeeeee;text:000000
+class "WallConstruction" << (C,#ccccff) building:ClassOfWall >> #34a5eb;text:000000
+class "BuiltEntityState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "BuiltEntitySectionState" << (C,#ccccff) building:BuiltEntityState >> #f5c720;text:000000
+note bottom of "InsulatedWall": 'comment:\nAn instance of `building:WallInsulation` that is the class\nof `building:Wall` that are insulated.'
+note bottom of "InsulatedWall": 'label:\nInsulated Wall'
+}
+"SectionOfInsulatedWallAt53" -[#blue]up-|> "WallSection"
+"Wall" -[#red,thickness=2]up-> "ClassOfWall"
+"ClassOfWall" -[#blue]up-|> "ClassOfBuiltEntity"
+"WallSectionState" -[#blue]up-|> "BuiltEntitySectionState"
+"InsulatedWallsAt53" -[#red,dashed]up-> "ClassOfWall"
+"Wall_Section_LHS" --> "Wall_51_53" : "isPartOf"
+"Space_53" --> "PROTO_da6be1e8" : "isPartOf"
+"Space_53" --> "Wall_Section_LHS" : "isBoundedBy"
+"Wall_Section_LHS" -[#red,dashed]up-> "SectionOfInsulatedWallAt53"
+"SectionOfInsulatedWallAt53" -[#red,dashed]up-> "FiniteClassOfElement"
+"InsulatedWall" -[#red,dashed]up-> "WallInsulation"
+"BuiltEntity" -[#blue]up-|> "Entity"
+"BuiltEntityState" -[#blue]up-|> "State"
+"Wall_51_53" -[#red,dashed]up-> "InsulatedWallsAt53"
+"SectionOfInsulatedWallAt53" --> "InsulatedWallsAt53" : "eachMemberIsPartOfSomeMemberOf"
+"Wall_51_53" --> "769214a3" : "isPartOf"
+"BuiltEntity" -[#blue]up-|> "BuiltEntityState"
+"WallSection" -[#blue]up-|> "BuiltEntitySection"
+"Wall_51_53" -[#red,dashed]up-> "Wall"
+"BuiltEntitySection" -[#blue]up-|> "BuiltEntitySectionState"
+"WallConstruction" -[#blue]up-|> "ClassOfWall"
+"BuiltEntitySection" -[#blue]up-|> "BuiltEntity"
+"WallSection" -[#blue]up-|> "WallSectionState"
+"InsulatedWallsAt53" -[#red,dashed]up-> "FiniteClassOfElement"
+"Wall_51_53" -[#red,dashed]up-> "TimberFrameWallsAt53"
+"InsulatedWallsAt53" -[#blue]up-|> "InsulatedWall"
+"InsulatedWallsAt53" --> "PROTO_ST_5a5" : "eachMemberIsPartOf"
+"Space_53" -[#red,dashed]up-> "InteriorOfAStructureUnit"
+"WallInsulation" -[#blue]up-|> "ClassOfWall"
+"BuiltEntitySectionState" -[#blue]up-|> "BuiltEntityState"
+"ClassOfBuiltEntity" -[#blue]up-|> "ClassOfEntity"
+
+hide members
+@enduml

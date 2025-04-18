@@ -2,41 +2,33 @@
 skinparam linetype ortho
 top to bottom direction 
 package data {
-circle " " as ne50337494e574b73b6c7542c972f892cb19
-class "EV_d8e6" << (I,#ccccff) >> #000000;text:ffffff
+class "AllFloors_53Ex" << (2,#ccccff) building:AllAssessedFloors >> #000000;text:ffffff
 class "PROTO_ST_5a5" << (I,#ccccff) >> #000000;text:ffffff
-circle " " as ne50337494e574b73b6c7542c972f892cb17
-class "AllFloorSections_53Ex" << (I,#ccccff) >> #000000;text:ffffff
-class "AllFloors_53Ex" << (I,#ccccff) >> #000000;text:ffffff
-circle " " as ne50337494e574b73b6c7542c972f892cb18
 class "EV_4d3a20ce" << (I,#ccccff) >> #000000;text:ffffff
-note bottom of "ne50337494e574b73b6c7542c972f892cb19": 'value:\n84'
-}
-package building {
-class "DetermineTotalFloorArea" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
-class "AllAssessedFloorSection" << (I,#ccccff) ies:FiniteClassOfElement >> #34a5eb;text:000000
-class "FloorArea" << (C,#ccccff) ies:Measure >> #34a5eb;text:000000
-class "FloorSectionState" << (C,#ccccff) building:BuiltEntityState >> #f5c720;text:000000
+class "EV_d8e6" << (I,#ccccff) >> #000000;text:ffffff
+circle " " as nef66cd5d3a644554b4b3c3edd3753f7fb20
+circle " " as nef66cd5d3a644554b4b3c3edd3753f7fb19
+note bottom of "nef66cd5d3a644554b4b3c3edd3753f7fb20": 'value:\n84'
 }
 package qudt* {
-class "Area" << (I,#ccccff) >> #eeeeee;text:000000
-class "M2" << (I,#ccccff) >> #eeeeee;text:000000
 class "Quantity" << (I,#ccccff) >> #eeeeee;text:000000
+class "M2" << (I,#ccccff) >> #eeeeee;text:000000
+class "Area" << (I,#ccccff) >> #eeeeee;text:000000
 }
-"ne50337494e574b73b6c7542c972f892cb19" --> "Area" : "hasQuantityKind"
-"ne50337494e574b73b6c7542c972f892cb19" -[#red,dashed]up-> "Quantity"
-"AllFloorSections_53Ex" --> "AllFloors_53Ex" : "isPartOf"
-"ne50337494e574b73b6c7542c972f892cb18" -[#red,dashed]up-> "FloorArea"
+package building {
+class "FloorArea" << (C,#ccccff) ies:Measure >> #34a5eb;text:000000
+class "DetermineTotalFloorArea" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
+}
 "EV_d8e6" -[#red,dashed]up-> "DetermineTotalFloorArea"
-"ne50337494e574b73b6c7542c972f892cb17" --> "AllFloorSections_53Ex" : "isStateOf"
-"ne50337494e574b73b6c7542c972f892cb18" --> "ne50337494e574b73b6c7542c972f892cb19" : "hasQuantity"
-"AllFloorSections_53Ex" -[#red,dashed]up-> "AllAssessedFloorSection"
-"ne50337494e574b73b6c7542c972f892cb17" --> "PROTO_ST_5a5" : "isPartOf"
-"ne50337494e574b73b6c7542c972f892cb19" --> "M2" : "unit"
+"nef66cd5d3a644554b4b3c3edd3753f7fb19" --> "nef66cd5d3a644554b4b3c3edd3753f7fb20" : "hasQuantity"
+"nef66cd5d3a644554b4b3c3edd3753f7fb20" --> "M2" : "unit"
+"nef66cd5d3a644554b4b3c3edd3753f7fb19" --> "AllFloors_53Ex" : "isCollectiveCharacteristicOf"
+"nef66cd5d3a644554b4b3c3edd3753f7fb20" -[#red,dashed]up-> "Quantity"
+"EV_d8e6" --> "nef66cd5d3a644554b4b3c3edd3753f7fb19" : "assessedClassCharacteristicForEnergyPerformance"
+"nef66cd5d3a644554b4b3c3edd3753f7fb20" --> "Area" : "hasQuantityKind"
+"EV_d8e6" --> "PROTO_ST_5a5" : "isPartOf"
 "EV_d8e6" --> "EV_4d3a20ce" : "isPartOf"
-"EV_d8e6" --> "ne50337494e574b73b6c7542c972f892cb17" : "assessedStateForEnergyPerformance"
-"ne50337494e574b73b6c7542c972f892cb17" --> "ne50337494e574b73b6c7542c972f892cb18" : "hasCharacteristic"
-"ne50337494e574b73b6c7542c972f892cb17" -[#red,dashed]up-> "FloorSectionState"
+"nef66cd5d3a644554b4b3c3edd3753f7fb19" -[#red,dashed]up-> "FloorArea"
 
 hide members
 @enduml

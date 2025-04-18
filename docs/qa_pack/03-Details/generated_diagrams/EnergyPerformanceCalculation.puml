@@ -2,30 +2,30 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
-class "SAPRatingValue" << (C,#ccccff) building:MeasureOfTheEnvironment >> #34a5eb;text:000000
-class "EnvironmentalImpactRating" << (C,#ccccff) building:ClassOfStructureUnitState >> #34a5eb;text:000000
-class "SAPRatingCalculation" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
-class "EnvironmentalImpactRatingValue" << (C,#ccccff) building:MeasureOfTheEnvironment >> #34a5eb;text:000000
-class "MeasureOfTheEnvironment" << (C,#ccccff) ies:Measure >> #34a5eb;text:000000
-class "ClassOfStructureUnitState" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
 class "EnvironmentalImpactRatingCalculation" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
 class "SAPRating" << (C,#ccccff) building:ClassOfStructureUnitState >> #34a5eb;text:000000
+class "EnvironmentalImpactRatingValue" << (C,#ccccff) building:MeasureOfTheEnvironment >> #34a5eb;text:000000
+class "SAPRatingValue" << (C,#ccccff) building:MeasureOfTheEnvironment >> #34a5eb;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
+class "EnvironmentalImpactRating" << (C,#ccccff) building:ClassOfStructureUnitState >> #34a5eb;text:000000
+class "ClassOfStructureUnitState" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
+class "SAPRatingCalculation" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
+class "MeasureOfTheEnvironment" << (C,#ccccff) ies:Measure >> #34a5eb;text:000000
 }
 package ies {
-class "Measure" << (I,#ccccff) >> #34a5eb;text:000000
 class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
+class "Measure" << (I,#ccccff) >> #34a5eb;text:000000
 class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
 }
+"SAPRatingCalculation" -[#blue]up-|> "EnergyPerformanceAssessment"
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"MeasureOfTheEnvironment" -[#blue]up-|> "Measure"
+"EnvironmentalImpactRatingValue" -[#blue]up-|> "MeasureOfTheEnvironment"
+"EnvironmentalImpactRatingCalculation" -[#blue]up-|> "EnergyPerformanceAssessment"
+"ClassOfStructureUnitState" -[#blue]up-|> "ClassOfState"
 "SAPRating" -[#blue]up-|> "ClassOfStructureUnitState"
 "SAPRatingValue" -[#blue]up-|> "MeasureOfTheEnvironment"
-"ClassOfStructureUnitState" -[#blue]up-|> "ClassOfState"
-"EnvironmentalImpactRatingCalculation" -[#blue]up-|> "EnergyPerformanceAssessment"
-"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
 "EnvironmentalImpactRating" -[#blue]up-|> "ClassOfStructureUnitState"
-"EnvironmentalImpactRatingValue" -[#blue]up-|> "MeasureOfTheEnvironment"
-"SAPRatingCalculation" -[#blue]up-|> "EnergyPerformanceAssessment"
-"MeasureOfTheEnvironment" -[#blue]up-|> "Measure"
 
 hide members
 @enduml

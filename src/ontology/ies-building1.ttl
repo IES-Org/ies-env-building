@@ -1,25 +1,32 @@
 @prefix : <file:///Users/simonshapiro/ies-building/src/ontology/ies-building1.ttl#> .
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ex: <http://example.com/> .
-@prefix ies:     <http://informationexchangestandard.org/ont/ies#> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 
 building: a owl:Ontology .
 
-building:hasClassCharacteristic a owl:ObjectProperty ;
-    rdfs:label "has Class Characteristic"^^xsd:string ;
-    rdfs:comment "An rdf:type relationship that asserts a ClassOfElement has a Characteristic or Measure; that is for the entire class not each individual member" ;
+building:isCollectiveCharacteristicOf a owl:ObjectProperty ;
+    rdfs:label "is Collective Characteristic Of"^^xsd:string ;
+    rdfs:comment "An rdf:type relationship that asserts that a Characteristic or Measure is associated with a particular `ies:ClassOfElement`; that is for the entire class not each individual member" ;
     skos:example "Total Floor Area" ;
     skos:note "Should be in ies-common" ;
-    rdfs:domain ies:ClassOfElement ;
-    rdfs:range ies:Characteristic ;
-    rdfs:subPropertyOf ies:relationship,
-        rdf:type .
+    rdfs:domain ies:Characteristic ;
+    rdfs:range ies:ClassOfElement ;
+    rdfs:subPropertyOf ies:relationship .
+
+building:hasQuantity a owl:ObjectProperty ;
+    rdfs:domain ies:Measure ;
+    rdfs:range qudt:Quantity ;
+    rdfs:label "has Quantity" ;
+    rdfs:comment "A relationship between an `ies:Measure` and a `qudt:Quantity` that acts as a bridge to the `qudt` ontology." ;
+    skos:note "This bridge was intended for IES 4.3.x but was postponed" .
 
 building:AccreditedEnergyAssessor a rdfs:Class ;
     rdfs:label "Accredited Energy Assessor" ;
@@ -56,13 +63,13 @@ building:AllAssessedWindows a rdfs:Class ;
 
 building:AllAssessedWalls a rdfs:Class ;
     rdfs:label "All Assessed Walls" ;
-    rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:Walls` assessed (during an ies:Assessment)." ;
-    rdfs:subClassOf building:ClassOfWall, ies:FiniteClassOfElement .
+    rdfs:comment "A `building:ClassOfWall` that is the class of all the `building:Walls` assessed (during an ies:Assessment)." ;
+    rdfs:subClassOf building:ClassOfWall . #, ies:FiniteClassOfElement .
 
 building:AllAssessedWallSections a rdfs:Class ;
     rdfs:label "All Assessed Wall Sections" ;
-    rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:WallSections` assessed (during an ies:Assessment)." ;
-    rdfs:subClassOf building:ClassOfWallSection, ies:FiniteClassOfElement .
+    rdfs:comment "A `building:ClassOfWallSection` that is the class of all the `building:WallSections` assessed (during an ies:Assessment)." ;
+    rdfs:subClassOf building:ClassOfWallSection . # , ies:FiniteClassOfElement .
 
 building:AllAssessedFloors a rdfs:Class ;
     rdfs:label "All Assessed Floors" ;
@@ -97,11 +104,11 @@ building:AllWindowsInAStructureUnit a rdfs:Class ;
     rdfs:subClassOf 
         ies:FiniteClassOfElement, building:ClassOfWindowState  .
 
-building:AllWallsOfAStructureUnit a rdfs:Class ;
+building:AllWallsOfAStructureUnit a rdfs:Class, ies:FiniteClassOfElement ;
     rdfs:label "All Walls Of A Structure Unit" ;
-    rdfs:comment "An `ies:FiniteClassOfElement` that is the collection of all the walls of `building:StructureUnit`" ;
+    rdfs:comment "An instance `ies:FiniteClassOfElement` that is the collection of all the walls of `building:StructureUnit`" ;
     building:eachMemberIsPartOf building:StructureUnitState ;
-    rdfs:subClassOf building:ClassOfWallState, ies:FiniteClassOfElement .
+    rdfs:subClassOf building:WallState .
 
 building:Building a rdfs:Class ;
     rdfs:label "Building" ;
@@ -465,6 +472,13 @@ building:assessedStateForEnergyPerformance a owl:ObjectProperty ;
     rdfs:comment "A relation that holds between a `building:EnergyPerformanceAssessment` and a `building:StructureUnitState` that is the target of the assessment." ;
     rdfs:subPropertyOf ies:assessed .
 
+building:assessedClassCharacteristicForEnergyPerformance a owl:ObjectProperty ;
+    rdfs:label "assessed state for EPC" ;
+    rdfs:domain building:EnergyPerformanceAssessment ;
+    rdfs:range ies:Characteristic ;
+    rdfs:comment "A relation that holds between a `building:EnergyPerformanceAssessment` and a `ies:Characteristic` that is the target of the assessment." ;
+    rdfs:subPropertyOf ies:assessed .
+
 building:EnergyPerformanceAssessmentResult a rdfs:Class ;
     rdfs:label "Energy Performance Assessment Result" ;
     rdfs:comment "An `ies:EventParticipant` that is the result of an `building:EnergyPerformanceAssessment`.";
@@ -691,6 +705,16 @@ building:StructureUnitOrSpaceState a rdfs:Class ;
     ies:powertype building:ClassOfSpaceState ;
     rdfs:comment "An `ies:State` that is the temporal state of `building:StructureUnitOrSpace`." ;
     rdfs:subClassOf ies:State .
+
+building:allWallsMembersOf a rdfs:ObjectProperty ;
+    rdfs:comment "Relates a building:StructureUnitOrSpaceState to a building:ClassOfWall, with the intended semantics that in the given state, every wall associated with the structure is a member of the specified class (e.g., a finite class of insulated walls)." ;
+    rdfs:domain building:StructureUnitOrSpaceState ;
+    rdfs:range building:ClassOfWall .
+
+building:allFloorsMembersOf a rdfs:ObjectProperty ;
+    rdfs:comment "Relates a building:StructureUnitOrSpaceState to a building:ClassOfFloor, with the intended semantics that in the given state, every wall associated with the structure is a member of the specified class (e.g., a finite class of insulated floors)." ;
+    rdfs:domain building:StructureUnitOrSpaceState ;
+    rdfs:range building:ClassOfFloor .
 
 building:Storey a rdfs:Class ;
     rdfs:label "Storey"@en ;
