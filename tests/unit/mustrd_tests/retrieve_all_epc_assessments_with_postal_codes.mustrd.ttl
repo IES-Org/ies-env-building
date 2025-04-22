@@ -2,7 +2,7 @@
 @prefix must: <https://mustrd.com/model/> . 
 @prefix test-data: <https://ttp://ies.data.gov.uk/ontology/test/> . 
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> . 
-@prefix ies: <http://informationexchangestandard.org/ont/ies#> . 
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> . 
 @prefix ex: <http://example.com> . 
 
 test-data:retrieve_all_epc_assessments_with_postal_codes
@@ -25,7 +25,7 @@ test-data:retrieve_all_epc_assessments_with_postal_codes
                     must:queryText """
 
 prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
-prefix ies: <http://informationexchangestandard.org/ont/ies#>
+prefix ies: <http://ies.data.gov.uk/ontology/ies4#>
 prefix ex: <http://example.com>
 select ?subj ?postal_code ?assessment {
     ?type rdfs:subClassOf* building:StructureUnit .

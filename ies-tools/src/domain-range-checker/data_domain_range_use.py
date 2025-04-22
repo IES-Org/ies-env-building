@@ -208,6 +208,6 @@ def main():
     validation_graph.serialize("data_validation.ttl", format="turtle")
 
 if __name__ == "__main__":
-    IES = rdflib.Namespace("http://informationexchangestandard.org/ont/ies#")
+    IES = rdflib.Namespace("http://ies.data.gov.uk/ontology/ies4#")
     RES = rdflib.Namespace("http://ies.data.gov.uk/data_validation/")
     main()

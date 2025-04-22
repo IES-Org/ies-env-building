@@ -2,7 +2,7 @@
 @prefix must: <https://mustrd.com/model/> . 
 @prefix test-data: <https://ttp://ies.data.gov.uk/ontology/test/> . 
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> . 
-@prefix ies: <http://informationexchangestandard.org/ont/ies#> . 
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> . 
 @prefix ex: <http://example.com> . 
 
 test-data:heating_system_fuel_used
@@ -25,7 +25,7 @@ test-data:heating_system_fuel_used
                     must:queryText """
 
 prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
-prefix ies: <http://informationexchangestandard.org/ont/ies#>
+prefix ies: <http://ies.data.gov.uk/ontology/ies4#>
 prefix ex: <http://example.com>
 select ?subj ?assessment_details ?heating_system ?fuel_dependent ?heating_fuel{
     ?type rdfs:subClassOf* building:StructureUnit .
