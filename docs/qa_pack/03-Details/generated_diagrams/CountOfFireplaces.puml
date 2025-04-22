@@ -1,25 +1,34 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package building {
+class "StructureUnitOrSpaceState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "OpenFirePlace" << (I,#ccccff) >> #eeeeee;text:000000
+class "ClassOfFireplace" << (I,#ccccff) >> #eeeeee;text:000000
+class "CountNumberOfOpenFireplaces" << (C,#ccccff) building:AssessHeatingSystem >> #FFC0CB;text:000000
+}
 package data {
-class "AllOpenFirePl_53" << (I,#ccccff) >> #000000;text:ffffff
-class "NoOpenFireplaces_53" << (I,#ccccff) >> #000000;text:ffffff
+class "OpenFireplaces_At53" << (2,#ccccff) building:OpenFirePlace >> #000000;text:ffffff
 class "PROTO_da6be1e8" << (I,#ccccff) >> #000000;text:ffffff
 class "EV_92a6" << (I,#ccccff) >> #000000;text:ffffff
+circle " " as ndc769ac5cf3c4be8a0ac11ef66697d89b18
 class "EV_4d3a20ce" << (I,#ccccff) >> #000000;text:ffffff
-note bottom of "NoOpenFireplaces_53": 'finiteMembershipCount:\n0'
+class "PROTO_ST_5a5" << (I,#ccccff) >> #000000;text:ffffff
+note bottom of "OpenFireplaces_At53": 'finiteMembershipCount:\n1'
 }
-package building {
-class "CountNumberOfOpenFireplaces" << (C,#ccccff) building:AssessHeatingSystem >> #FFC0CB;text:000000
-class "AllOpenFireplacesInAStructureUnit" << (I,#ccccff) ies:FiniteClassOfElement >> #34a5eb;text:000000
+package ies {
+class "FiniteClassOfElement" << (I,#ccccff) >> #34a5eb;text:000000
 }
-"AllOpenFirePl_53" --> "PROTO_da6be1e8" : "isPartOf"
-"AllOpenFirePl_53" -[#red,dashed]up-> "AllOpenFireplacesInAStructureUnit"
-"NoOpenFireplaces_53" --> "AllOpenFirePl_53" : "isStateOf"
-"EV_92a6" -[#red,dashed]up-> "CountNumberOfOpenFireplaces"
-"EV_92a6" --> "NoOpenFireplaces_53" : "assessedStateForEnergyPerformance"
-"NoOpenFireplaces_53" -[#red,dashed]up-> "AllOpenFireplacesInAStructureUnit"
 "EV_92a6" --> "EV_4d3a20ce" : "isPartOf"
+"OpenFireplaces_At53" -[#red,dashed]up-> "ClassOfFireplace"
+"ndc769ac5cf3c4be8a0ac11ef66697d89b18" --> "PROTO_ST_5a5" : "isPartOf"
+"EV_92a6" --> "ndc769ac5cf3c4be8a0ac11ef66697d89b18" : "assessedStateForEnergyPerformance"
+"OpenFireplaces_At53" -[#blue]up-|> "OpenFirePlace"
+"ndc769ac5cf3c4be8a0ac11ef66697d89b18" --> "OpenFireplaces_At53" : "allFirePlacesMembersOf"
+"OpenFireplaces_At53" -[#red,dashed]up-> "FiniteClassOfElement"
+"ndc769ac5cf3c4be8a0ac11ef66697d89b18" -[#red,dashed]up-> "StructureUnitOrSpaceState"
+"EV_92a6" -[#red,dashed]up-> "CountNumberOfOpenFireplaces"
+"ndc769ac5cf3c4be8a0ac11ef66697d89b18" --> "PROTO_da6be1e8" : "isStateOf"
 
 hide members
 @enduml

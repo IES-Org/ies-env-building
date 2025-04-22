@@ -277,20 +277,79 @@ We move to the classification of `building:Roof(s)` suggested by the provided da
 image:generated_diagrams/RoofClassifiersInsulationThickness.png[Roof Classifiers Insulation Thickness]
 
 image:generated_diagrams/RoofClassifiersConstructionAndInsulationLocation.png[Roof Classifiers Construction And Insulation Location]
-???
-53 Woodbine has entries for both roof construction, roof insulation thickness, and roof insulation location.  We start with the example for roof insulation thickness.
 
-We have four "fusions" that follow the `ies:FiniteClassOfElement` pattern: two for roofs (assessed roofs of 53 Woodbine and those assessed at 200m), and two for roof section (roof sections of 53 Woodbine and those that are (indirectly) assessed at 200m). 
+==== Roof Insulation Thickness
 
-image:generated_diagrams/AllAssessedRoofInsulationThicknessExample.png[All Assessed Roof Insulation Thickness Example]
+We proceed as before:
 
-Treating roof construction in a similar way we get:
+Create the class:
 
-image:generated_diagrams/AllAssessedRoofConstructionExample.png[All Assessed Roof Construction Example]
+```turtle
+ex:Insulation_200mm_RoofsAt53 a ies:FiniteClassOfElement, building:ClassOfRoof ;
+    rdfs:subClassOf building:AllAssessedRoofs, building:200mm_Insulation ;
+    building:eachMemberIsPartOf  ex:PROTO_ST_5a5 .
+```
 
-Treating roof insulation location we get:
+Perform the assessment:
 
-image:generated_diagrams/AllAssessedRoofInsulationLocationExample.png[All Assessed Roof Insulation Location Example]
+```turtle
+ex:EV_59b4 a building:AssessRoofInsulationThickness ;
+    ies:isPartOf ex:EV_4d3a20ce ;
+    building:assessedStateForEnergyPerformance [
+        a building:StructureUnitOrSpaceState ;
+        ies:isPartOf ex:PROTO_ST_5a5 ;
+        ies:isStateOf ex:PROTO_da6be1e8 ; 
+        building:allRoofsMembersOf ex:Insulation_200mm_RoofsAt53 ;
+        ] .
+```
+
+
+==== Roof Insulation Location
+
+Create the class:
+
+```turtle
+
+ex:InsulationInLoft_At53 a ies:FiniteClassOfElement, building:ClassOfRoof ;
+    rdfs:subClassOf building:AllAssessedRoofs, building:LoftInsulation ;
+    building:eachMemberIsPartOf  ex:PROTO_ST_5a5 .
+```
+
+Perform the assessment:
+
+```turtle
+ex:EV_6a4f a building:DetermineRoofInsulationLocation ;
+    ies:isPartOf ex:EV_4d3a20ce ;
+    building:assessedStateForEnergyPerformance [
+        a building:StructureUnitOrSpaceState ;
+        ies:isPartOf ex:PROTO_ST_5a5 ;
+        ies:isStateOf ex:PROTO_da6be1e8 ; 
+        building:allRoofsMembersOf ex:InsulationInLoft_At53 ;
+    ] .
+```
+
+==== Roof Construction
+
+Create the class:
+
+```turtle
+ex:PitchedRoofsAt53 a ies:FiniteClassOfElement, building:ClassOfRoof ;
+    rdfs:subClassOf building:AllAssessedRoofs, building:PitchedRoof ;
+    building:eachMemberIsPartOf ex:PROTO_ST_5a5 .
+```
+
+Perform the assessment:
+
+```turtle
+ex:EV_c5cd a building:AssessRoofConstruction ;
+    ies:isPartOf ex:EV_4d3a20ce ;
+    building:assessedStateForEnergyPerformance [
+        a building:StructureUnitOrSpaceState ;
+        ies:isPartOf ex:PROTO_ST_5a5 ;
+        ies:isStateOf ex:PROTO_da6be1e8 ; 
+        building:allRoofsMembersOf ex:PitchedRoofsAt53 ;
+    ] .
+```
 
 === Windows
 
@@ -298,9 +357,26 @@ Window insulation is through the degree of double glazing.  The glazing categori
 
 image:generated_diagrams/GlazingClassifiers.png[Glazing Classifiers]
 
-As `building:Window(s)` cannot be shared between `building:StructureUnit(s)`, the "fusion" is much simpler.  The sample data for 53 Woodbine is shown in the diagram below:
+Create the class:
 
-image:generated_diagrams/AllAssessedWindowInsulationExample.png[All Assessed Window Insulation Example]
+```turtle
+ex:DoubleGlazedAfter2002_At53 a ies:FiniteClassOfElement, building:ClassOfWindow ;
+    rdfs:subClassOf building:AllAssessedWindows, building:DoubleGlazingAfter2002 ;
+    building:eachMemberIsPartOf ex:PROTO_ST_5a5 .
+```
+
+Perform the assessment:
+
+```turtle
+ex:EV_0d6a a building:AssessWindowInsulation ;
+    ies:isPartOf ex:EV_4d3a20ce ;
+    building:assessedStateForEnergyPerformance [
+        a building:StructureUnitOrSpaceState ;
+        ies:isPartOf ex:PROTO_ST_5a5 ;
+        ies:isStateOf ex:PROTO_da6be1e8 ; 
+        building:allWindowsMembersOf ex:DoubleGlazedAfter2002_At53 ; 
+    ] .
+```
 
 === CO2 Emissions
 
@@ -356,7 +432,7 @@ Notice that some energy source are both fuels as well as renewable fuels.  Also,
 
 === Open Fireplaces
 
-The sample data suggests a need to have a count of the number of open fireplaces.  We use the `ies:FiniteElement` pattern to achieve this as set out below:
+The sample data suggests a need to have a count of the number of open fireplaces.  We use the `ies:FiniteElement` pattern to achieve this as set out belowfootnote[The data for 53 Woodbine has no open fireplaces, but we changed that to 1 to illustrate modelling open fireplaces]:
 
 image:generated_diagrams/CountOfFireplaces.png[Count Of Fireplaces]
 

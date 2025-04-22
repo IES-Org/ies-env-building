@@ -83,7 +83,10 @@ ex:EV_41f8 a building:CO2Emission .
 
 ex:CO2Tonnes2Point3 a building:ChemicalCompoundPortion ;   # stuff portion
                 ies:isPartOf building:CO2 ;
-                building:hasQuantity  ex:Tonnes2Point3 .  
+                ies:hasCharacteristic [
+                    a ies:Measure ;
+                    building:hasQuantity  ex:Tonnes2Point3 
+                ] .
 
 ex:Tonnes2Point3 a qudt:Quantity ;
                     qudt:unit unit:TONNE ;
@@ -118,7 +121,7 @@ ex:ST_8f5545ae a building:SAPRatingCalculation ; # assessment event
     ies:isPartOf ex:EV_4d3a20ce ;
     building:assessedStateForEnergyPerformance [
                 a ex:SAPRating74 ;
-                # ies:isPartOf ex:PROTO_ST_5a5 ;
+                ies:isPartOf ex:PROTO_ST_5a5 ;
                 # building:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
                 ] .
 
@@ -303,16 +306,18 @@ ex:EV_de72 a building:AssessFloorInsulation ;
         building:allFloorsMembersOf ex:InsulatedFloorsAt53 
     ] .
 
-ex:AllOpenFirePl_53 a building:AllOpenFireplacesInAStructureUnit ;
-    building:eachMemberIsPartOf ex:PROTO_da6be1e8 .
-
-ex:OpenFireplaces_53_abc a building:AllOpenFireplaceStatesInAStructureUnitState ;
-    building:eachMemberIsStateOfSomeMemberOf ex:AllOpenFirePl_53 ;
-    ies:finiteMembershipCount 0 .
+ex:OpenFireplaces_At53 a ies:FiniteClassOfElement, building:ClassOfFireplace ;
+    rdfs:subClassOf building:OpenFirePlace ;
+    ies:finiteMembershipCount 1 .
 
 ex:EV_92a6 a building:CountNumberOfOpenFireplaces ;
     ies:isPartOf ex:EV_4d3a20ce ;
-    ies:assessed ex:OpenFireplaces_53_abc .
+    building:assessedStateForEnergyPerformance [
+        a building:StructureUnitOrSpaceState ;
+        ies:isPartOf ex:PROTO_ST_5a5 ;
+        ies:isStateOf ex:PROTO_da6be1e8 ; 
+        building:allFirePlacesMembersOf ex:OpenFireplaces_At53
+    ] . 
 
 ex:AllFloors_53Ex a ies:FiniteClassOfElement, building:ClassOfFloor ;
     rdfs:subClassOf building:AllAssessedFloors ;
@@ -340,62 +345,58 @@ ex:SuspendedFloorsAt53 a ies:FiniteClassOfElement, building:ClassOfFloor ;
 ### insulationThickness
 ex:EV_59b4 a building:AssessRoofInsulationThickness ;
     ies:isPartOf ex:EV_4d3a20ce ;
-    ies:assessed ex:AllRoofSectionsAt53_200mm_Insulation .
+    building:assessedStateForEnergyPerformance [
+        a building:StructureUnitOrSpaceState ;
+        ies:isPartOf ex:PROTO_ST_5a5 ;
+        ies:isStateOf ex:PROTO_da6be1e8 ; 
+        building:allRoofsMembersOf ex:Insulation_200mm_RoofsAt53 ;
+        ] .
 
-ex:AllRoofs_53Ex a building:AllAssessedRoofs, building:LoftInsulation ;
-    building:eachMemberIsPartOf ex:769214a3 .
-
-ex:AllRoofSections_53Ex a building:AllAssessedRoofSections ;
-    building:eachMemberIsPartOfSomeMemberOf ex:AllRoofs_53Ex .
-
-ex:AllRoofsAt53_200mm_Insulation a building:AllAssessedRoofs, building:200mm_Insulation ;
-    building:eachMemberIsPartOfSomeMemberOf ex:AllRoofs_53Ex ; 
+ex:Insulation_200mm_RoofsAt53 a ies:FiniteClassOfElement, building:ClassOfRoof ;
+    rdfs:subClassOf building:AllAssessedRoofs, building:200mm_Insulation ;
     building:eachMemberIsPartOf  ex:PROTO_ST_5a5 .
-
-ex:AllRoofSectionsAt53_200mm_Insulation a building:AllAssessedRoofSections, building:200mm_Insulation  ;
-    building:eachMemberIsPartOfSomeMemberOf ex:AllRoofsAt53_200mm_Insulation, ex:AllRoofSections_53Ex .
 
 ### Insulation Location
 ex:EV_6a4f a building:DetermineRoofInsulationLocation ;
     ies:isPartOf ex:EV_4d3a20ce ;
-    ies:assessed ex:AllRoofSectionsAt53LoftInsulated .
+    building:assessedStateForEnergyPerformance [
+        a building:StructureUnitOrSpaceState ;
+        ies:isPartOf ex:PROTO_ST_5a5 ;
+        ies:isStateOf ex:PROTO_da6be1e8 ; 
+        building:allRoofsMembersOf ex:InsulationInLoft_At53 ;
+    ] .
 
-ex:AllRoofsAt53LoftInsulated a building:AllAssessedRoofs, building:LoftInsulation ;
-    building:eachMemberIsPartOfSomeMemberOf ex:AllRoofs_53Ex ; 
+ex:InsulationInLoft_At53 a ies:FiniteClassOfElement, building:ClassOfRoof ;
+    rdfs:subClassOf building:AllAssessedRoofs, building:LoftInsulation ;
     building:eachMemberIsPartOf  ex:PROTO_ST_5a5 .
 
-ex:AllRoofSectionsAt53LoftInsulated a building:AllAssessedRoofSections ;
-    building:eachMemberIsPartOfSomeMemberOf ex:AllRoofsAt53LoftInsulated, ex:AllRoofSections_53Ex .
 #### Construction
 ex:EV_c5cd a building:AssessRoofConstruction ;
     ies:isPartOf ex:EV_4d3a20ce ;
-    ies:assessed ex:AllRoofSectionsAt53Pitched .
+    building:assessedStateForEnergyPerformance [
+        a building:StructureUnitOrSpaceState ;
+        ies:isPartOf ex:PROTO_ST_5a5 ;
+        ies:isStateOf ex:PROTO_da6be1e8 ; 
+        building:allRoofsMembersOf ex:PitchedRoofsAt53 ;
+    ] .
 
-ex:AllRoofsAt53Pitched a building:AllAssessedRoofs, building:PitchedRoof ;
-    building:eachMemberIsPartOfSomeMemberOf ex:AllRoofs_53Ex ;
+ex:PitchedRoofsAt53 a ies:FiniteClassOfElement, building:ClassOfRoof ;
+    rdfs:subClassOf building:AllAssessedRoofs, building:PitchedRoof ;
     building:eachMemberIsPartOf ex:PROTO_ST_5a5 .
-
-ex:AllRoofSectionsAt53Pitched a building:AllAssessedRoofSections ;
-    building:eachMemberIsPartOfSomeMemberOf ex:AllRoofsAt53Pitched, ex:AllRoofSections_53Ex .
 
 ########################  Windows  #########################
 ex:EV_0d6a a building:AssessWindowInsulation ;
     ies:isPartOf ex:EV_4d3a20ce ;
-    ies:assessed ex:AllWindowsAt53DoubleGlazedAfter2002 .
+    building:assessedStateForEnergyPerformance [
+        a building:StructureUnitOrSpaceState ;
+        ies:isPartOf ex:PROTO_ST_5a5 ;
+        ies:isStateOf ex:PROTO_da6be1e8 ; 
+        building:allWindowsMembersOf ex:DoubleGlazedAfter2002_At53 ; 
+    ] .
 
-ex:AllWindowsAt53DoubleGlazedAfter2002 a building:AllAssessedWindows, building:DoubleGlazingAfter2002 ;
-    building:eachMemberIsPartOfSomeMemberOf ex:AllWindows_53Ex ;
+ex:DoubleGlazedAfter2002_At53 a ies:FiniteClassOfElement, building:ClassOfWindow ;
+    rdfs:subClassOf building:AllAssessedWindows, building:DoubleGlazingAfter2002 ;
     building:eachMemberIsPartOf ex:PROTO_ST_5a5 .
-
-ex:AllWindows_53Ex a building:AllAssessedWindows ;
-    building:eachMemberIsPartOf ex:PROTO_da6be1e8 .
-
-# ex:GL_ST_f05 a building:AllWindowsInAStructureUnit ;
-#     rdfs:label "All Windows In A Structure Unit" ;
-#     rdfs:comment "The fusion (collection) of all windows with double glazing after 2002 that were assessed during the EPC assessment." ;
-#     rdfs:subClassOf building:DoubleGlazingAfter2002 ;
-#     skos:note "Indicates that the assessment found some windows had double glazing installed after 2002" .
-
 
 ####################################################################################
 ex:Wall_Section_LHS a ex:SectionOfInsulatedWallAt53 ;

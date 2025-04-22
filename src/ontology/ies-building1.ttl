@@ -171,7 +171,7 @@ building:ChemicalCompound a rdfs:Class ;
 
 building:ChemicalCompoundPortion a rdfs:CLass ;
     rdfs:label "A Portion Of Chemical Compound" ;
-    rdfs:comment "A `building:StuffPortion` that is part of some `buildilng:ChemicalCompound`" ;
+    rdfs:comment "A `building:StuffPortion` that is part of some `building:ChemicalCompound`" ;
     rdfs:subClassOf building:StuffPortion .
 
 building:ChemicalCompoundRelease a rdfs:Class ;
@@ -712,9 +712,24 @@ building:allWallsMembersOf a rdfs:ObjectProperty ;
     rdfs:range building:ClassOfWall .
 
 building:allFloorsMembersOf a rdfs:ObjectProperty ;
-    rdfs:comment "Relates a building:StructureUnitOrSpaceState to a building:ClassOfFloor, with the intended semantics that in the given state, every wall associated with the structure is a member of the specified class (e.g., a finite class of insulated floors)." ;
+    rdfs:comment "Relates a building:StructureUnitOrSpaceState to a building:ClassOfFloor, with the intended semantics that in the given state, every floor associated with the structure is a member of the specified class (e.g., a finite class of insulated floors)." ;
     rdfs:domain building:StructureUnitOrSpaceState ;
     rdfs:range building:ClassOfFloor .
+
+building:allRoofsMembersOf a rdfs:ObjectProperty ;
+    rdfs:comment "Relates a building:StructureUnitOrSpaceState to a building:ClassOfRoof, with the intended semantics that in the given state, every roof associated with the structure is a member of the specified class (e.g., a finite class of insulated roofs)." ;
+    rdfs:domain building:StructureUnitOrSpaceState ;
+    rdfs:range building:ClassOfRoof .
+
+building:allWindowsMembersOf a rdfs:ObjectProperty ;
+    rdfs:comment "Relates a building:StructureUnitOrSpaceState to a building:ClassOfWindow, with the intended semantics that in the given state, every window associated with the structure is a member of the specified class (e.g., a finite class of insulated roofs)." ;
+    rdfs:domain building:StructureUnitOrSpaceState ;
+    rdfs:range building:ClassOfWindow .
+
+building:allFirePlacesMembersOf a rdfs:ObjectProperty ;
+    rdfs:comment "Relates a building:StructureUnitOrSpaceState to a building:ClassOfFireplace, with the intended semantics that in the given state, every fire place associated with the structure is a member of the specified class (e.g., a finite class of closed fireplaces)." ;
+    rdfs:domain building:StructureUnitOrSpaceState ;
+    rdfs:range building:ClassOfFireplace .
 
 building:Storey a rdfs:Class ;
     rdfs:label "Storey"@en ;

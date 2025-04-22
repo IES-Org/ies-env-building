@@ -2,27 +2,27 @@
 skinparam linetype ortho
 top to bottom direction 
 package data {
-class "2003-01-01" << (I,#ccccff) >> #eeeeee;text:000000
+class "EV_f493" << (I,#ccccff) >> #000000;text:ffffff
 class "2006-12-31" << (I,#ccccff) >> #eeeeee;text:000000
+class "2003-01-01" << (I,#ccccff) >> #eeeeee;text:000000
 class "P_b12ea97e" << (I,#ccccff) >> #000000;text:ffffff
 class "EV_4d3a20ce" << (I,#ccccff) >> #000000;text:ffffff
-circle " " as n3494147c519c46ac9c58b24f2e626f3ab15
-class "EV_f493" << (I,#ccccff) >> #000000;text:ffffff
+circle " " as n95bf544795484406847588449452a2d7b23
 note bottom of "P_b12ea97e": 'label:\n2003-2006'
 }
 package building {
 class "DetermineConstructionAgeBand" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
-class "ConstructedState" << (C,#ccccff) ies:BoundingState >> #f5c720;text:000000
 class "ConstructedInPeriod" << (C,#ccccff) ies:ArbitraryPeriod >> #FFA500;text:000000
+class "ConstructedState" << (C,#ccccff) ies:BoundingState >> #f5c720;text:000000
 }
-"EV_f493" --> "n3494147c519c46ac9c58b24f2e626f3ab15" : "assessedStateForEnergyPerformance"
-"n3494147c519c46ac9c58b24f2e626f3ab15" -[#red,dashed]up-> "ConstructedState"
 "P_b12ea97e" --> "2003-01-01" : "startsIn"
+"n95bf544795484406847588449452a2d7b23" -[#red,dashed]up-> "ConstructedState"
+"EV_f493" -[#red,dashed]up-> "DetermineConstructionAgeBand"
+"EV_f493" --> "EV_4d3a20ce" : "isPartOf"
 "P_b12ea97e" -[#red,dashed]up-> "ConstructedInPeriod"
 "P_b12ea97e" --> "2006-12-31" : "endsIn"
-"n3494147c519c46ac9c58b24f2e626f3ab15" --> "P_b12ea97e" : "inPeriod"
-"EV_f493" --> "EV_4d3a20ce" : "isPartOf"
-"EV_f493" -[#red,dashed]up-> "DetermineConstructionAgeBand"
+"EV_f493" --> "n95bf544795484406847588449452a2d7b23" : "assessedStateForEnergyPerformance"
+"n95bf544795484406847588449452a2d7b23" --> "P_b12ea97e" : "inPeriod"
 
 hide members
 @enduml

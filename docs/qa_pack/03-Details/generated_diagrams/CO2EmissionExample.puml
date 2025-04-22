@@ -2,34 +2,42 @@
 skinparam linetype ortho
 top to bottom direction 
 package data {
-class "EV_4d3a20ce" << (I,#ccccff) >> #000000;text:ffffff
+circle " " as nc1b48ff28ad0489695d3e37fdc9e9853b2
 class "ST_2ab7" << (I,#ccccff) >> #000000;text:ffffff
-class "PROTO_ST_5a5" << (I,#ccccff) >> #000000;text:ffffff
+circle " " as nc1b48ff28ad0489695d3e37fdc9e9853b1
 class "EV_41f8" << (I,#ccccff) >> #000000;text:ffffff
-class "CO2Tonnes2Point3" << (I,#ccccff) >> #000000;text:ffffff
+class "EV_4d3a20ce" << (I,#ccccff) >> #000000;text:ffffff
 class "Tonnes2Point3" << (I,#ccccff) >> #000000;text:ffffff
+class "PROTO_ST_5a5" << (I,#ccccff) >> #000000;text:ffffff
 class "EV_5a3e3f54" << (I,#ccccff) >> #000000;text:ffffff
+class "CO2Tonnes2Point3" << (I,#ccccff) >> #000000;text:ffffff
 }
 package building {
-class "CO2EmissionEstimate" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
 class "CO2" << (I,#ccccff) >> #eeeeee;text:000000
-class "CO2Release" << (I,#ccccff) >> #eeeeee;text:000000
-class "TypicalYear" << (I,#ccccff) >> #eeeeee;text:000000
 class "CO2Released" << (C,#ccccff) building:ChemicalCompoundReleased >> #f5c720;text:000000
+class "CO2Emission" << (C,#ccccff) building:ChemicalCompoundRelease >> #FFC0CB;text:000000
+class "NormalCalendarYear" << (C,#ccccff) ies:Duration >> #34a5eb;text:000000
+class "CO2EmissionEstimate" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
 class "ChemicalCompoundPortion" << (I,#ccccff) building:StuffPortion >> #eeeeee;text:000000
 }
-"EV_5a3e3f54" -[#red,dashed]up-> "CO2EmissionEstimate"
-"ST_2ab7" --> "PROTO_ST_5a5" : "isPartOf"
-"CO2Tonnes2Point3" --> "Tonnes2Point3" : "hasQuantity"
-"ST_2ab7" --> "TypicalYear" : "hasCharacteristic"
-"EV_41f8" -[#red,dashed]up-> "CO2Release"
-"CO2Tonnes2Point3" --> "CO2" : "isPartOf"
-"EV_5a3e3f54" --> "EV_4d3a20ce" : "isPartOf"
-"CO2Tonnes2Point3" -[#red,dashed]up-> "ChemicalCompoundPortion"
-"ST_2ab7" -[#red,dashed]up-> "CO2Released"
-"EV_5a3e3f54" --> "ST_2ab7" : "assessedStateForEnergyPerformance"
+package ies {
+class "Measure" << (I,#ccccff) >> #34a5eb;text:000000
+}
 "ST_2ab7" --> "EV_41f8" : "isStateOf"
+"CO2Tonnes2Point3" -[#red,dashed]up-> "ChemicalCompoundPortion"
+"nc1b48ff28ad0489695d3e37fdc9e9853b2" --> "Tonnes2Point3" : "hasQuantity"
+"EV_5a3e3f54" --> "ST_2ab7" : "assessedStateForEnergyPerformance"
+"CO2Tonnes2Point3" --> "nc1b48ff28ad0489695d3e37fdc9e9853b2" : "hasCharacteristic"
+"nc1b48ff28ad0489695d3e37fdc9e9853b1" -[#red,dashed]up-> "NormalCalendarYear"
 "ST_2ab7" --> "CO2Tonnes2Point3" : "emitsChemical"
+"CO2Tonnes2Point3" --> "CO2" : "isPartOf"
+"EV_5a3e3f54" -[#red,dashed]up-> "CO2EmissionEstimate"
+"ST_2ab7" -[#red,dashed]up-> "CO2Released"
+"EV_41f8" -[#red,dashed]up-> "CO2Emission"
+"nc1b48ff28ad0489695d3e37fdc9e9853b2" -[#red,dashed]up-> "Measure"
+"EV_5a3e3f54" --> "EV_4d3a20ce" : "isPartOf"
+"ST_2ab7" --> "nc1b48ff28ad0489695d3e37fdc9e9853b1" : "hasCharacteristic"
+"ST_2ab7" --> "PROTO_ST_5a5" : "isPartOf"
 
 hide members
 @enduml

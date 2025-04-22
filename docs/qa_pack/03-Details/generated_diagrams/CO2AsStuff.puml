@@ -1,32 +1,31 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package data {
+class "Tonnes2Point3" << (I,#ccccff) >> #000000;text:ffffff
+class "CO2Tonnes2Point3" << (I,#ccccff) >> #000000;text:ffffff
+circle " " as n66db263e6e634487ae2fad193a0350abb2
+}
 package building {
 class "ChemicalCompound" << (C,#ccccff) ies:Stuff >> #eeeeee;text:000000
 class "CO2" << (I,#ccccff) >> #eeeeee;text:000000
 class "StuffPortion" << (C,#ccccff) ies:Element >> #eeeeee;text:000000
 class "ChemicalCompoundPortion" << (I,#ccccff) building:StuffPortion >> #eeeeee;text:000000
 }
-package data {
-class "CO2Tonnes2Point3" << (I,#ccccff) >> #000000;text:ffffff
-}
-package http {
-class "Resource" << (I,#ccccff) >> #eeeeee;text:000000
-}
 package ies {
-class "Element" << (C,#ccccff) ies:Thing >> #eeeeee;text:000000
-class "Thing" << (C,#ccccff) http://www.w3.org/2000/01/rdf-schema#:Resource >> #eeeeee;text:000000
-class "Stuff" << (C,#ccccff) ies:Element >> #eeeeee;text:000000
+class "Stuff" << (I,#ccccff) >> #eeeeee;text:000000
+class "Measure" << (I,#ccccff) >> #34a5eb;text:000000
+class "Element" << (I,#ccccff) >> #eeeeee;text:000000
 }
-"Thing" -[#blue]up-|> "Resource"
+"CO2Tonnes2Point3" --> "n66db263e6e634487ae2fad193a0350abb2" : "hasCharacteristic"
 "CO2Tonnes2Point3" --> "CO2" : "isPartOf"
-"Element" -[#blue]up-|> "Thing"
-"ChemicalCompoundPortion" -[#blue]up-|> "StuffPortion"
-"Stuff" -[#blue]up-|> "Element"
-"ChemicalCompound" -[#blue]up-|> "Stuff"
-"CO2" -[#red,dashed]up-> "ChemicalCompound"
+"n66db263e6e634487ae2fad193a0350abb2" --> "Tonnes2Point3" : "hasQuantity"
 "StuffPortion" -[#blue]up-|> "Element"
+"ChemicalCompound" -[#blue]up-|> "Stuff"
 "CO2Tonnes2Point3" -[#red,dashed]up-> "ChemicalCompoundPortion"
+"CO2" -[#red,dashed]up-> "ChemicalCompound"
+"n66db263e6e634487ae2fad193a0350abb2" -[#red,dashed]up-> "Measure"
+"ChemicalCompoundPortion" -[#blue]up-|> "StuffPortion"
 
 hide members
 @enduml
