@@ -104,11 +104,17 @@ building:AllWindowsInAStructureUnit a rdfs:Class ;
     rdfs:subClassOf 
         ies:FiniteClassOfElement, building:ClassOfWindowState  .
 
-building:AllWallsOfAStructureUnit a rdfs:Class, ies:FiniteClassOfElement ;
+building:AllFloorsOfAStructureUnit a rdfs:Class ;
+    rdfs:label "All Floors Of A Structure Unit" ;
+    rdfs:comment "An instance of `ies:FiniteClassOfElement` that is the collection of all the floors of `building:StructureUnit`" ;
+    rdfs:subClassOf ies:FiniteClassOfElement, building:ClassOfFloorState ;
+    building:eachMemberIsPartOf building:StructureUnitState .
+
+building:AllWallsOfAStructureUnit a rdfs:Class ;
     rdfs:label "All Walls Of A Structure Unit" ;
-    rdfs:comment "An instance `ies:FiniteClassOfElement` that is the collection of all the walls of `building:StructureUnit`" ;
+    rdfs:comment "A `ies:FiniteClassOfElement` that is the collection of all the walls of `building:StructureUnit`" ;
     building:eachMemberIsPartOf building:StructureUnitState ;
-    rdfs:subClassOf building:WallState .
+    rdfs:subClassOf ies:FiniteClassOfElement, building:ClassOfWallState .
 
 building:Building a rdfs:Class ;
     rdfs:label "Building" ;
@@ -577,6 +583,7 @@ building:FloorInsulation a rdfs:Class ;
 building:FloorState a rdfs:Class ;
     rdfs:label "Floor State"@en ;
     rdfs:comment "The temporal State of a `building:Floor`." ;
+    ies:powertype building:ClassOfFloorState ;
     rdfs:subClassOf building:BuiltEntityState .
 
 building:GlazingType a rdfs:Class ;

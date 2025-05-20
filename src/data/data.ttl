@@ -319,22 +319,23 @@ ex:EV_92a6 a building:CountNumberOfOpenFireplaces ;
         building:allFirePlacesMembersOf ex:OpenFireplaces_At53
     ] . 
 
-ex:AllFloors_53Ex a ies:FiniteClassOfElement, building:ClassOfFloor ;
-    rdfs:subClassOf building:AllAssessedFloors ;
-    building:eachMemberIsPartOf ex:PROTO_ST_5a5, ex:769214a3 .
+ex:AllFloors_53Ex a building:AllFloorsOfAStructureUnit ;
+    rdfs:subClassOf building:Suspended, building:InsulatedFloor ;
+    building:eachMemberIsPartOf ex:PROTO_ST_5a5 . # , ex:769214a3 .
 
 ex:InsulatedFloorsAt53 a ies:FiniteClassOfElement, building:ClassOfFloor ;
-    rdfs:subClassOf building:InsulatedFloor, ex:AllFloors_53Ex ; #  ;building:eachMemberIsPartOfSomeMemberOf 
+    rdfs:subClassOf building:InsulatedFloor; # , ex:AllFloors_53Ex ; #  ;building:eachMemberIsPartOfSomeMemberOf 
     building:eachMemberIsPartOf  ex:PROTO_ST_5a5 .
 
 ex:EV_1878 a building:AssessFloorConstruction;
     ies:isPartOf ex:EV_4d3a20ce ;
-    building:assessedStateForEnergyPerformance [
-        a building:StructureUnitOrSpaceState ;
-        ies:isPartOf ex:PROTO_ST_5a5 ;
-        ies:isStateOf ex:PROTO_da6be1e8 ; 
-        building:allFloorsMembersOf ex:SuspendedFloorsAt53 
-    ] .
+    building:assessedStateForEnergyPerformance ex:AllFloors_53Ex .
+    # [
+    #     a building:StructureUnitOrSpaceState ;
+    #     ies:isPartOf ex:PROTO_ST_5a5 ;
+    #     ies:isStateOf ex:PROTO_da6be1e8 ; 
+    #     # building:allFloorsMembersOf ex:SuspendedFloorsAt53 
+    # ] .
 
 
 ex:SuspendedFloorsAt53 a ies:FiniteClassOfElement, building:ClassOfFloor ;
