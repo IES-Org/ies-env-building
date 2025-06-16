@@ -14,11 +14,11 @@ test-data:retrieve_all_epc_ratings_greater_than_x_for_a_collection_of_postal_cod
                 ] , 
      
     [ a must:FileDataset ;
-                    must:file "../../common/src/ontology/ontology.ttl" ;
+                    must:fileurl <file://./../../../common/src/ontology/ontology.ttl> ;
                 ] , 
      
     [ a must:FileDataset ;
-                    must:file "../../src/ontology/ies-building1.ttl" ;
+                    must:fileurl <file://./../../../src/ontology/ies-building1.ttl> ;
                 ]  ; 
     
     must:when  [ a must:TextSparqlSource ;
@@ -34,8 +34,7 @@ select ?subj ?postal_code ?assessment ?rating ?rating_class ?rating_value_repr {
     ?type rdfs:subClassOf* building:StructureUnit .
     ?subj a ?type .  # all structure units
     ?subj ies:inLocation ?location .   # within the bound postal code
-    ?subjState ies:isStateOf ?subj .
-    ?assessment building:assessedStateForEnergyPerformance ?subjState .
+    ?assessment ies:assessed ?subj .
     ?assessment a building:EPCAssessment .  # assessment event 
     ?rating ies:isPartOf ?assessment .
     ?rating a building:SAPRatingCalculation . # the calculation event

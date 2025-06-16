@@ -14,11 +14,11 @@ test-data:all_structure_units_with_epcs_values_greater_than_or_equal_x
                 ] , 
      
     [ a must:FileDataset ;
-                    must:file "../../common/src/ontology/ontology.ttl" ;
+                    must:fileurl <file://./../../../common/src/ontology/ontology.ttl> ;
                 ] , 
      
     [ a must:FileDataset ;
-                    must:file "../../src/ontology/ies-building1.ttl" ;
+                    must:fileurl <file://./../../../src/ontology/ies-building1.ttl> ;
                 ]  ; 
     
     must:when  [ a must:TextSparqlSource ;
@@ -30,8 +30,7 @@ prefix ex: <http://example.com>
 select ?subj ?epcLetter {
     ?type rdfs:subClassOf* building:StructureUnit .
     ?subj a ?type .
-    ?subjState ies:isStateOf ?subj .
-    ?assessment building:assessedStateForEnergyPerformance ?subjState .
+    ?assessment ies:assessed ?subj .
     ?assessment a building:EPCAssessment .  # assessment event
     ?result a building:EnergyPerformanceAssessmentResult .
     ?result ies:isParticipantIn ?assessment .  # assessment result

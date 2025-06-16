@@ -14,11 +14,11 @@ test-data:heating_system_fuel_used
                 ] , 
      
     [ a must:FileDataset ;
-                    must:file "../../common/src/ontology/ontology.ttl" ;
+                    must:fileurl <file://./../../../common/src/ontology/ontology.ttl> ;
                 ] , 
      
     [ a must:FileDataset ;
-                    must:file "../../src/ontology/ies-building1.ttl" ;
+                    must:fileurl <file://./../../../src/ontology/ies-building1.ttl> ;
                 ]  ; 
     
     must:when  [ a must:TextSparqlSource ;
@@ -30,8 +30,7 @@ prefix ex: <http://example.com>
 select ?subj ?assessment_details ?heating_system ?fuel_dependent ?heating_fuel{
     ?type rdfs:subClassOf* building:StructureUnit .
     ?subj a ?type .  # all structure units
-    ?subjState ies:isStateOf ?subj .
-    ?assessment building:assessedStateForEnergyPerformance ?subjState .
+    ?assessment ies:assessed ?subj .
     ?assessment a building:EPCAssessment .  # assessment event 
     ?assessment_details ies:isPartOf ?assessment .
     ?assessment_details a ?assessment_details_type .

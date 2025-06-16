@@ -14,11 +14,11 @@ test-data:retrieve_all_epc_assessments_with_postal_codes
                 ] , 
      
     [ a must:FileDataset ;
-                    must:file "../../common/src/ontology/ontology.ttl" ;
+                    must:fileurl <file://./../../../common/src/ontology/ontology.ttl> ;
                 ] , 
      
     [ a must:FileDataset ;
-                    must:file "../../src/ontology/ies-building1.ttl" ;
+                    must:fileurl <file://./../../../src/ontology/ies-building1.ttl> ;
                 ]  ; 
     
     must:when  [ a must:TextSparqlSource ;
@@ -37,8 +37,7 @@ select ?subj ?postal_code ?assessment {
     ?postal_code a ies:PostalCode .
     ?location ies:isIdentifiedBy ?postal_code .  # location must be a postal code
     ?postal_code ies:representationValue ?postal_code_repr .
-    ?subjState ies:isStateOf ?subj .
-    ?assessment building:assessedStateForEnergyPerformance ?subjState .
+    ?assessment ies:assessed ?subj .
     ?assessment a building:EPCAssessment .  # assessment event    
     }
 

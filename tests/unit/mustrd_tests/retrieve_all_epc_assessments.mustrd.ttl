@@ -14,11 +14,11 @@ test-data:retrieve_all_epc_assessments
                 ] , 
      
     [ a must:FileDataset ;
-                    must:file "../../common/src/ontology/ontology.ttl" ;
+                    must:fileurl <file://./../../../common/src/ontology/ontology.ttl> ;
                 ] , 
      
     [ a must:FileDataset ;
-                    must:file "../../src/ontology/ies-building1.ttl" ;
+                    must:fileurl <file://./../../../src/ontology/ies-building1.ttl> ;
                 ]  ; 
     
     must:when  [ a must:TextSparqlSource ;
@@ -30,8 +30,7 @@ prefix ex: <http://example.com>
 select ?subj ?postal_code ?assessment {
     ?type rdfs:subClassOf* building:StructureUnit .
     ?subj a ?type .  # all structure units
-    ?subjState ies:isStateOf ?subj .
-    ?assessment building:assessedStateForEnergyPerformance ?subjState .
+    ?assessment ies:assessed ?subj .
     ?assessment a building:EPCAssessment .  # assessment event    
     }
 

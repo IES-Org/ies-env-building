@@ -14,11 +14,11 @@ test-data:epc_at_a_collection_of_postal_codes_less_than_or_equal_x
                 ] , 
      
     [ a must:FileDataset ;
-                    must:file "../../common/src/ontology/ontology.ttl" ;
+                    must:fileurl <file://./../../../common/src/ontology/ontology.ttl> ;
                 ] , 
      
     [ a must:FileDataset ;
-                    must:file "../../src/ontology/ies-building1.ttl" ;
+                    must:fileurl <file://./../../../src/ontology/ies-building1.ttl> ;
                 ]  ; 
     
     must:when  [ a must:TextSparqlSource ;
@@ -37,8 +37,7 @@ select ?subj ?location ?epcLetter {
     ?subj ies:inLocation ?location .
     ?subj a ?type .
     ?type rdfs:subClassOf* building:StructureUnit .
-    ?subjState ies:isStateOf ?subj .
-    ?assessment building:assessedStateForEnergyPerformance ?subjState .
+    ?assessment ies:assessed ?subj .
     ?assessment a building:EPCAssessment .  # assessment event
     ?result a building:EnergyPerformanceAssessmentResult .
     ?result ies:isParticipantIn ?assessment .  # assessment result

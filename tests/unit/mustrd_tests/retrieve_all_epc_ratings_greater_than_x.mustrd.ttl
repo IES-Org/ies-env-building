@@ -1,24 +1,23 @@
-
-@prefix must: <https://mustrd.com/model/> . 
-@prefix test-data: <https://ttp://ies.data.gov.uk/ontology/test/> . 
-@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> . 
-@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> . 
-@prefix ex: <http://example.com> . 
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix ex: <http://example.com> .
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix must: <https://mustrd.com/model/> .
+@prefix test-data: <https://ttp://ies.data.gov.uk/ontology/test/> .
 
 test-data:retrieve_all_epc_ratings_greater_than_x
     a          must:TestSpec ;
     must:given 
      
     [ a must:FileDataset ;
-                    must:file "data.ttl" ;
+        must:fileurl <file://./../../../src/data/data.ttl> ;
                 ] , 
      
     [ a must:FileDataset ;
-                    must:file "../../common/src/ontology/ontology.ttl" ;
+                    must:fileurl <file://./../../../common/src/ontology/ontology.ttl> ;
                 ] , 
      
     [ a must:FileDataset ;
-                    must:file "../../src/ontology/ies-building1.ttl" ;
+                    must:fileurl <file://./../../../src/ontology/ies-building1.ttl> ;
                 ]  ; 
     
     must:when  [ a must:TextSparqlSource ;
@@ -30,8 +29,7 @@ prefix ex: <http://example.com>
 select ?subj ?postal_code ?assessment ?rating ?rating_class ?rating_value_repr {
     ?type rdfs:subClassOf* building:StructureUnit .
     ?subj a ?type .  # all structure units
-    ?subjState ies:isStateOf ?subj .
-    ?assessment building:assessedStateForEnergyPerformance ?subjState .
+    ?assessment ies:assessed ?subj .
     ?assessment a building:EPCAssessment .  # assessment event 
     ?rating ies:isPartOf ?assessment .
     ?rating a building:SAPRatingCalculation . # the calculation event

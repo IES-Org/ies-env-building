@@ -14,11 +14,11 @@ test-data:insulation_related_assessments
                 ] , 
      
     [ a must:FileDataset ;
-                    must:file "../../common/src/ontology/ontology.ttl" ;
+                    must:fileurl <file://./../../../common/src/ontology/ontology.ttl> ;
                 ] , 
      
     [ a must:FileDataset ;
-                    must:file "../../src/ontology/ies-building1.ttl" ;
+                    must:fileurl <file://./../../../src/ontology/ies-building1.ttl> ;
                 ]  ; 
     
     must:when  [ a must:TextSparqlSource ;
@@ -30,19 +30,11 @@ prefix ex: <http://example.com>
 select ?subj ?assessment_details ?assessment_details_type {
     ?type rdfs:subClassOf* building:StructureUnit .
     ?subj a ?type .  # all structure units
-    ?subjState ies:isStateOf ?subj .
-    ?assessment building:assessedStateForEnergyPerformance ?subjState .
+    ?assessment ies:assessed ?subj .
     ?assessment a building:EPCAssessment .  # assessment event 
     ?assessment_details ies:isPartOf ?assessment .
     ?assessment_details a ?assessment_details_type .
     ?assessment_details_type rdfs:subClassOf* building:AssessPerformanceOfInsulation .
-
-    # ?rating a building:SAPRatingCalculation . # the calculation event
-    # ?rating building:assessedStateForEnergyPerformance ?rating_state .   # the rating state being assessed
-    # ?rating_state a ?rating_class .  # the class of the rating
-    # ?rating_class ies:allHaveCharacteristic ?rating_characteristic . # the characteristic
-    # ?rating_characteristic ies:hasValue ?rating_value .
-    # ?rating_value ies:representationValue ?rating_value_repr .
     }
 
                     """ ;
