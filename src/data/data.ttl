@@ -54,7 +54,7 @@ ex:EV_0d6a a building:AssessWindowInsulation ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_1878 a building:AssessFloorConstruction ;
-    building:assessedEachMemberOf ex:AllFloors_53Ex ;
+    building:assessedEachMemberOf ex:SuspendedFloorsAt53 ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_1a3 a building:DetermineStructureUnitType ;
@@ -123,7 +123,7 @@ ex:EV_d8e6 a building:DetermineTotalFloorArea ;
         ex:PROTO_ST_5a5 .
 
 ex:EV_de72 a building:AssessFloorInsulation ;
-    building:assessedEachMemberOf ex:AllFloors_53Ex ;
+    building:assessedEachMemberOf ex:InsulatedFloorsAt53 ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_f493 a building:DetermineConstructionAgeBand ;
@@ -141,10 +141,10 @@ ex:HeatingCost_b11 a building:DomesticHeatingCostEstimate ;
             ies:isStateOf ex:PROTO_da6be1e8 ] ;
     ies:isPartOf ex:EV_4d3a20ce .
 
-ex:InsulatedFloorsAt53 a building:ClassOfFloor,
-        ies:FiniteClassOfElement ;
-    building:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
-    rdfs:subClassOf building:InsulatedFloor .
+# ex:InsulatedFloorsAt53 a building:ClassOfFloor,
+#         ies:FiniteClassOfElement ;
+#     building:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
+#     rdfs:subClassOf building:InsulatedFloor .
 
 ex:LOC_e851 a ies:Location ;
     building:locationBoundaryPoint [ a ies:PointOnEarthSurface ;
@@ -385,10 +385,15 @@ ex:769214a3 a building:Building ;
     rdfs:label "A terrace of units in Woodbine Close" ;
     ies:inLocation ex:LOC_1e9467 .
 
-ex:AllFloors_53Ex a building:AllFloorsOfAStructureUnit ;
+ex:AllFloors_53Ex a building:AllFloorsOfAStructureUnit .  # inferred subClass ClassOfElement
+
+ex:InsulatedFloorsAt53 a building:ClassOfFloor ;
     building:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
-    rdfs:subClassOf building:InsulatedFloor,
-        building:Suspended .
+    rdfs:subClassOf building:InsulatedFloor .
+
+ex:SuspendedFloorsAt53 a building:ClassOfFloor ;
+    building:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
+    rdfs:subClassOf building:Suspended .
 
 ex:GBP a ies:Currency .
 
