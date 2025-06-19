@@ -2,7 +2,7 @@
 @prefix must: <https://mustrd.com/model/> . 
 @prefix test-data: <https://ttp://ies.data.gov.uk/ontology/test/> . 
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> . 
-@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> . 
+@prefix ies: <http://ies.data.gov.uk/ontology/ies5#> . 
 @prefix ex: <http://example.com> . 
 
 test-data:structures_at_a_postal_code_collection
@@ -25,7 +25,7 @@ test-data:structures_at_a_postal_code_collection
                     must:queryText """
 
 prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
-prefix ies: <http://ies.data.gov.uk/ontology/ies4#>
+prefix ies: <http://ies.data.gov.uk/ontology/ies5#>
 prefix ex: <http://example.com>
 select * {
     ?postal_code a ies:PostalCode .
@@ -52,7 +52,7 @@ select * {
         
                 [
                 must:variable "loc_type" ;
-                must:boundValue  <http://ies.data.gov.uk/ontology/ies4#Location> ; 
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies5#Location> ; 
                 ] , 
         
                 [
@@ -86,7 +86,7 @@ select * {
         
                 [
                 must:variable "loc_type" ;
-                must:boundValue  <http://ies.data.gov.uk/ontology/ies4#Location> ; 
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies5#Location> ; 
                 ] , 
         
                 [
