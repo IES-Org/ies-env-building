@@ -1,4 +1,6 @@
 :imagesdir: ../../../assets/images/
+:diagram_specs: docs/diagrams/diagram_specifications/
+:generate_into: generated/png/
 
 = `ies-building` A Domain Ontology of `ies`
 
@@ -113,7 +115,7 @@ In addition to this example, we use another row of the sample in order to have v
 
 IES 4.3rc has `ies:RealEstate` which is both an `ies:Location` and `ies:Asset`.  The as-is extract for this is shown in the figure below:
 
-diagram_spec::docs/diagrams/diagram_specifications/real_estate_ies_diagram.ttl
+diagram_spec::{diagram_specs}/real_estate_ies_diagram.ttl
 
 image::generated/png/RealEstateAsIs.png[As-is ies:RealEstate in IES 4.3]
 
@@ -121,7 +123,9 @@ We identified two issues with this.  Not all buildings meet the requirement to b
 
 Our solution to this is to recommend a new `rdfs:subClassOf ies:Entity`, `building:Structure`.  `building:Structure` is defined more generally as *"An `ies:Entity` that is human-made, has a defined shape and stability and is meant to protect a region of space from atmospheric agents; a structure can exist in different states over time.  The `building:Space` that is enclosed by a structure is often divided into smaller `building:Space`s by various arrangement of `building:BuiltElement`s."*.  This more general entity allows us to accommodate many different configurations and purposes, including mobile homes, sites offices etc.  These two constructs are shown in the diagram below:
 
-image::generated/png/StructureAndSpace.png[Structure and Space]
+diagram_spec::{diagram_specs}/structure_and_space.ttl
+
+image::generated/png/StructureAndSpace.png[Structure, Space, and BuiltEntity]
 
 === A brief diversion into UPRN
 
@@ -129,11 +133,15 @@ The UK's Unique Property Reference Number (UPRN) system is an integral part of t
 
 UPRNs are also assigned to non-buildings like post-boxes, bus stops, and even defibrillators.  We thus, propose `building:UPRN` as an `ies:GeoIdentity` used to identify some `building:AddressableLocation` which we propose adding as `rdfs:subClassOf ies:Location`. The relationship to `ies` is shown below.
 
-image::generated/png/AddressableLocation.png[UPRN and Addressable Location]
+diagram_spec::{diagram_specs}/addressable_location.ttl
+
+image::generated/png/AddressableLocation.png[Addressable Location]
 
 === Putting it together
 
 We can now identify an `building:AddressableLocation` by its `building:UPRN`, as shown in the example below.  We have additionally added `ies:PostalCode` and `ies:FirstLineOfAddress`.
+
+diagram_spec::{diagram_specs}/UPRN_example.ttl
 
 image::generated/png/UPRNExample.png[UPRN Example]
 
@@ -160,13 +168,17 @@ In the case of the `building:Building` being spread across multiple horizontal l
 
 The diagram below shows the basic building blocks.
 
-image::generated/png/BuildingBasic.png[Structue, Building, and Storey]
+diagram_spec::{diagram_specs}/building_basic.ttl
+
+image::generated/png/BuildingBasic.png[Building Basic]
 
 Returning to the sample data at 53 Woodbine Close.  From the street level it is difficult to tell how integrated it is into the surrounding units.  The aerial view provides more detail, clearly showing that multiple units are joined together.  This is the case with most terraces.  So we need to describe the `building:Building` and the `building:StructureUnit` that is part of it.
 
 The diagram below shows this detail for our sample of 53 Woodbine Close.
 
-image::generated/png/ConstructedStateExample.png[Constructed State Example]
+diagram_spec::{diagram_specs}/constructed_state_example.ttl
+
+image::generated/png/ConstructedStateExample.png[Constrcuted State Example]
 
 Notice that we differentiate in location, and construction state between the building and the part of it that is 53 Woodbine Close.  There may be many modelling situations where this level of detail is not needed and users of the ontology will need to make informed choices in this regard.
 
@@ -196,9 +208,13 @@ image::static/google_earth_PO36_8JS.png[Aerial view of Napoleons Landing]
 
 The classes for this shown in the diagram below:
 
+diagram_spec::{diagram_specs}/multi_storey.ttl
+
 image::generated/png/MultiStoreyBuilding.png[Multi-storey Building]
 
 Adding the sample data, we get
+
+diagram_spec::{diagram_specs}/multi_storey_example.ttl
 
 image::generated/png/MultiStoreyBuildingExample.png[Multi-storey Building Example]
 
