@@ -1,0 +1,131 @@
+:imagesdir: .
+:diagram_specs: docs/diagrams/diagram_specifications/
+:generate_into: generated/png/
+:svg_location: generated/svg/
+:puml_location: generated/puml/
+:built_directory: dist/adoc/chapter2/
+:built_filename: Chapter_2
+
+= 02 - Energy Performance Certificates Basics
+
+== Description
+
+We need to be able to identify an energy performance assessment with the `building:StructureUnit` being assessed.
+
+== Accredited Energy Assessor
+
+While the data does not explicitly make reference to the performance certificates, we are aware that the data has been drawn from the UKs EPC (Energy Performance Certificate) database.  Certainly, the EPC lodgement date _is_ a property from the sample data, and therefore we start by adding the accreditation of a `ies:CommercialOrganisation` as a subclass of `ies:ResponsibleActorState` with the `building:AccreditedEnergyAssessor` state as shown below:
+
+diagram_spec::{diagram_specs}/accredited_assessor.ttl
+
+image::Accredited Assessor.png[Accredited Assessor]
+
+Adding the imaginary Acme as an Accredited Energy Assessor, we get the diagram below:
+
+diagram_spec::{diagram_specs}/accredited_assessor_example.ttl
+
+image::AccreditedAssessorExample.png[Accredited Assessor Example]
+
+We subClass `ies:Assessment` to create `building:EPCAssessment` as shown below:
+
+diagram_spec::{diagram_specs}/epc_assessment.ttl
+
+image::EnergyPerformanceAssessment.png[Energy Performance Assessment]
+
+== UK Energy Performance Certificate
+
+In the UK the energy performance certificate is awarded in a number of grades A-G.  This extension has modelled the results of the assessment as a `rdfs:subClassOf` of `ies:IndividualDocument` used to document the observed `ies:State` of the `building:StructureUnit`.  These are shown in the diagram below:
+
+diagram_spec::{diagram_specs}/epc_result.ttl
+
+image::EnergyPerformanceAssessmentResult.png[Energy Performance Assessment Result]
+
+We follow the same pattern for all the other certificate categories A-G, as shown below.  Note, the diagram has been intentionally rotated to make the definitions easier to read.
+
+diagram_spec::{diagram_specs}/epc_result_all_domestic.ttl
+
+image::AllUKDomesticEPC.png[All UK Domestic Energy Performance Certificate Categories]
+
+We will now join up the various pieces to show in data our sample 53 Woodbine Close, which had a UK Domestic EPC of class C.
+
+In the diagram below, we set out statements relating to the `building:EPCAssessment` event.
+
+diagram_spec::{diagram_specs}/epc_result_example_assessment.ttl
+
+image::EnergyPerformanceAssessmentResultExampleAssessment.png[Energy Performance Assessment Result Example Assessment Only]
+
+It describes that 53 Woodbine is within a building located with postal code PO30 1AE and assessment which which took place to assess the state of 53 Woodbine.
+
+We now turn our attention to the basic details of the EPC Assessment. The diagram below shows a state of 53 Woodbine Close, that existed at the time of the lodgement of the energy performance certificate by the accredited energy performance assessor.
+
+diagram_spec::{diagram_specs}/epc_result_example.ttl
+
+image::EnergyPerformanceAssessmentResultExample.png[Energy Performance Assessment Result Example]
+
+We separate the `building:EnergyPerformanceAssessmentResult` from the `building:EnergyPerformanceCertificate`.  In this example, both are tied to the same date.  The rationale for the split is that we anticipate energy performance assessments that do not result in a certificate.
+
+The certificate `ies:Created` `ies:isPartOf` the `building:EPCAssessment`. 
+
+Notice that the certificate is `ies:inLocation` `ex:EnglandAndWales`.  This recognizes that the register holding the electronic record of this certificate is for England and Wales; Scotland and Northern Ireland have their own separate registers.  The nuances of electronic documents are beyond the scope of this extension.
+
+The final piece of information before we delve into the details of the make up of 53 Woodbine that resulted in the assessment as category C, is the validity date of the awarded certificate.  This extension models EPC valid dates as an `ies:BoundingState` via `building:isValidPeriodOf`.  As noted in the diagram, this approach differs from that implied by IES of `ies:validFromDate` and `ies:validToDate` which are relationships between various `ies:Entity` like `ies:IdentityDocument` and `ies:TravelTicket`. This approach explicitly recognizes the `ies:State` of being "valid". footnote:[An issue has been raised to revisit this with the IES technical committee.]  The diagram below shows the detail of this and the sample data for 53 Woodbine Close.
+
+diagram_spec::{diagram_specs}/epc_result_example_2.ttl
+
+image::EnergyPerformanceAssessmentResultExample2.png[On EPC Validity]
+
+== Partially addressing competency questions
+
+We can now provide full examples of the following competency questions
+
+* **CQ2 (Complete)**
++
+As a retrofit agent, I want to know all the residential properties with a particular energy performance score above or below a certain level based on a particular EPC letter (A-G)
+
+* **CQ3 (Partial - ignores CQ1 at this stage)**
++
+As CQ2, but restricted to a single UK postal code
+
+* **CQ4 (Partial - ignores CQ1 at this stage)**
++
+As in CQ2-3, but for a group of postal codes
+
+=== CQ2 (Complete)
+
+As a retrofit agent, I want to know all the residential properties with a particular energy performance score above or below a certain level based on a particular EPC letter (A-G)
+
+We start with a query that yields all EPC Letter values.  The query below retrieves all building:EPCAssessment events for anything that is ultimately a `building:StructureUnit`; then then it finds the creation of the epc of each; finally we retrieve the letters representing the class of EPC awarded.
+
+include::all_epcs_of_structure_units.adoc[]
+
+The we filter out those that do not meet the range we are interested in.  In SPARQL, you can use the FILTER clause with the `>` operator to compare string values lexicographically.  This query is set out below:
+
+include::all_structure_units_with_epcs_values_greater_than_or_equal_x.adoc[]
+
+This completes CQ2.
+
+=== CQ3 (Partial)
+
+We now add back the identifier part of the queries as set out in Feature 1: Identifier.
+
+While the query is long, it simply incorporates the appropriate examples from Feature 1.  The query below satisfies this partial completion of CQ3.
+
+include::epc_at_a_postal_code_greater_than_x.adoc[]
+
+=== CQ4 (Partial)
+
+We now add back the identifier part of the queries as set out in Feature 1: Identifier.
+
+While the query is long, it simply incorporates the appropriate examples from Feature 1.  The query below satisfies this partial completion of CQ4.
+
+include::epc_at_a_collection_of_postal_codes_less_than_or_equal_x.adoc[]
+
+== Test Results
+
+Test results are kept up to date and can be found in the folder under the tests directory - test_run_log.
+
+As of the commit associated with this report, all test were passed or met their technical thresholds
+
+== Conclusion
+
+The report described the second feature of the ies-building domain ontology: Basic Energy Performance Certificate data.  It incorporates a number of tests that have been successfully passed.
