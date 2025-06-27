@@ -32,6 +32,11 @@
     :direction "both" .
 
 [] a :HierarchySpecification ;
+    :focusNode building:SAPRating ;
+    :basedOn rdf:type ;
+    :direction "up" .
+
+[] a :HierarchySpecification ;
     :focusNode building:EnvironmentalImpactRating ;
     :basedOn rdf:type ;
     :direction "both" .
@@ -41,12 +46,18 @@
     :direction "both" .
 
 [] a :HierarchySpecification ;
+    :focusNode building:EnvironmentalImpactRating ;
+    :direction "up" .
+
+[] a :HierarchySpecification ;
     :focusNode building:SAPRatingCalculation ;
     :direction "up" .
 
 [] a :HierarchySpecification ;
     :focusNode building:EnvironmentalImpactRatingCalculation ;
     :direction "up" .
+
+
 
 [] a :NodeDetailSpecification ;
     :focusNode ex:ST_8f5545ae .

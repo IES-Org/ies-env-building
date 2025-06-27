@@ -6,6 +6,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix sparx: <http://data.sparxsystems.com#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 :common_exclusions a :EdgeExclusionList ;
     :consistsOf skos:note,
@@ -15,6 +16,7 @@
             sparx:guid .
 
 [] a :DiagramSpecification ;
+    :traverseTopLevelOntology "true"^^xsd:boolean ;
     rdfs:label "Energy Performance Assessment Result" ;
     :diagramDirection "TB" ;
     :outputTo "EnergyPerformanceAssessmentResult" .
