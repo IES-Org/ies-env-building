@@ -75,7 +75,7 @@ ex:EV_4a4 a building:DetermineMainPurposeOfUse ;
 
 ex:EV_59b4 a building:AssessRoofInsulationThickness ;
     building:assessedEachMemberOf [ a building:AllRoofsOfAStructureUnit ;
-            building:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
+            ies:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
             rdfs:subClassOf building:Insulation_200mm_Roofs ] ;
     ies:isPartOf ex:EV_4d3a20ce .
 
@@ -88,7 +88,7 @@ ex:EV_689ac7e5 a ies:Create ;
 
 ex:EV_6a4f a building:DetermineRoofInsulationLocation ;
     building:assessedEachMemberOf [ a building:AllRoofsOfAStructureUnit ;
-            building:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
+            ies:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
             rdfs:subClassOf building:InsulationInLoft ] ;
     ies:isPartOf ex:EV_4d3a20ce .
 
@@ -112,14 +112,14 @@ ex:EV_92a6 a building:CountNumberOfOpenFireplaces ;
 
 ex:EV_c5cd a building:AssessRoofConstruction ;
     building:assessedEachMemberOf [ a building:AllRoofsOfAStructureUnit ;
-            building:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
+            ies:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
             rdfs:subClassOf building:PitchedRoof ] ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_d8e6 a building:DetermineTotalFloorArea ;
     building:assessedEachMemberOf [
             a building:AllFloorsOfAStructureUnit ;
-            building:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
+            ies:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
             rdfs:subClassOf [ 
                     a building:FloorArea ;
                     building:hasQuantity [ a qudt:Quantity ;
