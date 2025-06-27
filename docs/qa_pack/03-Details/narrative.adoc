@@ -246,106 +246,77 @@ image::generated/png/WallClassifiers.png[Wall Classifiers]
 
 We now add the appropriate data for `building:WallConstruction`.
 
-Establish the collection:
-
-```turtle
-ex:TimberFrameWallsAt53 a ies:FiniteClassOfElement, building:ClassOfWall ; 
-    rdfs:subClassOf building:TimberFrame ; 
-    building:eachMemberIsPartOf ex:PROTO_ST_5a5 .
-``` 
-
-Assert the state being assessed:
-
 ```turtle
 ex:EV_9072 a building:AssessWallConstruction ;
-    ies:isPartOf ex:EV_4d3a20ce ;
-    building:assessedStateForEnergyPerformance [
-        a building:StructureUnitOrSpaceState ;
-        ies:isPartOf ex:PROTO_ST_5a5 ;
-        ies:isStateOf ex:PROTO_da6be1e8 ; 
-        building:allWallsMembersOf ex:TimberFrameWallsAt53
-    ] .
-```
+    building:assessedEachMemberOf [ a building:AllWallsOfAStructureUnit ;
+            ies:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
+            rdfs:subClassOf building:TimberFrame ] ;
+    ies:isPartOf ex:EV_4d3a20ce .
+
+``` 
 
 === Flooring
 
-Flooring follows the same pattern as above.  The sample data as set out in Section 01 - Identifier did not have any details of specific walls, floors, roofs etc.  We introduced a made-up wall to illustrate the interplay between walls and section of walls.  The situation for floors is analogous and we do not provide made-up data about any single floor.
+Flooring follows the same pattern as above.
 
 We move to the classification of `building:Floor(s)` suggested by the provided data.  The diagram below shows the classifications.
 
-image:generated_diagrams/FloorClassifiers.png[Floor Classifiers]
+diagram_spec::{diagram_specs}/floor_classifiers.ttl
+
+image::generated/png/FloorClassifiers.png[Floor Classifiers]
 
 53 Woodbine has entries for both floor construction as well as floor insulation.  We start with the example for floor insulation.
 
 ==== Floor Insulation
 
-Create the collection:
-
-```turtle
-ex:InsulatedFloorsAt53 a ies:FiniteClassOfElement, building:ClassOfFloor ;
-    rdfs:subClassOf building:InsulatedFloor, ex:AllFloors_53Ex ; 
-    building:eachMemberIsPartOf  ex:PROTO_ST_5a5 .
-```
-
-Notice the additional `ex:AllFloors_53ex` which is needed for total floor area irrespective of the insulation or construction (see section below). 
-
-Assert the state being assessed:
-
 ```turtle
 ex:EV_de72 a building:AssessFloorInsulation ;
-    ies:isPartOf ex:EV_4d3a20ce ;
-    building:assessedStateForEnergyPerformance [
-        a building:StructureUnitOrSpaceState ;
-        ies:isPartOf ex:PROTO_ST_5a5 ;
-        ies:isStateOf ex:PROTO_da6be1e8 ; 
-        building:allFloorsMembersOf ex:InsulatedFloorsAt53 
-    ] .
+    building:assessedEachMemberOf [
+        a building:AllFloorsOfAStructureUnit ;
+        ies:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
+        rdfs:subClassOf building:InsulatedFloor 
+    ] ;
+    ies:isPartOf ex:EV_4d3a20ce .
 ```
 
 ==== Floor Construction
 
-Create the collection:
-
 ```turtle
-ex:SuspendedFloorsAt53 a ies:FiniteClassOfElement, building:ClassOfFloor ;
-    rdfs:subClassOf building:Suspended, ex:AllFloors_53Ex ;
-    building:eachMemberIsPartOf ex:PROTO_ST_5a5 .
-```
-
-Assert the state being assessed:
-
-```turtle
-ex:EV_1878 a building:AssessFloorConstruction;
-    ies:isPartOf ex:EV_4d3a20ce ;
-    building:assessedStateForEnergyPerformance [
-        a building:StructureUnitOrSpaceState ;
-        ies:isPartOf ex:PROTO_ST_5a5 ;
-        ies:isStateOf ex:PROTO_da6be1e8 ; 
-        building:allFloorsMembersOf ex:SuspendedFloorsAt53 
-    ] .
+ex:EV_1878 a building:AssessFloorConstruction ;
+    building:assessedEachMemberOf [
+        a building:AllFloorsOfAStructureUnit ;
+        ies:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
+        rdfs:subClassOf building:Suspended 
+    ] ;
+    ies:isPartOf ex:EV_4d3a20ce .
 ```
 
 ==== Floor Area
 
 To record total floor area we set up `building:DetermineTotalFloorArea` as the `ies:subClassOf` `building:EPCAssessment` which is part of the overall assessment.
 
-In this case we are asserting a `ies:Characteristic` all floor of 53 Woodbine from our flooring examples above.  This requires the new class `ex:AllFloors_53Ex` as follows:
+We follow the established pattern with a slight nuance.  We create an anonymous class of FloorArea - which are ultimately an `ies:ClassOfElement` - that measure 42 square meters. We are using a relationship `building:hasQuantity` to act as a bridge to `qudt`.  This was originally planned for IES 4.3.x in order to address deficiencies in IES measures system, but was later postponed.  As it is not planned for IES v5.1 either, it is introduced here in the `building` namespace.
 
 ```turtle
-ex:AllFloors_53Ex a ies:FiniteClassOfElement, building:ClassOfFloor ;
-    rdfs:subClassOf building:AllAssessedFloors ;
-    building:eachMemberIsPartOf ex:PROTO_ST_5a5, ex:769214a3 .
+ex:EV_d8e6 a building:DetermineTotalFloorArea ;
+    building:assessedEachMemberOf [
+            a building:AllFloorsOfAStructureUnit ;
+            building:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
+            rdfs:subClassOf [ 
+                    a building:FloorArea ;
+                    building:hasQuantity [ a qudt:Quantity ;
+                    qudt:hasQuantityKind quantitykind:Area ;
+                    qudt:unit unit:M2 ;
+                    qudt:value 84 ]
+            ]] ;
+    ies:isPartOf ex:EV_4d3a20ce .
 ```
-
-We need two new relationships to complete the picture: `building:assessedClassCharacteristicForEnergyPerformance` which is modelled on `building:assessedStateForEnergyPerformance`. In this case the `rdfs:range` is `ies:Characteristic`.
-
-Since, `ex:AllFloors_53Ex` is an instance of `building:ClassOfFloor`, we also need a replacement for `ies:hasCharacteristic`.  It suits our pattern to create `building:isCollectiveCharacteristicOf` with a `rdfs:domain` of `ies:Characteristic` and a `rdfs:range` of `ies:ClassOfElement`.  It is important to note that here we refer to an `ies:Characteristic` that applies to the collective as a whole rather than any instance.
 
 The diagram below shows the total floor area of our sample data:
 
-image:generated_diagrams/TotalFloorAreaExample.png[Total Floor Area Example]
+diagram_spec::{diagram_specs}/total_floor_area_example.ttl
 
-Notice that we are using a relationship `building:hasQuantity` to act as a bridge to `qudt`.  This was originally planned for IES 4.3.x in order to address deficiencies in IES measures system, but was later postponed.  It is introduced here in the `building` namespace.
+image::generated/png/TotalFloorAreaExample.png[Total Floor Area Example]
 
 === Roofing
 

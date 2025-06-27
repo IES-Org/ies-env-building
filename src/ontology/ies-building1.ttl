@@ -2,7 +2,7 @@
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ex: <http://example.com/> .
-@prefix ies: <http://ies.data.gov.uk/ontology/ies5#> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -12,14 +12,6 @@
 
 building: a owl:Ontology .
 
-building:isCollectiveCharacteristicOf a owl:ObjectProperty ;
-    rdfs:label "is Collective Characteristic Of"^^xsd:string ;
-    rdfs:comment "An rdf:type relationship that asserts that a Characteristic or Measure is associated with a particular `ies:ClassOfElement`; that is for the entire class not each individual member" ;
-    skos:example "Total Floor Area" ;
-    skos:note "Should be in ies-common" ;
-    rdfs:domain ies:Characteristic ;
-    rdfs:range ies:ClassOfElement ;
-    rdfs:subPropertyOf ies:relationship .
 
 building:hasQuantity a owl:ObjectProperty ;
     rdfs:domain ies:Measure ;
@@ -484,13 +476,6 @@ building:assessedStateForEnergyPerformance a owl:ObjectProperty ;
     rdfs:domain building:EnergyPerformanceAssessment ;
     rdfs:range ies:State ;
     rdfs:comment "A relation that holds between a `building:EnergyPerformanceAssessment` and a `building:StructureUnitState` that is the target of the assessment." ;
-    rdfs:subPropertyOf ies:assessed .
-
-building:assessedClassCharacteristicForEnergyPerformance a owl:ObjectProperty ;
-    rdfs:label "assessed state for EPC" ;
-    rdfs:domain building:EnergyPerformanceAssessment ;
-    rdfs:range ies:Characteristic ;
-    rdfs:comment "A relation that holds between a `building:EnergyPerformanceAssessment` and a `ies:Characteristic` that is the target of the assessment." ;
     rdfs:subPropertyOf ies:assessed .
 
 building:EnergyPerformanceAssessmentResult a rdfs:Class ;
@@ -1660,7 +1645,7 @@ building:isEquipmentOf a owl:ObjectProperty ;
 
 building:isEquipmentOfStructureUnitOrSpace a owl:ObjectProperty ;
     rdfs:label "is Equipment Of" ;
-    rdfs:comment "The relation that obtains between an element e and a struture unit or space t if and only if (i) e is not part of t, and (ii) e enhances or completes t's capabilities" ;
+    rdfs:comment "The relation that obtains between an element e and a structure unit or space t if and only if (i) e is not part of t, and (ii) e enhances or completes t's capabilities" ;
     rdfs:domain ies:Element ;
     rdfs:range building:StructureUnitOrSpace ;
     rdfs:subPropertyOf building:isEquipmentOf .
@@ -1708,7 +1693,7 @@ building:Wood a building:Fuel,
 ##################### Nature of supply ###############
 building:EnergySupply a rdfs:Class ;
     rdfs:label "Energy Supply" ;
-    rdfs:comment "An instance of `ies:ClassOfEvent` that is the supply of a section usable energy. " ;
+    rdfs:comment "An instance of `ies:ClassOfEvent` that is the supply of a portion usable energy. " ;
     rdfs:subClassOf ies:Event .
 
 building:MainsGasSupply a rdfs:Class ;

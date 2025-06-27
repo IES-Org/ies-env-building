@@ -43,18 +43,22 @@ ex:EV_049 a building:DetermineBuiltForm ;
 
 ex:EV_0875 a building:AssessWallInsulation ;
     building:assessedEachMemberOf [ a building:AllWallsOfAStructureUnit ;
-            building:eachMemberIsPartOf ex:PROTO_da6be1e8 ; #ex:PROTO_ST_5a5 ;
+            ies:eachMemberIsPartOf ex:PROTO_da6be1e8 ; 
             rdfs:subClassOf building:InsulatedWall ] ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_0d6a a building:AssessWindowInsulation ;
     building:assessedEachMemberOf [ a building:AllWindowsOfAStructureUnit ;
-            building:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
+            ies:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
             rdfs:subClassOf building:DoubleGlazingAfter2002 ] ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_1878 a building:AssessFloorConstruction ;
-    building:assessedEachMemberOf ex:SuspendedFloorsAt53 ;
+    building:assessedEachMemberOf [
+        a building:AllFloorsOfAStructureUnit ;
+        ies:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
+        rdfs:subClassOf building:Suspended 
+    ] ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_1a3 a building:DetermineStructureUnitType ;
@@ -98,7 +102,7 @@ ex:EV_7e26 a building:DescribeHeatingSystem ;
 
 ex:EV_9072 a building:AssessWallConstruction ;
     building:assessedEachMemberOf [ a building:AllWallsOfAStructureUnit ;
-            building:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
+            ies:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
             rdfs:subClassOf building:TimberFrame ] ;
     ies:isPartOf ex:EV_4d3a20ce .
 
@@ -113,17 +117,24 @@ ex:EV_c5cd a building:AssessRoofConstruction ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_d8e6 a building:DetermineTotalFloorArea ;
-    building:assessedClassCharacteristicForEnergyPerformance [ a building:FloorArea ;
-            building:hasQuantity [ a qudt:Quantity ;
+    building:assessedEachMemberOf [
+            a building:AllFloorsOfAStructureUnit ;
+            building:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
+            rdfs:subClassOf [ 
+                    a building:FloorArea ;
+                    building:hasQuantity [ a qudt:Quantity ;
                     qudt:hasQuantityKind quantitykind:Area ;
                     qudt:unit unit:M2 ;
-                    qudt:value 84 ] ;
-            building:isCollectiveCharacteristicOf ex:AllFloors_53Ex ] ;
-    ies:isPartOf ex:EV_4d3a20ce,
-        ex:PROTO_ST_5a5 .
+                    qudt:value 84 ]
+            ]] ;
+    ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_de72 a building:AssessFloorInsulation ;
-    building:assessedEachMemberOf ex:InsulatedFloorsAt53 ;
+    building:assessedEachMemberOf [
+        a building:AllFloorsOfAStructureUnit ;
+        ies:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
+        rdfs:subClassOf building:InsulatedFloor 
+    ] ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_f493 a building:DetermineConstructionAgeBand ;
@@ -382,16 +393,6 @@ ex:UPRN_10023713141 a building:UPRN ;
 ex:769214a3 a building:Building ;
     rdfs:label "A terrace of units in Woodbine Close" ;
     ies:inLocation ex:LOC_1e9467 .
-
-ex:AllFloors_53Ex a building:AllFloorsOfAStructureUnit .  # inferred subClass ClassOfElement
-
-ex:InsulatedFloorsAt53 a building:ClassOfFloor ;
-    building:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
-    rdfs:subClassOf building:InsulatedFloor .
-
-ex:SuspendedFloorsAt53 a building:ClassOfFloor ;
-    building:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
-    rdfs:subClassOf building:Suspended .
 
 ex:GBP a ies:Currency .
 
