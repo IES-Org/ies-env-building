@@ -301,7 +301,7 @@ We follow the established pattern with a slight nuance.  We create an anonymous 
 ex:EV_d8e6 a building:DetermineTotalFloorArea ;
     building:assessedEachMemberOf [
             a building:AllFloorsOfAStructureUnit ;
-            building:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
+            ies:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
             rdfs:subClassOf [ 
                     a building:FloorArea ;
                     building:hasQuantity [ a qudt:Quantity ;
@@ -320,13 +320,17 @@ image::generated/png/TotalFloorAreaExample.png[Total Floor Area Example]
 
 === Roofing
 
-Roofing follows the same pattern as above.  The sample data as set out in Section 01 - Identifier did not have any details of specific walls, floors, roofs etc.  We introduced a made-up wall to illustrate the interplay between roofs and section of roofs.  The situation for roofs is analogous and we do not provide made-up data about any single Roof.
+Roofing follows the same pattern as above.  The sample data as set out in Section 01 - Identifier did not have any details of individual walls, floors, roofs etc.  We introduced a made-up wall to illustrate the interplay between walls and section of walls.  The situation for roofs is analogous and we do not provide made-up data about any single Roof.
 
 We move to the classification of `building:Roof(s)` suggested by the provided data.  The two diagrams below shows the classifications.  First, roof thickness, because it has the most values; then roof insulation and roof construction.
 
-image:generated_diagrams/RoofClassifiersInsulationThickness.png[Roof Classifiers Insulation Thickness]
+diagram_spec::{diagram_specs}/roof_classifiers_1.ttl
 
-image:generated_diagrams/RoofClassifiersConstructionAndInsulationLocation.png[Roof Classifiers Construction And Insulation Location]
+image::generated/png/RoofClassifiersInsulationThickness.png[Roof Classifiers For Insulation RThickness]
+
+diagram_spec::{diagram_specs}/roof_classifiers_2.ttl
+
+image::generated/png/RoofClassifiersConstructionAndInsulationLocation.png[Roof Classifiers For Construction and Insulation Location]
 
 ==== Roof Insulation Thickness
 
@@ -335,47 +339,27 @@ We proceed as before:
 Create the class:
 
 ```turtle
-ex:Insulation_200mm_RoofsAt53 a ies:FiniteClassOfElement, building:ClassOfRoof ;
-    rdfs:subClassOf building:AllAssessedRoofs, building:200mm_Insulation ;
-    building:eachMemberIsPartOf  ex:PROTO_ST_5a5 .
-```
-
-Perform the assessment:
-
-```turtle
 ex:EV_59b4 a building:AssessRoofInsulationThickness ;
-    ies:isPartOf ex:EV_4d3a20ce ;
-    building:assessedStateForEnergyPerformance [
-        a building:StructureUnitOrSpaceState ;
-        ies:isPartOf ex:PROTO_ST_5a5 ;
-        ies:isStateOf ex:PROTO_da6be1e8 ; 
-        building:allRoofsMembersOf ex:Insulation_200mm_RoofsAt53 ;
-        ] .
+    building:assessedEachMemberOf [ 
+            a building:AllRoofsOfAStructureUnit ;
+            ies:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
+            rdfs:subClassOf building:Insulation_200mm_Roofs 
+            ] ;
+    ies:isPartOf ex:EV_4d3a20ce .
+
 ```
 
 
 ==== Roof Insulation Location
 
-Create the class:
-
-```turtle
-
-ex:InsulationInLoft_At53 a ies:FiniteClassOfElement, building:ClassOfRoof ;
-    rdfs:subClassOf building:AllAssessedRoofs, building:LoftInsulation ;
-    building:eachMemberIsPartOf  ex:PROTO_ST_5a5 .
-```
-
-Perform the assessment:
-
 ```turtle
 ex:EV_6a4f a building:DetermineRoofInsulationLocation ;
-    ies:isPartOf ex:EV_4d3a20ce ;
-    building:assessedStateForEnergyPerformance [
-        a building:StructureUnitOrSpaceState ;
-        ies:isPartOf ex:PROTO_ST_5a5 ;
-        ies:isStateOf ex:PROTO_da6be1e8 ; 
-        building:allRoofsMembersOf ex:InsulationInLoft_At53 ;
-    ] .
+    building:assessedEachMemberOf [ 
+            a building:AllRoofsOfAStructureUnit ;
+            ies:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
+            rdfs:subClassOf building:InsulationInLoft 
+            ] ;
+    ies:isPartOf ex:EV_4d3a20ce .
 ```
 
 ==== Roof Construction
@@ -383,60 +367,44 @@ ex:EV_6a4f a building:DetermineRoofInsulationLocation ;
 Create the class:
 
 ```turtle
-ex:PitchedRoofsAt53 a ies:FiniteClassOfElement, building:ClassOfRoof ;
-    rdfs:subClassOf building:AllAssessedRoofs, building:PitchedRoof ;
-    building:eachMemberIsPartOf ex:PROTO_ST_5a5 .
-```
-
-Perform the assessment:
-
-```turtle
 ex:EV_c5cd a building:AssessRoofConstruction ;
-    ies:isPartOf ex:EV_4d3a20ce ;
-    building:assessedStateForEnergyPerformance [
-        a building:StructureUnitOrSpaceState ;
-        ies:isPartOf ex:PROTO_ST_5a5 ;
-        ies:isStateOf ex:PROTO_da6be1e8 ; 
-        building:allRoofsMembersOf ex:PitchedRoofsAt53 ;
-    ] .
+    building:assessedEachMemberOf [ 
+            a building:AllRoofsOfAStructureUnit ;
+            ies:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
+            rdfs:subClassOf building:PitchedRoof 
+            ] ;
+    ies:isPartOf ex:EV_4d3a20ce .
 ```
 
 === Windows
 
 Window insulation is through the degree of double glazing.  The glazing categories in the sample data are set out in the diagram below:
 
-image:generated_diagrams/GlazingClassifiers.png[Glazing Classifiers]
+diagram_spec::{diagram_specs}/glazing_classifiers.ttl
 
-Create the class:
-
-```turtle
-ex:DoubleGlazedAfter2002_At53 a ies:FiniteClassOfElement, building:ClassOfWindow ;
-    rdfs:subClassOf building:AllAssessedWindows, building:DoubleGlazingAfter2002 ;
-    building:eachMemberIsPartOf ex:PROTO_ST_5a5 .
-```
-
-Perform the assessment:
+image::generated/png/GlazingClassifiers.png[Glazing Classifiers]
 
 ```turtle
 ex:EV_0d6a a building:AssessWindowInsulation ;
-    ies:isPartOf ex:EV_4d3a20ce ;
-    building:assessedStateForEnergyPerformance [
-        a building:StructureUnitOrSpaceState ;
-        ies:isPartOf ex:PROTO_ST_5a5 ;
-        ies:isStateOf ex:PROTO_da6be1e8 ; 
-        building:allWindowsMembersOf ex:DoubleGlazedAfter2002_At53 ; 
-    ] .
+    building:assessedEachMemberOf [ 
+            a building:AllWindowsOfAStructureUnit ;
+            ies:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
+            rdfs:subClassOf building:DoubleGlazingAfter2002 
+            ] ;
+    ies:isPartOf ex:EV_4d3a20ce .
 ```
 
 === CO2 Emissions
 
-IES provides a generalized "stuff" pattern for "an element that is highly dissectivefootnote:[dissective is not a common word and can better be understood as divisible, fragmented, or granular] or generally uncountable. For example, sand, water, gas and coffee.".
+IES provides a generalized "stuff" pattern for "an element that is highly dissective footnote:[dissective is not a common word and can better be understood as divisible, fragmented, or granular] or generally uncountable. For example, sand, water, gas and coffee.".
 
 For example, if coffee is an instance of stuff it means all coffee ever.  My bottle of instant coffee is part of that.  But we need to be able to refer to a specific portion of coffee, as we want to ascribe characteristics to it - like weight.  This leads us to `building:StuffPortion` as "part of some stuff and has the composition or origin that is characteristic of that stuff".  In our example, the instant coffee in my jar is a portion of coffee.
 
 We have modelled CO2 using this pattern as illustrated in the diagram:
 
-image:generated_diagrams/CO2AsStuff.png[CO2 As Stuff]
+diagram_spec::{diagram_specs}/co2_as_stuff.ttl
+
+image::generated/png/CO2AsStuff.png[CO2 As Stuff]
 
 Notice that the portion of CO2 in the diagram is defined in data (not domain ontology) as an instance of `building:ChemicalCompoundPortion`.
 
@@ -444,11 +412,15 @@ We additionally need to consider what we are measuring and how that translates i
 
 The diagram below isolates the `ies:Event` and the `ies:BoundingState`.
 
-image:generated_diagrams/CO2EventsAndStates.png[CO2 Events And States]
+diagram_spec::{diagram_specs}/co2_events_and_states.ttl
+
+image::generated/png/CO2EventsAndStates.png[CO2 Events and States]
 
 We now have everything we need for our sample data for 53 Woodbine with an assessed CO2 Emission of 23 tonnes.  This is shown in the diagram below:
 
-image:generated_diagrams/CO2EmissionExample.png[CO2 Emission Example]
+diagram_spec::{diagram_specs}/co2_emission_example.ttl
+
+image::generated/png/CO2EmissionExample.png[CO2 Emission Example]
 
 === Construction Age Band
 
@@ -580,7 +552,7 @@ We have arranged the assessment in such a way that all insulation related assess
 include::../examples/insulation_related_assessments.adoc[]
 
 Remember each of these has a slightly different structure.  For example, our sample includes.
-
+!!!!!!!!!!!!!!!!!!!!!!!!!!! change below to agree with data.ttl
 ```turtle
 ex:EV_6a4f a building:DetermineRoofInsulationLocation ;
     ies:isPartOf ex:EV_4d3a20ce ;
