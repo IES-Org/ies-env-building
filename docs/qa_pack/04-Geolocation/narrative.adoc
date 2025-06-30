@@ -1,3 +1,11 @@
+:imagesdir: ../../../assets/images/
+:diagram_specs: docs/diagrams/diagram_specifications/
+:generate_into: generated/png/
+:svg_location: generated/svg/
+:puml_location: generated/puml/
+:built_directory: dist/adoc/chapter4/
+:built_filename: Chapter_4
+
 = 04 - Integrating geosparql and ies-geo
 
 == Background
@@ -10,11 +18,11 @@ In this section we demonstrate how we use the current IES4.3 constructs can be u
 
 In our two sample rows 53 Woodbine is located at 50.6939124320759, -1.29733397421866 as shown on the diagram below:
 
-image::supporting_assets/53_lat_long.png[53 Woodbine Latitude Longitude]
+image::static/53_lat_long.png[53 Woodbine Latitude Longitude]
 
 and 49, Napoleon Landing at 50.6516028668554, -1.15782709203389 as shown in the diagram below:
 
-image::supporting_assets/49_lat_lon.png[49 Napoleon's Landing Latitude Longitude]
+image::static/49_lat_lon.png[49 Napoleon's Landing Latitude Longitude]
 
 We establish two new locations corresponding to these and attach the sample structure units 53 Woodbine and 49 Napoleon's Landing.
 
@@ -56,11 +64,13 @@ ex:_636 ies:inLocation ex:LOC_7d44 .
 
 CQ5 calls for data to be selected from an arbitrarily defined area.  Most geographic systems establish this boundary in the user interface through a polygon made up of a sequence of points.  We use the relationship `building:locationBoundaryPoint` which allows an `ies:Location` to be associated with a number of `ies:GeoPoints`.  A typical example that includes 53 Woodbine is show below:
 
-image::supporting_assets/arbitrary_boundary.png[An arbitrary boundary]
+image::static/arbitrary_boundary.png[An arbitrary boundary]
 
 The diagram below illustrates this triangle shaped boundary.
 
-image::generated_diagrams/ArbitraryBoundaryExample.png[Arbitrary Boundary Example]
+diagram_spec::{diagram_specs}/arbitrary_boundary_example.ttl
+
+image::generated/png/ArbitraryBoundaryExample.png[Arbitrary Boundary Example]
 
 == Competency Question CQ5
 
@@ -69,7 +79,7 @@ On the assumption that the user interface only needs the wkt defined boundary fr
 ```sparql
 PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>
-PREFIX ies: <http://ies.data.gov.uk/ontology/ies5#> 
+PREFIX ies: <http://informationexchangestandard.org/ont/ies#> 
 PREFIX ex: <http://example.com/>
 
 SELECT ?structureUnit ?point ?wkt
