@@ -93,11 +93,15 @@ ex:EV_6a4f a building:DetermineRoofInsulationLocation ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_7e26 a building:DescribeHeatingSystem ;
-    building:assessedStateForEnergyPerformance [ a building:StructureUnitState ;
+    building:assessedStateForEnergyPerformance [ 
+            a building:StructureUnitState ;
             building:isHeatedBy ex:HS_3156 ;
-            ies:isPartOf ex:PROTO_ST_5a5 ],
-        [ a building:StructureUnitState ;
-            ies:isPartOf ex:Supply_4cd ] ;
+            ies:isPartOf ex:PROTO_ST_5a5
+            ],
+            [ 
+            a building:StructureUnitState ;
+            ies:isPartOf ex:Supply_4cd 
+            ] ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_9072 a building:AssessWallConstruction ;
@@ -107,13 +111,20 @@ ex:EV_9072 a building:AssessWallConstruction ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_92a6 a building:CountNumberOfOpenFireplaces ;
-    building:assessedEachMemberOf ex:OpenFireplaces_At53 ;
+    building:assessedEachMemberOf [
+        a building:AllOpenFireplacesInAStructureUnit ;
+        ies:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
+        ies:finiteMembershipCount 1 ;
+        rdfs:subClassOf building:OpenFirePlace
+    ] ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_c5cd a building:AssessRoofConstruction ;
-    building:assessedEachMemberOf [ a building:AllRoofsOfAStructureUnit ;
-            ies:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
-            rdfs:subClassOf building:PitchedRoof ] ;
+    building:assessedEachMemberOf [ 
+            a building:AllRoofsOfAStructureUnit ;
+            ies:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
+            rdfs:subClassOf building:PitchedRoof 
+            ] ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_d8e6 a building:DetermineTotalFloorArea ;
@@ -151,11 +162,6 @@ ex:HeatingCost_b11 a building:DomesticHeatingCostEstimate ;
             ies:isPartOf ex:PROTO_ST_5a5 ;
             ies:isStateOf ex:PROTO_da6be1e8 ] ;
     ies:isPartOf ex:EV_4d3a20ce .
-
-# ex:InsulatedFloorsAt53 a building:ClassOfFloor,
-#         ies:FiniteClassOfElement ;
-#     building:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
-#     rdfs:subClassOf building:InsulatedFloor .
 
 ex:LOC_e851 a ies:Location ;
     building:locationBoundaryPoint [ a ies:PointOnEarthSurface ;
@@ -270,7 +276,7 @@ ex:EnvironmentalImpact73 a building:EnvironmentalImpactRating ;
 
 ex:FE_e53 a building:AllStoreysOfAStructure ;
     rdfs:label "The collection of storeys making up Napoleons Landing" ;
-    building:eachMemberIsPartOf ex:NL_a2a ;
+    ies:eachMemberIsPartOf ex:NL_a2a ;
     ies:finiteMembershipCount 9 .
 
 ex:LOC_7d44 a ies:PointOnEarthSurface ;
@@ -302,11 +308,6 @@ ex:NL3_d59 a ex:FE_e53,
     rdfs:label "3rd floor Napoleons Landing" ;
     ies:isIdentifiedBy ex:8179 ;
     ies:isPartOf ex:NL_a2a .
-
-ex:OpenFireplaces_At53 a building:AllOpenFireplacesInAStructureUnit ;
-    building:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
-    ies:finiteMembershipCount 1 ;
-    rdfs:subClassOf building:OpenFirePlace .
 
 ex:PCODE_PO36_8JS a ies:PostalCode ;
     rdfs:label "PO36 8JS" ;
@@ -407,7 +408,10 @@ iso8601:2015-02-03 a ies:ParticularPeriod ;
     rdfs:label "2015-02-03" .
 
 ex:HS_3156 a building:CentralHeatingSystem ;
-    building:isEquipmentOfStructureUnitOrSpace ex:PROTO_da6be1e8 .
+    building:isEquipmentOfStructureUnitOrSpace [
+        a building:StructureUnitState ;
+        ies:isStateOf ex:PROTO_da6be1e8 
+    ] .
 
 ex:LOC_1e9467 a ies:Location ;
     rdfs:label "A location within PO30 1AE" ;

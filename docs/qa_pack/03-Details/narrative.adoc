@@ -145,7 +145,7 @@ There are three important ideas to highlight:
 
 The image below shows the google street view from the front of the building in a main two rows of sample data.
 
-image:static/DefiningAWall.png[Front of 53 Woodbine and Napoleon's Landing]
+image::static/DefiningAWall.png[Front of 53 Woodbine and Napoleon's Landing]
 
 In the upper image we see The front of Napoleon's Landing.  It could be argued from the image that the front of the building consists of a number of walls as there are clear concrete separators between each storey.  In this sort of construction, the skeleton is cast for the whole building and then the walls are built between them footnote:[Of course we may not care about that based on the level of detail we are trying to convey.  We are trying to recreate the engineering artifacts, we merely need as much precision as necessary for our specific use case.].  It is more difficult to argue that there is a separate wall in front of each flat/apartment on each storey.  We would rather create sections of the wall that are the boundaries of each flat.
 
@@ -430,7 +430,9 @@ The state we are assessing is an instance of `building:ConstructedState` which i
 
 The example is set out below:
 
-image:generated_diagrams/ConstructionAgeBandExample.png[Construction Age Band Example]
+diagram_spec::{diagram_specs}/construction_age_band_example.ttl
+
+image::generated/png/ConstructionAgeBandExample.png[Construction Age Band Example]
 
 == 03.5 - Heating Systems
 
@@ -444,19 +446,36 @@ Here we will provide a very short summary and a few diagrams for reference.
 
 As our domain is mainly focused on energy performance, only `building:TechnicalSystems` dealing with heating are listed as shown in the diagram below:
 
-image:generated_diagrams/HeatingSystems.png[Heating Systems]
+diagram_spec::{diagram_specs}/heating_systems.ttl
+
+image::generated/png/HeatingSystems.png[Heating Systems]
 
 The model for energy sources makes extensive use of the "Stuff" pattern described earlier.  For completeness the details are provided in the diagram below:
 
-image:generated_diagrams/EnergySource.png[Energy Source]
+diagram_spec::{diagram_specs}/energy_source.ttl
+
+image::generated/png/EnergySource.png[Energy Source]
 
 Notice that some energy source are both fuels as well as renewable fuels.  Also, the part-hood of some of them, for example "wood pellets" isPartOf "wood".
 
 === Open Fireplaces
 
-The sample data suggests a need to have a count of the number of open fireplaces.  We use the `ies:FiniteElement` pattern to achieve this as set out belowfootnote[The data for 53 Woodbine has no open fireplaces, but we changed that to 1 to illustrate modelling open fireplaces]:
+The sample data suggests a need to have a count of the number of open fireplaces.  We use the collection pattern to achieve this as set out below footnote[The data for 53 Woodbine has no open fireplaces, but we changed that to 1 to illustrate modelling open fireplaces]:
 
-image:generated_diagrams/CountOfFireplaces.png[Count Of Fireplaces]
+```turtle
+ex:EV_92a6 a building:CountNumberOfOpenFireplaces ;
+    building:assessedEachMemberOf [
+        a building:AllOpenFireplacesInAStructureUnit ;
+        ies:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
+        ies:finiteMembershipCount 1 ;
+        rdfs:subClassOf building:OpenFirePlace
+    ] ;
+    ies:isPartOf ex:EV_4d3a20ce .
+```
+
+diagram_spec::{diagram_specs}/fireplaces_example.ttl
+
+image::generated/png/CountOfFireplaces.png[Count Of Fireplaces]
 
 === Describing the Heating System
 
@@ -464,11 +483,15 @@ The form of the supplied data for heating systems and fuel needed a little unpac
 
 We show this data in the diagram below:
 
-image:generated_diagrams/HeatingSystemsDetailExample.png[Heating Systems Detail Example]
+diagram_spec::{diagram_specs}/heating_systems_detail_example.ttl
+
+image::generated/png/HeatingSystemsDetailExample.png[Heating Systems Detail Example]
 
 We apply this to our familiar pattern for parts of `building:EPCAssessment` as shown below:
 
-image:generated_diagrams/HeatingSystemsExample.png[Heating Systems Example]
+diagram_spec::{diagram_specs}/heating_systems_example.ttl
+
+image::generated/png/HeatingSystemsExample.png[Heating Systems Example]
 
 
 // TODO
@@ -551,30 +574,17 @@ We have arranged the assessment in such a way that all insulation related assess
 
 include::../examples/insulation_related_assessments.adoc[]
 
-Remember each of these has a slightly different structure.  For example, our sample includes.
-!!!!!!!!!!!!!!!!!!!!!!!!!!! change below to agree with data.ttl
+Remember each of these may have a slightly different structure.  
+Unpacking each of these requires the nuanced approach used in this narrative.  What we have illustrated here is how to get to the list of the various insulation sub-assessments used.  For example, our sample includes.
+
 ```turtle
 ex:EV_6a4f a building:DetermineRoofInsulationLocation ;
-    ies:isPartOf ex:EV_4d3a20ce ;
-    building:assessedStateForEnergyPerformance ex:AllRoofSectionsAt53LoftInsulated .
+    building:assessedEachMemberOf [ a building:AllRoofsOfAStructureUnit ;
+            ies:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
+            rdfs:subClassOf building:InsulationInLoft ] ;
+    ies:isPartOf ex:EV_4d3a20ce .
 
-ex:AllRoofs_53Ex a building:AllAssessedRoof ; # Potential Duplicate
-    ies:isPartOf ex:769214a3 .
-
-ex:AllRoofSections_53Ex a building:AllAssessedRoofSection ; # Potential Duplicate
-    ies:isPartOf ex:AllRoofs_53Ex .
-
-ex:AllRoofsAt53LoftInsulated a building:AllAssessedRoof, building:LoftInsulation ;
-    ies:isStateOf ex:AllRoofs_53Ex ; 
-    ies:isPartOf  ex:PROTO_ST_5a5 .
-
-ex:AllRoofSectionsAt53LoftInsulated a building:AllAssessedRoofSection ;
-    ies:isPartOf ex:AllRoofsAt53LoftInsulated, ex:AllRoofSections_53Ex .
 ```
-
-where the roof (more accurately all the assessed sections of the roof) are loft insulated.
-
-Unpacking each of these requires the nuanced approach used in this narrative.  What we have illustrated here is how to get to the list of the various insulation sub-assessments used.
 
 Appropriate filters should be set as illustrated earlier for the conditions:
 
