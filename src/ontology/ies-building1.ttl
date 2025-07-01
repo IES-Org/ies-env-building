@@ -109,7 +109,7 @@ building:CO2Released a rdfs:Class ;
 building:StuffPortion a rdfs:Class ;
     rdfs:label "A Portion Of Stuff" ;
     rdfs:comment "An `ies:Element` that is part of some stuff (`ies:Stuff`) and has the composition or origin that is characteristic of that stuff" ;
-    building:eachMemberIsPartOf building:Stuff ;
+    ies:eachMemberIsPartOf building:Stuff;
     rdfs:subClassOf ies:Element .
 
 building:ChemicalCompound a rdfs:Class ;
@@ -629,7 +629,7 @@ building:PhysicallyBoundedSpace a rdfs:Class ;
 building:InteriorOfAStructureUnit a rdfs:Class ;
     rdfs:label "Interior Of A Structure Unit" ;
     rdfs:comment "A `building:PhysicallyBoundedSpace` that is the complete interior space of some `building:StructureUnit`." ;
-    building:eachMemberIsPartOfSomeMemberOf building:StructureUnit ;
+    ies:eachMemberIsPartOfSomeMemberOf building:StructureUnit;
     rdfs:subClassOf building:PhysicallyBoundedSpace .
 
 building:Roof a rdfs:Class ;
@@ -719,8 +719,8 @@ building:StructureUnitOrSpaceState a rdfs:Class ;
 
 building:Storey a rdfs:Class ;
     rdfs:label "Storey"@en ;
-    building:eachMemberHasPartSomeMemberOf building:Space ;
-    building:eachMemberIsPartOf building:StructureState ;
+    ies:eachMemberHasPartSomeMemberOf building:Space;
+    ies:eachMemberIsPartOf building:StructureState;
     ies:powertype building:ClassOfStorey ;
     rdfs:comment "An `ies:Entity` that is a (primarily) horizontal aggregation of `building:Space`s, vertically delimited by structural boundaries such as floors and ceilings."@en ;
     rdfs:seeAlso <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuildingStorey> ;
@@ -753,8 +753,8 @@ building:StructureUnitType a rdfs:Class ;
 
 building:StructureUnit a rdfs:Class ;
     rdfs:label "Structure Unit (Collection of building:Space)" ;
-    building:eachMemberHasPartSomeMemberOf building:Space ;
-    building:eachMemberIsPartOf building:StructureState ;
+    ies:eachMemberHasPartSomeMemberOf building:Space;
+    ies:eachMemberIsPartOf building:StructureState;
     ies:powertype building:ClassOfStructureUnit ;
     rdfs:comment "An `ies:Asset` that is the mereological sum of `buildling:Space`(s) meaning, a `building:StructureUnit` consists of `building:Space`s and the parts of those `building:Spaces`.  A unit typically may have shared or auxiliary spaces that support the primary function of the unit." ;
     rdfs:subClassOf building:StructureUnitState,
@@ -876,7 +876,7 @@ building:Wall a rdfs:Class ;
 building:BuiltEntitySection a rdfs:Class ;
     rdfs:comment "A `building:BuiltEntity that is a section of `building:Wall` contained within a boundary, according to some coordinate reference system. A `building:BuiltEntitySection` is part of the `building:BuiltEntity` and may be distinguished based on geometry, material, or function, but remains part of the overall `building:BuiltEntity`." ;
     rdfs:label "Built Entity Section" ;
-    building:eachMemberIsPartOfSomeMemberOf building:BuiltEntity ;
+    ies:eachMemberIsPartOfSomeMemberOf building:BuiltEntity;
     rdfs:subClassOf building:BuiltEntity, building:BuiltEntitySectionState .
 
 building:BuiltEntitySectionState a rdfs:Class ;
