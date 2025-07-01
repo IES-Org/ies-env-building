@@ -45,44 +45,22 @@
     :direction "down" ;
     :basedOn rdf:type .
 
-[] a :NodeDetailSpecification ;
-    :focusNode building:Anthracite ;
-    :excludes :exclusions .
+[] a :HierarchySpecification ;
+    :focusNode building:Wood ;
+    :direction "both" ;
+    :basedOn ies:isPartOf .
 
-[] a :NodeDetailSpecification ;
-    :focusNode building:LPG ;
-    :excludes :exclusions .
+[] a :HierarchySpecification ;
+    :focusNode building:Coal ;
+    :direction "both" ;
+    :basedOn ies:isPartOf .
 
-[] a :NodeDetailSpecification ;
-    :focusNode building:NaturalFuelGas ;
-    :excludes :exclusions .
+[] a :HierarchySpecification ;
+    :focusNode building:FuelGas ;
+    :direction "both" ;
+    :basedOn ies:isPartOf .
 
-[] a :NodeDetailSpecification ;
-    :focusNode building:SmokelessCoal ;
-    :excludes :exclusions .
-
-[] a :NodeDetailSpecification ;
-    :focusNode building:WoodChips ;
-    :excludes :exclusions .
-
-[] a :NodeDetailSpecification ;
-    :focusNode building:WoodLogs ;
-    :excludes :exclusions .
-
-[] a :NodeDetailSpecification ;
-    :focusNode building:WoodPellets ;
-    :excludes :exclusions .
-
-[] a :NodeDetailSpecification ;
-    :focusNode building:Biomass  ;
-    :excludes :exclusions .
-
-[] a :NodeDetailSpecification ;
-    :focusNode building:Biogas ;
-    :excludes :exclusions .
-
-
-
-
-
-
+[] a :HierarchySpecification ;
+    :focusNode building:Biofuel ;
+    :direction "both" ;
+    :basedOn ies:isPartOf .
