@@ -1407,6 +1407,15 @@ building:Fuel a rdfs:Class ;
     rdfs:comment "An energy source that can be used for releasing thermal energy by making it undergo certain chemical reactions" ;
     rdfs:subClassOf building:EnergySource .
 
+building:Biofuel a building:Fuel, building:RenewableEnergySource ;
+        rdfs:comment "The fuel that consists of materials coming from animal waste or from the tissues of plants or algae" ;
+        rdfs:label "Biofuel" .
+
+building:Biogas a building:Fuel, building:RenewableEnergySource ;
+        rdfs:comment "The part of building:Biofuel that under normal temperature and pressure occurs in gas state - as such, it is also a part of building:FuelGas; the heating value of biogas derives from its methane content; portions of biogas typically result from the decomposition of portions of biomass" ;
+        rdfs:label "Biogas" ;
+        ies:isPartOf building:Biofuel, building:FuelGas .
+
 building:FurnaceHeatProductionSystem a rdfs:Class ;
     rdfs:label "Furnace Heat Production System" ;
     rdfs:comment "A heat production system that operates by boiling an amount of water" ;
@@ -1553,7 +1562,8 @@ building:Anthracite a building:Fuel ;
 building:Biomass a building:Fuel ,
         building:RenewableEnergySource ;
     rdfs:label "Biomass" ;
-    rdfs:comment "The fuel that consists of materials coming from animal waste or from the tissues of plants or algae" .
+    rdfs:comment "The fuel that consists of materials coming from animal waste or from the tissues of plants or algae" ;
+    ies:isPartOf building:Biofuel .
 
 building:Electricity a building:EnergySource ;
     rdfs:label "Electricity" ;
