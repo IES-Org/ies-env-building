@@ -555,6 +555,16 @@ building:FloorArea a rdfs:Class ;
     rdfs:comment "An `ies:Measure` that is the area of the `building:Floor` of a  `building:Structure`." ;
     rdfs:subClassOf ies:Measure .
 
+building:OperableWithOneEnergySource a rdfs:Class, ies:Characteristic ;
+        rdfs:label "Operable With One Energy Source" ;
+        rdfs:comment "The characteristic that belongs to those technical systems that can operate on only one energy source - for example, a conventional petrol car, or a furnace heating system that operates on gas only" ;
+        rdfs:subClassOf building:TechnicalSystem .
+
+building:OperableWithMultipleEnergySources a rdfs:Class, ies:Characteristic ;
+        rdfs:label "Operable With Multiple Energy Sources" ;
+        rdfs:comment "The characteristic that belongs to those technical systems that can operate on two or more energy sources - for example, a hybrid car, or a heating system that can operate on both electricity and gas" ;
+        rdfs:subClassOf building:TechnicalSystem .
+
 building:estimateOfEnergyCost a owl:ObjectProperty ;
     rdfs:label "Estimated Energy Cost" ;
     rdfs:comment "An `ies:transferValue` that is the estimated cost associated with energy provision, such as the projected domestic heating cost." ;
@@ -1415,6 +1425,35 @@ building:Biogas a building:Fuel, building:RenewableEnergySource ;
         rdfs:comment "The part of building:Biofuel that under normal temperature and pressure occurs in gas state - as such, it is also a part of building:FuelGas; the heating value of biogas derives from its methane content; portions of biogas typically result from the decomposition of portions of biomass" ;
         rdfs:label "Biogas" ;
         ies:isPartOf building:Biofuel, building:FuelGas .
+
+building:RawBiogas a building:Fuel, building:RenewableEnergySource ;
+    rdfs:label "Raw Biogas" ;
+        rdfs:comment "The part of building:Biogas that has a percentage of methane between 50 percent and 75 percent; it results from waste management processes, and has not been further refined to increase its methane content" ;
+        ies:isPartOf building:Biogas .
+
+building:Biomethane a building:Fuel, building:RenewableEnergySource ;
+    rdfs:label "Biomethane" ;
+        rdfs:comment "The part of building:Biogas that has a percentage of methane above 75 percent; it is first produced by means of waste management processes and is then refined to increase its methane content" ;
+        ies:isPartOf building:Biogas .
+
+building:LiquidBiofuel a building:Fuel, building:RenewableEnergySource ;
+    rdfs:label "Liquid BioFuel" ;
+        rdfs:comment "The part of building:Biofuel that under normal temperature and pressure occurs in liquid state" ;
+        ies:isPartOf building:Biofuel .
+
+building:Biodiesel a building:Fuel, building:RenewableEnergySource ;
+    rdfs:label "Biodiesel" ;
+        rdfs:comment "The part of building:LiquidBiofuel that (i) consists mostly of FAME (fatty acid methyl esters) and glycerin, and (ii) is produced through a process (transesterification) in which vegetables oils and/or animal fats are reacted with ethanol or methanol" ;
+        ies:isPartOf building:LiquidBiofuel .
+
+building:BioOil a building:Fuel, building:RenewableEnergySource ;
+    rdfs:label "BioOil" ;
+        rdfs:comment "The part of building:LiquidBiofuel that is produced from biomasses through their thermal degradation in an inert atmosphere free from oxygen (pyrolysis)" ;
+        ies:isPartOf building:LiquidBiofuel .
+
+building:Kerosene a building:Fuel, building:EnergySource ;
+    rdfs:label "Kerosene" ;
+        rdfs:comment "The fuel that consists of a mixture of hydrocarbons of which the main constituents are saturated straght-chain and branched-chain paraffins; under normal pressure and temperature it occurs in liquid state; it is typically produced from petroleum through a process of fractional distillation" .
 
 building:FurnaceHeatProductionSystem a rdfs:Class ;
     rdfs:label "Furnace Heat Production System" ;
