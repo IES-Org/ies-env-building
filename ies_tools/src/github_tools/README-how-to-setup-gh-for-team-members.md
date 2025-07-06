@@ -6,7 +6,7 @@ A command-line tool for managing GitHub issues, project boards, and development 
 
 - Create development issues and branches with standardized templates
 - Automatically add issues to GitHub project boards
-- Create and manage `qa-ready/*`, `rc-ready/*`, `develop/*` and `bugfix/*` branches
+- Create and manage `qa/*`, `rc/*`, `dev/*`, `bugfix/*`, and `hotfix/*` branches
 - Synchronize local and remote branches
 - Create pull requests linked to issues
 
@@ -116,7 +116,7 @@ poetry run gh-tools create-issue
 # With direct arguments
 poetry run gh-tools create-issue \
   --title "abc-def" \
-  --type develop \
+  --type dev \
   --description "Development description" \
   --review "abc-def"
   --acceptance "Done when..." \
@@ -126,9 +126,9 @@ poetry run gh-tools create-issue \
 
 This will:
 
-1. Create a new issue with the `develop` prefix and associated issue number
+1. Create a new issue with the `dev` prefix and associated issue number
 2. Add it to the repo project board
-3. Create `qa-ready/abc-def`, `rc-ready/abc-def`, and `develop/abc-def` (or `bugfix/abc-def`) branches
+3. Create `qa/abc-def` and `dev/abc-def`|`bugfix/abc-def`|`hotfix/abc-def`) branches
 4. Push the branch to remote
 
 ### Syncing Branches
@@ -138,7 +138,7 @@ This will:
 poetry run gh-tools sync
 
 # Sync specific branch
-poetry run gh-tools sync develop/abc-def
+poetry run gh-tools sync dev/abc-def
 
 # Force sync (stashing local changes)
 poetry run gh-tools sync --force
@@ -147,23 +147,23 @@ poetry run gh-tools sync --force
 ### Creating Pull Requests
 
 ```bash
-# Create PR to `qa-ready/*` branch
+# Create PR to `qa/*` branch
 poetry run gh-tools create-pr
 
 # Create as draft PR
 poetry run gh-tools create-pr --draft
 
 # Target different base branch
-poetry run gh-tools create-pr --base-suffix "qa-ready/xyz"
+poetry run gh-tools create-pr --base "qa/x-y-z"
 ```
 
 ## Branch Strategy
 
 The tool supports:
 - `main` - Production branch
-- `qa-ready/*` - QA Review branch
-- `rc-ready/*` - Release candidate branch
-- `develop/*` - Ontology enhancement branches
+- `qa/*` - QA Review branch
+- `rc/*` - Release candidate branch
+- `dev/*` - Ontology enhancement branches
 - `bugfix/*` - Non-urgent bug fixes
 - `hotfix/*` - Production hotfix branches
 
@@ -224,10 +224,10 @@ poetry run gh-tools sync --force
 
 ## Contributing
 
-1. Create a feature branch:
+1. Create a issue branch:
 
 ```bash
-poetry run gh-tools create-feature
+poetry run gh-tools create-issue
 ```
 
 2. Make your changes
