@@ -1,12 +1,24 @@
 @prefix : <file:///Users/simonshapiro/ies-building/src/ontology/ies-building1.ttl#> .
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ex: <http://example.com/> .
-@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 building: a owl:Ontology .
+
+
+building:hasQuantity a owl:ObjectProperty ;
+    rdfs:domain ies:Measure ;
+    rdfs:range qudt:Quantity ;
+    rdfs:label "has Quantity" ;
+    rdfs:comment "A relationship between an `ies:Measure` and a `qudt:Quantity` that acts as a bridge to the `qudt` ontology." ;
+    skos:note "This bridge was intended for IES 4.3.x but was postponed" .
 
 building:AccreditedEnergyAssessor a rdfs:Class ;
     rdfs:label "Accredited Energy Assessor" ;
@@ -26,70 +38,25 @@ building:AddressableLocationState a rdfs:Class ;
     rdfs:comment "A temporal state of a AddressableLocation." ;
     rdfs:subClassOf ies:LocationState .
 
-building:AllOpenFireplacesInAStructureUnit a building:ClassOfOpenFireplace ;  # seems to be too high up the hierarchy, but then all layers would need to be defined
-    rdfs:label "All Open Fireplaces In A Structure" ;
-    rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:OpenFireplace`s in a `building:StructureUnit`." ;
-    rdfs:subClassOf ies:FiniteClassOfElement .
+building:AllStoreysOfAStructure a rdfs:Class, building:ClassOfClassOfStorey ;
+    rdfs:label "All Storeys Of A Structure"@en ;
+    rdfs:comment """An instance of `building:ClassOfClassOfStorey` representing the collection of all `building:Storey` instances contained within a `building:Structure`. Enables reasoning and querying over the set of storeys in a structure.""" ;
+    rdfs:subClassOf ies:FiniteClassOfElement, building:ClassOfStorey .
 
-building:AllOpenFireplaceStatesInAStructureUnitState a building:ClassOfOpenFireplaceState ;
-    rdfs:label "AllOpenFireplaceStates In A Structure Unit State" ;
-    rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:OpenFireplaceState`s in a `building:StructureUnit`." ;
-    rdfs:subClassOf ies:FiniteClassOfElement .
+building:AllFloorsOfAStructureUnit a rdfs:Class, building:ClassOfClassOfFloor ;
+    rdfs:label "All Floors Of A Structure Unit" ;
+    rdfs:comment "An instance of `building:ClassOfClassOfFloorState` that is the collection of all the floors of `building:StructureUnit`" ;
+    rdfs:subClassOf ies:FiniteClassOfElement, building:ClassOfFloor .
 
-building:AllAssessedWindows a building:ClassOfWindow ;
-    rdfs:label "All Assessed Windows" ;
-    rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:Windows` assessed (during an ies:Assessment)." ;
-    rdfs:subClassOf ies:FiniteClassOfElement .
+building:AllOpenFireplacesInAStructureUnit a rdfs:Class, building:ClassOfClassOfFireplace ;
+    rdfs:label "All Open Fireplaces In A Structure Unit" ;
+    rdfs:comment """An instance of `building:ClassOfClassOfFireplace` representing the collection of all `building:OpenFireplace` instances located within a `building:StructureUnit`. Useful for reasoning over or querying aggregate sets of technical systems in a built environment.""" ;
+    rdfs:subClassOf ies:FiniteClassOfElement, building:ClassOfFireplace .
 
-building:AllAssessedWalls a building:ClassOfWall ;
-    rdfs:label "All Assessed Walls" ;
-    rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:Walls` assessed (during an ies:Assessment)." ;
-    rdfs:subClassOf ies:FiniteClassOfElement .
-
-building:AllAssessedWallSections a building:ClassOfWallSection ;
-    rdfs:label "All Assessed Wall Sections" ;
-    rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:WallSections` assessed (during an ies:Assessment)." ;
-    rdfs:subClassOf ies:FiniteClassOfElement .
-
-building:AllAssessedFloors a building:ClassOfFloor ;
-    rdfs:label "All Assessed Floors" ;
-    rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:Floors` assessed (during an ies:Assessment)." ;
-    rdfs:subClassOf ies:FiniteClassOfElement .
-
-building:AllAssessedFloorSections a building:ClassOfFloorSection ;
-    rdfs:label "All Assessed Floor Sections" ;
-    rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:FloorSection(s)` assessed (during an ies:Assessment)." ;
-    rdfs:subClassOf ies:FiniteClassOfElement .
-
-building:AllAssessedRoofs a building:ClassOfRoof ;
-    rdfs:label "All Assessed Roofs" ;
-    rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:Roofs` assessed (during an ies:Assessment)." ;
-    rdfs:subClassOf ies:FiniteClassOfElement .
-
-building:AllAssessedRoofSections a building:ClassOfRoofSection ;
-    rdfs:label "All Assessed Roof Sections" ;
-    rdfs:comment "An `ies:FiniteClassOfElement` that is the class of all the `building:RoofSection(s)` assessed (during an ies:Assessment)." ;
-    rdfs:subClassOf ies:FiniteClassOfElement .
-
-building:AllStoreysInAStructure a building:ClassOfStorey ;
-    rdfs:label "All Storeys In A Structure" ;
-    building:eachIsPartOf building:StructureState ;
-    rdfs:comment "A `ies:FiniteClassOfElement` and `ClassOfStorey` that is the class of all the `building:Storey`s in a `building:Structure`." ;
-    rdfs:subClassOf 
-        ies:FiniteClassOfElement .
-
-building:AllWindowsInAStructureUnit a rdfs:Class ;
-    rdfs:label "All Windows In A Structure Unit" ;
-    building:eachIsPartOf building:StructureState ;
-    rdfs:comment "A `ies:FiniteClassOfElement` and `ClassOfWindowState` that is the class of all the `building:Window`s in a `building:Structure`." ;
-    rdfs:subClassOf 
-        ies:FiniteClassOfElement, building:ClassOfWindowState  .
-
-building:AllWallsOfAStructureUnit a rdfs:Class ;
+building:AllWallsOfAStructureUnit a rdfs:Class, building:ClassOfClassOfWall ;
     rdfs:label "All Walls Of A Structure Unit" ;
-    rdfs:comment "An `ies:FiniteClassOfElement` that is the collection of all the walls of `building:StructureUnit`" ;
-    building:eachMemberIsPartOf building:StructureUnitState ;
-    rdfs:subClassOf ies:FiniteClassOfElement, building:ClassOfWallState .
+    rdfs:comment """An instance of `building:ClassOfClassOfWall` representing the collection of all `building:Wall` instances located within a `building:StructureUnit`. This allows reasoning over or querying the set of walls within a building unit.""" ;
+    rdfs:subClassOf ies:FiniteClassOfElement, building:ClassOfWall .
 
 building:Building a rdfs:Class ;
     rdfs:label "Building" ;
@@ -142,7 +109,7 @@ building:CO2Released a rdfs:Class ;
 building:StuffPortion a rdfs:Class ;
     rdfs:label "A Portion Of Stuff" ;
     rdfs:comment "An `ies:Element` that is part of some stuff (`ies:Stuff`) and has the composition or origin that is characteristic of that stuff" ;
-    building:eachMemberIsPartOf building:Stuff ;
+    ies:eachMemberIsPartOf building:Stuff;
     rdfs:subClassOf ies:Element .
 
 building:ChemicalCompound a rdfs:Class ;
@@ -152,7 +119,7 @@ building:ChemicalCompound a rdfs:Class ;
 
 building:ChemicalCompoundPortion a rdfs:CLass ;
     rdfs:label "A Portion Of Chemical Compound" ;
-    rdfs:comment "A `building:StuffPortion` that is part of some `buildilng:ChemicalCompound`" ;
+    rdfs:comment "A `building:StuffPortion` that is part of some `building:ChemicalCompound`" ;
     rdfs:subClassOf building:StuffPortion .
 
 building:ChemicalCompoundRelease a rdfs:Class ;
@@ -200,7 +167,22 @@ building:ClassOfBuiltEntity a rdfs:Class ;
 building:ClassOfBuiltEntityState a rdfs:Class ;
     rdfs:label "Class Of Built Entity State" ;
     rdfs:comment "A `building:ClassOfEntityState` that is a classifier of `building:BuiltEntityState`. Instances of this class are `rdfs:subClass(es)Of` `building:BuiltEntityState`. " ;
-    rdfs:subClassOf ies:ClassOfEntityState .
+    rdfs:subClassOf building:ClassOfEntityState .
+
+
+building:ClassOfClassOfBuiltEntity a rdfs:Class ;
+    rdfs:label "Class Of Class Of Built Entity" ;
+    rdfs:comment "An `ies:ClassOfClassOfEntity` that classifies `building:ClassOfBuiltEntity`. Instances of this class are `rdfs:subClass(es)Of` `building:ClassOfBuiltEntity`." ;
+    rdfs:subClassOf ies:ClassOfClassOfEntity .
+
+building:ClassOfClassOfBuiltEntityState a rdfs:Class ;
+    rdfs:label "Class Of Class Of Built Entity State" ;
+    rdfs:comment "A `ies:ClassOfClassOfState` that classifies `building:ClassOfBuiltEntityState`. Instances of this class are `rdfs:subClass(es)Of` `building:ClassOfBuiltEntityState`." ;
+    rdfs:subClassOf ies:ClassOfClassOfState .
+
+building:ClassOfEntityState a rdfs:Class ;
+    rdfs:subClassOf ies:ClassOfState ;
+    skos:note "Missing for ies 4.3.3 " .
 
 # building:ClassOfEnergyPerformanceAssessmentResultState a rdfs:Class ;
 #     rdfs:label "Class Of Energy Performance Assessment Result State" ;
@@ -212,30 +194,47 @@ building:ClassOfEnergyPerformanceCertificate a rdfs:Class ;
     rdfs:comment "An `ies: ClassOfWorkOfDocumentation` that classifies `building:EnergyPerformanceCertificate`.  Instances of this class are `rdfs:subClass(es)Of `building:EnergyPerformanceCertificate`." ;
     rdfs:subClassOf ies:ClassOfWorkOfDocumentation .
 
-building:ClassOfOpenFireplace a rdfs:Class ;
-    rdfs:label "Class Of Open Fireplace" ;
-    rdfs:comment """A `building:ClassOfTechnicalSystem` that is a classifier of `building:OpenFireplace`.  Instances of this class are `rdfs:subClass(es)Of `building:Fireplace`.
-      """ ;
-    skos:note "This is a short-cut and we eventually need to have ClassOf for all the other layers" ;
+building:ClassOfFireplace a rdfs:Class ;
+    rdfs:label "Class Of Fireplace" ;
+    rdfs:comment """A `building:ClassOfTechnicalSystem` that classifies instances of `building:Fireplace`. Acts as a superclass for classifications of specific fireplace types.""" ;
     rdfs:subClassOf building:ClassOfTechnicalSystem .
 
-building:ClassOfOpenFireplaceState a rdfs:Class ;
+building:ClassOfOpenFireplace a rdfs:Class ;
     rdfs:label "Class Of Open Fireplace" ;
-    rdfs:comment """A `building:ClassOfTechnicalSystemState` that is a classifier of `building:OpenFireplaceState`.  Instances of this class are `rdfs:subClass(es)Of `building:FireplaceState`.
-      """ ;
+    rdfs:comment """A `building:ClassOfTechnicalSystem` that classifies instances of `building:OpenFireplace`. This is a subclass of `building:ClassOfFireplace`.""" ;
     skos:note "This is a short-cut and we eventually need to have ClassOf for all the other layers" ;
-    rdfs:subClassOf building:ClassOfTechnicalSystemState .
+    rdfs:subClassOf building:ClassOfOpenFireplace .
 
+building:ClassOfEnclosedFireplace a rdfs:Class ;
+    rdfs:label "Class Of Enclosed Fireplace" ;
+    rdfs:comment """A `building:ClassOfTechnicalSystem` that classifies instances of `building:EnclosedFireplace`. This is a subclass of `building:ClassOfFireplace`.""" ;
+    skos:note "Parallel structure to ClassOfOpenFireplace to support ontology consistency." ;
+    rdfs:subClassOf building:ClassOfEnclosedFireplace .
+    
 building:ClassOfFloor a rdfs:Class ;
     rdfs:label "Class Of Floor" ;
     rdfs:comment """A `building: ClassOfBuiltEntity` that is a classifier of `building:Floor`.  Instances of this class are `rdfs:subClass(es)Of` `building:Floor`.
       """ ;
     rdfs:subClassOf building:ClassOfBuiltEntity .
 
+building:ClassOfClassOfFireplace a rdfs:Class ;
+    rdfs:label "Class Of Class Of Fireplace" ;
+    rdfs:comment """A meta-class that classifies `building:ClassOfFireplace` and its subclasses, such as `building:ClassOfOpenFireplace` and `building:ClassOfEnclosedFireplace`. Part of the meta-modelling layer that organizes classes of classifiers.""" ;
+    rdfs:subClassOf building:ClassOfClassOfTechnicalSystem .
 building:ClassOfFloorState a rdfs:Class ;
     rdfs:label "Class Of Floor State"@en ;
     rdfs:comment "A `building:ClassOfBuiltEntityState` that is a classifier of `building:FloorState`.  Instances of this class are `rdfs:subClass(es)Of` `building:FloorState`." ;
     rdfs:subClassOf building:ClassOfBuiltEntityState .
+
+building:ClassOfClassOfFloor a rdfs:Class ;
+    rdfs:label "Class Of Class Of Floor" ;
+    rdfs:comment "A `building:ClassOfClassOfBuiltEntity` that classifies `building:ClassOfFloor`. Instances of this class are `rdfs:subClass(es)Of` `building:ClassOfFloor`." ;
+    rdfs:subClassOf building:ClassOfClassOfBuiltEntity .
+
+building:ClassOfClassOfFloorState a rdfs:Class ;
+    rdfs:label "Class Of Class Of Floor State" ;
+    rdfs:comment "A `building:ClassOfClassOfBuiltEntityState` that classifies `building:ClassOfFloorState`. Instances of this class are `rdfs:subClass(es)Of` `building:ClassOfFloorState`." ;
+    rdfs:subClassOf building:ClassOfClassOfBuiltEntityState .
 
 building:ClassOfIndividualDocumentState a rdfs:Class ;
     rdfs:label "Class Of Individual Document State" ;
@@ -247,6 +246,16 @@ building:ClassOfRoof a rdfs:Class ;
     rdfs:comment """A `building:ClassOfBuiltEntity` that is a classifier of `building:Roof`.  Instances of this class are `rdfs:subClass(es)Of` `building:Roof`.
       """ ;
     rdfs:subClassOf building:ClassOfBuiltEntity .
+
+building:ClassOfClassOfRoof a rdfs:Class ;
+    rdfs:label "Class Of Class Of Roof"@en ;
+    rdfs:comment """A meta-class that classifies `building:ClassOfRoof` and its subclasses. This is part of the meta-modelling layer that organizes classifiers of roofs.""" ;
+    rdfs:subClassOf ies:ClassOfClassOfBuiltEntity .
+
+building:AllRoofsOfAStructureUnit a rdfs:Class, building:ClassOfClassOfRoof ;
+    rdfs:label "All Roofs Of A Structure Unit"@en ;
+    rdfs:comment """An instance of `building:ClassOfClassOfRoof` representing the collection of all `building:Roof` instances located within a `building:StructureUnit`. Enables reasoning and querying over the set of roofs in a building unit.""" ;
+    rdfs:subClassOf ies:FiniteClassOfElement, building:ClassOfRoof .
 
 building:ClassOfRoofState a rdfs:Class ;
     rdfs:label "Class Of Roof State" ;
@@ -268,6 +277,11 @@ building:ClassOfStorey a rdfs:Class ;
     rdfs:comment """ A `ies:ClassOfEntity` that is a classifier of `Building:Storey`.  Instances of this class are `rdfs:subClass(es)Of` `building:Storey`.
       """ ;
     rdfs:subClassOf ies:ClassOfEntity .
+
+building:ClassOfClassOfStorey a rdfs:Class ;
+    rdfs:label "Class Of Class Of Storey"@en ;
+    rdfs:comment """A meta-class that classifies `building:ClassOfStorey` and its subclasses. Part of the meta-modelling layer that organizes classifiers of storeys.""" ;
+    rdfs:subClassOf ies:ClassOfClassOfEntity .
 
 building:ClassOfStoreyState a rdfs:Class ;
     rdfs:label "Class Of Storey State"@en ;
@@ -307,6 +321,11 @@ building:ClassOfWall a rdfs:Class ;
       """ ;
     rdfs:subClassOf building:ClassOfBuiltEntity .
 
+building:ClassOfClassOfWall a rdfs:Class ;
+    rdfs:label "Class Of Class Of Wall" ;
+    rdfs:comment """A meta-class that classifies `building:ClassOfWall` and its subclasses. This class is part of the meta-modelling layer that organizes classifiers of wall elements.""" ;
+    rdfs:subClassOf building:ClassOfClassOfBuiltEntity .
+
 building:ClassOfWallState a rdfs:Class ;
     rdfs:label "Class Of Wall State" ;
     rdfs:comment "A `building:ClassOfBuiltEntityState` the is a classifier of `building:WallState`. Instances of this class are `rdfs:subClass(es)Of` `building:WallState`." ;
@@ -316,6 +335,16 @@ building:ClassOfWindow a rdfs:Class ;
     rdfs:label "Class Of Window" ;
     rdfs:comment "A `building:ClassOfBuiltEntity` the is a classifier of `building:Window`. Instances of this class are `rdfs:subClass(es)Of` `building:Window`." ;
     rdfs:subClassOf building:ClassOfBuiltEntity .
+
+building:ClassOfClassOfWindow a rdfs:Class ;
+    rdfs:label "Class Of Class Of Window"@en ;
+    rdfs:comment """A meta-class that classifies `building:ClassOfWindow` and its subclasses. This is part of the meta-modelling layer that organizes classifiers of windows.""" ;
+    rdfs:subClassOf ies:ClassOfClassOfBuiltEntity .
+
+building:AllWindowsOfAStructureUnit a rdfs:Class, building:ClassOfClassOfWindow ;
+    rdfs:label "All Windows Of A Structure Unit"@en ;
+    rdfs:comment """An instance of `building:ClassOfClassOfWindow` representing the collection of all `building:Window` instances located within a `building:StructureUnit`. Enables reasoning and querying over the set of windows within a building unit.""" ;
+    rdfs:subClassOf ies:FiniteClassOfElement, building:ClassOfWindow .
 
 building:ClassOfWindowState a rdfs:Class ;
     rdfs:label "Class Of Window State" ;
@@ -488,12 +517,23 @@ building:EnvironmentalImpactRatingCalculation a rdfs:Class ;
     rdfs:comment "An `ies:Assessment` that is the calculation of the environmental impact based on information provided during a `building:EPCAssessment`." ;
     rdfs:subClassOf building:EnergyPerformanceAssessment .
 
-building:OpenFireplace a rdfs:Class ;
+building:Fireplace a rdfs:Class ;
     rdfs:label "Fireplace"@en ;
-    rdfs:comment """A `building:TechnicalSystem` that is designed to contain a fire for heating, ambiance, or cooking. Traditionally a fireplace is built into the wall of a room, and typically includes a firebox where the fire burns, a chimney or flue to vent smoke outside, and a hearth that extends into the room to protect the floor from heat.
-      """ ;
-    ies:powertype building:ClassOfOpenFireplace ;
-    rdfs:subClassOf building:HeatProductionSystem .
+    rdfs:comment """A type of `building:HeatProductionSystem` designed to contain a fire for heating, ambiance, or cooking. Can be either open or enclosed in design.""" ;
+    rdfs:subClassOf building:HeatProductionSystem ;
+    ies:powertype building:ClassOfFireplace.
+
+building:OpenFireplace a rdfs:Class ;
+    rdfs:label "Open Fireplace"@en ;
+    rdfs:comment """A `building:Fireplace` where the fire is exposed to the room, typically built into the wall with a firebox, chimney, and hearth.""" ;
+    rdfs:subClassOf building:Fireplace ;
+    ies:powertype building:ClassOfOpenFireplace .
+
+building:EnclosedFireplace a rdfs:Class ;
+    rdfs:label "Enclosed Fireplace"@en ;
+    rdfs:comment """A `building:Fireplace` where the fire is enclosed behind glass or metal, providing improved efficiency and safety over open fireplaces.""" ;
+    rdfs:subClassOf building:Fireplace ;
+    ies:powertype building:ClassOfEnclosedFireplace .
 
 building:Floor a rdfs:Class ;
     rdfs:label "Floor"@en ;
@@ -514,6 +554,16 @@ building:FloorArea a rdfs:Class ;
     rdfs:label "Floor Area" ;
     rdfs:comment "An `ies:Measure` that is the area of the `building:Floor` of a  `building:Structure`." ;
     rdfs:subClassOf ies:Measure .
+
+building:OperableWithOneEnergySource a rdfs:Class, ies:Characteristic ;
+        rdfs:label "Operable With One Energy Source" ;
+        rdfs:comment "The characteristic that belongs to those technical systems that can operate on only one energy source - for example, a conventional petrol car, or a furnace heating system that operates on gas only" ;
+        rdfs:subClassOf building:TechnicalSystem .
+
+building:OperableWithMultipleEnergySources a rdfs:Class, ies:Characteristic ;
+        rdfs:label "Operable With Multiple Energy Sources" ;
+        rdfs:comment "The characteristic that belongs to those technical systems that can operate on two or more energy sources - for example, a hybrid car, or a heating system that can operate on both electricity and gas" ;
+        rdfs:subClassOf building:TechnicalSystem .
 
 building:estimateOfEnergyCost a owl:ObjectProperty ;
     rdfs:label "Estimated Energy Cost" ;
@@ -547,6 +597,7 @@ building:FloorInsulation a rdfs:Class ;
 building:FloorState a rdfs:Class ;
     rdfs:label "Floor State"@en ;
     rdfs:comment "The temporal State of a `building:Floor`." ;
+    ies:powertype building:ClassOfFloorState ;
     rdfs:subClassOf building:BuiltEntityState .
 
 building:GlazingType a rdfs:Class ;
@@ -588,7 +639,7 @@ building:PhysicallyBoundedSpace a rdfs:Class ;
 building:InteriorOfAStructureUnit a rdfs:Class ;
     rdfs:label "Interior Of A Structure Unit" ;
     rdfs:comment "A `building:PhysicallyBoundedSpace` that is the complete interior space of some `building:StructureUnit`." ;
-    building:eachMemberIsPartOfSomeMemberOf building:StructureUnit ;
+    ies:eachMemberIsPartOfSomeMemberOf building:StructureUnit;
     rdfs:subClassOf building:PhysicallyBoundedSpace .
 
 building:Roof a rdfs:Class ;
@@ -678,8 +729,8 @@ building:StructureUnitOrSpaceState a rdfs:Class ;
 
 building:Storey a rdfs:Class ;
     rdfs:label "Storey"@en ;
-    building:eachMemberHasPartSomeMemberOf building:Space ;
-    building:eachMemberIsPartOf building:StructureState ;
+    ies:eachMemberHasPartSomeMemberOf building:Space;
+    ies:eachMemberIsPartOf building:StructureState;
     ies:powertype building:ClassOfStorey ;
     rdfs:comment "An `ies:Entity` that is a (primarily) horizontal aggregation of `building:Space`s, vertically delimited by structural boundaries such as floors and ceilings."@en ;
     rdfs:seeAlso <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuildingStorey> ;
@@ -712,8 +763,8 @@ building:StructureUnitType a rdfs:Class ;
 
 building:StructureUnit a rdfs:Class ;
     rdfs:label "Structure Unit (Collection of building:Space)" ;
-    building:eachMemberHasPartSomeMemberOf building:Space ;
-    building:eachMemberIsPartOf building:StructureState ;
+    ies:eachMemberHasPartSomeMemberOf building:Space;
+    ies:eachMemberIsPartOf building:StructureState;
     ies:powertype building:ClassOfStructureUnit ;
     rdfs:comment "An `ies:Asset` that is the mereological sum of `buildling:Space`(s) meaning, a `building:StructureUnit` consists of `building:Space`s and the parts of those `building:Spaces`.  A unit typically may have shared or auxiliary spaces that support the primary function of the unit." ;
     rdfs:subClassOf building:StructureUnitState,
@@ -835,7 +886,7 @@ building:Wall a rdfs:Class ;
 building:BuiltEntitySection a rdfs:Class ;
     rdfs:comment "A `building:BuiltEntity that is a section of `building:Wall` contained within a boundary, according to some coordinate reference system. A `building:BuiltEntitySection` is part of the `building:BuiltEntity` and may be distinguished based on geometry, material, or function, but remains part of the overall `building:BuiltEntity`." ;
     rdfs:label "Built Entity Section" ;
-    building:eachMemberIsPartOfSomeMemberOf building:BuiltEntity ;
+    ies:eachMemberIsPartOfSomeMemberOf building:BuiltEntity;
     rdfs:subClassOf building:BuiltEntity, building:BuiltEntitySectionState .
 
 building:BuiltEntitySectionState a rdfs:Class ;
@@ -1266,43 +1317,12 @@ building:lodgementDate a owl:ObjectProperty ;
     rdfs:range ies:ParticularPeriod ;
     rdfs:subPropertyOf ies:relationship .
 
-building:eachMemberIsStateOfSomeMemberOf a owl:ObjectProperty ;
-    rdfs:label "each Member Is State Of Some Member Of" ;
-    rdfs:comment "The relation that obtains between a class of states c and a class of elements c' if and only if every member of c is a state of some member of c' " ;
-    rdfs:domain ies:ClassOfState ;
+building:assessedEachMemberOf a owl:ObjectProperty ;
+    rdfs:comment "The relation that obtains between an assessment a and a class of elements E if and only a has as target the members of E" ;
+    rdfs:domain ies:Assessment ;
     rdfs:range ies:ClassOfElement .
 
-building:eachMemberHasPartSomeMemberOf a owl:ObjectProperty ;
-    rdfs:label "each Member Has Part Some Member Of" ;
-    rdfs:comment "The relation that obtains between two classes of elements A and B if and only if each member of A has as part some member of B" ;
-    rdfs:domain ies:ClassOfElement ;
-    rdfs:range ies:ClassOfElement ;
-    skos:note "The is a risk that `eachMemberHasPartSomeMemberOf` will not become part of ies." .
-
-building:eachMemberIsPartOf a owl:ObjectProperty ;
-    rdfs:label "each member is part of"@en ;
-    rdfs:comment """
-      A relationship linking a ClassOfElement to an Element; meaning each 
-      individual of type ClassOfElement is a part of an individual of type 
-      Element.
-      """@en ;
-    rdfs:domain ies:ClassOfElement ;
-    rdfs:range ies:Element ;
-    skos:note "Each individual of type ClassOfElement is a part of an individual of type Element",
-        "Expected in IES 4.4" .
-
-building:eachMemberIsPartOfSomeMemberOf a owl:ObjectProperty ;
-    rdfs:label "each Member Is Part Of Some Member Of" ;
-    rdfs:comment "The relation that obtains between two classes of elements A and B if and only if each member of A is part of some member of B" ;
-    rdfs:domain ies:ClassOfElement ;
-    rdfs:range ies:ClassOfElement .
-
-building:hasParentUPRN a owl:ObjectProperty ;
-    rdfs:label "has Parent UPRN" ;
-    rdfs:comment "An `ies:isPartOf` relationship that allows for UPRNs to group into a hierarchy" ;
-    rdfs:domain building:UPRN ;
-    rdfs:range building:UPRN ;
-    rdfs:subProperty ies:isPartOf .
+# building:assessedAs
 
 building:hasQuantity a owl:ObjectProperty ;
     rdfs:label "hasQuantity"@en ;
@@ -1315,6 +1335,13 @@ building:hasQuantity a owl:ObjectProperty ;
     rdfs:domain ies:Measure ;
     rdfs:range <http://qudt.org/schema/qudt/Quantity> ;
     skos:note "Expected in IES 4.4" .
+
+building:hasParentUPRN a owl:ObjectProperty ;
+    rdfs:label "has Parent UPRN" ;
+    rdfs:comment "An `ies:isPartOf` relationship that allows for UPRNs to group into a hierarchy" ;
+    rdfs:domain building:UPRN ;
+    rdfs:range building:UPRN ;
+    rdfs:subProperty ies:isPartOf .
 
 building:isBoundedByPartOf a owl:ObjectProperty ;
     rdfs:label "is bounded by part Of" ;
@@ -1390,6 +1417,44 @@ building:Fuel a rdfs:Class ;
     rdfs:comment "An energy source that can be used for releasing thermal energy by making it undergo certain chemical reactions" ;
     rdfs:subClassOf building:EnergySource .
 
+building:Biofuel a building:Fuel, building:RenewableEnergySource ;
+        rdfs:comment "The fuel that consists of materials coming from animal waste or from the tissues of plants or algae" ;
+        rdfs:label "Biofuel" .
+
+building:Biogas a building:Fuel, building:RenewableEnergySource ;
+        rdfs:comment "The part of building:Biofuel that under normal temperature and pressure occurs in gas state - as such, it is also a part of building:FuelGas; the heating value of biogas derives from its methane content; portions of biogas typically result from the decomposition of portions of biomass" ;
+        rdfs:label "Biogas" ;
+        ies:isPartOf building:Biofuel, building:FuelGas .
+
+building:RawBiogas a building:Fuel, building:RenewableEnergySource ;
+    rdfs:label "Raw Biogas" ;
+        rdfs:comment "The part of building:Biogas that has a percentage of methane between 50 percent and 75 percent; it results from waste management processes, and has not been further refined to increase its methane content" ;
+        ies:isPartOf building:Biogas .
+
+building:Biomethane a building:Fuel, building:RenewableEnergySource ;
+    rdfs:label "Biomethane" ;
+        rdfs:comment "The part of building:Biogas that has a percentage of methane above 75 percent; it is first produced by means of waste management processes and is then refined to increase its methane content" ;
+        ies:isPartOf building:Biogas .
+
+building:LiquidBiofuel a building:Fuel, building:RenewableEnergySource ;
+    rdfs:label "Liquid BioFuel" ;
+        rdfs:comment "The part of building:Biofuel that under normal temperature and pressure occurs in liquid state" ;
+        ies:isPartOf building:Biofuel .
+
+building:Biodiesel a building:Fuel, building:RenewableEnergySource ;
+    rdfs:label "Biodiesel" ;
+        rdfs:comment "The part of building:LiquidBiofuel that (i) consists mostly of FAME (fatty acid methyl esters) and glycerin, and (ii) is produced through a process (transesterification) in which vegetables oils and/or animal fats are reacted with ethanol or methanol" ;
+        ies:isPartOf building:LiquidBiofuel .
+
+building:BioOil a building:Fuel, building:RenewableEnergySource ;
+    rdfs:label "BioOil" ;
+        rdfs:comment "The part of building:LiquidBiofuel that is produced from biomasses through their thermal degradation in an inert atmosphere free from oxygen (pyrolysis)" ;
+        ies:isPartOf building:LiquidBiofuel .
+
+building:Kerosene a building:Fuel, building:EnergySource ;
+    rdfs:label "Kerosene" ;
+        rdfs:comment "The fuel that consists of a mixture of hydrocarbons of which the main constituents are saturated straght-chain and branched-chain paraffins; under normal pressure and temperature it occurs in liquid state; it is typically produced from petroleum through a process of fractional distillation" .
+
 building:FurnaceHeatProductionSystem a rdfs:Class ;
     rdfs:label "Furnace Heat Production System" ;
     rdfs:comment "A heat production system that operates by boiling an amount of water" ;
@@ -1418,7 +1483,7 @@ building:HeatProductionSystem a rdfs:Class ;
 building:ClassOfTechnicalSystem a rdfs:Class ;
     rdfs:label "Class Of Technical System" ;
     rdfs:comment "An `ies:ClassOfEntity` that is the various classes of building:TechnicalSystem`." ;
-    rdfs:subClassOf building:ClassOfEntity .
+    rdfs:subClassOf ies:ClassOfEntity .
 
 building:ClassOfTechnicalSystemState a rdfs:Class ;
     rdfs:label "Class Of Technical System" ;
@@ -1536,7 +1601,8 @@ building:Anthracite a building:Fuel ;
 building:Biomass a building:Fuel ,
         building:RenewableEnergySource ;
     rdfs:label "Biomass" ;
-    rdfs:comment "The fuel that consists of materials coming from animal waste or from the tissues of plants or algae" .
+    rdfs:comment "The fuel that consists of materials coming from animal waste or from the tissues of plants or algae" ;
+    ies:isPartOf building:Biofuel .
 
 building:Electricity a building:EnergySource ;
     rdfs:label "Electricity" ;
@@ -1587,9 +1653,9 @@ building:isEquipmentOf a owl:ObjectProperty ;
 
 building:isEquipmentOfStructureUnitOrSpace a owl:ObjectProperty ;
     rdfs:label "is Equipment Of" ;
-    rdfs:comment "The relation that obtains between an element e and a struture unit or space t if and only if (i) e is not part of t, and (ii) e enhances or completes t's capabilities" ;
+    rdfs:comment "The relation that obtains between an element e and a structure unit or space t if and only if (i) e is not part of t, and (ii) e enhances or completes t's capabilities" ;
     rdfs:domain ies:Element ;
-    rdfs:range building:StructureUnitOrSpace ;
+    rdfs:range building:StructureUnitOrSpaceState ;
     rdfs:subPropertyOf building:isEquipmentOf .
 
 building:isHeatedBy a owl:ObjectProperty ;
@@ -1635,7 +1701,7 @@ building:Wood a building:Fuel,
 ##################### Nature of supply ###############
 building:EnergySupply a rdfs:Class ;
     rdfs:label "Energy Supply" ;
-    rdfs:comment "An instance of `ies:ClassOfEvent` that is the supply of a section usable energy. " ;
+    rdfs:comment "An instance of `ies:ClassOfEvent` that is the supply of a portion usable energy. " ;
     rdfs:subClassOf ies:Event .
 
 building:MainsGasSupply a rdfs:Class ;

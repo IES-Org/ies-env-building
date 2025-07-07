@@ -1,0 +1,105 @@
+:imagesdir: .
+:diagram_specs: docs/diagrams/diagram_specifications/
+:generate_into: generated/png/
+:svg_location: generated/svg/
+:puml_location: generated/puml/
+:built_directory: dist/adoc/chapter4/
+:built_filename: Chapter_4
+
+= 04 - Integrating geosparql and ies-geo
+
+== Background
+
+CQ5 requires that we are able to return data based on an area defined by a latitude/longitude boundary.  While constructs for "being in a region" are being defined in `ies-geo`, most geographic aware triple-stores footnote:[At the time of writing, the following triple-stores support geosparql natively or via an extension: GraphDB, Stardog, Apache Jena+Fuseki, RDF4j, Strbon, and Vituoso] require queries that respond to either geo-json or wkt (well-known text format).  Some provision for these are in IES4.3 via the subClassOf `ies:GeoRepresentation` or `ies:GEOJson`.
+
+In this section we demonstrate how we use the current IES4.3 constructs can be used to achieve the requirements of CQ5; with the addition of `building:locationBoundaryPoint` and the appropriate wkt strings.
+
+== Adding Latitude/Longitude to our sample data.
+
+In our two sample rows 53 Woodbine is located at 50.6939124320759, -1.29733397421866 as shown on the diagram below:
+
+image::53_lat_long.png[53 Woodbine Latitude Longitude]
+
+and 49, Napoleon Landing at 50.6516028668554, -1.15782709203389 as shown in the diagram below:
+
+image::49_lat_lon.png[49 Napoleon's Landing Latitude Longitude]
+
+We establish two new locations corresponding to these and attach the sample structure units 53 Woodbine and 49 Napoleon's Landing.
+
+```turtle
+ex:LOC_a332 a ies:Location ;
+    ies:isIdentifiedBy [
+            a ies:Latitude ;
+            ies:representationValue "50.6939124320759"
+        ], 
+        [
+            a ies:Longitude ;
+            ies:representationValue "-1.29733397421866"
+        ] ;
+    ies:isRepresentedAs [
+        a ies:ISO19125-WKT ;
+        ies:representationValue "POINT ( -1.29733397421866 50.6939124320759 )" 
+    ] .
+
+ex:PROTO_da6be1e8 ies:inLocation ex:LOC_a332 .
+
+ex:LOC_7d44 a ies:Location ;
+    ies:isIdentifiedBy [
+            a ies:Latitude ;
+            ies:representationValue "50.6516028668554"
+        ], 
+        [
+            a ies:Longitude ;
+            ies:representationValue "-1.15782709203389"
+        ] ;
+    ies:isRepresentedAs [
+        a ies:ISO19125-WKT ;
+        ies:representationValue "POINT ( -1.15782709203389 50.6516028668554 )" 
+    ] .
+
+ex:_636 ies:inLocation ex:LOC_7d44 .
+```
+
+=== Defining an arbitrary boundary
+
+CQ5 calls for data to be selected from an arbitrarily defined area.  Most geographic systems establish this boundary in the user interface through a polygon made up of a sequence of points.  We use the relationship `building:locationBoundaryPoint` which allows an `ies:Location` to be associated with a number of `ies:GeoPoints`.  A typical example that includes 53 Woodbine is show below:
+
+image::arbitrary_boundary.png[An arbitrary boundary]
+
+The diagram below illustrates this triangle shaped boundary.
+
+diagram_spec::{diagram_specs}/arbitrary_boundary_example.ttl
+
+image::ArbitraryBoundaryExample.png[Arbitrary Boundary Example]
+
+== Competency Question CQ5
+
+On the assumption that the user interface only needs the wkt defined boundary from the previous section, this is the geosparql that returns all locations within the boundary.
+
+```sparql
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX ies: <http://informationexchangestandard.org/ont/ies#> 
+PREFIX ex: <http://example.com/>
+
+SELECT ?structureUnit ?point ?wkt
+WHERE {
+    ?structureUnit a building:StructureUnit ;
+        ies:inLocation ?point .
+    ?point a ies:PointOnEarthSurface ;
+           ies:isRepresentedAs [ 
+               a ies:ISO19125-WKT ;
+               ies:representationValue ?wkt
+           ] .
+    
+    FILTER(geof:sfWithin(?wkt, "POLYGON ((-1.2977988 50.6945303, -1.2971497 50.6929161, -1.2940062 50.6937759, -1.2977988 50.6945303))"^^geo:wktLiteral))
+}
+```
+
+Notice the use of the `geosparql` function `geof:sfWithin` which needs to be available in the chosen triple store.
+
+== Test Results
+
+Test results are kept up to date and can be found in the folder under the tests directory - test_run_log.
+
+As of the commit associated with this report, all test were passed or met their technical thresholds

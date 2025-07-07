@@ -1,0 +1,469 @@
+
+@prefix must: <https://mustrd.com/model/> . 
+@prefix test-data: <https://ttp://ies.data.gov.uk/ontology/test/> . 
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> . 
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> . 
+@prefix ex: <http://example.com> . 
+
+test-data:details_by_uprn
+    a          must:TestSpec ;
+    must:given 
+     
+    [ a must:FileDataset ;
+                    must:file "data.ttl" ;
+                ] , 
+     
+    [ a must:FileDataset ;
+                    must:fileurl <file://./../../../common/src/ontology/ontology.ttl> ;
+                ] , 
+     
+    [ a must:FileDataset ;
+                    must:fileurl <file://./../../../src/ontology/ies-building1.ttl> ;
+                ]  ; 
+    
+    must:when  [ a must:TextSparqlSource ;
+                    must:queryText """
+
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
+prefix ies: <http://ies.data.gov.uk/ontology/ies4#>
+prefix ex: <http://example.com>
+select ?subj ?assessment_details ?assessment_details_type {
+    ?type rdfs:subClassOf* building:StructureUnit .
+    ?subj a ?type .  # all structure units
+    ?assessment ies:assessed ?subj .
+    ?assessment a building:EPCAssessment .  # assessment event 
+    ?assessment_details ies:isPartOf ?assessment .
+    ?assessment_details a ?assessment_details_type .
+    ?subj ies:inLocation ?location .
+    ?location ies:isIdentifiedBy ?uprn .
+    ?uprn a building:UPRN .
+    ?uprn ies:representationValue ?uprn_repr .
+    bind("10023713141" as ?uprn_repr) .
+    }
+
+                    """ ;
+                    must:queryType must:SelectSparql ;
+                ];
+    must:then [
+        a must:TableDataset ;
+        must:hasRow [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/EV_4a4> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#DetermineMainPurposeOfUse> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/EV_1a3> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#DetermineStructureUnitType> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/EV_049> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#DetermineBuiltForm> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/EV_20f> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#DetermineTypeOfVentilation> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/EV_5a3e3f54> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#CO2EmissionEstimate> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/ST_8f5545ae> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#SAPRatingCalculation> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/ST_c5a6f036> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#EnvironmentalImpactRatingCalculation> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/HeatingCost_b11> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#DomesticHeatingCostEstimate> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/LightingCost_1ee> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#DomesticLightingCostEstimate> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/WaterHeatingCost_fd9> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#DomesticWaterHeatingCostEstimate> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/EV_0875> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#AssessWallInsulation> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/EV_9072> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#AssessWallConstruction> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/EV_de72> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#AssessFloorInsulation> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/EV_92a6> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#CountNumberOfOpenFireplaces> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/EV_1878> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#AssessFloorConstruction> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/EV_59b4> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#AssessRoofInsulationThickness> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/EV_6a4f> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#DetermineRoofInsulationLocation> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/EV_c5cd> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#AssessRoofConstruction> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/EV_0d6a> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#AssessWindowInsulation> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/EV_f493> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#DetermineConstructionAgeBand> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/EV_d8e6> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#DetermineTotalFloorArea> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/EV_7e26> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#DescribeHeatingSystem> ; 
+                
+        
+         ]] 
+        
+    ] . 

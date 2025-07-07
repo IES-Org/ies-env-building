@@ -3,24 +3,18 @@
 ```
 
 prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
-prefix ies: <http://ies.data.gov.uk/ontology/ies4#>
+prefix ies: <http://ies.data.gov.uk/ontology/ies5#>
 prefix ex: <http://example.com>
-select ?subj ?assessment_details ?assessment_details_type {
+select ?subj ?assessment_event ?assessment_event_type ?result {
     ?type rdfs:subClassOf* building:StructureUnit .
     ?subj a ?type .  # all structure units
-    ?subjState ies:isStateOf ?subj .
-    ?assessment building:assessedStateForEnergyPerformance ?subjState .
+    ?assessment ies:assessed ?subj .
     ?assessment a building:EPCAssessment .  # assessment event 
-    ?assessment_details ies:isPartOf ?assessment .
-    ?assessment_details a ?assessment_details_type .
-    ?assessment_details_type rdfs:subClassOf* building:AssessPerformanceOfInsulation .
-
-    # ?rating a building:SAPRatingCalculation . # the calculation event
-    # ?rating building:assessedStateForEnergyPerformance ?rating_state .   # the rating state being assessed
-    # ?rating_state a ?rating_class .  # the class of the rating
-    # ?rating_class ies:allHaveCharacteristic ?rating_characteristic . # the characteristic
-    # ?rating_characteristic ies:hasValue ?rating_value .
-    # ?rating_value ies:representationValue ?rating_value_repr .
+    ?assessment_event_type rdfs:subClassOf* building:AssessPerformanceOfInsulation .                      
+    ?assessment_event ies:isPartOf ?assessment .
+    ?assessment_event a ?assessment_event_type .
+    ?assessment_event building:assessedEachMemberOf ?class .
+    ?class rdfs:subClassOf ?result .
     }
 
 ```             
@@ -28,11 +22,11 @@ select ?subj ?assessment_details ?assessment_details_type {
 When the above query is run against the sample data in the appendix, it will yield the following result:
 
 |===
-|subj|assessment_details|assessment_details_type|
-|http://example.com/PROTO_da6be1e8|http://example.com/EV_0d6a|http://ies.data.gov.uk/ontology/ies-building1#AssessWindowInsulation|
-|http://example.com/PROTO_da6be1e8|http://example.com/EV_6a4f|http://ies.data.gov.uk/ontology/ies-building1#DetermineRoofInsulationLocation|
-|http://example.com/PROTO_da6be1e8|http://example.com/EV_de72|http://ies.data.gov.uk/ontology/ies-building1#AssessFloorInsulation|
-|http://example.com/PROTO_da6be1e8|http://example.com/EV_59b4|http://ies.data.gov.uk/ontology/ies-building1#AssessRoofInsulationThickness|
-|http://example.com/PROTO_da6be1e8|http://example.com/EV_0875|http://ies.data.gov.uk/ontology/ies-building1#AssessWallInsulation|
+|subj|assessment_event|assessment_event_type|result|
+|http://example.com/PROTO_da6be1e8|http://example.com/EV_de72|http://ies.data.gov.uk/ontology/ies-building1#AssessFloorInsulation|http://ies.data.gov.uk/ontology/ies-building1#InsulatedFloor|
+|http://example.com/PROTO_da6be1e8|http://example.com/EV_6a4f|http://ies.data.gov.uk/ontology/ies-building1#DetermineRoofInsulationLocation|http://ies.data.gov.uk/ontology/ies-building1#InsulationInLoft|
+|http://example.com/PROTO_da6be1e8|http://example.com/EV_0d6a|http://ies.data.gov.uk/ontology/ies-building1#AssessWindowInsulation|http://ies.data.gov.uk/ontology/ies-building1#DoubleGlazingAfter2002|
+|http://example.com/PROTO_da6be1e8|http://example.com/EV_59b4|http://ies.data.gov.uk/ontology/ies-building1#AssessRoofInsulationThickness|http://ies.data.gov.uk/ontology/ies-building1#Insulation_200mm_Roofs|
+|http://example.com/PROTO_da6be1e8|http://example.com/EV_0875|http://ies.data.gov.uk/ontology/ies-building1#AssessWallInsulation|http://ies.data.gov.uk/ontology/ies-building1#InsulatedWall|
 
 |===

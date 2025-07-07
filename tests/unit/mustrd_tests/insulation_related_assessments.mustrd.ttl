@@ -1,0 +1,142 @@
+
+@prefix must: <https://mustrd.com/model/> . 
+@prefix test-data: <https://ttp://ies.data.gov.uk/ontology/test/> . 
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> . 
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> . 
+@prefix ex: <http://example.com> . 
+
+test-data:insulation_related_assessments
+    a          must:TestSpec ;
+    must:given 
+     
+    [ a must:FileDataset ;
+                    must:file "data.ttl" ;
+                ] , 
+     
+    [ a must:FileDataset ;
+                    must:fileurl <file://./../../../common/src/ontology/ontology.ttl> ;
+                ] , 
+     
+    [ a must:FileDataset ;
+                    must:fileurl <file://./../../../src/ontology/ies-building1.ttl> ;
+                ]  ; 
+    
+    must:when  [ a must:TextSparqlSource ;
+                    must:queryText """
+
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
+prefix ies: <http://ies.data.gov.uk/ontology/ies4#>
+prefix ex: <http://example.com>
+select ?subj ?assessment_details ?assessment_details_type {
+    ?type rdfs:subClassOf* building:StructureUnit .
+    ?subj a ?type .  # all structure units
+    ?assessment ies:assessed ?subj .
+    ?assessment a building:EPCAssessment .  # assessment event 
+    ?assessment_details ies:isPartOf ?assessment .
+    ?assessment_details a ?assessment_details_type .
+    ?assessment_details_type rdfs:subClassOf* building:AssessPerformanceOfInsulation .
+    }
+
+                    """ ;
+                    must:queryType must:SelectSparql ;
+                ];
+    must:then [
+        a must:TableDataset ;
+        must:hasRow [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/EV_0d6a> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#AssessWindowInsulation> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/EV_6a4f> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#DetermineRoofInsulationLocation> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/EV_de72> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#AssessFloorInsulation> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/EV_59b4> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#AssessRoofInsulationThickness> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details" ;
+                must:boundValue  <http://example.com/EV_0875> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_details_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#AssessWallInsulation> ; 
+                
+        
+         ]] 
+        
+    ] . 
