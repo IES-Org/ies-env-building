@@ -3,7 +3,7 @@
 ```
 
 prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
-prefix ies: <http://ies.data.gov.uk/ontology/ies5#>
+prefix ies: <http://informationexchangestandard.org/ont/ies#>
 prefix ex: <http://example.com>
 select * {
     ?postal_code a ies:PostalCode .
@@ -25,7 +25,7 @@ When the above query is run against the sample data in the appendix, it will yie
 
 |===
 |loc_type|postal_code|s|location|o|postal_code_repr|
-|http://ies.data.gov.uk/ontology/ies5#Location|http://example.com/PCODE_PO30_1AE|http://example.com/769214a3|http://example.com/LOC_1e9467|http://ies.data.gov.uk/ontology/ies-building1#Building|PO30 1AE|
-|http://ies.data.gov.uk/ontology/ies5#Location|http://example.com/PCODE_PO36_8JS|http://example.com/NL_a2a|http://example.com/Loc_566a9b9c|http://ies.data.gov.uk/ontology/ies-building1#Building|PO36 8JS|
+|http://informationexchangestandard.org/ont/ies#Location|http://example.com/PCODE_PO30_1AE|http://example.com/769214a3|http://example.com/LOC_1e9467|http://ies.data.gov.uk/ontology/ies-building1#Building|PO30 1AE|
+|http://informationexchangestandard.org/ont/ies#Location|http://example.com/PCODE_PO36_8JS|http://example.com/NL_a2a|http://example.com/Loc_566a9b9c|http://ies.data.gov.uk/ontology/ies-building1#Building|PO36 8JS|
 
 |===
