@@ -2,7 +2,7 @@
 @prefix must: <https://mustrd.com/model/> . 
 @prefix test-data: <https://ttp://ies.data.gov.uk/ontology/test/> . 
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> . 
-@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> . 
+@prefix ies: <http://informationexchangestandard.org/ont/ies#> . 
 @prefix ex: <http://example.com> . 
 
 test-data:epc_at_a_collection_of_postal_codes_less_than_or_equal_x
@@ -25,7 +25,7 @@ test-data:epc_at_a_collection_of_postal_codes_less_than_or_equal_x
                     must:queryText """
 
 prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
-prefix ies: <http://ies.data.gov.uk/ontology/ies4#>
+prefix ies: <http://informationexchangestandard.org/ont/ies#>
 prefix ex: <http://example.com>
 select ?subj ?location ?epcLetter {
     ?postal_code a ies:PostalCode .
