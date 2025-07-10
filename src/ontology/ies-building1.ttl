@@ -499,14 +499,14 @@ building:EnergyPerformanceAssessmentResult a rdfs:Class ;
 building:EnergyPerformanceCertificate a rdfs:Class ;
     rdfs:label "Energy Performance Certificate" ;
     rdfs:comment "A `ies:IndividualDocument` that is a certificate issued in the UK to provide evidence of a `building:EPCAssessment`." ;
-    rdfs:subClassOf ies:IndividualDocument .
+    rdfs:subClassOf ies:ClassOfIndividualDocument .
 
 building:isValidPeriodOf a owl:ObjectProperty ;
     rdfs:label "is the valid period of (EPC)" ;
     rdfs:subPropertyOf ies:isStateOf ;
     rdfs:domain ies:BoundingState ;
-    rdfs:range building:EnergyPerformanceCertificate ;
-    rdfs:comment "An `ies:isStateOf` relationship that asserts the start and end `ies:ParticularPeriod`s during which the certificate can be considered to be valid." ;
+    rdfs:range ies:IndividualDocument ;
+    rdfs:comment "An `ies:isStateOf` relationship that asserts the start and end `ies:ParticularPeriod`s during which the document can be considered to be valid." ;
     skos:note "This differs from the treatment in IES 4.3 RC in that it establishes a `ies:State` for the `EPCAssessment`." . 
 
 building:EPCValidity a rdfs:Class ;
@@ -798,47 +798,40 @@ building:UKNonDomesticEPC a rdfs:Class ;
     rdfs:comment "A `building:UK_EPC` that is for commercial properties, such as offices, shops, or industrial buildings. If a commercial property is being sold, rented, or built, a Non-Domestic EPC is usually required." ;
     rdfs:subClassOf building:UK_EPC .
 
-building:UK_DOM_EPC_G a rdfs:Class ;
+building:UK_DOM_EPC_G a building:UKDomesticEPC ;
     ies:representationValue "G" ;
     rdfs:label "UK Domestic EPC G" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade G, corresponding to a `building:SAPRating` of between 1 and 20.  " ;
-    rdfs:subClassOf  building:UKDomesticEPC .
+    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade G, corresponding to a `building:SAPRating` of between 1 and 20.  " .
 
-building:UK_DOM_EPC_F a rdfs:Class ;
+building:UK_DOM_EPC_F a building:UKDomesticEPC ;
     rdfs:label "UK Domestic EPC F" ;
     ies:representationValue "F" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade F, corresponding to a `building:SAPRating` of between 21 and 38.  " ;
-    rdfs:subClassOf  building:UKDomesticEPC .
+    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade F, corresponding to a `building:SAPRating` of between 21 and 38.  " .
 
-building:UK_DOM_EPC_E a rdfs:Class ;
+building:UK_DOM_EPC_E a building:UKDomesticEPC ;
     rdfs:label "UK Domestic EPC E" ;
     ies:representationValue "E" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade E, corresponding to a `building:SAPRating` of between 39 and 54." ;
-    rdfs:subClassOf  building:UKDomesticEPC .
+    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade E, corresponding to a `building:SAPRating` of between 39 and 54." .
 
-building:UK_DOM_EPC_A a rdfs:Class ;
+building:UK_DOM_EPC_A a building:UKDomesticEPC ; 
     rdfs:label "UK Domestic EPC A" ;
     ies:representationValue "A" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade A, corresponding to a `building:SAPRating` of between 92 and 100.  " ;
-    rdfs:subClassOf  building:UKDomesticEPC .
+    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade A, corresponding to a `building:SAPRating` of between 92 and 100.  " .
 
-building:UK_DOM_EPC_B a rdfs:Class ;
+building:UK_DOM_EPC_B a building:UKDomesticEPC ;
     rdfs:label "UK Domestic EPC B" ;
     ies:representationValue "B" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade B, corresponding to a `building:SAPRating` of between 81 and 91.  " ;
-    rdfs:subClassOf  building:UKDomesticEPC .
+    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade B, corresponding to a `building:SAPRating` of between 81 and 91.  " .
 
-building:UK_DOM_EPC_C a rdfs:Class ;
+building:UK_DOM_EPC_C a building:UKDomesticEPC ;
     rdfs:label "UK Domestic EPC C" ;
     ies:representationValue "C" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade C, corresponding to a `building:SAPRating` of between 69 and 80.  " ;
-    rdfs:subClassOf  building:UKDomesticEPC .
+    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade C, corresponding to a `building:SAPRating` of between 69 and 80.  " .
 
-building:UK_DOM_EPC_D a rdfs:Class ;
+building:UK_DOM_EPC_D a building:UKDomesticEPC ;
     rdfs:label "UK Domestic EPC D" ;
     ies:representationValue "D" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade D, corresponding to a `building:SAPRating` of between 55 and 68.  " ;
-    rdfs:subClassOf  building:UKDomesticEPC .
+    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade D, corresponding to a `building:SAPRating` of between 55 and 68.  " .
 
 building:UK_EPC a rdfs:Class ;
     rdfs:label "UK Energy Performance Certificate" ;
@@ -1518,7 +1511,10 @@ building:UKCtrl_2106 a building:ClassOfHeatingControlSystem ;
     rdfs:comment "Control code 2106 for `building:StructureUnits` with programmer, room thermostat and TRVs" ;
     rdfs:seeAlso <https://files.bregroup.com/SAP/SAP-2012_9-92.pdf> ;
     skos:note "There are a large number of codes as in the link above page 212 able 4e" ;
-    ies:representationValue "2106" .
+    ies:isIdentifiedBy [
+        a ies:Representation ;
+        ies:representationValue "2106" 
+    ] .
 
 building:HeatingSystem a rdfs:Class ;
     rdfs:label "Heating System" ;
