@@ -1,7 +1,6 @@
 
 
-```
-
+```sparql
 prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
 prefix ies: <http://informationexchangestandard.org/ont/ies#>
 prefix ex: <http://example.com>
@@ -25,13 +24,11 @@ select ?subj ?postal_code ?assessment ?rating ?rating_class ?rating_value_repr {
     ?rating_value ies:representationValue ?rating_value_repr .
     filter(?rating_value_repr > 70) .
     }
-
 ```             
 
 When the above query is run against the sample data in the appendix, it will yield the following result:
 
 |===
-|subj|postal_code|assessment|rating|rating_class|rating_value_repr|
-|http://example.com/PROTO_da6be1e8|http://example.com/PCODE_PO30_1AE|http://example.com/EV_4d3a20ce|http://example.com/ST_8f5545ae|http://example.com/SAPRating74|74|
-
+|subj|postal_code|assessment|rating|rating_class|rating_value_repr
+|http://example.com/PROTO_da6be1e8|http://example.com/PCODE_PO30_1AE|http://example.com/EV_4d3a20ce|http://example.com/ST_8f5545ae|http://example.com/SAPRating74|74
 |===

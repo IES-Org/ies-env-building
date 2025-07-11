@@ -1,7 +1,6 @@
 
 
-```
-
+```sparql
 prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
 prefix ies: <http://informationexchangestandard.org/ont/ies#>
 prefix ex: <http://example.com>
@@ -19,14 +18,11 @@ select ?subj ?epcLetter {
     ?epc a ?epcType .   # the epc 
     ?epcType ies:representationValue ?epcLetter .
     }
-
-
 ```             
 
 When the above query is run against the sample data in the appendix, it will yield the following result:
 
 |===
-|subj|epcLetter|
-|http://example.com/PROTO_da6be1e8|C|
-
+|subj|epcLetter
+|http://example.com/PROTO_da6be1e8|C
 |===
