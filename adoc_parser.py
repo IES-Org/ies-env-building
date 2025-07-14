@@ -41,7 +41,7 @@ def parse_adoc_variables(filepath):
 def main():
     parser = argparse.ArgumentParser(description="Parse AsciiDoc file for variables.")
     parser.add_argument("filepath", help="Absolute path to the AsciiDoc file.")
-    parser.add_argument("line_number", type=int, help="Line number to extract content from.")
+    parser.add_argument("--line_number", type=int, default=None, help="Line number to extract content from.")
     parser.add_argument("--diagram_script_path", default="/Users/simonshapiro/dbt/0_Tooling/CommandLineTools/ontology_diagram_from_spec.py",
                         help="Absolute path to the ontology_diagram_from_spec.py script.")
     parser.add_argument("--supporting_ontology_path", default="common/src/ontology/ontology.ttl",
@@ -75,8 +75,14 @@ def main():
     except Exception as e:
         print(f"\nAn error occurred while reading the line: {e}")
 
-    if adoc_variables and line_content:
-        generate_diagram_command(adoc_variables, line_content, args)
+    if args.line_number == None:
+        print("Cycle through all diagrams")
+        for line in filter(lambda x: re.match(r'^diagram_spec::', x), lines):
+            print(f"{line.strip()=}")
+            generate_diagram_command(adoc_variables, line.strip(), args)
+    else:
+        if adoc_variables and line_content:
+            generate_diagram_command(adoc_variables, line_content, args)
 
     
 def get_base_diagram_name_from_specification(diagram_spec_path):
@@ -118,7 +124,8 @@ def generate_diagram_command(adoc_variables, line_content, args):
     # Get the output paths from adoc_variables
     base_diagram_name = get_base_diagram_name_from_specification(full_diagram_spec_path)
     run_command_as_subprocess(command, base_diagram_name)
-    move_output(base_diagram_name, adoc_variables, args)
+    new_locations = move_output(base_diagram_name, adoc_variables, args)
+    print(new_locations)
 
 def move_output(base_diagram_name, adoc_variables, args):
     source_dir = pathlib.Path(os.getcwd()) # diagram_specs_path
@@ -151,18 +158,23 @@ def move_output(base_diagram_name, adoc_variables, args):
         print(f"Moved {base_diagram_name}.puml to {puml_output_path}")
 
     if os.path.exists(svg_source_path):
-        svg_file = puml_output_path / pathlib.Path(base_diagram_name + ".svg")
+        svg_file = svg_output_path / pathlib.Path(base_diagram_name + ".svg")
         if os.path.exists(svg_file):
-            os.remove(puml_output_path / pathlib.Path(base_diagram_name + ".puml"))
+            os.remove(svg_file)
         shutil.move(svg_source_path, svg_output_path)
         print(f"Moved {base_diagram_name}.svg to {svg_output_path}")
 
     if os.path.exists(png_source_path):
-        png_file = puml_output_path / pathlib.Path(base_diagram_name + ".png")
+        png_file = png_output_path / pathlib.Path(base_diagram_name + ".png")
         if os.path.exists(png_file):
             os.remove(png_file)
         shutil.move(png_source_path, png_output_path)
         print(f"Moved {base_diagram_name}.png to {png_output_path}")
+    return {
+        "puml": puml_file,
+        "svg": svg_file,
+        "png": png_file
+    }
 
 def run_command_as_subprocess(command, base_diagram_name):
     print(f"\nRunning command as subprocess:\n{command}")
