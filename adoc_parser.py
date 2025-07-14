@@ -5,6 +5,7 @@ import subprocess
 
 import os
 import shutil
+import pathlib
 
 import rdflib
 
@@ -91,16 +92,19 @@ def get_base_diagram_name_from_specification(diagram_spec_path):
 
 def generate_diagram_command(adoc_variables, line_content, args):
     # Expected line content format: diagram_spec::{diagram_specs}/filename.ttl
-    diagram_specs_path = adoc_variables.get('diagram_specs', '')
+    diagram_specs_path = pathlib.Path(adoc_variables.get('diagram_specs', ''))
     if not diagram_specs_path:
         print("\nError: 'diagram_specs' variable not found in AsciiDoc file.")
         return
 
     # Replace the {diagram_specs} placeholder with its actual value
-    processed_line_content = line_content.replace("diagram_spec::", "").replace(f"{{diagram_specs}}", diagram_specs_path.rstrip('/'))
-    print(f"{processed_line_content=}")
-
-    full_diagram_spec_path = processed_line_content
+    # this step could be for later
+    # processed_line_content = line_content.replace("diagram_spec::", "").replace(f"{{diagram_specs}}", str(diagram_specs_path).rstrip('/'))
+    # print(f"{processed_line_content=}")
+    # full_diagram_spec_path = pathlib.Path(processed_line_content)
+    diagram_spec = line_content.replace("diagram_spec::{diagram_specs}/", "")
+    print(diagram_specs_path, diagram_spec)
+    full_diagram_spec_path = diagram_specs_path / diagram_spec
     print(f"Full Diagram Spec Path: {full_diagram_spec_path}")
     command = (
         f'python "{args.diagram_script_path}" ' +
@@ -113,13 +117,54 @@ def generate_diagram_command(adoc_variables, line_content, args):
         
     # Get the output paths from adoc_variables
     base_diagram_name = get_base_diagram_name_from_specification(full_diagram_spec_path)
-    puml_output_path = adoc_variables.get("imagesdir", "") + adoc_variables.get('puml_location', '')
-    svg_output_path = adoc_variables.get("imagesdir", "") + adoc_variables.get('svg_location', '')
-    png_output_path = adoc_variables.get("imagesdir", "") + adoc_variables.get('generate_into', '') # Assuming generate_into is for PNG
+    run_command_as_subprocess(command, base_diagram_name)
+    move_output(base_diagram_name, adoc_variables, args)
 
-    run_command_as_subprocess(command, base_diagram_name, puml_output_path, svg_output_path, png_output_path, diagram_specs_path, adoc_variables)
+def move_output(base_diagram_name, adoc_variables, args):
+    source_dir = pathlib.Path(os.getcwd()) # diagram_specs_path
+    adoc_parent = pathlib.Path(args.filepath).parent
+    images_relative_to_adoc = pathlib.Path(adoc_variables.get("imagesdir", ""))
+    puml_output_path = (adoc_parent / images_relative_to_adoc / pathlib.Path(adoc_variables.get('puml_location', ''))).resolve()
+    svg_output_path = (adoc_parent / images_relative_to_adoc / pathlib.Path(adoc_variables.get('svg_location', ''))).resolve()
+    png_output_path = (adoc_parent / images_relative_to_adoc / pathlib.Path(adoc_variables.get('generate_into', ''))).resolve() # Assuming generate_into is for PNG
+    print(f"{puml_output_path=} {svg_output_path=} {png_output_path=}")
 
-def run_command_as_subprocess(command, base_diagram_name, puml_output_path, svg_output_path, png_output_path, diagram_specs_path, adoc_variables):
+    # Define source and destination paths
+    puml_source_path = source_dir / pathlib.Path(f"{base_diagram_name}.puml")
+    svg_source_path = source_dir / pathlib.Path(f"{base_diagram_name}.svg")
+    png_source_path = source_dir / pathlib.Path(f"{base_diagram_name}.png")
+    print(f"{source_dir=} {puml_source_path=}")
+
+    print(f"{source_dir=}\n{puml_source_path=} {puml_output_path=}")
+
+    # Create destination directories if they don't exist
+    os.makedirs(puml_output_path, exist_ok=True)
+    os.makedirs(svg_output_path, exist_ok=True)
+    os.makedirs(png_output_path, exist_ok=True)
+
+    # Move files
+    if os.path.exists(puml_source_path):
+        puml_file = puml_output_path / pathlib.Path(base_diagram_name + ".puml")
+        if os.path.exists(puml_file):
+            os.remove(puml_file)
+        shutil.move(puml_source_path, puml_output_path)
+        print(f"Moved {base_diagram_name}.puml to {puml_output_path}")
+
+    if os.path.exists(svg_source_path):
+        svg_file = puml_output_path / pathlib.Path(base_diagram_name + ".svg")
+        if os.path.exists(svg_file):
+            os.remove(puml_output_path / pathlib.Path(base_diagram_name + ".puml"))
+        shutil.move(svg_source_path, svg_output_path)
+        print(f"Moved {base_diagram_name}.svg to {svg_output_path}")
+
+    if os.path.exists(png_source_path):
+        png_file = puml_output_path / pathlib.Path(base_diagram_name + ".png")
+        if os.path.exists(png_file):
+            os.remove(png_file)
+        shutil.move(png_source_path, png_output_path)
+        print(f"Moved {base_diagram_name}.png to {png_output_path}")
+
+def run_command_as_subprocess(command, base_diagram_name):
     print(f"\nRunning command as subprocess:\n{command}")
     try:
         # Using shell=True because the command string contains quoted arguments
@@ -129,51 +174,17 @@ def run_command_as_subprocess(command, base_diagram_name, puml_output_path, svg_
         if result.stderr:
             print("\nSubprocess Output (stderr):")
             print(result.stderr)
-
-        # Define source and destination paths
-        source_dir = os.getcwd() # diagram_specs_path
-        puml_source_path = os.path.join(source_dir, f"{base_diagram_name}.puml")
-        svg_source_path = os.path.join(source_dir, f"{base_diagram_name}.svg")
-        png_source_path = os.path.join(source_dir, f"{base_diagram_name}.png")
-        print(f"{source_dir=} {puml_source_path=}")
-
-        current_working_directory = os.getcwd()
-        print(f"{current_working_directory=} {current_working_directory + os.path.abspath(puml_output_path)}")
-        puml_dest_dir = os.path.join(current_working_directory + os.path.abspath(puml_output_path) , adoc_variables.get('puml_location', ''))
-        svg_dest_dir = os.path.join(current_working_directory + os.path.abspath(adoc_variables.get("imagesdir", "")) , adoc_variables.get('svg_location', ''))
-        png_dest_dir = os.path.join(current_working_directory + os.path.abspath(adoc_variables.get("imagesdir", "")) , adoc_variables.get('generate_into', ''))
-
-        print(f"{source_dir=}\n{puml_source_path=} {puml_output_path=} {puml_dest_dir=}")
-
-        # Create destination directories if they don't exist
-        os.makedirs(puml_dest_dir, exist_ok=True)
-        os.makedirs(svg_dest_dir, exist_ok=True)
-        os.makedirs(png_dest_dir, exist_ok=True)
-
-        # Move files
-        if os.path.exists(puml_source_path):
-            if os.path.exists(puml_dest_dir + base_diagram_name + ".puml"):
-                os.remove(puml_dest_dir + base_diagram_name + ".puml")
-            shutil.move(puml_source_path, puml_dest_dir)
-            print(f"Moved {base_diagram_name}.puml to {puml_dest_dir}")
-        if os.path.exists(svg_source_path):
-            if os.path.exists(svg_dest_dir + base_diagram_name + ".svg"):
-                os.remove(svg_dest_dir + base_diagram_name + ".svg")
-            shutil.move(svg_source_path, svg_dest_dir)
-            print(f"Moved {base_diagram_name}.svg to {svg_dest_dir}")
-        if os.path.exists(png_source_path):
-            if os.path.exists(png_dest_dir + base_diagram_name + ".png"):
-                os.remove(png_dest_dir + base_diagram_name + ".png")
-            shutil.move(png_source_path, png_dest_dir)
-            print(f"Moved {base_diagram_name}.png to {png_dest_dir}")
     except subprocess.CalledProcessError as e:
         print(f"\nSubprocess failed with exit code {e.returncode}")
         print(f"Stdout: {e.stdout}")
         print(f"Stderr: {e.stderr}")
+        raise e
     except FileNotFoundError:
         print("\nError: Command not found. Make sure the executable is in your PATH.")
+        raise FileNotFoundError
     except Exception as e:
         print(f"\nAn unexpected error occurred while running the subprocess: {e}")
+        raise e
 
 if __name__ == "__main__":
     main()
