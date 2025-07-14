@@ -64,12 +64,6 @@ def main():
     try:
         with open(args.filepath, 'r', encoding='utf-8') as f:
             lines = f.readlines()
-            if 0 < args.line_number <= len(lines):
-                line_content = lines[args.line_number - 1].strip()
-                print(f"\nContent of line {args.line_number}:")
-                print(line_content)
-            else:
-                print(f"\nError: Line number {args.line_number} is out of range.")
     except FileNotFoundError:
         print(f"\nError: File not found at {args.filepath}")
     except Exception as e:
@@ -81,6 +75,12 @@ def main():
             print(f"{line.strip()=}")
             generate_diagram_command(adoc_variables, line.strip(), args)
     else:
+        if 0 < args.line_number <= len(lines):
+            line_content = lines[args.line_number - 1].strip()
+            print(f"\nContent of line {args.line_number}:")
+            print(line_content)
+        else:
+            print(f"\nError: Line number {args.line_number} is out of range.")
         if adoc_variables and line_content:
             generate_diagram_command(adoc_variables, line_content, args)
 
