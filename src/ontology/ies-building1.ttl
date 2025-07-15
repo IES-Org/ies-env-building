@@ -210,13 +210,13 @@ building:ClassOfOpenFireplace a rdfs:Class ;
     rdfs:label "Class Of Open Fireplace" ;
     rdfs:comment """A `building:ClassOfTechnicalSystem` that classifies instances of `building:OpenFireplace`. This is a subclass of `building:ClassOfFireplace`.""" ;
     skos:note "This is a short-cut and we eventually need to have ClassOf for all the other layers" ;
-    rdfs:subClassOf building:ClassOfOpenFireplace .
+    rdfs:subClassOf building:ClassOfFireplace .
 
 building:ClassOfEnclosedFireplace a rdfs:Class ;
     rdfs:label "Class Of Enclosed Fireplace" ;
     rdfs:comment """A `building:ClassOfTechnicalSystem` that classifies instances of `building:EnclosedFireplace`. This is a subclass of `building:ClassOfFireplace`.""" ;
     skos:note "Parallel structure to ClassOfOpenFireplace to support ontology consistency." ;
-    rdfs:subClassOf building:ClassOfEnclosedFireplace .
+    rdfs:subClassOf building:ClassOfFireplace .
     
 building:ClassOfFloor a rdfs:Class ;
     rdfs:label "Class Of Floor" ;
@@ -609,7 +609,7 @@ building:FloorState a rdfs:Class ;
 
 building:GlazingType a rdfs:Class ;
     rdfs:label "Window By Glazing Type" ;
-    rdfs:comment "A `building:ClassOfWindow` that classifies of `building:Window` by glazing type.  instances of this class are `rdfs:subClass(es)Of` `buildiing:Window`." ;
+    rdfs:comment "A `building:ClassOfWindow` that classifies of `building:Window` by glazing type.  instances of this class are `rdfs:subClass(es)Of` `building:Window`." ;
     rdfs:subClassOf building:ClassOfWindow .
 
 building:IndividualDocumentState a rdfs:Class ;
@@ -1725,3 +1725,45 @@ building:locationBoundaryPoint a owl:ObjectProperty ;
     rdfs:domain ies:Location ;
     rdfs:range ies:GeoPoint .
 
+#############   TrustMark   #############
+building:TrustMark a rdfs:Class ;
+    rdfs:label "TrustMark" ;
+    rdfs:comment "TrustMark (2005) Limited is the Government Endorsed Quality Mark Scheme." ;
+    rdfs:subClassOf ies:GovernmentOrganisation, ies:Assessment .
+
+building:ConstructionProject a rdfs:Class ;
+    rdfs:label "Construction Project" ;
+    rdfs:comment "An `ies:ClassOfEvent(s)` limited to creation, maintainance, or destruction of a `building:structure`." ;
+    rdfs:subClassOf ies:ClassOfEvent .
+
+building:RenovationProject a rdfs:Class ;
+    rdfs:label "Renovation Project" ;
+    rdfs:comment "A `building:ConstructionProject` limited to existing `building:structure`s." ;
+    rdfs:subClassOf building:ConstructionProject .
+
+building:EnergyEfficiency a rdfs:Class ;
+    rdfs:label "Energy Efficiency" ;
+    rdfs:comment "A specific type of `building:RenovationProject` aiming to improve the energy efficiency of a building." ;
+    rdfs:subClassOf building:RenovationProject .
+
+building:RepairMaintenanceImprovement a rdfs:Class ;
+    rdfs:label "Repair Maintenance and Improvement" ;
+    rdfs:comment "A generic type of `building:RenovationProject` aiming to repair, maintain, or improve a building." ;
+    rdfs:subClassOf building:RenovationProject .
+
+building:EnergyEfficiencyMeasure a rdfs:Class ;
+    rdfs:label "Energy Efficiency Measure" ;
+    rdfs:comment "A class of measures to characterize the energy efficiency of a building." ;
+    rdfs:subClassOf ies:Measure .
+
+building:MaintenanceMeasure a rdfs:Class ;
+    rdfs:label "Maintenance Measure" ;
+    rdfs:comment "A class of measures associated to repair, maintain, or improve a building." ;
+    rdfs:subClassOf ies:Measure .
+
+building:hasMeasureCategory a owl:ObjectProperty ;
+    rdfs:label "has Measure Category" ;
+    rdfs:domain building:RenovationProject ;
+    rdfs:range ies:Measure ;
+    rdfs:comment "A relation connecting a Work Type to a Measure Category." ;
+    rdfs:subPropertyOf ies:assessed .
