@@ -210,13 +210,13 @@ building:ClassOfOpenFireplace a rdfs:Class ;
     rdfs:label "Class Of Open Fireplace" ;
     rdfs:comment """A `building:ClassOfTechnicalSystem` that classifies instances of `building:OpenFireplace`. This is a subclass of `building:ClassOfFireplace`.""" ;
     skos:note "This is a short-cut and we eventually need to have ClassOf for all the other layers" ;
-    rdfs:subClassOf building:ClassOfOpenFireplace .
+    rdfs:subClassOf building:ClassOfFireplace .
 
 building:ClassOfEnclosedFireplace a rdfs:Class ;
     rdfs:label "Class Of Enclosed Fireplace" ;
     rdfs:comment """A `building:ClassOfTechnicalSystem` that classifies instances of `building:EnclosedFireplace`. This is a subclass of `building:ClassOfFireplace`.""" ;
     skos:note "Parallel structure to ClassOfOpenFireplace to support ontology consistency." ;
-    rdfs:subClassOf building:ClassOfEnclosedFireplace .
+    rdfs:subClassOf building:ClassOfFireplace .
     
 building:ClassOfFloor a rdfs:Class ;
     rdfs:label "Class Of Floor" ;
