@@ -73,7 +73,7 @@ def main():
         print("Cycle through all diagrams")
         for line in filter(lambda x: re.match(r'^diagram_spec::', x), lines):
             print(f"{line.strip()=}")
-            generate_diagram_command(adoc_variables, line.strip(), args)
+            generate_and_run_command(adoc_variables, line.strip(), args)
     else:
         if 0 < args.line_number <= len(lines):
             line_content = lines[args.line_number - 1].strip()
@@ -82,21 +82,29 @@ def main():
         else:
             print(f"\nError: Line number {args.line_number} is out of range.")
         if adoc_variables and line_content:
-            generate_diagram_command(adoc_variables, line_content, args)
-
+            new_locations = generate_and_run_command(adoc_variables, line_content, args)
+            image_line = f"image::{new_locations['png_relative']}[{new_locations['diagram_label']}]"
+            print(image_line)
+            lines.insert(args.line_number + 1, image_line + "\n\n")
+            with open(args.filepath, "w") as f:
+                f.writelines(lines)
     
-def get_base_diagram_name_from_specification(diagram_spec_path):
+def get_base_diagram_data_from_specification(diagram_spec_path):
     spec = rdflib.Graph()
     spec.parse(diagram_spec_path, format="turtle")
     SPEC = rdflib.Namespace("http://ies.data.gov.uk/diagram-specification/")
     specification = spec.value(predicate=rdflib.RDF.type, object=SPEC.DiagramSpecification)
     if specification == None:
-        return ""
+        return {}
     else:
         diagram_base = spec.value(subject=specification, predicate=SPEC.outputTo)
-    return diagram_base
+        diagram_label = spec.value(subject=specification, predicate=rdflib.RDFS.label)
+    return {
+        "diagram_base": diagram_base,
+        "diagram_label": diagram_label
+    }
 
-def generate_diagram_command(adoc_variables, line_content, args):
+def generate_and_run_command(adoc_variables, line_content, args):
     # Expected line content format: diagram_spec::{diagram_specs}/filename.ttl
     diagram_specs_path = pathlib.Path(adoc_variables.get('diagram_specs', ''))
     if not diagram_specs_path:
@@ -104,10 +112,6 @@ def generate_diagram_command(adoc_variables, line_content, args):
         return
 
     # Replace the {diagram_specs} placeholder with its actual value
-    # this step could be for later
-    # processed_line_content = line_content.replace("diagram_spec::", "").replace(f"{{diagram_specs}}", str(diagram_specs_path).rstrip('/'))
-    # print(f"{processed_line_content=}")
-    # full_diagram_spec_path = pathlib.Path(processed_line_content)
     diagram_spec = line_content.replace("diagram_spec::{diagram_specs}/", "")
     print(diagram_specs_path, diagram_spec)
     full_diagram_spec_path = diagram_specs_path / diagram_spec
@@ -122,10 +126,12 @@ def generate_diagram_command(adoc_variables, line_content, args):
     print(f"\nGenerated Diagram Command:\n{command}")
         
     # Get the output paths from adoc_variables
-    base_diagram_name = get_base_diagram_name_from_specification(full_diagram_spec_path)
-    run_command_as_subprocess(command, base_diagram_name)
+    base_diagram_data = get_base_diagram_data_from_specification(full_diagram_spec_path)
+    base_diagram_name = base_diagram_data.get("diagram_base", "")
+    run_command_as_subprocess(command)
     new_locations = move_output(base_diagram_name, adoc_variables, args)
     print(new_locations)
+    return {**new_locations, **base_diagram_data}
 
 def move_output(base_diagram_name, adoc_variables, args):
     source_dir = pathlib.Path(os.getcwd()) # diagram_specs_path
@@ -173,10 +179,11 @@ def move_output(base_diagram_name, adoc_variables, args):
     return {
         "puml": puml_file,
         "svg": svg_file,
-        "png": png_file
+        "png": png_file,
+        "png_relative": pathlib.Path(adoc_variables.get('generate_into', '')) / pathlib.Path(base_diagram_name + ".png")
     }
 
-def run_command_as_subprocess(command, base_diagram_name):
+def run_command_as_subprocess(command):
     print(f"\nRunning command as subprocess:\n{command}")
     try:
         # Using shell=True because the command string contains quoted arguments
