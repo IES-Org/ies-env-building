@@ -84,9 +84,13 @@ WHERE {
     ?property rdfs:domain ?expectedDomain ;
               rdfs:range ?expectedRange .
     ?subject ?property ?object .
-    FILTER NOT EXISTS { ?subject a ?expectedDomain }
+    {
+        FILTER NOT EXISTS { ?subject a ?expectedDomain }
+    }
     UNION
-    FILTER NOT EXISTS { ?object a ?expectedRange }
+    {
+        FILTER NOT EXISTS { ?object a ?expectedRange }
+    }
 }
 
 # Query 10: Validate enumerated values
