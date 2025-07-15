@@ -1767,3 +1767,13 @@ building:hasMeasureCategory a owl:ObjectProperty ;
     rdfs:range ies:Measure ;
     rdfs:comment "A relation connecting a Work Type to a Measure Category." ;
     rdfs:subPropertyOf ies:assessed .
+
+building:AnnualCO2Savings a rdfs:Class ;
+    rdfs:label "Annual CO2 Savings" ;
+    rdfs:comment "A class of `building:EnergyEfficiencyMeasure` that is the annual savings in CO2 emissions, assessed with an energy efficiency measure." ;
+    rdfs:subClassOf building:EnergyEfficiencyMeasure .
+
+building:AnnualFuelCostSavings a rdfs:Class ;
+    rdfs:label "Annual Fuel Cost Savings" ;
+    rdfs:comment "A class of `building:EnergyEfficiencyMeasure` that is the annual savings in fuel cost." ;
+    rdfs:subClassOf building:EnergyEfficiencyMeasure .
