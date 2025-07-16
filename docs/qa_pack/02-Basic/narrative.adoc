@@ -5,6 +5,7 @@
 :puml_location: generated/puml/
 :built_directory: dist/adoc/chapter2/
 :built_filename: Chapter_2
+:source-highlighter: rouge
 
 = 02 - Energy Performance Certificates Basics
 
@@ -68,7 +69,7 @@ The certificate `ies:Created` `ies:isPartOf` the `building:EPCAssessment`.
 
 Notice that the certificate is `ies:inLocation` `ex:EnglandAndWales`.  This recognizes that the register holding the electronic record of this certificate is for England and Wales; Scotland and Northern Ireland have their own separate registers.  The nuances of electronic documents are beyond the scope of this extension.
 
-The final piece of information before we delve into the details of the make up of 53 Woodbine that resulted in the assessment as category C, is the validity date of the awarded certificate.  This extension models EPC valid dates as an `ies:BoundingState` via `building:isValidPeriodOf`.  As noted in the diagram, this approach differs from that implied by IES of `ies:validFromDate` and `ies:validToDate` which are relationships between various `ies:Entity` like `ies:IdentityDocument` and `ies:TravelTicket`. This approach explicitly recognizes the `ies:State` of being "valid". footnote:[An issue has been raised to revisit this with the IES technical committee.]  The diagram below shows the detail of this and the sample data for 53 Woodbine Close.
+The final piece of information before we delve into the details of the make up of 53 Woodbine that resulted in the assessment as category C, is the validity date of the awarded certificate.  This extension models EPC valid dates as an `ies:BoundingState` via `building:isValidPeriodOf`.  As noted in the diagram, this approach differs from that implied by IES of `ies:validFromDate` and `ies:validToDate` which are relationships between various `ies:Entity` like `ies:IdentityDocument` and `ies:TravelTicket`. This approach explicitly recognizes the `ies:State` of being "valid"footnote:[An issue has been raised to revisit this with the IES technical committee.].  The diagram below shows the detail of this and the sample data for 53 Woodbine Close.
 
 diagram_spec::{diagram_specs}/epc_result_example_2.ttl
 
@@ -94,7 +95,7 @@ As in CQ2-3, but for a group of postal codes
 
 As a retrofit agent, I want to know all the residential properties with a particular energy performance score above or below a certain level based on a particular EPC letter (A-G)
 
-We start with a query that yields all EPC Letter values.  The query below retrieves all building:EPCAssessment events for anything that is ultimately a `building:StructureUnit`; then then it finds the creation of the epc of each; finally we retrieve the letters representing the class of EPC awarded.
+We start with a query that yields all EPC Letter values.  The query below retrieves all `building:EPCAssessment` events for anything that is ultimately a `building:StructureUnit`; then then it finds the creation of the epc of each; finally we retrieve the letters representing the class of EPC awarded.
 
 include::../examples/all_epcs_of_structure_units.adoc[]
 

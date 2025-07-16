@@ -5,14 +5,16 @@
 :puml_location: generated/puml/
 :built_directory: dist/adoc/chapter4/
 :built_filename: Chapter_4
+:source-highlighter: rouge
 
 = 04 - Integrating geosparql and ies-geo
 
 == Background
 
-CQ5 requires that we are able to return data based on an area defined by a latitude/longitude boundary.  While constructs for "being in a region" are being defined in `ies-geo`, most geographic aware triple-stores footnote:[At the time of writing, the following triple-stores support geosparql natively or via an extension: GraphDB, Stardog, Apache Jena+Fuseki, RDF4j, Strbon, and Vituoso] require queries that respond to either geo-json or wkt (well-known text format).  Some provision for these are in IES4.3 via the subClassOf `ies:GeoRepresentation` or `ies:GEOJson`.
+CQ5 requires that we are able to return data based on an area defined by a latitude/longitude boundary.
+While constructs for "being in a region" are being defined in `ies-geo`, most geographic aware triple-storesfootnote:[At the time of writing, the following triple-stores support geosparql natively or via an extension: GraphDB, Stardog, Apache Jena+Fuseki, RDF4j, Strbon, and Vituoso.] require queries that respond to either geo-json or wkt (well-known text format).  Some provision for these are in IES4.3 via the subClassOf `ies:GeoRepresentation` or `ies:GEOJson`.
 
-In this section we demonstrate how we use the current IES4.3 constructs can be used to achieve the requirements of CQ5; with the addition of `building:locationBoundaryPoint` and the appropriate wkt strings.
+In this section we demonstrate how the current IES4.3 constructs can be used to achieve the requirements of CQ5; with the addition of `building:locationBoundaryPoint` and the appropriate wkt strings.
 
 == Adding Latitude/Longitude to our sample data.
 
