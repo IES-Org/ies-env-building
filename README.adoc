@@ -8,6 +8,27 @@ This ontology provides a detailed model for the built environment, with a strong
 
 The ontology defines a comprehensive hierarchy of concepts, including physical components like `Structure`, `StructureUnit`, and `BuiltEntity` (which covers elements like `Wall`, `Floor`, and `Roof`). Alongside these structural elements, it models the technical systems within a building, such as `HeatingSystem` and their associated `Fuel` and `EnergySource` types. By linking these physical and functional aspects together, the ontology provides a framework for formally describing a building's energy performance in a way that is consistent with the established UK EPC system.
 
+== Interpretation Notes and Diagrams
+
+All the diagrams in this document follow the basic nomenclature that is standard in the IES community by way of colours and use of stereotypes.  When it comes to sample data we reject meaningful human readable URIs in favour of using and displaying the corresponding `rdfs:label` instead.
+
+== Tests
+
+Besides peer-review, the ontology and sample dThere are three main categories of tests:
+
+1. Ontology technical key performance indicators (KPIs)
+
+    These tests ensure that the ontology adheres to technical standards and best practices, such as consistency, completeness, and adherence to naming conventions.
+
+2. Sample data validation tests
+    
+    These tests validate the sample data against the ontology to ensure that the data is correctly structured and adheres to the ontology's definitions. They check for correct usage of classes, properties, and relationships.
+
+3. Competency tests
+    
+    These tests are designed to ensure that the ontology can answer specific competency questions. They validate that the ontology can provide meaningful and accurate responses to queries about the built environment, such as energy performance assessments, structural characteristics, and spatial relationships.
+
+
 == Getting Started
 
 This ontology is a domain ontology of the IES.  IES has an upper ontology called the IES Core Ontology, which provides foundational concepts and relationships that are extended by this built environment ontology. The IES Core Ontology is publicly on version 4.3, with a new release v5.0 in release planning. This ontology is designed for the new v5.0 release, and it not fully compatible with the IES Core Ontology v4.3. footnote:[The majority of this ontology will work, but certain additions to IES 4.3 are needed, which have been added in IES 5.0]
