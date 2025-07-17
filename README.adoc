@@ -56,6 +56,8 @@ This part of the ontology allows you to represent and work with Energy Performan
 
 From a practical standpoint, this enables you to perform powerful and specific queries against your data. For example, you can easily find all residential properties that have an EPC rating above or below a certain grade, such as finding all homes rated 'C' or higher. Furthermore, you can narrow these searches to specific geographic areas by filtering by a single postal code or even a list of postal codes. This capability is ideal for tasks like identifying buildings for energy efficiency improvements or analyzing the housing stock in a particular region.
 
+link:dist/adoc/chapter2/Chapter_2.adoc[github] link:dist/pdf/chapter2.pdf[pdf]
+
 ==== 03 - Energy Performance Certificate
 
 This section of the ontology allows you to capture the rich details that underpin a building's Energy Performance Certificate (EPC), moving beyond the summary A-G rating to model the specific factors that determine a property's energy efficiency. It provides a structured way to represent the official SAP (Standard Assessment Procedure) and Environmental Impact ratings. Furthermore, it enables you to record key descriptive classifiers about a property, such as its primary function (e.g., residential or commercial), its type (e.g., house, flat, bungalow), its architectural form (e.g., detached, mid-terrace), and its primary ventilation system.
@@ -68,11 +70,15 @@ By capturing this level of detail, the ontology empowers you to perform highly s
 
 Finally, this detailed modeling allows you to retrieve a complete energy performance profile for any single property. By querying a property's Unique Property Reference Number (UPRN), you can pull together all the individual assessments—from wall construction to heating fuel—that constitute its overall EPC evaluation, providing a holistic and machine-readable view of its energy characteristics.
 
-[==== 04 - Geolocation and Spatial Queries
+link:dist/adoc/chapter3/Chapter_3.adoc[github] link:dist/pdf/chapter3.pdf[pdf]
+
+==== 04 - Geolocation and Spatial Queries
 
 This section of the ontology explains how to perform powerful location-based queries using geographic coordinates. It provides a clear method for associating a precise latitude and longitude with each building or structure unit in your dataset. This is achieved by linking each property to a location that is formally represented using the standard Well-Known Text (WKT) format, such as `POINT (-1.29 50.69)`.
 
 The key capability this enables is the ability to search for properties within a custom-defined geographic area. You can define an arbitrary polygon on a map—representing, for example, a specific neighborhood, a development zone, or a designated flood risk area—by specifying its boundary points. The ontology then allows you to execute `geosparql` queries to retrieve all structures that fall within that specific polygon. This feature is crucial for any application that requires spatial analysis, enabling you to seamlessly integrate your building data with geographic information systems and perform location-aware data discovery.
+
+link:dist/adoc/chapter4/Chapter_4.adoc[github] link:dist/pdf/chapter4.pdf[pdf]
 
 == Repository Structure
 
