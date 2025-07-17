@@ -10,7 +10,7 @@ The ontology defines a comprehensive hierarchy of concepts, including physical c
 
 == Getting Started
 
-This ontology is a domain ontology of the IES.  IES has an upper ontology called the IES Core Ontology, which provides foundational concepts and relationships that are extended by this built environment ontology. The IES Core Ontology is publicly on version 4.3, with a new release v5.0 in release planning. This ontology is designed for the new v5.0 release, and it is expected to be compatible with the IES Core Ontology v4.3.
+This ontology is a domain ontology of the IES.  IES has an upper ontology called the IES Core Ontology, which provides foundational concepts and relationships that are extended by this built environment ontology. The IES Core Ontology is publicly on version 4.3, with a new release v5.0 in release planning. This ontology is designed for the new v5.0 release, and it not fully compatible with the IES Core Ontology v4.3. footnote:[The majority of this ontology will work, but certain additions to IES 4.3 are needed, which have been added in IES 5.0]
 
 Users planning to work with this ontology should familiarize themselves with the IES Core Ontology, as it provides essential concepts and relationships that are extended in this built environment ontology.
 
@@ -25,6 +25,8 @@ The following sections of documentation should act as the starting point for use
 This section of the ontology provides the foundational tools to precisely identify and describe any building or part of a building. It introduces core concepts like `Structure`, which is a general-purpose class for any human-made construction, and more specific subclasses like `Building` for structures intended for occupation. This allows you to model a wide variety of built forms, from single-family homes to large, multi-unit apartment complexes. A key feature is the ability to distinguish between an entire building and the individual units within it, such as a specific flat, using the `StructureUnit` class.
 
 For locating these structures, the ontology integrates with established UK systems. It includes a dedicated class for the Unique Property Reference Number (`UPRN`), allowing you to link a physical structure to its official government identifier. You can also use postal codes and the first line of an address for identification. This robust identification system is crucial for accurately querying and analyzing your data. For example, you can use it to find all structures within a specific postal code, retrieve a list of all buildings in a collection of postal codes, or pinpoint the exact structure associated with a given UPRN. This forms the basis for all other, more detailed descriptions of a building's characteristics and performance.
+
+link:dist/adoc/chapter1/Chapter_1.adoc[github] link:dist/pdf/chapter1.pdf[pdf]
 
 ==== 02 - Energy Performance Assessment
 
@@ -44,7 +46,7 @@ By capturing this level of detail, the ontology empowers you to perform highly s
 
 Finally, this detailed modeling allows you to retrieve a complete energy performance profile for any single property. By querying a property's Unique Property Reference Number (UPRN), you can pull together all the individual assessments—from wall construction to heating fuel—that constitute its overall EPC evaluation, providing a holistic and machine-readable view of its energy characteristics.
 
-==== 04 - Geolocation and Spatial Queries
+[==== 04 - Geolocation and Spatial Queries
 
 This section of the ontology explains how to perform powerful location-based queries using geographic coordinates. It provides a clear method for associating a precise latitude and longitude with each building or structure unit in your dataset. This is achieved by linking each property to a location that is formally represented using the standard Well-Known Text (WKT) format, such as `POINT (-1.29 50.69)`.
 
