@@ -1,10 +1,3 @@
-:imagesdir: .
-:diagram_specs: docs/diagrams/diagram_specifications/
-:generate_into: generated/png/
-:svg_location: generated/svg/
-:puml_location: generated/puml/
-:built_directory: dist/adoc/chapter1/
-:built_filename: Chapter_1
 
 = `ies-building` A Domain Ontology of `ies`
 
@@ -24,7 +17,7 @@ All the diagrams in this document follow the basic nomenclature that is standard
 
 ---
 
-//include::../README_copy_from_tests.adoc[leveloffset=+1]
+//include::README_copy_from_tests.adoc[leveloffset=+1]
 
 include::README.adoc[leveloffset=+1]
 
@@ -38,9 +31,9 @@ We received two files as sample data for the "retrofit" use case.  The first rel
 
 Each of these has been passed through a profiling tool and the results are linked below:
 
-[Address Base](../../src/data/address_base_prototype.html) 
+link://../../src/data/address_base_prototype.html[Address Base]
 
-[EPC Profile](../../src/data/address_profiling_prototype.html)
+link://../../src/data/address_profiling_prototype.html[EPC Profile]
 
 Where there are relatively few categorical options, we include all of the options indicated by the sample data.
 
@@ -127,7 +120,7 @@ image::RealEstateAsIs.png[As-is ies:RealEstate]
 
 We identified two issues with this.  Not all buildings meet the requirement to be both permanently located and available for sale as suggested by the definition of `ies:RealEstate` *"A Location (and an Asset) that has been defined or constructed for the purpose of ownership"*.  Also, some of our sample data clearly related to parts of a building (like a flat or maisonette within a larger building).
 
-Our solution to this is to recommend a new `rdfs:subClassOf ies:Entity`, `building:Structure`.  `building:Structure` is defined more generally as *"An `ies:Entity` that is human-made, has a defined shape and stability and is meant to protect a region of space from atmospheric agents; a structure can exist in different states over time.  The `building:Space` that is enclosed by a structure is often divided into smaller `building:Space`s by various arrangement of `building:BuiltElement`s."*.  This more general entity allows us to accommodate many different configurations and purposes, including mobile homes, sites offices etc.  These two constructs are shown in the diagram below:
+Our solution to this is to recommend a new `rdfs:subClassOf ies:Entity`, `building:Structure`.  `building:Structure` is defined more generally as *"An `ies:Entity` that is human-made, has a defined shape and stability and is meant to protect a region of space from atmospheric agents; a structure can exist in different states over time.  The `building:Space` that is enclosed by a structure is often divided into smaller ``building:Space``s by various arrangement of ``building:BuiltElement``s."*.  This more general entity allows us to accommodate many different configurations and purposes, including mobile homes, sites offices etc.  These two constructs are shown in the diagram below:
 
 diagram_spec::{diagram_specs}/structure_and_space.ttl
 
@@ -135,7 +128,7 @@ image::StructureAndSpace.png[Structure, Space, and BuiltEntity]
 
 === A brief diversion into UPRN
 
-The UK's Unique Property Reference Number (UPRN) system is an integral part of the nation's address management infrastructure. Each UPRN is a unique identifier assigned to every spatial address in the United Kingdom. This system, managed by [GeoPlace](https://www.geoplace.co.uk/), ensures that every property, from residential homes to commercial buildings, can be precisely identified and referenced. UPRNs are widely used by government bodies, emergency services, and businesses for various applications including planning, development, and service delivery. By providing a consistent and unambiguous way to identify properties, the UPRN system plays a crucial role in improving the efficiency and accuracy of location-based services across the UK.
+The UK's Unique Property Reference Number (UPRN) system is an integral part of the nation's address management infrastructure. Each UPRN is a unique identifier assigned to every spatial address in the United Kingdom. This system, managed by https://www.geoplace.co.uk/[GeoPlace], ensures that every property, from residential homes to commercial buildings, can be precisely identified and referenced. UPRNs are widely used by government bodies, emergency services, and businesses for various applications including planning, development, and service delivery. By providing a consistent and unambiguous way to identify properties, the UPRN system plays a crucial role in improving the efficiency and accuracy of location-based services across the UK.
 
 UPRNs are also assigned to non-buildings like post-boxes, bus stops, and even defibrillators.  We thus, propose `building:UPRN` as an `ies:GeoIdentity` used to identify some `building:AddressableLocation` which we propose adding as `rdfs:subClassOf ies:Location`. The relationship to `ies` is shown below.
 
@@ -170,7 +163,7 @@ image::buildings_context.png[Context of buildings]
 
 We subClass `building:Structure` with the `building:Building` class; which is defined as *"A `building:Structure` that is created to serve specific functions, typically for human occupation or use, such as residential, commercial, industrial, or public purposes. Like other structures, a building can exist in various states over time and is characterized by aspects like architectural design, construction methods, and materials used."*
 
-In the case of the `building:Building` being spread across multiple horizontal layers, we additionally need `building:Storey`; *"An `ies:Entity` that is a (primarily) horizontal aggregation of `building:Space`s, vertically delimited by structural boundaries such as floors and ceilings."*
+In the case of the `building:Building` being spread across multiple horizontal layers, we additionally need `building:Storey`; *"An `ies:Entity` that is a (primarily) horizontal aggregation of ``building:Space``s, vertically delimited by structural boundaries such as floors and ceilings."*
 
 The diagram below shows the basic building blocks.
 
@@ -202,7 +195,7 @@ ex:PROTO_da6be1e8 a building:StructureUnit ;
 
 Notice the difference between `ies:inLocation` and `ies:isIdentifiedBy`.  In this case the `building:StructureUnit` has three identifiers.  The URPN identifies both this `building:StructureUnit` as well as the associated `building:AddressableLocation`.  Similarly, for the `ies:PostalCode` which (partially) identifies this `building:StructureUnit` as well as the general area `ies:Location`, which will have many other `building:Structure` in it.
 
-The data asserts that there is a state of the `building:Building` that was a `building:ConstructedState` between the illustrative dates of 1 January 2003 and 31 December 2006 in the `ies:Location` - in fact we only know somewhere within the area defined by the postal code at this stage.  In addition, we have a similar `building:StructureUnit` which is what we would recognize as  53 Woodbine Close.  Other features of this domain will address the energy efficiency assessments of this `building:StructureUnit.`
+The data asserts that there is a state of the `building:Building` that was a `building:ConstructedState` between the illustrative dates of 1 January 2003 and 31 December 2006 in the `ies:Location` - in fact we only know somewhere within the area defined by the postal code at this stage.  In addition, we have a similar `building:StructureUnit` which is what we would recognize as  53 Woodbine Close.  Other features of this domain will address the energy efficiency assessments of this `building:StructureUnit`.
 
 We now turn our attention to flats, apartments and other designated spaces within a `building:Building`. 
 
@@ -210,7 +203,7 @@ The image below is another row of the sample data, namely 49 Napoleons Landing.
 
 image::google_earth_PO36_8JS.png[Aerial view of Napoleons Landing]
 
-49 is on the third floor of the 9 storey building second from the left in the image.  To record this information we need some additional classes: `building:Storey` - the mainly horizontal group of `building:StructureUnit`s or `building:Space`s; and the count of `building:Storey`s that are part of the building; which is achieved by grouping them into a finite set of `building:Storey`s.
+49 is on the third floor of the 9 storey building second from the left in the image.  To record this information we need some additional classes: `building:Storey` - the mainly horizontal group of ``building:StructureUnit``s or ``building:Space``s; and the count of ``building:Storey``s that are part of the building; which is achieved by grouping them into a finite set of ``building:Storey``s.
 
 The classes for this shown in the diagram below:
 
@@ -224,9 +217,12 @@ diagram_spec::{diagram_specs}/multi_storey_example.ttl
 
 image::MultiStoreyBuildingExample.png[Multi-storey Building Example]
 
-Inspecting the above diagram together with the Google Earth view showing the area covered by the postal code below, we get the following English like description read from 49 Napoleons Landing.
+Inspecting the above diagram together with the Google Earth view showing the area covered by the postal code below, we get the following English-like description read from 49 Napoleons Landing.
 
-49 Napoleons Landing is a `building:StructureUnit` which is part of the 3rd `building:LevelInStructure`, which is a `building:Storey` that part of the 9 `building:AllStoreysOfInStructure` which are part of Napoleons Landing which is a `building:Building` located in the area of land identified by the `ies:PostalCode` PO36 8JS.  We have used the very stilted language above to show the utility of the ontology snippet covered here.
+[example]
+49 Napoleons Landing is a `building:StructureUnit` which is part of the 3rd `building:LevelInStructure`, which is a `building:Storey` that part of the 9 `building:AllStoreysOfInStructure` which are part of Napoleons Landing which is a `building:Building` located in the area of land identified by the `ies:PostalCode` PO36 8JS.
+
+We have used the very stilted language above to show the utility of the ontology snippet covered here.
 
 image::google_searth_PO36_8JS_area.png[Area covered by postal code PO36 8JS]
 
@@ -234,11 +230,11 @@ image::google_searth_PO36_8JS_area.png[Area covered by postal code PO36 8JS]
 
 As seen in the requirements above, competency questions CQ3, CQ4 and CQ9 depend on being able to identify a `building:Structure`.  We derive three feature related competency questions:
 
-**Feature:Identity-CQ1:** Identify all `building:Structure` within a certain `ies:PostalCode`.
+**Feature:Identity-CQ1:** Identify all `building:Structure` within a certain `ies:PostalCode`,
 
-**Feature:Identity-CQ2:** Identify all `building:Structure` within a group of `ies:PostalCode`.
+**Feature:Identity-CQ2:** Identify all `building:Structure` within a group of `ies:PostalCode`,
 
-**Feature:Identity-CQ3:** Identify all `building:Structure` that can be addressed via a `building:UPRN`
+**Feature:Identity-CQ3:** Identify all `building:Structure` that can be addressed via a `building:UPRN`.
 
 **Feature:Identity-CQ1:**
 
