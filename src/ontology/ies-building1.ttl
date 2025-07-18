@@ -94,7 +94,7 @@ building:BuiltEntityState a rdfs:Class ;
 
 building:BuiltForm a rdfs:Class ;
     rdfs:label "Built Form" ;
-    rdfs:comment "A `building:ClassOfStructureUnit` that is a classifier of `building:StructureUnit` that defines the built form of a Structure.  Instances of this class are `rdfs:subClass(es)Of` `building:StructureUnit`." ;
+    rdfs:comment "A `building:ClassOfStructureUnit` that is a classifier of `building:StructureUnit` that defines the built form of a Structure.  Instances of this class are `rdfs:subClass(es)Of` `building:StructureUnitState`." ;
     skos:example "Detached", "Semi-Detached", "End of Terrace" ;
     rdfs:subClassOf building:ClassOfStructureUnitState .
 
@@ -608,7 +608,7 @@ building:FloorState a rdfs:Class ;
 
 building:GlazingType a rdfs:Class ;
     rdfs:label "Window By Glazing Type" ;
-    rdfs:comment "A `building:ClassOfWindow` that classifies of `building:Window` by glazing type.  instances of this class are `rdfs:subClass(es)Of` `buildiing:Window`." ;
+    rdfs:comment "A `building:ClassOfWindow` that classifies of `building:Window` by glazing type.  instances of this class are `rdfs:subClass(es)Of` `building:Window`." ;
     rdfs:subClassOf building:ClassOfWindow .
 
 building:IndividualDocumentState a rdfs:Class ;
