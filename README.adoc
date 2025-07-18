@@ -80,6 +80,87 @@ The key capability this enables is the ability to search for properties within a
 
 link:dist/adoc/chapter4/Chapter_4.adoc[github] link:dist/pdf/chapter4.pdf[pdf]
 
+== Main Components
+
+=== The `ies-building` Ontology
+
+The `ies-building` ontology is the core component of this project, providing a structured framework for representing the built environment, particularly focusing on energy performance and assessment. It extends the IES Core Ontology to include detailed classes and properties specific to buildings, their components, and their energy-related characteristics.
+
+link:src/ontology/ies-building.ttl[ttl]
+
+=== Sample Data
+
+Sample data is provided to demonstrate the ontology's capabilities and to facilitate testing and validation. The data used in the documentation and tests is derived from the UK National Address database and the England Energy Performance Certificate database and refers to two residential dwellings in the Isle of Wight, UK. It includes various properties, their energy performance assessments, and associated metadata.
+
+link:src/data/data.ttl[ttl]
+
+=== Competency Questions
+
+Competency questions are designed to validate the ontology's ability to answer specific queries related to the built environment. These questions cover a range of scenarios, such as retrieving energy performance ratings for properties, identifying structures within specific geographic areas, and analyzing energy efficiency data based on various criteria.
+
+==== CQ1
+
+As a retrofit agent, I want to know all the residential properties with a particular energy performance score above or below a certain level.
+
+==== CQ2
+
+Same as CQ1, but based on a particular EPC letter (A-G)
+
+==== CQ3
+
+As CQ1 and CQ2, but restricted to a single UK postal code
+
+==== CQ4
+
+As in CQ1-3, but for a group of postal codes
+
+==== CQ5
+
+As in CQ1-3, but for an area defined by a latitude/longitude boundary 
+
+==== CQ6
+
+As in CQ1-3, but for an area defined by an UK Ordnance Survey boundary
+
+==== CQ7
+
+As in any of CQ1-6, with the specific details of:
+
+- Window Insulation
+- Wall Insulation
+- Floor Insulation
+- Ceiling Insulation
+
+==== CQ8
+
+As in any of CQ1-6, with specific details of the heating systems installed with particular emphasis on the fuel types used
+
+==== CQ9
+
+**Context** Provide the details of the energy performance review for a single property identified by the UPRN for that property
+
+=== Tests
+
+The ontology and sample data are subject to a comprehensive suite of tests to ensure correctness, consistency, and adherence to the defined competency questions. These tests include:
+
+==== Ontology technical key performance indicators (KPIs)
+
+These tests ensure that the ontology adheres to technical standards and best practices, such as consistency, completeness, and adherence to naming conventions. These test are developed in SHACL.
+
+link:tests/KPIs[directory]
+
+==== Sample data validation tests
+
+These tests validate the sample data against the ontology to ensure that the data is correctly structured and adheres to the ontology's definitions. They check for correct usage of classes, properties, and relationships. 
+
+==== Competency tests
+
+These tests are designed to ensure that the ontology can answer specific competency questions. They validate that the ontology can provide meaningful and accurate responses to queries about the built environment, such as energy performance assessments, structural characteristics, and spatial relationships.
+
+During the iterative development of the ontology, these tests are run to ensure that the ontology remains functional and meets the requirements set out in the competency questions. The tests are developed based on the "Given-When-Then" structure — a common approach known as Behavior-Driven Development (BDD).  They are written in the `mustrd` footnote[MUSTRD is an open source SPARQL testing framework found link:https://github.com/Semantic-partners/mustrd/tree/master[here]] ttl format.
+
+link:tests/unit/mustrd_tests[directory]
+
 == Repository Structure
 
 The repository follows the IES standardized structure footnote:[For detailed setup of IES Template follow link:./SETUP.adoc[this link]] for ontology development:
