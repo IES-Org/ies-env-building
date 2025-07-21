@@ -20,9 +20,30 @@ The Scottish EPC data includes several attributes that have assumed values. If t
 
 The existing `ies-building` ontology includes a range of heating systems and fuel types. The Scottish EPC data introduces additional categories that need to be incorporated.
 
+=== Renewable Energy Sources
+
+While `ies-building` includes a range of renewable energy sources, the Scottish EPC data introduces additional categories that need to be incorporated. The following renewable energy sources are contained in the Scottish EPC data and should be added to the `ies-building` ontology where appropriate:
+
+- Air source heat pump
+- Biomass community heating
+- Biomass main heating
+- Biomass secondary heating
+- Community combined heat
+- Community heat pump
+- Exhaust air heat pump
+- Ground source heat pump
+- Solar photovoltaics
+- Solar water heating
+- Water source heat pump
+- Wind turbine
+
 === Heat Storage System
 
 The Scottish EPC data includes specific heat storage systems that are not currently represented in the `ies-building` ontology. These systems should be added to the `building:HeatingSystem`.
+
+=== Heating System Controls
+
+`ies-building` lists `building:HeatingSystemControl`s with numeric values that seem to be identifiers for the control system types. The Scottish EPC data includes specific description of each which is useful additional content to be included.
 
 === Mineral Fuels
 
