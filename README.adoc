@@ -1,21 +1,185 @@
-= `ies-building` A Domain Ontology Extending `ies-common`
+= IES Built Environment Ontology
 
-== Background 
+image::assets/images/ies-logo.png[IES Logo]
 
-IES is a UK government backed suite of ontologies based on a 4-dimensional philosophy.  This extension cover the residential built environment, with a particular focus on describing the factors contributing to the energy performance of the residences.
+== Overview
 
-== Tooling
+This ontology provides a detailed model for the built environment, with a strong focus on energy performance and assessment. It is heavily inspired by the United Kingdom's Energy Performance Certificate (EPC) process, which is evident through the inclusion of specific classes such as `EPCAssessment`, `EnergyPerformanceCertificate`, and various ratings like `SAPRating`. The model aims to formally represent the characteristics of a building and its energy-related systems to enable detailed analysis and comparison of energy efficiency.
 
-You should ideally set up the supporting command line tools.
+The ontology defines a comprehensive hierarchy of concepts, including physical components like `Structure`, `StructureUnit`, and `BuiltEntity` (which covers elements like `Wall`, `Floor`, and `Roof`). Alongside these structural elements, it models the technical systems within a building, such as `HeatingSystem` and their associated `Fuel` and `EnergySource` types. By linking these physical and functional aspects together, the ontology provides a framework for formally describing a building's energy performance in a way that is consistent with the established UK EPC system.
 
-=== Python Virtual Environment
+== Interpretation Notes and Diagrams
 
-```cmd
-pip install rdflib
-pip install pyshacl
-pip install /Your/Path/To/ontology-composer/dist/ontology_composer-0.1-py3-none-any.whl
-```
+All the diagrams in this document follow the basic nomenclature that is standard in the IES community by way of colours and use of stereotypes.  When it comes to sample data we reject meaningful human readable URIs in favour of using and displaying the corresponding `rdfs:label` instead.
 
-=== Pandoc
+== Tests
 
-If using `markdown` and `pandoc`, inclusions should be in the same directory as the markdown file or folders below that.  Also, it is best to run the command line from the directory with the `.md` file.
+Besides peer-review, the ontology and sample data are subject to a number of routine tests.  There are three main categories of tests:
+
+. Ontology technical key performance indicators (KPIs)
++
+
+These tests ensure that the ontology adheres to technical standards and best practices, such as consistency, completeness, and adherence to naming conventions.
+
+. Sample data validation tests
++
+These tests validate the sample data against the ontology to ensure that the data is correctly structured and adheres to the ontology's definitions. They check for correct usage of classes, properties, and relationships.
+
+. Competency tests
++    
+These tests are designed to ensure that the ontology can answer specific competency questions. They validate that the ontology can provide meaningful and accurate responses to queries about the built environment, such as energy performance assessments, structural characteristics, and spatial relationships.
+
+
+== Getting Started
+
+This ontology is a domain ontology of the IES.  IES has an upper ontology called the IES Core Ontology, which provides foundational concepts and relationships that are extended by this built environment ontology. The IES Core Ontology is publicly on version 4.3, with a new release v5.0 in release planning. This ontology is designed for the new v5.0 release, and it not fully compatible with the IES Core Ontology v4.3. footnote:[The majority of this ontology will work, but certain additions to IES 4.3 are needed, which have been added in IES 5.0]
+
+Users planning to work with this ontology should familiarize themselves with the IES Core Ontology, as it provides essential concepts and relationships that are extended in this built environment ontology.
+
+The following sections of documentation should act as the starting point for users:
+
+== Documentation
+
+=== General Background and examples
+
+==== 01 - Identifying a Structure
+
+This section of the ontology provides the foundational tools to precisely identify and describe any building or part of a building. It introduces core concepts like `Structure`, which is a general-purpose class for any human-made construction, and more specific subclasses like `Building` for structures intended for occupation. This allows you to model a wide variety of built forms, from single-family homes to large, multi-unit apartment complexes. A key feature is the ability to distinguish between an entire building and the individual units within it, such as a specific flat, using the `StructureUnit` class.
+
+For locating these structures, the ontology integrates with established UK systems. It includes a dedicated class for the Unique Property Reference Number (`UPRN`), allowing you to link a physical structure to its official government identifier. You can also use postal codes and the first line of an address for identification. This robust identification system is crucial for accurately querying and analyzing your data. For example, you can use it to find all structures within a specific postal code, retrieve a list of all buildings in a collection of postal codes, or pinpoint the exact structure associated with a given UPRN. This forms the basis for all other, more detailed descriptions of a building's characteristics and performance.
+
+link:dist/adoc/chapter1/Chapter_1.adoc[github] link:dist/pdf/chapter1.pdf[pdf]
+
+==== 02 - Energy Performance Assessment
+
+This part of the ontology allows you to represent and work with Energy Performance Certificate (EPC) data for buildings. It provides a clear structure for linking a specific property, such as an apartment or house, to its official energy assessment. You can capture key details like the accredited organization that performed the assessment, the date it happened, and the resulting EPC rating (from A to G). The model distinguishes between the assessment event itself and the official certificate that is issued, allowing you to track assessments that may not have resulted in a formal certificate.
+
+From a practical standpoint, this enables you to perform powerful and specific queries against your data. For example, you can easily find all residential properties that have an EPC rating above or below a certain grade, such as finding all homes rated 'C' or higher. Furthermore, you can narrow these searches to specific geographic areas by filtering by a single postal code or even a list of postal codes. This capability is ideal for tasks like identifying buildings for energy efficiency improvements or analyzing the housing stock in a particular region.
+
+link:dist/adoc/chapter2/Chapter_2.adoc[github] link:dist/pdf/chapter2.pdf[pdf]
+
+==== 03 - Energy Performance Certificate
+
+This section of the ontology allows you to capture the rich details that underpin a building's Energy Performance Certificate (EPC), moving beyond the summary A-G rating to model the specific factors that determine a property's energy efficiency. It provides a structured way to represent the official SAP (Standard Assessment Procedure) and Environmental Impact ratings. Furthermore, it enables you to record key descriptive classifiers about a property, such as its primary function (e.g., residential or commercial), its type (e.g., house, flat, bungalow), its architectural form (e.g., detached, mid-terrace), and its primary ventilation system.
+
+A core challenge with EPC data is that it often provides general statements about a property's construction rather than detailing every component. This ontology provides a powerful and elegant solution by allowing you to make assertions about collective groups of building elements. For example, you can state that *all walls* of a home are of a specific construction type (e.g., `TimberFrame`) and have a certain insulation type (e.g., `Insulated`). This same pattern applies to floors, roofs, and windows, enabling you to capture details like floor construction, total floor area, roof insulation thickness, and the type of window glazing (e.g., `DoubleGlazingAfter2002`) in a way that is consistent with the available data.
+
+The ontology also provides a comprehensive model for a building's heating system. You can describe the complete system by specifying its primary energy source (e.g., `MainsGas`, `Electricity`), its heat production method (e.g., `Boiler`), its distribution system (e.g., `Radiators`), and its control systems. This detailed breakdown is essential for energy performance analysis. The model also covers how to represent a property's estimated annual CO2 emissions and other details like the number of open fireplaces.
+
+By capturing this level of detail, the ontology empowers you to perform highly specific and insightful queries. You can move beyond simple searches based on the final EPC letter and instead identify properties based on their fundamental characteristics. For example, you could query for all homes in a specific area that use a gas boiler, have cavity wall insulation, and were built within a certain age band. This capability allows for sophisticated analysis, making it an invaluable tool for retrofit planning, housing stock assessment, and policy development.
+
+Finally, this detailed modeling allows you to retrieve a complete energy performance profile for any single property. By querying a property's Unique Property Reference Number (UPRN), you can pull together all the individual assessments—from wall construction to heating fuel—that constitute its overall EPC evaluation, providing a holistic and machine-readable view of its energy characteristics.
+
+link:dist/adoc/chapter3/Chapter_3.adoc[github] link:dist/pdf/chapter3.pdf[pdf]
+
+==== 04 - Geolocation and Spatial Queries
+
+This section of the ontology explains how to perform powerful location-based queries using geographic coordinates. It provides a clear method for associating a precise latitude and longitude with each building or structure unit in your dataset. This is achieved by linking each property to a location that is formally represented using the standard Well-Known Text (WKT) format, such as `POINT (-1.29 50.69)`.
+
+The key capability this enables is the ability to search for properties within a custom-defined geographic area. You can define an arbitrary polygon on a map—representing, for example, a specific neighborhood, a development zone, or a designated flood risk area—by specifying its boundary points. The ontology then allows you to execute `geosparql` queries to retrieve all structures that fall within that specific polygon. This feature is crucial for any application that requires spatial analysis, enabling you to seamlessly integrate your building data with geographic information systems and perform location-aware data discovery.
+
+link:dist/adoc/chapter4/Chapter_4.adoc[github] link:dist/pdf/chapter4.pdf[pdf]
+
+== Main Components
+
+=== The `ies-building` Ontology
+
+The `ies-building` ontology is the core component of this project, providing a structured framework for representing the built environment, particularly focusing on energy performance and assessment. It extends the IES Core Ontology to include detailed classes and properties specific to buildings, their components, and their energy-related characteristics.
+
+link:src/ontology/ies-building1.ttl[ttl]
+
+=== Sample Data
+
+Sample data is provided to demonstrate the ontology's capabilities and to facilitate testing and validation. The data used in the documentation and tests is derived from the UK National Address database and the England Energy Performance Certificate database and refers to two residential dwellings in the Isle of Wight, UK. It includes various properties, their energy performance assessments, and associated metadata.
+
+link:src/data/data.ttl[ttl]
+
+=== Competency Questions
+
+Competency questions are designed to validate the ontology's ability to answer specific queries related to the built environment. These questions cover a range of scenarios, such as retrieving energy performance ratings for properties, identifying structures within specific geographic areas, and analyzing energy efficiency data based on various criteria.
+
+==== CQ1
+
+As a retrofit agent, I want to know all the residential properties with a particular energy performance score above or below a certain level.
+
+==== CQ2
+
+Same as CQ1, but based on a particular EPC letter (A-G)
+
+==== CQ3
+
+As CQ1 and CQ2, but restricted to a single UK postal code
+
+==== CQ4
+
+As in CQ1-3, but for a group of postal codes
+
+==== CQ5
+
+As in CQ1-3, but for an area defined by a latitude/longitude boundary 
+
+==== CQ6
+
+As in CQ1-3, but for an area defined by an UK Ordnance Survey boundary
+
+==== CQ7
+
+As in any of CQ1-6, with the specific details of:
+
+- Window Insulation
+- Wall Insulation
+- Floor Insulation
+- Ceiling Insulation
+
+==== CQ8
+
+As in any of CQ1-6, with specific details of the heating systems installed with particular emphasis on the fuel types used
+
+==== CQ9
+
+**Context** Provide the details of the energy performance review for a single property identified by the UPRN for that property
+
+=== Tests
+
+The ontology and sample data are subject to a comprehensive suite of tests to ensure correctness, consistency, and adherence to the defined competency questions. These tests include:
+
+==== Ontology technical key performance indicators (KPIs)
+
+These tests ensure that the ontology adheres to technical standards and best practices, such as consistency, completeness, and adherence to naming conventions. These test are developed in SHACL.
+
+link:tests/KPIs[directory]
+
+==== Sample data validation tests
+
+These tests validate the sample data against the ontology to ensure that the data is correctly structured and adheres to the ontology's definitions. They check for correct usage of classes, properties, and relationships. 
+
+==== Competency tests
+
+These tests are designed to ensure that the ontology can answer specific competency questions. They validate that the ontology can provide meaningful and accurate responses to queries about the built environment, such as energy performance assessments, structural characteristics, and spatial relationships.
+
+During the iterative development of the ontology, these tests are run to ensure that the ontology remains functional and meets the requirements set out in the competency questions. The tests are developed based on the "Given-When-Then" structure — a common approach known as Behavior-Driven Development (BDD).  They are written in the `mustrd` footnote[MUSTRD is an open source SPARQL testing framework found link:https://github.com/Semantic-partners/mustrd/tree/master[here]] ttl format.
+
+link:tests/unit/mustrd_tests[directory]
+
+== Repository Structure
+
+The repository follows the IES standardized structure footnote:[For detailed setup of IES Template follow link:./SETUP.adoc[this link]] for ontology development:
+
+* `.github/`:: GitHub workflows and issue templates
+* `assets/`:: Project assets like images and logos
+* `build/`:: Build artifacts and outputs
+* `docs/`:: Project documentation
+** `diagrams/`:: Ontology diagrams and visualizations
+** `exemplars/`:: Example usage and patterns
+** `specifications/`:: Formal specifications
+* `imports/`:: Imported ontologies and dependencies
+* `src/`:: Source files
+** `competencies/`:: Competency questions in SPARQL
+** `data/`:: Source data files
+** `ontology/`:: Ontology source files
+* `tests/`:: Test suites
+** `integration/`:: Integration tests
+** `unit/`:: Unit tests
+** `validation/`:: Validation tests and shapes
+* `ies-tools/`:: Development tools
+

@@ -1,16 +1,11 @@
-:imagesdir: .
-:diagram_specs: docs/diagrams/diagram_specifications/
-:generate_into: generated/png/
-:svg_location: generated/svg/
-:puml_location: generated/puml/
-:built_directory: dist/adoc/chapter3/
-:built_filename: Chapter_3
 
-= 03 - Energy Performance Certificate Details
+= 03 - Energy Performance Certificate
+
+== Details
 
 In this section we look at the details that make up the energy performance beyond the simple letters, A through G, of the previous section.
 
-The energy performance assessment is a point in time view of the state of each `building:StructureUnit`.  In order to give some flexibility to recording the diversity of the various parts of the assessment, we use a number of `rdfs:subClass(es)Of` `building:EPCAssessment`. As the `rdfs:range` of `ies:assessed` is `rdfs:Resource` we find it too general for this purpose.  We introduce a `rdfs:subPropertyOf` of it, `building:assessedStateForEPC`, with a range of `ies:State` to ensure that the EPC Assessment is based on states.
+The energy performance assessment is a point-in-time's view of the state of each `building:StructureUnit`.  In order to give some flexibility to recording the diversity of the various parts of the assessment, we use a number of `rdfs:subClass(es)Of` `building:EPCAssessment`, as the `rdfs:range` of `ies:assessed` is `rdfs:Resource` and hence too general for this purpose.  We introduce a `rdfs:subPropertyOf` of it, `building:assessedStateForEPC`, with a range of `ies:State` to ensure that the EPC Assessment is based on states.
 
 We further introduce `building:EnergyPerformanceAssessment` as a `rdfs:subClassOf` `ies:Assessment`.  Details are added as `rdfs:subClass(es)Of`.
 
@@ -41,7 +36,7 @@ Notice that instead of using the general purpose `building:EPCAssessment`, we ha
 
 == 03.2 Classifiers that denote the target or impact the EPC determination 
 
-The sample data is exclusively for residential dwellings.  However, we recognize that there are different purposes. We develop a classifier for the Main Purpose of Use (`building:FunctionalClassOfMainPurposeOfUse`).  At this stage we only distinguish between residential dwellings and commercial use.  Since, the use of a structure can change, we subclass `building:ClassOfStructureUnitState` and explicitly make the classifications subclasses of `building:StructureUnitState`.
+The sample data is exclusively for residential dwellings.  However, we recognize that there are different purposes. We develop a classifier for the Main Purpose of Use (`building:FunctionalClassOfMainPurposeOfUse`).  At this stage we only distinguish between residential dwellings and commercial use.  Since the use of a structure can change, we subclass `building:ClassOfStructureUnitState` and explicitly make the classifications subclasses of `building:StructureUnitState`.
 
 These recommendations are illustrated in the diagram below:
 
@@ -57,7 +52,7 @@ image::MainPurposeOfUseExample.png[Main Purpose Of Use Example]
 
 We create an instance of the assessment event `building:DetermineMainPurposeOfUse` which is part of the overall `building:EPCAssessment`. It assessed the state of being a `building:ResidentialDwelling` as `ies:isStateOf` 53 Woodbine.
 
-There are three other broad classifiers for `building:StructureUnitState` that exactly follows the pattern above: `building:StructureUnitType`, `building:BuiltForm`, and `building:Ventilation`footnote:[While we could model the ventilation systems in some detail, the sample data only sets out some basic categories of ventilation].  These are illustrated in the diagram below.  The diagram has been intentionally rotated to make it easier to fit this document.
+There are three other broad classifiers for `building:StructureUnitState` that exactly follows the pattern above: `building:StructureUnitType`, `building:BuiltForm`, and ``building:Ventilation``footnote:[While we could model the ventilation systems in some detail, the sample data only sets out some basic categories of ventilation.].  These are illustrated in the diagram below.  The diagram has been intentionally rotated to make it easier to fit this document.
 
 diagram_spec::{diagram_specs}/all_structure_unit_classifiers.ttl
 
@@ -127,7 +122,7 @@ The definition of `building:Structure` implies some additional classes that are 
 
 === `building:Space`
 
-As we set out in 01-Identifier of this pack, the `building:Space` that is enclosed by a structure is often divided into smaller `building:Space`s by various arrangement of `building:BuiltElements`.  `building:Space` has subclasses (`rdfs:subClassOf`): `building:PhysicallyBoundedSpace`.  As illustrated in the diagram below:
+As we set out in 01-Identifier of this pack, the `building:Space` that is enclosed by a structure is often divided into smaller ``building:Space``s by various arrangement of `building:BuiltElements`.  `building:Space` has subclasses (`rdfs:subClassOf`): `building:PhysicallyBoundedSpace`.  As illustrated in the diagram below:
 
 diagram_spec::{diagram_specs}/built_entities.ttl
 
@@ -135,7 +130,7 @@ image::BuiltEntities.png[Built Entities]
 
 There are three important ideas to highlight: 
 
-- As set out in 01-Identifier above, we have a new `rdfs:subClassOf` `ies:Entity`, being the conventional parts of buildings.  This is consistent with the conventional architecture models see link:https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuiltElement>[Ifc Built Element]
+- As set out in 01-Identifier above, we have a new `rdfs:subClassOf` `ies:Entity`, being the conventional parts of buildings.  This is consistent with the conventional architecture models see link:https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuiltElement[Ifc Built Element]
 
 - We introduce the idea that `building:BuiltEntities` are indeed `ies:Entity` and that parts (sections) of them can be the boundaries of some `building:PhysicallyBoundSpace`; conventionally walls, floors and roofs.
 
@@ -147,7 +142,7 @@ The image below shows the google street view from the front of the building in a
 
 image::DefiningAWall.png[Front of 53 Woodbine and Napoleon's Landing]
 
-In the upper image we see The front of Napoleon's Landing.  It could be argued from the image that the front of the building consists of a number of walls as there are clear concrete separators between each storey.  In this sort of construction, the skeleton is cast for the whole building and then the walls are built between them footnote:[Of course we may not care about that based on the level of detail we are trying to convey.  We are trying to recreate the engineering artifacts, we merely need as much precision as necessary for our specific use case.].  It is more difficult to argue that there is a separate wall in front of each flat/apartment on each storey.  We would rather create sections of the wall that are the boundaries of each flat.
+In the upper image we see The front of Napoleon's Landing.  It could be argued from the image that the front of the building consists of a number of walls as there are clear concrete separators between each storey.  In this sort of construction, the skeleton is cast for the whole building and then the walls are built between themfootnote:[Of course we may not care about that based on the level of detail we are trying to convey.  We are trying to recreate the engineering artifacts, we merely need as much precision as necessary for our specific use case.].  It is more difficult to argue that there is a separate wall in front of each flat/apartment on each storey.  We would rather create sections of the wall that are the boundaries of each flat.
 
 In the case of the lower panel, the wall between units 51 and 53 also have some nuance.  Is it one wall with each unit sharing a section of it, or do we regard them as separate walls?  Ultimately, is a question of modelling at an appropriate level of grain.
 
@@ -161,27 +156,27 @@ Notice we have two `building:ClassOfWall` whose in instances will set out walls 
 
 ==== A specific Wall
 
-In the example data we have modelled the wall between 51 and 53 Woodbine, as shown below footnote:[It is made up and not in the original dataset to show how the entities might be deployed]:
+In the example data we have modelled the wall between 51 and 53 Woodbine, as shown belowfootnote:[It is made up and not in the original dataset to show how the entities might be deployed.]:
 
 diagram_spec::{diagram_specs}/wall_example.ttl
 
 image::WallExample.png[Wall Example]
 
-Notice that we have introduced the `rdfs:subClassOf` `building:PhysicallyBoundedSpace` `building:InteriorOfAStructureUnit` as the complete interior space, the boundary of which is the subject of certain energy performance analyses.
+Notice that we have introduced the `rdfs:subClassOf` `building:PhysicallyBoundedSpace`, `building:InteriorOfAStructureUnit` as the complete interior space, the boundary of which is the subject of certain energy performance analyses.
 
-In the example, we describe, mainly using part-hood (`ies:isPartOf`) the fact the a section of the wall between units 51 and 53 is part of the boundary of 53 Woodbine's interior space.
+In the example, we describe, mainly using part-hood (`ies:isPartOf`), the fact the a section of the wall between units 51 and 53 is part of the boundary of 53 Woodbine's interior space.
 
 ==== Assessing All Walls
 
 Having a method for representing in some detail specific walls, we turn our attention to the energy performance sample data.  This gives values for *all* walls rather than a specific wall.  
 
-The diagram below illustrates the relationship between the various meta-class footnote:[An RDF meta-class is a class whose instances are themselves classes, used to define categories or types of other classes within RDF schema or ontologies.] layers provided in IES.
+The diagram below illustrates the relationship between the various meta-classfootnote:[An RDF meta-class is a class whose instances are themselves classes, used to define categories or types of other classes within RDF schema or ontologies.] layers provided in IES.
 
 image::powertypes.png[IES meta-class hierarchy]
 
 A characteristic of EPC data is its lack of granularity: it does not describe individual walls, floors, or windows, but instead provides generic classifications, such as ‘the walls are of timber frame construction'.
 
-To align with the structure of our ontology, this general classification must be attached to the intermediate layer `ies:ClassOfElement``. This means that, at the EPC data level, we instantiate an `ies:ClassOfClassOfElement`` — a meta-class that classifies a class of elements. For instance, in the case of wall descriptions, we use `building:AllWallsOfAStructureUnit`.footnote:[In fact, we could do the same for all the wall sections of a structure unit, but regard this as too precise for the granularity of the EPC data.]
+To align with the structure of our ontology, this general classification must be attached to the intermediate layer `ies:ClassOfElement`. This means that, at the EPC data level, we instantiate an `ies:ClassOfClassOfElement` — a meta-class that classifies a class of elements. For instance, in the case of wall descriptions, we use ``building:AllWallsOfAStructureUnit``footnote:[In fact, we could do the same for all the wall sections of a structure unit, but regard this as too precise for the granularity of the EPC data.].
 
 The extract of this approach is shown in the snippet below:
 
@@ -195,20 +190,20 @@ building:AllWallsOfAStructureUnit a rdfs:Class, building:ClassOfClassOfWall ;
     rdfs:label "All Walls Of A Structure Unit" ;
     rdfs:comment """An instance of `building:ClassOfClassOfWall` representing the collection of all `building:Wall` instances located within a `building:StructureUnit`. This allows reasoning over or querying the set of walls within a building unit.""" ;
     rdfs:subClassOf ies:FiniteClassOfElement, building:ClassOfWall .
-
 ```
 
-Notice that `building:AllWallsOfAStructureUnit` is a `rdfs:subClassOf` both `building:CLassOfWall` and `ies:FiniteClassOfElement`. This dual inheritance allows building:AllWallsOfAStructureUnit to inherit both semantic meaning (as a wall classification) and computational features (such as counting).  The `ies:FiniteClassOfElement` provides the feature of being able to have an `ies:finiteMembershipCount`.  
+Notice that `building:AllWallsOfAStructureUnit` is a `rdfs:subClassOf` both `building:CLassOfWall` and `ies:FiniteClassOfElement`. This dual inheritance allows `building:AllWallsOfAStructureUnit` to inherit both semantic meaning (as a wall classification) and computational features (such as counting).  The `ies:FiniteClassOfElement` provides the feature of being able to have an `ies:finiteMembershipCount`.  
 
-Using this and our sample data for 53 Woodbine, we would get: footnote:[We use an rdf blank node here simply because it is an extract from the complete sample data rdf file. ] We discuss the nuances of `building:InsulatedWall` in the section below.
+Using this and our sample data for 53 Woodbine, we would getfootnote:[We use an rdf blank node here simply because it is an extract from the complete sample data rdf file.]:
 
 ```turtle
 [ a building:AllWallsOfAStructureUnit ;
             ies:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
             rdfs:subClassOf building:InsulatedWall ]
 ```
+We discuss the nuances of `building:InsulatedWall` in the section below.
 
-Notice that in this RDF snippet, a blank node is used to represent an anonymous instance of building:AllWallsOfAStructureUnit further restricted by being composed only of building:InsulatedWall elements, and situated within the 53 Woodbine unit (ex:PROTO_da6be1e8).
+Notice that in this RDF snippet, a blank node is used to represent an anonymous instance of `building:AllWallsOfAStructureUnit` further restricted by being composed only of `building:InsulatedWall` elements, and situated within the 53 Woodbine unit (`ex:PROTO_da6be1e8`).
 
 We tie this meta-class to 53 Woodbine using `ies:eachMemberIsPartOf` to indicate that any specific instance this class *must* also be part of 53 Woodbine.  This introduces a temporal dilemma: how do we accommodate the change of the walls over time?  Since our ontology adopts a 4D perspective, temporal change is modeled not by altering the identity (properties) of the class, but by discontinuing references to it once it’s no longer valid.
 
@@ -396,9 +391,9 @@ ex:EV_0d6a a building:AssessWindowInsulation ;
 
 === CO2 Emissions
 
-IES provides a generalized "stuff" pattern for "an element that is highly dissective footnote:[dissective is not a common word and can better be understood as divisible, fragmented, or granular] or generally uncountable. For example, sand, water, gas and coffee.".
+IES provides a generalized "stuff" pattern for "an element that is highly dissectivefootnote:[dissective is not a common word and can better be understood as divisible, fragmented, or granular.] or generally uncountable, e.g. sand, water, gas and coffee.
 
-For example, if coffee is an instance of stuff it means all coffee ever.  My bottle of instant coffee is part of that.  But we need to be able to refer to a specific portion of coffee, as we want to ascribe characteristics to it - like weight.  This leads us to `building:StuffPortion` as "part of some stuff and has the composition or origin that is characteristic of that stuff".  In our example, the instant coffee in my jar is a portion of coffee.
+For example, if coffee is an instance of `ies:Stuff`, it means all coffee ever.  My bottle of instant coffee is part of that.  But we need to be able to refer to a specific portion of coffee, as we want to ascribe characteristics to it - like weight.  This leads us to `building:StuffPortion` as "part of some stuff and has the composition or origin that is characteristic of that stuff".  In our example, the instant coffee in my jar is a portion of coffee.
 
 We have modelled CO2 using this pattern as illustrated in the diagram:
 
@@ -436,11 +431,11 @@ image::ConstructionAgeBandExample.png[Construction Age Band Example]
 
 == 03.5 - Heating Systems
 
-There is prior work no Heating Systemsfootnote:[The work was carried out under a previous Scope Of Work].  The justification for the ontology are documented in the sub-folder "0-HeatingSystems Prior Work.  The folder contains a Microsoft Word narrative and .trig file which is the recommended changes or addition to the ontology.
+There is prior work on Heating Systemsfootnote:[The work was carried out under a previous Scope Of Work.].  The justification for the ontology are documented in the sub-folder `0-HeatingSystems Prior Work`.  The folder contains a Microsoft Word narrative and .trig file which is the recommended changes or addition to the ontology.
 
 We have edited these recommendations to better fit in the style of this domain ontology without compromising the semantics of the original work. 
 
-While IES 4.3 has notion of System as a subClassOf Device, we have maintained `building:TechnicalSystem` as a parallel definition in this domain ontology.footnote:[We have raised an issue #30 on `ies-common` to determine if they are ready for merging]
+While IES 4.3 has notion of `ies:System` as a `rdfs:subClassOf` `ies:Device`, we have maintained `building:TechnicalSystem` as a parallel definition in this domain ontology.footnote:[We have raised an issue #30 on `ies-common` to determine if they are ready for merging.]
 
 Here we will provide a very short summary and a few diagrams for reference.
 
@@ -460,11 +455,11 @@ diagram_spec::{diagram_specs}/energy_source.ttl
 
 image::EnergySource.png[Energy Source]
 
-Notice that some energy source are both fuels as well as renewable fuels.  Also, the part-hood of some of them, for example "wood pellets" isPartOf "wood".
+Notice that some energy source are both fuels as well as renewable fuels.  Also, the part-hood of some of them, for example `building:WoodPellets` `ies:isPartOf` `building:Wood`.
 
 === Open Fireplaces
 
-The sample data suggests a need to have a count of the number of open fireplaces.  We use the collection pattern to achieve this as set out below footnote[The data for 53 Woodbine has no open fireplaces, but we changed that to 1 to illustrate modelling open fireplaces]:
+The sample data suggests a need to have a count of the number of open fireplaces.  We use the collection pattern to achieve this as set out belowfootnote:[The data for 53 Woodbine has no open fireplaces, but we changed that to 1 to illustrate modelling open fireplaces.]:
 
 ```turtle
 ex:EV_92a6 a building:CountNumberOfOpenFireplaces ;
