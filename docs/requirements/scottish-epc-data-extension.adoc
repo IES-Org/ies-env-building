@@ -1,0 +1,36 @@
+= Extending `ies-building` V1.0.0 RC1 for Scottish EPC Data
+
+== Background
+
+The `ies-building` ontology V1.0.0 RC1 is designed to support the representation of residential buildings and their energy performance data. This extension focuses on incorporating Scottish Energy Performance Certificate (EPC) data, which is crucial for understanding the energy efficiency of properties in Scotland.
+
+A detailed comparison of the Scottish EPC data 2025Q1 and the existing `ies-building` ontology has been conducted to ensure compatibility and completeness. The extension aims to enhance the ontology by integrating specific attributes and classifications relevant to Scottish EPCs.
+
+== Heating Systems and Fuel Types
+
+The existing `ies-building` ontology includes a range of heating systems and fuel types. The Scottish EPC data introduces additional categories that need to be incorporated.
+
+=== Heat Storage System
+
+The Scottish EPC data includes specific heat storage systems that are not currently represented in the `ies-building` ontology. These systems should be added to the `building:HeatingSystem`.
+
+=== Mineral Fuels
+
+The Scottish EPC data includes data that has the general category `mineral fuel` that consists of anthracite, bitumous coal, and manufactured smokeless. The `building:EnergySource` taxonomy needs to be reviewed to include mineral fuel.
+
+=== Fan Coil Units
+
+This specific type of heating system is not currently represented in the `ies-building` ontology. It should be added to the `building:HeatingSystem` taxonomy.
+
+=== Room Heaters
+
+At the moment `ies-building` has `building:SpaceHeater` as a subclass of `building:HeatingSystem`. The Scottish EPC data includes room heaters.  We need to establish whether these should be represented as a subclass of `building:SpaceHeater`.  
+
+=== Electric Ceiling Heaters
+
+The Scottish EPC data includes electric ceiling heaters, which are not currently represented in the `ies-building` ontology. These should be added to `building:SpaceHeater`?
+
+=== B30K
+
+The B30K in the UK is boiler an oil boiler that is compatible with a fuel blend called B30K, which consists of 70% kerosene and 30% Fatty Acid Methyl Ester (FAME) biofuel.  We need to model the fuel type.
+
