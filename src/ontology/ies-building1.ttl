@@ -1730,6 +1730,31 @@ building:TrustMark a rdfs:Class ;
     rdfs:comment "TrustMark (2005) Limited is the Government Endorsed Quality Mark Scheme." ;
     rdfs:subClassOf ies:GovernmentOrganisation, ies:Assessment .
 
+building:ResidentName a rdfs:Class ;
+    rdfs:label "Resident Name" ;
+    rdfs:comment "The name of a person or organisation that has residence in a given `building:Structure`." ;
+    rdfs:subClassOf ies:Name .
+
+building:ResidentPersonName a rdfs:Class ;
+    rdfs:label "Resident Person Name" ;
+    rdfs:comment "The name of a person that has residence in a given `building:Structure`." ;
+    rdfs:subClassOf ies:PersonName, building:ResidentName .
+
+building:isLocatedIn a owl:ObjectProperty ;
+    rdfs:label "is Located In" ;
+    rdfs:domain ies:ResidentName ;
+    rdfs:range building:Structure ;
+    rdfs:comment "A sibling property of `ies:visits`  connecting a `building:ResidentName` to a location (`building:Structure`) in it is located." ;
+    rdfs:subPropertyOf ies:inLocation .
+
+building:livesIn a owl:ObjectProperty ;
+    rdfs:label "Lives In" ;
+    rdfs:domain ies:ResidentPersonName ;
+    rdfs:range building:Structure ; 
+    rdfs:comment "A relation connecting a `building:ResidentPersonName` to a location (`building:Structure`) in which they live." ;
+    rdfs:subPropertyOf building:isLocatedIn .
+
+
 building:ConstructionProject a rdfs:Class ;
     rdfs:label "Construction Project" ;
     rdfs:comment "An `ies:ClassOfEvent(s)` limited to creation, maintainance, or destruction of a `building:structure`." ;
