@@ -6,6 +6,16 @@ The `ies-building` ontology V1.0.0 RC1 is designed to support the representation
 
 A detailed comparison of the Scottish EPC data 2025Q1 and the existing `ies-building` ontology has been conducted to ensure compatibility and completeness. The extension aims to enhance the ontology by integrating specific attributes and classifications relevant to Scottish EPCs.
 
+The stakeholders agreed that only those attributes with a clear overlap with the existing `ies-building` ontology would be included in this extension. This approach ensures that the ontology remains focused and avoids unnecessary complexity.
+
+== Multiple Values
+
+The Scottish EPC data includes several attributes that can have multiple values. `ies-building` has no notion of cardinality, so multiple values is a data pipeline issue rather than an ontology issue.  All uniques values from 2025Q1 have been considered in this analysis.
+
+== Assumed Values
+
+The Scottish EPC data includes several attributes that have assumed values. If this level of detail is required, then the `ies-building` ontology will need to be extended to include assertions that the values have been assumed.  Possibly add `assumedForEnergyPerformance` along side `assertedForEnergyPerformance`.
+
 == Heating Systems and Fuel Types
 
 The existing `ies-building` ontology includes a range of heating systems and fuel types. The Scottish EPC data introduces additional categories that need to be incorporated.
@@ -33,4 +43,43 @@ The Scottish EPC data includes electric ceiling heaters, which are not currently
 === B30K
 
 The B30K in the UK is boiler an oil boiler that is compatible with a fuel blend called B30K, which consists of 70% kerosene and 30% Fatty Acid Methyl Ester (FAME) biofuel.  We need to model the fuel type.
+
+== Thermal Transmittance
+
+The Scottish EPC data includes specific thermal transmittance values.  Thermal transmittance is a measure of how much heat is lost through a `building:BuiltEntity` measured in watts per square meter Kelvin (W/m²K).  The `ies-building` ontology currently does not have a specific property for thermal transmittance.  We need to consider how best to represent this in the ontology.
+
+== Wall Construction and Insulation
+
+The Scottish EPC data includes specific wall construction and insulation types that are not currently represented in the `ies-building` ontology. The following wall construction types need to be added:
+
+. as-built: There is a theme in the Scottish data of "as built" wall construction.  We have not seen this requirement before.  If it is necessary, it would probably be by adjusting the start date of the `building:BuiltEntityState` that asserts the wall construction type.
+
+. filled cavity: This is a type of wall construction where the cavity between the inner and outer walls is filled with insulation material.  It should be added to `building:WallInsulation`.
+
+. stone or limestone: This is a type of wall construction that is not currently represented in the `ies-building` ontology.  It should be added to `building:WallConstruction`.
+
+. additional insulation: The data has a category of "additional insulation" that is not currently represented in the `ies-building` ontology.  It should be added to `building:WallInsulation`.
+
+== Floor Construction and Insulation
+
+. To external air: This is a type of floor construction where the floor is directly exposed to the external environment. It should be added to `building:FloorConstruction`.
+
+. To unheated space: This is a type of floor construction where the floor is above an unheated space, such as a garage or cellar. It should be added to `building:FloorConstruction
+
+== Roof Construction and Insulation
+
+The Scottish EPC data includes specific roof construction and insulation types that are not currently represented in the `ies-building` ontology. The following roof construction types need to be added:
+
+. additional insulation: The data has a category of "additional insulation" that is not currently represented in the `ies-building` ontology. It should be added to `building:RoofInsulation`.
+
+== Windows and Glazing
+
+=== Multiple Glazed Windows
+
+The Scottish EPC data includes multiple glazed windows, which include categories of double glazing, triple glazing, and secondary glazing.  While these are in `ies-building`, we need to add `building:MultipleGlazing` as an instance of `building:GlazedType`.
+
+=== Level of Multiple Glazing Achieved
+
+The Scottish EPC data includes a level of multiple glazing achieved, which is not currently represented in the `ies-building` ontology: "some", "partial", "mostly", and "full". This should be added to `building:GlazedType`.
+
 
