@@ -40,7 +40,7 @@ The workflow:
 
 1. Checks `ies-ontology-template` repository for contents as specified in the `sync-config.yml` file.
 2. Downloads all files and directories to compare with the content in the domain ontology repository.
-4. If changes are detected, it:
+3. If changes are detected, it:
    - Creates new branch
    - Updates files in the domain ontology repository
    - Creates a PR with detailed changes
@@ -84,7 +84,7 @@ To manually trigger the sync:
 
    - Verify repository paths
    - Check repository access permissions
-   - Ensure specified content (e.g. `.github/`, `ies-tools/`) exists in `ies-ontology-template` repository.
+   - Ensure specified content (e.g. `.github/`, `ies_tools/`) exists in `ies-ontology-template` repository.
 
 3. Push/PR failures:
 
