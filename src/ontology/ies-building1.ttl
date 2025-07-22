@@ -1742,18 +1742,28 @@ building:ResidentPersonName a rdfs:Class ;
 
 building:isLocatedIn a owl:ObjectProperty ;
     rdfs:label "is Located In" ;
-    rdfs:domain ies:ResidentName ;
+    rdfs:domain building:ResidentName ;
     rdfs:range building:Structure ;
-    rdfs:comment "A sibling property of `ies:visits`  connecting a `building:ResidentName` to a location (`building:Structure`) in it is located." ;
+    rdfs:comment "A sibling property of `ies:visits`  connecting a `building:ResidentName` to a location (`building:Structure`) in which it is located." ;
     rdfs:subPropertyOf ies:inLocation .
 
 building:livesIn a owl:ObjectProperty ;
     rdfs:label "Lives In" ;
-    rdfs:domain ies:ResidentPersonName ;
+    rdfs:domain building:ResidentPersonName ;
     rdfs:range building:Structure ; 
     rdfs:comment "A relation connecting a `building:ResidentPersonName` to a location (`building:Structure`) in which they live." ;
     rdfs:subPropertyOf building:isLocatedIn .
 
+building:Tenure a rdfs:Class ;
+    rdfs:label "Tenure" ;
+    rdfs:comment "A `ies:PeriodOfTime` during which   the legal right to live in a particular building or to use a particular piece of land during a fixed period of time. ." ;
+    skos:example "Owner Occupied", "Private Rental Sector", "Social Housing", "Other" ;
+    rdfs:subClassOf ies:PeriodOfTime .
+
+building:Installer a rdfs:Class ;
+    rdfs:label "Installer" ;
+    rdfs:comment "A person or organisation that installs a `building:TechnicalSystem`." ;
+    rdfs:subClassOf ies:PersonOrOrganisation .
 
 building:ConstructionProject a rdfs:Class ;
     rdfs:label "Construction Project" ;
