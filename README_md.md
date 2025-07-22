@@ -1,13 +1,6 @@
-# IES [INSERT NAME] Ontology
+# IES Built Environment Ontology
 
 ![IES Logo](assets/images/ies-logo.png)
-
-## Update This README
-Modify this README to reflect the domain ontology project. As a minimum:
-
-  - Replace `[INSERT NAME]` with the name of the ontology project
-  - Update the `Overview` section with a brief description of the ontology project
-  - (Optional) update the `Repository Structure` section with the structure of the ontology project
 
 ## Overview
 This repository contains the development artifacts for an IES ontology project. It follows the standard IES ontology development repository structure and incorporates shared IES tools and GitHub workflows.
@@ -78,7 +71,7 @@ git push origin main
 poetry run gh-tools setup-repo
 ```
 
-6. If this ontology repository is _not_ `ies-core`, then commit and push the submodule changes.
+6. If this ontology repository is _not_ `ies-common`, then commit and push the submodule changes.
 ```bash
 # Make sure we're in `main` branch
 git switch main
@@ -191,7 +184,7 @@ This ontology repository uses IES Core as a submodule. To update IES Core, run t
 git submodule update --remote --merge
 ```
 
-For further details on IES Core, see the [IES Core README.md][ies-core].
+For further details on IES Core, see the [IES Core README.md][ies-common].
 
 ## IES Tools
 
@@ -250,7 +243,7 @@ GOV.UK Pay aims to stay secure for everyone. If you are a security researcher an
 [docs-contrib]: docs/CONTRIBUTING.md
 [docs-readme]: docs/README.md
 [gh-readme]: .github/github-README.md
-[ies-core]: core/README.md
+[ies-common]: core/README.md
 [ies-tools]: ies-tools/README.md
 [mit]: LICENCE
 [ogl]: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
