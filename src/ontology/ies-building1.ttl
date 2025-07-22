@@ -1762,12 +1762,38 @@ building:Tenure a rdfs:Class ;
 
 building:Installer a rdfs:Class ;
     rdfs:label "Installer" ;
-    rdfs:comment "A person or organisation that installs a `building:TechnicalSystem`." ;
-    rdfs:subClassOf ies:PersonOrOrganisation .
+    rdfs:comment "An `ies:Person` that installs a `building:TechnicalSystem`." ;
+    rdfs:subClassOf ies:Person .
+
+building:TMLicenceNumber a rdfs:Class ;
+    rdfs:label "TrustMark Licence Number" ;
+    rdfs:comment "The licence number a business obtains upon completing the TrustMark certification." ;
+    rdfs:subClassOf ies:Identifier .
+building:hasTMLicenseNumber a owl:ObjectProperty ;
+    rdfs:label "has TrustMark Licence Number" ;
+    rdfs:domain building:Installer ;
+    rdfs:range building:TMLicenceNumber ; 
+    rdfs:comment "A relation connecting a contractor to the `building:TMLicenceNumber` of the employing organisation." ;
+    rdfs:subPropertyOf ies:isIdentifiedBy .
+
+building:Supplier  a rdfs:Class ;
+    rdfs:label "Supplier " ;
+    rdfs:comment "A business supplying energy to a `building:Structure`." ;
+    rdfs:subClassOf ies:CommercialOrganisation .
+
+building:SAP a rdfs:Class ;
+    rdfs:label "Standard Assessment Procedure" ;
+    rdfs:comment "The Standard Assessment Procedure (SAP) is the UK Government's recommended method for measuring the energy rating of residential properties." ;
+    rdfs:subClassOf ies:Assessment .
+
+building:RdSAP a rdfs:Class ;
+    rdfs:label "Reduced Data Standard Assessment Procedure" ;
+    rdfs:comment "The Reduced Data Standard Assessment Procedure (RdSAP) is a simplified version of the Standard Assessment Procedure (SAP) used for existing dwellings." ;
+    rdfs:subClassOf ies:Assessment .
 
 building:ConstructionProject a rdfs:Class ;
     rdfs:label "Construction Project" ;
-    rdfs:comment "An `ies:ClassOfEvent(s)` limited to creation, maintainance, or destruction of a `building:structure`." ;
+    rdfs:comment "A type of `ies:ClassOfEvent` limited to creation, maintainance, or destruction of a `building:structure`." ;
     rdfs:subClassOf ies:ClassOfEvent .
 
 building:RenovationProject a rdfs:Class ;
