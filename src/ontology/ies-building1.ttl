@@ -1763,7 +1763,7 @@ building:Tenure a rdfs:Class ;
 building:Installer a rdfs:Class ;
     rdfs:label "Installer" ;
     rdfs:comment "An `ies:Person` that installs a `building:TechnicalSystem`." ;
-    rdfs:subClassOf ies:Person .
+    rdfs:subClassOf ies:Person, ies:Supplier .
 
 building:TMLicenceNumber a rdfs:Class ;
     rdfs:label "TrustMark Licence Number" ;
@@ -1776,10 +1776,10 @@ building:hasTMLicenseNumber a owl:ObjectProperty ;
     rdfs:comment "A relation connecting a contractor to the `building:TMLicenceNumber` of the employing organisation." ;
     rdfs:subPropertyOf ies:isIdentifiedBy .
 
-building:Supplier  a rdfs:Class ;
-    rdfs:label "Supplier " ;
+building:EnergySupplier a rdfs:Class ;
+    rdfs:label "Energy Supplier " ;
     rdfs:comment "A business supplying energy to a `building:Structure`." ;
-    rdfs:subClassOf ies:CommercialOrganisation .
+    rdfs:subClassOf ies:Supplier .
 
 building:SAP a rdfs:Class ;
     rdfs:label "Standard Assessment Procedure" ;
@@ -1791,6 +1791,54 @@ building:RdSAP a rdfs:Class ;
     rdfs:comment "The Reduced Data Standard Assessment Procedure (RdSAP) is a simplified version of the Standard Assessment Procedure (SAP) used for existing dwellings." ;
     rdfs:subClassOf ies:Assessment .
 
+building:RdSAPTransaction a rdfs:Class ;
+    rdfs:label "RdSAP Transaction" ;
+    rdfs:comment "A transaction based on the Reduced Data Standard Assessment Procedure (RdSAP)." ;
+    rdfs:subClassOf ies:EndToEndTransaction .
+
+building:PlanningConstraints a rdfs:Class ;
+    rdfs:label "Planning Constraints" ;
+    rdfs:comment """Planning constraints imposed by the local planning authority or the Building Control Body, including requirements for:
+    * Listed Building Consent,
+    * Party Wall Notices,
+    * Listing as of Special Architectural or Historic Interest,
+    * Conservation Area constraints,
+    * Tree Preservation orders, or
+    * Approval under the Building Regulations.""" ;
+    skos:note "A more specific class should be added to IES covering Laws and Regulations." ;
+    rdfs:seeAlso <https://cms.trustmark.org.uk/media/kymipbr3/pas2035-design-best-practice-guidance-final-002.pdf> 
+    rdfs:subClassOf ies:Rights .
+
+building:BuildingServicesGas a rdfs:Class ;
+    rdfs:label "Building Services Gas" ;
+    rdfs:comment "The supply of gas to a building." ;
+    rdfs:subClassOf ies:TechnicalSystem .
+
+building:BuildiServicesElectricity a rdfs:Class ;
+    rdfs:label "Building Services Electricity" ;
+    rdfs:comment "The supply of electricity to a building." ;
+    rdfs:subClassOf ies:TechnicalSystem .
+
+building:BuildiServicesVentilation a rdfs:Class ;
+    rdfs:label "Building Services Ventilation" ;
+    rdfs:comment "The supply of ventilation to a building." ;
+    rdfs:subClassOf ies:TechnicalSystem .
+
+building:BuildiServicesHotWater a rdfs:Class ;
+    rdfs:label "Building Services Hot Water" ;
+    rdfs:comment "The supply of hot water to a building." ;
+    rdfs:subClassOf ies:TechnicalSystem .
+
+building:BuildiServicesHeatingControls a rdfs:Class ;
+    rdfs:label "Building Services Heating Controls" ;
+    rdfs:comment "The controls for the heating system of a building." ;
+    rdfs:subClassOf ies:TechnicalSystem .
+
+building:BuildiServicesHeating a rdfs:Class ;
+    rdfs:label "Building Services Heating" ;
+    rdfs:comment "The heating system of a building." ;
+    rdfs:subClassOf ies:TechnicalSystem .
+
 building:ConstructionProject a rdfs:Class ;
     rdfs:label "Construction Project" ;
     rdfs:comment "A type of `ies:ClassOfEvent` limited to creation, maintainance, or destruction of a `building:structure`." ;
@@ -1801,8 +1849,8 @@ building:RenovationProject a rdfs:Class ;
     rdfs:comment "A `building:ConstructionProject` limited to existing `building:structure`s." ;
     rdfs:subClassOf building:ConstructionProject .
 
-building:EnergyEfficiency a rdfs:Class ;
-    rdfs:label "Energy Efficiency" ;
+building:EnergyEfficiencyProject a rdfs:Class ;
+    rdfs:label "Energy Efficiency Project" ;
     rdfs:comment "A specific type of `building:RenovationProject` aiming to improve the energy efficiency of a building." ;
     rdfs:subClassOf building:RenovationProject .
 
