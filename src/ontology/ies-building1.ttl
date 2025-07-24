@@ -1,4 +1,3 @@
-@prefix : <file:///Users/simonshapiro/ies-building/src/ontology/ies-building1.ttl#> .
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ex: <http://example.com/> .
@@ -35,7 +34,7 @@ building:AccreditedEnergyAssessor a rdfs:Class ;
 building:AddressableLocation a rdfs:Class ;
     rdfs:label "Addressable Location" ;
     ies:powertype building:ClassOfAddressableLocation ;
-    rdfs:comment "An `ies:Location` that may be any kind of building, or it may be an object that might not have a ‘normal' address – such as a bus station or an electricity substation.  " ;
+    rdfs:comment "An `ies:Location` that may be any kind of building, or it may be an object that might not have a 'normal' address -- such as a bus station or an electricity substation." ;
     rdfs:subClassOf building:AddressableLocationState,
         ies:Location .
 
@@ -1806,7 +1805,7 @@ building:PlanningConstraints a rdfs:Class ;
     * Tree Preservation orders, or
     * Approval under the Building Regulations.""" ;
     skos:note "A more specific class should be added to IES covering Laws and Regulations." ;
-    rdfs:seeAlso <https://cms.trustmark.org.uk/media/kymipbr3/pas2035-design-best-practice-guidance-final-002.pdf> 
+    rdfs:seeAlso <https://cms.trustmark.org.uk/media/kymipbr3/pas2035-design-best-practice-guidance-final-002.pdf> ;
     rdfs:subClassOf ies:Rights .
 
 building:BuildingServicesGas a rdfs:Class ;
@@ -1839,6 +1838,35 @@ building:BuildiServicesHeating a rdfs:Class ;
     rdfs:comment "The heating system of a building." ;
     rdfs:subClassOf ies:TechnicalSystem .
 
+building:ValueInSquareMetres a rdfs:Class ;
+    rdfs:label "Value Square In Metres"^^xsd:string ;
+    rdfs:comment "A `ies:StandardMeasureValue` for area in square metres." ;
+    rdfs:subClassOf ies:StandardMeasureValue .
+
+# Form of buildings from PAS 2023-19 Table B.1, criterion 5
+building:Conventional a building:BuiltForm ;
+    rdfs:label "Conventional" ;
+    rdfs:comment "An instance of `building:BuiltForm` specified in PAS 2035:19 Table B.1, which means masonry cavity wall construction (brick and/or block) with or without render, tile hanging or other external cladding." ;
+    ies:crossingOf building:CavityWall .
+
+building:Traditional a building:BuiltForm ;
+    rdfs:label "Traditional" ;
+    rdfs:comment "An instance of `building:BuiltForm` specified in PAS 2035:19 Table B.1, which means constructed with solid brick or stone walls, or timber-framed walls with any infill." ;
+    ies:crossingOf building:SolidBrick, building:GraniteOrWhinstone, building:TimberFrame .
+
+building:System-built a building:BuiltForm ;
+    rdfs:label "System-built" ;
+    rdfs:comment "An instance of `building:BuiltForm` specified in PAS 2035:19 Table B.1, which means frame (timber, steel or concrete) and pre-fabricated panel (concrete or timber, or a combination) construction, or timber-framed construction with brick or stone external cladding." ;
+    ies:crossingOf building:SystemBuilt .
+
+building:HighRise a building:BuiltForm ;
+    rdfs:label "High rise" ;
+    rdfs:comment "An instance of `building:BuiltForm` specified in PAS 2035:19 Table B.1, which means over 12 metres or over four storeys in height above the ground." .
+
+building:Protected a building:BuiltForm ;
+    rdfs:label "Protected" ;
+    rdfs:comment "An instance of `building:BuiltForm` specified in PAS 2035:19 Table B.1, which includes Listed Buildings and buildings in Conservation Areas or World Heritage Sites" .
+
 building:ConstructionProject a rdfs:Class ;
     rdfs:label "Construction Project" ;
     rdfs:comment "A type of `ies:ClassOfEvent` limited to creation, maintainance, or destruction of a `building:structure`." ;
@@ -1846,17 +1874,17 @@ building:ConstructionProject a rdfs:Class ;
 
 building:RenovationProject a rdfs:Class ;
     rdfs:label "Renovation Project" ;
-    rdfs:comment "A `building:ConstructionProject` limited to existing `building:structure`s." ;
+    rdfs:comment "A `building:ConstructionProject` covering the modification of existing `building:structure`s." ;
     rdfs:subClassOf building:ConstructionProject .
 
 building:EnergyEfficiencyProject a rdfs:Class ;
     rdfs:label "Energy Efficiency Project" ;
-    rdfs:comment "A specific type of `building:RenovationProject` aiming to improve the energy efficiency of a building." ;
+    rdfs:comment "A specific type of `building:RenovationProject` aiming to improve the energy efficiency of existing `building:structure`s." ;
     rdfs:subClassOf building:RenovationProject .
 
 building:RepairMaintenanceImprovement a rdfs:Class ;
     rdfs:label "Repair Maintenance and Improvement" ;
-    rdfs:comment "A generic type of `building:RenovationProject` aiming to repair, maintain, or improve a building." ;
+    rdfs:comment "A generic type of `building:RenovationProject` aiming to repair, maintain, or improve existing `building:structure`s." ;
     rdfs:subClassOf building:RenovationProject .
 
 building:EnergyEfficiencyMeasure a rdfs:Class ;
@@ -1875,3 +1903,6 @@ building:hasMeasureCategory a owl:ObjectProperty ;
     rdfs:range ies:Measure ;
     rdfs:comment "A relation connecting a Work Type to a Measure Category." ;
     rdfs:subPropertyOf ies:assessed .
+
+# Work Category Types from Lodgement Data Dictionary
+
