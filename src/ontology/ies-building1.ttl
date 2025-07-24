@@ -1900,9 +1900,119 @@ building:MaintenanceMeasure a rdfs:Class ;
 building:hasMeasureCategory a owl:ObjectProperty ;
     rdfs:label "has Measure Category" ;
     rdfs:domain building:RenovationProject ;
-    rdfs:range ies:Measure ;
+    rdfs:range ies:ClassOfMeasure ;
     rdfs:comment "A relation connecting a Work Type to a Measure Category." ;
     rdfs:subPropertyOf ies:assessed .
 
-# Work Category Types from Lodgement Data Dictionary
+ies:Measure a rdfs:Class ;
+    ies:powertype building:ClassOfMeasure .
+
+building:ClassOfMeasure a rdfs:Class ;
+    rdfs:label "Class Of Measure" ;
+    rdfs:comment "The powertype of `ies:Measure`." ;
+    rdfs:subClassOf ies:ClassOfClassOfElement .
+
+# Measure Categories from Lodgement Data Dictionary
+building:Appliance a building:ClassOfMeasure ;
+    rdfs:label "Appliance" ;
+    rdfs:comment "A measure category for appliances." .
+
+building:Assessment a building:ClassOfMeasure ;
+    rdfs:label "Assessment" ;
+    rdfs:comment "A measure category for assessments." .
+
+building:Boiler  a building:ClassOfMeasure ;
+    rdfs:label "Boiler" ;
+    rdfs:comment "A measure category for boilers." .
+
+building:BuildingServices  a building:ClassOfMeasure ;
+    rdfs:label "Building Services" ;
+    rdfs:comment "A measure category for building services." .
+
+building:CavityWallInsulation a building:ClassOfMeasure ;
+    rdfs:label "Cavity Wall Insulation" ;
+    rdfs:comment "A measure category for cavity wall insulation." .
+
+building:CentralHeating a building:ClassOfMeasure ;
+    rdfs:label "Central Heating" ;
+    rdfs:comment "A measure category for central heating." .
+
+building:DistrictHeatingSystem a building:ClassOfMeasure ;
+    rdfs:label "District Heating System" ;
+    rdfs:comment "A measure category for district heating systems." .
+
+building:DoorsAndWindows a building:ClassOfMeasure ;
+    rdfs:label "Doors and Windows" ;
+    rdfs:comment "A measure category for doors and windows." .
+
+building:ESH a building:ClassOfMeasure ;
+    rdfs:label "Electric Storage Eeating (ESH)" ;
+    rdfs:comment "A measure category for electric storage heating (ESH)." .
+
+building:HeatRecovery a building:ClassOfMeasure ;
+    rdfs:label "Heat Recovery" ;
+    rdfs:comment "A measure category for heat recovery systems." .
+
+building:HotWater a building:ClassOfMeasure ;
+    rdfs:label "Hot Water" ;
+    rdfs:comment "A measure category for hot water systems." .
+
+building:Improvement a building:ClassOfMeasure ;
+    rdfs:label "Improvement" ;
+    rdfs:comment "A measure category for general improvements." .
+
+building:Insulation a building:ClassOfMeasure ;
+    rdfs:label "Insulation" ;
+    rdfs:comment "A measure category for insulation." .
+
+building:Lighting a building:ClassOfMeasure ;
+    rdfs:label "Lighting" ;
+    rdfs:comment "A measure category for lighting." .
+
+building:LoftInsulation a building:ClassOfMeasure ;
+    rdfs:label "Loft Insulation" ;
+    rdfs:comment "A measure category for loft insulation." .
+
+building:Maintenance a building:ClassOfMeasure ;
+    rdfs:label "Maintenance" ;
+    rdfs:comment "A measure category for maintenance projects." .
+
+building:Micro-Generation a building:ClassOfMeasure ;
+    rdfs:label "Micro-Generation" ;
+    rdfs:comment "A measure category for micro-generation systems." .
+
+building:Other a building:ClassOfMeasure ;
+    rdfs:label "Other" ;
+    rdfs:comment "A measure category for other elements not specified in the list." .
+
+building:OtherHeating a building:ClassOfMeasure ;
+    rdfs:label "Other Heating" ;
+    rdfs:comment "A measure category for other heating systems not specified in the list." .
+
+building:OtherInsulation a building:ClassOfMeasure ;
+    rdfs:label "Other Insulation" ;
+    rdfs:comment "A measure category for other insulation systems not specified in the list." .
+
+building:ParkHomeInsulation a building:ClassOfMeasure ;
+    rdfs:label "Park Home Insulation" ;
+    rdfs:comment "A measure category for insulation specific to park homes." .
+
+building:PestControl a building:ClassOfMeasure ;
+    rdfs:label "Pest Control" ;
+    rdfs:comment "A measure category for pest control elements." .
+building:Repair a building:ClassOfMeasure ;
+    rdfs:label "Repair" ;
+    rdfs:comment "A measure category for repair projects." .
+
+building:Retrofit a building:ClassOfMeasure ;
+    rdfs:label "Retrofit" ;
+    rdfs:comment "A measure category for retrofit projects." .
+
+building:SolidWallInsulation a building:ClassOfMeasure ;
+    rdfs:label "Solid Wall Insulation" ;
+    rdfs:comment "A measure category for solid wall insulation." .
+
+building:Storage a building:ClassOfMeasure ;
+    rdfs:label "Storage" ;
+    rdfs:comment "A measure category for storage systems." .
 
