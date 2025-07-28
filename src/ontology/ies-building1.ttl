@@ -481,7 +481,14 @@ building:assessedStateForEnergyPerformance a owl:ObjectProperty ;
     rdfs:label "assessed state for EPC" ;
     rdfs:domain building:EnergyPerformanceAssessment ;
     rdfs:range ies:State ;
-    rdfs:comment "A relation that holds between a `building:EnergyPerformanceAssessment` and a `building:StructureUnitState` that is the target of the assessment." ;
+    rdfs:comment "A relation that holds between a `building:EnergyPerformanceAssessment` and a `ies:State` that is the target of the assessment." ;
+    rdfs:subPropertyOf ies:assessed .
+
+building:assumedStateForEnergyPerformance a owl:ObjectProperty ;
+    rdfs:label "assumed state for EPC" ;
+    rdfs:domain building:EnergyPerformanceAssessment ;
+    rdfs:range ies:State ;
+    rdfs:comment "A relation that holds between a `building:EnergyPerformanceAssessment` and a `ies:State` that is the target of the assessment where the assessor has made a claim without any particular evidence." ;
     rdfs:subPropertyOf ies:assessed .
 
 building:EnergyPerformanceAssessmentResult a rdfs:Class ;
