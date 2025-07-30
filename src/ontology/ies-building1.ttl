@@ -1328,6 +1328,11 @@ building:assessedEachMemberOf a owl:ObjectProperty ;
     rdfs:domain ies:Assessment ;
     rdfs:range ies:ClassOfElement .
 
+building:assumedEachMemberOf a owl:ObjectProperty ;
+    rdfs:comment "The relation that obtains between an assessment a and a class of elements E if and only a has assumed as target the members of E" ;
+    rdfs:domain ies:Assessment ;
+    rdfs:range ies:ClassOfElement .
+
 # building:assessedAs
 
 building:hasQuantity a owl:ObjectProperty ;

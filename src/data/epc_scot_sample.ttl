@@ -3,6 +3,7 @@
 @prefix ex: <http://example.com/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies#> .
 @prefix iso8601: <http://iso8601.iso.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -70,3 +71,36 @@ ex:10_YrPeriod_2025-02-13 a building:EPCValidity ;
 iso8601:2025-02-13 a ies:ParticularPeriod .
 
 iso8601:2025-02-13-16-44 a ies:ParticularPeriod .
+
+# An experiment with sets of walls of differing characteristics
+
+ex:GraniteWallsAt6Rosemount a ies:FiniteClassOfElement, building:ClassOfWall ;
+    rdfs:label "Granite walls at 6 Rosemount Terrace, Aberdeen" ;
+    ies:eachMemberIsPartOf ex:6Rosemount ;
+    rdfs:subClassOf building:GraniteOrWhinstone, ex:SolidWallsOrGraniteWallsAt6Rosemount .
+    
+ex:SolidWallsAt6Rosemount a ies:FiniteClassOfElement, building:ClassOfWall ;
+    rdfs:label "Solid walls at 6 Rosemount Terrace, Aberdeen" ;
+    ies:eachMemberIsPartOf ex:6Rosemount ;
+    rdfs:subClassOf building:SolidBrick, ex:SolidWallsOrGraniteWallsAt6Rosemount .
+
+ex:SolidWallsOrGraniteWallsAt6Rosemount a ies:FiniteClassOfElement, building:ClassOfWall ;
+    rdfs:label "Solid or granite walls at 6 Rosemount Terrace, Aberdeen" ;
+    skos:note "In the absence of `owl:unionOf`, this is the union of solid walls and granite walls" ;
+    # owl:unionOf (ex:GraniteWallsAt6Rosemount ex:SolidWallsAt6Rosemount) ;
+    ies:eachMemberIsPartOf ex:6Rosemount .
+
+ex:UninsulatedWallsAt6Rosemount a ies:FiniteClassOfElement, building:ClassOfWall ;
+    rdfs:label "Uninsulated walls at 6 Rosemount Terrace, Aberdeen" ;
+    ies:eachMemberIsPartOf ex:6Rosemount ;
+    rdfs:subClassOf building:NoInsulationInWall .
+
+ex:EV_WallInsulationAt6Rosemount_At_Assessment_0180-2332 a building:AssessWallInsulation ;
+    rdfs:label "Assessment of wall insulation at 6 Rosemount Terrace, Aberdeen as assumed uninsulated" ;
+    ies:isPartOf ex:Assessment_0180-2332 ;
+    building:assumedEachMemberOf ex:UninsulatedWallsAt6Rosemount .
+
+ex:EV_WallConstructionAt6Rosemount_At_Assessment_0180-2332 a building:AssessWallConstruction ;
+    rdfs:label "Assessment of wall construction at 6 Rosemount Terrace, Aberdeen as assumed solid or granite" ;
+    ies:isPartOf ex:Assessment_0180-2332 ;
+    building:assumedEachMemberOf ex:SolidWallsOrGraniteWallsAt6Rosemount .
