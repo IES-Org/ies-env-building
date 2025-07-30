@@ -1,4 +1,4 @@
-@prefix : <file:///home/otello/ontologies/ies-building/src/ontology/ies-building1.ttl#> .
+@prefix : <http://informationexchangestandard.org/ont/building/1.0.0-rc1#> .
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ex: <http://example.com/> .
@@ -1730,7 +1730,7 @@ building:locationBoundaryPoint a owl:ObjectProperty ;
 #############   TrustMark   #############
 building:TrustMark a rdfs:Class ;
     rdfs:label "TrustMark" ;
-    rdfs:comment "TrustMark (2005) Limited is the Government Endorsed Quality Mark Scheme." ;
+    rdfs:comment "TrustMark (2005) Limited is both a registered company and a Government-Endorsed quality mark scheme for work carried out in and around the home." ;
     rdfs:subClassOf ies:GovernmentOrganisation, ies:Assessment .
 
 building:ResidentName a rdfs:Class ;
@@ -1787,12 +1787,12 @@ building:EnergySupplier a rdfs:Class ;
 building:SAP a rdfs:Class ;
     rdfs:label "Standard Assessment Procedure" ;
     rdfs:comment "The Standard Assessment Procedure (SAP) is the UK Government's recommended method for measuring the energy rating of residential properties." ;
-    rdfs:subClassOf ies:Assessment .
+    rdfs:subClassOf building:EnergyPerformanceAssessment     .
 
 building:RdSAP a rdfs:Class ;
     rdfs:label "Reduced Data Standard Assessment Procedure" ;
     rdfs:comment "The Reduced Data Standard Assessment Procedure (RdSAP) is a simplified version of the Standard Assessment Procedure (SAP) used for existing dwellings." ;
-    rdfs:subClassOf ies:Assessment .
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
 
 building:RdSAPTransaction a rdfs:Class ;
     rdfs:label "RdSAP Transaction" ;
@@ -2115,3 +2115,69 @@ building:UpgradeBoilerSameFuel a building:RdSAPWorkType ;
 building:WindTurbine a building:RdSAPWorkType ;
     rdfs:label "Wind Turbine" ;
     rdfs:comment "A RdSAP work type for installing wind turbines." .
+
+building:ExposureZone a rdfs:Class ;
+    rdfs:label "Exposure Zone" ;
+    rdfs:comment "A part of a `building:Space` exposed to external elements." ;
+    rdfs:subClassOf building:Space .
+
+building:CombustionVentilationAcceptable a rdfs:Class ;
+    rdfs:label "Combustion Ventilation Acceptable" ;
+    rdfs:comment "A `building:AssessHeatingSystem` establishing if the ventilation for combustion processes is acceptable or not." ;
+    rdfs:subClassOf building:AssessHeatingSystem .
+
+building:Defects a rdfs:Class ;
+    rdfs:label "Defects" ;
+    rdfs:comment "A part of a `building:BuiltEntity` having one or more structural defects." ;
+    rdfs:subClassOf building:BuiltEntity .
+
+building:CracksPointingDefects a rdfs:Class ;
+    rdfs:label "Cracks or Pointing Defects" ;
+    rdfs:comment "A `building:Defects` covering cracks and pointing defects." ;
+    rdfs:subClassOf building:Defects .
+
+building:StructuralDefect a rdfs:Class ;
+    rdfs:label "Structural Defect" ;
+    rdfs:comment "A `building:Defects` covering structural defects." ;
+    rdfs:subClassOf building:Defects .
+
+building:Leaks a rdfs:Class ;
+    rdfs:label "Leaks" ;
+    rdfs:comment "A `building:Defects` covering leaks." ;
+    rdfs:subClassOf building:Defects .
+
+building:Condensation a rdfs:Class ;
+    rdfs:label "Condensation" ;
+    rdfs:comment "A `building:Defects` covering condensation issues." ;
+    rdfs:subClassOf building:Defects .
+
+building:MouldGrowth a rdfs:Class ;
+    rdfs:label "Mould Growth" ;
+    rdfs:comment "A `building:Defects` covering mould growth issues." ;
+    rdfs:subClassOf building:Defects .
+
+building:RubbleinCavity a rdfs:Class ;
+    rdfs:label "Rubble in Cavity" ;
+    rdfs:comment "A `building:Defects` covering rubble in cavity." ;
+    rdfs:subClassOf building:Defects .
+
+building:RisingDamp a rdfs:Class ;
+    rdfs:label "Rising Damp" ;
+    rdfs:comment "A `building:Defects` covering rising damp." ;
+    rdfs:subClassOf building:Defects .
+
+building:WetRotDryRot a rdfs:Class ;
+    rdfs:label "Wet Rot or Dry Rot" ;
+    rdfs:comment "A `building:Defects` covering wet rot and dry rot issues." ;
+    rdfs:subClassOf building:Defects .
+
+building:OtherDescribe a rdfs:Class ;
+    rdfs:label "Other Describe" ;
+    rdfs:comment "A `building:Defects` covering other types of defects that need to be described." ;
+    rdfs:subClassOf building:Defects .
+
+building:DefectLocation a rdfs:Class ;
+    rdfs:label "Defect Location" ;
+    rdfs:comment "The location of a structural defect in a `building:Space`." ;
+    rdfs:subClassOf building:Space .
+
