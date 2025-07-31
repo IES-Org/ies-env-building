@@ -728,7 +728,7 @@ building:StructureUnitOrSpace a rdfs:Class ;
         building:StructureUnitOrSpaceState .
 
 building:StructureUnitOrSpaceState a rdfs:Class ;
-    rdfs:label "Space State" ;
+    rdfs:label "Structure Unit Or Space State" ;
     ies:powertype building:ClassOfSpaceState ;
     rdfs:comment "An `ies:State` that is the temporal state of `building:StructureUnitOrSpace`." ;
     rdfs:subClassOf ies:State .
@@ -2118,7 +2118,7 @@ building:WindTurbine a building:RdSAPWorkType ;
 
 building:ExposureZone a rdfs:Class ;
     rdfs:label "Exposure Zone" ;
-    rdfs:comment "A part of a `building:Space` exposed to external elements." ;
+    rdfs:comment "A `building:Space` related to the grade of exposure of a building to wind-driven rain." ;
     rdfs:subClassOf building:Space .
 
 building:CombustionVentilationAcceptable a rdfs:Class ;
@@ -2180,4 +2180,3 @@ building:DefectLocation a rdfs:Class ;
     rdfs:label "Defect Location" ;
     rdfs:comment "The location of a structural defect in a `building:Space`." ;
     rdfs:subClassOf building:Space .
-
