@@ -691,6 +691,7 @@ building:SAPRating a rdfs:Class ;
 building:SAPRatingValue a rdfs:Class ;
     rdfs:label "SAP Rating Value" ;
     rdfs:comment "A `building:MeasureOfTheEnvironment` that is the result SAP Rating Calculation" ;
+    skos:altLabel "Current SAP Score" ;
     rdfs:subClassOf building:MeasureOfTheEnvironment .
 
 building:SAPRatingCalculation a rdfs:Class ;
@@ -1848,7 +1849,7 @@ building:BuildiServicesHeating a rdfs:Class ;
     rdfs:subClassOf ies:TechnicalSystem .
 
 building:ValueInSquareMetres a rdfs:Class ;
-    rdfs:label "Value Square In Metres"^^xsd:string ;
+    rdfs:label "Value In Square Metres"^^xsd:string ;
     rdfs:comment "A `ies:StandardMeasureValue` for area in square metres." ;
     rdfs:subClassOf ies:StandardMeasureValue .
 
@@ -1909,10 +1910,11 @@ building:MaintenanceMeasure a rdfs:Class ;
 building:hasMeasureCategory a owl:ObjectProperty ;
     rdfs:label "has Measure Category" ;
     rdfs:domain building:RenovationProject ;
-    rdfs:range ies:ClassOfMeasure ;
+    rdfs:range building:ClassOfMeasure ;
     rdfs:comment "A relation connecting a Work Type to a Measure Category." ;
     rdfs:subPropertyOf ies:assessed .
 
+# This axiom should go in the IES ontology along with building:ClassOfMeasure.
 ies:Measure a rdfs:Class ;
     ies:powertype building:ClassOfMeasure .
 
@@ -2180,3 +2182,41 @@ building:DefectLocation a rdfs:Class ;
     rdfs:label "Defect Location" ;
     rdfs:comment "The location of a structural defect in a `building:Space`." ;
     rdfs:subClassOf building:Space .
+
+building:DestructiveTestsConducted a rdfs:Class ;
+    rdfs:label "Destructive Tests Conducted" ;
+    rdfs:comment "A `ies:Assessment` using destructive methods to investigate the state of a building." ;
+    rdfs:subClassOf ies:Assessment .
+
+building:OccupancyState a rdfs:Class ;
+    rdfs:label "Occupancy State" ;
+    rdfs:comment "A temporal state of a `building:ResidentialDwelling` describing whether or not it is occupied by one or more persons." ;
+    rdfs:subClassOf ies:State .
+
+building:TypicalOccupancy a rdfs:Class ;
+    rdfs:label "Typical Occupancy" ;
+    rdfs:comment "A `building:OccupancyState` stating that a dwelling is typically occupied." ;
+    rdfs:subClassOf building:OccupancyState .
+
+building:NumberOfOccupants a rdfs:Class ;
+    rdfs:label "Number of Occupants" ;
+    rdfs:comment "The number of occupants in a `building:Structure`." ;
+    rdfs:subClassOf ies:MeasureValue, building:OccupancyState .
+
+building:hasOccupancyState a owl:ObjectProperty ;
+    rdfs:label "has Occupancy State" ;
+    rdfs:comment "A relation connecting a `building:ResidentialDwelling` to its `building:OccupancyState`." ;
+    rdfs:domain building:ResidentialDwelling ;
+    rdfs:range building:OccupancyState ;
+    rdfs:subPropertyOf ies:hasState .
+
+building:RRN a rdfs:Class ;
+    rdfs:label "RRN" ;
+    rdfs:comment "The report reference number (RRN) for Energy Performance Certificates & Recommendations reports, Action Plans, Display Energy Certificates & Advisory Reports held on the Scottish Energy Performance Certificate Register." ;
+    rdfs:seeAlso <https://www.scottishepcregister.org.uk/> ;
+    rdfs:subClassOf ies:Identifier .
+
+building:ExistingVentilationProvided a rdfs:Class ;
+    rdfs:label "Existing Ventilation Provided" ;
+    rdfs:comment "A `building:StructureUnitState` asserting whether the ventilation provided in a building is acceptable or not." ;
+    rdfs:subClassOf building:StructureUnitState .
