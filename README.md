@@ -1,6 +1,6 @@
 # IES Built Environment Ontology
 
-![IES Logo](assets/images/ies-logo-dark.png)
+![IES Logo](assets/images/IES-logo-dark.png)
 
 ## Overview
 
