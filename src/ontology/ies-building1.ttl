@@ -1731,8 +1731,18 @@ building:locationBoundaryPoint a owl:ObjectProperty ;
 #############   TrustMark   #############
 building:TrustMark a rdfs:Class ;
     rdfs:label "TrustMark" ;
-    rdfs:comment "TrustMark (2005) Limited is both a registered company and a Government-Endorsed quality mark scheme for work carried out in and around the home." ;
-    rdfs:subClassOf ies:GovernmentOrganisation, ies:Assessment .
+    rdfs:comment "TrustMark (2005) Limited is a not-for-profit organisation, operating under a Master Licence Agreement, issued by the Government's Department for Business & Trade." ;
+    rdfs:subClassOf ies:Organisation .
+
+building:TrustMarkAssessment a rdfs:Class ;
+    rdfs:label "TrustMark Assessment" ;
+    rdfs:comment "A `building:Assessment` carried out following the TrustMark Government-Endorsed quality scheme for home improvements." ;
+    rdfs:subClassOf building:Assessment .
+
+building:Resident a rdfs:Class ;
+    rdfs:label "Resident" ;
+    rdfs:comment "A temporal state of a Resposible Actor whose legal domicile is a `building:Structure`." ;
+    rdfs:subClassOf ies:inResidence .
 
 building:ResidentName a rdfs:Class ;
     rdfs:label "Resident Name" ;
@@ -1742,43 +1752,54 @@ building:ResidentName a rdfs:Class ;
 building:ResidentPersonName a rdfs:Class ;
     rdfs:label "Resident Person Name" ;
     rdfs:comment "The name of a person that has residence in a given `building:Structure`." ;
-    rdfs:subClassOf ies:PersonName, building:ResidentName .
+    rdfs:subClassOf ies:PersonName .
 
 building:isLocatedIn a owl:ObjectProperty ;
     rdfs:label "is Located In" ;
-    rdfs:domain building:ResidentName ;
+    rdfs:domain building:Resident ;
     rdfs:range building:Structure ;
-    rdfs:comment "A sibling property of `ies:visits`  connecting a `building:ResidentName` to a location (`building:Structure`) in which it is located." ;
+    rdfs:comment "A sibling property of `ies:visits` connecting a `building:Resident` to a location (`building:Structure`) in which it is located." ;
     rdfs:subPropertyOf ies:inLocation .
 
 building:livesIn a owl:ObjectProperty ;
     rdfs:label "Lives In" ;
-    rdfs:domain building:ResidentPersonName ;
-    rdfs:range building:Structure ; 
-    rdfs:comment "A relation connecting a `building:ResidentPersonName` to a location (`building:Structure`) in which they live." ;
+    rdfs:domain building:Resident ;
+    rdfs:range building:ResidentialDwelling ; 
+    rdfs:comment "A relation connecting a `building:Resident` to a location (`building:ResidentialDwelling`) in which they live." ;
     rdfs:subPropertyOf building:isLocatedIn .
 
 building:Tenure a rdfs:Class ;
     rdfs:label "Tenure" ;
-    rdfs:comment "A `ies:PeriodOfTime` during which   the legal right to live in a particular building or to use a particular piece of land during a fixed period of time. ." ;
+    rdfs:comment "The temporal state of `building:StructureUnitOrSpace` during which a property is occupied for a particular purpose, such as residence or business, and the legal rights associated with that occupation. It can refer to the ownership or rental status of a property." ;
     skos:example "Owner Occupied", "Private Rental Sector", "Social Housing", "Other" ;
-    rdfs:subClassOf ies:PeriodOfTime .
+    rdfs:subClassOf building:StructureUnitOrSpaceState .
 
 building:Installer a rdfs:Class ;
     rdfs:label "Installer" ;
-    rdfs:comment "An `ies:Person` that installs a `building:TechnicalSystem`." ;
-    rdfs:subClassOf ies:Person, ies:Supplier .
+    rdfs:comment "An `ies:EventParticipant` where a `ies:ResponsibleActor` installs a `building:TechnicalSystem`." ;
+    rdfs:subClassOf ies:EventParticipant .
+
+building:TMInstaller a rdfs:Class ;
+    rdfs:label "TrustMark Installer" ;
+    rdfs:comment "An `building:Installer` that has been certified under the TrustMark quality scheme." ;
+    rdfs:subClassOf building:Installer .
+
+building:TMLicence a rdfs:Class ;
+    rdfs:label "TrustMark Licence" ;
+    rdfs:comment "A `ies:IndividualDocument` certifying the competency and quality workmanship of a TrustMark Registered Business." ;
+    rdfs:subClassOf ies:IndividualDocument .
 
 building:TMLicenceNumber a rdfs:Class ;
     rdfs:label "TrustMark Licence Number" ;
     rdfs:comment "The licence number a business obtains upon completing the TrustMark certification." ;
     rdfs:subClassOf ies:Identifier .
-building:hasTMLicenseNumber a owl:ObjectProperty ;
-    rdfs:label "has TrustMark Licence Number" ;
-    rdfs:domain building:Installer ;
-    rdfs:range building:TMLicenceNumber ; 
-    rdfs:comment "A relation connecting a contractor to the `building:TMLicenceNumber` of the employing organisation." ;
-    rdfs:subPropertyOf ies:isIdentifiedBy .
+
+building:hasTMLicense a owl:ObjectProperty ;
+    rdfs:label "has TrustMark Licence" ;
+    rdfs:domain building:TMInstaller ;
+    rdfs:range building:TMLicence ; 
+    rdfs:comment "A relation between a `building:TMInstaller` and an asset (TrustMark licence) in their possession." ;
+    rdfs:subPropertyOf ies:inPossessionOf .
 
 building:EnergySupplier a rdfs:Class ;
     rdfs:label "Energy Supplier " ;
@@ -2191,7 +2212,7 @@ building:DestructiveTestsConducted a rdfs:Class ;
 building:OccupancyState a rdfs:Class ;
     rdfs:label "Occupancy State" ;
     rdfs:comment "A temporal state of a `building:ResidentialDwelling` describing whether or not it is occupied by one or more persons." ;
-    rdfs:subClassOf ies:State .
+    rdfs:subClassOf building:StructureUnitOrSpaceState   .
 
 building:TypicalOccupancy a rdfs:Class ;
     rdfs:label "Typical Occupancy" ;
