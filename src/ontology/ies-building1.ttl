@@ -1521,6 +1521,16 @@ building:ClassOfHeatingControlSystem a rdfs:Class ;
     rdfs:label "Class Of Heating Control System" ;
     rdfs:comment "A `building:ClassOfTechnicalSystem` that classifies `building:HeatingControlSystems" .
 
+building:UKCtrl_2204 a building:ClassOfHeatingControlSystem ;
+    rdfs:label "UK Heating Control Code 2204" ;
+    rdfs:comment "Control code 2204 for `building:StructureUnits` with programmer and room thermostat" ;
+    rdfs:seeAlso <https://files.bregroup.com/SAP/SAP-2012_9-92.pdf> ;
+    skos:note "There are a large number of codes as in the link above page 212 able 4e" ;
+    ies:isIdentifiedBy [
+        a ies:Representation ;
+        ies:representationValue "2204" 
+    ] .
+
 building:UKCtrl_2106 a building:ClassOfHeatingControlSystem ;
     rdfs:label "UK Heating Control Code 2106" ;
     rdfs:comment "Control code 2106 for `building:StructureUnits` with programmer, room thermostat and TRVs" ;
