@@ -1546,6 +1546,11 @@ building:HeatingSystem a rdfs:Class ;
     rdfs:comment "A technical system that is designed for heating one structure unit, a group of structure units, or a space" ;
     rdfs:subClassOf building:TechnicalSystem .
 
+building:HeatStorageSystem a rdfs:Class ;
+    rdfs:label "Heat Storage System" ;
+    rdfs:comment "A heating system that stores thermal energy for later use." ;
+    rdfs:subClassOf building:HeatingSystem .
+
 building:HydronicHeatDistributionSystem a rdfs:Class ;
     rdfs:label "Hydronic Heat Distribution System" ;
     rdfs:comment "A heat distribution system that operates by circulating hot liquid water through a network of pipes" ;
