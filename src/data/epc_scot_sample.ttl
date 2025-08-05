@@ -87,7 +87,7 @@ ex:SolidWallsAt6Rosemount a ies:FiniteClassOfElement, building:ClassOfWall ;
 ex:SolidWallsOrGraniteWallsAt6Rosemount a ies:FiniteClassOfElement, building:ClassOfWall ;
     rdfs:label "Solid or granite walls at 6 Rosemount Terrace, Aberdeen" ;
     skos:note "In the absence of `owl:unionOf`, this is the union of solid walls and granite walls" ;
-    # owl:unionOf (ex:GraniteWallsAt6Rosemount ex:SolidWallsAt6Rosemount) ;
+    owl:unionOf (ex:GraniteWallsAt6Rosemount ex:SolidWallsAt6Rosemount) ;
     ies:eachMemberIsPartOf ex:6Rosemount .
 
 ex:UninsulatedWallsAt6Rosemount a ies:FiniteClassOfElement, building:ClassOfWall ;

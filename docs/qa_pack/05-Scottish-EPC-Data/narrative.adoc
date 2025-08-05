@@ -1,0 +1,246 @@
+= Extending IES Building Ontology with Scottish EPC Data
+
+== Background
+
+While Scotland follows the same EPC methodology as the rest of the UK, it has its own set of EPC data. This data is available from a different register and therefore may contain additional content.  The work covered here is to extend the IES Building Ontology with this Scottish EPC data, ensuring that it is compatible with the existing ontology and can be used in conjunction with the data from the rest of the UK.
+
+The result of the requirements can be found link:docs/requirements/05-Scottish-EPC-Data.adoc[here].
+
+== Sample Data
+
+The sample data used in this work is available in the file link:src/data/epc_scot_sample.ttl[epc_scot_sample.ttl]. This file contains a small subset of Scottish EPC data, which has been manually curated to ensure it is representative of the types of data found in the full Scottish EPC register.  It is one row of the file link:src/data/2025Q1.csv[2025Q1.csv] and is used to test the ontology extensions and the SPARQL queries.  The row from the CSV expressed in json is as follows:
+
+include::../../../src/data/RosemountTerrace6-sample.json[][sample data in json format]
+
+== Ontology Extensions
+
+=== Multiple Class Values
+
+The Scottish EPC data includes elements that can belong to multiple classes. For example, a wall may be classified as either a solid wall or a granite wall. To accommodate this, the ontology has been extended to allow for multiple class values. 
+
+Where the instance belongs to multiple classes or has multiple values for a given `owl:ObjectProperty` or `owl:DataProperty` the conventional approach to create additional triples to represent this. However there are a few cases where this does not work.  When we are dealing with a group of elements rather than individual instances, we need to use a different approach.  For example, our sample data at 6 Rosemount Terrace has data as follows:
+
+    "WALL_DESCRIPTION": "Granite or whinstone, as built, no insulation (assumed) | Solid brick, as built, no insulation (assumed) "
+
+We interpret this as meaning that the individuals walls at 6 Rosemount Terrace are either granite or whinstone, *or* solid brick.  
+
+Our previously established pattern applies but need some additional work to handle the case where the class is not a single class but a union of classes.  The usual approach is via `owl:unionOf` property.  This allows us to create a class that is the union of multiple classes, which can then be used to classify the elements in the sample data.  There is some debate about how much `owl` modelling can be done in IES.  To date the only `owl` construct in use is `owl:ObjectProperty` and `owl:DataProperty`.
+
+To make explicit we create the union class and then make the individual classes subclasses of this union class.  For example, in our sample data we have the following classes:
+
+```turtle
+ex:SolidWallsAt6Rosemount a ies:FiniteClassOfElement, building:ClassOfWall ;
+    rdfs:label "Solid walls at 6 Rosemount Terrace, Aberdeen" ;
+    ies:eachMemberIsPartOf ex:6Rosemount ;
+    rdfs:subClassOf building:SolidBrick, ex:SolidWallsOrGraniteWallsAt6Rosemount .
+
+ex:GraniteWallsAt6Rosemount a ies:FiniteClassOfElement, building:ClassOfWall ;
+    rdfs:label "Granite walls at 6 Rosemount Terrace, Aberdeen" ;
+    ies:eachMemberIsPartOf ex:6Rosemount ;
+    rdfs:subClassOf building:GraniteWall, ex:SolidWallsOrGraniteWallsAt6Rosemount .
+
+ex:SolidWallsOrGraniteWallsAt6Rosemount a ies:FiniteClassOfElement, building:ClassOfWall ;
+    rdfs:label "Solid or granite walls at 6 Rosemount Terrace, Aberdeen" ;
+    skos:note "In the absence of `owl:unionOf`, this is the union of solid walls and granite walls" ;
+    owl:unionOf (ex:GraniteWallsAt6Rosemount ex:SolidWallsAt6Rosemount) ;
+    ies:eachMemberIsPartOf ex:6Rosemount .
+```
+
+This allows us to represent the fact that the walls at 6 Rosemount Terrace are either solid or granite.  We recommend additionally using the `skos:note` property to provide a human-readable explanation of the union class, as shown above.  Note the explicit `rdfs:subClassOf` the union class, which is implied if we rely on `owl` and some inference.  In the example above, we have added the `owl:unionOf` property, this is a useful way to document the ontology and make it easier to understand as shown above.
+
+Another consideration for multiple values is whether there should be a distinction between primary and secondary values. This is especially prevalent when it comes to heating systems and energy sources.  We could specialize `building:isHeatedBy` with `building:isPrimarilyHeatedBy` and `building:isSecondarilyHeatedBy` properties.  This would allow us to distinguish between the primary and secondary heating systems, which is useful for understanding the energy performance of a building.  
+
+=== Assumed Values
+
+As you can see in the sample data, there are cases where the EPC assessor has assumed a value for a property.  For example, the `WALL_DESCRIPTION` property has a value of "Granite or whinstone, as built, no insulation (assumed)".  This means that the assessor has assumed that the wall has insulation, but this is not explicitly stated in the data.
+
+To achieve this we have extended the ontology to include two new properties `building:assumedStateForEnergyPerformance`, to indicate that the state being asserted is based on an assumption; and `building:assumedEachMemberOf`, which operates at the class level.  
+
+```turtle
+building:assumedStateForEnergyPerformance a owl:ObjectProperty ;
+    rdfs:label "assumed state for EPC" ;
+    rdfs:domain building:EnergyPerformanceAssessment ;
+    rdfs:range ies:State ;
+    rdfs:comment "A relation that holds between a `building:EnergyPerformanceAssessment` and a `ies:State` that is the target of the assessment where the assessor has made a claim without any particular evidence." ;
+    rdfs:subPropertyOf ies:assessed .    
+
+building:assumedEachMemberOf a owl:ObjectProperty ;
+    rdfs:comment "The relation that obtains between an assessment a and a class of elements E if and only a has assumed as target the members of E" ;
+    rdfs:domain ies:Assessment ;
+    rdfs:range ies:ClassOfElement .
+
+```
+
+The effect of this is to simplify the various classes in the taxonomies that had explicit assumed values, such as `building:InsulatedAssumed`, `building:LimitedInsulationAssumed`, and `building:NoInsulationAssumedInRoof`.
+
+=== Renewable Energy Sources
+
+While `ies-building` includes a range of renewable energy sources, the Scottish EPC data introduces
+additional  categories  that  need  to  be  incorporated. It additionally includes specific field describing the nature of renewables deployed.  There is some confusion about how this field would interact with heating systems and their fuel types.  The sample data from another row in the Scottish EPC data is as follows:
+
+```json
+{
+  "BUILDING_REFERENCE_NUMBER": "1000006592",
+  "OSG_REFERENCE_NUMBER": "130079282",
+  "ADDRESS1": "42 ALLTAN PLACE",
+  "ADDRESS2": "CULLODEN",
+  "ADDRESS3": "INVERNESS",
+  "POSTCODE": "IV2 7TB",
+  "INSPECTION_DATE": "2024-09-08",
+  "TYPE_OF_ASSESSMENT": "RdSAP, existing dwelling",
+  "LODGEMENT_DATE": "2025-02-16",
+  "ENERGY_CONSUMPTION_CURRENT": "113.00",
+  "TOTAL_FLOOR_AREA": "57",
+  "3_YR_ENERGY_COST_CURRENT": "3384.0000",
+  "3_YR_ENERGY_SAVINGS_POTENTIAL": "723.0000",
+  "CURRENT_ENERGY_EFFICIENCY": "92",
+  "CURRENT_ENERGY_RATING": "A",
+  "POTENTIAL_ENERGY_EFFICIENCY": "98",
+  "POTENTIAL_ENERGY_RATING": "A",
+  "ENVIRONMENT_IMPACT_CURRENT": "89",
+  "CURRENT_ENVIRONMENTAL_RATING": "B",
+  "ENVIRONMENT_IMPACT_POTENTIAL": "98",
+  "POTENTIAL_ENVIRONMENTAL_RATING": "A",
+  "CO2_EMISS_CURR_PER_FLOOR_AREA": "19.00",
+  "IMPROVEMENTS": "Description: Floor insulation (suspended floor); Indicative Cost: £800 - £1,200; Typical Saving: 66; Energy Rating after improvement: A 94; Environmental Rating after improvement: B 90; Green Deal Eligible: Y | Description: Time and temperature zone control; Indicative Cost: £350 - £450; Typical Saving: 77; Energy Rating after improvement: A 96; Environmental Rating after improvement: A 92; Green Deal Eligible: Y | Description: Solar water heating; Indicative Cost: £4,000 - £6,000; Typical Saving: 98; Energy Rating after improvement: A 98; Environmental Rating after improvement: A 98; Green Deal Eligible: Y | ",
+  "WALL_DESCRIPTION": "Timber frame, as built, insulated (assumed)",
+  "WALL_ENERGY_EFF": "Good",
+  "WALL_ENV_EFF": "Good",
+  "ROOF_DESCRIPTION": "Pitched, 200 mm loft insulation",
+  "ROOF_ENERGY_EFF": "Good",
+  "ROOF_ENV_EFF": "Good",
+  "FLOOR_DESCRIPTION": "Suspended, insulated (assumed)",
+  "FLOOR_ENERGY_EFF": "N/A",
+  "FLOOR_ENV_EFF": "N/A",
+  "WINDOWS_DESCRIPTION": "Description: Fully double glazed",
+  "WINDOWS_ENERGY_EFF": "Good",
+  "WINDOWS_ENV_EFF": "Good",
+  "MAINHEAT_DESCRIPTION": "Air source heat pump, radiators, electric",
+  "MAINHEAT_ENERGY_EFF": "Average",
+  "MAINHEAT_ENV_EFF": "Very Good",
+  "MAINHEATCONT_DESCRIPTION": "Programmer and room thermostat",
+  "MAINHEATC_ENERGY_EFF": "Average",
+  "MAINHEATC_ENV_EFF": "Average",
+  "SECONDHEAT_DESCRIPTION": "Room heaters, electric",
+  "SHEATING_ENERGY_EFF": "N/A",
+  "SHEATING_ENV_EFF": "N/A",
+  "HOTWATER_DESCRIPTION": "Electric immersion, off-peak",
+  "HOT_WATER_ENERGY_EFF": "Poor",
+  "HOT_WATER_ENV_EFF": "Poor",
+  "LIGHTING_DESCRIPTION": "Low energy lighting in all fixed outlets",
+  "LIGHTING_ENERGY_EFF": "Very Good",
+  "LIGHTING_ENV_EFF": "Very Good",
+  "AIR_TIGHTNESS_DESCRIPTION": "",
+  "AIR_TIGHTNESS_ENERGY_EFF": "",
+  "AIR_TIGHTNESS_ENV_EFF": "",
+  "CO2_EMISSIONS_CURRENT": "1.10",
+  "CO2_EMISSIONS_POTENTIAL": "0.70",
+  "HEATING_COST_CURRENT": "2298.0000",
+  "HEATING_COST_POTENTIAL": "1887.0000",
+  "HOT_WATER_COST_CURRENT": "858.00",
+  "HOT_WATER_COST_POTENTIAL": "546.00",
+  "LIGHTING_COST_CURRENT": "228.00",
+  "LIGHTING_COST_POTENTIAL": "228.00",
+  "ALTERNATIVE_IMPROVEMENTS": "",
+  "LZC_ENERGY_SOURCES": "Description: Air source heat pump | Description: Solar photovoltaics | ",
+  "SPACE_HEATING_DEMAND": "6519",
+  "WATER_HEATING_DEMAND": "1795",
+  "IMPACT_LOFT_INSULATION": "0",
+  "IMPACT_CAVITY_WALL_INSULATION": "0",
+  "IMPACT_SOLID_WALL_INSULATION": "0",
+  "ADDENDUM_TEXT": "",
+  "CONSTRUCTION_AGE_BAND": "1999-2002",
+  "FLOOR_HEIGHT": "2.38",
+  "DATA_ZONE": "S01003856 (Inverness Culloden and Balloch)",
+  "ENERGY_CONSUMPTION_POTENTIAL": "40.00",
+  "EXTENSION_COUNT": "0",
+  "FIXED_LIGHTING_OUTLETS_COUNT": "7",
+  "LOW_ENERGY_FIXED_LIGHT_COUNT": "7",
+  "LOW_ENERGY_LIGHTING": "100.00",
+  "FLOOR_LEVEL": "",
+  "FLAT_TOP_STOREY": "",
+  "GLAZED_AREA": "4",
+  "NUMBER_HABITABLE_ROOMS": "3",
+  "HEAT_LOSS_CORRIDOOR": "",
+  "NUMBER_HEATED_ROOMS": "3",
+  "LOCAL_AUTHORITY_LABEL": "Highland",
+  "MAINS_GAS_FLAG": "",
+  "MAIN_HEATING_CATEGORY": "heat pump with radiators or underfloor heating",
+  "MAIN_FUEL": "electricity (not community)",
+  "MAIN_HEATING_CONTROLS": "2204",
+  "MECHANICAL_VENTILATION": "natural",
+  "ENERGY_TARIFF": "dual",
+  "MULTI_GLAZE_PROPORTION": "0",
+  "GLAZED_TYPE": "not defined",
+  "NUMBER_OPEN_FIREPLACES": "0",
+  "PHOTO_SUPPLY": "Array: Roof Area: 50%; Connection: connected to dwelling’s electricity meter; | ",
+  "SOLAR_WATER_HEATING_FLAG": "N",
+  "TENURE": "owner-occupied",
+  "TRANSACTION_TYPE": "none of the above",
+  "UNHEATED_CORRIDOR_LENGTH": "",
+  "CONSTITUENCY": "00QTMT",
+  "CONSTITUENCY_LABEL": "Culloden and Ardersier",
+  "WIND_TURBINE_COUNT": "0",
+  "BUILT_FORM": "Semi-Detached",
+  "PROPERTY_TYPE": "Bungalow",
+  "DATA_ZONE_2011": "S01010572 (Inverness Culloden and Balloch - 02)",
+  "CREATED_AT": "16/02/2025 09:49:26",
+  "REPORT_REFERENCE_NUMBER": "0382-1000-9201-5364-0204"
+}
+```
+
+Notice how air source heat pump is listed as a renewable energy source (low or zero carbon energy source LZC_ENERGY_SOURCE), but it is also listed as the main heating system.  The other value in the sample is for solar photovoltaics, which is also listed as a renewable energy source but not anywhere else.  We have chosen to add `building:ElectricityGenerationSystem` to the `ies-building` ontology to represent this. The following table summarises the renewable energy sources in the Scottish EPC data and how they were incorporated into the `ies-building` ontology:
+
+[cols="3,3,3"]
+|===
+| data | energy source | heat production system
+
+| Air source heat pump
+|
+| Exists
+
+| Biomass community heating
+| Biomass (exists)
+| Assumed to be a community central heating system
+
+| Biomass main heating
+| Biomass (exists)
+| Consider using new property `building:isPrimarilyHeatedBy`
+
+| Biomass secondary heating
+| Biomass (exists)
+| Consider using new property `building:isSecondarilyHeatedBy`
+
+| Community combined heat
+|
+| New requirement
+
+| Community heat pump
+|
+| New requirement
+
+| Exhaust air heat pump
+|
+| New requirement
+
+| Ground source heat pump
+|
+| Exists
+
+| Solar photovoltaics
+|
+| New requirement
+
+| Solar water heating
+|
+| New requirement
+
+| Water source heat pump
+|
+| Exists
+
+| Wind turbine
+|
+| New requirement
+|===
+

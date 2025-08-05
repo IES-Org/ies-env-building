@@ -280,7 +280,7 @@ building:ClassOfSpaceState a rdfs:Class ;
 
 building:ClassOfStorey a rdfs:Class ;
     rdfs:label "Class Of Storey"@en ;
-    rdfs:comment """ A `ies:ClassOfEntity` that is a classifier of `Building:Storey`.  Instances of this class are `rdfs:subClass(es)Of` `building:Storey`.
+    rdfs:comment """ A `ies:ClassOfEntity` that is a classifier of `Building:Storey`.  Instances of this class are `rdfs:subClass(es)Of` `building:Storey`. 
       """ ;
     rdfs:subClassOf ies:ClassOfEntity .
 
@@ -658,7 +658,7 @@ building:InteriorOfAStructureUnit a rdfs:Class ;
 building:Roof a rdfs:Class ;
     rdfs:label "Roof"@en ;
     ies:powertype building:ClassOfRoof ;
-    rdfs:comment "A `building:BuiltEntity` that is the uppermost part of a `building:StructureOrStructureUnit` that provides protection against weather elements such as rain, snow, sunlight, and wind. It serves as a barrier between the interior of the `building:Structure` and the external environment, contributing to the structural integrity, thermal insulation, and aesthetic appearance.  In the case of a `building:StructureUnit`, it may only separate from the `building:StructureUnit` above." ;
+    rdfs:comment """A `building:BuiltEntity` that is the uppermost part of a `building:StructureOrStructureUnit` that provides protection against weather elements such as rain, snow, sunlight, and wind. It serves as a barrier between the interior of the `building:Structure` and the external environment, contributing to the structural integrity, thermal insulation, and aesthetic appearance.  In the case of a `building:StructureUnit`, it may only separate from the `building:StructureUnit` above.""" ;
     rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringROOFING>,
         <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSlabROOF> ;
     rdfs:subClassOf building:BuiltEntity,
@@ -867,7 +867,7 @@ building:VentilationClass a rdfs:Class ;
 building:Wall a rdfs:Class ;
     rdfs:label "Wall"@en ;
     ies:powertype building:ClassOfWall ;
-    rdfs:comment "A `building:BuiltEntity` that is a vertical structure that defines and encloses spaces within a building, providing support, shelter, and separation. Walls can be load-bearing, contributing to the structural integrity of the building, or non-load-bearing, primarily serving to divide interior spaces.  While openings (e.g., doors, windows) modify the geometry of a wall, they do not inherently divide it into separate entities unless the sections on either side of the opening are structurally, functionally, or materially distinct." ;
+    rdfs:comment """A `building:BuiltEntity` that is a vertical structure that defines and encloses spaces within a building, providing support, shelter, and separation. Walls can be load-bearing, contributing to the structural integrity of the building, or non-load-bearing, primarily serving to divide interior spaces.  While openings (e.g., doors, windows) modify the geometry of a wall, they do not inherently divide it into separate entities unless the sections on either side of the opening are structurally, functionally, or materially distinct.""" ;
     skos:example """
     A Long Facade Wall With Windows:
 	
@@ -1144,9 +1144,6 @@ building:Insulated a building:RoofInsulationLocation ;
     rdfs:label "Insulated (Roof)" ;
     rdfs:comment "An instance of `building:RoofInsulationLocation` that simply asserts that the `building:Roof` is insulated." .
 
-building:InsulatedAssumed a building:RoofInsulationLocation ;
-    rdfs:label "Insulated Assumed" .
-
 building:InsulatedAtRafters a building:RoofInsulationLocation ;
     rdfs:label "Insulated At Rafters" ;
     rdfs:comment "An instance of `building:RoofInsulationLocation` that asserts that the insulation of the `building:Roof` is in the rafters.  Rafters are structural components of a roof, typically a sloped beam, that extends from the ridge or peak of the roof down to the eaves." .
@@ -1175,10 +1172,6 @@ building:LimitedFloorInsulation a building:FloorInsulation ;
 building:LimitedInsulation a building:RoofInsulationLocation ;
     rdfs:label "Limited Insulation" ;
     rdfs:comment "An instance of `building:RoofInsulationLocation` that is the class of `building:Roof` with limited insulation." .
-
-building:LimitedInsulationAssumed a building:RoofInsulationLocation ;
-    rdfs:label "Limited Insulation Assumed" ;
-    rdfs:comment "An instance of `building:FloorInsulation` that is the class of `building:Floor` with an assumed limited amount insulation." .
 
 building:LoftInsulation a building:RoofInsulationLocation ;
     rdfs:label "Loft Insulation" ;
@@ -1216,10 +1209,6 @@ building:NaturalVentilation a building:VentilationClass ;
     rdfs:label "Natural Ventilation" ;
     rdfs:comment "An instance of `building:VentilationClass` that is a class of `building:StructureUnit` that has natural ventilation." ;
     rdfs:subClassOf building:StructureUnitState .
-
-building:NoInsulationAssumedInRoof a building:RoofInsulationLocation ;
-    rdfs:label "No Insulation Assumed In Roof" ;
-    rdfs:comment "An instance of `building:RoofInsulationLocation` that is the class of `building:Roof` of `building:StructureUnits` that are assumed not to have any insulation." .
 
 building:NoInsulationInFloor a building:FloorInsulation ;
     rdfs:label "No Insulation In Floor" ;
@@ -1385,6 +1374,21 @@ building:TechnicalSystemState a rdfs:Class ;
     rdfs:label "Technical System State" ;
     rdfs:comment "An `ies:State` that is a temporal state of `building:TechnicalSystem`." ;
     rdfs:subClassOf ies:State .
+
+building:ElectricityGenerationSystem a rdfs:Class ;
+    rdfs:label "Electricity Generation System" ;
+    rdfs:comment "A technical system that is designed to generate electricity." ;
+    rdfs:subClassOf building:TechnicalSystem .
+
+building:SolarPhotovoltaicSystem a rdfs:Class ;
+    rdfs:label "Solar Photovoltaic System" ;
+    rdfs:comment "An electricity generation system that converts sunlight into electricity using photovoltaic panels." ;
+    rdfs:subClassOf building:ElectricityGenerationSystem .
+
+building:WindTurbine a rdfs:Class ;
+    rdfs:label "Wind Turbine" ;
+    rdfs:comment "An electricity generation system that converts wind energy into electricity." ;
+    rdfs:subClassOf building:ElectricityGenerationSystem .
 
 ##################### from prior work on heating systems (edited) ##############################
 
@@ -1562,6 +1566,14 @@ building:RenewableEnergySource a rdfs:Class ;
     rdfs:comment "An energy source that can be replenished at a higher rate than it is consumed" ;
     rdfs:subClassOf building:EnergySource .
 
+building:Sunlight a building:RenewableEnergySource ;
+    rdfs:label "Sunlight" ;
+    rdfs:comment "The energy source that consists of electromagnetic radiation given off by the Sun." .
+
+building:Wind a building:RenewableEnergySource ;
+    rdfs:label "Wind" ;
+    rdfs:comment "The energy source that consists of the bulk movement of air." .
+
 building:ServicedWithHeating a rdfs:Class ;
     rdfs:label "Serviced With Heating" ;
     rdfs:comment "The characteristic of states of structure units or spaces that consists in having some heating system in place for heating it" ;
@@ -1605,6 +1617,16 @@ building:WarmAirHeatDistributionSystem a rdfs:Class ;
 building:WaterSourceHeatPump a rdfs:Class ;
     rdfs:label "Water Source Heat Pump" ;
     rdfs:comment "A heat pump that operates by absorbing heat from an external body of water" ;
+    rdfs:subClassOf building:HeatPump .
+
+building:ExhaustAirHeatPump a rdfs:Class ;
+    rdfs:label "Exhaust Air Heat Pump" ;
+    rdfs:comment "A heat pump that operates by absorbing heat from the exhaust air from a source." ;
+    rdfs:subClassOf building:HeatPump .
+
+building:CommunityHeatPump a rdfs:Class ;
+    rdfs:label "Community Heat Pump" ;
+    rdfs:comment "A heat pump that is designed for heating a group of structure units" ;
     rdfs:subClassOf building:HeatPump .
 
 building:Anthracite a building:Fuel ;
@@ -1678,6 +1700,20 @@ building:isHeatedBy a owl:ObjectProperty ;
     rdfs:domain building:StructureUnitOrSpaceState ;
     rdfs:range building:HeatingSystem ;
     rdfs:subPropertyOf building:isServicedBy .
+
+building:isPrimarilyHeatedBy a owl:ObjectProperty ;
+    rdfs:label "is Primarily Heated By" ;
+    rdfs:comment "The sub-relation of building:isHeatedBy that obtains between a state of a structure unit or space and the heating system that is considered the primary source of heating." ;
+    rdfs:domain building:StructureUnitOrSpaceState ;
+    rdfs:range building:HeatingSystem ;
+    rdfs:subPropertyOf building:isHeatedBy .
+
+building:isSecondarilyHeatedBy a owl:ObjectProperty ;
+    rdfs:label "is Secondarily Heated By" ;
+    rdfs:comment "The sub-relation of building:isHeatedBy that obtains between a state of a structure unit or space and a heating system that is considered a secondary or backup source of heating." ;
+    rdfs:domain building:StructureUnitOrSpaceState ;
+    rdfs:range building:HeatingSystem ;
+    rdfs:subPropertyOf building:isHeatedBy .
 
 building:isOperableWithFuel a owl:ObjectProperty ;
     rdfs:label "is Operable With Fuel" ;
