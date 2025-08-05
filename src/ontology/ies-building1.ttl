@@ -1729,10 +1729,9 @@ building:locationBoundaryPoint a owl:ObjectProperty ;
     rdfs:range ies:GeoPoint .
 
 #############   TrustMark   #############
-building:TrustMark a rdfs:Class ;
+building:TrustMark a ies:Organisation ;
     rdfs:label "TrustMark" ;
-    rdfs:comment "TrustMark (2005) Limited is a not-for-profit organisation, operating under a Master Licence Agreement, issued by the Government's Department for Business & Trade." ;
-    rdfs:subClassOf ies:Organisation .
+    rdfs:comment "TrustMark (2005) Limited is a not-for-profit organisation, operating under a Master Licence Agreement, issued by the Government's Department for Business & Trade." .
 
 building:TrustMarkAssessment a rdfs:Class ;
     rdfs:label "TrustMark Assessment" ;
@@ -1741,31 +1740,21 @@ building:TrustMarkAssessment a rdfs:Class ;
 
 building:Resident a rdfs:Class ;
     rdfs:label "Resident" ;
-    rdfs:comment "A temporal state of a Resposible Actor whose legal domicile is a `building:Structure`." ;
-    rdfs:subClassOf ies:inResidence .
-
-building:ResidentName a rdfs:Class ;
-    rdfs:label "Resident Name" ;
-    rdfs:comment "The name of a person or organisation that has residence in a given `building:Structure`." ;
-    rdfs:subClassOf ies:Name .
-
-building:ResidentPersonName a rdfs:Class ;
-    rdfs:label "Resident Person Name" ;
-    rdfs:comment "The name of a person that has residence in a given `building:Structure`." ;
-    rdfs:subClassOf ies:PersonName .
+    rdfs:comment "A temporal state of a Resposible Actor whose legal domicile is a `building:StructureUnitState`." ;
+    rdfs:subClassOf ies:InResidence .
 
 building:isLocatedIn a owl:ObjectProperty ;
     rdfs:label "is Located In" ;
     rdfs:domain building:Resident ;
-    rdfs:range building:Structure ;
-    rdfs:comment "A sibling property of `ies:visits` connecting a `building:Resident` to a location (`building:Structure`) in which it is located." ;
+    rdfs:range building:StructureUnitState ;
+    rdfs:comment "A sibling property of `ies:visits` connecting a `building:Resident` to a location (`building:StructureUnitState`) in which it is located." ;
     rdfs:subPropertyOf ies:inLocation .
 
-building:livesIn a owl:ObjectProperty ;
-    rdfs:label "Lives In" ;
-    rdfs:domain building:Resident ;
+building:residesIn a owl:ObjectProperty ;
+    rdfs:label "Resides In" ;
+    rdfs:domain ies:PersonState ;
     rdfs:range building:ResidentialDwelling ; 
-    rdfs:comment "A relation connecting a `building:Resident` to a location (`building:ResidentialDwelling`) in which they live." ;
+    rdfs:comment "A relation connecting a `ies:PersonState` to a location (`building:ResidentialDwelling`) in which they live." ;
     rdfs:subPropertyOf building:isLocatedIn .
 
 building:Tenure a rdfs:Class ;
@@ -1813,7 +1802,7 @@ building:SAP a rdfs:Class ;
 
 building:RdSAP a rdfs:Class ;
     rdfs:label "Reduced Data Standard Assessment Procedure" ;
-    rdfs:comment "The Reduced Data Standard Assessment Procedure (RdSAP) is a simplified version of the Standard Assessment Procedure (SAP) used for existing dwellings." ;
+    rdfs:comment "The Reduced Data Standard Assessment Procedure (RdSAP) is a simplified version of the Standard Assessment Procedure (SAP) used for residential properties." ;
     rdfs:subClassOf building:EnergyPerformanceAssessment .
 
 building:RdSAPTransaction a rdfs:Class ;
@@ -1841,32 +1830,32 @@ building:PlanningConstraints a rdfs:Class ;
 
 building:BuildingServicesGas a rdfs:Class ;
     rdfs:label "Building Services Gas" ;
-    rdfs:comment "The supply of gas to a building." ;
+    rdfs:comment "A `ies:TechnicalSystem` for the supply of gas to a building." ;
     rdfs:subClassOf ies:TechnicalSystem .
 
 building:BuildiServicesElectricity a rdfs:Class ;
     rdfs:label "Building Services Electricity" ;
-    rdfs:comment "The supply of electricity to a building." ;
+    rdfs:comment "A `ies:TechnicalSystem` for the supply of electricity to a building." ;
     rdfs:subClassOf ies:TechnicalSystem .
 
 building:BuildiServicesVentilation a rdfs:Class ;
     rdfs:label "Building Services Ventilation" ;
-    rdfs:comment "The supply of ventilation to a building." ;
+    rdfs:comment "A `ies:TechnicalSystem` for the supply of ventilation to a building." ;
     rdfs:subClassOf ies:TechnicalSystem .
 
 building:BuildiServicesHotWater a rdfs:Class ;
     rdfs:label "Building Services Hot Water" ;
-    rdfs:comment "The supply of hot water to a building." ;
+    rdfs:comment "A `ies:TechnicalSystem` for the supply of hot water to a building." ;
     rdfs:subClassOf ies:TechnicalSystem .
 
 building:BuildiServicesHeatingControls a rdfs:Class ;
     rdfs:label "Building Services Heating Controls" ;
-    rdfs:comment "The controls for the heating system of a building." ;
+    rdfs:comment "A `ies:TechnicalSystem` representing the controls for the heating system of a building." ;
     rdfs:subClassOf ies:TechnicalSystem .
 
 building:BuildiServicesHeating a rdfs:Class ;
     rdfs:label "Building Services Heating" ;
-    rdfs:comment "The heating system of a building." ;
+    rdfs:comment "A `ies:TechnicalSystem` representing the heating system of a building." ;
     rdfs:subClassOf ies:TechnicalSystem .
 
 building:ValueInSquareMetres a rdfs:Class ;
