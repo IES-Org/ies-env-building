@@ -248,3 +248,19 @@ Notice how air source heat pump is listed as a renewable energy source (low or z
 
 The Scottish EPC data includes specific heat storage systems that are not currently represented in the `ies-building` ontology. These systems should be added to `building:HeatingSystem`.  
 
+=== Heating System Controls Descriptions
+
+`ies-building` lists `building:HeatingSystemControl`s with numeric values that seem to be identifiers for the control system types. The Scottish EPC data includes specific descriptions of each which is useful additional content to be included.  We have extended the ontology to include a new property `building:heatingControlDescription` to allow for this.
+
+The definition of the heating control system in our chosen sample example is as follows:
+
+```turtle
+building:UKCtrl_2204 a building:ClassOfHeatingControlSystem ;
+    rdfs:label "UK Heating Control Code 2204" ;
+    rdfs:comment "Control code 2204 for `building:StructureUnits` with programmer and room thermostat" ;
+    building:heatingControlDescription "Programmer and room thermostat" ;
+    ies:isIdentifiedBy [
+        a ies:Representation ;
+        ies:representationValue "2204" 
+    ] .
+```

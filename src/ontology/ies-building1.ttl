@@ -1521,11 +1521,19 @@ building:ClassOfHeatingControlSystem a rdfs:Class ;
     rdfs:label "Class Of Heating Control System" ;
     rdfs:comment "A `building:ClassOfTechnicalSystem` that classifies `building:HeatingControlSystems" .
 
+building:heatingControlDescription a owl:DatatypeProperty ;
+    rdfs:label "Heating Control Description" ;
+    rdfs:comment "A description of the heating control system, typically a string of text" ;
+    rdfs:domain building:ClassOfHeatingControlSystem ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf ies:attribute .
+
 building:UKCtrl_2204 a building:ClassOfHeatingControlSystem ;
     rdfs:label "UK Heating Control Code 2204" ;
     rdfs:comment "Control code 2204 for `building:StructureUnits` with programmer and room thermostat" ;
+    building:heatingControlDescription "Programmer and room thermostat" ;
     rdfs:seeAlso <https://files.bregroup.com/SAP/SAP-2012_9-92.pdf> ;
-    skos:note "There are a large number of codes as in the link above page 212 able 4e" ;
+    skos:note "There are a large number of codes as in the link above page 212 table 4e" ;
     ies:isIdentifiedBy [
         a ies:Representation ;
         ies:representationValue "2204" 
@@ -1534,8 +1542,9 @@ building:UKCtrl_2204 a building:ClassOfHeatingControlSystem ;
 building:UKCtrl_2106 a building:ClassOfHeatingControlSystem ;
     rdfs:label "UK Heating Control Code 2106" ;
     rdfs:comment "Control code 2106 for `building:StructureUnits` with programmer, room thermostat and TRVs" ;
+    building:heatingControlDescription "Programmer, room thermostat and TRVs" ;
     rdfs:seeAlso <https://files.bregroup.com/SAP/SAP-2012_9-92.pdf> ;
-    skos:note "There are a large number of codes as in the link above page 212 able 4e" ;
+    skos:note "There are a large number of codes as in the link above page 212 table 4e" ;
     ies:isIdentifiedBy [
         a ies:Representation ;
         ies:representationValue "2106" 
