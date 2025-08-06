@@ -1,7 +1,7 @@
 @prefix : <http://informationexchangestandard.org/ont/building/1.0.0-rc1#> .
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix ex: <http://example.com/> .
+@prefix exa: <http://example.com/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
@@ -691,7 +691,7 @@ building:SAPRating a rdfs:Class ;
 building:SAPRatingValue a rdfs:Class ;
     rdfs:label "SAP Rating Value"@en-gb ;
     rdfs:comment "A `building:MeasureOfTheEnvironment` that is the result SAP Rating Calculation" ;
-    skos:altLabel "Current SAP Score" ;
+    skos:altLabel "Current SAP Score"@en-gb ;
     rdfs:subClassOf building:MeasureOfTheEnvironment .
 
 building:SAPRatingCalculation a rdfs:Class ;
@@ -1181,7 +1181,7 @@ building:LimitedInsulationAssumed a building:RoofInsulationLocation ;
     rdfs:label "Limited Insulation Assumed"@en-gb ;
     rdfs:comment "An instance of `building:FloorInsulation` that is the class of `building:Floor` with an assumed limited amount insulation." .
 
-building:LoftInsulation a building:RoofInsulationLocation, building:ClassOfMeasure, building:RdSAPWorkType ;
+building:LoftInsulation a building:RoofInsulationLocation, building:ClassOfMeasure ;
     rdfs:label "Loft Insulation"@en-gb ;
     rdfs:comment "An instance of `building:RoofInsulationLocation` that is the class of `building:Roof` with a loft that is insulated. A loft is a space located directly under the roof of a building, often referred to as an attic or garret." ;
     rdfs:comment "A measure category for loft insulation." ;
@@ -1274,7 +1274,7 @@ building:Sandstone a building:WallConstruction ;
     rdfs:label "Sandstone"@en-gb ;
     rdfs:comment "An instance of `building:WallConstruction` that is is a type of masonry wall constructed using sandstone blocks or stones. Sandstone is a sedimentary rock composed mainly of sand-sized mineral particles or rock fragments. " .
 
-building:SecondaryGlazing a building:GlazingType, building:RdSAPWorkType ;
+building:SecondaryGlazing a building:GlazingType ;
     rdfs:label "Secondary Glazing"@en-gb ;
     rdfs:comment "An instance of `building:GlazingType` that is  an additional window pane or glazing unit installed on the interior side of an existing window. It is typically used to enhance thermal insulation, reduce noise, and improve energy efficiency in `building:StructureUnit` without replacing the original `building:window`s." ;
     rdfs:comment "A RdSAP work type for installing secondary glazing." .
@@ -1507,6 +1507,7 @@ building:HeatPump a rdfs:Class ;
 
 building:HeatingControlSystem a rdfs:Class ;
     rdfs:label "Heating Control System"@en-gb ;
+    skos:altLabel "Building Services Heating Controls"@en-gb ;
     rdfs:comment "A technical system that is designed to be the sub-system of a heating system that regulates the operations of the whole heating system in order to maintain a desired temperature in the serviced area" ;
     ies:powertype building:ClassOfHeatingControlSystem ;
     rdfs:subClassOf building:TechnicalSystem .
@@ -1525,6 +1526,7 @@ building:UKCtrl_2106 a building:ClassOfHeatingControlSystem ;
 
 building:HeatingSystem a rdfs:Class ;
     rdfs:label "Heating System"@en-gb ;
+    skos:altLabel "Building Services Heating"@en-gb ;
     rdfs:comment "A technical system that is designed for heating one structure unit, a group of structure units, or a space" ;
     rdfs:subClassOf building:TechnicalSystem .
 
@@ -1759,13 +1761,13 @@ building:residesIn a owl:ObjectProperty ;
 
 building:Tenure a rdfs:Class ;
     rdfs:label "Tenure"@en-gb ;
-    rdfs:comment "The temporal state of `building:StructureUnitOrSpace` during which a property is occupied for a particular purpose, such as residence or business, and the legal rights associated with that occupation. It can refer to the ownership or rental status of a property." ;
+    rdfs:comment "The temporal state of `building:StructureUnitOrSpace` during which a property is occupied for a particular purpose, such as residence or business. It can refer to the ownership or rental status of a property. Tenure is also the legal rights associated with that occupation." ;
     skos:example "Owner Occupied", "Private Rental Sector", "Social Housing", "Other" ;
     rdfs:subClassOf building:StructureUnitOrSpaceState .
 
 building:Installer a rdfs:Class ;
     rdfs:label "Installer"@en-gb ;
-    rdfs:comment "An `ies:EventParticipant` where a `ies:ResponsibleActor` installs a `building:TechnicalSystem`." ;
+    rdfs:comment "An `ies:EventParticipant` where a `ies:ResponsibleActor` has a role in a `building:ConstructionProject`." ;
     rdfs:subClassOf ies:EventParticipant .
 
 building:TMInstaller a rdfs:Class ;
@@ -1793,6 +1795,7 @@ building:hasTMLicense a owl:ObjectProperty ;
 building:EnergySupplier a rdfs:Class ;
     rdfs:label "Energy Supplier "@en-gb ;
     rdfs:comment "A business supplying energy to a `building:Structure`." ;
+    skos:example "Avro Energy", "British Gas", "Bulb", "E", "EDF Energy", "E.ON Energy", "Green Network", "Green Star", "npower", "Octopus Energy", "OVO", "SSE", "ScottishPower", "Shell Energy (formerly First Utility)", "The Co-operative Energy", "The Utility Warehouse", "Utilita" ;
     rdfs:subClassOf ies:Supplier .
 
 building:SAP a rdfs:Class ;
@@ -1807,13 +1810,20 @@ building:RdSAP a rdfs:Class ;
 
 building:RdSAPTransaction a rdfs:Class ;
     rdfs:label "RdSAP Transaction"@en-gb ;
-    rdfs:comment "A transaction based on the Reduced Data Standard Assessment Procedure (RdSAP)." ;
-    rdfs:subClassOf ies:EndToEndTransaction .
+    rdfs:comment "A `ies:BusinessEvent` specifying the purpose for which the RdSAP energy performance assessment is conducted." ;
+    rdfs:subClassOf ies:BusinessEvent .
 
 building:RdSAPWorkType a rdfs:Class ;
     rdfs:label "RdSAP Work Type"@en-gb ;
     rdfs:comment "The type of work classified according to the Reduced Data Standard Assessment Procedure (RdSAP)." ;
     rdfs:subClassOf ies:ClassOfEvent .
+
+building:hasWorkType a owl:ObjectProperty ;
+    rdfs:label "has Work Type"@en-gb ;
+    rdfs:domain building:RdSAPWorkType ;
+    rdfs:range building:RenovationProject ;
+    rdfs:comment "A relation between a `building:RdSAPTransaction` and the type of work that is being performed." ;
+    rdfs:subPropertyOf ies:relationship .
 
 building:PlanningConstraints a rdfs:Class ;
     rdfs:label "Planning Constraints"@en-gb ;
@@ -1830,67 +1840,85 @@ building:PlanningConstraints a rdfs:Class ;
 
 building:BuildingServicesGas a rdfs:Class ;
     rdfs:label "Building Services Gas"@en-gb ;
-    rdfs:comment "A `ies:TechnicalSystem` for the supply of gas to a building." ;
-    rdfs:subClassOf ies:TechnicalSystem .
+    rdfs:comment "A technical system for the supply of gas to a building." ;
+    rdfs:subClassOf building:TechnicalSystem .
 
-building:BuildiServicesElectricity a rdfs:Class ;
+building:BuildingServicesElectricity a rdfs:Class ;
     rdfs:label "Building Services Electricity"@en-gb ;
-    rdfs:comment "A `ies:TechnicalSystem` for the supply of electricity to a building." ;
-    rdfs:subClassOf ies:TechnicalSystem .
+    rdfs:comment "A technical system for the supply of electricity to a building." ;
+    rdfs:subClassOf building:TechnicalSystem .
 
-building:BuildiServicesVentilation a rdfs:Class ;
+building:BuildingServicesVentilation a rdfs:Class ;
     rdfs:label "Building Services Ventilation"@en-gb ;
-    rdfs:comment "A `ies:TechnicalSystem` for the supply of ventilation to a building." ;
-    rdfs:subClassOf ies:TechnicalSystem .
+    rdfs:comment "A technical system for the supply of ventilation to a building." ;
+    rdfs:subClassOf building:TechnicalSystem .
 
-building:BuildiServicesHotWater a rdfs:Class ;
+building:BuildingServicesHotWater a rdfs:Class ;
     rdfs:label "Building Services Hot Water"@en-gb ;
-    rdfs:comment "A `ies:TechnicalSystem` for the supply of hot water to a building." ;
-    rdfs:subClassOf ies:TechnicalSystem .
-
-building:BuildiServicesHeatingControls a rdfs:Class ;
-    rdfs:label "Building Services Heating Controls"@en-gb ;
-    rdfs:comment "A `ies:TechnicalSystem` representing the controls for the heating system of a building." ;
-    rdfs:subClassOf ies:TechnicalSystem .
-
-building:BuildiServicesHeating a rdfs:Class ;
-    rdfs:label "Building Services Heating"@en-gb ;
-    rdfs:comment "A `ies:TechnicalSystem` representing the heating system of a building." ;
-    rdfs:subClassOf ies:TechnicalSystem .
+    rdfs:comment "A technical system for the supply of hot water to a building." ;
+    rdfs:subClassOf building:TechnicalSystem .
 
 building:ValueInSquareMetres a rdfs:Class ;
     rdfs:label "Value In Square Metres"^^xsd:string ;
     rdfs:comment "A `ies:StandardMeasureValue` for area in square metres." ;
     rdfs:subClassOf ies:StandardMeasureValue .
 
-# Form of buildings from PAS 2023-19 Table B.1, criterion 5
-building:Conventional a building:BuiltForm ;
+# propertyType in the data dictionary, as spefified in RdSAP Appendix S.
+building:ParkHome a building:StructureUnitType ;
+    rdfs:label "Park Home"@en-gb ;
+    rdfs:comment "An instance `building:StructureType` that is a single-storey, detached residential `building:StructureUnit` situated within private or local authority-run parks." ;
+    rdfs:subClassOf building:StructureUnitState .
+
+# PropertyConstruction in the data dictionary refers to PAS 2023-19 Table B.1, criterion 5
+# For the following 5 entities, I have used the same design pattern of Class Of Structure Unit State.
+# Why the subclass declaration has to be explicitly stated here? Isn't it assumed from the powertype?
+building:StructureUnitByWall a rdfs:Class ;
+    rdfs:label "Structure Unit by Wall"@en-gb ;
+    rdfs:comment "A `building:ClassOfStructureUnit` that is a classifier of `building:StructureUnit` by the type of wall." ;
+    rdfs:subClassOf building:ClassOfStructureUnitState .
+
+building:Conventional a building:StructureUnitByWall ;
     rdfs:label "Conventional"@en-gb ;
-    rdfs:comment "An instance of `building:BuiltForm` specified in PAS 2035:19 Table B.1, which means masonry cavity wall construction (brick and/or block) with or without render, tile hanging or other external cladding." ;
-    ies:crossingOf building:CavityWall .
+    rdfs:comment "An instance of `building:StructureUnitByWall` specified in PAS 2035:19 Table B.1, which means masonry cavity wall construction (brick and/or block) with or without render, tile hanging or other external cladding." ;
+    ies:crossingOf building:CavityWall ;
+    rdfs:subClassOf building:StructureUnitState .
 
-building:Traditional a building:BuiltForm ;
+building:Traditional a building:StructureUnitByWall ;
     rdfs:label "Traditional"@en-gb ;
-    rdfs:comment "An instance of `building:BuiltForm` specified in PAS 2035:19 Table B.1, which means constructed with solid brick or stone walls, or timber-framed walls with any infill." ;
-    ies:crossingOf building:SolidBrick, building:GraniteOrWhinstone, building:TimberFrame .
+    rdfs:comment "An instance of `building:StructureUnitByWall` specified in PAS 2035:19 Table B.1, which means constructed with solid brick or stone walls, or timber-framed walls with any infill." ;
+    ies:crossingOf building:SolidBrick, building:GraniteOrWhinstone, building:TimberFrame ;
+    rdfs:subClassOf building:StructureUnitState .
 
-building:System-built a building:BuiltForm ;
+building:System-built a building:StructureUnitByWall ;
     rdfs:label "System-built"@en-gb ;
-    rdfs:comment "An instance of `building:BuiltForm` specified in PAS 2035:19 Table B.1, which means frame (timber, steel or concrete) and pre-fabricated panel (concrete or timber, or a combination) construction, or timber-framed construction with brick or stone external cladding." ;
-    ies:crossingOf building:SystemBuilt .
+    rdfs:comment "An instance of `building:StructureUnitByWall` specified in PAS 2035:19 Table B.1, which means frame (timber, steel or concrete) and pre-fabricated panel (concrete or timber, or a combination) construction, or timber-framed construction with brick or stone external cladding." ;
+    ies:crossingOf building:SystemBuilt ;
+    rdfs:subClassOf building:StructureUnitState .
 
-building:HighRise a building:BuiltForm ;
+building:HighRise a building:StructureUnitByWall ;
     rdfs:label "High rise"@en-gb ;
-    rdfs:comment "An instance of `building:BuiltForm` specified in PAS 2035:19 Table B.1, which means over 12 metres or over four storeys in height above the ground." .
+    rdfs:comment "An instance of `building:StructureUnitByWall` specified in PAS 2035:19 Table B.1, which means over 12 metres or over four storeys in height above the ground." ;
+    rdfs:subClassOf building:StructureUnitState .
 
-building:Protected a building:BuiltForm ;
+building:Protected a building:StructureUnitByWall ;
     rdfs:label "Protected"@en-gb ;
-    rdfs:comment "An instance of `building:BuiltForm` specified in PAS 2035:19 Table B.1, which includes Listed Buildings and buildings in Conservation Areas or World Heritage Sites" .
+    rdfs:comment "An instance of `building:StructureUnitByWall` specified in PAS 2035:19 Table B.1, which includes Listed Buildings and buildings in Conservation Areas or World Heritage Sites" ;
+    rdfs:subClassOf building:StructureUnitState .
 
 building:ConstructionProject a rdfs:Class ;
     rdfs:label "Construction Project"@en-gb ;
     rdfs:comment "A type of `ies:ClassOfEvent` limited to creation, maintainance, or destruction of a `building:structure`." ;
     rdfs:subClassOf ies:Event .
+
+building:NewBuild a rdfs:Class ;
+    rdfs:label "New Build"@en-gb ;
+    rdfs:comment "A `building:ConstructionProject` that covers the construction of a new `building:structure`s." ;
+    rdfs:subClassOf building:ConstructionProject .
+
+building:Demolition a rdfs:Class ;
+    rdfs:label "Demolition"@en-gb ;
+    rdfs:comment "A `building:ConstructionProject` that covers the destruction of existing `building:structure`s." ;
+    rdfs:subClassOf building:ConstructionProject .
 
 building:RenovationProject a rdfs:Class ;
     rdfs:label "Renovation Project"@en-gb ;
@@ -1899,12 +1927,17 @@ building:RenovationProject a rdfs:Class ;
 
 building:EnergyEfficiencyProject a rdfs:Class ;
     rdfs:label "Energy Efficiency Project"@en-gb ;
-    rdfs:comment "A specific type of `building:RenovationProject` aiming to improve the energy efficiency of existing `building:structure`s." ;
+    rdfs:comment "A specific type of `building:RenovationProject` aiming to improve the energy efficiency." ;
     rdfs:subClassOf building:RenovationProject .
 
 building:RepairMaintenanceImprovement a rdfs:Class ;
     rdfs:label "Repair Maintenance and Improvement"@en-gb ;
     rdfs:comment "A generic type of `building:RenovationProject` aiming to repair, maintain, or improve existing `building:structure`s." ;
+    rdfs:subClassOf building:RenovationProject .
+
+building:OtherProject a rdfs:Class ;
+    rdfs:label "Other Project"@en-gb ;
+    rdfs:comment "A `building:RenovationProject` that does not fit into the other categories." ;
     rdfs:subClassOf building:RenovationProject .
 
 building:EnergyEfficiencyMeasure a rdfs:Class ;
@@ -1935,6 +1968,7 @@ building:ClassOfMeasure a rdfs:Class ;
     rdfs:subClassOf ies:ClassOfClassOfElement .
 
 # Measure Categories from Lodgement Data Dictionary
+# Shall I add a subclassOf declaration for each of these building:ClassOfMeasure instances?
 building:Appliance a building:ClassOfMeasure ;
     rdfs:label "Appliance"@en-gb ;
     rdfs:comment "A measure category for appliances." .
@@ -1951,7 +1985,7 @@ building:BuildingServices  a building:ClassOfMeasure ;
     rdfs:label "Building Services"@en-gb ;
     rdfs:comment "A measure category for building services." .
 
-building:CavityWallInsulation a building:ClassOfMeasure, building:RdSAPWorkType ;
+building:CavityWallInsulation a building:ClassOfMeasure ;
     rdfs:label "Cavity Wall Insulation"@en-gb ;
     rdfs:comment "A measure category for cavity wall insulation." ;
     rdfs:comment "A RdSAP work type for installing cavity wall insulation." .
@@ -2027,7 +2061,7 @@ building:Retrofit a building:ClassOfMeasure ;
     rdfs:label "Retrofit"@en-gb ;
     rdfs:comment "A measure category for retrofit projects." .
 
-building:SolidWallInsulation a building:ClassOfMeasure, building:RdSAPWorkType ;
+building:SolidWallInsulation a building:ClassOfMeasure ;
     rdfs:label "Solid Wall Insulation"@en-gb ;
     rdfs:comment "A measure category for solid wall insulation." .
 
@@ -2035,98 +2069,8 @@ building:Storage a building:ClassOfMeasure ;
     rdfs:label "Storage"@en-gb ;
     rdfs:comment "A measure category for storage systems." .
 
-# RdSAP 2012 Work Types from lodgement-data-dictionary-public-v1_6_2-230625
-building:AirOrGroundSourceHeatPump a building:RdSAPWorkType ;
-    rdfs:label "Air or Ground Source Heat Pump"@en-gb ;
-    rdfs:comment "A RdSAP work type for installing an air or ground source heat pump." .
-
-building:BiomassBoiler a building:RdSAPWorkType ;
-    rdfs:label "Biomass Boiler"@en-gb ;
-    rdfs:comment "A RdSAP work type for installing a biomass boiler." .
-
-building:ChangeHeatingToCondensingGasCondensingBoilerFuelSwitch a building:RdSAPWorkType ;
-    rdfs:label "Change Heating to Condensing Gas Condensing Boiler (Fuel Switch)"@en-gb ;
-    rdfs:comment "A RdSAP work type for changing the heating system to a condensing gas boiler, involving a fuel switch." .
-
-building:CondensingOilBoiler a building:RdSAPWorkType ;
-    rdfs:label "Condensing Oil Boiler"@en-gb ;
-    rdfs:comment "A RdSAP work type for installing a condensing oil boiler." .
-
-building:CylinderThermostat a building:RdSAPWorkType ;
-    rdfs:label "Cylinder Thermostat"@en-gb ;
-    rdfs:comment "A RdSAP work type for installing a cylinder thermostat." .
-
-building:DoubleGlazedWindows a building:RdSAPWorkType ;
-    rdfs:label "Double Glazed Windows"@en-gb ;
-    rdfs:comment "A RdSAP work type for installing double glazed windows." .
-
-building:DraughtProofing a building:RdSAPWorkType ;
-    rdfs:label "Draught Proofing"@en-gb ;
-    rdfs:comment "A RdSAP work type for installing draught proofing." .
-
-building:ExternalInsulationWithCavityWallInsulation a building:RdSAPWorkType ;
-    rdfs:label "External Insulation with Cavity Wall Insulation"@en-gb ;
-    rdfs:comment "A RdSAP work type for applying external insulation in conjunction with cavity wall insulation." .
-
-building:FlatRoofInsulation a building:RdSAPWorkType ;
-    rdfs:label "Flat Roof Insulation"@en-gb ;
-    rdfs:comment "A RdSAP work type for insulating flat roofs." .
-
-building:FloorInsulationWT a building:RdSAPWorkType ;
-    rdfs:label "Floor Insulation"@en-gb ;
-    rdfs:comment "A RdSAP work type for insulating floors." .
-
-building:FlueGasHeatRecovery a building:RdSAPWorkType ;
-    rdfs:label "Flue Gas Heat Recovery"@en-gb ;
-    rdfs:comment "A RdSAP work type for installing flue gas heat recovery systems." .
-
-building:HeatingControlsForWetCentralHeatingSystem a building:RdSAPWorkType ;
-    rdfs:label "Heating Controls for Wet Central Heating System"@en-gb ;
-    rdfs:comment "A RdSAP work type for installing heating controls for wet central heating systems." .
-
-building:HotWaterCylinderInsulation a building:RdSAPWorkType ;
-    rdfs:label "Hot Water Cylinder Insulation"@en-gb ;
-    rdfs:comment "A RdSAP work type for insulating hot water cylinders." .
-
-building:InsulatedDoors a building:RdSAPWorkType ;
-    rdfs:label "Insulated Doors"@en-gb ;
-    rdfs:comment "A RdSAP work type for installing insulated doors." .
-
-building:LowEnergyLights a building:RdSAPWorkType ;
-    rdfs:label "Low Energy Lights"@en-gb ;
-    rdfs:comment "A RdSAP work type for installing low energy lighting." .
-
-building:Micro-CHP a building:RdSAPWorkType ;
-    rdfs:label "Micro-CHP"@en-gb ;
-    rdfs:comment "A RdSAP work type for installing micro combined heat and power systems." .
-
-building:NewOrReplacementStorageHeaters a building:RdSAPWorkType ;  
-    rdfs:label "New or Replacement Storage Heaters"@en-gb ;
-    rdfs:comment "A RdSAP work type for installing new or replacing existing storage heaters." .
-
-building:Photovoltaics a building:RdSAPWorkType ;
-    rdfs:label "Photovoltaics"@en-gb ;
-    rdfs:comment "A RdSAP work type for installing photovoltaic systems." .
-
-building:ReplacementWarm-AirUnit a building:RdSAPWorkType ;
-    rdfs:label "Replacement Warm Air Unit"@en-gb ;
-    rdfs:comment "A RdSAP work type for replacing warm air units." .
-
-building:RoofRoomInsulation a building:RdSAPWorkType ;
-    rdfs:label "Roof Room Insulation"@en-gb ;
-    rdfs:comment "A RdSAP work type for insulating roof rooms." .
-
-building:SolarWaterHeating a building:RdSAPWorkType ;
-    rdfs:label "Solar Water Heating"@en-gb ;
-    rdfs:comment "A RdSAP work type for installing solar water heating systems." .
-
-building:UpgradeBoilerSameFuel a building:RdSAPWorkType ;
-    rdfs:label "Upgrade Boiler Same Fuel"@en-gb ;
-    rdfs:comment "A RdSAP work type for upgrading boilers using the same fuel type." .
-
-building:WindTurbine a building:RdSAPWorkType ;
-    rdfs:label "Wind Turbine"@en-gb ;
-    rdfs:comment "A RdSAP work type for installing wind turbines." .
+# Measure Type from Lodgement Data Dictionary
+# Continue here
 
 building:ExposureZone a rdfs:Class ;
     rdfs:label "Exposure Zone"@en-gb ;
