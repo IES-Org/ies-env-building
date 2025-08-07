@@ -14,7 +14,7 @@
 building: a owl:Ontology ;
    owl:versionInfo "1.0.0-rc1" ;
    owl:versionIRI <http://informationexchangestandard.org/ont/building/1.0.0-rc1> ;
-   dcterms:title "IES Domain Ontology - Built Environment"@en-GB ;
+   dcterms:title "IES Domain Ontology - Built Environment"@en-gb ;
    dcterms:modified "2025-07-18"^^xsd:date ;
    vann:preferredNamespacePrefix "building" ;
    vann:preferredNamespaceUri "http://informationexchangestandard.org/ont/ies-building#" ;
@@ -1181,7 +1181,7 @@ building:LimitedInsulationAssumed a building:RoofInsulationLocation ;
     rdfs:label "Limited Insulation Assumed"@en-gb ;
     rdfs:comment "An instance of `building:FloorInsulation` that is the class of `building:Floor` with an assumed limited amount insulation." .
 
-building:LoftInsulation a building:RoofInsulationLocation, building:ClassOfMeasure ;
+building:LoftInsulation a building:RoofInsulationLocation, building:ClassOfMeasureCategory ;
     rdfs:label "Loft Insulation"@en-gb ;
     rdfs:comment "An instance of `building:RoofInsulationLocation` that is the class of `building:Roof` with a loft that is insulated. A loft is a space located directly under the roof of a building, often referred to as an attic or garret." ;
     rdfs:comment "A measure category for loft insulation." ;
@@ -1507,7 +1507,7 @@ building:HeatPump a rdfs:Class ;
 
 building:HeatingControlSystem a rdfs:Class ;
     rdfs:label "Heating Control System"@en-gb ;
-    skos:altLabel "Building Services Heating Controls"@en-gb ;
+    skos:altLabel "Heating Control Services"@en-gb ;
     rdfs:comment "A technical system that is designed to be the sub-system of a heating system that regulates the operations of the whole heating system in order to maintain a desired temperature in the serviced area" ;
     ies:powertype building:ClassOfHeatingControlSystem ;
     rdfs:subClassOf building:TechnicalSystem .
@@ -1526,7 +1526,7 @@ building:UKCtrl_2106 a building:ClassOfHeatingControlSystem ;
 
 building:HeatingSystem a rdfs:Class ;
     rdfs:label "Heating System"@en-gb ;
-    skos:altLabel "Building Services Heating"@en-gb ;
+    skos:altLabel "Heating Services"@en-gb ;
     rdfs:comment "A technical system that is designed for heating one structure unit, a group of structure units, or a space" ;
     rdfs:subClassOf building:TechnicalSystem .
 
@@ -1737,8 +1737,8 @@ building:TrustMark a ies:Organisation ;
 
 building:TrustMarkAssessment a rdfs:Class ;
     rdfs:label "TrustMark Assessment"@en-gb ;
-    rdfs:comment "A `building:Assessment` carried out following the TrustMark Government-Endorsed quality scheme for home improvements." ;
-    rdfs:subClassOf building:Assessment .
+    rdfs:comment "A `building:EnergyPerformanceAssessment` that assesses the state of a building in the UK using the TrustMark quality scheme for home improvements." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
 
 building:Resident a rdfs:Class ;
     rdfs:label "Resident"@en-gb ;
@@ -1805,7 +1805,7 @@ building:SAP a rdfs:Class ;
 
 building:RdSAP a rdfs:Class ;
     rdfs:label "Reduced Data Standard Assessment Procedure"@en-gb ;
-    rdfs:comment "The Reduced Data Standard Assessment Procedure (RdSAP) is a simplified version of the Standard Assessment Procedure (SAP) used for residential properties." ;
+    rdfs:comment "The Reduced Data Standard Assessment Procedure (RdSAP) is a simplified version of the SAP used for residential properties." ;
     rdfs:subClassOf building:EnergyPerformanceAssessment .
 
 building:RdSAPTransaction a rdfs:Class ;
@@ -1815,15 +1815,8 @@ building:RdSAPTransaction a rdfs:Class ;
 
 building:RdSAPWorkType a rdfs:Class ;
     rdfs:label "RdSAP Work Type"@en-gb ;
-    rdfs:comment "The type of work classified according to the Reduced Data Standard Assessment Procedure (RdSAP)." ;
+    rdfs:comment "The type of renovation project classified according to the RdSAP. Instances of this class are `rdfs:subClassOf` `building:RenovationProject`." ;
     rdfs:subClassOf ies:ClassOfEvent .
-
-building:hasWorkType a owl:ObjectProperty ;
-    rdfs:label "has Work Type"@en-gb ;
-    rdfs:domain building:RdSAPWorkType ;
-    rdfs:range building:RenovationProject ;
-    rdfs:comment "A relation between a `building:RdSAPTransaction` and the type of work that is being performed." ;
-    rdfs:subPropertyOf ies:relationship .
 
 building:PlanningConstraints a rdfs:Class ;
     rdfs:label "Planning Constraints"@en-gb ;
@@ -1839,22 +1832,22 @@ building:PlanningConstraints a rdfs:Class ;
     rdfs:subClassOf ies:Rights .
 
 building:BuildingServicesGas a rdfs:Class ;
-    rdfs:label "Building Services Gas"@en-gb ;
+    rdfs:label "Gas Services"@en-gb ;
     rdfs:comment "A technical system for the supply of gas to a building." ;
     rdfs:subClassOf building:TechnicalSystem .
 
 building:BuildingServicesElectricity a rdfs:Class ;
-    rdfs:label "Building Services Electricity"@en-gb ;
+    rdfs:label "Electricity Services"@en-gb ;
     rdfs:comment "A technical system for the supply of electricity to a building." ;
     rdfs:subClassOf building:TechnicalSystem .
 
 building:BuildingServicesVentilation a rdfs:Class ;
-    rdfs:label "Building Services Ventilation"@en-gb ;
+    rdfs:label "Ventilation Services"@en-gb ;
     rdfs:comment "A technical system for the supply of ventilation to a building." ;
     rdfs:subClassOf building:TechnicalSystem .
 
 building:BuildingServicesHotWater a rdfs:Class ;
-    rdfs:label "Building Services Hot Water"@en-gb ;
+    rdfs:label "Hot Water Services"@en-gb ;
     rdfs:comment "A technical system for the supply of hot water to a building." ;
     rdfs:subClassOf building:TechnicalSystem .
 
@@ -1923,39 +1916,47 @@ building:Demolition a rdfs:Class ;
 building:RenovationProject a rdfs:Class ;
     rdfs:label "Renovation Project"@en-gb ;
     rdfs:comment "A `building:ConstructionProject` covering the modification of existing `building:structure`s." ;
+    ies:powertype building:RdSAPWorkType  ;
     rdfs:subClassOf building:ConstructionProject .
 
-building:EnergyEfficiencyProject a rdfs:Class ;
+building:EnergyEfficiencyProject a building:RdSAPWorkType ;
     rdfs:label "Energy Efficiency Project"@en-gb ;
     rdfs:comment "A specific type of `building:RenovationProject` aiming to improve the energy efficiency." ;
     rdfs:subClassOf building:RenovationProject .
 
-building:RepairMaintenanceImprovement a rdfs:Class ;
+building:RepairMaintenanceImprovement a building:RdSAPWorkType ;
     rdfs:label "Repair Maintenance and Improvement"@en-gb ;
     rdfs:comment "A generic type of `building:RenovationProject` aiming to repair, maintain, or improve existing `building:structure`s." ;
     rdfs:subClassOf building:RenovationProject .
 
-building:OtherProject a rdfs:Class ;
+building:OtherProject a building:RdSAPWorkType ;
     rdfs:label "Other Project"@en-gb ;
     rdfs:comment "A `building:RenovationProject` that does not fit into the other categories." ;
     rdfs:subClassOf building:RenovationProject .
 
-building:EnergyEfficiencyMeasure a rdfs:Class ;
-    rdfs:label "Energy Efficiency Measure"@en-gb ;
-    rdfs:comment "A class of measures to characterize the energy efficiency of a building." ;
+building:RenovationProjectMeasure a rdfs:Class ;
+    rdfs:label "Renovation Project Measure"@en-gb ;
+    rdfs:comment "A class of measures taken during renovation projects, e.g. a TrustMark retrofit work." ;
+    ies:powertype building:ClassOfMeasureCategory ;
     rdfs:subClassOf ies:Measure .
 
-building:MaintenanceMeasure a rdfs:Class ;
-    rdfs:label "Maintenance Measure"@en-gb ;
-    rdfs:comment "A class of measures associated to repair, maintain, or improve a building." ;
-    rdfs:subClassOf ies:Measure .
+building:ClassOfMeasureCategory a rdfs:Class ;
+    rdfs:label "Class Of Measure Category"@en-gb ;
+    rdfs:comment "A classifier for `building:RenovationProjectMeasure`." ;
+    rdfs:subClassOf building:ClassOfMeasure .
 
 building:hasMeasureCategory a owl:ObjectProperty ;
     rdfs:label "has Measure Category"@en-gb ;
-    rdfs:domain building:RenovationProject ;
-    rdfs:range building:ClassOfMeasure ;
-    rdfs:comment "A relation connecting a Work Type to a Measure Category." ;
+    rdfs:domain building:RdSAPWorkType ;
+    rdfs:range building:RenovationProjectMeasure ;
+    rdfs:comment "A `ies:assessed` relation connecting a Work Type to a Measure Category." ;
     rdfs:subPropertyOf ies:assessed .
+
+building:hasMeasureType a owl:ObjectProperty ;
+    rdfs:label "has Measure Type"@en-gb ;
+    rdfs:domain building:RdSAPWorkType ;
+    rdfs:comment "A relation between a `building:RdSAPTransaction` and the type of work that is being performed." ;
+    rdfs:subPropertyOf ies:relationship .
 
 # This axiom should go in the IES ontology along with building:ClassOfMeasure.
 ies:Measure a rdfs:Class ;
@@ -1968,109 +1969,108 @@ building:ClassOfMeasure a rdfs:Class ;
     rdfs:subClassOf ies:ClassOfClassOfElement .
 
 # Measure Categories from Lodgement Data Dictionary
-# Shall I add a subclassOf declaration for each of these building:ClassOfMeasure instances?
-building:Appliance a building:ClassOfMeasure ;
+# Shall I add a subclassOf building:RenovationProjectMeasure declaration for each of these instances?
+building:Appliance a building:ClassOfMeasureCategory ;
     rdfs:label "Appliance"@en-gb ;
     rdfs:comment "A measure category for appliances." .
 
-building:Assessment a building:ClassOfMeasure ;
+building:Assessment a building:ClassOfMeasureCategory ;
     rdfs:label "Assessment"@en-gb ;
     rdfs:comment "A measure category for assessments." .
 
-building:Boiler  a building:ClassOfMeasure ;
+building:Boiler  a building:ClassOfMeasureCategory ;
     rdfs:label "Boiler"@en-gb ;
     rdfs:comment "A measure category for boilers." .
 
-building:BuildingServices  a building:ClassOfMeasure ;
+building:BuildingServices  a building:ClassOfMeasureCategory ;
     rdfs:label "Building Services"@en-gb ;
     rdfs:comment "A measure category for building services." .
 
-building:CavityWallInsulation a building:ClassOfMeasure ;
+building:CavityWallInsulation a building:ClassOfMeasureCategory ;
     rdfs:label "Cavity Wall Insulation"@en-gb ;
     rdfs:comment "A measure category for cavity wall insulation." ;
     rdfs:comment "A RdSAP work type for installing cavity wall insulation." .
 
-building:CentralHeating a building:ClassOfMeasure ;
+building:CentralHeating a building:ClassOfMeasureCategory ;
     rdfs:label "Central Heating"@en-gb ;
     rdfs:comment "A measure category for central heating." .
 
-building:DistrictHeatingSystem a building:ClassOfMeasure ;
+building:DistrictHeatingSystem a building:ClassOfMeasureCategory ;
     rdfs:label "District Heating System"@en-gb ;
     rdfs:comment "A measure category for district heating systems." .
 
-building:DoorsAndWindows a building:ClassOfMeasure ;
+building:DoorsAndWindows a building:ClassOfMeasureCategory ;
     rdfs:label "Doors and Windows"@en-gb ;
     rdfs:comment "A measure category for doors and windows." .
 
-building:ESH a building:ClassOfMeasure ;
+building:ESH a building:ClassOfMeasureCategory ;
     rdfs:label "Electric Storage Eeating (ESH)"@en-gb ;
     rdfs:comment "A measure category for electric storage heating (ESH)." .
 
-building:HeatRecovery a building:ClassOfMeasure ;
+building:HeatRecovery a building:ClassOfMeasureCategory ;
     rdfs:label "Heat Recovery"@en-gb ;
     rdfs:comment "A measure category for heat recovery systems." .
 
-building:HotWater a building:ClassOfMeasure ;
+building:HotWater a building:ClassOfMeasureCategory ;
     rdfs:label "Hot Water"@en-gb ;
     rdfs:comment "A measure category for hot water systems." .
 
-building:Improvement a building:ClassOfMeasure ;
+building:Improvement a building:ClassOfMeasureCategory ;
     rdfs:label "Improvement"@en-gb ;
     rdfs:comment "A measure category for general improvements." .
 
-building:Insulation a building:ClassOfMeasure ;
+building:Insulation a building:ClassOfMeasureCategory ;
     rdfs:label "Insulation"@en-gb ;
     rdfs:comment "A measure category for insulation." .
 
-building:Lighting a building:ClassOfMeasure ;
+building:Lighting a building:ClassOfMeasureCategory ;
     rdfs:label "Lighting"@en-gb ;
     rdfs:comment "A measure category for lighting." .
 
-building:Maintenance a building:ClassOfMeasure ;
+building:Maintenance a building:ClassOfMeasureCategory ;
     rdfs:label "Maintenance"@en-gb ;
     rdfs:comment "A measure category for maintenance projects." .
 
-building:Micro-Generation a building:ClassOfMeasure ;
+building:Micro-Generation a building:ClassOfMeasureCategory ;
     rdfs:label "Micro-Generation"@en-gb ;
     rdfs:comment "A measure category for micro-generation systems." .
 
-building:Other a building:ClassOfMeasure ;
+building:Other a building:ClassOfMeasureCategory ;
     rdfs:label "Other"@en-gb ;
     rdfs:comment "A measure category for other elements not specified in the list." .
 
-building:OtherHeating a building:ClassOfMeasure ;
+building:OtherHeating a building:ClassOfMeasureCategory ;
     rdfs:label "Other Heating"@en-gb ;
     rdfs:comment "A measure category for other heating systems not specified in the list." .
 
-building:OtherInsulation a building:ClassOfMeasure ;
+building:OtherInsulation a building:ClassOfMeasureCategory ;
     rdfs:label "Other Insulation"@en-gb ;
     rdfs:comment "A measure category for other insulation systems not specified in the list." .
 
-building:ParkHomeInsulation a building:ClassOfMeasure ;
+building:ParkHomeInsulation a building:ClassOfMeasureCategory ;
     rdfs:label "Park Home Insulation"@en-gb ;
     rdfs:comment "A measure category for insulation specific to park homes." .
 
-building:PestControl a building:ClassOfMeasure ;
+building:PestControl a building:ClassOfMeasureCategory ;
     rdfs:label "Pest Control"@en-gb ;
     rdfs:comment "A measure category for pest control elements." .
-building:Repair a building:ClassOfMeasure ;
+building:Repair a building:ClassOfMeasureCategory ;
     rdfs:label "Repair"@en-gb ;
     rdfs:comment "A measure category for repair projects." .
 
-building:Retrofit a building:ClassOfMeasure ;
+building:Retrofit a building:ClassOfMeasureCategory ;
     rdfs:label "Retrofit"@en-gb ;
     rdfs:comment "A measure category for retrofit projects." .
 
-building:SolidWallInsulation a building:ClassOfMeasure ;
+building:SolidWallInsulation a building:ClassOfMeasureCategory ;
     rdfs:label "Solid Wall Insulation"@en-gb ;
     rdfs:comment "A measure category for solid wall insulation." .
 
-building:Storage a building:ClassOfMeasure ;
+building:Storage a building:ClassOfMeasureCategory ;
     rdfs:label "Storage"@en-gb ;
     rdfs:comment "A measure category for storage systems." .
 
-# Measure Type from Lodgement Data Dictionary
-# Continue here
+# Measure Type from Lodgement Data Dictionary to be added if needed.
 
 building:ExposureZone a rdfs:Class ;
     rdfs:label "Exposure Zone"@en-gb ;
