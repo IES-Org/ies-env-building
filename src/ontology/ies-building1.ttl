@@ -18,7 +18,7 @@ building: a owl:Ontology ;
    dcterms:modified "2025-07-18"^^xsd:date ;
    vann:preferredNamespacePrefix "building" ;
    vann:preferredNamespaceUri "http://informationexchangestandard.org/ont/ies-building#" ;
-   dcterms:license <https://spdx.org/licenses/MIT.html> .
+   dcterms:Licence <https://spdx.org/Licences/MIT.html> .
 
 building:hasQuantity a owl:ObjectProperty ;
     rdfs:domain ies:Measure ;
@@ -860,10 +860,12 @@ building:UPRN a rdfs:Class ;
     throughout its lifecycle, from planning through to demolition.'""" ;
     rdfs:seeAlso <https://www.geoplace.co.uk/blog/2020/so-what-are-these-uprns-and-usrns-that-everyone-is-talking-about> .
 
-building:VentilationClass a rdfs:Class ;
-    rdfs:label "StructureUnit by Ventilation"@en-gb ;
-    rdfs:comment "A `building:ClassOfStructureUnit` that is a classifier of `building:StructureUnit` by the type of ventilation of the `building:StructureUnit`." ;
-    rdfs:subClassOf building:ClassOfStructureUnitState .
+building:BuildingServicesVentilation a rdfs:Class ;
+    rdfs:label "Building Services Ventilation"@en-gb ;
+    skos:altLabel "StructureUnit by Ventilation"@en-gb, "Ventilation Services"@en-gb, "Type of Ventilation"@en-gb ;
+    rdfs:comment "A technical system for the supply of ventilation to a building." ;
+    rdfs:comment "This class was formally a `building:ClassOfStructureUnit` and a classifier of `building:StructureUnit` by the type of ventilation of the `building:StructureUnit`." ;
+    rdfs:subClassOf building:TechnicalSystem .
 
 building:Wall a rdfs:Class ;
     rdfs:label "Wall"@en ;
@@ -1181,7 +1183,7 @@ building:LimitedInsulationAssumed a building:RoofInsulationLocation ;
     rdfs:label "Limited Insulation Assumed"@en-gb ;
     rdfs:comment "An instance of `building:FloorInsulation` that is the class of `building:Floor` with an assumed limited amount insulation." .
 
-building:LoftInsulation a building:RoofInsulationLocation, building:ClassOfMeasureCategory ;
+building:LoftInsulation a building:RoofInsulationLocation, building:ClassOfRenovationProjectMeasure ;
     rdfs:label "Loft Insulation"@en-gb ;
     rdfs:comment "An instance of `building:RoofInsulationLocation` that is the class of `building:Roof` with a loft that is insulated. A loft is a space located directly under the roof of a building, often referred to as an attic or garret." ;
     rdfs:comment "A measure category for loft insulation." ;
@@ -1192,14 +1194,14 @@ building:Maisonette a building:StructureUnitType ;
     rdfs:comment "An instance of `building:StructureType` that is the class of `StructureUnit`. A maisonette is a self-contained residential `building:StructureUnit` that occupies part of a larger `building:Building` and typically spans two or more floors. Maisonettes often have their own private entrance from the outside, rather than a shared hallway or lobby. It combines elements of both a house and an apartment, often featuring internal stairs and sometimes a small outdoor space like a balcony or garden." ;
     rdfs:subClassOf building:Flat .
 
-building:MechanicalExtractOnly a building:VentilationClass ;
+building:MechanicalExtractOnly a building:BuildingServicesVentilation ;
     rdfs:label "Mechanical Extract Only"@en-gb ;
-    rdfs:comment "An instance of `building:VentilationClass` that is a class of `building:StructureUnit` that has mechanical extract only ventilation." ;
+    rdfs:comment "An instance of `building:BuildingServicesVentilation` that is a class of `building:StructureUnitState` that has mechanical extract only ventilation." ;
     rdfs:subClassOf building:StructureUnitState .
 
-building:MechanicalSupplyAndExtract a building:VentilationClass ;
+building:MechanicalSupplyAndExtract a building:BuildingServicesVentilation ;
     rdfs:label "Mechanical Supply And Extract"@en-gb ;
-    rdfs:comment "An instance of `building:VentilationClass` that is a class of `building:StructureUnit` that has both mechanical supply and mechanisms methods ventilation." ;
+    rdfs:comment "An instance of `building:BuildingServicesVentilation` that is a class of `building:StructureUnitState` that has both mechanical supply and mechanisms methods ventilation." ;
     rdfs:subClassOf building:StructureUnitState .
 
 building:MidTerrace a building:BuiltForm ;
@@ -1215,9 +1217,9 @@ building:MoreThan400mm_Insulation a building:RoofInsulationThickness ;
     rdfs:label "More Than 400mm Insulation"@en-gb ;
     rdfs:comment "An instance of `building:RoofInsulationThickness` that is the class of `building:Roof` with insulation that meets the specification of being thicker than 300mm." .
 
-building:NaturalVentilation a building:VentilationClass ;
+building:NaturalVentilation a building:BuildingServicesVentilation ;
     rdfs:label "Natural Ventilation"@en-gb ;
-    rdfs:comment "An instance of `building:VentilationClass` that is a class of `building:StructureUnit` that has natural ventilation." ;
+    rdfs:comment "An instance of `building:BuildingServicesVentilation` that is a class of `building:StructureUnitState` that has natural ventilation." ;
     rdfs:subClassOf building:StructureUnitState .
 
 building:NoInsulationAssumedInRoof a building:RoofInsulationLocation ;
@@ -1507,7 +1509,7 @@ building:HeatPump a rdfs:Class ;
 
 building:HeatingControlSystem a rdfs:Class ;
     rdfs:label "Heating Control System"@en-gb ;
-    skos:altLabel "Heating Control Services"@en-gb ;
+    skos:altLabel "Building Services Heating Controls"@en-gb, "Heating Control Services"@en-gb ;
     rdfs:comment "A technical system that is designed to be the sub-system of a heating system that regulates the operations of the whole heating system in order to maintain a desired temperature in the serviced area" ;
     ies:powertype building:ClassOfHeatingControlSystem ;
     rdfs:subClassOf building:TechnicalSystem .
@@ -1526,7 +1528,7 @@ building:UKCtrl_2106 a building:ClassOfHeatingControlSystem ;
 
 building:HeatingSystem a rdfs:Class ;
     rdfs:label "Heating System"@en-gb ;
-    skos:altLabel "Heating Services"@en-gb ;
+    skos:altLabel "Building Services Heating"@en-gb, "Heating Services"@en-gb ;
     rdfs:comment "A technical system that is designed for heating one structure unit, a group of structure units, or a space" ;
     rdfs:subClassOf building:TechnicalSystem .
 
@@ -1745,11 +1747,11 @@ building:Resident a rdfs:Class ;
     rdfs:comment "A temporal state of a Resposible Actor whose legal domicile is a `building:StructureUnitState`." ;
     rdfs:subClassOf ies:InResidence .
 
-building:isLocatedIn a owl:ObjectProperty ;
+building:hasDomicileIn a owl:ObjectProperty ;
     rdfs:label "is Located In"@en-gb ;
     rdfs:domain building:Resident ;
     rdfs:range building:StructureUnitState ;
-    rdfs:comment "A sibling property of `ies:visits` connecting a `building:Resident` to a location (`building:StructureUnitState`) in which it is located." ;
+    rdfs:comment "A sibling property of `ies:visits` connecting a `building:Resident` to a location (`building:StructureUnitState`) in which it has legal domicile." ;
     rdfs:subPropertyOf ies:inLocation .
 
 building:residesIn a owl:ObjectProperty ;
@@ -1757,7 +1759,7 @@ building:residesIn a owl:ObjectProperty ;
     rdfs:domain ies:PersonState ;
     rdfs:range building:ResidentialDwelling ; 
     rdfs:comment "A relation connecting a `ies:PersonState` to a location (`building:ResidentialDwelling`) in which they live." ;
-    rdfs:subPropertyOf building:isLocatedIn .
+    rdfs:subPropertyOf building:hasDomicileIn .
 
 building:Tenure a rdfs:Class ;
     rdfs:label "Tenure"@en-gb ;
@@ -1785,7 +1787,7 @@ building:TMLicenceNumber a rdfs:Class ;
     rdfs:comment "The licence number a business obtains upon completing the TrustMark certification." ;
     rdfs:subClassOf ies:Identifier .
 
-building:hasTMLicense a owl:ObjectProperty ;
+building:hasTMLicence a owl:ObjectProperty ;
     rdfs:label "has TrustMark Licence"@en-gb ;
     rdfs:domain building:TMInstaller ;
     rdfs:range building:TMLicence ; 
@@ -1832,22 +1834,20 @@ building:PlanningConstraints a rdfs:Class ;
     rdfs:subClassOf ies:Rights .
 
 building:BuildingServicesGas a rdfs:Class ;
-    rdfs:label "Gas Services"@en-gb ;
+    rdfs:label "Building Services Gas"@en-gb ;
+    skos:altLabel "Gas Services"@en-gb ;
     rdfs:comment "A technical system for the supply of gas to a building." ;
     rdfs:subClassOf building:TechnicalSystem .
 
 building:BuildingServicesElectricity a rdfs:Class ;
-    rdfs:label "Electricity Services"@en-gb ;
+    rdfs:label "Building Services Electricity"@en-gb ;
+    skos:altLabel "Electricity Services"@en-gb ;
     rdfs:comment "A technical system for the supply of electricity to a building." ;
     rdfs:subClassOf building:TechnicalSystem .
 
-building:BuildingServicesVentilation a rdfs:Class ;
-    rdfs:label "Ventilation Services"@en-gb ;
-    rdfs:comment "A technical system for the supply of ventilation to a building." ;
-    rdfs:subClassOf building:TechnicalSystem .
-
 building:BuildingServicesHotWater a rdfs:Class ;
-    rdfs:label "Hot Water Services"@en-gb ;
+    rdfs:label "Building Services Hot Water"@en-gb ;
+    skos:altLabel "Hot Water Services"@en-gb ;
     rdfs:comment "A technical system for the supply of hot water to a building." ;
     rdfs:subClassOf building:TechnicalSystem .
 
@@ -1937,18 +1937,19 @@ building:OtherProject a building:RdSAPWorkType ;
 building:RenovationProjectMeasure a rdfs:Class ;
     rdfs:label "Renovation Project Measure"@en-gb ;
     rdfs:comment "A class of measures taken during renovation projects, e.g. a TrustMark retrofit work." ;
-    ies:powertype building:ClassOfMeasureCategory ;
+    ies:powertype building:ClassOfRenovationProjectMeasure ;
     rdfs:subClassOf ies:Measure .
 
-building:ClassOfMeasureCategory a rdfs:Class ;
-    rdfs:label "Class Of Measure Category"@en-gb ;
+building:ClassOfRenovationProjectMeasure a rdfs:Class ;
+    rdfs:label "Class of Renovation Project Measure"@en-gb ;
+    skos:altLabel "Measure Category"@en-gb ;
     rdfs:comment "A classifier for `building:RenovationProjectMeasure`." ;
     rdfs:subClassOf building:ClassOfMeasure .
 
 building:hasMeasureCategory a owl:ObjectProperty ;
     rdfs:label "has Measure Category"@en-gb ;
     rdfs:domain building:RdSAPWorkType ;
-    rdfs:range building:RenovationProjectMeasure ;
+    rdfs:range building:ClassOfRenovationProjectMeasure ;
     rdfs:comment "A `ies:assessed` relation connecting a Work Type to a Measure Category." ;
     rdfs:subPropertyOf ies:assessed .
 
@@ -1956,6 +1957,13 @@ building:hasMeasureType a owl:ObjectProperty ;
     rdfs:label "has Measure Type"@en-gb ;
     rdfs:domain building:RdSAPWorkType ;
     rdfs:comment "A relation between a `building:RdSAPTransaction` and the type of work that is being performed." ;
+    rdfs:subPropertyOf ies:relationship .
+
+building:hasWorkType a owl:ObjectProperty ;
+    rdfs:label "has Work Type"@en-gb ;
+    rdfs:domain building:RdSAPWorkType ;
+    rdfs:range building:RdSAPWorkType ;
+    rdfs:comment "A relation linking particular instances of `building:RdSAPWorkType` to the type of work that is being performed, that is, one of the subclasses of `building:RenovationProjectMeasure`." ;
     rdfs:subPropertyOf ies:relationship .
 
 # This axiom should go in the IES ontology along with building:ClassOfMeasure.
@@ -1970,103 +1978,103 @@ building:ClassOfMeasure a rdfs:Class ;
 
 # Measure Categories from Lodgement Data Dictionary
 # Shall I add a subclassOf building:RenovationProjectMeasure declaration for each of these instances?
-building:Appliance a building:ClassOfMeasureCategory ;
+building:Appliance a building:ClassOfRenovationProjectMeasure ;
     rdfs:label "Appliance"@en-gb ;
     rdfs:comment "A measure category for appliances." .
 
-building:Assessment a building:ClassOfMeasureCategory ;
+building:Assessment a building:ClassOfRenovationProjectMeasure ;
     rdfs:label "Assessment"@en-gb ;
     rdfs:comment "A measure category for assessments." .
 
-building:Boiler  a building:ClassOfMeasureCategory ;
+building:Boiler  a building:ClassOfRenovationProjectMeasure ;
     rdfs:label "Boiler"@en-gb ;
     rdfs:comment "A measure category for boilers." .
 
-building:BuildingServices  a building:ClassOfMeasureCategory ;
+building:BuildingServices  a building:ClassOfRenovationProjectMeasure ;
     rdfs:label "Building Services"@en-gb ;
     rdfs:comment "A measure category for building services." .
 
-building:CavityWallInsulation a building:ClassOfMeasureCategory ;
+building:CavityWallInsulation a building:ClassOfRenovationProjectMeasure ;
     rdfs:label "Cavity Wall Insulation"@en-gb ;
     rdfs:comment "A measure category for cavity wall insulation." ;
     rdfs:comment "A RdSAP work type for installing cavity wall insulation." .
 
-building:CentralHeating a building:ClassOfMeasureCategory ;
+building:CentralHeating a building:ClassOfRenovationProjectMeasure ;
     rdfs:label "Central Heating"@en-gb ;
     rdfs:comment "A measure category for central heating." .
 
-building:DistrictHeatingSystem a building:ClassOfMeasureCategory ;
+building:DistrictHeatingSystem a building:ClassOfRenovationProjectMeasure ;
     rdfs:label "District Heating System"@en-gb ;
     rdfs:comment "A measure category for district heating systems." .
 
-building:DoorsAndWindows a building:ClassOfMeasureCategory ;
+building:DoorsAndWindows a building:ClassOfRenovationProjectMeasure ;
     rdfs:label "Doors and Windows"@en-gb ;
     rdfs:comment "A measure category for doors and windows." .
 
-building:ESH a building:ClassOfMeasureCategory ;
+building:ESH a building:ClassOfRenovationProjectMeasure ;
     rdfs:label "Electric Storage Eeating (ESH)"@en-gb ;
     rdfs:comment "A measure category for electric storage heating (ESH)." .
 
-building:HeatRecovery a building:ClassOfMeasureCategory ;
+building:HeatRecovery a building:ClassOfRenovationProjectMeasure ;
     rdfs:label "Heat Recovery"@en-gb ;
     rdfs:comment "A measure category for heat recovery systems." .
 
-building:HotWater a building:ClassOfMeasureCategory ;
+building:HotWater a building:ClassOfRenovationProjectMeasure ;
     rdfs:label "Hot Water"@en-gb ;
     rdfs:comment "A measure category for hot water systems." .
 
-building:Improvement a building:ClassOfMeasureCategory ;
+building:Improvement a building:ClassOfRenovationProjectMeasure ;
     rdfs:label "Improvement"@en-gb ;
     rdfs:comment "A measure category for general improvements." .
 
-building:Insulation a building:ClassOfMeasureCategory ;
+building:Insulation a building:ClassOfRenovationProjectMeasure ;
     rdfs:label "Insulation"@en-gb ;
     rdfs:comment "A measure category for insulation." .
 
-building:Lighting a building:ClassOfMeasureCategory ;
+building:Lighting a building:ClassOfRenovationProjectMeasure ;
     rdfs:label "Lighting"@en-gb ;
     rdfs:comment "A measure category for lighting." .
 
-building:Maintenance a building:ClassOfMeasureCategory ;
+building:Maintenance a building:ClassOfRenovationProjectMeasure ;
     rdfs:label "Maintenance"@en-gb ;
     rdfs:comment "A measure category for maintenance projects." .
 
-building:Micro-Generation a building:ClassOfMeasureCategory ;
+building:Micro-Generation a building:ClassOfRenovationProjectMeasure ;
     rdfs:label "Micro-Generation"@en-gb ;
     rdfs:comment "A measure category for micro-generation systems." .
 
-building:Other a building:ClassOfMeasureCategory ;
+building:Other a building:ClassOfRenovationProjectMeasure ;
     rdfs:label "Other"@en-gb ;
     rdfs:comment "A measure category for other elements not specified in the list." .
 
-building:OtherHeating a building:ClassOfMeasureCategory ;
+building:OtherHeating a building:ClassOfRenovationProjectMeasure ;
     rdfs:label "Other Heating"@en-gb ;
     rdfs:comment "A measure category for other heating systems not specified in the list." .
 
-building:OtherInsulation a building:ClassOfMeasureCategory ;
+building:OtherInsulation a building:ClassOfRenovationProjectMeasure ;
     rdfs:label "Other Insulation"@en-gb ;
     rdfs:comment "A measure category for other insulation systems not specified in the list." .
 
-building:ParkHomeInsulation a building:ClassOfMeasureCategory ;
+building:ParkHomeInsulation a building:ClassOfRenovationProjectMeasure ;
     rdfs:label "Park Home Insulation"@en-gb ;
     rdfs:comment "A measure category for insulation specific to park homes." .
 
-building:PestControl a building:ClassOfMeasureCategory ;
+building:PestControl a building:ClassOfRenovationProjectMeasure ;
     rdfs:label "Pest Control"@en-gb ;
     rdfs:comment "A measure category for pest control elements." .
-building:Repair a building:ClassOfMeasureCategory ;
+building:Repair a building:ClassOfRenovationProjectMeasure ;
     rdfs:label "Repair"@en-gb ;
     rdfs:comment "A measure category for repair projects." .
 
-building:Retrofit a building:ClassOfMeasureCategory ;
+building:Retrofit a building:ClassOfRenovationProjectMeasure ;
     rdfs:label "Retrofit"@en-gb ;
     rdfs:comment "A measure category for retrofit projects." .
 
-building:SolidWallInsulation a building:ClassOfMeasureCategory ;
+building:SolidWallInsulation a building:ClassOfRenovationProjectMeasure ;
     rdfs:label "Solid Wall Insulation"@en-gb ;
     rdfs:comment "A measure category for solid wall insulation." .
 
-building:Storage a building:ClassOfMeasureCategory ;
+building:Storage a building:ClassOfRenovationProjectMeasure ;
     rdfs:label "Storage"@en-gb ;
     rdfs:comment "A measure category for storage systems." .
 
@@ -2074,7 +2082,7 @@ building:Storage a building:ClassOfMeasureCategory ;
 
 building:ExposureZone a rdfs:Class ;
     rdfs:label "Exposure Zone"@en-gb ;
-    rdfs:comment "A `building:Space` related to the grade of exposure of a building to wind-driven rain." ;
+    rdfs:comment "A part of `building:Space` related to the grade of exposure of a building to wind-driven rain." ;
     rdfs:subClassOf building:Space .
 
 building:CombustionVentilationAcceptable a rdfs:Class ;
@@ -2082,60 +2090,88 @@ building:CombustionVentilationAcceptable a rdfs:Class ;
     rdfs:comment "A `building:AssessHeatingSystem` establishing if the ventilation for combustion processes is acceptable or not." ;
     rdfs:subClassOf building:AssessHeatingSystem .
 
-building:Defects a rdfs:Class ;
-    rdfs:label "Defects"@en-gb ;
-    rdfs:comment "A part of a `building:BuiltEntity` having one or more structural defects." ;
-    rdfs:subClassOf building:BuiltEntity .
+building:Defect a rdfs:Class ;
+    rdfs:label "Defect"@en-gb ;
+    rdfs:comment "A temporal state of a `building:BuiltEntity` having one or more structural defects." ;
+    ies:powertype building:DefectType ;
+    rdfs:subClassOf building:BuiltEntityState .
 
-building:CracksPointingDefects a rdfs:Class ;
+building:DefectType a rdfs:Class ;
+    rdfs:label "Defect Type"@en-gb ;
+    rdfs:comment "A `building:ClassOfBuiltEntityState` that is a classifier of `building:Defect`. Instances of this class are `rdfs:subClassOf` `building:Defect`." ;
+    rdfs:subClassOf building:ClassOfBuiltEntityState .
+
+building:CracksPointingDefects a building:DefectType ;
     rdfs:label "Cracks or Pointing Defects"@en-gb ;
-    rdfs:comment "A `building:Defects` covering cracks and pointing defects." ;
-    rdfs:subClassOf building:Defects .
+    rdfs:comment "A `building:Defect` covering cracks and pointing defects." ;
+    rdfs:subClassOf building:Defect .
 
-building:StructuralDefect a rdfs:Class ;
+building:StructuralDefect a building:DefectType ;
     rdfs:label "Structural Defect"@en-gb ;
-    rdfs:comment "A `building:Defects` covering structural defects." ;
-    rdfs:subClassOf building:Defects .
+    rdfs:comment "A `building:Defect` covering structural defects." ;
+    rdfs:subClassOf building:Defect .
 
-building:Leaks a rdfs:Class ;
+building:Leaks a building:DefectType ;
     rdfs:label "Leaks"@en-gb ;
-    rdfs:comment "A `building:Defects` covering leaks." ;
-    rdfs:subClassOf building:Defects .
+    rdfs:comment "A `building:Defect` covering leaks." ;
+    rdfs:subClassOf building:Defect .
 
-building:Condensation a rdfs:Class ;
+building:Condensation a building:DefectType ;
     rdfs:label "Condensation"@en-gb ;
-    rdfs:comment "A `building:Defects` covering condensation issues." ;
-    rdfs:subClassOf building:Defects .
+    rdfs:comment "A `building:Defect` covering condensation issues." ;
+    rdfs:subClassOf building:Defect .
 
-building:MouldGrowth a rdfs:Class ;
+building:MouldGrowth a building:DefectType ;
     rdfs:label "Mould Growth"@en-gb ;
-    rdfs:comment "A `building:Defects` covering mould growth issues." ;
-    rdfs:subClassOf building:Defects .
+    rdfs:comment "A `building:Defect` covering mould growth issues." ;
+    rdfs:subClassOf building:Defect .
 
-building:RubbleinCavity a rdfs:Class ;
+building:RubbleinCavity a building:DefectType ;
     rdfs:label "Rubble in Cavity"@en-gb ;
-    rdfs:comment "A `building:Defects` covering rubble in cavity." ;
-    rdfs:subClassOf building:Defects .
+    rdfs:comment "A `building:Defect` covering rubble in cavity." ;
+    rdfs:subClassOf building:Defect .
 
-building:RisingDamp a rdfs:Class ;
+building:RisingDamp a building:DefectType ;
     rdfs:label "Rising Damp"@en-gb ;
-    rdfs:comment "A `building:Defects` covering rising damp." ;
-    rdfs:subClassOf building:Defects .
+    rdfs:comment "A `building:Defect` covering rising damp." ;
+    rdfs:subClassOf building:Defect .
 
-building:WetRotDryRot a rdfs:Class ;
+building:WetRotDryRot a building:DefectType ;
     rdfs:label "Wet Rot or Dry Rot"@en-gb ;
-    rdfs:comment "A `building:Defects` covering wet rot and dry rot issues." ;
-    rdfs:subClassOf building:Defects .
+    rdfs:comment "A `building:Defect` covering wet rot and dry rot issues." ;
+    rdfs:subClassOf building:Defect .
 
-building:OtherDescribe a rdfs:Class ;
+building:OtherDescribe a building:DefectType ;
     rdfs:label "Other Describe"@en-gb ;
-    rdfs:comment "A `building:Defects` covering other types of defects that need to be described." ;
-    rdfs:subClassOf building:Defects .
+    rdfs:comment "A `building:Defect` covering other types of defects that need to be described." ;
+    rdfs:subClassOf building:Defect .
 
+building:hasDefectType a owl:ObjectProperty ;
+    rdfs:label "has Defect Type"@en-gb ;
+    rdfs:domain building:Defect ;
+    rdfs:range building:DefectType ;
+    rdfs:comment "A relation connecting a `building:Defect` to its `building:DefectType`." ;
+    rdfs:subPropertyOf ies:hasState .
+
+building:isDefectOf a owl:ObjectProperty ;
+    rdfs:label "is Defect Of"@en-gb ;
+    rdfs:domain building:Defect ;
+    rdfs:range ies:BuiltEntity ;
+    rdfs:comment "A relation connecting a `building:Defect` to the `ies:BuiltEntity` it is associated with." ;
+    rdfs:subPropertyOf ies:isStateOf .
+
+# The data model contains a list of 13 defect locations. Do we need to create a class/instance for each of them?
 building:DefectLocation a rdfs:Class ;
     rdfs:label "Defect Location"@en-gb ;
     rdfs:comment "The location of a structural defect in a `building:Space`." ;
-    rdfs:subClassOf building:Space .
+    rdfs:subClassOf ies:Location .
+
+building:hasDefectLocation a owl:ObjectProperty ;
+    rdfs:label "has Defect Location"@en-gb ;
+    rdfs:domain building:Defect ;
+    rdfs:range building:DefectLocation ;
+    rdfs:comment "A relation connecting a `building:Defect` to its `building:DefectLocation`." ;
+    rdfs:subPropertyOf ies:hasLocation .
 
 building:DestructiveTestsConducted a rdfs:Class ;
     rdfs:label "Destructive Tests Conducted"@en-gb ;
@@ -2154,7 +2190,7 @@ building:TypicalOccupancy a rdfs:Class ;
 
 building:NumberOfOccupants a rdfs:Class ;
     rdfs:label "Number of Occupants"@en-gb ;
-    rdfs:comment "The number of occupants in a `building:Structure`." ;
+    rdfs:comment "The number of occupants in a `building:ResidentialDwelling`." ;
     rdfs:subClassOf ies:MeasureValue, building:OccupancyState .
 
 building:hasOccupancyState a owl:ObjectProperty ;
@@ -2174,3 +2210,45 @@ building:ExistingVentilationProvided a rdfs:Class ;
     rdfs:label "Existing Ventilation Provided"@en-gb ;
     rdfs:comment "A `building:StructureUnitState` asserting whether the ventilation provided in a building is acceptable or not." ;
     rdfs:subClassOf building:StructureUnitState .
+
+building:CentralisedMechanicalExtractVentilation a building:BuildingServicesVentilation ;
+    rdfs:label "Centralised Mechanical Extract Ventilation"@en-gb ;
+    skos:altLabel "Centralised MEV"@en-gb ;
+    rdfs:comment "An instance of `building:BuildingServicesVentilation` that is a class of `building:StructureUnitState` that has a centralised mechanical extract ventilation system." ;
+    rdfs:subClassOf building:BuildingServicesVentilation .
+
+building:ContinuousMechanicalExtractVentilation a building:BuildingServicesVentilation ;
+    rdfs:label "Continuous Mechanical Extract Ventilation"@en-gb ;
+    skos:altLabel "CMEV"@en-gb ;
+    rdfs:comment "An instance of `building:BuildingServicesVentilation` that is a class of `building:StructureUnitState` that has a continuous mechanical extract ventilation system." ;
+    rdfs:subClassOf building:BuildingServicesVentilation .
+    
+building:IntermittentExtractVentilation a building:BuildingServicesVentilation ;
+    rdfs:label "Intermittent Extract Ventilation"@en-gb ;
+    skos:altLabel "IEV"@en-gb ;
+    rdfs:comment "An instance of `building:BuildingServicesVentilation` that is a class of `building:StructureUnitState` that has an intermittent extract ventilation system." ;
+    rdfs:subClassOf building:BuildingServicesVentilation .
+
+building:MechanicalExtractVentillation a building:BuildingServicesVentilation ;
+    rdfs:label "Mechanical Extract Ventilation"@en-gb ;
+    skos:altLabel "MEV"@en-gb ;
+    rdfs:comment "An instance of `building:BuildingServicesVentilation` that is a class of `building:StructureUnitState` that has a mechanical extract ventilation system." ;
+    rdfs:subClassOf building:BuildingServicesVentilation .
+
+building:MechanicalVentilationHeatRecovery a building:BuildingServicesVentilation ;
+    rdfs:label "Mechanical Ventilation Heat Recovery"@en-gb ;
+    skos:altLabel "MVHR"@en-gb ;
+    rdfs:comment "An instance of `building:BuildingServicesVentilation` that is a class of `building:StructureUnitState` that has a mechanical ventilation heat recovery system." ;
+    rdfs:subClassOf building:BuildingServicesVentilation .
+
+building:PassiveStackVentillation a building:BuildingServicesVentilation ;
+    rdfs:label "Passive Stack Ventilation"@en-gb ;
+    skos:altLabel "PSV"@en-gb ;
+    rdfs:comment "An instance of `building:BuildingServicesVentilation` that is a class of `building:StructureUnitState` that has a passive stack ventilation system." ;
+    rdfs:subClassOf building:BuildingServicesVentilation .
+
+building:PositiveInputVentilation a building:BuildingServicesVentilation ;
+    rdfs:label "Positive Input Ventilation"@en-gb ;
+    skos:altLabel "PIV"@en-gb ;
+    rdfs:comment "An instance of `building:BuildingServicesVentilation` that is a class of `building:StructureUnitState` that has a positive input ventilation system." ;
+    rdfs:subClassOf building:BuildingServicesVentilation .

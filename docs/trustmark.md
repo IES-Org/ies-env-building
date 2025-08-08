@@ -10,9 +10,9 @@ While the TrustMark scheme covers a wide range of renovation works, this concept
 
 ## 2. Personal Data
 
-The TrustMark privacy notice (v1.4) makes the distinction between personal data, which are the data regarding the legal occupier of a house, and data related to the property own and/or occupied when the renovation work was carried out. The name of a person or organisation that has residence in a given `building:Structure` is modelled with the class `building:ResidentName`, while its subclass `building:ResidentPersonName` is used specifically when the resident is a person. Both classes are classified under `ies:Name`, which is a generic representation limited to a given context. These representations can be linked to a `building:Resident`, i.e. the temporal state of a Resposible Actor characterised by having legal domicile in a given `building:Structure`, using the existing property `ies:hasName`. A generic property, `building:isLocatedIn`, relates the `building:Resident` to a `building:StructureUnitState`, while a more specific `building:residesIn` sub-property is used to state that a physical person (`ies:PersonState`)  has legal domicile in a `building:ResidentialDwelling`.
+The TrustMark privacy notice (v1.4) makes the distinction between personal data, which are the data regarding the legal occupier of a house, and data related to the property own and/or occupied when the renovation work was carried out. The name of a person or organisation that has residence in a given `building:Structure` is identified with the class `ies:Name`,  which is a generic representation limited to a given context. This representation can be linked to a `building:Resident`, i.e. the temporal state of a Resposible Actor characterised by having legal domicile in a given `building:Structure`, using the existing property `ies:hasName`. A generic property, `building:hasDomicileIn`, relates the `building:Resident` to its legal domicile in a `building:StructureUnitState`, while a more specific `building:residesIn` sub-property is used to state that a physical person (`ies:PersonState`)  has legal domicile in a `building:ResidentialDwelling`.
 
-The personal data section also includes fields identifying the contractor who carried out the retrofit work, which is modelled with the generic class `building:Installer`, which is an `ies:EventParticipant` where a `ies:ResponsibleActor` has a role in a `building:ConstructionProject`.  The more specific subclass `building:TMInstaller` is reserved to TrustMark installers only, which have been certified under the TrustMark quality scheme and own a corresponding `building:TMLicence`. The property `building:hasTMLicense` is specifically designed to connect a `building:TMInstaller` to its `building:TMLicence`, while the standard `ies:isIdentifiedBy` top-level property connects the licence to its corresponding `building:TMLicenceNumber`.
+The personal data section also includes fields identifying the contractor who carried out the retrofit work, which is modelled with the generic class `building:Installer`, which is an `ies:EventParticipant` where a `ies:ResponsibleActor` has a role in a `building:ConstructionProject`.  The more specific subclass `building:TMInstaller` is reserved to TrustMark installers only, which have been certified under the TrustMark quality scheme and own a corresponding `building:TMLicence`. The property `building:hasTMLicence` is specifically designed to connect a `building:TMInstaller` to its `building:TMLicence`, while the standard `ies:isIdentifiedBy` top-level property connects the licence to its corresponding `building:TMLicenceNumber`.
 
 ## 3. Project and Property details
 
@@ -36,11 +36,11 @@ The data dictionary has a *PropertyType* field to classify dwellings according t
 
 > Check the use of `crossingOf` in the instances.
 
+The occupancy of a dwelling is modelled using a set of classes and properties that capture both the state and characteristics of occupancy. The `building:OccupancyState` represents a temporal state of a `building:ResidentialDwelling`, describing whether or not it is occupied by one or more persons, and as such is a subclass of `building:StructureUnitOrSpaceState`. A specific subclass of `building:OccupancyState` is the `building:TypicalOccupancy`, which qualitatively states if a dwelling is typically occupied. The number of occupants in a `building:ResidentialDwelling` is specified with the class `building:NumberOfOccupants`, which is a subclass of both `ies:MeasureValue` and `building:OccupancyState`, allowing it to be used as a quantitative state. The state of a residential dwelling is stated with the object property `building:hasOccupancyState`, which is a sub-property of `ies:hasState` with domain: `building:ResidentialDwelling` and range: `building:OccupancyState`.
+
 ## 4. Measure categories and types
 
-Three new sub-classes of `building:EnergyPerformanceAssessment`  are created to identify the Standard Assessment Procedure, `building:SAP`, and the Reduced Data SAP, `building:RdSAP`, and assessments carried out following the TrustMark procedure,  `building:TrustMarkAssessment`. The instances of these classes are used when modelling the data and represent the record of a particular assessment. These instances can be linked to the measurement values and data recorded using the top-level `ies:documentedBy` property.
-
-> Shall we use a specialised property (e.g. `hasWorkType`) instead of `ies:documentedBy`?
+Three new sub-classes of `building:EnergyPerformanceAssessment` are created which identify the Standard Assessment Procedure, `building:SAP`, the Reduced Data SAP, `building:RdSAP`, and assessments carried out following the TrustMark procedure,  `building:TrustMarkAssessment`. The instances of these classes are used when modelling the data representing the record of a particular assessment. These instances can be linked to the measurement values and data recorded using the top-level `ies:documentedBy` property.
 
 The Data Dictionary specifies a “Measure Category” and a “Measure Type” field, which are meant to record the *parts* or the *equipment* of the structure that are targeted by the work, with measure types being more specific than measure categories. For example, “Park home insulation” is a measure category value, whereas “Park home insulation - floor” is a measure type value.  The following table shows an example of instances of work type, measure category, and measure type for the "Assessment" category:
 
@@ -53,15 +53,99 @@ The Data Dictionary specifies a “Measure Category” and a “Measure Type” 
 | Repair, Maintenance & Improvement | Assessment       | Independent Surveillance Assessment |
 | Repair, Maintenance & Improvement | Assessment       | Conservatory Roof Replacement       |
 
-The *Measure Category* field in the data dictionary is expressed with instances of the dedicated class `building:ClassOfMeasureCategory`, which is a classifier (or powertype) of `building:RenovationProjectMeasure`, which covers measures taken during renovation projects, e.g. a TrustMark retrofit work. Conversely, the *Measure Type* field can refer to `building:BuiltEntity` (e.g. Bathroom), `building:TechnicalSystem` (e.g. Air Source Heat Pump), or `building:EnergyPerformanceAssessment` (e.g. Spray Foam Assessment). The data vocabulary lists 193 measure types, which are not included in the current version of the ontology.
+The *Measure Category* field in the data dictionary is expressed with instances of the dedicated class `building:ClassOfRenovationProjectMeasure`, which is a classifier (or powertype) of `building:RenovationProjectMeasure`, which covers measures taken during renovation projects, e.g. a TrustMark retrofit work. The object property `building:hasMeasureCategory` connects the domain `building:RdSAPWorkType` to its range `building:ClassOfRenovationProjectMeasure`, which contains instances covering all entries in the data vocabulary.
 
-The object properties `building:hasMeasureCategory` and `building:hasMeasureType` have the same domain `building:RdSAPWorkType` and they are used to model the data by connecting instances of work type with instances of `building:RenovationProjectMeasure`,  `building:BuiltEntity`, `building:TechnicalSystem`, or `building:EnergyPerformanceAssessment `.
+The *Measure Type* field can refer to `building:BuiltEntity` (e.g. Bathroom), `building:TechnicalSystem` (e.g. Air Source Heat Pump), or `building:EnergyPerformanceAssessment` (e.g. Spray Foam Assessment). Because of the broad range of types covered, the object property `building:hasMeasureType` only specifies its domain `building:RdSAPWorkType`, leaving the range open. The data vocabulary lists 193 measure types, which are not included in the current version of the ontology.
+
+The work type of a particular instance of a TrustMark assessment is stated using the object property `building:hasWorkType`, which connects an instance of `building:RdSAPWorkType` to one of the three classifiers of `building:RenovationProject`.
 
 The `building:ValueInSquareMetres` is a unit of measure specified in the data model and it is defined as a sub-class of `ies:StandardMeasureValue`.
 
 ## 5. Building services
 
-The retrofit data model includes the concept of building services, which are modelled as a `building:TechnicalSystem` delivering a certain type of service to the dwelling. The model provides only one level of taxonomic differentiation between the services, as the data is a list of how many of these systems are present. The following new sub-classes of technical system cover the some of the services: `building:BuildingServicesGas`, `building:BuildingServicesElectricity`, `building:BuildingServicesVentilation`, and `building:BuildingServicesHotWater`. Two additional services are specified as `skos:altLabel` of existing classes. "Building Services Heating" is classified as an alternative label of `building:HeatingSystem`, while  "Building Services Heating Controls" is an alternative label of `building:HeatingControlSystem`.
+The retrofit data model includes the concept of building services, which are modelled as a `building:TechnicalSystem` delivering a certain type of service to the dwelling. The model provides only one level of taxonomic differentiation between the services, as the data is a list of how many of these systems are present. The following new sub-classes of technical system cover the some of the services: `building:BuildingServicesGas`, `building:BuildingServicesElectricity`, `building:BuildingServicesVentilation`, and `building:BuildingServicesHotWater`. Two additional services are specified as `skos:altLabel` of existing classes. "Building Services Heating" is classified as an alternative label of `building:HeatingSystem`, while  "Building Services Heating Controls" is an alternative label of `building:HeatingControlSystem`. The class of `building:BuildingServicesVentilation` replaces the "StructureUnit by Ventilation class, formerly called `building:VentilationClass` and placed as a subclass of `building:ClassOfStructureUnitState`.
+
+## 6. Ventilation Systems
+
+The *type of ventilation* field is specified using the existing `building:BuildingServicesVentilation` class. The TrustMark data model contains seven instances of ventilation systems, adding to the three systems already present in the ontology. The additional systems are modelled following the same design pattern, i.e. each system is an instance of `building:BuildingServicesVentilation` and a class of `building:StructureUnitState`. The data model also specifies the correct abbreviation to use for each system, which is specified using the `skos:altLabel` predicate. The data model contains a field to qualitatively assert whether the ventilation provided in a building is acceptable or not. This information is modelled with the class `building:ExistingVentilationProvided`, which is a `building:StructureUnitState`.
+
+## 7. Defects type and location
+
+The concept of structural defects is modelled as a temporal state of a building element using the class `building:Defect`, which is a subclass of `building:BuiltEntityState`. The classification of various types of defects is modelled using the powertype pattern, by defining a `building:DefectType` class which is a subclass of `building:ClassOfBuiltEntityState`, and then creating the corresponding instances for the defect types listed in the data model:
+
+- `building:CracksPointingDefects`
+
+- `building:StructuralDefect`
+
+- `building:Leaks`
+
+- `building:Condensation`
+
+- `building:MouldGrowth`
+
+- `building:RubbleinCavity`
+
+- `building:RisingDamp`
+
+- `building:WetRotDryRot`
+
+- `building:OtherDescribe`
+
+The location of a defect is represented by `building:DefectLocation` as a subclass of `ies:Location` and is connected to the defect itself via the object property `building:hasDefectLocation`. The type of a particular instance of a defect is declared with the `building:hasDefectType` relation.
+
+> We  may want to relate defects to the affected building element using the object property `ies:isStateOf`.
+
+## Property construction
+
+
+
+## Temp: stuff to describe
+
+Some of these IRIs are instances of a meta-class and do not need to be individually commented. Check where the other elements fit in the above narrative.
+
+```turtle
+building:ExposureZone rdfs:subClassOf building:Space .
+building:CombustionVentilationAcceptable rdfs:subClassOf building:AssessHeatingSystem .
+building:DestructiveTestsConducted rdfs:subClassOf ies:Assessment .
+building:RRN rdfs:subClassOf ies:Identifier .
+
+building:Appliance
+building:Assessment
+building:Boiler
+building:BuildingServices
+building:CavityWallInsulation
+building:CentralHeating
+building:CentralisedMechanicalExtractVentilation
+building:ClassOfMeasure
+building:ContinuousMechanicalExtractVentilation
+building:DistrictHeatingSystem
+building:DoorsAndWindows
+building:ESH
+building:HeatRecovery
+building:HotWater
+building:Improvement
+building:Insulation
+building:IntermittentExtractVentilation
+building:isDefectOf
+building:Lighting
+building:Maintenance
+building:MechanicalExtractVentillation
+building:MechanicalVentilationHeatRecovery
+building:Micro-Generation
+building:Other
+building:OtherHeating
+building:OtherInsulation
+building:ParkHome
+building:ParkHomeInsulation
+building:PassiveStackVentillation
+building:PestControl
+building:PositiveInputVentilation
+building:RdSAPTransaction
+building:Repair
+building:Retrofit
+building:SolidWallInsulation
+building:Storage
+```
 
 
 
