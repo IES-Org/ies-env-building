@@ -65,10 +65,6 @@ The Scottish EPC data includes electric ceiling heaters, which are not currently
 
 The B30K in the UK is an oil boiler that is compatible with a fuel blend called B30K, which consists of 70% kerosene and 30% Fatty Acid Methyl Ester (FAME) biofuel.  We need to model the fuel type.
 
-== Thermal Transmittance
-
-The Scottish EPC data includes specific thermal transmittance values.  Thermal transmittance is a measure of how much heat is lost through a `building:BuiltEntity` measured in watts per square meter Kelvin (W/m²K).  The `ies-building` ontology currently does not have a specific property for thermal transmittance.  We need to consider how best to represent this in the ontology.
-
 == Wall Construction and Insulation
 
 The Scottish EPC data includes specific wall construction and insulation types that are not currently represented in the `ies-building` ontology. The following wall construction types need to be added:
@@ -102,5 +98,9 @@ The Scottish EPC data includes multiple glazed windows, which include categories
 === Level of Multiple Glazing Achieved
 
 The Scottish EPC data includes a level of multiple glazing achieved, which is not currently represented in the `ies-building` ontology: "some", "partial", "mostly", and "full". This should be added to `building:GlazedType`.
+
+== Thermal Transmittance
+
+The Scottish EPC data includes specific thermal transmittance values.  Thermal transmittance is a measure of how much heat is lost through a `building:BuiltEntity` measured in watts per square meter Kelvin (W/m²K).  The `ies-building` ontology currently does not have a specific property for thermal transmittance.  We need to consider how best to represent this in the ontology.
 
 

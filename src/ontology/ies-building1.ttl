@@ -29,7 +29,7 @@ building:hasQuantity a owl:ObjectProperty ;
 
 building:AccreditedEnergyAssessor a rdfs:Class ;
     rdfs:label "Accredited Energy Assessor" ;
-    rdfs:comment "An `ies:ResponsibleActorState` of a professional who has been trained and certified to evaluate the energy performance of  buildings and to produce an authorised result setting out the findings. In the UK, they must be a member of a government-approved accreditation scheme, which ensures that they meet specific competency standards and adhere to a code of conduct. Accreditation schemes also provide quality assurance for the work undertaken by their members, and they ensure that energy assessors maintain their skills and knowledge up to date through continuing professional development." ;
+    rdfs:comment "An `ies:ResponsibleActorState` of a professional who has been trained and certified to evaluate the energy performance of  buildings and to produce an authorised result setting out the findings. In the UK, they must be a member of a government-approved accreditation scheme, which ensures that they meet competency standards and adhere to a code of conduct. Accreditation schemes also provide quality assurance for the work undertaken by their members, and they ensure that energy assessors maintain their skills and knowledge up to date through continuing professional development." ;
     rdfs:subClassOf ies:PersonState .
 
 building:AddressableLocation a rdfs:Class ;
@@ -1432,21 +1432,57 @@ building:Fuel a rdfs:Class ;
     rdfs:comment "An energy source that can be used for releasing thermal energy by making it undergo certain chemical reactions" ;
     rdfs:subClassOf building:EnergySource .
 
+building:FossilFuel a rdfs:Class ;
+    rdfs:label "Fossil Fuel" ;
+    rdfs:comment "A `building:Fuel` that is formed from the remains of ancient organisms, typically consisting of hydrocarbons." ;
+    rdfs:subClassOf building:Fuel .
+
+building:SolidFossilFuel a rdfs:Class ;
+    rdfs:label "Solid Fossil Fuel" ;
+    rdfs:comment "A `building:FossilFuel` that is a solid fuel formed from the remains of ancient organisms." ;
+    rdfs:subClassOf building:FossilFuel .
+
+building:LiquidFossilFuel a rdfs:Class ;
+    rdfs:label "Liquid Fossil Fuel" ;
+    rdfs:comment "A `building:FossilFuel` that is liquid fuel formed from the remains of ancient organisms." ;
+    rdfs:subClassOf building:FossilFuel .
+
+building:GaseousFossilFuel a rdfs:Class ;
+    rdfs:label "Gaseous Fossil Fuel" ;
+    rdfs:comment "A `building:FossilFuel` that is a gaseous fuel formed from the remains of ancient organisms." ;
+    rdfs:subClassOf building:FossilFuel .
+
 building:Biofuel a building:Fuel, building:RenewableEnergySource ;
         rdfs:comment "The fuel that consists of materials coming from animal waste or from the tissues of plants or algae" ;
-        rdfs:label "Biofuel" .
+        rdfs:label "Biofuel" ;
+        rdfs:subClassOf building:Fuel .
 
-building:Biogas a building:Fuel, building:RenewableEnergySource ;
+building:SolidBiofuel a rdfs:Class ;
+    rdfs:label "Solid Biofuel" ;
+    rdfs:comment "A solid fuel derived from organic matter." ;
+    rdfs:subClassOf building:Biofuel .
+
+building:LiquidBiofuel a rdfs:Class ;
+    rdfs:label "Liquid Biofuel" ;
+    rdfs:comment "A liquid fuel derived from organic matter." ;
+    rdfs:subClassOf building:Biofuel .
+
+building:GaseousBiofuel a rdfs:Class ;
+    rdfs:label "Gaseous Biofuel" ;
+    rdfs:comment "A gaseous fuel derived from organic matter." ;
+    rdfs:subClassOf building:Biofuel .
+
+building:Biogas a building:GaseousBiofuel, building:RenewableEnergySource ;
         rdfs:comment "The part of building:Biofuel that under normal temperature and pressure occurs in gas state - as such, it is also a part of building:FuelGas; the heating value of biogas derives from its methane content; portions of biogas typically result from the decomposition of portions of biomass" ;
         rdfs:label "Biogas" ;
         ies:isPartOf building:Biofuel, building:FuelGas .
 
-building:RawBiogas a building:Fuel, building:RenewableEnergySource ;
+building:RawBiogas a building:GaseousBiofuel, building:RenewableEnergySource ;
     rdfs:label "Raw Biogas" ;
         rdfs:comment "The part of building:Biogas that has a percentage of methane between 50 percent and 75 percent; it results from waste management processes, and has not been further refined to increase its methane content" ;
         ies:isPartOf building:Biogas .
 
-building:Biomethane a building:Fuel, building:RenewableEnergySource ;
+building:Biomethane a building:GaseousBiofuel, building:RenewableEnergySource ;
     rdfs:label "Biomethane" ;
         rdfs:comment "The part of building:Biogas that has a percentage of methane above 75 percent; it is first produced by means of waste management processes and is then refined to increase its methane content" ;
         ies:isPartOf building:Biogas .
@@ -1456,17 +1492,17 @@ building:LiquidBiofuel a building:Fuel, building:RenewableEnergySource ;
         rdfs:comment "The part of building:Biofuel that under normal temperature and pressure occurs in liquid state" ;
         ies:isPartOf building:Biofuel .
 
-building:Biodiesel a building:Fuel, building:RenewableEnergySource ;
+building:Biodiesel a building:LiquidBiofuel, building:RenewableEnergySource ;
     rdfs:label "Biodiesel" ;
         rdfs:comment "The part of building:LiquidBiofuel that (i) consists mostly of FAME (fatty acid methyl esters) and glycerin, and (ii) is produced through a process (transesterification) in which vegetables oils and/or animal fats are reacted with ethanol or methanol" ;
-        ies:isPartOf building:LiquidBiofuel .
+        ies:isPartOf building:Biofuel .
 
-building:BioOil a building:Fuel, building:RenewableEnergySource ;
+building:BioOil a building:LiquidBiofuel, building:RenewableEnergySource ;
     rdfs:label "BioOil" ;
         rdfs:comment "The part of building:LiquidBiofuel that is produced from biomasses through their thermal degradation in an inert atmosphere free from oxygen (pyrolysis)" ;
-        ies:isPartOf building:LiquidBiofuel .
+        ies:isPartOf building:Biofuel .
 
-building:Kerosene a building:Fuel, building:EnergySource ;
+building:Kerosene a building:LiquidFossilFuel, building:EnergySource ;
     rdfs:label "Kerosene" ;
         rdfs:comment "The fuel that consists of a mixture of hydrocarbons of which the main constituents are saturated straght-chain and branched-chain paraffins; under normal pressure and temperature it occurs in liquid state; it is typically produced from petroleum through a process of fractional distillation" .
 
@@ -1653,7 +1689,7 @@ building:CommunityHeatPump a rdfs:Class ;
     rdfs:comment "A heat pump that is designed for heating a group of structure units" ;
     rdfs:subClassOf building:HeatPump .
 
-building:Anthracite a building:Fuel ;
+building:Anthracite a building:SolidFossilFuel ;
     rdfs:label "Anthracite" ;
     ies:isPartOf building:Coal ;
     rdfs:comment "The part of building:Coal that has 86 percent or more of fixed carbon" .
@@ -1668,12 +1704,12 @@ building:Electricity a building:EnergySource ;
     rdfs:label "Electricity" ;
     rdfs:comment "The energy source - building:EnergySource - that consists of all the elements that are electrically charged" .
 
-building:LPG a building:Fuel ;
+building:LPG a building:GaseousFossilFuel ;
     rdfs:label "Liquid Petroleum Gas" ;
     ies:isPartOf building:FuelGas ;
     rdfs:comment "The part of building:FuelGas that is mostly composed of a mixture of propene, propane, butene, and butane, with common additions of ethane, ethylene, and mercaptan; it is stored in liquid form by means of pressurisation, and it quickly evaporates under normal temperature and pressure" .
 
-building:NaturalFuelGas a building:Fuel ;
+building:NaturalFuelGas a building:GaseousFossilFuel ;
     rdfs:label "Natural Fuel Gas" ;
     ies:isPartOf building:FuelGas ;
     rdfs:comment "The part of building:FuelGas that has natural origin and is composed of a mixture of gaseous hydrocarbons - mostly methane" .
@@ -1682,10 +1718,15 @@ building:Oil a building:Fuel ;
     rdfs:label "Oil" ;
     rdfs:comment "The fuel that consists of a complex mixture of hydrocarbons that comes from geological formations and occurs in liquid state" .
 
-building:SmokelessCoal a building:Fuel ;
+building:SmokelessCoal a building:SolidFossilFuel ;
     rdfs:label "Smokeless Coal" ;
     ies:isPartOf building:Coal ;
     rdfs:comment "The part of building:Coal that has the tendency to emit no visible smoke or minimal amounts of smoke during combustion" .
+
+building:BituminousCoal a building:SolidFossilFuel ;
+    rdfs:label "Bituminous Coal" ;
+    ies:isPartOf building:Coal ;
+    rdfs:comment "The part of `building:Coal` containing a high percentage of volatile matter, which produces smoke when burned." .
 
 building:WoodChips a building:Fuel,
         building:RenewableEnergySource ;
@@ -1743,14 +1784,14 @@ building:isOperableWithFuel a owl:ObjectProperty ;
     rdfs:label "is Operable With Fuel" ;
     rdfs:comment "The sub-relation of building:isOperableWithEnergySource that obtains between a technical system and a fuel on which that technical system can operate" ;
     rdfs:domain building:TechnicalSystem ;
-    rdfs:range building:Fuel ;
+    rdfs:range building:ClassOfFuelPortion ;
     rdfs:subPropertyOf building:isOperableWithEnergySource .
 
 building:isOperableWithEnergySource a owl:ObjectProperty ;
     rdfs:label "is Operable With Energy Source" ;
     rdfs:comment "The relation that obtains between a technical system and an energy source on which that technical system can operate" ;
     rdfs:domain building:TechnicalSystem ;
-    rdfs:range building:EnergySource .
+    rdfs:range building:ClassOfPortionOfEnergySource .
 
 building:isServicedBy a owl:ObjectProperty ;
     rdfs:label "is Serviced By" ;
@@ -1758,7 +1799,7 @@ building:isServicedBy a owl:ObjectProperty ;
     rdfs:domain building:StructureUnitOrSpaceState ;
     rdfs:range building:TechnicalSystem .
 
-building:Coal a building:Fuel ;
+building:Coal a building:SolidFossilFuel ;
     rdfs:label "Coal" ;
     rdfs:comment "The fuel that consists of a solid carbon-rich material with more than 50 percent by mass - or 70 percent by volume - of carbonaceous matter" .
 

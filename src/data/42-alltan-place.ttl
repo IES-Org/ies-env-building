@@ -79,7 +79,7 @@ ex:HS_42AP a building:CentralHeatingSystem ;
     ] .
 
 ex:HP_42AP_Production a building:AirSourceHeatPump ;
-    building:isOperableWithEnergySource building:Electricity ;
+    building:isOperableWithEnergySource building:ElectricityPortion ;
     ies:isPartOf ex:HS_42AP .
 
 ex:RH_42AP_Distribution a building:RadiatorHydronicHeatDistributionSystem ;
@@ -93,11 +93,11 @@ ex:SH_42AP_Secondary a building:SpaceHeater ;
         a building:StructureUnitState ;
         ies:isStateOf ex:42AlltanPlace
     ] ;
-    building:isOperableWithEnergySource building:Electricity .
+    building:isOperableWithEnergySource building:ElectricityPortion .
 
 ex:PV_42AP a building:SolarPhotovoltaicSystem ;
     building:isEquipmentOfStructureUnitOrSpace [
         a building:StructureUnitState ;
         ies:isStateOf ex:42AlltanPlace
     ] ;
-    building:isOperableWithEnergySource building:Sunlight .
+    building:isOperableWithEnergySource building:SolarEnergyPortion .

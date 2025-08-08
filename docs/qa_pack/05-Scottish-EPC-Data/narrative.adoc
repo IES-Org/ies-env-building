@@ -1,3 +1,12 @@
+:imagesdir: ../../../assets/images/
+:diagram_specs: docs/diagrams/diagram_specifications/
+:generate_into: generated/png/
+:svg_location: generated/svg/
+:puml_location: generated/puml/
+:built_directory: dist/adoc/chapter4/
+:built_filename: Chapter_5
+:source-highlighter: rouge
+
 = Extending IES Building Ontology with Scottish EPC Data
 
 == Background
@@ -264,3 +273,82 @@ building:UKCtrl_2204 a building:ClassOfHeatingControlSystem ;
         ies:representationValue "2204" 
     ] .
 ```
+
+=== Mineral Fuels
+
+The Scottish EPC data includes data that has the general category `mineral fuel` that consists of anthracite, bituminous coal, and manufactured smokeless. The `building:EnergySource` taxonomy needs to be reviewed to include mineral fuel.
+
+In addition we took this opportunity to refine and simplify the `building:EnergySource` taxonomy.  `building:EnergySource` is an `rdfs:subClassOf` of `ies:Stuff` and is the superclass of all energy sources.  `ies:Stuff` is defined as "An element that is highly dissective or generally uncountable. For example, sand, water, gas and coffee.".
+
+One could question whether it is possible to have any subClasses of `ies:Stuff` or whether it is totally flat, relying on `ies:isPartOf` to create the hierarchy.  We had allowed for subclasses of `ies:Stuff` in the past, but this has led to some confusion and the somewhat arbitrary determination of where classification via `rdfs:subClassOf` ends and where mereology (`ies:isPartOf`) begins. For example is `building:BituminousCoal` a subclass of `building:Coal` or is it a part of `building:Coal`?  
+
+In order to simplify this, we have removed the subclasses of `ies:Stuff`. We now have the problem of needing an energy source taxonomy.  It needs to have the feature of being able to say, for example, "my stove can burn solid fossil fuel (mineral fuel) or wood".  We have introduced the relationship `building:isOperableWithEnergySource` to indicate that a heating system is operable with a given energy source.  RDF requires an instance of a class to be the object of a relationship, so we need to create instances of `building:EnergySource`.  What class might they belong to?  
+
+For countable elements we have used `ies:FiniteClassOfElement`, but this is not appropriate for uncountable elements such as energy sources.  Yet, we still require something that is both an instance so that it can work with our relationship, and be `ies:isPartOf` `ies:Stuff`; but also provide the utility of a taxonomy. 
+
+If we think of individuating at the level of portion of x and change our example above to: "my stove can burn portions of solid fossil fuel (mineral fuel) or portions of wood", then we can use a subclass hierarchy from `ies:Element`.
+
+```turtle
+building:PortionOfEnergySource a rdfs:Class ;
+    rdfs:subClassOf ies:Element ;
+    ies:eachMemberIsPartOf ies:Stuff .
+
+building:PortionOfFuel a rdfs:Class ;
+    rdfs:subClassOf building:PortionOfEnergySource .
+
+building:FossilFuelPortion a rdfs:Class ;
+    rdfs:subClassOf building:PortionOfFuel .
+
+building:SolidFossilFuelPortion a rdfs:Class ;
+    rdfs:subClassOf building:FossilFuelPortion .
+
+ex:MyStove a building:HeatProductionSystem ;
+    building:isOperableWithFuel [
+        a building:SolidFossilFuelPortion 
+    ]
+```
+
+The above snippet does not work, as it only says "my stove is operable with this anonymous portion of solid fossil fuel".  To be general we to work at the ClassOfEnergySource level.  So our target is:
+
+```turtle
+ex:MyStove a building:HeatProductionSystem ;
+    building:isOperableWithFuel building:SolidFossilFuelPortion .
+
+building:SolidFossilFuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Solid Fossil Fuel Portion" ;
+    rdfs:comment "A portion of fossil fuel that is in a solid state at standard temperature and pressure, such as coal or lignite." ;
+    ies:eachMemberIsPartOf ies:Stuff ;
+    rdfs:subClassOf building:FossilFuelPortion .
+
+building:FossilFuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Fossil Fuel Portion" ;
+    rdfs:comment "A portion of fuel formed from the remains of ancient plants and animals, such as coal, oil, or natural gas." ;
+    rdfs:subClassOf building:FuelPortion .
+
+building:FuelPortion a rdfs:Class ;
+    rdfs:label "Fuel Portion" ;
+    rdfs:comment "A portion of an energy source that is consumed to produce energy, typically through combustion." ;
+    rdfs:subClassOf building:PortionOfEnergySource ;
+    ies:powertype building:ClassOfFuelPortion ;
+    ies:eachMemberIsPartOf ies:Stuff .
+
+```
+
+There are three important features of this snippet:
+
+1. We do not elaborate via mereology on `ies:Stuff`. As Steen footnote:[Steen, K. 2022. The Metaphysics of Mass Expression. In Stanford Encyclopedia of Philosophy], writing in the the Stanford Encyclopedia of Philosophy, concludes "The category of Stuff is still under-developed, and seems to be where the category Event was decades ago. Stuff and stuff-talk represent either (i) an important ontological category, which remains poorly understood, or, (ii) a distinct way of conceiving or talking about objects, where its interface with object-talk is, again, poorly understood. In the absence of consensus on the referents and logico-linguistic mechanics of mass expressions, controversy about stuff is bound to continue."  So for now, we suggest that recognising individual portions of an energy source as `ies:PartOf` `ies:Stuff` is sufficient.
+
+2. We do not build out the entire ClassOfPortionOfEnergySource hierarchy, other than ClassOfFuelPortion.  Instead we build the entire hierarchy for PortionOfEnergySource.  There is an `ies:powertype` relation between PortionOfEnergySource and ClassOfPortionOfEnergySource, and between FuelPortion and ClassOfFuelPortion.  The interplay between these operates as follows: At the ClassOfPortionOfEnergySource level instances are `rdfs:subClassOf` `building:EnergySourcePortion`, which is also the case indirectly via the explicit taxonomy provided.
+
+We need of course to adjust the range of `building:isOperableWithFuel` and `building:isOperableWithEnergySource`.
+
+Finally, the Scottish EPC data includes data that describes dual fuel `building:SpaceHeater`s which are operable with both 'mineral fuel' and 'wood`.  We understand "mineral fuels" as `building:SolidFossilFuel`. 
+
+The *original* EnergySource diagram is provided below:
+
+diagram_spec::{diagram_specs}/energy_source.ttl
+
+The proposed apparatus is shown diagrammatically below:
+
+diagram_spec::{diagram_specs}/energy_portions.ttl
+
