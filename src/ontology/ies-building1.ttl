@@ -1944,7 +1944,7 @@ building:ClassOfRenovationProjectMeasure a rdfs:Class ;
     rdfs:label "Class of Renovation Project Measure"@en-gb ;
     skos:altLabel "Measure Category"@en-gb ;
     rdfs:comment "A classifier for `building:RenovationProjectMeasure`." ;
-    rdfs:subClassOf building:ClassOfMeasure .
+    rdfs:subClassOf ies:ClassOfMeasure .
 
 building:hasMeasureCategory a owl:ObjectProperty ;
     rdfs:label "has Measure Category"@en-gb ;
@@ -1966,11 +1966,11 @@ building:hasWorkType a owl:ObjectProperty ;
     rdfs:comment "A relation linking particular instances of `building:RdSAPWorkType` to the type of work that is being performed, that is, one of the subclasses of `building:RenovationProjectMeasure`." ;
     rdfs:subPropertyOf ies:relationship .
 
-# This axiom should go in the IES ontology along with building:ClassOfMeasure.
+# This axiom should go in the IES ontology along with ies:ClassOfMeasure.
 ies:Measure a rdfs:Class ;
-    ies:powertype building:ClassOfMeasure .
+    ies:powertype ies:ClassOfMeasure .
 
-building:ClassOfMeasure a rdfs:Class ;
+ies:ClassOfMeasure a rdfs:Class ;
     rdfs:label "Class Of Measure"@en-gb ;
     rdfs:comment "The powertype of `ies:Measure`." ;
     skos:note "A Measure Category in TrustMark " ;
@@ -2252,3 +2252,156 @@ building:PositiveInputVentilation a building:BuildingServicesVentilation ;
     skos:altLabel "PIV"@en-gb ;
     rdfs:comment "An instance of `building:BuildingServicesVentilation` that is a class of `building:StructureUnitState` that has a positive input ventilation system." ;
     rdfs:subClassOf building:BuildingServicesVentilation .
+
+building:ClassOfTechnicalSystemState a rdfs:Class ;
+    rdfs:label "Class of Technical System State"@en-gb ;
+    rdfs:comment "An `ies:ClassOfState` that is a classifier and powertype of `building:TechnicalSystemState`, i.e. instances of this class are `rdfs:subClassOf building:StructureUnitState`." ;
+    rdfs:subClassOf ies:ClassOfState .
+
+building:PreRetrofitPulseAirTightnessTestRating a rdfs:Class ;
+    rdfs:label "Pre-Retrofit Pulse Air Tightness Test Rating"@en-gb ;
+    rdfs:comment "A `building:ClassOfTechnicalSystemState` that is a classifier for ventilation systems. It is the rating obtained from tests conducted before a retrofit project to assess the air tightness of a building." ;
+    rdfs:subClassOf building:ClassOfTechnicalSystemState .
+
+building:PreRetrofitBlowerDoorAirTightnessTestRating a rdfs:Class ;
+    rdfs:label "Pre-Retrofit Blower Door Air Tightness Test Rating"@en-gb ;
+    rdfs:comment "A `building:ClassOfTechnicalSystemState` that is a classifier for ventilation systems. It is the rating obtained from blower door tests conducted before a retrofit project to assess the air tightness of a building." ;
+    rdfs:subClassOf building:ClassOfTechnicalSystemState .
+
+building:SuitableBackgroundVentilationPresent a rdfs:Class ;
+    rdfs:label "Suitable Background Ventilation Present"@en-gb ;
+    rdfs:comment "A `building:EnergyPerformanceAssessmentResult` asserting whether the background ventilation in a building is suitable or not. Background ventilators are air inlets, commonly known as trickle ventilators." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessmentResult .
+
+building:AppraisalOfHeritage a rdfs:Class ;
+    rdfs:label "Appraisal of Heritage"@en-gb ;
+    rdfs:comment "A `building:EnergyPerformanceAssessmentResult` asserting the appraisal of the dwelling's heritage, architectural features, structure, construction and condition and the installed building services (ventilation, heating, hot water and lighting) in sufficient detail to establish the suitability of the dwelling for improvement" ;
+    rdfs:subClassOf building:EnergyPerformanceAssessmentResult .
+
+# Note: The concept of Goal (and possible worlds) will be migrated to the IES ontology.
+ies:Goal a rdfs:Class ;
+    rdfs:label "Goal"@en-gb ;
+    rdfs:comment "A temporal `ies:State` of an `ies:Event` representing a desired or intended future state of an element, which may or may not ever be realized." ;
+    rdfs:subClassOf ies:State .
+
+building:IntendedOutcome a rdfs:Class ;
+    rdfs:label "Intended Outcome"@en-gb ;
+    rdfs:comment "A `ies:Goal` that is the intended outcome of a `building:RenovationProject`." ;
+    rdfs:subClassOf ies:Goal .
+
+# Definitions from PAS 2035:2019.
+building:ReductionEnergyUse a rdfs:Class ;
+    rdfs:label "Reduction in Energy Use"@en-gb ;
+    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcomes are reductions in energy use." ;
+    rdfs:subClassOf building:IntendedOutcome .
+
+building:ReductionInEnergyCosts a rdfs:Class ;
+    rdfs:label "Reduction in Energy Costs"@en-gb ;
+    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcomes are reductions in energy costs and/or alleviation of fuel poverty." ;
+    rdfs:subClassOf building:IntendedOutcome .
+
+building:ReductionsInEmmisions a rdfs:Class ;
+    rdfs:label "Reductions in Emissions"@en-gb ;
+    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcomes are reductions in emissions associated with energy use." ;
+    rdfs:subClassOf building:IntendedOutcome .
+
+building:ImprovementsInInternalComfort a rdfs:Class ;
+    rdfs:label "Improvements in Internal Comfort"@en-gb ;
+    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcome is to improve the internal comfort of a building." ;
+    rdfs:subClassOf building:IntendedOutcome .
+
+building:ImprovementsOfIaq a rdfs:Class ;
+    rdfs:label "Improvements of Internal Air Quality"@en-gb ;
+    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcome is to improve the internal air quality (IAQ)." ;
+    rdfs:subClassOf building:IntendedOutcome .
+
+building:EliminationDampCondensationMould a rdfs:Class ;
+    rdfs:label "Elimination of Damp, Condensation and Mould"@en-gb ;
+    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcome is to eliminate damp, condensation and mould." ;
+    rdfs:subClassOf building:IntendedOutcome .
+
+building:ReduceRiskOverheating a rdfs:Class ;
+    rdfs:label "Reduce Risk of Overheating"@en-gb ;
+    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcome is to inhibit overheating of the dwelling during the installed life of the energy efficiency measures (EEMs)." ;
+    rdfs:subClassOf building:IntendedOutcome .
+
+building:ImprovementsInEnergyRating a rdfs:Class ;
+    rdfs:label "Improvements in Energy Rating"@en-gb ;
+    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcome is to improve the energy rating of the dwelling (e.g. SAP)." ;
+    rdfs:subClassOf building:IntendedOutcome .
+
+building:MeetPerformanceStandard a rdfs:Class ;
+    rdfs:label "Meet Performance Standard"@en-gb ;
+    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcome is meeting a performance standard (e.g. NZEB or Passive House EnerPHit)." ;
+    rdfs:subClassOf building:IntendedOutcome .
+
+building:ImprovementsInUsefulnessAndSustainability a rdfs:Class ;
+    rdfs:label "Improvements in Usefulness and Sustainability"@en-gb ;
+    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcome is to improve the usefulness or sustainability of the building." ;
+    rdfs:subClassOf building:IntendedOutcome .
+
+building:ProtectBuildingAgainstDecay a rdfs:Class ;
+    rdfs:label "Protect Building Against Decay"@en-gb ;
+    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcome is protecting the building against decay or deterioration." ;
+    rdfs:subClassOf building:IntendedOutcome .
+
+building:ResistanceFloodAndWaterPenetration a rdfs:Class ;
+    rdfs:label "Resistance to Flood and Water Penetration"@en-gb ;
+    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcome is improving resistance to water penetration and resilience against flood risk." ;
+    rdfs:subClassOf building:IntendedOutcome .
+
+building:ProtectionArchitecturalHeritage a rdfs:Class ;
+    rdfs:label "Protection of Architectural Heritage"@en-gb ;
+    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcome is to protect or enhance the architectural heritage of the building." ;
+    rdfs:subClassOf building:IntendedOutcome .
+
+building:IntegrationEemsAndOtherImprovements a rdfs:Class ;
+    rdfs:label "Integration of EEMs and Other Improvements"@en-gb ;
+    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcome is the integration of energy efficiency measures (EEMs) with other improvements, e.g. extension, loft conversion or general refurbishment." ;
+    rdfs:subClassOf building:IntendedOutcome .
+
+building:MonitoringMethod a rdfs:Class ;
+    rdfs:label "Monitoring Method"@en-gb ;
+    rdfs:comment "A `ies:ClassOfEvent` that is a method used by the Retrofit Coordinator to monitor the work done to meet the project requirements (e.g. the `building:IntendedOutcome`s)." ;
+    rdfs:subClassOf ies:Event .
+
+building:ImprovementOptionEvaluation a rdfs:Class ;
+    rdfs:label "Improvement Option Evaluation"@en-gb ;
+    rdfs:comment "An `ies:EventParticipant` consisting in the evaluation of improvement options such as energy efficiency measures.";
+    rdfs:subClassOf ies:EventParticipant .
+
+building:AnnualFuelCostSaving a rdfs:Class ;
+    rdfs:label "Annual Fuel Cost Saving"@en-gb ;
+    rdfs:comment "The estimated fuel cost savings associated with the improvement options considered." ;
+    rdfs:subClassOf building:ImprovementOptionEvaluation .
+
+building:AnnualCO2Saving a rdfs:Class ;
+    rdfs:label "Annual CO2 Saving"@en-gb ;
+    rdfs:comment "The estimated CO2 savings associated with the improvement options considered." ;
+    rdfs:subClassOf building:ImprovementOptionEvaluation .
+
+building:SAPSavings a rdfs:Class ;
+    rdfs:label "SAP Savings"@en-gb ;
+    rdfs:comment "The energy savings associated with the improvement options considered, estimated using the SAP." ;
+    rdfs:subClassOf building:ImprovementOptionEvaluation .
+
+building:PotentialEnergyRating a rdfs:Class ;
+    rdfs:label "Potential Energy Rating"@en-gb ;
+    rdfs:comment "The potential energy rating of a building with the improvement options considered." ;
+    rdfs:subClassOf building:ImprovementOptionEvaluation .
+
+building:CarbonCostEffectiveness a rdfs:Class ;
+    rdfs:label "Carbon Cost Effectiveness"@en-gb ;
+    rdfs:comment "The carbon cost effectiveness is the lifetime cost of the EEM divided by the lifetime reduction of carbon dioxide emissions (i.e. annual reduction multiplied by estimated life in years)." ;
+    rdfs:subClassOf building:ImprovementOptionEvaluation .
+
+building:RiskPropertyConstructionBuiltForm a rdfs:Class ;
+    rdfs:label "Risk Property Construction Built Form"@en-gb ;
+    rdfs:comment "A `ies:ClassOfEvent` that is a risk assessment of the property construction built form." ;
+    rdfs:subClassOf ies:Event .
+
+ies:RiskAssessment a rdfs:Class ;
+    rdfs:label "Risk Assessment"@en ;
+    rdfs:comment "An Assessment Event in which an Actor evaluates the likelihood and potential impact of possible future events or states. A Risk Assessment may consider scenarios that have not occurred, and may not occur in the future." ;
+    rdfs:subClassOf ies:Assessment .
+

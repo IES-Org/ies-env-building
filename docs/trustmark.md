@@ -12,13 +12,15 @@ While the TrustMark scheme covers a wide range of renovation works, this concept
 
 The TrustMark privacy notice (v1.4) makes the distinction between personal data, which are the data regarding the legal occupier of a house, and data related to the property own and/or occupied when the renovation work was carried out. The name of a person or organisation that has residence in a given `building:Structure` is identified with the class `ies:Name`,  which is a generic representation limited to a given context. This representation can be linked to a `building:Resident`, i.e. the temporal state of a Resposible Actor characterised by having legal domicile in a given `building:Structure`, using the existing property `ies:hasName`. A generic property, `building:hasDomicileIn`, relates the `building:Resident` to its legal domicile in a `building:StructureUnitState`, while a more specific `building:residesIn` sub-property is used to state that a physical person (`ies:PersonState`)  has legal domicile in a `building:ResidentialDwelling`.
 
-The personal data section also includes fields identifying the contractor who carried out the retrofit work, which is modelled with the generic class `building:Installer`, which is an `ies:EventParticipant` where a `ies:ResponsibleActor` has a role in a `building:ConstructionProject`.  The more specific subclass `building:TMInstaller` is reserved to TrustMark installers only, which have been certified under the TrustMark quality scheme and own a corresponding `building:TMLicence`. The property `building:hasTMLicence` is specifically designed to connect a `building:TMInstaller` to its `building:TMLicence`, while the standard `ies:isIdentifiedBy` top-level property connects the licence to its corresponding `building:TMLicenceNumber`.
+The personal data section also includes fields identifying the contractor who carried out the retrofit work, which is modelled with the generic class `building:Installer`, which is an `ies:EventParticipant` where a `ies:ResponsibleActor` has a role in a `building:ConstructionProject`.  The more specific sub-class `building:TMInstaller` is reserved to TrustMark installers only, which have been certified under the TrustMark quality scheme and own a corresponding `building:TMLicence`. The property `building:hasTMLicence` is specifically designed to connect a `building:TMInstaller` to its `building:TMLicence`, while the standard `ies:isIdentifiedBy` top-level property connects the licence to its corresponding `building:TMLicenceNumber`.
 
 ## 3. Project and Property details
 
-Many of the fields contained in the TrustMark data model involve references to types of projects, assessments, tests, their stages and characteristics, along with various details about the dwelling. A generic class of `building:ConstructionProject` has been created as a subclass of `ies:Event` to accommodate a small taxonomy of the work types specified in the data model. The top-level class of Event appears to be too generic for general concepts such as *Assigment* and *Project*. It is recommended to create the corresponding sub-classes of `ies:Event` directly in IES-Common and to amend the definition of construction project in `ies:building`. Three sister sub-classes,  `building:Demolition`,  `building:NewBuild`,  and `building:RenovationProject`, are defined to further classify the type of construction project. Note that the demolition and construction of new buildings are not in the scope of TrustMark, but are here defined for completeness. The class of renovation projects uses the powertype `building:RdSAPWorkType` as a classifier, with the instances of the powertype class being sub-classes of  `building:RenovationProject`. The data dictionary specifies three instances of work type:  `building:EnergyEfficiencyProject`,  `building:RepairMaintenanceImprovement`,  and `building:OtherProject`. 
+Many of the fields contained in the TrustMark data model involve references to types of projects, assessments, tests, their stages and characteristics, along with structural information about a building, such as the solid walls, cavity walls, high rise walls, and various others.
 
-Due to the difficulty of (or lack of top-level modelling concepts for) expressing norms and laws in IES, the concept of `building:Tenure` has been expressed as a subclass of `building:StructureUnitOrSpaceState` to reflect the temporal state during which a property is occupied for a particular purpose.
+A generic class of `building:ConstructionProject` has been created as a sub-class of `ies:Event` to accommodate a small taxonomy of the work types specified in the data model. The top-level class of Event appears to be too generic for general concepts such as *Assigment* and *Project*. It is recommended to create the corresponding sub-classes of `ies:Event` directly in IES-Common and to amend the definition of construction project in `ies:building`. Three sister sub-classes,  `building:Demolition`,  `building:NewBuild`,  and `building:RenovationProject`, are defined to further classify the type of construction project. Note that the demolition and construction of new buildings are not in the scope of TrustMark, but are here defined for completeness. The class of renovation projects uses the powertype `building:RdSAPWorkType` as a classifier, with the instances of the powertype class being sub-classes of  `building:RenovationProject`. The data dictionary specifies three instances of work type:  `building:EnergyEfficiencyProject`,  `building:RepairMaintenanceImprovement`,  and `building:OtherProject`. 
+
+Due to the difficulty of (or lack of top-level modelling concepts for) expressing norms and laws in IES, the concept of `building:Tenure` has been expressed as a sub-class of `building:StructureUnitOrSpaceState` to reflect the temporal state during which a property is occupied for a particular purpose.
 
 > Shall we use a ClassOfTenure as the powertype? In this case the instances will be:
 >
@@ -36,7 +38,7 @@ The data dictionary has a *PropertyType* field to classify dwellings according t
 
 > Check the use of `crossingOf` in the instances.
 
-The occupancy of a dwelling is modelled using a set of classes and properties that capture both the state and characteristics of occupancy. The `building:OccupancyState` represents a temporal state of a `building:ResidentialDwelling`, describing whether or not it is occupied by one or more persons, and as such is a subclass of `building:StructureUnitOrSpaceState`. A specific subclass of `building:OccupancyState` is the `building:TypicalOccupancy`, which qualitatively states if a dwelling is typically occupied. The number of occupants in a `building:ResidentialDwelling` is specified with the class `building:NumberOfOccupants`, which is a subclass of both `ies:MeasureValue` and `building:OccupancyState`, allowing it to be used as a quantitative state. The state of a residential dwelling is stated with the object property `building:hasOccupancyState`, which is a sub-property of `ies:hasState` with domain: `building:ResidentialDwelling` and range: `building:OccupancyState`.
+The occupancy of a dwelling is modelled using a set of classes and properties that capture both the state and characteristics of occupancy. The `building:OccupancyState` represents a temporal state of a `building:ResidentialDwelling`, describing whether or not it is occupied by one or more persons, and as such is a sub-class of `building:StructureUnitOrSpaceState`. A specific sub-class of `building:OccupancyState` is the `building:TypicalOccupancy`, which qualitatively states if a dwelling is typically occupied. The number of occupants in a `building:ResidentialDwelling` is specified with the class `building:NumberOfOccupants`, which is a sub-class of both `ies:MeasureValue` and `building:OccupancyState`, allowing it to be used as a quantitative state. The state of a residential dwelling is stated with the object property `building:hasOccupancyState`, which is a sub-property of `ies:hasState` with domain: `building:ResidentialDwelling` and range: `building:OccupancyState`.
 
 ## 4. Measure categories and types
 
@@ -63,7 +65,7 @@ The `building:ValueInSquareMetres` is a unit of measure specified in the data mo
 
 ## 5. Building services
 
-The retrofit data model includes the concept of building services, which are modelled as a `building:TechnicalSystem` delivering a certain type of service to the dwelling. The model provides only one level of taxonomic differentiation between the services, as the data is a list of how many of these systems are present. The following new sub-classes of technical system cover the some of the services: `building:BuildingServicesGas`, `building:BuildingServicesElectricity`, `building:BuildingServicesVentilation`, and `building:BuildingServicesHotWater`. Two additional services are specified as `skos:altLabel` of existing classes. "Building Services Heating" is classified as an alternative label of `building:HeatingSystem`, while  "Building Services Heating Controls" is an alternative label of `building:HeatingControlSystem`. The class of `building:BuildingServicesVentilation` replaces the "StructureUnit by Ventilation class, formerly called `building:VentilationClass` and placed as a subclass of `building:ClassOfStructureUnitState`.
+The retrofit data model includes the concept of building services, which are modelled as a `building:TechnicalSystem` delivering a certain type of service to the dwelling. The model provides only one level of taxonomic differentiation between the services, as the data is a list of how many of these systems are present. The following new sub-classes of technical system cover the some of the services: `building:BuildingServicesGas`, `building:BuildingServicesElectricity`, `building:BuildingServicesVentilation`, and `building:BuildingServicesHotWater`. Two additional services are specified as `skos:altLabel` of existing classes. "Building Services Heating" is classified as an alternative label of `building:HeatingSystem`, while  "Building Services Heating Controls" is an alternative label of `building:HeatingControlSystem`. The class of `building:BuildingServicesVentilation` replaces the "StructureUnit by Ventilation class, formerly called `building:VentilationClass` and placed as a sub-class of `building:ClassOfStructureUnitState`.
 
 ## 6. Ventilation Systems
 
@@ -71,7 +73,7 @@ The *type of ventilation* field is specified using the existing `building:Buildi
 
 ## 7. Defects type and location
 
-The concept of structural defects is modelled as a temporal state of a building element using the class `building:Defect`, which is a subclass of `building:BuiltEntityState`. The classification of various types of defects is modelled using the powertype pattern, by defining a `building:DefectType` class which is a subclass of `building:ClassOfBuiltEntityState`, and then creating the corresponding instances for the defect types listed in the data model:
+The concept of structural defects is modelled as a temporal state of a building element using the class `building:Defect`, which is a sub-class of `building:BuiltEntityState`. The classification of various types of defects is modelled using the powertype pattern, by defining a `building:DefectType` class which is a sub-class of `building:ClassOfBuiltEntityState`, and then creating the corresponding instances for the defect types listed in the data model:
 
 - `building:CracksPointingDefects`
 
@@ -91,11 +93,62 @@ The concept of structural defects is modelled as a temporal state of a building 
 
 - `building:OtherDescribe`
 
-The location of a defect is represented by `building:DefectLocation` as a subclass of `ies:Location` and is connected to the defect itself via the object property `building:hasDefectLocation`. The type of a particular instance of a defect is declared with the `building:hasDefectType` relation.
+The location of a defect is represented by `building:DefectLocation` as a sub-class of `ies:Location` and is connected to the defect itself via the object property `building:hasDefectLocation`. The type of a particular instance of a defect is declared with the `building:hasDefectType` relation.
 
 > We  may want to relate defects to the affected building element using the object property `ies:isStateOf`.
 
-## Property construction
+## Savings and Ratings
+
+The Data Dictionary and the retrofit model include various rows and fields for recording an array of specific measures, such as carbon cost effectiveness, potential energy rating, annual CO2 savings, and so on. In IES, those seem best modelled as subclasses of ies:Measure; a dedicated ontology work will need to assess whether some special unit of measure has to be added for representing those measures.
+
+The ratings of technical systems have been modelled by defining the meta-class `building:ClassOfTechnicalSystemState` as a sub-class of an `ies:ClassOfState`. This meta-class is a classifier and powertype of `building:TechnicalSystemState`. Particular ratings of technical systems are those of ventilation systems, which are expressed with the classes `building:PreRetrofitPulseAirTightnessTestRating` and `building:PreRetrofitBlowerDoorAirTightnessTestRating`.
+
+When the results of a retrofit assessment are submitted, an *Assessment Reference* is generated on the  TrustMark Retrofit data platform. These results are collectively grouped as sub-classes of a `building:EnergyPerformanceAssessmentResult` and include sub-classes like `building:SuitableBackgroundVentilationPresent` and `building:AppraisalOfHeritage`.
+
+The data collected with the various assessments is used to calculate an estimate of annual fuel use, fuel
+costs, and carbon dioxide emissions using a recognized domestic energy model such as the SAP, RdSAP, or PHPP. These fields are submitted as measured values of `building:ImprovementOptionEvaluation` , which is modelled as an `ies:EventParticipant`  of an evaluation and is a sister class of `building:EnergyPerformanceAssessmentResult` .
+
+The retrofit data model includes a dedicated table for the intended outcomes of a retrofit; the rows include, for example, “reduction of energy costs” and “reduction of emissions”. These fields are modelled using the top-level concept of *Goal*, which is temporarily defined in this ontology. The intended outcomes of a `building:RenovationProject`  are modelled with the class `building:IntendedOutcome`, which is a sub-class of `ies:Goal`. The intended outcomes are defined in the PAS 2035:2019 and cover the sub-classes:
+
+* `building:ReductionEnergyUse`
+* `building:ReductionInEnergyCosts`
+* `building:ReductionsInEmmisions`
+* `building:ImprovementsInInternalComfort`
+* `building:ImprovementsOfIaq`
+* `building:EliminationDampCondensationMould`
+* `building:ReduceRiskOverheating`
+* `building:ImprovementsInEnergyRating`
+* `building:MeetPerformanceStandard`
+* `building:ImprovementsInUsefulnessAndSustainability`
+* `building:ProtectBuildingAgainstDecay`
+* `building:ResistanceFloodAndWaterPenetration`
+* `building:ProtectionArchitecturalHeritage`
+* `building:IntegrationEemsAndOtherImprovements`
+
+## Additions to IES-Common
+
+The following top-level concepts have been defined in `ies-building` using the `ies:` namespace. These additions are non-breaking and should be migrated to the `ies-common` ontology starting from version 4.4.
+
+```turtle
+ies:Measure a rdfs:Class ;
+    ies:powertype ies:ClassOfMeasure .
+
+ies:ClassOfMeasure a rdfs:Class ;
+    rdfs:label "Class Of Measure"@en-gb ;
+    rdfs:comment "The powertype of `ies:Measure`." ;
+    skos:note "A Measure Category in TrustMark " ;
+    rdfs:subClassOf ies:ClassOfClassOfElement .
+
+ies:Goal a rdfs:Class ;
+    rdfs:label "Goal"@en-gb ;
+    rdfs:comment "A temporal `ies:State` of an `ies:Event` representing a desired or intended future state of an element, which may or may not ever be realized." ;
+    rdfs:subClassOf ies:State .
+
+ies:RiskAssessment a rdfs:Class ;
+    rdfs:label "Risk Assessment"@en ;
+    rdfs:comment "An Assessment Event in which an Actor evaluates the likelihood and potential impact of possible future events or states. A Risk Assessment may consider scenarios that have not occurred, and may not occur in the future." ;
+    rdfs:subClassOf ies:Assessment .
+```
 
 
 
@@ -108,6 +161,7 @@ building:ExposureZone rdfs:subClassOf building:Space .
 building:CombustionVentilationAcceptable rdfs:subClassOf building:AssessHeatingSystem .
 building:DestructiveTestsConducted rdfs:subClassOf ies:Assessment .
 building:RRN rdfs:subClassOf ies:Identifier .
+building:MonitoringMethod rdfs:subClassOf ies:Event .
 
 building:Appliance
 building:Assessment
@@ -116,7 +170,6 @@ building:BuildingServices
 building:CavityWallInsulation
 building:CentralHeating
 building:CentralisedMechanicalExtractVentilation
-building:ClassOfMeasure
 building:ContinuousMechanicalExtractVentilation
 building:DistrictHeatingSystem
 building:DoorsAndWindows
