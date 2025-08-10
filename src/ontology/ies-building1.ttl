@@ -1410,6 +1410,11 @@ building:BoilerHeatProductionSystem a rdfs:Class ;
     rdfs:comment "A heat production system that operates by boiling an amount of water" ;
     rdfs:subClassOf building:HeatProductionSystem .
 
+building:B30K_Boiler a rdfs:Class ;
+    rdfs:label "B30K Boiler" ;
+    rdfs:comment "A type of `building:BoilerHeatProductionSystem` that is compatible with B30K fuel, a blend of kerosene and FAME biofuel." ;
+    rdfs:subClassOf building:BoilerHeatProductionSystem .
+
 building:CentralHeatingSystem a rdfs:Class ;
     rdfs:label "Central Heating System" ;
     rdfs:comment "A heating system that is designed for producing heat and distributing it across a structure unit or a group of structure units in order to heat them up; it has as sub-systems a heat production system and a heat distribution system" ;
@@ -1902,6 +1907,10 @@ building:LiquidFossilFuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:comment "A portion of fossil fuel that is in a liquid state at standard temperature and pressure, such as petroleum or diesel." ;
     ies:eachMemberIsPartOf ies:Stuff ;
     rdfs:subClassOf building:FossilFuelPortion .
+building:Kerosene a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Kerosene" ;
+    rdfs:comment "A `building:LiquidFossilFuel` that is distilled from crude oil, typically used for heating, lighting, and as jet fuel." ;
+    rdfs:subClassOf building:LiquidFossilFuelPortion .
 
 building:GaseousFossilFuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:label "Gaseous Fossil Fuel Portion" ;
@@ -1913,6 +1922,17 @@ building:RenewableEnergySourcePortion a rdfs:Class, building:ClassOfPortionOfEne
     rdfs:label "Renewable Energy Source" ;
     rdfs:comment "A portion of an energy source that is naturally replenished on a human timescale, such as solar, wind, rain, tides, waves, and geothermal heat." ;
     rdfs:subClassOf building:PortionOfEnergySource .
+
+building:PartiallyRenewableEnergySourcePortion a rdfs:Class, building:ClassOfPortionOfEnergySource ;
+    rdfs:label "Partially Renewable Energy Source" ;
+    rdfs:comment "A `building:PortionOfEnergySource` derived from a mixture of renewable and non-renewable sources, such as a blend of biodiesel and fossil-derived kerosene." ;
+    rdfs:subClassOf building:PortionOfEnergySource .
+
+building:B30K_FuelPortion a rdfs:Class, building:ClassOfPortionOfEnergySource ;
+    rdfs:label "B30K Fuel Portion" ;
+    rdfs:comment "A `building:PartiallyRenewableEnergySourcePortion` that is a liquid fuel blend consisting of 30% FAME biodiesel and 70% kerosene by volume, making it partially renewable." ;
+    rdfs:subClassOf building:PartiallyRenewableEnergySourcePortion ;
+    ies:eachMemberHasPartSomeMemberOf building:FAME, building:Kerosene .
 
 building:BiomassPortion a rdfs:Class, building:ClassOfPortionOfEnergySource ;
     rdfs:label "Biomass Portion" ;
@@ -1935,6 +1955,12 @@ building:LiquidBiofuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:comment "A portion of biofuel that is in a liquid state at standard temperature and pressure, such as bioethanol or biodiesel." ;
     ies:eachMemberIsPartOf ies:Stuff ;
     rdfs:subClassOf building:BiofuelPortion .
+
+building:FAME a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "FAME" ;
+    rdfs:comment "A liquid biofuel consisting of fatty acid methyl esters, produced from vegetable oils or animal fats via transesterification." ;
+    ies:eachMemberIsPartOf ies:Stuff ;
+    rdfs:subClassOf building:LiquidBiofuelPortion .
 
 building:GaseousBiofuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:label "Gaseous Biofuel Portion" ;
