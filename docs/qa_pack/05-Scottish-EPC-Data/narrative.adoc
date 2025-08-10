@@ -411,3 +411,16 @@ ex:FC_42AP a building:AssessFloorConstruction ;
 === Roof Construction and Insulation
 
 . additional insulation: added an instance of `building:RoofInsulation`.
+
+== Marked out of scope
+
+The approach used to determine Scottish EPC extension was that it should be restricted to extensions to classes and patterns already available in the main EPC dataset.  Two items in the requirements are therefore deemed out of scope:
+
+=== Level of Multiple Glazing Achieved
+
+The Scottish EPC data includes a level of multiple glazing achieved, which is not currently represented in the `ies-building` original data at all.
+
+=== Thermal Transmittance
+
+The Scottish EPC data includes specific thermal transmittance values.  Thermal transmittance is a measure of how much heat is lost through a `building:BuiltEntity` measured in watts per square meter Kelvin (W/m²K).  The original dataset did nopt have any values for thermal transmittance and is thus out of scope for this extension.
+

@@ -1117,15 +1117,22 @@ building:DomesticWaterHeatingCostEstimate a building:DomesticEnergyRelatedCosts 
 
 building:DoubleGlazing a building:GlazingType ;
     rdfs:label "Double Glazing" ;
-    rdfs:comment "An instance of `building:GlazingType` that uses two panes of glass separated by a gap, usually filled with air or inert gas, to improve thermal insulation, reduce noise, and enhance energy efficiency.  " .
+    rdfs:comment "An instance of `building:GlazingType` that uses two panes of glass separated by a gap, usually filled with air or inert gas, to improve thermal insulation, reduce noise, and enhance energy efficiency.  " ;
+    rdfs:subClassOf building:MultipleGlazing .
+
+building:MultipleGlazing a building:GlazingType ;
+    rdfs:label "Multiple Glazing";
+    rdfs:comment "An instance of `building:GlazingType` that that consists of more than one pane of glass, such as double or triple glazing, to improve thermal insulation." .
 
 building:DoubleGlazingAfter2002 a building:GlazingType ;
     rdfs:label "Double Glazing After2002" ;
-    rdfs:comment "An instance of `building:GlazingType` that was manufactured after 2002.  In 2002 the UK, the government introduced changes to the Building Regulations, specifically Part L, which focused on energy conservation. These changes required that new or replacement windows (including double glazing) meet higher standards for thermal insulation." .
+    rdfs:comment "An instance of `building:GlazingType` that was manufactured after 2002.  In 2002 the UK, the government introduced changes to the Building Regulations, specifically Part L, which focused on energy conservation. These changes required that new or replacement windows (including double glazing) meet higher standards for thermal insulation." ;
+    rdfs:subClassOf building:MultipleGlazing .
 
 building:DoubleGlazingBefore2002 a building:GlazingType ;
     rdfs:label "Double Glazing Before2002" ;
-    rdfs:comment "An instance of `building:GlazingType` that was manufactured before 2002. In 2002 the UK, the government introduced changes to the Building Regulations, specifically Part L, which focused on energy conservation. These changes required that new or replacement windows (including double glazing) meet higher standards for thermal insulation." .
+    rdfs:comment "An instance of `building:GlazingType` that was manufactured before 2002. In 2002 the UK, the government introduced changes to the Building Regulations, specifically Part L, which focused on energy conservation. These changes required that new or replacement windows (including double glazing) meet higher standards for thermal insulation." ;
+    rdfs:subClassOf building:MultipleGlazing .
 
 building:TerraceHouse a building:BuiltForm ;
     rdfs:label "Terrace House" ;
@@ -1299,7 +1306,8 @@ building:Sandstone a building:WallConstruction ;
 
 building:SecondaryGlazing a building:GlazingType ;
     rdfs:label "Secondary Glazing" ;
-    rdfs:comment "An instance of `building:GlazingType` that is  an additional window pane or glazing unit installed on the interior side of an existing window. It is typically used to enhance thermal insulation, reduce noise, and improve energy efficiency in `building:StructureUnit` without replacing the original `building:window`s." .
+    rdfs:comment "An instance of `building:GlazingType` that is  an additional window pane or glazing unit installed on the interior side of an existing window. It is typically used to enhance thermal insulation, reduce noise, and improve energy efficiency in `building:StructureUnit` without replacing the original `building:window`s." ;
+    rdfs:subClassOf building:MultipleGlazing .
 
 building:SemiDetached a building:BuiltForm ;
     rdfs:label "Semi Detached" ;
@@ -1340,7 +1348,8 @@ building:TimberFrame a building:WallConstruction ;
 
 building:TripleGlazing a building:GlazingType ;
     rdfs:label "Triple Glazing" ;
-    rdfs:comment "An instance of `building:GlazingType` that is a type of window that incorporates three panes of glass separated by air or gas-filled spaces, providing enhanced thermal insulation, soundproofing, and energy efficiency compared to single or double glazed windows. " .
+    rdfs:comment "An instance of `building:GlazingType` that is a type of window that incorporates three panes of glass separated by air or gas-filled spaces, providing enhanced thermal insulation, soundproofing, and energy efficiency compared to single or double glazed windows. " ;
+    rdfs:subClassOf building:MultipleGlazing .
 
 building:lodgementDate a owl:ObjectProperty ;
     rdfs:label "Lodgement Date" ;
