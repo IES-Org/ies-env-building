@@ -20,6 +20,10 @@ ex:AB252TG a ies:PostalCode ;  # ies:Identifier
     rdfs:label "AB25 2TG" ;
     ies:representationValue "AB25 2TG" .
 
+ex:Loc_AB252TG a building:AddressableLocation ;
+    rdfs:label "The locatino corresponding to a postal code of AB252TG" ;
+    ies:isIdentifiedBy ex:AB252TG .
+
 ex:AbRosT6 a ies:FirstLineOfAddress  ; # ies:Identifier
     rdfs:label "6 Rosemount Terrace, Aberdeen" ;
     ies:representationValue "6 Rosemount Terrace, Aberdeen" .
@@ -34,6 +38,7 @@ ex:UPRN_9051068082 a building:UPRN ;  # ies:Identifier
 
 ex:6Rosemount a building:StructureUnit ;
     rdfs:label "The ground floor flat at 6 Rosemount Terrace, Aberdeen" ;
+    ies:inLocation ex:Loc_AB252TG ;
     ies:isIdentifiedBy ex:UPRN_9051068082, ex:AbRosT6, ex:AB252TG ;
     ies:isPartOf ex:SixRosemount .
 

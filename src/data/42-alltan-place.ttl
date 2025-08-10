@@ -20,12 +20,16 @@ ex:IV27TB a ies:PostalCode ;
     rdfs:label "IV2 7TB" ;
     ies:representationValue "IV2 7TB" .
 
+ex:Loc_IV27TB a building:AddressableLocation ;  
+    ies:isIdentifiedBy ex:IV27TB .
+
 ex:InvAP42 a ies:FirstLineOfAddress ;
     rdfs:label "42 Alltan Place, Inverness" ;
     ies:representationValue "42 Alltan Place, Inverness" .
 
 ex:FortyTwoAlltanPlace a building:Building ;
     rdfs:label "The structure known as 42 Alltan Place, Inverness" ;
+    ies:inLocation ex:Loc_IV27TB ;
     ies:isIdentifiedBy ex:InvAP42, ex:IV27TB .
 
 ex:UPRN_130079282 a building:UPRN ;
@@ -34,6 +38,7 @@ ex:UPRN_130079282 a building:UPRN ;
 
 ex:42AlltanPlace a building:StructureUnit ;
     rdfs:label "The bungalow at 42 Alltan Place, Inverness" ;
+    ies:inLocation ex:Loc_IV27TB ;
     ies:isIdentifiedBy ex:UPRN_130079282, ex:InvAP42, ex:IV27TB ;
     ies:isPartOf ex:FortyTwoAlltanPlace .
 

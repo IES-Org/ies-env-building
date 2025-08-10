@@ -30,7 +30,7 @@ prefix ex: <http://example.com>
 select * {
     ?postal_code a ies:PostalCode .
     ?postal_code ies:representationValue ?postal_code_repr .
-    ?location a ies:Location .
+#     ?location a ies:Location .
     ?location ies:isIdentifiedBy ?postal_code .
     ?location a ?loc_type .
     ?loc_type rdfs:subClassOf* ies:Location .
