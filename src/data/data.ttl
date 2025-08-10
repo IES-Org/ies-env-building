@@ -250,7 +250,7 @@ ex:WaterHeatingCost_fd9 a building:DomesticWaterHeatingCostEstimate ;
 
 ex:_636 a building:StructureUnit ;
     rdfs:label "49 Napoleons Landing" ;
-    ies:inLocation ex:LOC_7d44 ;
+    ies:inLocation ex:LOC_7d44, ex:Loc_566a9b9c ;
     ies:isPartOf ex:NL3_d59 .
 
 ex:8179 a building:LevelInStructure ;
@@ -439,3 +439,8 @@ ex:EV_4d3a20ce a building:EPCAssessment ;
     # building:assessedStateForEnergyPerformance ex:PROTO_ST_5a5 .
     ies:assessed ex:PROTO_da6be1e8 .
 
+#  add in an assessment for Napoleon Landing
+
+ex:Ass_NP a building:EPCAssessment ;
+    rdfs:label "The engery perfomance assessment at Napoleon's Landing" ;
+    ies:assessed ex:_636 .
