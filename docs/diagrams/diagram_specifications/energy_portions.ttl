@@ -9,7 +9,7 @@
 
 [] a :DiagramSpecification ;
     rdfs:label "Energy Portions" ;
-    :diagramDirection "LR" ;
+    :diagramDirection "TB" ;
     :outputTo "EnergyPortions" .
 
 :ies_container a :DiagramContainer ;
@@ -27,5 +27,19 @@
         rdfs:comment .
 
 [] a :HierarchySpecification ;
-    :focusNode building:EnergySourcePortion ;
+    :focusNode building:PortionOfEnergySource ;
     :direction "both" .
+
+[] a :HierarchySpecification ;
+    :focusNode building:FuelPortion ;
+    :direction "down" .
+
+[] a :HierarchySpecification ;
+    :focusNode building:ClassOfFuelPortion ;
+    :direction "up" .
+
+[] a :NodeDetailSpecification ;
+    :focusNode building:PortionOfEnergySource .
+
+[] a :NodeDetailSpecification ;
+    :focusNode building:FuelPortion .

@@ -368,3 +368,14 @@ At the moment `ies-building` has `building:SpaceHeater` as a subclass of `buildi
 
 The Scottish EPC data includes electric ceiling heaters, which are not currently represented in the `ies-building` ontology. These should be added to `building:SpaceHeater`?
 
+=== B30K
+
+The B30K in the UK is an oil boiler that is compatible with a fuel blend called B30K, which consists of 70% kerosene and 30% Fatty Acid Methyl Ester (FAME) biofuel.  We add the boiler and then introduce      `building:PartiallyRenewableEnergySourcePortion` and use the restriction `ies:eachMemberHasPartSomeMemberOf` to indicate the constituent parts.
+
+This is illustrated in the diagram below:
+
+diagram_spec::{diagram_specs}/b30k.ttl
+
+image::generated/png/B30K.png[B30K Blend]
+
+
