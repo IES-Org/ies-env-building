@@ -444,3 +444,122 @@ ex:EV_4d3a20ce a building:EPCAssessment ;
 ex:Ass_NP a building:EPCAssessment ;
     rdfs:label "The engery perfomance assessment at Napoleon's Landing" ;
     ies:assessed ex:_636 .
+
+######  integrate scottish 42 Alltan Place data ######################
+
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies#> .
+@prefix iso8601: <http://iso8601.iso.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<> dcterms:conformsTo <http://informationexchangestandard.org/ont/ies-building/1.0.0-rc1> .
+
+ex:Scotland a ies:Country ;
+    rdfs:label "Scotland" .
+
+ex:IV27TB a ies:PostalCode ;
+    rdfs:label "IV2 7TB" ;
+    ies:representationValue "IV2 7TB" .
+
+ex:Loc_IV27TB a building:AddressableLocation ;  
+    ies:isIdentifiedBy ex:IV27TB .
+
+ex:InvAP42 a ies:FirstLineOfAddress ;
+    rdfs:label "42 Alltan Place, Inverness" ;
+    ies:representationValue "42 Alltan Place, Inverness" .
+
+ex:FortyTwoAlltanPlace a building:Building ;
+    rdfs:label "The structure known as 42 Alltan Place, Inverness" ;
+    ies:inLocation ex:Loc_IV27TB ;
+    ies:isIdentifiedBy ex:InvAP42, ex:IV27TB .
+
+ex:UPRN_130079282 a building:UPRN ;
+    rdfs:label "UPRN 130079282" ;
+    ies:representationValue "130079282" .
+
+ex:42AlltanPlace a building:StructureUnit ;
+    rdfs:label "The bungalow at 42 Alltan Place, Inverness" ;
+    ies:inLocation ex:Loc_IV27TB ;
+    ies:isIdentifiedBy ex:UPRN_130079282, ex:InvAP42, ex:IV27TB ;
+    ies:isPartOf ex:FortyTwoAlltanPlace .
+
+ex:Assessment_0382-1000 a building:EPCAssessment ;
+    rdfs:label "EPC assessment for 42 Alltan Place, Inverness" ;
+    ies:assessed ex:42AlltanPlace .
+
+ex:RES_EPC_0382-1000 a building:EnergyPerformanceAssessmentResult ;
+    rdfs:label "Energy performance assessment result for 42 Alltan Place, Inverness" ;
+    ies:isParticipantIn ex:Assessment_0382-1000 ;
+    building:lodgementDate iso8601:2025-02-16 .
+
+ex:EPC_0382-1000 a building:UK_DOM_EPC_A ;
+    rdfs:label "Energy Performance Certificate for 42 Alltan Place, Inverness" ;
+    ies:inLocation ex:Scotland ;
+    ies:isIdentifiedBy [
+        a building:UK_EPC_Identifier ;
+        rdfs:label "Scot EPC 0382-1000-9201-5364-0204" ;
+        ies:representationValue "0382-1000-9201-5364-0204"
+    ] .
+
+ex:Create_Assessment_0382-1000 a ies:Created ;
+    rdfs:label "Creation of the EPC certificate for 42 Alltan Place, Inverness" ;
+    ies:inPeriod iso8601:2025-02-16-09-49 ;
+    ies:isStateOf ex:EPC_0382-1000 ;
+    ies:isPartOf ex:RES_EPC_0382-1000 ;
+    ies:isParticipantIn ex:Assessment_0382-1000 .
+
+ex:10_YrPeriod_2025-02-16 a building:EPCValidity ;
+    rdfs:label "10 year period from 2025-02-16" ;
+    ies:isStartOf iso8601:2025-02-16 ;
+    ies:isEndOf iso8601:2035-02-15 ;
+    building:isValidPeriodOf ex:EPC_0382-1000 .
+
+iso8601:2025-02-16 a ies:ParticularPeriod .
+
+iso8601:2025-02-16-09-49 a ies:ParticularPeriod .
+
+ex:HS_42AP a building:CentralHeatingSystem ;
+    building:isEquipmentOfStructureUnitOrSpace [
+        a building:StructureUnitState ;
+        ies:isStateOf ex:42AlltanPlace
+    ] .
+
+ex:HP_42AP_Production a building:AirSourceHeatPump ;
+    building:isOperableWithEnergySource building:ElectricityPortion ;
+    ies:isPartOf ex:HS_42AP .
+
+ex:RH_42AP_Distribution a building:RadiatorHydronicHeatDistributionSystem ;
+    ies:isPartOf ex:HS_42AP .
+
+ex:CTL_42AP_Control a building:UKCtrl_2204 ;
+    ies:isPartOf ex:HS_42AP .
+
+ex:SH_42AP_Secondary a building:SpaceHeater ;
+    building:isEquipmentOfStructureUnitOrSpace [
+        a building:StructureUnitState ;
+        ies:isStateOf ex:42AlltanPlace
+    ] ;
+    building:isOperableWithEnergySource building:ElectricityPortion .
+
+ex:PV_42AP a building:SolarPhotovoltaicSystem ;
+    building:isEquipmentOfStructureUnitOrSpace [
+        a building:StructureUnitState ;
+        ies:isStateOf ex:42AlltanPlace
+    ] ;
+    building:isOperableWithEnergySource building:SolarEnergyPortion .
+
+ex:FC_42AP a building:AssessFloorConstruction ;
+    building:assessedEachMemberOf [
+        a building:AllFloorsOfAStructureUnit ;
+        ies:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
+        rdfs:subClassOf building:Suspended, building:AsBuilt
+    ] ;
+    ies:isPartOf ex:Assessment_0382-1000 .
