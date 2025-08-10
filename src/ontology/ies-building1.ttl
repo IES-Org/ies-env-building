@@ -719,7 +719,15 @@ building:Space a rdfs:Class ;
     rdfs:subClassOf building:SpaceState, 
         ies:Entity ,
         building:StructureUnitOrSpace .
+        building:Room a rdfs:Class ;
+            rdfs:label "Room" ;
+            rdfs:comment "A `building:Space` that is an enclosed area within a building, typically bounded by walls, floor, and ceiling, and designated for a specific function such as sleeping, cooking, or working." ;
+            rdfs:subClassOf building:Space .
 
+        building:RoomState a rdfs:Class ;
+            rdfs:label "Room State" ;
+            rdfs:comment "An `building:SpaceState` that is the temporal state of a building:Room." ;
+            rdfs:subClassOf building:SpaceState .
 building:SpaceState a rdfs:Class ;
     rdfs:label "Space State" ;
     ies:powertype building:ClassOfSpaceState ;
@@ -1648,6 +1656,11 @@ building:SpaceHeater a rdfs:Class ;
     rdfs:label "Space Heater" ;
     rdfs:comment "A heating system that is designed for heating a space of a structure unit" ;
     rdfs:subClassOf building:HeatingSystem .
+
+building:RoomHeater a rdfs:Class ;
+    rdfs:label "Room Heater" ;
+    rdfs:comment "A `building:SpaceHeater` that is designed specifically to heat a single room, often portable or installed in a fixed location within the room. Room heaters include electric, gas, or solid fuel appliances used for local heating." ;
+    rdfs:subClassOf building:SpaceHeater .
 
 building:FanCoilUnit a rdfs:Class ;
 rdfs:label "Fan Coil Unit" ;
