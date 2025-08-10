@@ -334,7 +334,7 @@ building:FuelPortion a rdfs:Class ;
 
 ```
 
-There are three important features of this snippet:
+There are two important features of this snippet:
 
 1. We do not elaborate via mereology on `ies:Stuff`. As Steen footnote:[Steen, K. 2022. The Metaphysics of Mass Expression. In Stanford Encyclopedia of Philosophy], writing in the the Stanford Encyclopedia of Philosophy, concludes "The category of Stuff is still under-developed, and seems to be where the category Event was decades ago. Stuff and stuff-talk represent either (i) an important ontological category, which remains poorly understood, or, (ii) a distinct way of conceiving or talking about objects, where its interface with object-talk is, again, poorly understood. In the absence of consensus on the referents and logico-linguistic mechanics of mass expressions, controversy about stuff is bound to continue."  So for now, we suggest that recognising individual portions of an energy source as `ies:PartOf` `ies:Stuff` is sufficient.
 
@@ -342,7 +342,7 @@ There are three important features of this snippet:
 
 We need of course to adjust the range of `building:isOperableWithFuel` and `building:isOperableWithEnergySource`.
 
-Finally, the Scottish EPC data includes data that describes dual fuel `building:SpaceHeater`s which are operable with both 'mineral fuel' and 'wood`.  We understand "mineral fuels" as `building:SolidFossilFuel`. 
+Finally, the Scottish EPC data includes data that describes dual fuel `building:SpaceHeater`s which are operable with both 'mineral fuel' and 'wood'.  We understand "mineral fuels" as `building:SolidFossilFuel`. 
 
 The *original* EnergySource diagram is provided below:
 
@@ -352,3 +352,10 @@ The proposed apparatus is shown diagrammatically below:
 
 diagram_spec::{diagram_specs}/energy_portions.ttl
 
+image::generated/png/EnergyPortions.png[Energy Portions]
+
+TODO:  ALign with IRENA
+
+=== Fan Coil Units
+
+This specific type of heating system is not currently represented in the `ies-building` ontology. It has been added to the `building:HeatingSystem` taxonomy.
