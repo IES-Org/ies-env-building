@@ -335,7 +335,7 @@ building:ClassOfClassOfWall a rdfs:Class ;
 building:ClassOfWallState a rdfs:Class ;
     rdfs:label "Class Of Wall State" ;
     rdfs:comment "A `building:ClassOfBuiltEntityState` the is a classifier of `building:WallState`. Instances of this class are `rdfs:subClass(es)Of` `building:WallState`." ;
-    rdfs:subClassOf building:ClassOfBuiltEntityState .
+    rdfs:subClassOf building:BuiltEntityState .
 
 building:ClassOfWindow a rdfs:Class ;
     rdfs:label "Class Of Window" ;
@@ -355,7 +355,7 @@ building:AllWindowsOfAStructureUnit a rdfs:Class, building:ClassOfClassOfWindow 
 building:ClassOfWindowState a rdfs:Class ;
     rdfs:label "Class Of Window State" ;
     rdfs:comment "A `building:ClassOfBuiltEntityState` the is a classifier of `building:WindowState`. Instances of this class are `rdfs:subClass(es)Of` `building:WindowState`." ;
-    rdfs:subClassOf building:ClassOfBuiltEntityState .
+    rdfs:subClassOf building:BuiltEntityState .
 
 building:ConstructedInPeriod a rdfs:Class ;
     rdfs:label "Constructed In Period" ;
@@ -1661,6 +1661,11 @@ building:RoomHeater a rdfs:Class ;
     rdfs:label "Room Heater" ;
     rdfs:comment "A `building:SpaceHeater` that is designed specifically to heat a single room, often portable or installed in a fixed location within the room. Room heaters include electric, gas, or solid fuel appliances used for local heating." ;
     rdfs:subClassOf building:SpaceHeater .
+
+building:ElectricCeilingHeater a rdfs:Class ;
+    rdfs:label "Electric Ceiling Heater" ;
+    rdfs:comment "A type of `building:RoomHeater` that is mounted on the ceiling and uses electricity to generate heat, typically through resistance coils or infrared radiation." ;
+    rdfs:subClassOf building:RoomHeater .
 
 building:FanCoilUnit a rdfs:Class ;
 rdfs:label "Fan Coil Unit" ;
