@@ -101,3 +101,11 @@ ex:PV_42AP a building:SolarPhotovoltaicSystem ;
         ies:isStateOf ex:42AlltanPlace
     ] ;
     building:isOperableWithEnergySource building:SolarEnergyPortion .
+
+ex:FC_42AP a building:AssessFloorConstruction ;
+    building:assessedEachMemberOf [
+        a building:AllFloorsOfAStructureUnit ;
+        ies:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
+        rdfs:subClassOf building:Suspended, building:AsBuilt
+    ] ;
+    ies:isPartOf ex:Assessment_0382-1000 .

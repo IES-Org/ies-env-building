@@ -34,6 +34,17 @@ validation_query = """
 SELECT ?s ?p ?o ?domain ?range WHERE {
     ?s ?p ?o .
 
+     # Ignore these restrictions they all have the feature of mapping to the highest level of ies
+    FILTER(?p NOT IN (
+        ies:eachMemberHasPartSomeMemberOf,
+        ies:eachMemberHasStateSomeMemberOf,
+        ies:eachMemberIsPartOf,
+        ies:eachMemberIsPartOfSomeMemberOf,
+        ies:eachMemberIsStateOf,
+        ies:eachMemberIsStateOfSomeMemberOf
+    ))
+
+
     OPTIONAL { ?p rdfs:domain ?domain . }
     OPTIONAL { ?p rdfs:range ?range . }
 
@@ -90,7 +101,7 @@ def main():
             print(f"Added {graph_size_after - graph_size_before} new triples. Continuing inference...")
 
     print(f"Final graph size after all inference: {len(g)} triples")
-
+    g.serialize("post_inference_g.ttl", format="turtle")
     # 3. Run Validation Query
     print("\nRunning validation query to find violations...")
     results = g.query(validation_query)

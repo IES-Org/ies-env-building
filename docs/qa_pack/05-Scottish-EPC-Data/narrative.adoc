@@ -378,4 +378,33 @@ diagram_spec::{diagram_specs}/b30k.ttl
 
 image::generated/png/B30K.png[B30K Blend]
 
+=== Wall Construction and Insulation
+
+The Scottish EPC data includes specific wall construction and insulation types that are not currently represented in the `ies-building` ontology. The following wall construction types have been added:
+
+. as-built
++
+We have added `building:AsBuilt` as an `rdfs:subClassOf` `building:BuiltEntityState`.  An example is the snippet below from "42 Alltan Place"
++
+```turtle
+ex:FC_42AP a building:AssessFloorConstruction ;
+    building:assessedEachMemberOf [
+        a building:AllFloorsOfAStructureUnit ;
+        ies:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
+        rdfs:subClassOf building:Suspended, building:AsBuilt
+    ] ;
+    ies:isPartOf ex:Assessment_0382-1000 .
+```
+
+. filled cavity - added as an instance of `building:WallInsulation`
+
+. stone or limestone - added as an instance of `building:WallConstruction`.
+
+. additional insulation - added as an instance of `building:WallInsulation`.
+
+=== Floor Construction and Insulation
+
+. To external air: added instance of `building:FloorConstruction`.
+
+. To unheated space: added instance of `building:FloorConstruction.
 

@@ -92,6 +92,11 @@ building:BuiltEntityState a rdfs:Class ;
     rdfs:comment "An`ies:State` that is the temporal state of a `building:BuiltEntity`" ;
     rdfs:subClassOf ies:State .
 
+building:AsBuilt a rdfs:Class ;
+    rdfs:label "As Built" ;
+    rdfs:comment "A `building:BuiltEntityState` representing the actual, completed condition of a `building:BuiltEntity` at the time of construction completion, reflecting how it was physically constructed." ;
+    rdfs:subClassOf building:BuiltEntityState .
+
 building:BuiltForm a rdfs:Class ;
     rdfs:label "Built Form" ;
     rdfs:comment "A `building:ClassOfStructureUnit` that is a classifier of `building:StructureUnit` that defines the built form of a Structure.  Instances of this class are `rdfs:subClass(es)Of` `building:StructureUnitState`." ;
@@ -335,7 +340,7 @@ building:ClassOfClassOfWall a rdfs:Class ;
 building:ClassOfWallState a rdfs:Class ;
     rdfs:label "Class Of Wall State" ;
     rdfs:comment "A `building:ClassOfBuiltEntityState` the is a classifier of `building:WallState`. Instances of this class are `rdfs:subClass(es)Of` `building:WallState`." ;
-    rdfs:subClassOf building:BuiltEntityState .
+    rdfs:subClassOf building:ClassOfBuiltEntityState .
 
 building:ClassOfWindow a rdfs:Class ;
     rdfs:label "Class Of Window" ;
@@ -355,7 +360,7 @@ building:AllWindowsOfAStructureUnit a rdfs:Class, building:ClassOfClassOfWindow 
 building:ClassOfWindowState a rdfs:Class ;
     rdfs:label "Class Of Window State" ;
     rdfs:comment "A `building:ClassOfBuiltEntityState` the is a classifier of `building:WindowState`. Instances of this class are `rdfs:subClass(es)Of` `building:WindowState`." ;
-    rdfs:subClassOf building:BuiltEntityState .
+    rdfs:subClassOf building:ClassOfBuiltEntityState .
 
 building:ConstructedInPeriod a rdfs:Class ;
     rdfs:label "Constructed In Period" ;
@@ -1052,6 +1057,14 @@ building:AnotherDwellingBelow a building:FloorConstruction ;
     rdfs:label "Another Dwelling Below" ;
     rdfs:comment "An instance of `building:FloorConstruction` indicating that the floor is in fact another dwelling on the level below." .
 
+building:ToExternalAir a building:FloorConstruction ;
+    rdfs:label "To External Air" ;
+    rdfs:comment "An instance of `building:FloorConstruction` where the floor is directly exposed to the external environment." .
+
+building:ToUnheatedSpace a building:FloorConstruction ;
+    rdfs:label "To Unheated Space" ;
+    rdfs:comment "An instance of `building:FloorConstruction` where the floor is above an unheated space, such as a garage or cellar." .
+
 building:Bungalow a building:StructureUnitType ;
     rdfs:label "Bungalow" ;
     rdfs:comment "An instance of `building:StructureUnitType` that is a type of low-rise residential building, typically consisting of a single story or a partial second story built into a sloped roof. Bungalows are characterised by their compact layout, often featuring a broad, covered porch, wide eaves, and a low-pitched roof." ;
@@ -1068,6 +1081,10 @@ building:CeilingInsulated a building:RoofInsulationLocation ;
 building:Cob a building:WallConstruction ;
     rdfs:label "Cob" ;
     rdfs:comment "An instance of `building:WallConstruction` that is a type of wall construction made from a natural building material composed of subsoil, water, fibrous organic material (typically straw), and sometimes lime. Cob is a traditional building method, particularly common in regions with suitable soil, and is known for its durability, thermal mass, and ability to regulate humidity." .
+
+building:StoneOrLimestone a building:WallConstruction ;
+    rdfs:label "Stone or Limestone" ;
+    rdfs:comment "An instance of `building:WallConstruction` that is a type of wall construction made from natural stone, such as limestone, arranged and bonded together with mortar or other binding materials. This method is valued for its durability, thermal mass, and aesthetic qualities, and is commonly found in traditional and historic buildings." .
 
 building:Commercial a building:FunctionalClassOfStructureUnitState ;
     rdfs:label "Commercial" ;
@@ -1129,6 +1146,14 @@ building:EndOfTerrace a building:BuiltForm ;
 building:ExternalInsulation a building:WallInsulation ;
     rdfs:label "External Insulation" ;
     rdfs:comment "An instance of `building:WallInsulation` that is a layer of insulating material applied to the exterior surface of a building's walls, typically covered with a protective and decorative finish. " .
+
+building:FilledCavity a building:WallInsulation ;
+    rdfs:label "Filled Cavity" ;
+    rdfs:comment "An instance of `building:WallInsulation` where the cavity between inner and outer walls is completely filled with insulating material to improve thermal performance." .
+
+building:AdditionalInsulation a building:WallInsulation ;
+    rdfs:label "Additional Insulation" ;
+    rdfs:comment "An instance of `building:WallInsulation` where extra insulating material is added to an existing wall to increase its thermal resistance and energy efficiency." .
 
 building:Flat a building:StructureUnitType ;
     rdfs:label "Flat" ;
