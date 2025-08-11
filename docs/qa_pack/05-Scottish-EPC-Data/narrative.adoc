@@ -424,3 +424,15 @@ The Scottish EPC data includes a level of multiple glazing achieved, which is no
 
 The Scottish EPC data includes specific thermal transmittance values.  Thermal transmittance is a measure of how much heat is lost through a `building:BuiltEntity` measured in watts per square meter Kelvin (W/m²K).  The original dataset did nopt have any values for thermal transmittance and is thus out of scope for this extension.
 
+== Competency Questions
+
+We have provided additional sample data for 42 Alltan Place and 6 Rosemount Terrace and added it to the complete data.ttl file.  Here are the sparql query and expected results for these competency questions.
+
+CQ10: Identify all dwellings with some level of renewable energy sources
+
+include::../examples/renewables.adoc[]
+
+CQ11: Identify all dwellings with single glazing
+
+include::../examples/single_glazing.adoc[]
+
