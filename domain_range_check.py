@@ -38,7 +38,7 @@ SELECT ?s ?p ?o ?domain ?range WHERE {
     FILTER(?p NOT IN (
         ies:eachMemberHasPartSomeMemberOf,
         ies:eachMemberHasStateSomeMemberOf,
-        ies:eachMemberIsPartOf,
+        # ies:eachMemberIsPartOf,
         ies:eachMemberIsPartOfSomeMemberOf,
         ies:eachMemberIsStateOf,
         ies:eachMemberIsStateOfSomeMemberOf

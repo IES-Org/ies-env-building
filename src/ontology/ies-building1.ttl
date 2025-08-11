@@ -121,7 +121,7 @@ building:CO2Released a rdfs:Class ;
 building:StuffPortion a rdfs:Class ;
     rdfs:label "A Portion Of Stuff" ;
     rdfs:comment "An `ies:Element` that is part of some stuff (`ies:Stuff`) and has the composition or origin that is characteristic of that stuff" ;
-    ies:eachMemberIsPartOf building:Stuff;
+    ies:eachMemberIsPartOfSomeMemberOf building:Stuff;
     rdfs:subClassOf ies:Element .
 
 building:ChemicalCompound a rdfs:Class ;
@@ -756,7 +756,7 @@ building:StructureUnitOrSpaceState a rdfs:Class ;
 building:Storey a rdfs:Class ;
     rdfs:label "Storey"@en ;
     ies:eachMemberHasPartSomeMemberOf building:Space;
-    ies:eachMemberIsPartOf building:StructureState;
+    ies:eachMemberIsPartOfSomeMemberOf building:StructureState;
     ies:powertype building:ClassOfStorey ;
     rdfs:comment "An `ies:Entity` that is a (primarily) horizontal aggregation of `building:Space`s, vertically delimited by structural boundaries such as floors and ceilings."@en ;
     rdfs:seeAlso <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuildingStorey> ;
@@ -790,7 +790,7 @@ building:StructureUnitType a rdfs:Class ;
 building:StructureUnit a rdfs:Class ;
     rdfs:label "Structure Unit (Collection of building:Space)" ;
     ies:eachMemberHasPartSomeMemberOf building:Space;
-    ies:eachMemberIsPartOf building:StructureState;
+    ies:eachMemberIsPartOfSomeMemberOf building:StructureState;
     ies:powertype building:ClassOfStructureUnit ;
     rdfs:comment "An `ies:Asset` that is the mereological sum of `buildling:Space`(s) meaning, a `building:StructureUnit` consists of `building:Space`s and the parts of those `building:Spaces`.  A unit typically may have shared or auxiliary spaces that support the primary function of the unit." ;
     rdfs:subClassOf building:StructureUnitState,
@@ -1909,8 +1909,8 @@ building:PortionOfEnergySource a rdfs:Class ;
     rdfs:label "Portion of Energy Source" ;
     rdfs:comment "A quantity of a substance or a phenomenon that can be used to produce heat or power." ;
     ies:powertype building:ClassOfPortionOfEnergySource ;
-    rdfs:subClassOf ies:Element ;
-    ies:eachMemberIsPartOf ies:Stuff .
+    rdfs:subClassOf building:StuffPortion ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff .
 
 building:ClassOfPortionOfEnergySource a rdfs:Class ;
     rdfs:label "Class Of Portion Of Energy Source" ;
@@ -1922,7 +1922,7 @@ building:FuelPortion a rdfs:Class ;
     rdfs:comment "A portion of an energy source that is consumed to produce energy, typically through combustion." ;
     rdfs:subClassOf building:PortionOfEnergySource ;
     ies:powertype building:ClassOfFuelPortion ;
-    ies:eachMemberIsPartOf ies:Stuff .
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff .
 
 building:ClassOfFuelPortion a rdfs:Class ;
     rdfs:label "Class Of Fuel Portion" ;
@@ -1932,18 +1932,18 @@ building:ClassOfFuelPortion a rdfs:Class ;
 building:FossilFuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:label "Fossil Fuel Portion" ;
     rdfs:comment "A portion of fuel formed from the remains of ancient plants and animals, such as coal, oil, or natural gas." ;
-    rdfs:subClassOf building:FuelPortion .
+    rdfs:subClassOf building:NonRenewableEnergySourcePortion .
 
 building:SolidFossilFuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:label "Solid Fossil Fuel Portion" ;
     rdfs:comment "A portion of fossil fuel that is in a solid state at standard temperature and pressure, such as coal or lignite." ;
-    ies:eachMemberIsPartOf ies:Stuff ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
     rdfs:subClassOf building:FossilFuelPortion .
 
 building:LiquidFossilFuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:label "Liquid Fossil Fuel Portion" ;
     rdfs:comment "A portion of fossil fuel that is in a liquid state at standard temperature and pressure, such as petroleum or diesel." ;
-    ies:eachMemberIsPartOf ies:Stuff ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
     rdfs:subClassOf building:FossilFuelPortion .
 building:Kerosene a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:label "Kerosene" ;
@@ -1953,12 +1953,17 @@ building:Kerosene a rdfs:Class, building:ClassOfFuelPortion ;
 building:GaseousFossilFuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:label "Gaseous Fossil Fuel Portion" ;
     rdfs:comment "A portion of fossil fuel that is in a gaseous state at standard temperature and pressure, such as natural gas or propane." ;
-    ies:eachMemberIsPartOf ies:Stuff ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
     rdfs:subClassOf building:FossilFuelPortion .
 
 building:RenewableEnergySourcePortion a rdfs:Class, building:ClassOfPortionOfEnergySource ;
     rdfs:label "Renewable Energy Source" ;
     rdfs:comment "A portion of an energy source that is naturally replenished on a human timescale, such as solar, wind, rain, tides, waves, and geothermal heat." ;
+    rdfs:subClassOf building:PortionOfEnergySource .
+
+building:NonRenewableEnergySourcePortion a rdfs:Class, building:ClassOfPortionOfEnergySource ;
+    rdfs:label "Non-Renewable Energy Source Portion";
+    rdfs:comment "A portion of an energy source that is produced from fuels that are consumed faster than they can be replaced by natural means or whose use and consumption is unsustainable for the foreseeable future." ;
     rdfs:subClassOf building:PortionOfEnergySource .
 
 building:PartiallyRenewableEnergySourcePortion a rdfs:Class, building:ClassOfPortionOfEnergySource ;
@@ -1985,25 +1990,25 @@ building:BiofuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
 building:SolidBiofuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:label "Solid Biofuel Portion" ;
     rdfs:comment "A portion of biofuel that is in a solid state at standard temperature and pressure, such as wood pellets or charcoal." ;
-    ies:eachMemberIsPartOf ies:Stuff ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
     rdfs:subClassOf building:BiofuelPortion .
 
 building:LiquidBiofuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:label "Liquid Biofuel Portion" ;
     rdfs:comment "A portion of biofuel that is in a liquid state at standard temperature and pressure, such as bioethanol or biodiesel." ;
-    ies:eachMemberIsPartOf ies:Stuff ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
     rdfs:subClassOf building:BiofuelPortion .
 
 building:FAME a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:label "FAME" ;
     rdfs:comment "A liquid biofuel consisting of fatty acid methyl esters, produced from vegetable oils or animal fats via transesterification." ;
-    ies:eachMemberIsPartOf ies:Stuff ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
     rdfs:subClassOf building:LiquidBiofuelPortion .
 
 building:GaseousBiofuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:label "Gaseous Biofuel Portion" ;
     rdfs:comment "A portion of biofuel that is in a gaseous state at standard temperature and pressure, such as biogas or syngas." ;
-    ies:eachMemberIsPartOf ies:Stuff ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
     rdfs:subClassOf building:BiofuelPortion .
 
 building:ElectricityPortion a rdfs:Class, building:ClassOfPortionOfEnergySource ;
@@ -2034,70 +2039,76 @@ building:GeothermalEnergyPortion a rdfs:Class, building:ClassOfPortionOfEnergySo
 building:NuclearEnergyPortion a rdfs:Class, building:ClassOfPortionOfEnergySource ;
     rdfs:label "Nuclear Energy Portion" ;
     rdfs:comment "A quantity of energy released from atomic nuclei, via fission or fusion." ;
-    rdfs:subClassOf building:PortionOfEnergySource .
+    rdfs:subClassOf building:NonRenewableEnergySourcePortion .
 
 building:WoodPortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:label "Wood Portion" ;
     rdfs:comment "A portion of solid biofuel derived from trees." ;
-    ies:eachMemberIsPartOf ies:Stuff ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
     rdfs:subClassOf building:SolidBiofuelPortion .
 
 building:WoodChipsPortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:label "Wood Chips Portion" ;
     rdfs:comment "A portion of solid biofuel consisting of small pieces of wood." ;
-    ies:eachMemberIsPartOf ies:Stuff ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
     rdfs:subClassOf building:SolidBiofuelPortion .
 
 building:WoodPelletsPortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:label "Wood Pellets Portion" ;
     rdfs:comment "A portion of solid biofuel made from compressed sawdust or other wood waste." ;
-    ies:eachMemberIsPartOf ies:Stuff ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
     rdfs:subClassOf building:SolidBiofuelPortion .
 
 building:CoalPortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:label "Coal Portion" ;
     rdfs:comment "A combustible black or dark brown rock consisting mainly of carbonized plant matter, found mainly in underground deposits and widely used as fuel." ;
-    ies:eachMemberIsPartOf ies:Stuff ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
     rdfs:subClassOf building:SolidFossilFuelPortion .
 
 building:AnthracitePortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:label "Anthracite Portion" ;
     rdfs:comment "A hard, compact variety of coal that has a high luster. It has the highest carbon content, the fewest impurities, and the highest energy density of all types of coal." ;
-    ies:eachMemberIsPartOf ies:Stuff ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
     rdfs:subClassOf building:CoalPortion .
 
 building:SmokelessCoalPortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:label "Smokeless Coal Portion" ;
     rdfs:comment "A type of coal that has been treated to remove the volatile compounds that produce smoke when burned." ;
-    ies:eachMemberIsPartOf ies:Stuff ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
     rdfs:subClassOf building:CoalPortion .
 
 building:BituminousCoalPortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:label "Bituminous Coal Portion" ;
     rdfs:comment "A relatively soft coal containing a tarlike substance called bitumen or asphalt. It is of lower rank than anthracite and higher than lignite." ;
-    ies:eachMemberIsPartOf ies:Stuff ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
     rdfs:subClassOf building:CoalPortion .
 
 building:LPGPortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:label "LPG Portion" ;
     rdfs:comment "Liquefied petroleum gas; a flammable mixture of hydrocarbon gases used as fuel in heating appliances, cooking equipment, and vehicles." ;
-    ies:eachMemberIsPartOf ies:Stuff ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
     rdfs:subClassOf building:GaseousFossilFuelPortion .
 
 building:NaturalGasPortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:label "Natural Gas Portion" ;
     rdfs:comment "A naturally occurring hydrocarbon gas mixture consisting primarily of methane, but commonly including varying amounts of other higher alkanes, and sometimes a small percentage of carbon dioxide, nitrogen, hydrogen sulfide, or helium." ;
-    ies:eachMemberIsPartOf ies:Stuff ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
+    rdfs:subClassOf building:GaseousFossilFuelPortion .
+
+building:MainsGasPortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Mains Gas Portion" ;
+    rdfs:comment "A portion of gaseous fossil fuel supplied through the UK national gas grid, consisting primarily of natural gas (methane) sourced from fossil reserves, but which may include a small proportion of biomethane or other renewable gaseous fuels." ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
     rdfs:subClassOf building:GaseousFossilFuelPortion .
 
 building:BiodieselPortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:label "Biodiesel Portion" ;
     rdfs:comment "A biodegradable fuel derived from vegetable oils or animal fats." ;
-    ies:eachMemberIsPartOf ies:Stuff ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
     rdfs:subClassOf building:LiquidBiofuelPortion .
 
 building:BiogasPortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:label "Biogas Portion" ;
     rdfs:comment "A mixture of gases, primarily consisting of methane and carbon dioxide, produced from raw materials such as agricultural waste, manure, municipal waste, plant material, sewage, green waste or food waste." ;
-    ies:eachMemberIsPartOf ies:Stuff ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
     rdfs:subClassOf building:GaseousBiofuelPortion .
