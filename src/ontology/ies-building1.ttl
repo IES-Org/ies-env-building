@@ -1794,9 +1794,10 @@ building:hasTMLicence a owl:ObjectProperty ;
     rdfs:comment "A relation between a `building:TMInstaller` and an asset (TrustMark licence) in their possession." ;
     rdfs:subPropertyOf ies:inPossessionOf .
 
-building:EnergySupplier a rdfs:Class ;
-    rdfs:label "Energy Supplier "@en-gb ;
-    rdfs:comment "A business supplying energy to a `building:Structure`." ;
+building:EcoSupplierReference a rdfs:Class ;
+    rdfs:label "Eco Supplier Reference"@en-gb ;
+    skos:altLabel "Energy Supplier "@en-gb ;
+    rdfs:comment "A business supplying energy to a `building:Structure`. It is an event participant (`ies:isParticipantIn`) in a `building:EnergySupply` event." ;
     skos:example "Avro Energy", "British Gas", "Bulb", "E", "EDF Energy", "E.ON Energy", "Green Network", "Green Star", "npower", "Octopus Energy", "OVO", "SSE", "ScottishPower", "Shell Energy (formerly First Utility)", "The Co-operative Energy", "The Utility Warehouse", "Utilita" ;
     rdfs:subClassOf ies:Supplier .
 
@@ -2395,13 +2396,33 @@ building:CarbonCostEffectiveness a rdfs:Class ;
     rdfs:comment "The carbon cost effectiveness is the lifetime cost of the EEM divided by the lifetime reduction of carbon dioxide emissions (i.e. annual reduction multiplied by estimated life in years)." ;
     rdfs:subClassOf building:ImprovementOptionEvaluation .
 
+# Note: I could not find RiskPropertyConstructionBuiltForm in the data dictionary and data model.
 building:RiskPropertyConstructionBuiltForm a rdfs:Class ;
     rdfs:label "Risk Property Construction Built Form"@en-gb ;
-    rdfs:comment "A `ies:ClassOfEvent` that is a risk assessment of the property construction built form." ;
-    rdfs:subClassOf ies:Event .
+    rdfs:comment "A `ies:RiskAssessmentResult` measuring the risk associated with the construction built form of a building." ;
+    rdfs:subClassOf ies:RiskAssessmentResult .
 
 ies:RiskAssessment a rdfs:Class ;
     rdfs:label "Risk Assessment"@en ;
     rdfs:comment "An Assessment Event in which an Actor evaluates the likelihood and potential impact of possible future events or states. A Risk Assessment may consider scenarios that have not occurred, and may not occur in the future." ;
     rdfs:subClassOf ies:Assessment .
 
+ies:RiskAssessmentResult a rdfs:Class ;
+    rdfs:label "Risk Assessment Result"@en ;
+    rdfs:comment "An `ies:EventParticipant` which is the result of a `ies:RiskAssessment`." ;
+    rdfs:subClassOf ies:EventParticipant .
+
+building:DeclaredProjectRisk a rdfs:Class ;
+    rdfs:label "Declared Project Risk"@en-gb ;
+    rdfs:comment "A `ies:RiskAssessmentResult` that is a risk evaluated by the Retrofit Coordinator following the PAS 2035 risk assessment process, rated A, B, or C." ;
+    rdfs:subClassOf ies:RiskAssessmentResult .
+
+building:CalculatedProjectRisk a rdfs:Class ;
+    rdfs:label "Calculated Project Risk"@en-gb ;
+    rdfs:comment "A `ies:RiskAssessmentResult` that is a risk calculated by the Retrofit Coordinator." ;
+    rdfs:subClassOf ies:RiskAssessmentResult .
+
+building:InstallerQualityAssuranceClaimed a rdfs:Class ;
+    rdfs:label "Installer Quality Assurance Claimed"@en-gb ;
+    rdfs:comment "A `ies:RiskAssessmentResult` that is any industry quality assurance scheme used to claim a reduction of inherent technical risk." ;
+    rdfs:subClassOf ies:RiskAssessmentResult .

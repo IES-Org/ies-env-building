@@ -31,7 +31,7 @@ Due to the difficulty of (or lack of top-level modelling concepts for) expressin
 
 The commercial or residential dwellings are characterised by attributes such as:
 
-* `building:EnergySupplier`, which is an event participant (`ies:isParticipantIn`) in a `building:EnergySupply`;
+* The energy supplier `building:EcoSupplierReference`, which is an event participant (`ies:isParticipantIn`) in a `building:EnergySupply`;
 * `building:PlanningConstraints`. The data model requires this field only to be populated with a Yes/No value. In the ontology, this class is modelled as a sub-class of `ies:Rights`, which is a very general asset covering the legal rights to something. More specific classes covering Laws and Regulations should be specified in the IES-Commons top ontology.
 
 The data dictionary has a *PropertyType* field to classify dwellings according to the RdSAP Appendix S, using one instance of `building:StructureUnitType` and one of `building:BuiltForm`. The new meta-class `building:StructureUnitByWall` is a classifier of `building:StructureUnit` by the type of wall. The five instances of this class provide the values for the *PropertyConstruction* type according to PAS 2023-19 Table B.1, criterion 5. The property construction types by wall are: `building:Conventional`, `building:Traditional `, `building:System-built`. `building:HighRise`, and `building:Protected`.
@@ -97,7 +97,7 @@ The location of a defect is represented by `building:DefectLocation` as a sub-cl
 
 > We  may want to relate defects to the affected building element using the object property `ies:isStateOf`.
 
-## Savings and Ratings
+## 8. Savings and Ratings
 
 The Data Dictionary and the retrofit model include various rows and fields for recording an array of specific measures, such as carbon cost effectiveness, potential energy rating, annual CO2 savings, and so on. In IES, those seem best modelled as subclasses of ies:Measure; a dedicated ontology work will need to assess whether some special unit of measure has to be added for representing those measures.
 
@@ -106,7 +106,13 @@ The ratings of technical systems have been modelled by defining the meta-class `
 When the results of a retrofit assessment are submitted, an *Assessment Reference* is generated on the  TrustMark Retrofit data platform. These results are collectively grouped as sub-classes of a `building:EnergyPerformanceAssessmentResult` and include sub-classes like `building:SuitableBackgroundVentilationPresent` and `building:AppraisalOfHeritage`.
 
 The data collected with the various assessments is used to calculate an estimate of annual fuel use, fuel
-costs, and carbon dioxide emissions using a recognized domestic energy model such as the SAP, RdSAP, or PHPP. These fields are submitted as measured values of `building:ImprovementOptionEvaluation` , which is modelled as an `ies:EventParticipant`  of an evaluation and is a sister class of `building:EnergyPerformanceAssessmentResult` .
+costs, and carbon dioxide emissions using a recognized domestic energy model such as the SAP, RdSAP, or PHPP. These fields are submitted as measured values of `building:ImprovementOptionEvaluation` , which is modelled as an `ies:EventParticipant`  of an evaluation and is a sister class of `building:EnergyPerformanceAssessmentResult` . The evaluated improvement options listed in the TrustMark data model are defined as sub-classes of `building:ImprovementOptionEvaluation` and are: 
+
+* `building:AnnualFuelCostSaving`
+* `building:AnnualCO2Saving`
+* `building:SAPSavings`
+* `building:PotentialEnergyRating`
+* `building:CarbonCostEffectiveness`
 
 The retrofit data model includes a dedicated table for the intended outcomes of a retrofit; the rows include, for example, “reduction of energy costs” and “reduction of emissions”. These fields are modelled using the top-level concept of *Goal*, which is temporarily defined in this ontology. The intended outcomes of a `building:RenovationProject`  are modelled with the class `building:IntendedOutcome`, which is a sub-class of `ies:Goal`. The intended outcomes are defined in the PAS 2035:2019 and cover the sub-classes:
 
@@ -125,9 +131,13 @@ The retrofit data model includes a dedicated table for the intended outcomes of 
 * `building:ProtectionArchitecturalHeritage`
 * `building:IntegrationEemsAndOtherImprovements`
 
-## Additions to IES-Common
+## 9. Risk Assessment
 
-The following top-level concepts have been defined in `ies-building` using the `ies:` namespace. These additions are non-breaking and should be migrated to the `ies-common` ontology starting from version 4.4.
+The retrofit data model includes rows for recording various types of risk related to retrofit works, such as “declared project risk” and “highest risk combination”.  The concept of risk associated with a project go beyond the domain of buildings, therefore it is recommended to model those concepts in a domain extension dealing with systems in general. As a workaround, the class of `ies:RiskAssessment` (a `ies:Assessment`) and `ies:RiskAssessmentResult` (a `ies:EventParticipant`) are defined in the `ies-common` name space. The latter class is used to classify the risk elements evaluated by the retrofit coordinator: `building:RiskPropertyConstructionBuiltForm`, `building:DeclaredProjectRisk`, `building:CalculatedProjectRisk`, and `building:InstallerQualityAssuranceClaimed`.
+
+## 10. Additions to IES-Common
+
+The following top-level concepts have been defined in `ies-building` using the `ies:` name space. These additions are non-breaking and should be migrated to the `ies-common` ontology starting from version 4.4.
 
 ```turtle
 ies:Measure a rdfs:Class ;
@@ -148,9 +158,12 @@ ies:RiskAssessment a rdfs:Class ;
     rdfs:label "Risk Assessment"@en ;
     rdfs:comment "An Assessment Event in which an Actor evaluates the likelihood and potential impact of possible future events or states. A Risk Assessment may consider scenarios that have not occurred, and may not occur in the future." ;
     rdfs:subClassOf ies:Assessment .
+
+ies:RiskAssessmentResult a rdfs:Class ;
+    rdfs:label "Risk Assessment Result"@en ;
+    rdfs:comment "An `ies:EventParticipant` which is the result of a `ies:RiskAssessment`." ;
+    rdfs:subClassOf ies:EventParticipant .
 ```
-
-
 
 ## Temp: stuff to describe
 
