@@ -1,0 +1,197 @@
+
+@prefix must: <https://mustrd.com/model/> . 
+@prefix test-data: <https://ttp://ies.data.gov.uk/ontology/test/> . 
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . 
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> . 
+@prefix ies: <http://informationexchangestandard.org/ont/ies#> . 
+@prefix ex: <http://example.com> . 
+
+test-data:insulation_related_assessments
+    a          must:TestSpec ;
+    must:given 
+     
+    [ a must:FileDataset ;
+                    must:fileurl <file://./../../../src/data/data.ttl> ;
+                ] , 
+     
+    [ a must:FileDataset ;
+                    must:fileurl <file://./../../../common/src/ontology/ontology.ttl> ;
+                ] , 
+     
+    [ a must:FileDataset ;
+                    must:fileurl <file://./../../../src/ontology/ies-building1.ttl> ;
+                ]  ; 
+    
+    must:when  [ a must:TextSparqlSource ;
+                    must:queryText """
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
+prefix ies: <http://informationexchangestandard.org/ont/ies#>
+prefix ex: <http://example.com>
+select ?subj ?assessment_event ?assessment_event_type ?result {
+    ?type rdfs:subClassOf* building:StructureUnit .
+    ?subj a ?type .  # all structure units
+    ?assessment ies:assessed ?subj .
+    ?assessment a building:EPCAssessment .  # assessment event 
+    ?assessment_event_type rdfs:subClassOf* building:AssessPerformanceOfInsulation .                      
+    ?assessment_event ies:isPartOf ?assessment .
+    ?assessment_event a ?assessment_event_type .
+    ?assessment_event building:assessedEachMemberOf ?class .
+    ?class rdfs:subClassOf ?result .
+    }
+
+                    
+                    """ ;
+                    must:queryType must:SelectSparql ;
+                ];
+    must:then [
+        a must:TableDataset ;
+        must:hasRow [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_event" ;
+                must:boundValue  <http://example.com/EV_de72> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_event_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#AssessFloorInsulation> ; 
+                ] , 
+        
+                [
+                must:variable "result" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#InsulatedFloor> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_event" ;
+                must:boundValue  <http://example.com/EV_59b4> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_event_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#AssessRoofInsulationThickness> ; 
+                ] , 
+        
+                [
+                must:variable "result" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#Insulation_200mm_Roofs> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_event" ;
+                must:boundValue  <http://example.com/EV_0d6a> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_event_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#AssessWindowInsulation> ; 
+                ] , 
+        
+                [
+                must:variable "result" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#DoubleGlazingAfter2002> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_event" ;
+                must:boundValue  <http://example.com/EV_6a4f> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_event_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#DetermineRoofInsulationLocation> ; 
+                ] , 
+        
+                [
+                must:variable "result" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#InsulationInLoft> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_event" ;
+                must:boundValue  <http://example.com/EV_0875> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_event_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#AssessWallInsulation> ; 
+                ] , 
+        
+                [
+                must:variable "result" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#InsulatedWall> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/6Rosemount> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_event" ;
+                must:boundValue  <http://example.com/GL_6Rose> ; 
+                ] , 
+        
+                [
+                must:variable "assessment_event_type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#AssessWindowInsulation> ; 
+                ] , 
+        
+                [
+                must:variable "result" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#SingleGlazing> ; 
+                
+        
+         ]] 
+        
+    ] . 

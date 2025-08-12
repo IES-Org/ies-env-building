@@ -1,0 +1,69 @@
+@prefix : <http://ies.data.gov.uk/diagram-specification/> .
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sparx: <http://data.sparxsystems.com#> .
+
+:common_exclusions a :EdgeExclusionList ;
+    :consistsOf skos:note,
+            rdfs:comment,
+            rdfs:label,
+            rdfs:seeAlso ,
+            sparx:guid .
+
+:common_allowing_comments a :EdgeExclusionList ;
+    :consistsOf skos:note,
+            rdfs:label,
+            rdfs:seeAlso ,
+            sparx:guid .
+
+[] a :DiagramSpecification ;
+    rdfs:label "All UK Domestic Energy Performance Certificate Categories" ;
+    :diagramDirection "LR" ;
+    :outputTo "AllUKDomesticEPC" .
+
+:ies_container a :DiagramContainer ;
+    :basedOnNamespace ies: ;
+    rdfs:label "ies" ;
+    :containerColour "#eeffff" .
+
+:building_container a :DiagramContainer ;
+    :basedOnNamespace building: ;
+    rdfs:label "ies-building" ;
+    :containerColour "#eeffff" .
+
+[] a :HierarchySpecification ;
+    :direction "up" ;
+    :focusNode building:UKDomesticEPC .
+
+[] a :NodeDetailSpecification ;
+    :focusNode building:UK_DOM_EPC_G ;
+    :excludes :common_allowing_comments .
+
+[] a :NodeDetailSpecification ;
+    :focusNode building:UK_DOM_EPC_A ;
+    :excludes :common_allowing_comments .
+
+[] a :NodeDetailSpecification ;
+    :focusNode building:UK_DOM_EPC_B ;
+    :excludes :common_allowing_comments .
+
+[] a :NodeDetailSpecification ;
+    :focusNode building:UK_DOM_EPC_C ;
+    :excludes :common_allowing_comments .
+
+[] a :NodeDetailSpecification ;
+    :focusNode building:UK_DOM_EPC_D ;
+    :excludes :common_allowing_comments .
+
+[] a :NodeDetailSpecification ;
+    :focusNode building:UK_DOM_EPC_E ;
+    :excludes :common_allowing_comments .
+
+[] a :NodeDetailSpecification ;
+    :focusNode building:UK_DOM_EPC_F ;
+    :excludes :common_allowing_comments .
+
