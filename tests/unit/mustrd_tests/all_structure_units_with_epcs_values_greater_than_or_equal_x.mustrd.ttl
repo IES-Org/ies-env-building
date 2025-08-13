@@ -1,6 +1,7 @@
 
 @prefix must: <https://mustrd.com/model/> . 
-@prefix test-data: <http://informationexchangestandard.org/ont/test/> . 
+@prefix test-data: <https://ttp://ies.data.gov.uk/ontology/test/> . 
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . 
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> . 
 @prefix ies: <http://informationexchangestandard.org/ont/ies#> . 
 @prefix ex: <http://example.com> . 
@@ -10,7 +11,7 @@ test-data:all_structure_units_with_epcs_values_greater_than_or_equal_x
     must:given 
      
     [ a must:FileDataset ;
-        must:fileurl <file://./../../../src/data/data.ttl> ;
+                    must:fileurl <file://./../../../src/data/data.ttl> ;
                 ] , 
      
     [ a must:FileDataset ;
@@ -23,6 +24,8 @@ test-data:all_structure_units_with_epcs_values_greater_than_or_equal_x
     
     must:when  [ a must:TextSparqlSource ;
                     must:queryText """
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
 
 prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
 prefix ies: <http://informationexchangestandard.org/ont/ies#>
@@ -43,6 +46,7 @@ select ?subj ?epcLetter {
     }
 
 
+                    
                     """ ;
                     must:queryType must:SelectSparql ;
                 ];
@@ -60,6 +64,20 @@ select ?subj ?epcLetter {
                 [
                 must:variable "epcLetter" ;
                 must:boundValue  "C" ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/6Rosemount> ; 
+                ] , 
+        
+                [
+                must:variable "epcLetter" ;
+                must:boundValue  "D" ; 
                 
         
          ]] 
