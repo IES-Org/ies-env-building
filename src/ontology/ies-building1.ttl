@@ -8,8 +8,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 building: a owl:Ontology ;
    owl:versionInfo "1.0.0-rc1" ;
@@ -81,8 +81,8 @@ building:BuildingState a rdfs:Class ;
 
 building:BuiltEntity a rdfs:Class ;
     rdfs:label "Built Entity" ;
-    rdfs:comment "An `ies:Entity` that is intended to be incorporated into a `building:Structure`.  A BuiltEntity can exist in various states over time." ;
-    skos:exmaple "Floor", "Wall", "Roof" ;
+    rdfs:comment "An `ies:Entity` that is primarily intended to be incorporated into a `building:Structure`, but may have all or part of its existence separate from any `building:Structure`.  A BuiltEntity can exist in various states over time." ;
+    skos:example "Floor", "Wall", "Roof", "Gate" ;
     rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuiltElement> ;
     rdfs:subClassOf building:BuiltEntityState,
         ies:Entity .
@@ -1562,10 +1562,10 @@ building:FurnaceHeatProductionSystem a rdfs:Class ;
     rdfs:comment "A heat production system that operates by boiling an amount of water" ;
     rdfs:subClassOf building:HeatProductionSystem .
 
-building:GasSpaceHeater a rdfs:Class ;
-    rdfs:label "Gas Space Heater" ;
-    rdfs:comment "A space heater that operates by burning gas" ;
-    rdfs:subClassOf building:SpaceHeater .
+building:GasPortableHeater a rdfs:Class ;
+    rdfs:label "Gas portable Heater" ;
+    rdfs:comment "A poratble heater that operates by burning gas" ;
+    rdfs:subClassOf building:PortableHeater .
 
 building:GroundSourceHeatPump a rdfs:Class ;
     rdfs:label "Ground Source Heat Pump" ;
@@ -2104,26 +2104,283 @@ building:BiogasPortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:subClassOf building:GaseousBiofuelPortion .
 
 ###################### OS Data Entension ########################
-building:AccessPointLocation a rdfs:Class ;
-    rdfs:label "Access Point Location" ;
-    ies:powertype building:ClassOfAccessPointLocation ;
-    rdfs:comment "An `ies:Location` representing the point at which pedestrian or vehicular access is made to or from a site, consistent with Ordnance Survey's 'Site Access Location' concept." ;
-    rdfs:subClassOf building:AccessPointLocationState,
-        ies:Location .
+building:AccessPoint a rdfs:Class ;
+    rdfs:label "Access Point" ;
+    ies:powertype building:ClassOfAccessPoint ;
+    rdfs:comment "A `building:BuiltEntity` that allows pedestrian or vehicular access to or from a site, consistent with Ordnance Survey's 'Site Access Location' concept." ;
+    rdfs:subClassOf building:AccessPointState,
+        building:BuiltEntity .
 
-building:AccessPointLocationState a rdfs:Class ;
-    rdfs:label "Access Point Location State" ;
-    ies:powertype building:ClassOfAccessPointLocationState ;
-    rdfs:comment "A temporal state of a `building:AccessPointLocation`." ;
-    rdfs:subClassOf ies:LocationState .
+building:AccessPointState a rdfs:Class ;
+    rdfs:label "Access Point State" ;
+    ies:powertype building:ClassOfAccessPointState ;
+    rdfs:comment "A temporal state of a `building:AccessPoint`." ;
+    rdfs:subClassOf building:BuiltEntityState .
 
-building:ClassOfAccessPointLocation a rdfs:Class ;
+building:ClassOfAccessPoint a rdfs:Class ;
     rdfs:label "Class of Access Point Location" ;
-    rdfs:comment "An `ies:ClassOfLocation` that acts as a classifier for types of AccessPointLocation, e.g., pedestrian-only access, vehicular access, or mixed-use access points." ;
-    rdfs:subClassOf ies:ClassOfLocation .
+    rdfs:comment "An `ies:ClassOfLocation` that acts as a classifier for types of AccessPoint, e.g., pedestrian-only access, vehicular access, or mixed-use access points." ;
+    rdfs:subClassOf building:ClassOfBuiltEntity .
 
-building:ClassOfAccessPointLocationState a rdfs:Class ;
-    rdfs:label "Class of Access Point Location State" ;
-    rdfs:comment "An `ies:ClassOfLocationState` that acts as a classifier for types of AccessPointLocationState, e.g., open, closed, restricted, or temporarily diverted access points." ;
-    rdfs:subClassOf ies:ClassOfLocationState .
+building:ClassOfAccessPointState a rdfs:Class ;
+    rdfs:label "Class of Access Point State" ;
+    rdfs:comment "An `ies:ClassOfLocationState` that acts as a classifier for types of AccessPointState, e.g., open, closed, restricted, or temporarily diverted access points." ;
+    rdfs:subClassOf building:ClassOfBuiltEntityState .
 
+building:AccessPointByLevel a rdfs:Class ;
+    rdfs:label "Access Point by Level" ;
+    rdfs:comment "A classifier for types of AccessPoint distinguished by the level at which access occurs, such as ground floor entry, elevated walkway, or underground passage." ;
+    rdfs:subClassOf building:ClassOfAccessPoint .
+
+building:AccessAboveSurfaceLevel a building:AccessPointByLevel ;
+    rdfs:label "Access Above Surface Level" ;
+    rdfs:comment "An instance of `building:AccessPointByLevel` that is situated above the natural surface level, such as an elevated walkway, footbridge, or raised platform access point." ;
+    rdfs:subClassOf building:AccessPoint .
+
+building:AccessBelowSurfaceLevel a building:AccessPointByLevel ;
+    rdfs:label "Access Below Surface Level" ;
+    rdfs:comment "An instance of `building:AccessPointByLevel` that is situated below the natural surface level, such as a basement entrance, underground tunnel, or subway station access point." ;
+    rdfs:subClassOf building:AccessPoint .
+
+building:AccessAtSurfaceLevel a building:AccessPointByLevel ;
+    rdfs:label "Access at Surface Level" ;
+    rdfs:comment "An instance of `building:AccessPointByLevel` that is situated at the natural surface level, such as a standard building entrance or ground-level doorway." ;
+    rdfs:subClassOf building:AccessPoint .
+
+# Classifier for access mode (parallel to AccessPointByLevel)
+building:AccessPointByAccessMode a rdfs:Class ;
+    rdfs:label "Access Point by Access Mode" ;
+    rdfs:comment "A `building:ClassOfAccessPoint` that classifies `building:AccessPoint` by the mode(s) permitted at the access point (pedestrian, vehicular, or both), aligned to OS NGD accessmodevalue." ;
+    rdfs:subClassOf building:ClassOfAccessPoint .
+
+# Instances of the classifier (and subclasses of AccessPoint) per OS code list
+
+building:AccessPedestrianOnly a building:AccessPointByAccessMode ;
+    rdfs:label "Access Pedestrian Only" ;
+    rdfs:comment "An instance of `building:AccessPointByAccessMode` corresponding to OS NGD `accessmodevalue` 'Pedestrian' — an entrance/exit location for pedestrians only." ;
+    rdfs:subClassOf building:AccessPoint .
+
+building:AccessVehicularOnly a building:AccessPointByAccessMode ;
+    rdfs:label "Access Vehicular Only" ;
+    rdfs:comment "An instance of `building:AccessPointByAccessMode` corresponding to OS NGD `accessmodevalue` 'Vehicular' — an entrance/exit location for vehicles only." ;
+    rdfs:subClassOf building:AccessPoint .
+
+building:AccessPedestrianAndVehicular a building:AccessPointByAccessMode ;
+    rdfs:label "Access Pedestrian And Vehicular" ;
+    rdfs:comment "An instance of `building:AccessPointByAccessMode` corresponding to OS NGD `accessmodevalue` 'Pedestrian And Vehicular' — an entrance/exit location for both pedestrians and vehicles." ;
+    rdfs:subClassOf building:AccessPoint .
+
+# Classifier for access purpose (parallel to AccessPointByLevel)
+building:AccessPointByAccessPurpose a rdfs:Class ;
+    rdfs:label "Access Point by Access Purpose" ;
+    rdfs:comment "A `building:ClassOfAccessPoint` that classifies `building:AccessPoint` by the principal function of the access location (Emergency, Primary Public, Private, or Public), aligned to OS NGD accesspurposevalue." ;
+    rdfs:subClassOf building:ClassOfAccessPoint .
+
+# Instances of the classifier (and subclasses of AccessPoint) per OS code list
+
+building:EmergencyAccess a building:AccessPointByAccessPurpose ;
+    rdfs:label "Emergency Access" ;
+    rdfs:comment "An instance of `building:AccessPointByAccessPurpose` corresponding to OS NGD `accesspurposevalue` 'Emergency' — an entrance/exit location that is solely intended for use in emergencies." ;
+    rdfs:subClassOf building:AccessPoint .
+
+building:PrimaryPublicAccess a building:AccessPointByAccessPurpose ;
+    rdfs:label "Primary Public Access" ;
+    rdfs:comment "An instance of `building:AccessPointByAccessPurpose` corresponding to OS NGD `accesspurposevalue` 'Primary Public' — a principal entrance/exit location that is intended for public use, usually referred to as the ‘Main Entrance’. A given Site/Building may have more than one primary public access location, especially for larger features." ;
+    rdfs:subClassOf building:AccessPoint .
+
+building:PrivateAccess a building:AccessPointByAccessPurpose ;
+    rdfs:label "Private Access" ;
+    rdfs:comment "An instance of `building:AccessPointByAccessPurpose` corresponding to OS NGD `accesspurposevalue` 'Private' — an entrance/exit location that is not intended for public use." ;
+    rdfs:subClassOf building:AccessPoint .
+
+building:PublicAccess a building:AccessPointByAccessPurpose ;
+    rdfs:label "Public Access" ;
+    rdfs:comment "An instance of `building:AccessPointByAccessPurpose` corresponding to OS NGD `accesspurposevalue` 'Public' — an entrance/exit location that is intended for public use." ;
+    rdfs:subClassOf building:AccessPoint .
+
+# Classifier for accessibility (parallel to AccessPointByAccessPurpose)
+building:AccessPointByAccessibility a rdfs:Class ;
+    rdfs:label "Access Point by Accessibility" ;
+    rdfs:comment "A `building:ClassOfAccessPoint` that classifies `building:AccessPoint` by its accessibility state or impact on mobility (Facilitated, Unconstrained, or Constrained)." ;
+    rdfs:subClassOf building:ClassOfAccessPoint .
+
+# Instances of the classifier (and subclasses of AccessPoint)
+
+building:FacilitatedAccessPoint a building:AccessPointByAccessibility ;
+    rdfs:label "Facilitated Access" ;
+    rdfs:comment "An instance of `building:AccessPointByAccessibility` — an access point whose features facilitate mobility for many users (e.g., ramp with appropriate slope, automatic door)." ;
+    rdfs:subClassOf building:AccessPoint .
+
+building:UnconstrainedAccessPoint a building:AccessPointByAccessibility ;
+    rdfs:label "Unconstrained Access" ;
+    rdfs:comment "An instance of `building:AccessPointByAccessibility` — an access point with no notable features expected to significantly constrain or facilitate mobility for most users." ;
+    rdfs:subClassOf building:AccessPoint .
+
+building:ConstrainedAccessPoint a building:AccessPointByAccessibility ;
+    rdfs:label "Constrained Access" ;
+    rdfs:comment "An instance of `building:AccessPointByAccessibility` — an access point whose features are likely to constrain mobility for some users (e.g., step, narrow doorway, steep gradient)." ;
+    rdfs:subClassOf building:AccessPoint .
+
+building:accessibilityImpactedBy a owl:ObjectProperty;
+    rdfs:label "accessibility impacted by" ;
+    rdfs:comment "A relationship that obtains between an instance of `building:AccessPoint` and `building:BuiltEntity` whose existence influences the accessibility of that `building:AccessPoint` (positively or negatively)." ;
+    rdfs:domain building:AccessPoint ;
+    rdfs:range building:BuiltEntity .
+
+########################  add ramp and step classes #####################
+
+### Ramp
+
+building:Ramp a rdfs:Class ;
+    rdfs:label "Ramp" ;
+    ies:powertype building:ClassOfRamp ;
+    rdfs:comment "A `building:BuiltEntity` that provides an inclined surface for pedestrian or vehicular movement between different elevations, facilitating accessibility or transport." ;
+    rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcRamp> ;
+    rdfs:subClassOf building:RampState,
+        building:BuiltEntity .
+
+building:RampState a rdfs:Class ;
+    rdfs:label "Ramp State" ;
+    rdfs:comment "A temporal state of a `building:Ramp` during its lifecycle." ;
+    rdfs:subClassOf building:BuiltEntityState .
+
+building:ClassOfRamp a rdfs:Class ;
+    rdfs:label "Class of Ramp" ;
+    rdfs:comment "A class that represents a category of `building:Ramp` based on shared characteristics." ;
+    rdfs:subClassOf ies:ClassOfBuiltEntity .
+
+
+### Step
+
+building:Step a rdfs:Class ;
+    rdfs:label "Step" ;
+    ies:powertype building:ClassOfStep ;
+    rdfs:comment "A `building:BuiltEntity` that forms part of a stair or other structure, intended for ascending or descending between different elevations." ;
+    rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcStairFlight> ;
+    rdfs:subClassOf building:StepState,
+        building:BuiltEntity .
+
+building:StepState a rdfs:Class ;
+    rdfs:label "Step State" ;
+    rdfs:comment "A temporal state of a `building:Step` during its lifecycle." ;
+    rdfs:subClassOf building:BuiltEntityState .
+
+building:ClassOfStep a rdfs:Class ;
+    rdfs:label "Class of Step" ;
+    rdfs:comment "A class that represents a category of `building:Step` based on shared characteristics." ;
+    rdfs:subClassOf ies:ClassOfBuiltEntity .
+
+### Staircase
+
+# Class of StairCase for the powertype pattern
+building:ClassOfStairCase a rdfs:Class ;
+    rdfs:label "Class of Staircase" ;
+    rdfs:comment "A classifier for instances of `building:StairCase`, used to group staircases with shared characteristics (e.g., straight flight, spiral, with landings)." ;
+    rdfs:subClassOf building:ClassOfBuiltEntity .
+
+# State class for StairCase (optional, parallels StepState)
+building:StairCaseState a rdfs:Class ;
+    rdfs:label "Staircase State" ;
+    rdfs:comment "A classification of `building:StairCase` by its condition, accessibility, or other state-related attribute." ;
+    rdfs:subClassOf building:BuiltEntityState .
+
+# StairCase definition
+building:StairCase a rdfs:Class ;
+    rdfs:label "Staircase" ;
+    ies:powertype building:ClassOfStairCase ;
+    rdfs:comment "A `building:BuiltEntity` consisting of a flight or series of flights of steps, with or without landings, designed to allow passage between different elevations within or between structures." ;
+    rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcStair> ;
+    rdfs:subClassOf building:StairCaseState ,
+                    building:BuiltEntity .
+
+### Barrier
+building:Barrier a rdfs:Class ;
+    rdfs:label "Barrier" ;
+    ies:powertype building:ClassOfBarrier ;
+    rdfs:comment "A `building:BuiltEntity` that obstructs, directs, or controls movement of people, vehicles, or animals." ;
+    rdfs:subClassOf building:BarrierState,
+        building:BuiltEntity .
+
+building:BarrierState a rdfs:Class ;
+    rdfs:label "Barrier State" ;
+    rdfs:comment "A temporal state of a `building:Barrier` during its lifecycle." ;
+    rdfs:subClassOf building:BuiltEntityState .
+
+building:ClassOfBarrier a rdfs:Class ;
+    rdfs:label "Class of Barrier" ;
+    rdfs:comment "A class that represents a category of `building:Barrier` based on shared characteristics." ;
+    rdfs:subClassOf ies:ClassOfBuiltEntity .
+
+
+### Turnstile
+building:Turnstile a rdfs:Class ;
+    rdfs:label "Turnstile" ;
+    ies:powertype building:ClassOfTurnstile ;
+    rdfs:comment "A `building:BuiltEntity` that permits controlled, usually one-way, passage of individuals, typically for access control or fare collection." ;
+    rdfs:subClassOf building:TurnstileState,
+        building:BuiltEntity .
+
+building:TurnstileState a rdfs:Class ;
+    rdfs:label "Turnstile State" ;
+    rdfs:comment "A temporal state of a `building:Turnstile` during its lifecycle." ;
+    rdfs:subClassOf building:BuiltEntityState .
+
+building:ClassOfTurnstile a rdfs:Class ;
+    rdfs:label "Class of Turnstile" ;
+    rdfs:comment "A class that represents a category of `building:Turnstile` based on shared characteristics." ;
+    rdfs:subClassOf ies:ClassOfBuiltEntity .
+
+
+### Elevator
+building:Elevator a rdfs:Class ;
+    rdfs:label "Elevator" ;
+    ies:powertype building:ClassOfElevator ;
+    rdfs:comment "A `building:BuiltEntity` that vertically transports people or goods between different levels within a structure." ;
+    rdfs:subClassOf building:ElevatorState,
+        building:BuiltEntity .
+
+building:ElevatorState a rdfs:Class ;
+    rdfs:label "Elevator State" ;
+    rdfs:comment "A temporal state of a `building:Elevator` during its lifecycle." ;
+    rdfs:subClassOf building:BuiltEntityState .
+
+building:ClassOfElevator a rdfs:Class ;
+    rdfs:label "Class of Elevator" ;
+    rdfs:comment "A class that represents a category of `building:Elevator` based on shared characteristics." ;
+    rdfs:subClassOf ies:ClassOfBuiltEntity .
+
+
+### Gate
+building:Gate a rdfs:Class ;
+    rdfs:label "Gate" ;
+    ies:powertype building:ClassOfGate ;
+    rdfs:comment "A `building:BuiltEntity` that provides a hinged, sliding, or otherwise movable closure to control passage through an opening in a fence, wall, or similar boundary." ;
+    rdfs:subClassOf building:GateState,
+        building:BuiltEntity .
+
+building:GateState a rdfs:Class ;
+    rdfs:label "Gate State" ;
+    rdfs:comment "A temporal state of a `building:Gate` during its lifecycle." ;
+    rdfs:subClassOf building:BuiltEntityState .
+
+building:ClassOfGate a rdfs:Class ;
+    rdfs:label "Class of Gate" ;
+    rdfs:comment "A class that represents a category of `building:Gate` based on shared characteristics." ;
+    rdfs:subClassOf ies:ClassOfBuiltEntity .
+
+#####################  Obstructed Access Point ########################
+
+building:ObstructedAccessPoint a rdfs:Class ;
+    rdfs:label "Obstructed Access Point" ;
+    rdfs:comment "A `building:AccessPointState` in which the associated access point is partially or fully blocked, preventing or restricting normal passage." ;
+    rdfs:subClassOf building:AccessPointState .
+
+building:UnobstructedAccessPoint a rdfs:Class ;
+    rdfs:label "Unobstructed Access Point" ;
+    rdfs:comment "A `building:AccessPointState` in which the associated access point is clear of obstructions, allowing normal passage." ;
+    rdfs:subClassOf building:AccessPointState .
+
+building:AccessPointObstruction a rdfs:Class ;
+    rdfs:label "Access Point Obstruction" ;
+    rdfs:comment "An `ies:Event` in which an `building:AccessPoint` is obstructed by a `building:Entity` such as a step, barrier, or similar structure, affecting access to or from a `building:Structure`" ;
+    rdfs:subClassOf ies:Event .

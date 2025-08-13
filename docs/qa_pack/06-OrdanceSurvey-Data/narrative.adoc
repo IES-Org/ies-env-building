@@ -4,19 +4,88 @@ We need to accommodate selected data attributes from the Ordnance Survey Nationa
 
 == Access and related attributes
 
-The OS NGD model includes various attributes for modelling information about the access of a site including the level, the purpose (e.g. private or public), and the type (e.g. pedestrian or vehicular) of the access.  OS NGD make provision for the following details about access:
+The OS NGD model includes various attributes for modelling information about the access of a site including the level, the purpose (e.g. private or public), and the type (e.g. pedestrian or vehicular) of the access.  The sample data which is extracted from the OS API suggests a link to a building:  as "in this building has this access point (at this location)".  It further shows the same building with multiple access points.  Consequently we suggest adding access point as a class of its own which can be set as part of the building, with various states and parts as usual.
+
+OS NGD make provision for the following details about access:
+
+=== Access Point
+
+As we focus on the built environment we assume access points are constructed in either a stand alone capacity (as ina gate) or as part of a building (as in a doorway).  We therefore establish a new subClassOf `building:BuiltEntity` for access points and adjusted the definition of `building:BuiltEntity` accordingly.
 
 === Access Point Location
 
-the OS defines this as "A feature which has a point geometry and represents a location where pedestrians and /or vehicles can enter or exit a site.".  We simply extend `ies:Location` with this.
+The OS defines this as "A feature which has a point geometry".  IES has numerous ways in which Elements can be located (in space) and we simply redeploy those.
 
 === Access Level
 
+This is an OS classifier of AccessPoint.  We implement it as a subClassOf `ies:ClassOfAccessPoint`, `building:AccessPointByLevel`.
+
 === Access Mode
+
+This is an OS classifier of AccessPoint.  We implement it as a subClassOf `ies:ClassOfAccessPoint`, `building:AccessPointByAccessMode`.
+
+=== Access Purpose
+
+This is an OS classifier of AccessPoint.  We implement it as a subClassOf `ies:ClassOfAccessPoint, `building:AccessPointByAccessPurpose`.
 
 === Access Obstruction
 
-=== Access Purpose
+The OS code list contains a list of physical built entities (ramp, step, other) that can act as obstructions to an access point.  We have taken a more nuanced approach. 
+
+In the sample data, each access point has an attribute describing features that affect accessibility, such as “this access point has a step.” While a step may be usable for some people, it can be a significant obstacle for individuals with limited mobility or those using wheelchairs.
+
+We therefore introduce a classification of the access point by accessibility with instances:
+
+- Unconstrained - an access point with no notable features expected to significantly constrain or facilitate mobility for most users.
+- Facilitated - an access point whose features facilitate mobility for many users (e.g., ramp with appropriate slope, automatic door).
+- Constrained - an access point whose features are likely to constrain mobility for some users (e.g., step, narrow doorway, steep gradient).
+
+==== Ramp and Step and Other
+
+We added these as `rdfs:subClassOf` `building:BuiltEntity`.  
+
+The OS code lists as other barriers, turnstiles, elevators and gates; which have been created as well.
+
+==== Obstructed Access Point
+
+We now need a relationship between a `building:Access Point`` and a `building:BuiltEntity` that describes the impact on mobility.  We introduce `building:accessibilityImpactedBy` which has a domain of `building:AccessPoint` and a range of `building:BuiltEntity`.
+
+We illustrate with with access points for Stanmore Station.
+
+In the two images below we identify three access points: "A" at the top of the ramp from the parking lot (it could also be "a" at the bottom of the ramp), "B" at the top of the stairs from the parking lot (it could also be "b"), and "C" from the main street entrance.
+
+image::../../../assets/images/static/stanmore1.png[Stanmore Station From Parking Level]
+
+image::../../../assets/images/static/stanmore2.png[Stanmore Station From Street Level]
+
+Access point "A" is facilitated access by  the ramp, while access points "B" and "C" are constrained by the stairs.
+
+Using the ontology and some fake data we would get:
+
+```turtle
+ex:StanmoreStation a building:Structure . # should be building:TrainStation; not yet in the ontology
+
+ex:Stanmore_Aa a building:Ramp ;
+    ies:isPartOf ex:StanmoreStation .
+
+ex:Stanmore_Access_A a building:FacilitatedAccessPoint ;
+    ies:isPartOf ex:StanmoreStation ;
+    building:accessibilityImpactedBy ex:Stanmore_Aa .
+
+ex:Stanmore_Bb a building:StairCase ;
+    ies:isPartOf ex:StanmoreStation .
+
+ex:Stanmore_Access_B a building:ConstrainedAccessPoint ;
+    ies:isPartOf ex:StanmoreStation ;
+    building:accessibilityImpactedBy ex:Stanmore_Bb .
+
+ex:Stanmore_C a building:StairCase ;
+    ies:isPartOf ex:StanmoreStation .
+
+ex:Stanmore_Main_Entrance a building:ConstrainedAccessPoint ;
+    ies:isPartOf ex:StanmoreStation ;
+    building:accessibilityImpactedBy ex:Stanmore_C .
+```
 
 == Basement
 
