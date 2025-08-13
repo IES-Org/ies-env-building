@@ -284,7 +284,7 @@ One could question whether it is possible to have any subClasses of `ies:Stuff` 
 
 In order to simplify this, we have removed the subclasses of `ies:Stuff`. We now have the problem of needing an energy source taxonomy.  It needs to have the feature of being able to say, for example, "my stove can burn solid fossil fuel (mineral fuel) or wood".  We have introduced the relationship `building:isOperableWithEnergySource` to indicate that a heating system is operable with a given energy source.  RDF requires an instance of a class to be the object of a relationship, so we need to create instances of `building:EnergySource`.  What class might they belong to?  
 
-For countable elements we have used `ies:FiniteClassOfElement`, but this is not appropriate for uncountable elements such as energy sources.  Yet, we still require something that is both an instance so that it can work with our relationship, and be `ies:isPartOf` `ies:Stuff`; but also provide the utility of a taxonomy. 
+For countable elements we have used `ies:FiniteClassOfElement`, but this is not appropriate for dissective or generally uncountable elements such as energy sources.  Yet, we still require something that is both an instance so that it can work with our relationship, and be `ies:isPartOf` `ies:Stuff`; but also provide the utility of a taxonomy. 
 
 If we think of individuating at the level of portion of x and change our example above to: "my stove can burn portions of solid fossil fuel (mineral fuel) or portions of wood", then we can use a subclass hierarchy from `ies:Element`.
 
@@ -362,11 +362,11 @@ This specific type of heating system is not currently represented in the `ies-bu
 
 === Room Heater
 
-At the moment `ies-building` has `building:SpaceHeater` as a subclass of `building:HeatingSystem`. The Scottish EPC data includes room heaters.  We added `building:Room` and `building:RoomHeater`.
+At the moment `ies-building` has `building:SpaceHeater` as a subclass of `building:HeatingSystem`. The Scottish EPC data includes room heaters.  We added `building:Room`.  However, we changed `building:SpaceHeater` to become `building:PortableHeater` to highlight a more essential feature of such heating systems.
 
 === Electric Ceiling Heaters
 
-The Scottish EPC data includes electric ceiling heaters, which are not currently represented in the `ies-building` ontology. These should be added to `building:SpaceHeater`?
+The Scottish EPC data includes electric ceiling heaters, which are not currently represented in the `ies-building` ontology. This was added to `building:HeatingSystem`.
 
 === B30K
 

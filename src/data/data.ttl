@@ -14,7 +14,7 @@
 
 ex:BST_194635b2 a building:EPCValidity ;
     rdfs:label "The bounding state of the EPC certificate's assertions." ;
-    building:isValidPeriodOf ex:EPC_6dcca6c8 ;
+    building:isValidityPeriodOf ex:EPC_6dcca6c8 ;
     ies:isEndOf iso8601:2025-02-02 ;
     ies:isStartOf iso8601:2015-02-03 .
 
@@ -520,7 +520,7 @@ ex:10_YrPeriod_2025-02-16 a building:EPCValidity ;
     rdfs:label "10 year period from 2025-02-16" ;
     ies:isStartOf iso8601:2025-02-16 ;
     ies:isEndOf iso8601:2035-02-15 ;
-    building:isValidPeriodOf ex:EPC_0382-1000 .
+    building:isValidityPeriodOf ex:EPC_0382-1000 .
 
 iso8601:2025-02-16 a ies:ParticularPeriod .
 
@@ -542,7 +542,7 @@ ex:RH_42AP_Distribution a building:RadiatorHydronicHeatDistributionSystem ;
 ex:CTL_42AP_Control a building:UKCtrl_2204 ;
     ies:isPartOf ex:HS_42AP .
 
-ex:SH_42AP_Secondary a building:SpaceHeater ;
+ex:SH_42AP_Secondary a building:PortableHeater ;
     building:isEquipmentOfStructureUnitOrSpace [
         a building:StructureUnitState ;
         ies:isStateOf ex:42AlltanPlace
@@ -589,7 +589,7 @@ ex:AB252TG a ies:PostalCode ;  # ies:Identifier
     ies:representationValue "AB25 2TG" .
 
 ex:Loc_AB252TG a building:AddressableLocation ;
-    rdfs:label "The locatino corresponding to a postal code of AB252TG" ;
+    rdfs:label "The location corresponding to a postal code of AB252TG" ;
     ies:isIdentifiedBy ex:AB252TG .
 
 ex:AbRosT6 a ies:FirstLineOfAddress  ; # ies:Identifier
@@ -639,7 +639,7 @@ ex:10_YrPeriod_2025-02-13 a building:EPCValidity ;
     rdfs:label "10 year period from 2025-02-13" ;
     ies:isStartOf iso8601:2025-02-13 ;
     ies:isEndOf iso8601:2035-02-12 ;
-    building:isValidPeriodOf ex:EPC_0180-2332 .
+    building:isValidityPeriodOf ex:EPC_0180-2332 .
 
 iso8601:2025-02-13 a ies:ParticularPeriod .
 
