@@ -2102,3 +2102,28 @@ building:BiogasPortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:comment "A mixture of gases, primarily consisting of methane and carbon dioxide, produced from raw materials such as agricultural waste, manure, municipal waste, plant material, sewage, green waste or food waste." ;
     ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
     rdfs:subClassOf building:GaseousBiofuelPortion .
+
+###################### OS Data Entension ########################
+building:AccessPointLocation a rdfs:Class ;
+    rdfs:label "Access Point Location" ;
+    ies:powertype building:ClassOfAccessPointLocation ;
+    rdfs:comment "An `ies:Location` representing the point at which pedestrian or vehicular access is made to or from a site, consistent with Ordnance Survey's 'Site Access Location' concept." ;
+    rdfs:subClassOf building:AccessPointLocationState,
+        ies:Location .
+
+building:AccessPointLocationState a rdfs:Class ;
+    rdfs:label "Access Point Location State" ;
+    ies:powertype building:ClassOfAccessPointLocationState ;
+    rdfs:comment "A temporal state of a `building:AccessPointLocation`." ;
+    rdfs:subClassOf ies:LocationState .
+
+building:ClassOfAccessPointLocation a rdfs:Class ;
+    rdfs:label "Class of Access Point Location" ;
+    rdfs:comment "An `ies:ClassOfLocation` that acts as a classifier for types of AccessPointLocation, e.g., pedestrian-only access, vehicular access, or mixed-use access points." ;
+    rdfs:subClassOf ies:ClassOfLocation .
+
+building:ClassOfAccessPointLocationState a rdfs:Class ;
+    rdfs:label "Class of Access Point Location State" ;
+    rdfs:comment "An `ies:ClassOfLocationState` that acts as a classifier for types of AccessPointLocationState, e.g., open, closed, restricted, or temporarily diverted access points." ;
+    rdfs:subClassOf ies:ClassOfLocationState .
+

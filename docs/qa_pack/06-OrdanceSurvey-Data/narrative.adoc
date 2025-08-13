@@ -1,0 +1,96 @@
+= Ordnance Survey National Geographic Database
+
+We need to accommodate selected data attributes from the Ordnance Survey National Geographic Database.  The changes have been made to respond to these requirements.  In same case we simply highlight how the existing work might be used to reflect the requirements.
+
+== Access and related attributes
+
+The OS NGD model includes various attributes for modelling information about the access of a site including the level, the purpose (e.g. private or public), and the type (e.g. pedestrian or vehicular) of the access.  OS NGD make provision for the following details about access:
+
+=== Access Point Location
+
+the OS defines this as "A feature which has a point geometry and represents a location where pedestrians and /or vehicles can enter or exit a site.".  We simply extend `ies:Location` with this.
+
+=== Access Level
+
+=== Access Mode
+
+=== Access Obstruction
+
+=== Access Purpose
+
+== Basement
+
+This attribute is meant for recording (i) the presence of basement in a building, and (ii) and whether the basement in question hosts a self-contained flat.
+
+== Boundary
+
+OS NGD collapses together types of regions and types of boundaries. The values in question map to the types of institutional regions.  Some are related to defining areas of specific purposes, like administrative boundaries.   Others though describe types of boundaries in the natural environment, like hedge, or tree canopy.  Others still are from the built environment, like wall.  We only focus on the latter here.
+
+== Build status
+
+This attribute is used for specifying whether a building is in use, vacant, historic, or prebuild. 
+
+== Building age period and year
+
+These attributes are intended for recording the period when the building was built. 
+
+== Building connectivity
+
+The building connectivity attribute is concerned with the level of connection that a building entertains with other buildings, like being semi-connected or multi-connected. Look at connections model in IES 5.0
+
+== Building description
+
+The building description attribute has a mixed range of possible values: some of the values are types of building classified according to their function or use, such as “Abbey” and “Art Gallery”; therefore, they fall under the current class `building:MainPurposeOfUse``. By contrast, other values consist in built forms, such as “Mid-terraced House” and “Detached House”. 
+
+link:https://docs.os.uk/osngd/code-lists/code-lists-overview/buildingdescriptionvalue[See code values]
+
+== Building line
+
+This attribute is meant to record lines representing walls. The data model of OS NGD tends to confuse between walls and their linear representation on a map, but when constructing an ontology this confusion must be avoided.
+
+== Building height
+
+This attribute is intended for recording “... both absolute and relative...” heights of different parts of the building. 
+
+== Building part
+
+Despite its nomenclature, the attribute “building part description” has among its possible values both types of built elements and types of buildings; in addition to that, the latter classify buildings either according to their function – like and “Shelter” and “Air Traffic Control Power” – or according to their built form or structural conditions – such as “Floating Structure” , “Building under Construction”, and “Ruined Building”. Overall, mapping this information will only require minor additions to our pre-existing classification of building purposes and built forms.
+
+link:https://docs.os.uk/osngd/code-lists/code-lists-overview/buildingpartdescriptionvalue[See code values]
+
+== Building Use
+
+This attribute is used for specifying the function of a building. Its values are going to map very naturally to our pre-existing ontology of buildings, which already includes the meta-class `building:MainPurposeOfUse`.
+
+== Construction materials
+
+The attribute “Construction Material” is intended for recording information about the material that a structure is built with.
+
+Note:  This could have an impact on walls, roofs, etc. For example, we have timber frame for walls.
+
+=== Roof Material
+
+==== Green Roof
+
+Made from vegetation
+
+== Physical level
+
+This attribute is used for describing the level of a feature on a supported structure
+
+== Roof aspect
+
+This attribute consists of eight directional values in square metres, used for specifying the shape of a roof; more detailed about its format are provided link:https://docs.os.uk/osngd/data-structure/buildings/building-features/building[here].  For example, roofshapeaspect_areafacingnorth_m2.  "The sum of all roof face areas with an aspect >= 337.5° and < 360° or >= 0 and < 22.5°. Note that this measured area value is geometric (3D) rather than the planimetric (2D) measured area represented by geometry_area_m2."
+
+== Roof shape
+
+This attribute is used for specifying the shape and pitch of the roof of a building.
+
+link:https://docs.os.uk/osngd/code-lists/code-lists-overview/roofshapevalue[See code values]
+
+== Solar panel presence
+
+The existence of *any* solar panels.
+
+
+
