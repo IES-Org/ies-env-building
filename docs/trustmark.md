@@ -18,23 +18,24 @@ The personal data section also includes fields identifying the contractor who ca
 
 Many of the fields contained in the TrustMark data model involve references to types of projects, assessments, tests, their stages and characteristics, along with structural information about a building, such as the solid walls, cavity walls, high rise walls, and various others.
 
-A generic class of `building:ConstructionProject` has been created as a sub-class of `ies:Event` to accommodate a small taxonomy of the work types specified in the data model. The top-level class of Event appears to be too generic for general concepts such as *Assigment* and *Project*. It is recommended to create the corresponding sub-classes of `ies:Event` directly in IES-Common and to amend the definition of construction project in `ies:building`. Three sister sub-classes,  `building:Demolition`,  `building:NewBuild`,  and `building:RenovationProject`, are defined to further classify the type of construction project. Note that the demolition and construction of new buildings are not in the scope of TrustMark, but are here defined for completeness. The class of renovation projects uses the powertype `building:RdSAPWorkType` as a classifier, with the instances of the powertype class being sub-classes of  `building:RenovationProject`. The data dictionary specifies three instances of work type:  `building:EnergyEfficiencyProject`,  `building:RepairMaintenanceImprovement`,  and `building:OtherProject`. 
+A generic class of `building:ConstructionProject` has been created as a sub-class of `ies:Event` to accommodate a small taxonomy of the work types specified in the data model. The top-level class of Event appears to be too generic for general concepts such as *Assigment* and *Project*. It is recommended to create the corresponding sub-classes of `ies:Event` directly in IES-Common and to amend the definition of construction project in `ies:building`. Three sister sub-classes,  `building:Demolition`,  `building:NewBuild`,  and `building:RenovationProject`, are defined to further classify the type of construction project. Note that the demolition and construction of new buildings are not in the scope of TrustMark, but are here defined for completeness. The class of renovation projects has powertype `building:ClassOfRenovationProject`, and uses its sub-class `building:RdSAPWorkType` as a classifier, whose instances are also sub-classes of  `building:RenovationProject`. The data dictionary specifies three instances of work type:  `building:EnergyEfficiencyProject`,  `building:RepairMaintenanceImprovement`,  and `building:OtherProject`. 
 
-Due to the difficulty of (or lack of top-level modelling concepts for) expressing norms and laws in IES, the concept of `building:Tenure` has been expressed as a sub-class of `building:StructureUnitOrSpaceState` to reflect the temporal state during which a property is occupied for a particular purpose.
-
-> Shall we use a ClassOfTenure as the powertype? In this case the instances will be:
->
-> * Owner Occupied
-> * Private Rental Sector
-> * Social Housing
-> * Other
+Due to the difficulty of (or lack of top-level modelling concepts for) expressing norms and laws in IES, the concept of `building:Tenure` has been expressed as a sub-class of `building:ClassOfStructureUnitState`, meaning that is classifier for the temporal state of a dwelling which is occupied for a particular purpose. Four possible tenure types are specified in the TrustMark data model and they are modelled as instances of `building:Tenure` and `rdfs:subClassOf building:StructureUnitState`. The possible tenure types are:
+* `building:OwnerOccupied`,
+* `building:PrivateRentalSector`,
+* `building:SocialHousing`, and
+* `building:OtherTenure`.
 
 The commercial or residential dwellings are characterised by attributes such as:
 
 * The energy supplier `building:EcoSupplierReference`, which is an event participant (`ies:isParticipantIn`) in a `building:EnergySupply`;
-* `building:PlanningConstraints`. The data model requires this field only to be populated with a Yes/No value. In the ontology, this class is modelled as a sub-class of `ies:Rights`, which is a very general asset covering the legal rights to something. More specific classes covering Laws and Regulations should be specified in the IES-Commons top ontology.
+  **Expand:** `building:EnergySupplier ies:isParticipantIn building:EnergyCompanyObligation` .
+* `building:PlanningConstraint`. The data model requires this field only to be populated with a Yes/No value. In the ontology, this class is modelled as a sub-class of `ies:Rights`, which is a very general asset covering the legal rights to something. More specific classes covering Laws and Regulations should be specified in the IES-Commons top ontology.
+  **TO DO:** reclassified as `building:NormativeRule`, `building:Constraint` and `building:Obligation`.
 
-The data dictionary has a *PropertyType* field to classify dwellings according to the RdSAP Appendix S, using one instance of `building:StructureUnitType` and one of `building:BuiltForm`. The new meta-class `building:StructureUnitByWall` is a classifier of `building:StructureUnit` by the type of wall. The five instances of this class provide the values for the *PropertyConstruction* type according to PAS 2023-19 Table B.1, criterion 5. The property construction types by wall are: `building:Conventional`, `building:Traditional `, `building:System-built`. `building:HighRise`, and `building:Protected`.
+The data dictionary has a *PropertyType* field to classify dwellings according to the RdSAP Appendix S1 (Dwelling types), using one instance of `building:StructureUnitType` and one of `building:BuiltForm`.  This classification is declared using the object property `building:hasPropertyType`, which has domain `building:StructureUnitState` and range one of the sub-classes of `building:ClassOfStructureUnitState`. Alternatively, the type of dwelling can be declared using the top-level `ies:isStateOf`.
+
+The meta-class `building:StructureUnitByRiskGrade` is a classifier of `building:StructureUnit` by the risk grade. The five instances of this class provide the values for the *PropertyConstruction* type according to PAS 2023-19 Table B.1, criterion 5. These property construction types are: `building:Conventional`, `building:Traditional `, `building:System-built`. `building:HighRise`, and `building:Protected`.
 
 > Check the use of `crossingOf` in the instances.
 
@@ -137,7 +138,7 @@ The retrofit data model includes rows for recording various types of risk relate
 
 ## 10. Additions to IES-Common
 
-The following top-level concepts have been defined in `ies-building` using the `ies:` name space. These additions are non-breaking and should be migrated to the `ies-common` ontology starting from version 4.4.
+The following top-level concepts have been defined in `ies-building` using the `building:` name space but they will be migrated to a future version of the `ies-common` ontology.
 
 ```turtle
 ies:Measure a rdfs:Class ;
@@ -163,6 +164,23 @@ ies:RiskAssessmentResult a rdfs:Class ;
     rdfs:label "Risk Assessment Result"@en ;
     rdfs:comment "An `ies:EventParticipant` which is the result of a `ies:RiskAssessment`." ;
     rdfs:subClassOf ies:EventParticipant .
+
+building:NormativeRule a rdfs:Class ;
+    rdfs:label "Normative Rule"@en-gb ;
+    rdfs:comment "Normative rules (aka Norms) are shared expectations or rules within a community realised through agreements, laws, or policies. Norms are modelled as an `ies:State` of actors bound to these agreements." ;
+    skos:seeAlso <https://en.wikipedia.org/wiki/Normativity> ;
+    rdfs:subClassOf ies:State .
+
+building:Constraint a rdfs:Class ;
+    rdfs:label "Constraint"@en-gb ;
+    rdfs:comment "Legal constraints are `building:NormativeRule` and regulations established by law that govern the behavior of individuals and organizations." ;
+    rdfs:subClassOf building:NormativeRule .
+
+building:Obligation a rdfs:Class ;
+    rdfs:label "Obligation"@en-gb ;
+    rdfs:comment "An obligation is a legal bond by which one or more parties are bound to act or refrain from acting." ;
+    skos:seeAlso <https://en.wikipedia.org/wiki/Law_of_obligations> ;
+    rdfs:subClassOf building:NormativeRule .
 ```
 
 ## Temp: stuff to describe

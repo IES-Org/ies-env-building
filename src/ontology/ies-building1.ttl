@@ -1763,9 +1763,29 @@ building:residesIn a owl:ObjectProperty ;
 
 building:Tenure a rdfs:Class ;
     rdfs:label "Tenure"@en-gb ;
-    rdfs:comment "The temporal state of `building:StructureUnitOrSpace` during which a property is occupied for a particular purpose, such as residence or business. It can refer to the ownership or rental status of a property. Tenure is also the legal rights associated with that occupation." ;
+    rdfs:comment "A classifier of the temporal state of `building:StructureUnit` during which a property is occupied for a particular purpose, such as residence or business. It can refer to the ownership or rental status of a property. Tenure is also the legal rights associated with that occupation." ;
     skos:example "Owner Occupied", "Private Rental Sector", "Social Housing", "Other" ;
-    rdfs:subClassOf building:StructureUnitOrSpaceState .
+    rdfs:subClassOf building:ClassOfStructureUnitState .
+
+building:OwnerOccupied a building:Tenure ;
+    rdfs:label "Owner Occupied"@en-gb ;
+    rdfs:comment "A `building:Tenure` where the occupant owns the property." ;
+    rdfs:subClassOf building:StructureUnitState .
+
+building:PrivateRentalSector a building:Tenure ;
+    rdfs:label "Private Rental Sector"@en-gb ;
+    rdfs:comment "A `building:Tenure` where the occupant rents the property from a private landlord." ;
+    rdfs:subClassOf building:StructureUnitState .
+
+building:SocialHousing a building:Tenure ;
+    rdfs:label "Social Housing"@en-gb ;
+    rdfs:comment "A `building:Tenure` where the occupant rents the property from a social landlord, such as a local authority or housing association." ;
+    rdfs:subClassOf building:StructureUnitState .
+
+building:OtherTenure a building:Tenure ;
+    rdfs:label "Other Tenure"@en-gb ;
+    rdfs:comment "A `building:Tenure` that does not fit into the other categories, such as temporary accommodation or shared ownership." ;
+    rdfs:subClassOf building:StructureUnitState .
 
 building:Installer a rdfs:Class ;
     rdfs:label "Installer"@en-gb ;
@@ -1794,12 +1814,39 @@ building:hasTMLicence a owl:ObjectProperty ;
     rdfs:comment "A relation between a `building:TMInstaller` and an asset (TrustMark licence) in their possession." ;
     rdfs:subPropertyOf ies:inPossessionOf .
 
-building:EcoSupplierReference a rdfs:Class ;
-    rdfs:label "Eco Supplier Reference"@en-gb ;
-    skos:altLabel "Energy Supplier "@en-gb ;
+building:EnergySupplier a rdfs:Class ;
+    rdfs:label "Energy Supplier"@en-gb ;
     rdfs:comment "A business supplying energy to a `building:Structure`. It is an event participant (`ies:isParticipantIn`) in a `building:EnergySupply` event." ;
-    skos:example "Avro Energy", "British Gas", "Bulb", "E", "EDF Energy", "E.ON Energy", "Green Network", "Green Star", "npower", "Octopus Energy", "OVO", "SSE", "ScottishPower", "Shell Energy (formerly First Utility)", "The Co-operative Energy", "The Utility Warehouse", "Utilita" ;
     rdfs:subClassOf ies:Supplier .
+
+building:NormativeRule a rdfs:Class ;
+    rdfs:label "Normative Rule"@en-gb ;
+    rdfs:comment "Normative rules (aka Norms) are shared expectations or rules within a community realised through agreements, laws, or policies. Norms are modelled as an `ies:State` of actors bound to these agreements." ;
+    skos:seeAlso <https://en.wikipedia.org/wiki/Normativity> ;
+    rdfs:subClassOf ies:State .
+
+building:Constraint a rdfs:Class ;
+    rdfs:label "Constraint"@en-gb ;
+    rdfs:comment "Legal constraints are `building:NormativeRule` and regulations established by law that govern the behavior of individuals and organizations." ;
+    rdfs:subClassOf building:NormativeRule .
+
+building:Obligation a rdfs:Class ;
+    rdfs:label "Obligation"@en-gb ;
+    rdfs:comment "An obligation is a legal bond by which one or more parties are bound to act or refrain from acting." ;
+    skos:seeAlso <https://en.wikipedia.org/wiki/Law_of_obligations> ;
+    rdfs:subClassOf building:NormativeRule .
+
+building:EnergyCompanyObligation a rdfs:Class ;
+    rdfs:label "Energy Company Obligation"@en-gb ;
+    rdfs:comment "The Energy Company Obligation (ECO) is a government energy efficiency scheme in Great Britain designed to tackle fuel poverty and help reduce carbon emissions." ;
+    skos:seeAlso <https://www.ofgem.gov.uk/environmental-and-social-schemes/energy-company-obligation-eco> ;
+    rdfs:subClassOf building:Obligation .
+
+building:EcoSupplierReference a rdfs:Class ;
+    rdfs:label "ECO Supplier Reference"@en-gb ;
+    rdfs:comment "The reference of a business supplying energy to a `building:Structure`." ;
+    skos:example "Avro Energy", "British Gas", "Bulb", "E", "EDF Energy", "E.ON Energy", "Green Network", "Green Star", "npower", "Octopus Energy", "OVO", "SSE", "ScottishPower", "Shell Energy (formerly First Utility)", "The Co-operative Energy", "The Utility Warehouse", "Utilita" ;
+    rdfs:subClassOf ies:Identifier .
 
 building:SAP a rdfs:Class ;
     rdfs:label "Standard Assessment Procedure"@en-gb ;
@@ -1816,14 +1863,19 @@ building:RdSAPTransaction a rdfs:Class ;
     rdfs:comment "A `ies:BusinessEvent` specifying the purpose for which the RdSAP energy performance assessment is conducted." ;
     rdfs:subClassOf ies:BusinessEvent .
 
+building:ClassOfRenovationProject a rdfs:Class ;
+    rdfs:label "Class Of Renovation Project"@en-gb ;
+    rdfs:comment "An `ies:ClassOfEvent` that is a classifier of `building:RenovationProject`." ;
+    rdfs:subClassOf ies:ClassOfEvent .
+
 building:RdSAPWorkType a rdfs:Class ;
     rdfs:label "RdSAP Work Type"@en-gb ;
     rdfs:comment "The type of renovation project classified according to the RdSAP. Instances of this class are `rdfs:subClassOf` `building:RenovationProject`." ;
-    rdfs:subClassOf ies:ClassOfEvent .
+    rdfs:subClassOf building:ClassOfRenovationProject .
 
-building:PlanningConstraints a rdfs:Class ;
-    rdfs:label "Planning Constraints"@en-gb ;
-    rdfs:comment """Planning constraints imposed by the local planning authority or the Building Control Body, including requirements for:
+building:PlanningConstraint a rdfs:Class ;
+    rdfs:label "Planning Constraint"@en-gb ;
+    rdfs:comment """Planning constraints are imposed by the local planning authority or a building control body and include requirements for:
     * Listed Building Consent,
     * Party Wall Notices,
     * Listing as of Special Architectural or Historic Interest,
@@ -1832,7 +1884,7 @@ building:PlanningConstraints a rdfs:Class ;
     * Approval under the Building Regulations.""" ;
     skos:note "A more specific class should be added to IES covering Laws and Regulations." ;
     rdfs:seeAlso <https://cms.trustmark.org.uk/media/kymipbr3/pas2035-design-best-practice-guidance-final-002.pdf> ;
-    rdfs:subClassOf ies:Rights .
+    rdfs:subClassOf building:Constraint .
 
 building:BuildingServicesGas a rdfs:Class ;
     rdfs:label "Building Services Gas"@en-gb ;
@@ -1857,46 +1909,52 @@ building:ValueInSquareMetres a rdfs:Class ;
     rdfs:comment "A `ies:StandardMeasureValue` for area in square metres." ;
     rdfs:subClassOf ies:StandardMeasureValue .
 
-# propertyType in the data dictionary, as spefified in RdSAP Appendix S.
+# propertyType in the data dictionary, as spefified in RdSAP Appendix S1.
 building:ParkHome a building:StructureUnitType ;
     rdfs:label "Park Home"@en-gb ;
     rdfs:comment "An instance `building:StructureType` that is a single-storey, detached residential `building:StructureUnit` situated within private or local authority-run parks." ;
     rdfs:subClassOf building:StructureUnitState .
 
+building:hasPropertyType a owl:ObjectProperty ;
+    rdfs:label "has Property Type"@en-gb ;
+    rdfs:comment "A relation between a `building:StructureUnitState` and a `building:ClassOfStructureUnitState` that specifies the type of the structure unit as in RdSAP Appendix S1, that is using one instance of `building:StructureUnitType` and one of `building:BuiltForm`." ;
+    rdfs:domain building:StructureUnit ;
+    rdfs:range building:ClassOfStructureUnitState ;
+    rdfs:subPropertyOf ies:relationship .
+
 # PropertyConstruction in the data dictionary refers to PAS 2023-19 Table B.1, criterion 5
 # For the following 5 entities, I have used the same design pattern of Class Of Structure Unit State.
-# Why the subclass declaration has to be explicitly stated here? Isn't it assumed from the powertype?
-building:StructureUnitByWall a rdfs:Class ;
-    rdfs:label "Structure Unit by Wall"@en-gb ;
+building:StructureUnitByRiskGrade a rdfs:Class ;
+    rdfs:label "Structure Unit by Risk Grade"@en-gb ;
     rdfs:comment "A `building:ClassOfStructureUnit` that is a classifier of `building:StructureUnit` by the type of wall." ;
     rdfs:subClassOf building:ClassOfStructureUnitState .
 
-building:Conventional a building:StructureUnitByWall ;
+building:Conventional a building:StructureUnitByRiskGrade ;
     rdfs:label "Conventional"@en-gb ;
-    rdfs:comment "An instance of `building:StructureUnitByWall` specified in PAS 2035:19 Table B.1, which means masonry cavity wall construction (brick and/or block) with or without render, tile hanging or other external cladding." ;
+    rdfs:comment "An instance of `building:StructureUnitByRiskGrade` specified in PAS 2035:19 Table B.1, which means masonry cavity wall construction (brick and/or block) with or without render, tile hanging or other external cladding." ;
     ies:crossingOf building:CavityWall ;
     rdfs:subClassOf building:StructureUnitState .
 
-building:Traditional a building:StructureUnitByWall ;
+building:Traditional a building:StructureUnitByRiskGrade ;
     rdfs:label "Traditional"@en-gb ;
-    rdfs:comment "An instance of `building:StructureUnitByWall` specified in PAS 2035:19 Table B.1, which means constructed with solid brick or stone walls, or timber-framed walls with any infill." ;
+    rdfs:comment "An instance of `building:StructureUnitByRiskGrade` specified in PAS 2035:19 Table B.1, which means constructed with solid brick or stone walls, or timber-framed walls with any infill." ;
     ies:crossingOf building:SolidBrick, building:GraniteOrWhinstone, building:TimberFrame ;
     rdfs:subClassOf building:StructureUnitState .
 
-building:System-built a building:StructureUnitByWall ;
+building:System-built a building:StructureUnitByRiskGrade ;
     rdfs:label "System-built"@en-gb ;
-    rdfs:comment "An instance of `building:StructureUnitByWall` specified in PAS 2035:19 Table B.1, which means frame (timber, steel or concrete) and pre-fabricated panel (concrete or timber, or a combination) construction, or timber-framed construction with brick or stone external cladding." ;
+    rdfs:comment "An instance of `building:StructureUnitByRiskGrade` specified in PAS 2035:19 Table B.1, which means frame (timber, steel or concrete) and pre-fabricated panel (concrete or timber, or a combination) construction, or timber-framed construction with brick or stone external cladding." ;
     ies:crossingOf building:SystemBuilt ;
     rdfs:subClassOf building:StructureUnitState .
 
-building:HighRise a building:StructureUnitByWall ;
+building:HighRise a building:StructureUnitByRiskGrade ;
     rdfs:label "High rise"@en-gb ;
-    rdfs:comment "An instance of `building:StructureUnitByWall` specified in PAS 2035:19 Table B.1, which means over 12 metres or over four storeys in height above the ground." ;
+    rdfs:comment "An instance of `building:StructureUnitByRiskGrade` specified in PAS 2035:19 Table B.1, which means over 12 metres or over four storeys in height above the ground." ;
     rdfs:subClassOf building:StructureUnitState .
 
-building:Protected a building:StructureUnitByWall ;
+building:Protected a building:StructureUnitByRiskGrade ;
     rdfs:label "Protected"@en-gb ;
-    rdfs:comment "An instance of `building:StructureUnitByWall` specified in PAS 2035:19 Table B.1, which includes Listed Buildings and buildings in Conservation Areas or World Heritage Sites" ;
+    rdfs:comment "An instance of `building:StructureUnitByRiskGrade` specified in PAS 2035:19 Table B.1, which includes Listed Buildings and buildings in Conservation Areas or World Heritage Sites" ;
     rdfs:subClassOf building:StructureUnitState .
 
 building:ConstructionProject a rdfs:Class ;
@@ -1917,7 +1975,7 @@ building:Demolition a rdfs:Class ;
 building:RenovationProject a rdfs:Class ;
     rdfs:label "Renovation Project"@en-gb ;
     rdfs:comment "A `building:ConstructionProject` covering the modification of existing `building:structure`s." ;
-    ies:powertype building:RdSAPWorkType  ;
+    ies:powertype building:ClassOfRenovationProject ;
     rdfs:subClassOf building:ConstructionProject .
 
 building:EnergyEfficiencyProject a building:RdSAPWorkType ;
