@@ -281,7 +281,6 @@ building:hasCoordinateReferenceOf a owl:ObjectProperty ;
 We are then able to supplement the data on Fairwinds with the boundary.
 
 ```turtle
-
 ex:Loc_Fairwinds a ies:Location ;
     rdfs:label "The location which is the area of earth covered by Fairwinds" ;
     ies:isRepresentedAs [ 
@@ -294,10 +293,12 @@ ex:Loc_Fairwinds a ies:Location ;
 Finally, we simply place Fairwinds at that location.
 
 ```turtle
-ex:Fairwinds a building:Building ;
-  # other predicate objects witheld for clarity
+ex:Fairwinds_Boundary_State a building:BuildingState ;
+    ies:isStateOf ex:Fairwinds ;
     ies:inLocation ex:Loc_Fairwinds .
 ```
+
+Notice that we use a `building:BuildingState` here; not because we think Fairwinds will move but we can anticiapte that the boundary may change because of alterations and additions.
 
 === Build status
 
