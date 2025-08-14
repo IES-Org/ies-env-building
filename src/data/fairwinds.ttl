@@ -1,0 +1,26 @@
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix data: <http://ndtp.co.uk/> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies#> .
+@prefix iso8601: <http://iso8601.iso.org/> .
+@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:osid_53236cb8-9402-40ef-942d-f752df3dea11 a building:OSID ;
+    ies:hasRepresentationValue "53236cb8-9402-40ef-942d-f752df3dea11".
+
+ex:Fairwinds a building:Building ;
+    rdfs:label "The multi-home building known as Fairwinds in Franklyn Drive; Exeter" ;
+    ies:isIdentifiedBy ex:osid_53236cb8-9402-40ef-942d-f752df3dea11 .
+
+ex:osid_2901170d a building:OSID ;
+    ies:hasRepresentationValue "2901170d-2243-411d-b1b5-1fb44d777ba7" .
+
+ex:Access_1_Fairwinds a building:AccessPedestrianOnly, building:PublicAccess, building:AccessAtSurfaceLevel ;
+    rdfs:label "Access Point 1 at Fairwinds" ;
+    building:accessibilityImpactedBy [a building:Ramp] ;
+    ies:isIdentifiedBy ex:osid_2901170d .

@@ -724,15 +724,17 @@ building:Space a rdfs:Class ;
     rdfs:subClassOf building:SpaceState, 
         ies:Entity ,
         building:StructureUnitOrSpace .
-        building:Room a rdfs:Class ;
-            rdfs:label "Room" ;
-            rdfs:comment "A `building:Space` that is an enclosed area within a building, typically bounded by walls, floor, and ceiling, and designated for a specific function such as sleeping, cooking, or working." ;
-            rdfs:subClassOf building:Space .
 
-        building:RoomState a rdfs:Class ;
-            rdfs:label "Room State" ;
-            rdfs:comment "An `building:SpaceState` that is the temporal state of a building:Room." ;
-            rdfs:subClassOf building:SpaceState .
+building:Room a rdfs:Class ;
+    rdfs:label "Room" ;
+    rdfs:comment "A `building:Space` that is an enclosed area within a building, typically bounded by walls, floor, and ceiling, and designated for a specific function such as sleeping, cooking, or working." ;
+    rdfs:subClassOf building:Space, building:RoomState .
+
+building:RoomState a rdfs:Class ;
+    rdfs:label "Room State" ;
+    rdfs:comment "An `building:SpaceState` that is the temporal state of a building:Room." ;
+    rdfs:subClassOf building:SpaceState .
+
 building:SpaceState a rdfs:Class ;
     rdfs:label "Space State" ;
     ies:powertype building:ClassOfSpaceState ;
@@ -871,6 +873,14 @@ building:UPRN a rdfs:Class ;
     'UPRNs provide every property or object with a unique identifier 
     throughout its lifecycle, from planning through to demolition.'""" ;
     skos:seeAlso <https://www.geoplace.co.uk/blog/2020/so-what-are-these-uprns-and-usrns-that-everyone-is-talking-about> .
+
+building:OSID a rdfs:Class ;
+    rdfs:label "OSID" ;
+    rdfs:comment "An `ies:GeoIdentity` that is the persistent unique identifier assigned by Ordnance Survey UK to a real-world geographic feature within its authoritative datasets, such as the OS MasterMap Topography Layer. An OSID enables the consistent referencing of a feature over time, even if its geometry or attributes change. It is assigned when the feature is first captured in the dataset and remains in place until the feature is removed." ;
+    rdfs:subClassOf ies:GeoIdentity ;
+    skos:note """OSIDs are used internally within Ordnance Survey products and APIs to ensure consistency across dataset updates. 
+    While some OSIDs appear in open datasets (such as certain linked data resources), many originate from licensed datasets like OS MasterMap and are not directly searchable in public web maps.""" ;
+    skos:seeAlso <https://www.ordnancesurvey.co.uk/products/mastermap-topography> .
 
 building:VentilationClass a rdfs:Class ;
     rdfs:label "StructureUnit by Ventilation" ;
@@ -2224,8 +2234,8 @@ building:ConstrainedAccessPoint a building:AccessPointByAccessibility ;
 building:accessibilityImpactedBy a owl:ObjectProperty;
     rdfs:label "accessibility impacted by" ;
     rdfs:comment "A relationship that obtains between an instance of `building:AccessPoint` and `building:BuiltEntity` whose existence influences the accessibility of that `building:AccessPoint` (positively or negatively)." ;
-    rdfs:domain building:AccessPoint ;
-    rdfs:range building:BuiltEntity .
+    rdfs:domain building:AccessPointState ;
+    rdfs:range building:BuiltEntityState .
 
 ########################  add ramp and step classes #####################
 
@@ -2384,3 +2394,36 @@ building:AccessPointObstruction a rdfs:Class ;
     rdfs:label "Access Point Obstruction" ;
     rdfs:comment "An `ies:Event` in which an `building:AccessPoint` is obstructed by a `building:Entity` such as a step, barrier, or similar structure, affecting access to or from a `building:Structure`" ;
     rdfs:subClassOf ies:Event .
+
+###########  Basement ####################
+
+building:Basement a rdfs:Class ;
+    rdfs:label "Basement"@en ;
+    rdfs:comment "A `building:Storey` that is wholly or partly below the ground level of a `building:Structure`, typically used for storage, parking, or mechanical equipment."@en ;
+    rdfs:subClassOf building:BasementState,
+        building:Storey .
+
+building:BasementState a rdfs:Class ;
+    rdfs:label "Basement State"@en ;
+    ies:powertype building:ClassOfBasementState ;
+    rdfs:comment "An `ies:State` that is the temporal State of a Basement."@en ;
+    rdfs:subClassOf building:StoreyState .
+
+#########  Prepare for built environment ######################
+
+building:ClassOfSite a rdfs:Class ;
+  rdfs:label "Class of Site" ;
+  rdfs:comment "An `ies:ClassOfLocation` that classifies `building:Site`" ;
+  rdfs:subClassOf ies:ClassOfLocation .
+
+building:Site a rdfs:Class ;
+  rdfs:label "Site" ;
+  ies:powertype building:ClassOfSite ;
+  rdfs:comment "An `ies:Location`that is the total extent of a defined property, parcel, or facility. A Site may contain Buildings and Spaces (ArchitecturalSpaces and SiteSpaces)." ;
+  rdfs:subClassOf ies:Location, building:SiteState .
+
+building:SiteState a rdfs:Class ;
+  rdfs:label "Site State" ;
+  rdfs:comment "A temporal state of a Site (e.g., as‑built extent, post‑expansion extent, remediation phase)." ;
+  rdfs:subClassOf ies:LocationState .
+
