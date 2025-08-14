@@ -2378,22 +2378,12 @@ building:ClassOfGate a rdfs:Class ;
     rdfs:comment "A class that represents a category of `building:Gate` based on shared characteristics." ;
     rdfs:subClassOf ies:ClassOfBuiltEntity .
 
-#####################  Obstructed Access Point ########################
-
-building:ObstructedAccessPoint a rdfs:Class ;
-    rdfs:label "Obstructed Access Point" ;
-    rdfs:comment "A `building:AccessPointState` in which the associated access point is partially or fully blocked, preventing or restricting normal passage." ;
-    rdfs:subClassOf building:AccessPointState .
-
-building:UnobstructedAccessPoint a rdfs:Class ;
-    rdfs:label "Unobstructed Access Point" ;
-    rdfs:comment "A `building:AccessPointState` in which the associated access point is clear of obstructions, allowing normal passage." ;
-    rdfs:subClassOf building:AccessPointState .
-
-building:AccessPointObstruction a rdfs:Class ;
+#####################  Obstructed Access Point An Event ########################
+building:ObstructionEvent a rdfs:Class ;
     rdfs:label "Access Point Obstruction" ;
-    rdfs:comment "An `ies:Event` in which an `building:AccessPoint` is obstructed by a `building:Entity` such as a step, barrier, or similar structure, affecting access to or from a `building:Structure`" ;
+    rdfs:comment "An `ies:Event` during which some entity's normal access/function is impeded by another, potentially affecting further entities." ;
     rdfs:subClassOf ies:Event .
+
 
 ###########  Basement ####################
 
@@ -2419,7 +2409,7 @@ building:ClassOfSite a rdfs:Class ;
 building:Site a rdfs:Class ;
   rdfs:label "Site" ;
   ies:powertype building:ClassOfSite ;
-  rdfs:comment "An `ies:Location`that is the total extent of a defined property, parcel, or facility. A Site may contain Buildings and Spaces (ArchitecturalSpaces and SiteSpaces)." ;
+  rdfs:comment "An `ies:Location`that is the total extent of a defined property, parcel, or facility." ;
   rdfs:subClassOf ies:Location, building:SiteState .
 
 building:SiteState a rdfs:Class ;
@@ -2427,3 +2417,22 @@ building:SiteState a rdfs:Class ;
   rdfs:comment "A temporal state of a Site (e.g., as‑built extent, post‑expansion extent, remediation phase)." ;
   rdfs:subClassOf ies:LocationState .
 
+###################  Minimal CRS ###########################
+building:CoordinateReferenceSystem a rdfs:Class ;
+    rdfs:subClassOf ies:Thing ;
+    rdfs:label "Coordinate Reference System" ;
+    rdfs:comment "A defined coordinate system with an associated reference frame for interpreting coordinates, e.g., EPSG:27700." .
+
+building:epsg_27700 a building:CoordinateReferenceSystem ;
+    rdfs:label "EPSG 27700" ;
+    rdfs:comment "The equivalent of epsg:27700; which is known as OSGB 1936 / British National Grid" .
+
+building:epsg_4326 a building:CoordinateReferenceSystem ;
+    rdfs:label "EPSG 4326" ;
+    rdfs:comment "The equivalent of epsg:4326; which is known as WGS 84" .
+
+building:hasCoordinateReferenceOf a owl:ObjectProperty ;
+    rdfs:label "has Coordinate Reference Of" ;
+    rdfs:comment "A relationship that indicates how the given `ies:GeoRepresentation` should be interpreted" ;
+    rdfs:domain ies:GeoRepresentation ;
+    rdfs:range building:CoordinateReferenceSystem .
