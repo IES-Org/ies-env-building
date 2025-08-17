@@ -2,15 +2,15 @@
 
 We need to accommodate selected data attributes from the Ordnance Survey National Geographic Database (OS NGD).  The changes have been made to respond to these requirements.  In same case we simply highlight how the existing work might be used to reflect the requirements.
 
-== A brief diversion into geo-spatial deficiencies
-
-OS NGD datasets are focussed on feature of the built environment.  Yet, they need to be placed on earth with reference to some coordinate system.  In IES and its 4d approach geo-spatial concepts are receiving a lot of attention, with a more comprehensive treatment expected in IES V6.  The present use cases do not really call for that degree of sophistication.
-
-In this section we describe how OS NGD understands the geographic space in which a feature (of the environment) exists.  It also indicates how we have approached this in prior iterations of this domain ontology.
-
 OS NGD is a rich, authoritative source of identifiers, classifications, and geometries for features across Great Britain. In this extension, we treat the OS NGD outputs in a realist 4D manner: a Site, Building, or Space in our model represents an enduring real-world entity, located in a spatio-temporal extent; while the “shape” of that entity—its geographic extent—is simply one of many properties associated with its URI. This means we can attach OS NGD geometries as representations of those things without conflating the representation with the thing itself.
 
-This approach allows us to integrate OS NGD data incrementally. We preserve the canonical OS identifiers (UUIDs in the NGD) and associate them with our own stable URIs, adding coordinate-based representations as supplementary properties. 
+OS NGD datasets are focussed on features. Features cover a broad range of entities, including buildings, roads, and natural features. In the OS dataset they are defined by their geometry (shape), attributes (properties), and relationships to other features. The OS datasets are divided into collections, each representing a specific type of feature or set of related features, like buildings, land features, and water features.  In this extension, we focus on the built environment, particularly buildings and their attributes.
+
+== A brief diversion into geo-spatial deficiencies
+
+OS NGD datasets are focussed on features of the built environment.  Yet, they need to be placed on earth with reference to some coordinate system.  In IES and its 4d approach geo-spatial concepts are receiving a lot of attention, with a more comprehensive treatment expected in IES V6.  The present use cases do not really call for that degree of sophistication.
+
+We preserve the canonical OS identifiers (UUIDs in the NGD) and associate them with stable instance URIs, adding coordinate-based representations as supplementary properties. 
 
 In the short term, we continue to use our existing ies:ISO19125-WKT pattern for Well-Known Text geometries; when the broader GeoSPARQL-based framework in IES V6 becomes available, these representations can be transitioned with minimal disruption to the core ontology.
 
@@ -22,7 +22,7 @@ We add an `rdfs:subClassOf` `ies:GeoIdentity` defined as "An `ies:GeoIdentity` t
 
 == Sample datasets
 
-We have a number of datasets covering around 50,000 buildings in Exeter.  To be consistent we simple choose the first two from the address list and convert the data as we go.  If we find nuances we may choose to extend the converted sample later in this document.
+We have a number of datasets covering around 50,000 buildings in Exeter. They are all taken from the buildings collection: buildings, building access locations, building lines, and building parts.  Throughout we try to focus on just two buildings in order to have a consistent set of examples.
 
 We have chosen OS ID 53236cb8-9402-40ef-942d-f752df3dea11, which corresponds to two UPRNs 100040214089, 100040214088 which is Fairwinds; Franklyn Drive; Exeter; EX2 9HR and OS ID 9ca476de-7c93-4335-b58b-83d9752e8058, with 15 UPRNs at the Royal Devon and Exeter Hospital.
 
@@ -302,7 +302,7 @@ Notice that we use a `building:BuildingState` here; not because we think Fairwin
 
 === Build status
 
-This attribute is used for specifying whether a building is in use, vacant, historic, or prebuild. 
+This classifier is used for specifying whether a building is in use, vacant, historic, or prebuild. 
 
 === Building age period and year
 
