@@ -45,3 +45,7 @@ ex:Fairwinds_Footprint_State a building:BuildingState ;
 ex:FairwindsPhysicalStateAtOSMeasurement a building:BuiltState ;
     ies:isStateOf ex:Fairwinds ;
     rdfs:label "The physical state of Fairwinds at OS measurement" .
+
+ex:Fairwinds_ResidentialUse a building:ResidentialUse, building:BuildingState ;
+    rdfs:label "A state when Fairwinds is a residential use building" ;
+    ies:isStateOf ex:Fairwinds .

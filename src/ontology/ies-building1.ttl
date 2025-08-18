@@ -2542,9 +2542,14 @@ building:PublicAdministrationUse a rdfs:Class , building:ClassOfStatesClassified
   rdfs:comment "Government services and administration provided or managed by central or local government." ;
   rdfs:subClassOf building:StatesClassifiedByUse .
 
-building:HealthUse a rdfs:Class , building:ClassOfStatesClassifiedByUse ;
-  rdfs:label   "Health Use" ;
+building:MedicalOrHealthUse a rdfs:Class , building:ClassOfStatesClassifiedByUse ;
+  rdfs:label   "Medical Or Health Use" ;
   rdfs:comment "Medical or health-care activities, including primary/secondary care and related health services." ;
+  rdfs:subClassOf building:StatesClassifiedByUse .
+
+building:MixedUse a rdfs:Class , building:ClassOfStatesClassifiedByUse ;
+  rdfs:label   "Mixed Use" ;
+  rdfs:comment "More than two defined uses." ;
   rdfs:subClassOf building:StatesClassifiedByUse .
 
 building:EducationUse a rdfs:Class , building:ClassOfStatesClassifiedByUse ;

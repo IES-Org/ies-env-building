@@ -35,30 +35,6 @@ We have a number of datasets covering around 50,000 buildings in Exeter. They ar
 
 We have chosen OS ID 53236cb8-9402-40ef-942d-f752df3dea11, which corresponds to two UPRNs 100040214089, 100040214088 which is Fairwinds; Franklyn Drive; Exeter; EX2 9HR and OS ID 9ca476de-7c93-4335-b58b-83d9752e8058, with 15 UPRNs at the Royal Devon and Exeter Hospital.
 
-The sample for Royal Devon and Exeter Hospital has 78 access points of which only one is above ground level with a step.  We have chosen that one for inclusion; osid d381fe93-c3cb-4a37-89b8-7a9cd6848971.
-
-Here is the turtle snippet for a constrained access point :
-
-```turtle
-ex:Access_d381fe93 a building:ConstrainedAccessPoint, building:AccessAboveSurfaceLevel ;
-    rdfs:label "An above surface access point" ;
-    ies:isPartOf ex:RDEHospital_Main ;
-    building:accessibilityImpactedBy [a building:Step] ;
-    ies:isIdentifiedBy ex:osid_d381fe93-c3cb-4a37-89b8-7a9cd6848971 .
-```
-
-Here is a snippet for an unconstrained access point:
-
-```turtle
-ex:Access_3cea02f6 a building:AccessAtSurfaceLevel, building:PublicAccess, building:AccessPedestrianOnly ;
-    rdfs:label "An unconstrained, pedestrian, public access point at RDE Hospital" ;
-    ies:isPartOf ex:RDEHospital_Main .
-```
-
-Notice how we simply add any additional access point classifiers, like 'pedestrian only' amd 'piblic access'
-
-At Fairwinds
-
 == Buildings
 
 === Physical State of the Building
@@ -170,6 +146,38 @@ The complete classification hierarchy is shown in summary below:
 ** `{prefix}UnknownUseCategory`
 ** `{prefix}UnknownSpecificUse`
 
+We retrofit this new pattern into our previous example as follows:
+
+```turtle
+ex:ST_255cc2f0 a building:ResidentialDwelling ;
+  ...
+```
+
+becomes
+
+```turtle
+ex:ST_255cc2f0 a building:ResidentialUse, building:StructureUnitState ;
+    rdfs:label "At the time of  assessment, 53 Woodbine is residential dwelling." ;
+    ies:isPartOf ex:PROTO_ST_5a5 ;
+    ies:isStateOf ex:PROTO_da6be1e8 .
+```
+
+For our two new sample buildings we have:
+
+```turtle
+ex:Fairwinds_ResidentialUse a building:ResidentialUse, building:BuildingState ;
+    rdfs:label "A state when Fairwinds is a residential use building" ;
+    ies:isStateOf ex:Fairwinds .
+```
+
+and 
+
+```turtle
+ex:RDEHospital_MixedUse a building:MixedUse, building:BuildingState ;
+    rdfs:label "A state when RDE Hospital is a health use building" ;
+    ies:isStateOf ex:RDEHospital_Main .
+```
+
 == Building Access Points
 
 The OS NGD model includes various attributes for modelling information about the access of a site including the level, the purpose (e.g. private or public), and the type (e.g. pedestrian or vehicular) of the access.  The sample data which is extracted from the OS API suggests a link to a building:  as "in this building has this access point (at this location)".  It further shows the same building with multiple access points.  Consequently we suggest adding access point as a class of its own which can be set as part of the building, with various states and parts as usual.
@@ -186,7 +194,6 @@ The OS defines this as "A feature which has a point geometry".  IES has numerous
 === Access Level
 
 This is an OS classifier of AccessPoint.  We establish `building:LevelRelativeToSurface` as an `ies:Characteristic`.  
-
 
 === Access Mode
 
@@ -207,6 +214,30 @@ We therefore introduce a classification of the access point by accessibility wit
 - Unconstrained - an access point with no notable features expected to significantly constrain or facilitate mobility for most users.
 - Facilitated - an access point whose features facilitate mobility for many users (e.g., ramp with appropriate slope, automatic door).
 - Constrained - an access point whose features are likely to constrain mobility for some users (e.g., step, narrow doorway, steep gradient).
+
+The sample for Royal Devon and Exeter Hospital has 78 access points of which only one is above ground level with a step.  We have chosen that one for inclusion; osid d381fe93-c3cb-4a37-89b8-7a9cd6848971.
+
+Here is the turtle snippet for a constrained access point :
+
+```turtle
+ex:Access_d381fe93 a building:ConstrainedAccessPoint, building:AccessAboveSurfaceLevel ;
+    rdfs:label "An above surface access point" ;
+    ies:isPartOf ex:RDEHospital_Main ;
+    building:accessibilityImpactedBy [a building:Step] ;
+    ies:isIdentifiedBy ex:osid_d381fe93-c3cb-4a37-89b8-7a9cd6848971 .
+```
+
+Here is a snippet for an unconstrained access point:
+
+```turtle
+ex:Access_3cea02f6 a building:AccessAtSurfaceLevel, building:PublicAccess, building:AccessPedestrianOnly ;
+    rdfs:label "An unconstrained, pedestrian, public access point at RDE Hospital" ;
+    ies:isPartOf ex:RDEHospital_Main .
+```
+
+Notice how we simply add any additional access point classifiers, like 'pedestrian only' amd 'piblic access'
+
+At Fairwinds
 
 ==== Obstruction as an Event
 
