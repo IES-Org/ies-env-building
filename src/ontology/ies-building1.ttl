@@ -2394,8 +2394,15 @@ building:Site a rdfs:Class ;
 
 building:SiteState a rdfs:Class ;
   rdfs:label "Site State" ;
+  ies:powertype building:ClassOfSiteState ;
   rdfs:comment "A temporal state of a Site (e.g., as‑built extent, post‑expansion extent, remediation phase)." ;
   rdfs:subClassOf ies:LocationState .
+
+building:ClassOfSiteState a rdfs:Class ;
+  rdfs:label "Class of Site State" ;
+  rdfs:comment "An `ies:ClassOfLocationState` that classifies `building:SiteState`" ;
+  rdfs:subClassOf ies:ClassOfLocationState .
+
 
 ###################  Minimal CRS ###########################
 building:CoordinateReferenceSystem a rdfs:Class ;
@@ -2522,7 +2529,71 @@ building:CommercialOtherUse a rdfs:Class , building:ClassOfCommercialUse ;
   rdfs:comment "Commercial activity not covered by retail, industrial/manufacturing, distribution/storage, or animal services." ;
   rdfs:subClassOf building:CommercialUse .
 
-##############  REesidential Use Classifiers ##############
+##############  Community Use Classifiers ##############
+
+building:CommunityUse a rdfs:Class ;
+    rdfs:label "Community Use" ;
+    rdfs:comment "A `building:ClassifiableByUse` that represents states primarily used for Community activities, such as retail, offices, or services." ;
+    rdfs:subClassOf building:StatesClassifiedByUse .
+
+building:ClassOfCommunityUse a rdfs:Class ;
+    rdfs:label "Community Use" ;
+    rdfs:comment "A `building:ClassifiableByUse` that are classes of states primarily used for Community activities, such as retail, offices, or services." ;
+    rdfs:subClassOf building:ClassOfStatesClassifiedByUse .
+
+building:CommunityEmergencyServicesUse a rdfs:Class , building:ClassOfCommunityUse ;
+  rdfs:label   "Community: Emergency Services" ;
+  rdfs:comment "Emergency services such as police, fire, ambulance, and rescue operations." ;
+  rdfs:subClassOf building:CommunityUse .
+
+building:CommunityFuneralServicesUse a rdfs:Class , building:ClassOfCommunityUse ;
+  rdfs:label   "Community: Funeral Services" ;
+  rdfs:comment "Funeral services, including mortuaries, crematoria, and burial grounds." ;
+  rdfs:subClassOf building:CommunityUse .
+
+building:CommunityReligiousUse a rdfs:Class , building:ClassOfCommunityUse ;
+  rdfs:label   "Community: Religious Use" ;
+  rdfs:comment "Places of worship, religious gatherings, and associated community services." ;
+  rdfs:subClassOf building:CommunityUse .
+
+building:CommunityOtherUse a rdfs:Class , building:ClassOfCommunityUse ;
+  rdfs:label   "Community: Other" ;
+  rdfs:comment "Community activities not covered by emergency services, funeral services, or religious use." ;
+  rdfs:subClassOf building:CommunityUse .
+
+############## Transport Use Classifiers ##############
+
+building:TransportUse a rdfs:Class ;
+    rdfs:label "Transport Use" ;
+    rdfs:comment "A `building:ClassifiableByUse` that represents states primarily used for transport activities, such as airports, bus stations, or railways." ;
+    rdfs:subClassOf building:StatesClassifiedByUse .
+
+building:ClassOfTransportUse a rdfs:Class ;
+    rdfs:label "Class Of Transport Use" ;
+    rdfs:comment "A `building:ClassifiableByUse` that are classes of states primarily used for transport activities, such as airports, bus stations, or railways." ;
+    rdfs:subClassOf building:ClassOfStatesClassifiedByUse .
+
+building:AirTransportUse a rdfs:Class , building:ClassOfTransportUse ;
+  rdfs:label   "Air Transport Use" ;
+  rdfs:comment "Airports, heliports, and other facilities primarily used for air transport, excluding those that are for Defence purposes.." ;
+  rdfs:subClassOf building:TransportUse .
+
+building:RailTransportUse a rdfs:Class , building:ClassOfTransportUse ;
+  rdfs:label   "Rail Transport Use" ;
+  rdfs:comment "Railway stations, depots, and other facilities primarily used for rail transport." ;
+  rdfs:subClassOf building:TransportUse .
+
+building:RoadTrackOrPathTransportUse a rdfs:Class , building:ClassOfTransportUse ;
+  rdfs:label   "Road, Track or Path Transport Use" ;
+  rdfs:comment "Roads, tracks, paths, and other facilities support the movement of people and freight using roads, tracks and paths. Includes movement via motorised (for example, cars, buses) and non-motorised vehicles (for example, bicycles), on horseback and on foot." ;
+  rdfs:subClassOf building:TransportUse .
+
+building:WaterTransportUse a rdfs:Class , building:ClassOfTransportUse ;
+  rdfs:label   "Water Transport Use" ;
+  rdfs:comment "Ports, harbours, and other facilities primarily used for water transport, including marinas and docks." ;
+  rdfs:subClassOf building:TransportUse .
+
+##############  Reesidential Use Classifiers ##############
 
 building:ResidentialUse a rdfs:Class, building:ClassOfStatesClassifiedByUse ;
     rdfs:label "Residential Use" ;
@@ -2537,8 +2608,8 @@ building:ClassOfResidentialUse a rdfs:Class ;
 
 ########## Singleton Classifiers ##########
 
-building:PublicAdministrationUse a rdfs:Class , building:ClassOfStatesClassifiedByUse ;
-  rdfs:label   "Public Administration Use" ;
+building:GovernmentOrPublicAdministrationUse a rdfs:Class , building:ClassOfStatesClassifiedByUse ;
+  rdfs:label   "Governmanet Or Public Administration Use" ;
   rdfs:comment "Government services and administration provided or managed by central or local government." ;
   rdfs:subClassOf building:StatesClassifiedByUse .
 
@@ -2580,4 +2651,34 @@ building:AgricultureAndAquacultureUse a rdfs:Class , building:ClassOfStatesClass
 building:ConstructionTransitionalUse a rdfs:Class , building:ClassOfStatesClassifiedByUse ;
   rdfs:label   "Construction (Transitional) Use" ;
   rdfs:comment "On-going construction where the final end-use is not yet established (transitional site/structure state)." ;
+  rdfs:subClassOf building:StatesClassifiedByUse .
+
+building:AttractionOrActivity a rdfs:Class , building:ClassOfStatesClassifiedByUse ;
+  rdfs:label   "Attraction Or Activity" ;
+  rdfs:comment "Non-sporting leisure activities and related services for the public." ;
+  rdfs:subClassOf building:StatesClassifiedByUse .
+
+building:ConstructionUse a rdfs:Class , building:ClassOfStatesClassifiedByUse ;
+  rdfs:label   "Construction Use" ;
+  rdfs:comment "A `building:ClassifiableByUse` that represents states primarily used for construction activities." ;
+  rdfs:subClassOf building:StatesClassifiedByUse .
+
+building:HistoricOrHeritageUse a rdfs:Class , building:ClassOfStatesClassifiedByUse ;
+  rdfs:label   "Historic Or Heritage Use" ;
+  rdfs:comment "A `building:ClassifiableByUse` that represents states primarily used for historic or heritage activities." ;
+  rdfs:subClassOf building:StatesClassifiedByUse .
+
+building:SportsAndRecreationUse a rdfs:Class , building:ClassOfStatesClassifiedByUse ;
+  rdfs:label   "Sports And Recreation Use" ;
+  rdfs:comment "A `building:ClassifiableByUse` that represents states primarily used for sports and recreation activities." ;
+  rdfs:subClassOf building:StatesClassifiedByUse .
+
+building:UnknownNaturalUse a rdfs:Class , building:ClassOfStatesClassifiedByUse ;
+  rdfs:label   "Unknown Natural Use" ;
+  rdfs:comment "A `building:ClassifiableByUse` that represents states of natural entities whose purpose is unknown." ;
+  rdfs:subClassOf building:StatesClassifiedByUse .
+
+building:UnknownArtificialUse a rdfs:Class , building:ClassOfStatesClassifiedByUse ;
+  rdfs:label   "Unknown Artificial Use" ;
+  rdfs:comment "A `building:ClassifiableByUse` that represents states of artificial entitsies whose purpose is unknown." ;
   rdfs:subClassOf building:StatesClassifiedByUse .

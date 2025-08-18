@@ -87,6 +87,9 @@ The complete classification hierarchy is shown in summary below:
 ==== Building Use – Hierarchy (States Classified by Use)
 :prefix: building:
 
+===== Residential
+* `{prefix}ResidentialUse`
+
 ===== Commercial
 
 * `{prefix}CommercialUse`
@@ -176,6 +179,55 @@ and
 ex:RDEHospital_MixedUse a building:MixedUse, building:BuildingState ;
     rdfs:label "A state when RDE Hospital is a health use building" ;
     ies:isStateOf ex:RDEHospital_Main .
+```
+
+=== Building as Part of a Site
+
+Our sample data does not include site specific data, but some indication is provided in the following manner.  There is a building site mapping file and additionally there is a site classification for the primary site the the building is part of.  We analyze that here.
+
+The building file references a code list for OS Land Use Tier A value found link:https://docs.os.uk/osngd/code-lists/code-lists-overview/oslandusetieravalue[here].  It is similar to the building use code list, but is more focused on the land use of the site.  It is a flat list of values, with no hierarchy.
+
+We compared the list provided with the StateClassifiedByUse earlier and found the following differences:
+
+. Government Services.  The earlier list has `building:PublicAdministrationUse` which is a sub-class of `building:CommunityServicesUse`, we change that to `building:GovernmentOrPublicAdministrationUse`.
+
+. There were two additional "unknown" values: Unknown Artificial and Unknown Natural.  We reviewed the existing "unknown" classifiers and replaced them with `building:UnknownArtificialUse` and `building:UnknownNaturalUse`.
+
+With these adjustments we have a unified UseStateClassifier that can be used for Sites, Structures, and StructureUnits.
+
+Finally we created `building:Site`, `building:SiteState`, and the ClassOfxxx classes.
+
+Returning to the sample data, at Fairwinds we have:
+
+```turtle
+ex:Fairwinds_PrimarySite a building:Site ;
+    rdfs:label "The primary site of Fairwinds" ;
+    ies:isIdentifiedBy ex:osid_53bbc04f-db04-45a9-8225-5efc2e4fb812 .
+
+ex:Fairwinds ies:isPartOf ex:FairwindsPrimarySite .
+    
+ex:FairwindsPrimarySiteState a building:SiteState, building:MedicalOrHealthUse ;
+    rdfs:label "The state of Fairwinds as a primary site" ;
+    ies:isStateOf ex:Fairwinds_PrimarySite .
+```
+
+Notice that the site use state differs from the building use state, which is residential. 
+
+We see the pattern repeated with RDE Hospital, whose primary site is mixed use, but the building is health use:
+
+```turtle
+
+ex:osid_6a22b43f-75b5-48ca-a24e-2a643956b2f7 a building:OSID ;
+    ies:hasRepresentationValue "6a22b43f-75b5-48ca-a24e-2a643956b2f7" .
+
+ex:RDEHospital_PrimarySite a building:Site ;
+    rdfs:label "The primary site of RDE Hospital" ;
+    ies:isIdentifiedBy ex:osid_6a22b43f-75b-48ca-a24e-2a643956b2f7 .
+
+ex:RDEHospital ies:inLocation ex:RDEHospital_PrimarySite .
+
+ex:RDEHospital_PrimarySite_State a building:SiteState, building:MixedUse ;
+    ies:isStateOf ex:RDEHospital_PrimarySite .
 ```
 
 == Building Access Points

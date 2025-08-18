@@ -49,3 +49,16 @@ ex:FairwindsPhysicalStateAtOSMeasurement a building:BuiltState ;
 ex:Fairwinds_ResidentialUse a building:ResidentialUse, building:BuildingState ;
     rdfs:label "A state when Fairwinds is a residential use building" ;
     ies:isStateOf ex:Fairwinds .
+
+ex:osid_53bbc04f-db04-45a9-8225-5efc2e4fb812 a building:OSID ;
+    ies:hasRepresentationValue "53bbc04f-db04-45a9-8225-5efc2e4fb812" .
+
+ex:Fairwinds_PrimarySite a building:Site ;
+    rdfs:label "The primary site of Fairwinds" ;
+    ies:isIdentifiedBy ex:osid_53bbc04f-db04-45a9-8225-5efc2e4fb812 .
+
+ex:Fairwinds ies:inLocation ex:FairwindsPrimarySite .
+    
+ex:FairwindsPrimarySiteState a building:SiteState, building:MedicalOrHealthUse ;
+    rdfs:label "The state of Fairwinds as a primary site" ;
+    ies:isStateOf ex:Fairwinds_PrimarySite .
