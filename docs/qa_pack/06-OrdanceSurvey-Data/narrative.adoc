@@ -1,3 +1,12 @@
+:imagesdir: ../../../assets/images/
+:diagram_specs: docs/diagrams/diagram_specifications/
+:generate_into: generated/png/
+:svg_location: generated/svg/
+:puml_location: generated/puml/
+:built_directory: dist/adoc/chapter4/
+:built_filename: Chapter_5
+:source-highlighter: rouge
+
 = Ordnance Survey National Geographic Database
 
 We need to accommodate selected data attributes from the Ordnance Survey National Geographic Database (OS NGD).  The changes have been made to respond to these requirements.  In same case we simply highlight how the existing work might be used to reflect the requirements.
@@ -50,15 +59,125 @@ Notice how we simply add any additional access point classifiers, like 'pedestri
 
 At Fairwinds
 
-== Access and related matters
+== Buildings
+
+=== Physical State of the Building
+
+The OS NGD classifies the physical state of a feature using a controlled vocabulary, where each value represents a specific condition or status (such as "existing", "proposed", "demolished", etc.) as defined by the OS NGD PhysicalStateValue code list. This enables consistent representation of the current or intended state of buildings and other features across datasets.
+
+We implement this as a powertype of `ies:PhysicalState` as illustrated in the diagram below:
+
+
+diagram_spec::{diagram_specs}/physicalstate.ttl
+
+image::generated/png/BuildingClassifiersForPhysicalState.png[Building Classifiers For Physical State]
+
+This is very simply deployed in our sample data as:
+
+```turtle
+ex:FairwindsPhysicalStateAtOSMeasurement a building:BuiltState ;
+    ies:isStateOf ex:Fairwinds ;
+    rdfs:label "The physical state of Fairwinds at OS measurement" .
+```
+
+and 
+
+```turtle
+ex:RDEHospitalPhysicalStateAtOSMeasurement a building:BuiltState ;
+    ies:isStateOf ex:RDEHospital_Main ;
+    rdfs:label "The physical state of RDE Hospital at OS measurement" .
+```
+
+=== Building Use
+
+We currently have a `building:MainPurposeOfUse`, which applies at the level of `building:StructureUnit` and contains only the distinction between residential and commercial. This was in order to accommodate specific assessments for domestic energy performance which is measured on single units at a time. We replace it with a combined code list as set out in diagram below:
+
+diagram_spec::{diagram_specs}/mainuse.ttl
+
+image::generated/png/Main Use Classifiers.png[Main Use Classifiers]
+
+Notice that we are classifying at `ies:State` level in order to accommodate the possibility of any of `building:Site`, `building:Structure`, and `building:StructureUnit` having a use listed by this classifier.
+
+This operates as follows:
+
+If we have a building `ex:MyBuilding a building:Building .`; with a state `ex:MyBuildingState a building:BuildingState ; ies:isStateOf ex:MyBuilding .` we can deduce that is can be classified by `building:ClassifiedByUse`.  If we *in addition* have `ex:MyBuildingState a building:BuildingState, building:CommercialUse .` we are additionally asserting that it is a commercial building.
+
+If we had only said `ex:MyBuildingState a building:CommercialUse .` we would not be able to deduce that it is a state of a building, only that is a state of *something* that has a commercial use.
+
+We then complete the full OS NGD code list.
+
+The complete classification hierarchy is shown in summary below:
+
+==== Building Use – Hierarchy (States Classified by Use)
+:prefix: building:
+
+===== Commercial
+
+* `{prefix}CommercialUse`
+** `{prefix}CommercialRetailUse`
+** `{prefix}CommercialIndustrialOrManufacturingUse`
+** `{prefix}CommercialDistributionOrStorageUse`
+** `{prefix}CommercialAnimalServicesUse`
+** `{prefix}CommercialOtherUse`
+
+===== Community Services
+* `{prefix}CommunityServicesUse`
+** `{prefix}CommunityEmergencyServicesUse`
+** `{prefix}CommunityReligiousWorshipUse`
+** `{prefix}CommunityFuneraryUse`
+** `{prefix}CommunityOtherUse`
+
+===== Public Administration
+* `{prefix}PublicAdministrationUse`
+
+===== Health
+* `{prefix}HealthUse`
+
+===== Education
+* `{prefix}EducationUse`
+
+===== Hospitality & Temporary Stay
+* `{prefix}HospitalityAndTemporaryStayUse`
+
+===== Leisure & Culture
+* `{prefix}LeisureAndCultureUse`
+** `{prefix}LeisureAttractionOrActivityUse`
+** `{prefix}SportsAttractionOrFacilityUse`
+** `{prefix}HistoricUse`
+
+===== Transport & Mobility
+* `{prefix}TransportAndMobilityUse`
+** `{prefix}TransportAirUse`
+** `{prefix}TransportRailUse`
+** `{prefix}TransportRoadTrackOrPathUse`
+** `{prefix}TransportWaterUse`
+
+===== Utilities & Environmental Protection
+* `{prefix}UtilitiesAndEnvironmentalProtectionUse`
+
+===== Defence
+* `{prefix}DefenceUse`
+
+===== Agriculture & Aquaculture
+* `{prefix}AgricultureAndAquacultureUse`
+
+===== Construction (Transitional)
+* `{prefix}ConstructionTransitionalUse`
+
+===== Mixed or Unknown
+* `{prefix}MixedOrUnknownUse`
+** `{prefix}MixedUse`
+** `{prefix}UnknownUseCategory`
+** `{prefix}UnknownSpecificUse`
+
+== Building Access Points
 
 The OS NGD model includes various attributes for modelling information about the access of a site including the level, the purpose (e.g. private or public), and the type (e.g. pedestrian or vehicular) of the access.  The sample data which is extracted from the OS API suggests a link to a building:  as "in this building has this access point (at this location)".  It further shows the same building with multiple access points.  Consequently we suggest adding access point as a class of its own which can be set as part of the building, with various states and parts as usual.
 
+As we focus on the built environment we assume access points are constructed in either a stand alone capacity (as in a gate) or as part of a building (as in a doorway).  We therefore establish a new subClassOf `building:BuiltEntity` for access points and adjusted the definition of `building:BuiltEntity` accordingly.
+
 OS NGD make provision for the following details about access:
 
-=== Access Point
-
-As we focus on the built environment we assume access points are constructed in either a stand alone capacity (as ina gate) or as part of a building (as in a doorway).  We therefore establish a new subClassOf `building:BuiltEntity` for access points and adjusted the definition of `building:BuiltEntity` accordingly.
 
 === Access Point Location
 
@@ -66,7 +185,8 @@ The OS defines this as "A feature which has a point geometry".  IES has numerous
 
 === Access Level
 
-This is an OS classifier of AccessPoint.  We implement it as a subClassOf `ies:ClassOfAccessPoint`, `building:AccessPointByLevel`.
+This is an OS classifier of AccessPoint.  We establish `building:LevelRelativeToSurface` as an `ies:Characteristic`.  
+
 
 === Access Mode
 

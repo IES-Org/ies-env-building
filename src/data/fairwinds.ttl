@@ -16,14 +16,17 @@ ex:osid_53236cb8-9402-40ef-942d-f752df3dea11 a building:OSID ;
 ex:Fairwinds a building:Building ;
     rdfs:label "The multi-home building known as Fairwinds in Franklyn Drive; Exeter" ;
     # ies:inLocation ex:Loc_Fairwinds ;
-    ies:isIdentifiedBy ex:osid_53236cb8-9402-40ef-942d-f752df3dea11 .
+    ies:isIdentifiedBy ex:osid_53236cb8-9402-40ef-942d-f752df3dea11 ;
+    ies:inLocation ex:Loc_Fairwinds .
+
 ex:osid_2901170d a building:OSID ;
     ies:hasRepresentationValue "2901170d-2243-411d-b1b5-1fb44d777ba7" .
 
-ex:Access_1_Fairwinds a building:AccessPedestrianOnly, building:PublicAccess, building:AccessAtSurfaceLevel ;
+ex:Access_1_Fairwinds a building:AccessPedestrianOnly, building:PublicAccess, building:AtSurfaceLevel ;
     rdfs:label "Access Point 1 at Fairwinds" ;
     building:accessibilityImpactedBy [a building:Ramp] ;
-    ies:isIdentifiedBy ex:osid_2901170d .
+    ies:isIdentifiedBy ex:osid_2901170d ;
+    ies:isStateOf ex:Fairwinds .
 
 ex:Loc_Fairwinds a ies:Location ;
     rdfs:label "The location which is the area of earth covered by Fairwinds" ;
@@ -33,7 +36,12 @@ ex:Loc_Fairwinds a ies:Location ;
         building:hasCoordinateReferenceOf building:epsg_27700 ;
     ] .
 
-ex:Fairwinds_Boundary_State a building:BuildingState ;
+ex:Fairwinds_Footprint_State a building:BuildingState ;
     ies:isStateOf ex:Fairwinds ;
     ies:inLocation ex:Loc_Fairwinds .
 
+######################## Direct OS NGD data ########################
+
+ex:FairwindsPhysicalStateAtOSMeasurement a building:BuiltState ;
+    ies:isStateOf ex:Fairwinds ;
+    rdfs:label "The physical state of Fairwinds at OS measurement" .

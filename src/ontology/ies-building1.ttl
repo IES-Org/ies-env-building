@@ -2137,26 +2137,6 @@ building:ClassOfAccessPointState a rdfs:Class ;
     rdfs:comment "An `ies:ClassOfLocationState` that acts as a classifier for types of AccessPointState, e.g., open, closed, restricted, or temporarily diverted access points." ;
     rdfs:subClassOf building:ClassOfBuiltEntityState .
 
-building:AccessPointByLevel a rdfs:Class ;
-    rdfs:label "Access Point by Level" ;
-    rdfs:comment "A classifier for types of AccessPoint distinguished by the level at which access occurs, such as ground floor entry, elevated walkway, or underground passage." ;
-    rdfs:subClassOf building:ClassOfAccessPoint .
-
-building:AccessAboveSurfaceLevel a building:AccessPointByLevel ;
-    rdfs:label "Access Above Surface Level" ;
-    rdfs:comment "An instance of `building:AccessPointByLevel` that is situated above the natural surface level, such as an elevated walkway, footbridge, or raised platform access point." ;
-    rdfs:subClassOf building:AccessPoint .
-
-building:AccessBelowSurfaceLevel a building:AccessPointByLevel ;
-    rdfs:label "Access Below Surface Level" ;
-    rdfs:comment "An instance of `building:AccessPointByLevel` that is situated below the natural surface level, such as a basement entrance, underground tunnel, or subway station access point." ;
-    rdfs:subClassOf building:AccessPoint .
-
-building:AccessAtSurfaceLevel a building:AccessPointByLevel ;
-    rdfs:label "Access at Surface Level" ;
-    rdfs:comment "An instance of `building:AccessPointByLevel` that is situated at the natural surface level, such as a standard building entrance or ground-level doorway." ;
-    rdfs:subClassOf building:AccessPoint .
-
 # Classifier for access mode (parallel to AccessPointByLevel)
 building:AccessPointByAccessMode a rdfs:Class ;
     rdfs:label "Access Point by Access Mode" ;
@@ -2436,3 +2416,163 @@ building:hasCoordinateReferenceOf a owl:ObjectProperty ;
     rdfs:comment "A relationship that indicates how the given `ies:GeoRepresentation` should be interpreted" ;
     rdfs:domain ies:GeoRepresentation ;
     rdfs:range building:CoordinateReferenceSystem .
+
+############## Built Environment Classifiers ######################
+
+##############   Relationship to Surface Level ##############
+
+building:LevelRelativeToSurface a rdfs:Class ;
+    rdfs:label "Level Relative to Surface" ;
+    rdfs:comment "An `ies:Characteristic` that indicates the level the element relative to the natural surface level, such as above, below, or at surface level." ;
+    rdfs:subClassOf ies:Characteristics, ies:ClassOfLocation .
+
+building:AboveSurfaceLevel a building:LevelRelativeToSurface ;
+    rdfs:label "Access Above Surface Level" ;
+    rdfs:comment "An instance of `building:LevelRelativeToSurface` that is situated above the natural surface level, such as an elevated walkway, footbridge, or raised platform access point." ;
+    rdfs:subClassOf ies:Location .
+
+building:BelowSurfaceLevel a building:LevelRelativeToSurface ;
+    rdfs:label "Access Below Surface Level" ;
+    rdfs:comment "An instance of `building:LevelRelativeToSurface` that is situated below the natural surface level, such as a basement entrance, underground tunnel, or subway station access point." ;
+    rdfs:subClassOf ies:Location .
+
+building:AtSurfaceLevel a building:LevelRelativeToSurface ;
+    rdfs:label "Access at Surface Level" ;
+    rdfs:comment "An instance of `building:LevelRelativeToSurface` that is situated at the natural surface level, such as a standard building entrance or ground-level doorway." ;
+    rdfs:subClassOf ies:Location .
+
+########################## Physical State of Structures ##########################
+
+### Powertype (metaclass) for physical state
+building:PhysicalState a owl:Class ;
+  rdfs:subClassOf building:ClassOfBuildingState ;
+  rdfs:label "Physical State" ;
+  rdfs:comment "Powertype for classifying building states according to OS NGD Physical State values (Built, Derelict, Under Construction)." .
+
+### Facet values (punned classes and instances of the powertype)
+building:BuiltState a building:PhysicalState ;
+  rdfs:subClassOf building:BuildingState ; 
+  rdfs:label "Built" ;
+  rdfs:comment "The building is fully constructed and usable (OS NGD Physical State: Built)." .
+
+building:DerelictState a building:PhysicalState ;
+  rdfs:subClassOf building:BuildingState ; 
+  rdfs:label "Derelict" ;
+  rdfs:comment "The building is in a derelict condition, in decay but retains roof or walls (OS NGD Physical State: Derelict)." .
+
+building:UnderConstructionState a building:PhysicalState ;
+  rdfs:subClassOf building:BuildingState ; 
+  rdfs:label "Under Construction" ;
+  rdfs:comment "The building is currently being constructed (OS NGD Physical State: Under Construction)." .
+
+############### Use Classifiers ######################
+
+### A combined class for use types
+
+### “ClassifiedByUse” umbrella
+
+building:StatesClassifiedByUse a rdfs:Class ;
+  rdfs:label "Classifiable by Use" ;
+  rdfs:comment "A class that represents a category of `building:ClassifiableByUse` based on shared characteristics." ;
+  rdfs:subClassOf ies:State .
+building:ClassOfStatesClassifiedByUse a rdfs:Class ;
+  rdfs:label "Class Of Classifiable by Use" ;
+  rdfs:comment "A `ies:ClassOfState` whose states can be classified by use." ;
+  rdfs:subClassOf ies:ClassOfState .
+
+# Make the three states classifiable by use
+building:SiteState rdfs:subClassOf building:StatesClassifiedByUse .
+building:StructureState rdfs:subClassOf building:StatesClassifiedByUse .
+building:StructureUnitState rdfs:subClassOf building:StatesClassifiedByUse .
+
+############# Commercial Use Classifiers ##############
+
+building:CommercialUse a rdfs:Class ;
+    rdfs:label "Commercial Use" ;
+    rdfs:comment "A `building:ClassifiableByUse` that represents states primarily used for commercial activities, such as retail, offices, or services." ;
+    rdfs:subClassOf building:StatesClassifiedByUse .
+
+building:ClassOfCommercialUse a rdfs:Class ;
+    rdfs:label "Commercial Use" ;
+    rdfs:comment "A `building:ClassifiableByUse` that are classes of states primarily used for commercial activities, such as retail, offices, or services." ;
+    rdfs:subClassOf building:ClassOfStatesClassifiedByUse .
+
+building:CommercialRetailUse a rdfs:Class , building:ClassOfCommercialUse ;
+  rdfs:label   "Commercial: Retail" ;
+  rdfs:comment "Retail sale or serving of finished goods to the public." ;
+  rdfs:subClassOf building:CommercialUse .
+
+building:CommercialIndustrialOrManufacturingUse a rdfs:Class , building:ClassOfCommercialUse ;
+  rdfs:label   "Commercial: Industrial or Manufacturing" ;
+  rdfs:comment "Manufacture, processing, or extraction-based commercial activity." ;
+  rdfs:subClassOf building:CommercialUse .
+
+building:CommercialDistributionOrStorageUse a rdfs:Class , building:ClassOfCommercialUse ;
+  rdfs:label   "Commercial: Distribution or Storage" ;
+  rdfs:comment "Warehousing, logistics, storage, or sorting of goods/materials." ;
+  rdfs:subClassOf building:CommercialUse .
+
+building:CommercialAnimalServicesUse a rdfs:Class , building:ClassOfCommercialUse ;
+  rdfs:label   "Commercial: Animal Services" ;
+  rdfs:comment "Animal care, accommodation, breeding, or burial/cremation services operated commercially." ;
+  rdfs:subClassOf building:CommercialUse .
+
+building:CommercialOtherUse a rdfs:Class , building:ClassOfCommercialUse ;
+  rdfs:label   "Commercial: Other" ;
+  rdfs:comment "Commercial activity not covered by retail, industrial/manufacturing, distribution/storage, or animal services." ;
+  rdfs:subClassOf building:CommercialUse .
+
+##############  REesidential Use Classifiers ##############
+
+building:ResidentialUse a rdfs:Class, building:ClassOfStatesClassifiedByUse ;
+    rdfs:label "Residential Use" ;
+    rdfs:comment "A `building:ClassifiableByUse` that represents states primarily used for commercial activities, such as retail, offices, or services." ;
+    rdfs:subClassOf building:StatesClassifiedByUse .
+
+building:ClassOfResidentialUse a rdfs:Class ;
+    rdfs:label "Residential Use" ;
+    rdfs:comment "A `building:ClassifiableByUse` that are classes of states primarily used for commercial activities, such as retail, offices, or services." ;
+    skos:note "Not in active use as there is only the category of Residential Use, but may be used in future to classify residential states by type of residential use." ;
+    rdfs:subClassOf building:ClassOfStatesClassifiedByUse .
+
+########## Singleton Classifiers ##########
+
+building:PublicAdministrationUse a rdfs:Class , building:ClassOfStatesClassifiedByUse ;
+  rdfs:label   "Public Administration Use" ;
+  rdfs:comment "Government services and administration provided or managed by central or local government." ;
+  rdfs:subClassOf building:StatesClassifiedByUse .
+
+building:HealthUse a rdfs:Class , building:ClassOfStatesClassifiedByUse ;
+  rdfs:label   "Health Use" ;
+  rdfs:comment "Medical or health-care activities, including primary/secondary care and related health services." ;
+  rdfs:subClassOf building:StatesClassifiedByUse .
+
+building:EducationUse a rdfs:Class , building:ClassOfStatesClassifiedByUse ;
+  rdfs:label   "Education Use" ;
+  rdfs:comment "Academic or vocational teaching and learning activities and supporting premises." ;
+  rdfs:subClassOf building:StatesClassifiedByUse .
+
+building:HospitalityAndTemporaryStayUse a rdfs:Class , building:ClassOfStatesClassifiedByUse ;
+  rdfs:label   "Hospitality & Temporary Stay Use" ;
+  rdfs:comment "Temporary or holiday accommodation and similar short-stay premises (e.g., hotels, hostels, shelters)." ;
+  rdfs:subClassOf building:StatesClassifiedByUse .
+
+building:UtilitiesAndEnvironmentalProtectionUse a rdfs:Class , building:ClassOfStatesClassifiedByUse ;
+  rdfs:label   "Utilities & Environmental Protection Use" ;
+  rdfs:comment "Provision of essential services (power, water, waste, telecoms) and environmental monitoring/control." ;
+  rdfs:subClassOf building:StatesClassifiedByUse .
+
+building:DefenceUse a rdfs:Class , building:ClassOfStatesClassifiedByUse ;
+  rdfs:label   "Defence Use" ;
+  rdfs:comment "Military and defence-related activities and premises." ;
+  rdfs:subClassOf building:StatesClassifiedByUse .
+
+building:AgricultureAndAquacultureUse a rdfs:Class , building:ClassOfStatesClassifiedByUse ;
+  rdfs:label   "Agriculture & Aquaculture Use" ;
+  rdfs:comment "Agriculture, animal husbandry, and aquaculture activities and associated premises." ;
+  rdfs:subClassOf building:StatesClassifiedByUse .
+
+building:ConstructionTransitionalUse a rdfs:Class , building:ClassOfStatesClassifiedByUse ;
+  rdfs:label   "Construction (Transitional) Use" ;
+  rdfs:comment "On-going construction where the final end-use is not yet established (transitional site/structure state)." ;
+  rdfs:subClassOf building:StatesClassifiedByUse .

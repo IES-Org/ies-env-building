@@ -32,3 +32,13 @@ ex:osid_3cea02f6 a building:OSID ;
 ex:Access_3cea02f6 a building:AccessAtSurfaceLevel, building:PublicAccess, building:AccessPedestrianOnly ;
     rdfs:label "An unconstrained access point at RDE Hospital" ;
     ies:isPartOf ex:RDEHospital_Main .
+
+#################### Direct OS NGD data ####################
+
+################### Physical State of the Building ###################
+
+ex:RDEHospitalPhysicalStateAtOSMeasurement a building:BuiltState ;
+    ies:isStateOf ex:RDEHospital_Main ;
+    rdfs:label "The physical state of RDE Hospital at OS measurement" .
+
+    
