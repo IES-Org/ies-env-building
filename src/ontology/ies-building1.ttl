@@ -1945,9 +1945,9 @@ building:LiquidFossilFuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:comment "A portion of fossil fuel that is in a liquid state at standard temperature and pressure, such as gasoline or diesel." ;
     ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
     rdfs:subClassOf building:FossilFuelPortion .
-building:Kerosene a rdfs:Class, building:ClassOfFuelPortion ;
-    rdfs:label "Kerosene" ;
-    rdfs:comment "A `building:LiquidFossilFuel` that is distilled from crude oil, typically used for heating, lighting, and as jet fuel." ;
+building:KerosenePortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Kerosene Portion" ;
+    rdfs:comment "A portion of `building:LiquidFossilFuel` that is distilled from crude oil, typically used for heating, lighting, and as jet fuel." ;
     rdfs:subClassOf building:LiquidFossilFuelPortion .
 
 building:GaseousFossilFuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
@@ -2682,3 +2682,38 @@ building:UnknownArtificialUse a rdfs:Class , building:ClassOfStatesClassifiedByU
   rdfs:label   "Unknown Artificial Use" ;
   rdfs:comment "A `building:ClassifiableByUse` that represents states of artificial entitsies whose purpose is unknown." ;
   rdfs:subClassOf building:StatesClassifiedByUse .
+
+#################  Construction Materials ####################
+
+building:ClassOfMaterial a rdfs:Class ;
+    rdfs:label "Class Of Material" ;
+    rdfs:comment "A `ies:ClassOfEntity` that represents class of a substance or mixture of substances used in the construction of buildings, structures, or other built entities." ;
+    rdfs:subClassOf ies:ClassOfEntity .
+
+building:Material a rdfs:Class ;
+    rdfs:label "Material" ;
+    ies:powertype building:ClassOfMaterial ;
+    rdfs:comment "A `ies:Entity` that represents a specific instance of a `building:ClassOfMaterial`, such as concrete, steel, or wood." ;
+    rdfs:subClassOf ies:Entity . 
+
+building:Brick a rdfs:Class, building:ClassOfMaterial ;
+    rdfs:label "Brick" ;
+    rdfs:comment "A building material made from fired clay, typically used in construction for walls, pavements, and other structures." ;
+    rdfs:subClassOf building:Material .
+
+ex:TheBricksInMyHouseNow a rdfs:Class, ies:FiniteClassOfElement ;
+    rdfs:label "The Bricks In My House" ;
+    rdfs:comment "An instance of `building:Material` representing the specific bricks used in my house." ;
+    rdfs:subClassOf building:Brick ;
+    ies:finiteMembershipCount 10000 ;
+    ies:eachMemberIsPartOf ex:MyHouseNow.
+
+ex:MyHouseNow a building:BuildingState ;
+    rdfs:label "My House Now" ;
+    rdfs:comment "An instance of `building:Building` that is currently constructed and occupied." ;
+    ies:isStateOf ex:MyHouse .
+
+ex:MyHouse a building:Building ;
+    rdfs:label "My House" ;
+    rdfs:comment "An instance of `building:Building` that represents the physical structure of my house." .
+    
