@@ -2683,27 +2683,48 @@ building:UnknownArtificialUse a rdfs:Class , building:ClassOfStatesClassifiedByU
   rdfs:comment "A `building:ClassifiableByUse` that represents states of artificial entitsies whose purpose is unknown." ;
   rdfs:subClassOf building:StatesClassifiedByUse .
 
-#################  Construction Materials ####################
-
-building:ClassOfMaterial a rdfs:Class ;
-    rdfs:label "Class Of Material" ;
-    rdfs:comment "A `ies:ClassOfEntity` that represents class of a substance or mixture of substances used in the construction of buildings, structures, or other built entities." ;
+#################  Entities that can be built from building:Material ###########
+building:ClassOfStuffPortion a rdfs:Class ;
     rdfs:subClassOf ies:ClassOfEntity .
 
-building:Material a rdfs:Class ;
-    rdfs:label "Material" ;
-    ies:powertype building:ClassOfMaterial ;
-    rdfs:comment "A `ies:Entity` that represents a specific instance of a `building:ClassOfMaterial`, such as concrete, steel, or wood." ;
+building:isSumOf a owl:ObjectProperty ;
+    rdfs:label "is sum of" ;
+    rdfs:comment "A relationship that asserts that an instance of `ies:Stuff` is the mereological sum, the totality formed by combining one or more instances of `building:StuffPortion`." ;
+    rdfs:domain ies:Stuff ;
+    rdfs:range building:ClassOfStuffPortion .
+
+building:madeOf a owl:ObjectProperty ;
+    rdfs:label "made of" ;
+    rdfs:comment "A relationship that asserts that an instance of `building:Entity` is made (constructed) from a member of `ClassOfEntity` " ;
+    rdfs:domain ies:Entity ;
+    rdfs:range ies:ClassOfEntity .
+
+building:eachMemberIsMadeOf a owl:ObjectProperty ;
+    rdfs:label "each member is made of" ;
+    rdfs:comment "A relationship that asserts that each member of an instance of `ies:ClassOfEntity` e, is made from a member of `ClassOfEntity` m " ;
+    rdfs:domain ies:ClassOfEntity ;
+    rdfs:range ies:ClassOfEntity .
+
+building:Brick a rdfs:Class, ies:ClassOfEntity ; 
+    rdfs:label "Brick" ;
+    rdfs:comment "An `ies:entity` that is made from fired clay, typically used in construction for walls, pavements, and other structures." ;
     rdfs:subClassOf ies:Entity . 
 
-building:Brick a rdfs:Class, building:ClassOfMaterial ;
-    rdfs:label "Brick" ;
-    rdfs:comment "A building material made from fired clay, typically used in construction for walls, pavements, and other structures." ;
-    rdfs:subClassOf building:Material .
+building:concrete a ies:Stuff ; # building:ClassOfMaterial ;
+    rdfs:label "concrete" ;
+    building:isSumOf building:ConcretePortion ;
+    rdfs:comment "An instance of `ies:Stuff` that is composed of aggregate (stone, sand) bound with cement and water." .
+
+building:ConcretePortion a rdfs:Class, building:ClassOfStuffPortion ;
+    rdfs:label "Concrete Portion" ;
+    rdfs:comment "An `ies:Entity` that is a portion of `building:Concrete`" ;
+    rdfs:subClassOf building:StuffPortion .
+
+###################  The balance of the distinct building construction materials from the osngd data model ######################
 
 ex:TheBricksInMyHouseNow a rdfs:Class, ies:FiniteClassOfElement ;
     rdfs:label "The Bricks In My House" ;
-    rdfs:comment "An instance of `building:Material` representing the specific bricks used in my house." ;
+    rdfs:comment "An instance of `ies:FiniteClassOfElement` that is the specific bricks used in my house during the state MyHouseNow." ;
     rdfs:subClassOf building:Brick ;
     ies:finiteMembershipCount 10000 ;
     ies:eachMemberIsPartOf ex:MyHouseNow.
@@ -2716,4 +2737,20 @@ ex:MyHouseNow a building:BuildingState ;
 ex:MyHouse a building:Building ;
     rdfs:label "My House" ;
     rdfs:comment "An instance of `building:Building` that represents the physical structure of my house." .
-    
+
+ex:MyHouse building:madeOf building:Brick .
+
+ex:TheConcreteInMyHouseNow a building:ConcretePortion ;
+    rdfs:label "The Concrete In My House" ;
+    rdfs:comment "An instance of `building:ConcretePortion` that is the specific concrete used in my house during the state MyHouseNow." ;
+    ies:isPartOf ex:MyHouse .
+
+ex:MyHouse building:madeOf building:ConcretePortion .
+
+ex:AllWallsInMyHouseNow a rdfs:Class, building:ClassOfWall, ies:FiniteClassOfElement ;
+    rdfs:label "All Walls In My House" ;
+    rdfs:comment "An instance of `ies:FiniteClassOfElement` that is the specific walls used in my house during the state MyHouseNow." ;
+    rdfs:subClassOf building:Wall ;
+    ies:finiteMembershipCount 4 ;
+    building:eachMemberIsMadeOf building:Brick ;
+    ies:eachMemberIsPartOf ex:MyHouseNow .
