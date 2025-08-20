@@ -124,7 +124,7 @@ building:ChemicalCompound a rdfs:Class ;
     rdfs:comment "An `ies:Stuff` that consists of atoms of two or more chemical elements." ;
     rdfs:subClassOf ies:Stuff .
 
-building:ChemicalCompoundPortion a rdfs:CLass ;
+building:ChemicalCompoundPortion a rdfs:Class ;
     rdfs:label "A Portion Of Chemical Compound"@en-gb ;
     rdfs:comment "A `building:StuffPortion` that is part of some `building:ChemicalCompound`" ;
     rdfs:subClassOf building:StuffPortion .
@@ -1330,6 +1330,7 @@ building:lodgementDate a owl:ObjectProperty ;
     rdfs:subPropertyOf ies:relationship .
 
 building:assessedEachMemberOf a owl:ObjectProperty ;
+    rdfs:label "Assessed Each Member Of"@en-gb ;
     rdfs:comment "The relation that obtains between an assessment a and a class of elements E if and only a has as target the members of E" ;
     rdfs:domain ies:Assessment ;
     rdfs:range ies:ClassOfElement .
@@ -1926,35 +1927,48 @@ building:hasPropertyType a owl:ObjectProperty ;
 # For the following 5 entities, I have used the same design pattern of Class Of Structure Unit State.
 building:StructureUnitByRiskGrade a rdfs:Class ;
     rdfs:label "Structure Unit by Risk Grade"@en-gb ;
-    rdfs:comment "A `building:ClassOfStructureUnit` that is a classifier of `building:StructureUnit` by the type of wall." ;
+    rdfs:comment "A `building:ClassOfStructureUnit` that is a classifier of `building:StructureUnit` by the risk grade." ;
     rdfs:subClassOf building:ClassOfStructureUnitState .
+
+building:hasBuiltPart a owl:ObjectProperty ;
+    rdfs:label "has Built Part"@en-gb ;
+    rdfs:comment "A relationship connecting the state of a built entity to a classifier of a built entity." ;
+    rdfs:domain ies:ClassOfState ;
+    rdfs:range building:ClassOfBuiltEntity ;
+    skos:example "A `building:StructureUnitState` comprises (`building:hasBuiltPart`) a built entity such as `building:CavityWall`." ;
+    rdfs:subPropertyOf ies:relationship .
 
 building:Conventional a building:StructureUnitByRiskGrade ;
     rdfs:label "Conventional"@en-gb ;
     rdfs:comment "An instance of `building:StructureUnitByRiskGrade` specified in PAS 2035:19 Table B.1, which means masonry cavity wall construction (brick and/or block) with or without render, tile hanging or other external cladding." ;
-    ies:crossingOf building:CavityWall ;
+    building:hasBuiltPart building:CavityWall ;
+    skos:example "Conventional, not high-rise, not protected" ;
     rdfs:subClassOf building:StructureUnitState .
 
 building:Traditional a building:StructureUnitByRiskGrade ;
     rdfs:label "Traditional"@en-gb ;
     rdfs:comment "An instance of `building:StructureUnitByRiskGrade` specified in PAS 2035:19 Table B.1, which means constructed with solid brick or stone walls, or timber-framed walls with any infill." ;
-    ies:crossingOf building:SolidBrick, building:GraniteOrWhinstone, building:TimberFrame ;
+    building:hasBuiltPart building:SolidBrick, building:GraniteOrWhinstone, building:TimberFrame ;
+    skos:example "Traditional, not protected" ;
     rdfs:subClassOf building:StructureUnitState .
 
-building:System-built a building:StructureUnitByRiskGrade ;
-    rdfs:label "System-built"@en-gb ;
-    rdfs:comment "An instance of `building:StructureUnitByRiskGrade` specified in PAS 2035:19 Table B.1, which means frame (timber, steel or concrete) and pre-fabricated panel (concrete or timber, or a combination) construction, or timber-framed construction with brick or stone external cladding." ;
-    ies:crossingOf building:SystemBuilt ;
+building:System-Built a building:StructureUnitByRiskGrade ;
+    rdfs:label "System-Built"@en-gb ;
+    rdfs:comment "An instance of `building:StructureUnitByRiskGrade` specified in PAS 2035:19 Table B.1, which means frame (timber, steel or concrete) and pre-fabricated panel (concrete or timber, or a combination) construct ion, or timber-framed construction with brick or stone external cladding." ;
+    building:hasBuiltPart building:SystemBuilt ;
+    skos:example "System-built, not high-rise, not protected" ;
     rdfs:subClassOf building:StructureUnitState .
 
 building:HighRise a building:StructureUnitByRiskGrade ;
     rdfs:label "High rise"@en-gb ;
     rdfs:comment "An instance of `building:StructureUnitByRiskGrade` specified in PAS 2035:19 Table B.1, which means over 12 metres or over four storeys in height above the ground." ;
+    skos:example "High-rise, any construction" ;
     rdfs:subClassOf building:StructureUnitState .
 
 building:Protected a building:StructureUnitByRiskGrade ;
     rdfs:label "Protected"@en-gb ;
     rdfs:comment "An instance of `building:StructureUnitByRiskGrade` specified in PAS 2035:19 Table B.1, which includes Listed Buildings and buildings in Conservation Areas or World Heritage Sites" ;
+    skos:example "Protected, any construction or built form" ;
     rdfs:subClassOf building:StructureUnitState .
 
 building:ConstructionProject a rdfs:Class ;
@@ -2215,8 +2229,8 @@ building:hasDefectType a owl:ObjectProperty ;
 building:isDefectOf a owl:ObjectProperty ;
     rdfs:label "is Defect Of"@en-gb ;
     rdfs:domain building:Defect ;
-    rdfs:range ies:BuiltEntity ;
-    rdfs:comment "A relation connecting a `building:Defect` to the `ies:BuiltEntity` it is associated with." ;
+    rdfs:range building:BuiltEntity ;
+    rdfs:comment "A relation connecting a `building:Defect` to the `building:BuiltEntity` it is associated with." ;
     rdfs:subPropertyOf ies:isStateOf .
 
 # The data model contains a list of 13 defect locations. Do we need to create a class/instance for each of them?
@@ -2484,3 +2498,24 @@ building:InstallerQualityAssuranceClaimed a rdfs:Class ;
     rdfs:label "Installer Quality Assurance Claimed"@en-gb ;
     rdfs:comment "A `ies:RiskAssessmentResult` that is any industry quality assurance scheme used to claim a reduction of inherent technical risk." ;
     rdfs:subClassOf ies:RiskAssessmentResult .
+
+building:assessedEachStateOf a owl:ObjectProperty ;
+    rdfs:label "assessed Each State Of"@en-gb ;
+    rdfs:comment "The relation between an assessment and a class of states if and only if the assessment has as target a class of states." ;
+    rdfs:domain ies:Assessment ;
+    rdfs:range ies:ClassOfState .
+
+building:Bedroom a rdfs:Class ;
+    rdfs:label "Bedroom"@en-gb ;
+    rdfs:comment "A `building:Space` that is a room in a building used primarily for sleeping." ;
+    rdfs:subClassOf building:Space .
+
+building:ClassOfBedroom a rdfs:Class ;
+    rdfs:label "Class of Bedroom"@en-gb ;
+    rdfs:comment "A `building:ClassOfSpace` that is a classifier of `building:Bedroom`. Instances of this class are `rdfs:subClassOf building:Bedroom`." ;
+    rdfs:subClassOf building:ClassOfSpace .
+
+building:AllBedroomsInAStructureUnit a rdfs:Class ;
+    rdfs:label "All Bedrooms In A Structure Unit"@en-gb ;
+    rdfs:comment "An entity representing the collection of all `building:Bedroom` instances located within a `building:StructureUnit`. Useful for reasoning over or querying aggregate sets of structure units in a built environment." ;
+    rdfs:subClassOf ies:FiniteClassOfElement, building:ClassOfBedroom .

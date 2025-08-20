@@ -29,15 +29,15 @@ Due to the difficulty of (or lack of top-level modelling concepts for) expressin
 The commercial or residential dwellings are characterised by attributes such as:
 
 * The energy supplier `building:EcoSupplierReference`, which is an event participant (`ies:isParticipantIn`) in a `building:EnergySupply`;
-  **Expand:** `building:EnergySupplier ies:isParticipantIn building:EnergyCompanyObligation` .
+  **Expand:** `building:EnergySupplier ies:isParticipantIn building:EnergyCompanyObligation` . **Note** that the sample data from the [TrustMark Retrofit Integration repository](https://github.com/trustmark-2005-ltd/TrustMark-Retrofit-Integration) do not contain any example of use for the vocabulary term `ecoSupplierReference`.
 * `building:PlanningConstraint`. The data model requires this field only to be populated with a Yes/No value. In the ontology, this class is modelled as a sub-class of `ies:Rights`, which is a very general asset covering the legal rights to something. More specific classes covering Laws and Regulations should be specified in the IES-Commons top ontology.
   **TO DO:** reclassified as `building:NormativeRule`, `building:Constraint` and `building:Obligation`.
 
 The data dictionary has a *PropertyType* field to classify dwellings according to the RdSAP Appendix S1 (Dwelling types), using one instance of `building:StructureUnitType` and one of `building:BuiltForm`.  This classification is declared using the object property `building:hasPropertyType`, which has domain `building:StructureUnitState` and range one of the sub-classes of `building:ClassOfStructureUnitState`. Alternatively, the type of dwelling can be declared using the top-level `ies:isStateOf`.
 
-The meta-class `building:StructureUnitByRiskGrade` is a classifier of `building:StructureUnit` by the risk grade. The five instances of this class provide the values for the *PropertyConstruction* type according to PAS 2023-19 Table B.1, criterion 5. These property construction types are: `building:Conventional`, `building:Traditional `, `building:System-built`. `building:HighRise`, and `building:Protected`.
+The meta-class `building:StructureUnitByRiskGrade` is a classifier of `building:StructureUnit` by the risk grade. The five instances of this class provide the values for the *PropertyConstruction* type according to PAS 2023-19 Table B.1, criterion 5. These property construction types are: `building:Conventional`, `building:Traditional `, `building:System-Built`. `building:HighRise`, and `building:Protected`. The construction type is linked to one or more instances of `building:WallConstruction` via the new object property `building:hasBuiltPart`, which is a `ies:relationship` connecting the state of a built entity to a classifier of a built entity.
 
-> Check the use of `crossingOf` in the instances.
+The assessed property construction type is modelled as an instance of the existing class `building:AssessConstructionMethod` and connected to the powertype of `building:StructureUnitState` with the new object property `building:assessedEachStateOf`,  which connects an assessment to a class of states.
 
 The occupancy of a dwelling is modelled using a set of classes and properties that capture both the state and characteristics of occupancy. The `building:OccupancyState` represents a temporal state of a `building:ResidentialDwelling`, describing whether or not it is occupied by one or more persons, and as such is a sub-class of `building:StructureUnitOrSpaceState`. A specific sub-class of `building:OccupancyState` is the `building:TypicalOccupancy`, which qualitatively states if a dwelling is typically occupied. The number of occupants in a `building:ResidentialDwelling` is specified with the class `building:NumberOfOccupants`, which is a sub-class of both `ies:MeasureValue` and `building:OccupancyState`, allowing it to be used as a quantitative state. The state of a residential dwelling is stated with the object property `building:hasOccupancyState`, which is a sub-property of `ies:hasState` with domain: `building:ResidentialDwelling` and range: `building:OccupancyState`.
 
@@ -235,4 +235,21 @@ building:Storage
 
 ## N. Data Examples
 
-RDF serialisation based on the sanitised JSON data from [TrustMark-Retrofit-Integration](https://github.com/trustmark-2005-ltd/TrustMark-Retrofit-Integration).
+RDF serialisation based on the sanitised JSON data from [TrustMark-Retrofit-Integration](https://github.com/trustmark-2005-ltd/TrustMark-Retrofit-Integration). The file `project-hil.json` is based on `ReadmeIntegration-example-hil-standalonelodgement.md` (a standalone Home Improvement Lodgement work), with made-up data replacing the sanitised fields.
+
+Each field in the JSON data is part of the assessment, e.g. `address`, `propertyInformation`, `tenure`, etc.
+
+## Competency Questions
+
+Something around tenure: the kind of tenure for a given postal code.
+
+​		-- give me all the properties that are "OwnerOccupied" in a given postal code.
+
+Property age
+
+For a particular UPRN, when was the last energy improvement (or retrofit) project performed?
+
+​		-- and which kind of work was done (workConducted).
+
+
+

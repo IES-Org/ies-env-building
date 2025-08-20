@@ -1,0 +1,93 @@
+@prefix : <file:///home/otello/ontologies/ies-building/src/data/data_tm.ttl#> .
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies#> .
+@prefix iso8601: <http://iso8601.iso.org/> .
+@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<> dcterms:conformsTo <http://informationexchangestandard.org/ont/ies-building/1.0.0-rc1> .
+
+ex:ASS_1160b7cb2 a building:TrustMarkAssessment;
+   ies:isIdentifiedBy "api-e5b3e97b-b95e-467f-b082-60fcab47ec6d" ;
+   ies:hasAuthor ex:TRDPRSN_fce5b608 .
+
+ex:TRDPRSN_fce5b608 a building:TMInstaller ;
+   building:hasTMLicence [
+        a building:TMLicence ;
+        ies:representationValue "1234567"
+    ] ;
+    rdfs:label "My Retrofit Services Ltd" .
+
+ex:PROTO_f48d60dd a building:StructureUnit ;
+    rdfs:label "The StructureUnit object of the assessment" ;
+    ies:inLocation ex:LOC_5a7ae70, ex:LOC_237a8c2d ;
+    ies:isIdentifiedBy ex:PCODE_BA13_3CD, ex:UPRN_100021123456, ex:FLA_cd8a441a ;
+    rdfs:label "A location within PO30 1AE" .
+
+ex:LOC_5a7ae70 a ies:Location ;
+    rdfs:label "The actual location of BA13 3CD" ;
+    ies:isIdentifiedBy ex:PCODE_BA13_3CD .
+
+ex:LOC_237a8c2d a building:AddressableLocation ;
+    rdfs:label "An AddressableLocation in BA13 3CD." ;
+    ies:isIdentifiedBy ex:UPRN_100021123456 .
+
+ex:UPRN_100021123456 a building:UPRN ;
+    rdfs:label "100021123456" ;
+    ies:representationValue "100021123456" .
+
+ex:PCODE_BA13_3CD a ies:PostalCode ;
+    rdfs:label "BA13 3CD" ;
+    ies:representationValue "BA13 3CD" .
+
+ex:FLA_cd8a441a a ies:FirstLineOfAddress ;
+    rdfs:label "42, Greenfield Road" .
+
+ex:PROTO_ST_965f2752a a building:StructureUnitState ;
+    rdfs:label "The State of 42 Greenfield Road at the time of EPC assesment" ;
+    ies:isStateOf ex:PROTO_f48d60dd .
+
+ex:ST_102ff13ab8 a building:Detached, building:House ;
+    rdfs:label "At the time of assessment, 42 Greenfield Road is a detached house." ;
+    ies:isPartOf ex:PROTO_ST_965f2752a ;
+    ies:isStateOf ex:PROTO_f48d60dd .
+
+# Table S2 Age bands from RdSAP 9.93
+ex:EW_B a building:ConstructedInPeriod ;
+    rdfs:label "Age band B in England and Wales." ;
+    ies:startsIn iso8601:1900-01-01 ;
+    ies:endsIn iso8601:1929-12-31 .
+
+ex:EV_d58c5c67 a building:DetermineConstructionAgeBand ;
+    building:assessedStateForEnergyPerformance [ a building:ConstructedState ;
+            ies:inPeriod ex:EW_B ] ;
+    ies:isPartOf ex:ASS_1160b7cb2 .
+
+ex:ACM_12e8ac4a a building:AssessConstructionMethod ;
+    building:assessedEachStateOf building:Conventional ;
+    ies:isPartOf ex:ASS_1160b7cb2 .
+
+ex:CL_7d1945a3 a building:Tenure ;
+    rdfs:label "The portion of the assessment characterising the type of tenure." ;
+    ies:hasCharacteristic building:OwnerOccupied ;
+    ies:isPartOf ex:ASS_1160b7cb2 .
+
+ex:ST_edc8581a a building:Resident ;
+    ies:isRepresentedAs [ 
+        a ies:Name ;
+        ies:representationValue "Jane Smith" ;
+    ];
+    ies:isStateOf ex:CL_7d1945a3 ;
+    ies:isPartOf ex:ASS_1160b7cb2 .
+
+ex:EV_b9c023d7 a building:AllBedroomsInAStructureUnit ;
+    ies:eachMemberIsPartOf ex:PROTO_f48d60dd ;
+    ies:finiteMembershipCount 2 ;
+    ies:isPartOf ex:ASS_1160b7cb2 .
+
