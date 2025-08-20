@@ -1,0 +1,75 @@
+@prefix : <http://ies.data.gov.uk/diagram-specification/> .
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sparx: <http://data.sparxsystems.com#> .
+
+:common_exclusions a :EdgeExclusionList ;
+    :consistsOf skos:note,
+            rdfs:comment,
+            rdfs:label,
+            rdfs:seeAlso ,
+            ies:powertype ,
+            sparx:guid .
+
+:detail_exclusions a :EdgeExclusionList ;
+    :consistsOf skos:note,
+            rdfs:comment ,
+            rdfs:seeAlso ,
+            ies:powertype ,
+            sparx:guid ,
+            ies:inLocation ,
+            ies:isIdentifiedBy .
+
+[] a :DiagramSpecification ;
+    rdfs:label "Energy Performance Assessment Result Example Assessment Only" ;
+    :diagramDirection "TB" ;
+    :outputTo "EnergyPerformanceAssessmentResultExampleAssessment" .
+
+:ies_container a :DiagramContainer ;
+    :basedOnNamespace ies: ;
+    rdfs:label "ies" ;
+    :containerColour "#eeffff" .
+
+:building_container a :DiagramContainer ;
+    :basedOnNamespace building: ;
+    rdfs:label "ies-building" ;
+    :containerColour "#eeffff" .
+
+# [] a :HierarchySpecification ;
+#     :focusNode building:UKDomesticEPC ;
+#     :direction "up" .
+
+# [] a :NodeDetailSpecification ;
+#     :focusNode building:StructureUnitState ;
+#     :excludes :common_exclusions .
+
+[] a :NodeDetailSpecification ;
+    :focusNode building:UK_DOM_EPC_C ;
+    :excludes :common_exclusions .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:PROTO_ST_5a5 .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:PROTO_da6be1e8 ;
+    :excludes :detail_exclusions .
+
+# [] a :NodeDetailSpecification ;
+#     :focusNode ex:EPC_6dcca6c8 .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:769214a3 .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:EV_4d3a20ce .
+
+# [] a :NodeDetailSpecification ;
+#     :focusNode ex:AR_604 .
+
+# [] a :NodeDetailSpecification ;
+#     :focusNode ex:EPC_2fca1963 .

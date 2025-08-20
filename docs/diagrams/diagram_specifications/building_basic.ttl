@@ -1,0 +1,42 @@
+@prefix : <http://ies.data.gov.uk/diagram-specification/> .
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+[] a :DiagramSpecification ;
+    rdfs:label "Building Basic" ;
+    :diagramDirection "TB" ;
+    :outputTo "BuildingBasic" .
+
+:ies_container a :DiagramContainer ;
+    :basedOnNamespace ies: ;
+    rdfs:label "ies" ;
+    :containerColour "#eeffff" .
+
+:building_container a :DiagramContainer ;
+    :basedOnNamespace building: ;
+    rdfs:label "building" ;
+    :containerColour "#eeffff" .
+
+[] a :HierarchySpecification ;
+    :focusNode building:Structure ;
+    :direction "up" .
+
+[] a :HierarchySpecification ;
+    :focusNode building:Building ;
+    :direction "up" .
+
+[] a :HierarchySpecification ;
+    :focusNode building:Storey ;
+    :direction "up" .
+
+# [] a :HierarchySpecification ;
+#     :focusNode building:Space ;
+#     :direction "up" .
+
+# [] a :HierarchySpecification ;
+#     :focusNode building:StructureUnit ;
+#     :direction "up" .

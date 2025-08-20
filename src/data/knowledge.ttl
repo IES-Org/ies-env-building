@@ -1,0 +1,122 @@
+@prefix data: <http://nationaldigitaltwin.gov.uk/data#> .
+@prefix epc: <http://gov.uk/government/organisations/department-for-levelling-up-housing-and-communities/ontology/epc#> .
+@prefix geoplace: <https://www.geoplace.co.uk/addresses-streets/location-data/the-uprn#> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies#> .
+@prefix iso8601: <http://iso.org/iso8601#> .
+@prefix ndt: <http://nationaldigitaltwin.gov.uk/ontology#> .
+@prefix quantitykind: <http://qudt.org/2.1/vocab/quantitykind/> .
+@prefix qudt: <http://qudt.org/2.1/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix unit: <http://qudt.org/2.1/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix tont: <http://telicent.io/ontology/> .
+
+data:AnotherDwellingBelowFloorAt10024246737 ndt:fusedInto data:anotherdwellingbelowfloorat10024246737_fusion ;
+    rdfs:subClassOf ndt:AnotherDwellingBelowFloor .
+
+data:AsBuiltWallInsulationAt10024246737 ndt:fusedInto data:asbuiltwallinsulationat10024246737_fusion ;
+    rdfs:subClassOf ndt:AsBuiltWallInsulation .
+
+data:CavityWallAt10024246737 ndt:fusedInto data:cavitywallat10024246737_fusion ;
+    rdfs:subClassOf ndt:CavityWall .
+
+data:DoubleGlazedAfter2002WindowAt10024246737 ndt:fusedInto data:doubleglazedafter2002windowat10024246737_fusion ;
+    rdfs:subClassOf ndt:DoubleGlazedAfter2002Window .
+
+data:LoftInsulationAt10024246737 ndt:fusedInto data:loftinsulationat10024246737_fusion ;
+    rdfs:subClassOf ndt:LoftInsulation .
+
+data:PitchedRoofAt10024246737 ndt:fusedInto data:pitchedroofat10024246737_fusion ;
+    rdfs:subClassOf ndt:PitchedRoof .
+
+ndt:SemiDetached a rdfs:Resource .
+
+iso8601:2023-12-30 a ies:ParticularPeriod ;
+    ies:iso8601PeriodRepresentation "2023-12-30"^^xsd:string .
+
+data:anotherdwellingbelowfloorat10024246737_fusion a rdfs:Resource ;
+    ies:isPartOf data:state_2eaca8586f375a5bdf4e1aada9900191ea678c4b11757d5b365942f9b2b74104 .
+
+data:asbuiltwallinsulationat10024246737_fusion a rdfs:Resource ;
+    ies:isPartOf data:cavitywallat10024246737_fusion .
+
+data:building_10024246737 a ndt:Flat,
+        rdfs:Resource ;
+    ies:isIdentifiedBy data:uprn_10024246737 .
+
+data:doubleglazedafter2002windowat10024246737_fusion a rdfs:Resource ;
+    ies:isPartOf data:state_2eaca8586f375a5bdf4e1aada9900191ea678c4b11757d5b365942f9b2b74104 .
+
+data:loftinsulationat10024246737_fusion a rdfs:Resource ;
+    ies:hasCharacteristic data:quantity_24119300d15e3ea0 ;
+    ies:isPartOf data:pitchedroofat10024246737_fusion .
+
+data:quantity_24119300d15e3ea0 a rdfs:Resource ;
+    qudt:hasQuantityKind quantitykind:Thickness ;
+    qudt:unit unit:MilliM ;
+    qudt:value "200.0"^^xsd:float .
+
+data:quantity_ab3698169b36922a a rdfs:Resource ;
+    qudt:hasQuantityKind ndt:SAP_POINT ;
+    qudt:unit quantitykind:Efficiency ;
+    qudt:value "66.0"^^xsd:float .
+
+data:uprn_10024246737 a geoplace:UniquePropertyReferenceNumber ;
+    ies:representationValue "10024246737"^^xsd:string .
+
+ndt:AnotherDwellingBelowFloor rdfs:subClassOf ndt:Floor .
+
+ndt:CavityWall rdfs:subClassOf ndt:Wall .
+
+ndt:DoubleGlazedAfter2002Window rdfs:subClassOf ndt:Window .
+
+ndt:PitchedRoof rdfs:subClassOf ndt:Roof .
+
+data:cavitywallat10024246737_fusion a rdfs:Resource ;
+    ies:isPartOf data:state_2eaca8586f375a5bdf4e1aada9900191ea678c4b11757d5b365942f9b2b74104 .
+
+data:pitchedroofat10024246737_fusion a rdfs:Resource ;
+    ies:isPartOf data:state_2eaca8586f375a5bdf4e1aada9900191ea678c4b11757d5b365942f9b2b74104 .
+
+data:state_2eaca8586f375a5bdf4e1aada9900191ea678c4b11757d5b365942f9b2b74104 a epc:BuildingWithEnergyRatingOfD ;
+    ies:hasCharacteristic data:quantity_ab3698169b36922a ;
+    ies:inPeriod iso8601:2023-12-30 ;
+    ies:isStateOf data:building_10024246737 .
+
+<http://geohash.org/gcp0tcw9hn2> a ies:GeoPoint,
+        rdfs:Resource ;
+    ies:isIdentifiedBy <http://geohash.org/gcp0tcw9hn2_LAT>,
+        <http://geohash.org/gcp0tcw9hn2_LON> .
+
+<http://geohash.org/gcp0tcw9hn2_LAT> a ies:Latitude,
+        rdfs:Resource ;
+    ies:representationValue "50.72133559548402"^^xsd:float .
+
+<http://geohash.org/gcp0tcw9hn2_LON> a ies:Longitude,
+        rdfs:Resource ;
+    ies:representationValue "-1.1444659177437055"^^xsd:float .
+
+data:address_45815802467c4ab58ef346fb21c18238ae4cb05a69a93f68260001986f98383d a rdfs:Resource ;
+    ies:isIdentifiedBy data:firstlineofaddress_b595a8734f2291e095de10048971793744b7d1fb8358831606dff4c51f1207fc,
+        data:postcode_25d1648845b62af9a9378e993598f625d9545966a0e218a18c4f310a8729893f ;
+    tont:primaryName "73, Amherst Place, Ryde, PO33 1FE, PO33 1FE"^^xsd:string .
+
+data:building_10024246737 a rdfs:Resource ;
+    ies:inLocation <http://geohash.org/gcp0tcw9hn2>,
+        data:address_45815802467c4ab58ef346fb21c18238ae4cb05a69a93f68260001986f98383d ;
+    ies:isIdentifiedBy data:toid_osgb1000002315354342,
+        data:uprn_10024246737 ;
+    ies:isPartOf data:building_10024246737 ;
+    tont:primaryName "73, Amherst Place, Ryde, PO33 1FE"^^xsd:string .
+
+data:firstlineofaddress_b595a8734f2291e095de10048971793744b7d1fb8358831606dff4c51f1207fc a ies:FirstLineOfAddress ;
+    ies:representationValue "73, Amherst Place, Ryde, PO33 1FE"^^xsd:string .
+
+data:postcode_25d1648845b62af9a9378e993598f625d9545966a0e218a18c4f310a8729893f a ies:PostalCode ;
+    ies:representationValue "PO33 1FE"^^xsd:string .
+
+data:toid_osgb1000002315354342 a ies:TOID ;
+    ies:representationValue "osgb1000002315354342"^^xsd:string .
+
+data:uprn_10024246737 a geoplace:UniquePropertyReferenceNumber ;
+    ies:representationValue "10024246737"^^xsd:string .
