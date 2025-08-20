@@ -121,7 +121,7 @@ building:CO2Released a rdfs:Class ;
 building:StuffPortion a rdfs:Class ;
     rdfs:label "A Portion Of Stuff" ;
     rdfs:comment "An `ies:Element` that is part of some stuff (`ies:Stuff`) and has the composition or origin that is characteristic of that stuff" ;
-    ies:eachMemberIsPartOfSomeMemberOf building:Stuff;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff;
     rdfs:subClassOf ies:Element .
 
 building:ChemicalCompound a rdfs:Class ;
@@ -2705,16 +2705,6 @@ building:eachMemberIsMadeOf a owl:ObjectProperty ;
     rdfs:domain ies:ClassOfEntity ;
     rdfs:range ies:ClassOfEntity .
 
-building:Brick a rdfs:Class, ies:ClassOfEntity ; 
-    rdfs:label "Brick" ;
-    rdfs:comment "An `ies:entity` that is made from fired clay, typically used in construction for walls, pavements, and other structures." ;
-    rdfs:subClassOf ies:Entity . 
-
-building:concrete a ies:Stuff ; # building:ClassOfMaterial ;
-    rdfs:label "concrete" ;
-    building:isSumOf building:ConcretePortion ;
-    rdfs:comment "An instance of `ies:Stuff` that is composed of aggregate (stone, sand) bound with cement and water." .
-
 building:ConcretePortion a rdfs:Class, building:ClassOfStuffPortion ;
     rdfs:label "Concrete Portion" ;
     rdfs:comment "An `ies:Entity` that is a portion of `building:Concrete`" ;
@@ -2722,6 +2712,96 @@ building:ConcretePortion a rdfs:Class, building:ClassOfStuffPortion ;
 
 ###################  The balance of the distinct building construction materials from the osngd data model ######################
 
+# Countable units (unchanged pattern; broadened comments)
+building:Brick a rdfs:Class, ies:ClassOfEntity ; 
+    rdfs:label "Brick" ;
+    rdfs:comment "An `ies:Entity` that is a fired-clay (or similar) masonry unit used in walls and other constructions." ;
+    rdfs:subClassOf ies:Entity .
+
+building:Block a rdfs:Class, ies:ClassOfEntity ;
+    rdfs:label "Block" ;
+    rdfs:comment "An `ies:Entity` that is a masonry unit (e.g., concrete or lightweight aggregate block) used to form constructions." ;
+    rdfs:subClassOf ies:Entity .
+
+# Stuff materials (unchanged pattern; broadened comments)
+### Concrete
+building:concrete a ies:Stuff ;
+    rdfs:label "concrete" ;
+    building:isSumOf building:ConcretePortion ;
+    rdfs:comment "An instance of `ies:Stuff` composed of aggregate bound with cement and water, used for structural or non-structural components." .
+
+building:ConcretePortion a rdfs:Class, building:ClassOfStuffPortion ;
+    rdfs:label "Concrete Portion" ;
+    rdfs:comment "An `ies:Entity` that is a portion of `building:concrete`." ;
+    rdfs:subClassOf building:StuffPortion .
+
+### Stone
+building:stone a ies:Stuff ;
+    rdfs:label "stone" ;
+    building:isSumOf building:StonePortion ;
+    rdfs:comment "An instance of `ies:Stuff` consisting of natural rock used as a construction material (e.g., rubble, ashlar, cladding)." .
+
+building:StonePortion a rdfs:Class, building:ClassOfStuffPortion ;
+    rdfs:label "Stone Portion" ;
+    rdfs:comment "An `ies:Entity` that is a portion of `building:stone`." ;
+    rdfs:subClassOf building:StuffPortion .
+
+### Wood / Timber
+building:wood a ies:Stuff ;
+    rdfs:label "wood" ;
+    building:isSumOf building:WoodPortion ;
+    rdfs:comment "An instance of `ies:Stuff` consisting of timber/wood used as structural members, cladding, or other components." .
+
+building:WoodPortion a rdfs:Class, building:ClassOfStuffPortion ;
+    rdfs:label "Wood Portion" ;
+    rdfs:comment "An `ies:Entity` that is a portion of `building:wood`." ;
+    rdfs:subClassOf building:StuffPortion .
+
+### Metal
+building:metal a ies:Stuff ;
+    rdfs:label "metal" ;
+    building:isSumOf building:MetalPortion ;
+    rdfs:comment "An instance of `ies:Stuff` consisting of metallic materials (e.g., steel, aluminium) used for members, panels, or claddings." .
+
+building:MetalPortion a rdfs:Class, building:ClassOfStuffPortion ;
+    rdfs:label "Metal Portion" ;
+    rdfs:comment "An `ies:Entity` that is a portion of `building:metal`." ;
+    rdfs:subClassOf building:StuffPortion .
+
+### Render / Plaster
+building:renderPlaster a ies:Stuff ;
+    rdfs:label "render/plaster" ;
+    building:isSumOf building:RenderPlasterPortion ;
+    rdfs:comment "An instance of `ies:Stuff` used as a render or plaster finish applied to surfaces; underlying substrate unspecified." .
+
+building:RenderPlasterPortion a rdfs:Class, building:ClassOfStuffPortion ;
+    rdfs:label "Render/Plaster Portion" ;
+    rdfs:comment "An `ies:Entity` that is a portion of `building:renderPlaster`." ;
+    rdfs:subClassOf building:StuffPortion .
+
+### Artificial (non-concrete)
+building:artificialMaterial a ies:Stuff ;
+    rdfs:label "artificial material" ;
+    building:isSumOf building:ArtificialMaterialPortion ;
+    rdfs:comment "An instance of `ies:Stuff` consisting of man-made non-concrete materials (e.g., plastics, composites, synthetic panels)." .
+
+building:ArtificialMaterialPortion a rdfs:Class, building:ClassOfStuffPortion ;
+    rdfs:label "Artificial Material Portion" ;
+    rdfs:comment "An `ies:Entity` that is a portion of `building:artificialMaterial`." ;
+    rdfs:subClassOf building:StuffPortion .
+
+### Union helper for (Brick | Block | StonePortion)
+building:Masonry a rdfs:Class ;
+    rdfs:label "Masonry" ;
+    rdfs:comment "Union class representing masonry made of brick, block, or stone." .
+
+# Constituents ⊑ Union (no redefinition of constituents)
+building:Brick rdfs:subClassOf building:Masonry .
+building:Block rdfs:subClassOf building:Masonry .
+building:StonePortion rdfs:subClassOf building:Masonry .
+
+
+#############################  Design Examples##########################
 ex:TheBricksInMyHouseNow a rdfs:Class, ies:FiniteClassOfElement ;
     rdfs:label "The Bricks In My House" ;
     rdfs:comment "An instance of `ies:FiniteClassOfElement` that is the specific bricks used in my house during the state MyHouseNow." ;

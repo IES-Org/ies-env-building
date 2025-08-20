@@ -181,6 +181,109 @@ ex:RDEHospital_MixedUse a building:MixedUse, building:BuildingState ;
     ies:isStateOf ex:RDEHospital_Main .
 ```
 
+=== Building Construction Material
+
+The sample data includes an indication of the construction material of the building.  Material is a complex subject that essentially divides into two main themes: material that can be counted, like bricks, and material that is a portion of a larger whole, like concrete.  In common English, we have three (if not four) uses for the word "concrete": "I need 30 cubic meters of concrete for my foundation" (a portion of concrete), "My floors are made of concrete" (concrete as a classifier); and "concrete is a mix of sand, stone, water, and cement" (concrete substance).  While we are mainly interested in the classifier, we have modelled the other two.
+
+==== A repeatable use pattern
+
+In this section we illustrate a repeatable use pattern for construction material.  We start by illustrating the countable pattern and the substance pattern.
+
+```turtle
+building:Brick a rdfs:Class, ies:ClassOfEntity ; 
+    rdfs:label "Brick" ;
+    rdfs:comment "An `ies:entity` that is made from fired clay, typically used in construction for walls, pavements, and other structures." ;
+    rdfs:subClassOf ies:Entity . 
+
+building:concrete a ies:Stuff 
+    rdfs:label "concrete" ;
+    building:isSumOf building:ConcretePortion ;
+    rdfs:comment "An instance of `ies:Stuff` that is composed of aggregate (stone, sand) bound with cement and water." .
+
+building:ConcretePortion a rdfs:Class, building:ClassOfStuffPortion ;
+    rdfs:label "Concrete Portion" ;
+    rdfs:comment "An `ies:Entity` that is a portion of `building:Concrete`" ;
+    rdfs:subClassOf building:StuffPortion .
+```
+
+Notice that we follow the convention of using lower case name for instances, like `ies:Stuff`.  `ies:Stuff` is the pattern we adopt for uncountable material, like concrete, while `ies:ClassOfEntity` is the pattern we adopt for countable material, like bricks.
+
+While we can talk of a brick, we can't of "a concrete", we need a *portion* of concrete.  Further, we assert that `building:concrete` is made up of `building:ConcretePortion`s. 
+
+===== The "made of" classifier
+
+Recognizing that many `ies:Entity` s can be used as a construction material, we provide a broad property `building:madeOf` with a domain of `ies:Entity` and a range of `ies:ClassOfEntity`.  This allows us to directly express the construction material used.
+
+We illustrate this with an example of a building that is made of bricks and concrete.  We use the `building:Building` class to represent the physical structure of the building, and we use the `building:madeOf` property to indicate the materials used in its construction.
+
+```turtle
+ex:MyHouse a building:Building ;
+    rdfs:label "My House" ;
+    rdfs:comment "An instance of `building:Building` that represents the physical structure of my house." .
+
+ex:MyHouse building:madeOf building:Brick .
+ex:MyHouse building:madeOf building:ConcretePortion .
+```
+
+There is the ontological/philosophical question of whether a building can retain its identity if its material composition changes.  We suggest that the answer is no.
+
+===== When the domain is a class
+
+We also need to cover the situation where we are asserting the construction material of a class of entities.  For example, "all the floors in the house are made of concrete".  In this case, we are not talking about a specific instance of a wall, but rather a class of walls that share a common material. 
+
+We introduce the relationship `building:eachMemberIsMadeOf` with a domain of `ies:ClassOfEntity` and a range of `ies:ClassOfEntity`.  This allows us to express that all members of a class are made from the same material.  This is illustrated below:
+
+```turtle
+ex:TheConcreteInMyHouseNow a building:ConcretePortion ;
+    rdfs:label "The Concrete In My House" ;
+    rdfs:comment "An instance of `building:ConcretePortion` that is the specific concrete used in my house during the state MyHouseNow." ;
+    ies:isPartOf ex:MyHouse .
+
+ex:AllWallsInMyHouseNow a rdfs:Class, building:ClassOfWall, ies:FiniteClassOfElement ;
+    rdfs:label "All Walls In My House" ;
+    rdfs:comment "An instance of `ies:FiniteClassOfElement` that is the specific walls used in my house during the state MyHouseNow." ;
+    rdfs:subClassOf building:Wall ;
+    ies:finiteMembershipCount 4 ;
+    building:eachMemberIsMadeOf building:Brick ;
+    ies:eachMemberIsPartOf ex:MyHouse .
+```
+
+Notice how we can use the `ies:FiniteClassOfElement` to indicate that all the walls in the house are made of concrete.  We can also use the `ies:eachMemberIsPartOf` to indicate that all the walls are part of the house.  Meaning that any specific wall I might find is made of brick, and is part of the house.
+
+==== The material taxonomy
+
+We have based this first pass taxonomy on the OS NGD code list for construction materials, which is available link:https://docs.os.uk/osngd/code-lists/code-lists-overview/constructionmaterial[here]. 
+
+The diagram below illustrates the current state of the material taxonomy:
+
+diagram_spec::{diagram_specs}/material.ttl
+
+image::generated/png/MaterialClassifiers.png[Material Classifiers]
+
+==== Sample data
+
+Applying this to our sample data, we have:
+
+`ex:Fairwinds building:madeOf building:Masonry .`
+
+bearing in mind that `building:Masonry` is defined as:  
+
+```turtle
+building:Masonry a rdfs:Class ;
+    rdfs:label "Masonry" ;
+    rdfs:comment "Union class representing masonry made of brick, block, or stone." .
+
+building:Brick rdfs:subClassOf building:Masonry .
+building:Block rdfs:subClassOf building:Masonry .
+building:StonePortion rdfs:subClassOf building:Masonry .
+```
+
+and
+
+`ex:RDEHospital building:madeOf building:Masonry .`
+
+as well.
+
 === Building as Part of a Site
 
 Our sample data does not include site specific data, but some indication is provided in the following manner.  There is a building site mapping file and additionally there is a site classification for the primary site the the building is part of.  We analyze that here.
