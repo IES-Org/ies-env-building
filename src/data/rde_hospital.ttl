@@ -62,3 +62,127 @@ ex:RDEHospital_Main building:madeOf building:Masonry .
 ex:RDEHospital_Main_Connectivity a building:BuildingState, building:Standalone ;
     rdfs:label "A state when Fairwinds is a standalone building" ;
     ies:isStateOf ex:RDEHospital_Main .
+
+# Instances for all 8 compass orientations using the provided areas (m²)
+
+ex:RDEMainRoof a building:Roof ;
+    rdfs:label "My Roof" ;
+    rdfs:comment "An instance of `building:Roof` that represents the roof of RDE Hospital." ;
+    ies:isPartOf ex:RDEHospital_Main .
+
+iso8601:20250101 a ies:ParticularPeriod .
+
+ex:RDEMainRoofNow a building:RoofState ;
+    ies:inPeriod iso8601:20250101 .
+
+ex:AllRDEMainNorthFacingRoofSectionsToday a building:AllNorthFacingRoofSections ;
+    rdfs:label "All North Facing Roof Sections" ;
+    rdfs:comment "An instance of `building:AllNorthFacingRoofSections` that represents all roof sections facing north in my house." ;
+    ies:eachMemberIsStateOf ex:RDEMainRoofNow ;
+    rdfs:subClassOf [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+            a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 6499.1
+        ]
+    ] .
+
+ex:AllRDEMainNorthEastFacingRoofSectionsToday a building:AllNorthEastFacingRoofSections ;
+    rdfs:label "All North-East Facing Roof Sections" ;
+    rdfs:comment "An instance of `building:AllNorthEastFacingRoofSections` that represents all roof sections facing north-east in my house." ;
+    ies:eachMemberIsStateOf ex:RDEMainRoofNow ;
+    rdfs:subClassOf [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+            a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 93.5
+        ]
+    ] .
+
+ex:AllRDEMainEastFacingRoofSectionsToday a building:AllEastFacingRoofSections ;
+    rdfs:label "All East Facing Roof Sections" ;
+    rdfs:comment "An instance of `building:AllEastFacingRoofSections` that represents all roof sections facing east in my house." ;
+    ies:eachMemberIsStateOf ex:RDEMainRoofNow ;
+    rdfs:subClassOf [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+            a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 8534.2
+        ]
+    ] .
+
+ex:AllRDEMainSouthEastFacingRoofSectionsToday a building:AllSouthEastFacingRoofSections ;
+    rdfs:label "All South-East Facing Roof Sections" ;
+    rdfs:comment "An instance of `building:AllSouthEastFacingRoofSections` that represents all roof sections facing south-east in my house." ;
+    ies:eachMemberIsStateOf ex:RDEMainRoofNow ;
+    rdfs:subClassOf [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+            a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 35.1
+        ]
+    ] .
+
+ex:AllRDEMainSouthFacingRoofSectionsToday a building:AllSouthFacingRoofSections ;
+    rdfs:label "All South Facing Roof Sections" ;
+    rdfs:comment "An instance of `building:AllSouthFacingRoofSections` that represents all roof sections facing south in my house." ;
+    ies:eachMemberIsStateOf ex:RDEMainRoofNow ;
+    rdfs:subClassOf [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+            a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 5970.6
+        ]
+    ] .
+
+ex:AllRDEMainSouthWestFacingRoofSectionsToday a building:AllSouthWestFacingRoofSections ;
+    rdfs:label "All South-West Facing Roof Sections" ;
+    rdfs:comment "An instance of `building:AllSouthWestFacingRoofSections` that represents all roof sections facing south-west in my house." ;
+    ies:eachMemberIsStateOf ex:RDEMainRoofNow ;
+    rdfs:subClassOf [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+            a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 38.3
+        ]
+    ] .
+
+ex:AllRDEMainWestFacingRoofSectionsToday a building:AllWestFacingRoofSections ;
+    rdfs:label "All West Facing Roof Sections" ;
+    rdfs:comment "An instance of `building:AllWestFacingRoofSections` that represents all roof sections facing west in my house." ;
+    ies:eachMemberIsStateOf ex:RDEMainRoofNow ;
+    rdfs:subClassOf [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+            a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 8430.9
+        ]
+    ] .
+
+ex:AllRDEMainNorthWestFacingRoofSectionsToday a building:AllNorthWestFacingRoofSections ;
+    rdfs:label "All North-West Facing Roof Sections" ;
+    rdfs:comment "An instance of `building:AllNorthWestFacingRoofSections` that represents all roof sections facing north-west in my house." ;
+    ies:eachMemberIsStateOf ex:RDEMainRoofNow ;
+    rdfs:subClassOf [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+            a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 49.3
+        ]
+    ] .

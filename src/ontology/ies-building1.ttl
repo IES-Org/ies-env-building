@@ -2956,10 +2956,10 @@ ex:MyRoof a building:Roof ;
     rdfs:comment "An instance of `building:Roof` that represents the roof of my house." ;
     ies:isPartOf ex:MyHouse .
 
-iso8601:20250101 a building:ParticularPeriod .
+iso8601:20250101 a ies:ParticularPeriod .
 
 ex:MyRoofNow a building:RoofState ;
-    ies:inPerdion iso8601:20250101 .
+    ies:inPeriod iso8601:20250101 .
 
 ex:AllMyNorthFacingRoofSectionsToday a building:AllNorthFacingRoofSections ;
     rdfs:label "All North Facing Roof Sections" ;
