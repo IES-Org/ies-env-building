@@ -5,6 +5,9 @@
 @prefix ies: <http://informationexchangestandard.org/ont/ies#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix iso8601: <http://iso8601.iso.org/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -129,7 +132,7 @@ building:ChemicalCompound a rdfs:Class ;
     rdfs:comment "An `ies:Stuff` that consists of atoms of two or more chemical elements." ;
     rdfs:subClassOf ies:Stuff .
 
-building:ChemicalCompoundPortion a rdfs:CLass ;
+building:ChemicalCompoundPortion a rdfs:Class ;
     rdfs:label "A Portion Of Chemical Compound" ;
     rdfs:comment "A `building:StuffPortion` that is part of some `building:ChemicalCompound`" ;
     rdfs:subClassOf building:StuffPortion .
@@ -573,6 +576,11 @@ building:FloorArea a rdfs:Class ;
     rdfs:comment "An `ies:Measure` that is the area of the `building:Floor` of a  `building:Structure`." ;
     rdfs:subClassOf ies:Measure .
 
+building:SurfaceArea a rdfs:Class ;
+    rdfs:label "Roof Area" ;
+    rdfs:comment "An `ies:Measure` of the extent of an exposed building surface (e.g. roof, roof section, wall, façade, floor, or similar structural element), expressed in two dimensions." ;
+    rdfs:subClassOf ies:Measure .
+
 building:OperableWithOneEnergySource a rdfs:Class, ies:Characteristic ;
         rdfs:label "Operable With One Energy Source" ;
         rdfs:comment "The characteristic that belongs to those technical systems that can operate on only one energy source - for example, a conventional petrol car, or a furnace heating system that operates on gas only" ;
@@ -976,6 +984,11 @@ building:ClassOfRoofSectionState a rdfs:Class ;
     rdfs:comment "A `building:ClassOfBuiltEntityState` that classifies `building:RoofSectionState`.  Instances of this class are `rdfs:subClassOf` `building:RoofSectionState` " ;
     rdfs:label "Class Of Roof Section" ;
     rdfs:subClassOf building:ClassOfBuiltEntityState .
+
+building:ClassOfClassOfRoofSectionState a rdfs:Class ;
+    rdfs:comment "A `building:ClassOfClassOfBuiltEntityState` that classifies `building:ClassOfRoofSectionState`.  Instances of this class are `rdfs:subClassOf` `building:ClassOfRoofSectionState` " ;
+    rdfs:label "Class Of Class Of Roof Section" ;
+    rdfs:subClassOf building:ClassOfClassOfBuiltEntityState .
 
 building:WallConstruction a rdfs:Class ;
     rdfs:label "Wall By Construction"@en ;
@@ -2529,6 +2542,35 @@ building:CommercialOtherUse a rdfs:Class , building:ClassOfCommercialUse ;
   rdfs:comment "Commercial activity not covered by retail, industrial/manufacturing, distribution/storage, or animal services." ;
   rdfs:subClassOf building:CommercialUse .
 
+########################## Building Connectivity of Structures ##########################
+
+### Powertype (metaclass) for building state
+building:BuildingConnectivity a owl:Class ;
+  rdfs:subClassOf building:ClassOfBuildingState ;
+  rdfs:label "Building Connectivity" ;
+  rdfs:comment "Powertype for classifying building states according to OS NGD Building Connectivity values (End-Connected, Multi-Connected, Semi-Connected, Standalone)." .
+
+### Facet values (punned classes and instances of the powertype)
+building:EndConnected a building:BuildingConnectivity ;
+  rdfs:subClassOf building:BuildingState ;
+  rdfs:label "End-Connected" ;
+  rdfs:comment "A building which is connected to one other building at the end of a connected block of buildings (e.g., terrace) (OS NGD Building Connectivity: End-Connected)." .
+
+building:MultiConnected a building:BuildingConnectivity ;
+  rdfs:subClassOf building:BuildingState ;
+  rdfs:label "Multi-Connected" ;
+  rdfs:comment "A building which is connected to more than one other building (OS NGD Building Connectivity: Multi-Connected)." .
+
+building:SemiConnected a building:BuildingConnectivity ;
+  rdfs:subClassOf building:BuildingState ;
+  rdfs:label "Semi-Connected" ;
+  rdfs:comment "A building which is connected to one other building but not at the end of a connected block of buildings (OS NGD Building Connectivity: Semi-Connected)." .
+
+building:Standalone a building:BuildingConnectivity ;
+  rdfs:subClassOf building:BuildingState ;
+  rdfs:label "Standalone" ;
+  rdfs:comment "A building which is not connected to another building (OS NGD Building Connectivity: Standalone)." .
+
 ##############  Community Use Classifiers ##############
 
 building:CommunityUse a rdfs:Class ;
@@ -2791,9 +2833,10 @@ building:ArtificialMaterialPortion a rdfs:Class, building:ClassOfStuffPortion ;
     rdfs:subClassOf building:StuffPortion .
 
 ### Union helper for (Brick | Block | StonePortion)
-building:Masonry a rdfs:Class ;
+building:Masonry a rdfs:Class, ies:ClassOfEntity ;
     rdfs:label "Masonry" ;
-    rdfs:comment "Union class representing masonry made of brick, block, or stone." .
+    rdfs:comment "Union class representing masonry made of brick, block, or stone." ;
+    rdfs:subClassOf ies:Entity .
 
 # Constituents ⊑ Union (no redefinition of constituents)
 building:Brick rdfs:subClassOf building:Masonry .
@@ -2834,3 +2877,99 @@ ex:AllWallsInMyHouseNow a rdfs:Class, building:ClassOfWall, ies:FiniteClassOfEle
     ies:finiteMembershipCount 4 ;
     building:eachMemberIsMadeOf building:Brick ;
     ies:eachMemberIsPartOf ex:MyHouseNow .
+
+##############################  Roof Section "Fusions" ##########################
+building:ClassOfRoofSection a rdfs:Class ;
+    rdfs:label "Class of Class of Roof Section" ;
+    rdfs:comment "A class that represents a category of `ies:ClassOfRoofSection` based on shared characteristics." ;
+    rdfs:subClassOf ies:ClassOfBuiltEntity .
+
+building:RoofSectionsByCompassOrientation a rdfs:Class, building:ClassOfClassOfRoofSection ;
+    rdfs:label "Roof Sections By Aspect" ;
+    rdfs:comment "A `ies:ClassOfClassOfRoofSection` that classifies roof sections by their  compass orientation" ;
+    rdfs:subClassOf ies:ClassOfRoofSection .
+
+building:AllNorthFacingRoofSections a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "All North Facing Roof Sections" ;
+    rdfs:comment "A `ies:ClassOfRoofSection` that represents all roof sections facing north." ;
+    rdfs:subClassOf building:ClassOfRoofSection ;
+    ies:eachMemberIsPartOfSomeMemberOf building:Roof .
+
+# 8-point compass classes for roof sections
+
+building:AllNorthFacingRoofSections a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "All North Facing Roof Sections" ;
+    rdfs:comment "A `ies:ClassOfRoofSection` that represents all roof sections facing north." ;
+    rdfs:subClassOf building:ClassOfRoofSection ;
+    ies:eachMemberIsPartOfSomeMemberOf building:Roof .
+
+building:AllNorthEastFacingRoofSections a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "All North-East Facing Roof Sections" ;
+    rdfs:comment "A `ies:ClassOfRoofSection` that represents all roof sections facing north-east." ;
+    rdfs:subClassOf building:ClassOfRoofSection ;
+    ies:eachMemberIsPartOfSomeMemberOf building:Roof .
+
+building:AllEastFacingRoofSections a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "All East Facing Roof Sections" ;
+    rdfs:comment "A `ies:ClassOfRoofSection` that represents all roof sections facing east." ;
+    rdfs:subClassOf building:ClassOfRoofSection ;
+    ies:eachMemberIsPartOfSomeMemberOf building:Roof .
+
+building:AllSouthEastFacingRoofSections a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "All South-East Facing Roof Sections" ;
+    rdfs:comment "A `ies:ClassOfRoofSection` that represents all roof sections facing south-east." ;
+    rdfs:subClassOf building:ClassOfRoofSection ;
+    ies:eachMemberIsPartOfSomeMemberOf building:Roof .
+
+building:AllSouthFacingRoofSections a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "All South Facing Roof Sections" ;
+    rdfs:comment "A `ies:ClassOfRoofSection` that represents all roof sections facing south." ;
+    rdfs:subClassOf building:ClassOfRoofSection ;
+    ies:eachMemberIsPartOfSomeMemberOf building:Roof .
+
+building:AllSouthWestFacingRoofSections a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "All South-West Facing Roof Sections" ;
+    rdfs:comment "A `ies:ClassOfRoofSection` that represents all roof sections facing south-west." ;
+    rdfs:subClassOf building:ClassOfRoofSection ;
+    ies:eachMemberIsPartOfSomeMemberOf building:Roof .
+
+building:AllWestFacingRoofSections a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "All West Facing Roof Sections" ;
+    rdfs:comment "A `ies:ClassOfRoofSection` that represents all roof sections facing west." ;
+    rdfs:subClassOf building:ClassOfRoofSection ;
+    ies:eachMemberIsPartOfSomeMemberOf building:Roof .
+
+building:AllNorthWestFacingRoofSections a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "All North-West Facing Roof Sections" ;
+    rdfs:comment "A `ies:ClassOfRoofSection` that represents all roof sections facing north-west." ;
+    rdfs:subClassOf building:ClassOfRoofSection ;
+    ies:eachMemberIsPartOfSomeMemberOf building:Roof .
+
+#############################  Testing roof orientation data ##########################
+
+ex:MyHouse a building:Building ;
+    rdfs:label "My House" ;
+    rdfs:comment "An instance of `building:Building` that represents the physical structure of my house." .
+
+ex:MyRoof a building:Roof ;
+    rdfs:label "My Roof" ;
+    rdfs:comment "An instance of `building:Roof` that represents the roof of my house." ;
+    ies:isPartOf ex:MyHouse .
+
+iso8601:20250101 a building:ParticularPeriod .
+
+ex:MyRoofNow a building:RoofState ;
+    ies:inPerdion iso8601:20250101 .
+
+ex:AllMyNorthFacingRoofSectionsToday a building:AllNorthFacingRoofSections ;
+    rdfs:label "All North Facing Roof Sections" ;
+    rdfs:comment "An instance of `building:AllNorthFacingRoofSections` that represents all roof sections facing north in my house." ;
+    ies:eachMemberIsStateOf ex:MyRoofNow ;
+    rdfs:subClassOf [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+                    a qudt:Quantity ;
+                    qudt:hasQuantityKind quantitykind:Area ;
+                    qudt:unit unit:M2 ;
+                    qudt:value 84 ]
+    ].

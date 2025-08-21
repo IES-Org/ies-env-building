@@ -50,6 +50,10 @@ ex:Fairwinds_ResidentialUse a building:ResidentialUse, building:BuildingState ;
     rdfs:label "A state when Fairwinds is a residential use building" ;
     ies:isStateOf ex:Fairwinds .
 
+ex:Fairwinds_Connectivity a building:BuildingState, building:Standalone ;
+    rdfs:label "A state when Fairwinds is a standalone building" ;
+    ies:isStateOf ex:Fairwinds .
+
 ex:osid_53bbc04f-db04-45a9-8225-5efc2e4fb812 a building:OSID ;
     ies:hasRepresentationValue "53bbc04f-db04-45a9-8225-5efc2e4fb812" .
 

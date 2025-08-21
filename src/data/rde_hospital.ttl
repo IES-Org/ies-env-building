@@ -56,3 +56,9 @@ ex:RDEHospital ies:inLocation ex:RDEHospital_PrimarySite .
 
 ex:RDEHospital_PrimarySite_State a building:SiteState, building:MixedUse ;
     ies:isStateOf ex:RDEHospital_PrimarySite .
+
+ex:RDEHospital_Main building:madeOf building:Masonry .
+
+ex:RDEHospital_Main_Connectivity a building:BuildingState, building:Standalone ;
+    rdfs:label "A state when Fairwinds is a standalone building" ;
+    ies:isStateOf ex:RDEHospital_Main .
