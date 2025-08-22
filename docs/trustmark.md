@@ -26,6 +26,8 @@ Due to the difficulty of (or lack of top-level modelling concepts for) expressin
 * `building:SocialHousing`, and
 * `building:OtherTenure`.
 
+A minimal set of normative concepts have been defined in the `building:` name space, which are general enough to be eventually be migrated to the `ies:` top level. The class `building:NormativeRule` represents norms  and is modelled as an `ies:State` of actors bound by agreements, laws, or policies. Two sub-classes of normative rule are: `building:Constraint`, which focuses on legal constraints governing the behaviour of individuals or organisations, and `building:Obligation`, which is a legal bond by which one or more parties are bound to act or refrain from acting. This framework allows to finally define the sub-class of obligation, `building:EnergyCompanyObligation`, which  is a government energy efficiency scheme in Great Britain designed to tackle fuel poverty and help reduce carbon emissions.
+
 The commercial or residential dwellings are characterised by attributes such as:
 
 * The energy supplier `building:EcoSupplierReference`, which is an event participant (`ies:isParticipantIn`) in a `building:EnergySupply`;
@@ -58,7 +60,7 @@ The Data Dictionary specifies a “Measure Category” and a “Measure Type” 
 
 The *Measure Category* field in the data dictionary is expressed with instances of the dedicated class `building:ClassOfRenovationProjectMeasure`, which is a classifier (or powertype) of `building:RenovationProjectMeasure`, which covers measures taken during renovation projects, e.g. a TrustMark retrofit work. The object property `building:hasMeasureCategory` connects the domain `building:RdSAPWorkType` to its range `building:ClassOfRenovationProjectMeasure`, which contains instances covering all entries in the data vocabulary.
 
-The *Measure Type* field can refer to `building:BuiltEntity` (e.g. Bathroom), `building:TechnicalSystem` (e.g. Air Source Heat Pump), or `building:EnergyPerformanceAssessment` (e.g. Spray Foam Assessment). Because of the broad range of types covered, the object property `building:hasMeasureType` only specifies its domain `building:RdSAPWorkType`, leaving the range open. The data vocabulary lists 193 measure types, which are not included in the current version of the ontology.
+The *Measure Type* field can refer to `building:Space` (e.g. Bathroom), `building:TechnicalSystem` (e.g. Air Source Heat Pump), or `building:EnergyPerformanceAssessment` (e.g. Spray Foam Assessment). Because of the broad range of types covered, the object property `building:hasMeasureType` only specifies its domain `building:RdSAPWorkType`, leaving the range open. The data vocabulary lists 193 measure types, which are not included in the current version of the ontology.
 
 The work type of a particular instance of a TrustMark assessment is stated using the object property `building:hasWorkType`, which connects an instance of `building:RdSAPWorkType` to one of the three classifiers of `building:RenovationProject`.
 

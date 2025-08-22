@@ -53,9 +53,14 @@ ex:PROTO_ST_965f2752a a building:StructureUnitState ;
     rdfs:label "The State of 42 Greenfield Road at the time of EPC assesment" ;
     ies:isStateOf ex:PROTO_f48d60dd .
 
+ex:PROTO_ST_162ade61 a building:StructureUnitState ;
+    rdfs:label "The State of 42 Greenfield Road after the retrofit works" ;
+    ies:after ex:PROTO_ST_965f2752a ;
+    ies:isStateOf ex:PROTO_f48d60dd .
+
 ex:ST_102ff13ab8 a building:Detached, building:House ;
     rdfs:label "At the time of assessment, 42 Greenfield Road is a detached house." ;
-    ies:isPartOf ex:PROTO_ST_965f2752a ;
+    ies:isPartOf ex:PROTO_ST_965f2752a, ex:PROTO_ST_162ade61 ;
     ies:isStateOf ex:PROTO_f48d60dd .
 
 # Table S2 Age bands from RdSAP 9.93
@@ -91,3 +96,13 @@ ex:EV_b9c023d7 a building:AllBedroomsInAStructureUnit ;
     ies:finiteMembershipCount 2 ;
     ies:isPartOf ex:ASS_1160b7cb2 .
 
+ex:ST_b45248ba a building:SAPRating ;
+    ies:allHaveCharacteristic building:UK_DOM_EPC_D ;
+    ies:isStateOf ex:PROTO_ST_965f2752a ;
+    ies:isPartOf ex:ASS_1160b7cb2 .
+
+ex:ST_38c9b3ef a building:SAPRating ;
+    ies:allHaveCharacteristic building:UK_DOM_EPC_C ;
+    ies:after ex:ST_b45248ba ;
+    ies:isStateOf ex:PROTO_ST_162ade61 ;
+    ies:isPartOf ex:ASS_1160b7cb2 .
