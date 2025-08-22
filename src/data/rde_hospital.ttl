@@ -1,7 +1,9 @@
+@prefix : <file:///Users/simonshapiro/ies-building/src/data/rde_hospital.ttl#> .
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
 @prefix data: <http://ndtp.co.uk/> .
 @prefix ex: <http://example.com/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies#> .
+@prefix is: <http://purl.org/ontology/is/core#> .
 @prefix iso8601: <http://iso8601.iso.org/> .
 @prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
@@ -75,9 +77,9 @@ iso8601:20250101 a ies:ParticularPeriod .
 ex:RDEMainRoofNow a building:RoofState ;
     ies:inPeriod iso8601:20250101 .
 
-ex:RDEMainNorthFacingRoofSectionsToday a building:NorthFacingRoofSectionsAggregate ;
+ex:RDEMainNorthFacingRoofSectionsToday a building:NorthFacingRoofSectionSum ;
     rdfs:label "North Facing Roof Sections Aggregate" ;
-    rdfs:comment "An instance of `building:NorthFacingRoofSectionsAggregate` that represents all roof sections facing north in RDEHospital Main." ;
+    rdfs:comment "An instance of `building:NorthFacingRoofSectionSum` that represents all roof sections facing north in RDEHospital Main." ;
     ies:eachMemberIsStateOf ex:RDEMainRoofNow ;
     building:hasCombinedSurfaceArea [
         a building:SurfaceArea ;
@@ -89,9 +91,9 @@ ex:RDEMainNorthFacingRoofSectionsToday a building:NorthFacingRoofSectionsAggrega
         ]
     ] .
 
-ex:RDEMainNorthEastFacingRoofSectionsToday a building:NorthEastFacingRoofSectionsAggregate ;
+ex:RDEMainNorthEastFacingRoofSectionsToday a building:NorthEastFacingRoofSectionSum ;
     rdfs:label "North-East Facing Roof Sections Aggregate" ;
-    rdfs:comment "An instance of `building:NorthEastFacingRoofSectionsAggregate` that represents all roof sections facing north-east in RDEHospital Main." ;
+    rdfs:comment "An instance of `building:NorthEastFacingRoofSectionSum` that represents all roof sections facing north-east in RDEHospital Main." ;
     ies:eachMemberIsStateOf ex:RDEMainRoofNow ;
     building:hasCombinedSurfaceArea [
         a building:SurfaceArea ;
@@ -103,9 +105,9 @@ ex:RDEMainNorthEastFacingRoofSectionsToday a building:NorthEastFacingRoofSection
         ]
     ] .
 
-ex:RDEMainEastFacingRoofSectionsToday a building:EastFacingRoofSectionsAggregate ;
+ex:RDEMainEastFacingRoofSectionsToday a building:EastFacingRoofSectionSum ;
     rdfs:label "East Facing Roof Sections Aggregate" ;
-    rdfs:comment "An instance of `building:EastFacingRoofSectionsAggregate` that represents all roof sections facing east in RDEHospital Main." ;
+    rdfs:comment "An instance of `building:EastFacingRoofSectionSum` that represents all roof sections facing east in RDEHospital Main." ;
     ies:eachMemberIsStateOf ex:RDEMainRoofNow ;
     building:hasCombinedSurfaceArea [
         a building:SurfaceArea ;
@@ -117,9 +119,9 @@ ex:RDEMainEastFacingRoofSectionsToday a building:EastFacingRoofSectionsAggregate
         ]
     ] .
 
-ex:RDEMainSouthEastFacingRoofSectionsToday a building:SouthEastFacingRoofSectionsAggregate ;
+ex:RDEMainSouthEastFacingRoofSectionsToday a building:SouthEastFacingRoofSectionSum ;
     rdfs:label "South-East Facing Roof Sections Aggregate" ;
-    rdfs:comment "An instance of `building:SouthEastFacingRoofSectionsAggregate` that represents all roof sections facing south-east in RDEHospital Main." ;
+    rdfs:comment "An instance of `building:SouthEastFacingRoofSectionSum` that represents all roof sections facing south-east in RDEHospital Main." ;
     ies:eachMemberIsStateOf ex:RDEMainRoofNow ;
     building:hasCombinedSurfaceArea [
         a building:SurfaceArea ;
@@ -131,9 +133,9 @@ ex:RDEMainSouthEastFacingRoofSectionsToday a building:SouthEastFacingRoofSection
         ]
     ] .
 
-ex:RDEMainSouthFacingRoofSectionsToday a building:SouthFacingRoofSectionsAggregate ;
+ex:RDEMainSouthFacingRoofSectionsToday a building:SouthFacingRoofSectionSum ;
     rdfs:label "South Facing Roof Sections Aggregate" ;
-    rdfs:comment "An instance of `building:SouthFacingRoofSectionsAggregate` that represents all roof sections facing south in RDEHospital Main." ;
+    rdfs:comment "An instance of `building:SouthFacingRoofSectionSum` that represents all roof sections facing south in RDEHospital Main." ;
     ies:eachMemberIsStateOf ex:RDEMainRoofNow ;
     building:hasCombinedSurfaceArea [
         a building:SurfaceArea ;
@@ -145,9 +147,9 @@ ex:RDEMainSouthFacingRoofSectionsToday a building:SouthFacingRoofSectionsAggrega
         ]
     ] .
 
-ex:RDEMainSouthWestFacingRoofSectionsToday a building:SouthWestFacingRoofSectionsAggregate ;
+ex:RDEMainSouthWestFacingRoofSectionsToday a building:SouthWestFacingRoofSectionSum ;
     rdfs:label "South-West Facing Roof Sections Aggregate" ;
-    rdfs:comment "An instance of `building:SouthWestFacingRoofSectionsAggregate` that represents all roof sections facing south-west in RDEHospital Main." ;
+    rdfs:comment "An instance of `building:SouthWestFacingRoofSectionSum` that represents all roof sections facing south-west in RDEHospital Main." ;
     ies:eachMemberIsStateOf ex:RDEMainRoofNow ;
     building:hasCombinedSurfaceArea [
         a building:SurfaceArea ;
@@ -159,9 +161,9 @@ ex:RDEMainSouthWestFacingRoofSectionsToday a building:SouthWestFacingRoofSection
         ]
     ] .
 
-ex:RDEMainWestFacingRoofSectionsToday a building:WestFacingRoofSectionsAggregate ;
+ex:RDEMainWestFacingRoofSectionsToday a building:WestFacingRoofSectionSum ;
     rdfs:label "West Facing Roof Sections Aggregate" ;
-    rdfs:comment "An instance of `building:WestFacingRoofSectionsAggregate` that represents all roof sections facing west in RDEHospital Main." ;
+    rdfs:comment "An instance of `building:WestFacingRoofSectionSum` that represents all roof sections facing west in RDEHospital Main." ;
     ies:eachMemberIsStateOf ex:RDEMainRoofNow ;
     building:hasCombinedSurfaceArea [
         a building:SurfaceArea ;
@@ -173,9 +175,9 @@ ex:RDEMainWestFacingRoofSectionsToday a building:WestFacingRoofSectionsAggregate
         ]
     ] .
 
-ex:RDEMainNorthWestFacingRoofSectionsToday a building:NorthWestFacingRoofSectionsAggregate ;
+ex:RDEMainNorthWestFacingRoofSectionsToday a building:NorthWestFacingRoofSectionSum ;
     rdfs:label "North-West Facing Roof Sections Aggregate" ;
-    rdfs:comment "An instance of `building:NorthWestFacingRoofSectionsAggregate` that represents all roof sections facing north-west in RDEHospital Main." ;
+    rdfs:comment "An instance of `building:NorthWestFacingRoofSectionSum` that represents all roof sections facing north-west in RDEHospital Main." ;
     ies:eachMemberIsStateOf ex:RDEMainRoofNow ;
     building:hasCombinedSurfaceArea [
         a building:SurfaceArea ;
@@ -186,3 +188,13 @@ ex:RDEMainNorthWestFacingRoofSectionsToday a building:NorthWestFacingRoofSection
             qudt:value 49.3
         ]
     ] .
+
+ex:RDEMainRoofNow building:isMadeOf building:TileOrStoneOrSlate, building:Plant .
+
+ex:RDEHospital_Main_Solar a building:BuildingState ;
+    ies:isStateOf ex:RDEHospital_Main .
+
+[] a building:SolarPhotovoltaicSystem ;
+    ies:isPartOf ex:RDEHospital_Main_Solar .
+
+    

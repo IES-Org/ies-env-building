@@ -2833,6 +2833,115 @@ building:ArtificialMaterialPortion a rdfs:Class, building:ClassOfStuffPortion ;
     rdfs:comment "An `ies:Entity` that is a portion of `building:artificialMaterial`." ;
     rdfs:subClassOf building:StuffPortion .
 
+#####################  Inspired by roof materials ##################################
+
+### Tile
+building:tile a ies:Stuff ;
+    rdfs:label "tile" ;
+    building:isSumOf building:TilePortion ;
+    rdfs:comment "An instance of `ies:Stuff` consisting of tile used as a construction material. Typically overlapping or interlocking units, which may be flat or curved." .
+
+building:TilePortion a rdfs:Class, building:ClassOfStuffPortion ;
+    rdfs:label "Tile Portion" ;
+    rdfs:comment "An `ies:Entity` that is a portion of `building:tile`." ;
+    rdfs:subClassOf building:StuffPortion .
+
+
+### Slate
+building:slate a ies:Stuff ;
+    rdfs:label "slate" ;
+    building:isSumOf building:SlatePortion ;
+    rdfs:comment "An instance of `ies:Stuff` consisting of slate used as a construction material. Thin, fine-grained rock typically split into flat sheets." .
+
+building:SlatePortion a rdfs:Class, building:ClassOfStuffPortion ;
+    rdfs:label "Slate Portion" ;
+    rdfs:comment "An `ies:Entity` that is a portion of `building:slate`." ;
+    rdfs:subClassOf building:StuffPortion .
+
+
+### Metal
+building:metal a ies:Stuff ;
+    rdfs:label "metal" ;
+    building:isSumOf building:MetalPortion ;
+    rdfs:comment "An instance of `ies:Stuff` consisting of metal used as a construction material. Includes materials such as steel, aluminium, copper, or zinc sheets and components." .
+
+building:MetalPortion a rdfs:Class, building:ClassOfStuffPortion ;
+    rdfs:label "Metal Portion" ;
+    rdfs:comment "An `ies:Entity` that is a portion of `building:metal`." ;
+    rdfs:subClassOf building:StuffPortion .
+
+
+### Plants
+building:plants a ies:Stuff ;
+    rdfs:label "plants" ;
+    building:isSumOf building:PlantsPortion ;
+    rdfs:comment "An instance of `ies:Stuff` consisting of plant-based material used in construction. Typically vegetation and growing medium forming part of a built structure." .
+
+building:PlantsPortion a rdfs:Class, building:ClassOfStuffPortion ;
+    rdfs:label "Plants Portion" ;
+    rdfs:comment "An `ies:Entity` that is a portion of `building:plants`." ;
+    rdfs:subClassOf building:StuffPortion .
+
+
+### Waterproof Membrane
+building:waterproofMembrane a ies:Stuff ;
+    rdfs:label "waterproof membrane" ;
+    building:isSumOf building:WaterproofMembranePortion ;
+    rdfs:comment "An instance of `ies:Stuff` consisting of waterproof membrane material. Includes bitumen, asphalt, flexible synthetic sheets, or liquid-applied coatings providing impermeability." .
+
+building:WaterproofMembranePortion a rdfs:Class, building:ClassOfStuffPortion ;
+    rdfs:label "Waterproof Membrane Portion" ;
+    rdfs:comment "An `ies:Entity` that is a portion of `building:waterproofMembrane`." ;
+    rdfs:subClassOf building:StuffPortion .
+
+
+### Fabric
+building:fabric a ies:Stuff ;
+    rdfs:label "fabric" ;
+    building:isSumOf building:FabricPortion ;
+    rdfs:comment "An instance of `ies:Stuff` consisting of fabric material used in construction. Includes tensile textiles or synthetic fabrics stretched over structural frameworks." .
+
+building:FabricPortion a rdfs:Class, building:ClassOfStuffPortion ;
+    rdfs:label "Fabric Portion" ;
+    rdfs:comment "An `ies:Entity` that is a portion of `building:fabric`." ;
+    rdfs:subClassOf building:StuffPortion .
+
+
+### Glass
+building:glass a ies:Stuff ;
+    rdfs:label "glass" ;
+    building:isSumOf building:GlassPortion ;
+    rdfs:comment "An instance of `ies:Stuff` consisting of glass used as a construction material. Includes hard, transparent, or translucent sheets." .
+
+building:GlassPortion a rdfs:Class, building:ClassOfStuffPortion ;
+    rdfs:label "Glass Portion" ;
+    rdfs:comment "An `ies:Entity` that is a portion of `building:glass`." ;
+    rdfs:subClassOf building:StuffPortion .
+
+
+### Polycarbonate
+building:polycarbonate a ies:Stuff ;
+    rdfs:label "polycarbonate" ;
+    building:isSumOf building:PolycarbonatePortion ;
+    rdfs:comment "An instance of `ies:Stuff` consisting of polycarbonate used as a construction material. A strong, lightweight, transparent thermoplastic sheet." .
+
+building:PolycarbonatePortion a rdfs:Class, building:ClassOfStuffPortion ;
+    rdfs:label "Polycarbonate Portion" ;
+    rdfs:comment "An `ies:Entity` that is a portion of `building:polycarbonate`." ;
+    rdfs:subClassOf building:StuffPortion .
+
+
+### Thatch
+building:thatch a ies:Stuff ;
+    rdfs:label "thatch" ;
+    building:isSumOf building:ThatchPortion ;
+    rdfs:comment "An instance of `ies:Stuff` consisting of thatch used as a construction material. Composed of dry vegetation such as straw, reeds, or palm leaves, layered to form a covering." .
+
+building:ThatchPortion a rdfs:Class, building:ClassOfStuffPortion ;
+    rdfs:label "Thatch Portion" ;
+    rdfs:comment "An `ies:Entity` that is a portion of `building:thatch`." ;
+    rdfs:subClassOf building:StuffPortion .
+
 ### Union helper for (Brick | Block | StonePortion)
 building:Masonry a rdfs:Class, ies:ClassOfEntity ;
     rdfs:label "Masonry" ;
@@ -2843,6 +2952,41 @@ building:Masonry a rdfs:Class, ies:ClassOfEntity ;
 building:Brick rdfs:subClassOf building:Masonry .
 building:Block rdfs:subClassOf building:Masonry .
 building:StonePortion rdfs:subClassOf building:Masonry .
+
+########### Roof Inspired Unions ######################
+
+### Glass Or Polycarbonate
+building:GlassOrPolycarbonate a rdfs:Class, ies:ClassOfEntity ;
+    rdfs:label "Glass Or Polycarbonate" ;
+    rdfs:comment "Union class representing material entities made of glass or polycarbonate." ;
+    rdfs:subClassOf ies:Entity .
+
+# Constituents ⊑ Union
+building:GlassPortion rdfs:subClassOf building:GlassOrPolycarbonate .
+building:PolycarbonatePortion rdfs:subClassOf building:GlassOrPolycarbonate .
+
+
+### Tile Or Stone Or Slate
+building:TileOrStoneOrSlate a rdfs:Class, ies:ClassOfEntity ;
+    rdfs:label "Tile Or Stone Or Slate" ;
+    rdfs:comment "Union class representing material entities made of tile, stone, or slate." ;
+    rdfs:subClassOf ies:Entity .
+
+# Constituents ⊑ Union
+building:TilePortion rdfs:subClassOf building:TileOrStoneOrSlate .
+building:StonePortion rdfs:subClassOf building:TileOrStoneOrSlate .
+building:SlatePortion rdfs:subClassOf building:TileOrStoneOrSlate .
+
+
+### Waterproof Membrane Or Concrete
+building:WaterproofMembraneOrConcrete a rdfs:Class, ies:ClassOfEntity ;
+    rdfs:label "Waterproof Membrane Or Concrete" ;
+    rdfs:comment "Union class representing material entities made of waterproof membrane or concrete." ;
+    rdfs:subClassOf ies:Entity .
+
+# Constituents ⊑ Union
+building:WaterproofMembranePortion rdfs:subClassOf building:WaterproofMembraneOrConcrete .
+building:ConcretePortion rdfs:subClassOf building:WaterproofMembraneOrConcrete .
 
 
 #############################  Design Examples##########################
@@ -2905,50 +3049,50 @@ building:RoofSectionsByCompassOrientation a rdfs:Class, building:ClassOfClassOfR
 
 # 8-point compass classes for roof sections
 
-building:NorthFacingRoofSectionsAggregate a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+building:NorthFacingRoofSectionSum a rdfs:Class, building:RoofSectionsByCompassOrientation ;
     rdfs:label "North Facing Roof Sections" ;
-    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents an aggregation of roof sections which facing north.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
+    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents the sum of roof sections that face north.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
     rdfs:subClassOf building:ClassOfRoofSection ;
     ies:eachMemberIsPartOfSomeMemberOf building:Roof .
 
-building:EastFacingRoofSectionsAggregate a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+building:EastFacingRoofSectionSum a rdfs:Class, building:RoofSectionsByCompassOrientation ;
     rdfs:label "East Facing Roof Sections" ;
-    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents an aggregation of roof sections which facing east.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
+    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents the sum of roof sections that face east.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
     rdfs:subClassOf building:ClassOfRoofSection ;
     ies:eachMemberIsPartOfSomeMemberOf building:Roof .
 
-building:SouthFacingRoofSectionsAggregate a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+building:SouthFacingRoofSectionSum a rdfs:Class, building:RoofSectionsByCompassOrientation ;
     rdfs:label "South Facing Roof Sections" ;
-    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents an aggregation of roof sections which facing south.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
+    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents the sum of roof sections that face south.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
     rdfs:subClassOf building:ClassOfRoofSection ;
     ies:eachMemberIsPartOfSomeMemberOf building:Roof .
 
-building:WestFacingRoofSectionsAggregate a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+building:WestFacingRoofSectionSum a rdfs:Class, building:RoofSectionsByCompassOrientation ;
     rdfs:label "West Facing Roof Sections" ;
-    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents an aggregation of roof sections which facing west.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
+    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents the sum of roof sections that face west.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
     rdfs:subClassOf building:ClassOfRoofSection ;
     ies:eachMemberIsPartOfSomeMemberOf building:Roof .
 
-building:NorthEastFacingRoofSectionsAggregate a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+building:NorthEastFacingRoofSectionSum a rdfs:Class, building:RoofSectionsByCompassOrientation ;
     rdfs:label "North East Facing Roof Sections" ;
-    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents an aggregation of roof sections which facing north east.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
+    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents the sum of roof sections that face north east.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
     rdfs:subClassOf building:ClassOfRoofSection ;
     ies:eachMemberIsPartOfSomeMemberOf building:Roof .
 
-building:SouthEastFacingRoofSectionsAggregate a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+building:SouthEastFacingRoofSectionSum a rdfs:Class, building:RoofSectionsByCompassOrientation ;
     rdfs:label "South East Facing Roof Sections" ;
-    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents an aggregation of roof sections which facing south east.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
+    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents the sum of roof sections that face south east.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
     rdfs:subClassOf building:ClassOfRoofSection ;
     ies:eachMemberIsPartOfSomeMemberOf building:Roof .
 
-building:SouthWestFacingRoofSectionsAggregate a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+building:SouthWestFacingRoofSectionSum a rdfs:Class, building:RoofSectionsByCompassOrientation ;
     rdfs:label "South West Facing Roof Sections" ;
-    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents an aggregation of roof sections which facing south west.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
+    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents the sum of roof sections that face south west.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
     rdfs:subClassOf building:ClassOfRoofSection ;
     ies:eachMemberIsPartOfSomeMemberOf building:Roof .
 
-building:NorthWestFacingRoofSectionsAggregate a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+building:NorthWestFacingRoofSectionSum a rdfs:Class, building:RoofSectionsByCompassOrientation ;
     rdfs:label "North West Facing Roof Sections" ;
-    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents an aggregation of roof sections which facing north west.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
+    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents the sum of roof sections that face north west.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
     rdfs:subClassOf building:ClassOfRoofSection ;
     ies:eachMemberIsPartOfSomeMemberOf building:Roof .

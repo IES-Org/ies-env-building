@@ -83,7 +83,7 @@ ex:FairwindsRoofNow a building:RoofState ;
     ies:inPeriod iso8601:20250101 ;
     ies:isStateOf ex:FairwindsRoof .
 
-ex:FairwindsNorthFacingRoofSectionsToday a building:NorthFacingRoofSectionsAggregate ;
+ex:FairwindsNorthFacingRoofSectionsToday a building:NorthFacingRoofSectionSum ;
     rdfs:label "All North Facing Roof Sections" ;
     rdfs:comment "All roof sections facing north on Fairwinds." ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
@@ -97,7 +97,7 @@ ex:FairwindsNorthFacingRoofSectionsToday a building:NorthFacingRoofSectionsAggre
         ]
     ] .
 
-ex:FairwindsNorthEastFacingRoofSectionsToday a building:NorthEastFacingRoofSectionsAggregate ;
+ex:FairwindsNorthEastFacingRoofSectionsToday a building:NorthEastFacingRoofSectionSum ;
     rdfs:label "All North-East Facing Roof Sections" ;
     rdfs:comment "All roof sections facing north-east on Fairwinds." ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
@@ -111,7 +111,7 @@ ex:FairwindsNorthEastFacingRoofSectionsToday a building:NorthEastFacingRoofSecti
         ]
     ] .
 
-ex:FairwindsEastFacingRoofSectionsToday a building:EastFacingRoofSectionsAggregate ;
+ex:FairwindsEastFacingRoofSectionsToday a building:EastFacingRoofSectionSum ;
     rdfs:label "All East Facing Roof Sections" ;
     rdfs:comment "All roof sections facing east on Fairwinds." ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
@@ -125,7 +125,7 @@ ex:FairwindsEastFacingRoofSectionsToday a building:EastFacingRoofSectionsAggrega
         ]
     ] .
 
-ex:FairwindsSouthEastFacingRoofSectionsToday a building:SouthEastFacingRoofSectionsAggregate ;
+ex:FairwindsSouthEastFacingRoofSectionsToday a building:SouthEastFacingRoofSectionSum ;
     rdfs:label "All South-East Facing Roof Sections" ;
     rdfs:comment "All roof sections facing south-east on Fairwinds." ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
@@ -139,7 +139,7 @@ ex:FairwindsSouthEastFacingRoofSectionsToday a building:SouthEastFacingRoofSecti
         ]
     ] .
 
-ex:FairwindsSouthFacingRoofSectionsToday a building:SouthFacingRoofSectionsAggregate ;
+ex:FairwindsSouthFacingRoofSectionsToday a building:SouthFacingRoofSectionSum ;
     rdfs:label "All South Facing Roof Sections" ;
     rdfs:comment "All roof sections facing south on Fairwinds." ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
@@ -153,7 +153,7 @@ ex:FairwindsSouthFacingRoofSectionsToday a building:SouthFacingRoofSectionsAggre
         ]
     ] .
 
-ex:FairwindsSouthWestFacingRoofSectionsToday a building:SouthWestFacingRoofSectionsAggregate ;
+ex:FairwindsSouthWestFacingRoofSectionsToday a building:SouthWestFacingRoofSectionSum ;
     rdfs:label "All South-West Facing Roof Sections" ;
     rdfs:comment "All roof sections facing south-west on Fairwinds." ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
@@ -167,7 +167,7 @@ ex:FairwindsSouthWestFacingRoofSectionsToday a building:SouthWestFacingRoofSecti
         ]
     ] .
 
-ex:FairwindsWestFacingRoofSectionsToday a building:WestFacingRoofSectionsAggregate ;
+ex:FairwindsWestFacingRoofSectionsToday a building:WestFacingRoofSectionSum ;
     rdfs:label "All West Facing Roof Sections" ;
     rdfs:comment "All roof sections facing west on Fairwinds." ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
@@ -181,7 +181,7 @@ ex:FairwindsWestFacingRoofSectionsToday a building:WestFacingRoofSectionsAggrega
         ]
     ] .
 
-ex:FairwindsNorthWestFacingRoofSectionsToday a building:NorthWestFacingRoofSectionsAggregate ;
+ex:FairwindsNorthWestFacingRoofSectionsToday a building:NorthWestFacingRoofSectionSum ;
     rdfs:label "All North-West Facing Roof Sections" ;
     rdfs:comment "All roof sections facing north-west on Fairwinds." ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
@@ -195,3 +195,4 @@ ex:FairwindsNorthWestFacingRoofSectionsToday a building:NorthWestFacingRoofSecti
         ]
     ].
 
+ex:FairwindsRoofNow building:isMadeOf building:TileOrStoneOrSlate .
