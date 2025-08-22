@@ -3,14 +3,15 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ex: <http://example.com/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies#> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix qudt: <http://qudt.org/schema/qudt/> .
-@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
-@prefix unit: <http://qudt.org/vocab/unit/> .
 @prefix iso8601: <http://iso8601.iso.org/> .
+@prefix my: <http://www.mobile.com/model/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
 @prefix vann: <http://purl.org/vocab/vann/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -2879,7 +2880,12 @@ ex:AllWallsInMyHouseNow a rdfs:Class, building:ClassOfWall, ies:FiniteClassOfEle
     ies:eachMemberIsPartOf ex:MyHouseNow .
 
 ##############################  Roof Section "Fusions" ##########################
-building:ClassOfRoofSection a rdfs:Class ;
+building:ClassOfClassOfRoofSection a rdfs:Class ;
+    rdfs:label "Class of Class of Roof Section" ;
+    rdfs:comment "A class that represents a category of `ies:ClassOfRoofSection` based on shared characteristics." ;
+    rdfs:subClassOf ies:ClassOfRoofSection .
+
+building:ClassOfClassOfRoofSection a rdfs:Class ;
     rdfs:label "Class of Class of Roof Section" ;
     rdfs:comment "A class that represents a category of `ies:ClassOfRoofSection` based on shared characteristics." ;
     rdfs:subClassOf ies:ClassOfBuiltEntity .
@@ -2973,3 +2979,14 @@ ex:AllMyNorthFacingRoofSectionsToday a building:AllNorthFacingRoofSections ;
                     qudt:unit unit:M2 ;
                     qudt:value 84 ]
     ].
+
+ex:SA840M2 a building:SurfaceArea ;
+    qudt:hasQuantity [
+                    a qudt:Quantity ;
+                    qudt:hasQuantityKind quantitykind:Area ;
+                    qudt:unit unit:M2 ;
+                    qudt:value 840 
+                ] .
+
+ ex:MyRoofSurfaceAreaNow a building:RoofState, ex:SA840M2 .
+    
