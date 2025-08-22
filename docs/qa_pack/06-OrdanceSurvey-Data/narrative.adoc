@@ -336,9 +336,61 @@ In some cases the code list provides for various mixed materials, like plaster a
 
 `ex:MyBuilding building:madeOf building:Plaster, building:Timber .`
 
+=== Building Roof Orientation
+
+This attribute consists of eight directional values in square metres, used for specifying the shape of a roof; more detailed about its format are provided link:https://docs.os.uk/osngd/data-structure/buildings/building-features/building[here].  For example, roofshapeaspect_areafacingnorth_m2.  "The sum of all roof face areas with an aspect >= 337.5° and < 360° or >= 0 and < 22.5°. Note that this measured area value is geometric (3D) rather than the planimetric (2D) measured area represented by geometry_area_m2."
+
+Beyond this, the data concerns the collective area size of these roof sections in the various orientations.  In order to accommodate this we add classes for each.  We will list here just the first one and the others all follow this pattern.
+
+```turtle
+building:NorthFacingRoofSectionsAggregate a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "North Facing Roof Sections" ;
+    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents an aggregation of roof sections which facing north.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
+    rdfs:subClassOf building:ClassOfRoofSection ;
+    ies:eachMemberIsPartOfSomeMemberOf building:Roof .
+```
+
+While we have established property patterns in IES which utilize or descend from `rdfs:type`, we add a short-cut relationship to assert the aggregate total surface area in order to facilitate understanding and expressiveness.
+
+```turtle
+building:hasCombinedSurfaceArea a owl:ObjectProperty ;
+    rdfs:label "has combined surface area" ;
+    rdfs:comment "A relationship that asserts the aggregate has particular total surface area" ;
+    rdfs:domain ies:ClassOfEntity ;
+    rdfs:range building:SurfaceArea ;
+    rdfs:subPropertyOf ies:relationship .
+```
+
+We can now assert the areas of any of the eight orientations as follows:
+
+```turtle
+ex:FairwindsNorthFacingRoofSectionsToday a building:NorthFacingRoofSectionsAggregate ;
+    rdfs:label "Fairwinds North Facing Roof Sections" ;
+    rdfs:comment "All roof sections facing north on Fairwinds." ;
+    ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
+    building:hasCombinedSurfaceArea [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+            a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 0.0
+        ]
+    ] .
+```
+
+=== Roof shape
+
+This attribute is used for specifying the shape and pitch of the roof of a building.
+
+link:https://docs.os.uk/osngd/code-lists/code-lists-overview/roofshapevalue[See code values]
+
+=== Solar panel presence
+
+The existence of *any* solar panels.
 
 
-== Building Connectivity
+=== Building Connectivity
 
 The OS NGD provides a `Connectivity` attribute for buildings, which indicates how the building is connected to other buildings or structures. This is useful for understanding the relationships between buildings and their surroundings, such as whether they are physically connected or adjacent to other structures.
 
@@ -670,20 +722,6 @@ link:https://docs.os.uk/osngd/code-lists/code-lists-overview/buildingpartdescrip
 === Basement
 
 This attribute is meant for recording (i) the presence of basement in a building, and (ii) and whether the basement in question hosts a self-contained flat.
-
-=== Roof aspect
-
-This attribute consists of eight directional values in square metres, used for specifying the shape of a roof; more detailed about its format are provided link:https://docs.os.uk/osngd/data-structure/buildings/building-features/building[here].  For example, roofshapeaspect_areafacingnorth_m2.  "The sum of all roof face areas with an aspect >= 337.5° and < 360° or >= 0 and < 22.5°. Note that this measured area value is geometric (3D) rather than the planimetric (2D) measured area represented by geometry_area_m2."
-
-=== Roof shape
-
-This attribute is used for specifying the shape and pitch of the roof of a building.
-
-link:https://docs.os.uk/osngd/code-lists/code-lists-overview/roofshapevalue[See code values]
-
-=== Solar panel presence
-
-The existence of *any* solar panels.
 
 === Physical level
 

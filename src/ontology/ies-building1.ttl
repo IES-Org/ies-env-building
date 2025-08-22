@@ -2880,6 +2880,14 @@ ex:AllWallsInMyHouseNow a rdfs:Class, building:ClassOfWall, ies:FiniteClassOfEle
     ies:eachMemberIsPartOf ex:MyHouseNow .
 
 ##############################  Roof Section "Fusions" ##########################
+
+building:hasCombinedSurfaceArea a owl:ObjectProperty ;
+    rdfs:label "has combined surface area" ;
+    rdfs:comment "A relationship that asserts the aggregate has particular total surface area" ;
+    rdfs:domain ies:ClassOfEntity ;
+    rdfs:range building:SurfaceArea ;
+    rdfs:subPropertyOf ies:relationship .
+
 building:ClassOfClassOfRoofSection a rdfs:Class ;
     rdfs:label "Class of Class of Roof Section" ;
     rdfs:comment "A class that represents a category of `ies:ClassOfRoofSection` based on shared characteristics." ;
@@ -2895,98 +2903,52 @@ building:RoofSectionsByCompassOrientation a rdfs:Class, building:ClassOfClassOfR
     rdfs:comment "A `ies:ClassOfClassOfRoofSection` that classifies roof sections by their  compass orientation" ;
     rdfs:subClassOf ies:ClassOfRoofSection .
 
-building:AllNorthFacingRoofSections a rdfs:Class, building:RoofSectionsByCompassOrientation ;
-    rdfs:label "All North Facing Roof Sections" ;
-    rdfs:comment "A `ies:ClassOfRoofSection` that represents all roof sections facing north." ;
-    rdfs:subClassOf building:ClassOfRoofSection ;
-    ies:eachMemberIsPartOfSomeMemberOf building:Roof .
-
 # 8-point compass classes for roof sections
 
-building:AllNorthFacingRoofSections a rdfs:Class, building:RoofSectionsByCompassOrientation ;
-    rdfs:label "All North Facing Roof Sections" ;
-    rdfs:comment "A `ies:ClassOfRoofSection` that represents all roof sections facing north." ;
+building:NorthFacingRoofSectionsAggregate a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "North Facing Roof Sections" ;
+    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents an aggregation of roof sections which facing north.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
     rdfs:subClassOf building:ClassOfRoofSection ;
     ies:eachMemberIsPartOfSomeMemberOf building:Roof .
 
-building:AllNorthEastFacingRoofSections a rdfs:Class, building:RoofSectionsByCompassOrientation ;
-    rdfs:label "All North-East Facing Roof Sections" ;
-    rdfs:comment "A `ies:ClassOfRoofSection` that represents all roof sections facing north-east." ;
+building:EastFacingRoofSectionsAggregate a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "East Facing Roof Sections" ;
+    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents an aggregation of roof sections which facing east.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
     rdfs:subClassOf building:ClassOfRoofSection ;
     ies:eachMemberIsPartOfSomeMemberOf building:Roof .
 
-building:AllEastFacingRoofSections a rdfs:Class, building:RoofSectionsByCompassOrientation ;
-    rdfs:label "All East Facing Roof Sections" ;
-    rdfs:comment "A `ies:ClassOfRoofSection` that represents all roof sections facing east." ;
+building:SouthFacingRoofSectionsAggregate a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "South Facing Roof Sections" ;
+    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents an aggregation of roof sections which facing south.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
     rdfs:subClassOf building:ClassOfRoofSection ;
     ies:eachMemberIsPartOfSomeMemberOf building:Roof .
 
-building:AllSouthEastFacingRoofSections a rdfs:Class, building:RoofSectionsByCompassOrientation ;
-    rdfs:label "All South-East Facing Roof Sections" ;
-    rdfs:comment "A `ies:ClassOfRoofSection` that represents all roof sections facing south-east." ;
+building:WestFacingRoofSectionsAggregate a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "West Facing Roof Sections" ;
+    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents an aggregation of roof sections which facing west.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
     rdfs:subClassOf building:ClassOfRoofSection ;
     ies:eachMemberIsPartOfSomeMemberOf building:Roof .
 
-building:AllSouthFacingRoofSections a rdfs:Class, building:RoofSectionsByCompassOrientation ;
-    rdfs:label "All South Facing Roof Sections" ;
-    rdfs:comment "A `ies:ClassOfRoofSection` that represents all roof sections facing south." ;
+building:NorthEastFacingRoofSectionsAggregate a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "North East Facing Roof Sections" ;
+    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents an aggregation of roof sections which facing north east.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
     rdfs:subClassOf building:ClassOfRoofSection ;
     ies:eachMemberIsPartOfSomeMemberOf building:Roof .
 
-building:AllSouthWestFacingRoofSections a rdfs:Class, building:RoofSectionsByCompassOrientation ;
-    rdfs:label "All South-West Facing Roof Sections" ;
-    rdfs:comment "A `ies:ClassOfRoofSection` that represents all roof sections facing south-west." ;
+building:SouthEastFacingRoofSectionsAggregate a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "South East Facing Roof Sections" ;
+    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents an aggregation of roof sections which facing south east.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
     rdfs:subClassOf building:ClassOfRoofSection ;
     ies:eachMemberIsPartOfSomeMemberOf building:Roof .
 
-building:AllWestFacingRoofSections a rdfs:Class, building:RoofSectionsByCompassOrientation ;
-    rdfs:label "All West Facing Roof Sections" ;
-    rdfs:comment "A `ies:ClassOfRoofSection` that represents all roof sections facing west." ;
+building:SouthWestFacingRoofSectionsAggregate a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "South West Facing Roof Sections" ;
+    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents an aggregation of roof sections which facing south west.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
     rdfs:subClassOf building:ClassOfRoofSection ;
     ies:eachMemberIsPartOfSomeMemberOf building:Roof .
 
-building:AllNorthWestFacingRoofSections a rdfs:Class, building:RoofSectionsByCompassOrientation ;
-    rdfs:label "All North-West Facing Roof Sections" ;
-    rdfs:comment "A `ies:ClassOfRoofSection` that represents all roof sections facing north-west." ;
+building:NorthWestFacingRoofSectionsAggregate a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "North West Facing Roof Sections" ;
+    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents an aggregation of roof sections which facing north west.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
     rdfs:subClassOf building:ClassOfRoofSection ;
     ies:eachMemberIsPartOfSomeMemberOf building:Roof .
-
-#############################  Testing roof orientation data ##########################
-
-ex:MyHouse a building:Building ;
-    rdfs:label "My House" ;
-    rdfs:comment "An instance of `building:Building` that represents the physical structure of my house." .
-
-ex:MyRoof a building:Roof ;
-    rdfs:label "My Roof" ;
-    rdfs:comment "An instance of `building:Roof` that represents the roof of my house." ;
-    ies:isPartOf ex:MyHouse .
-
-iso8601:20250101 a ies:ParticularPeriod .
-
-ex:MyRoofNow a building:RoofState ;
-    ies:inPeriod iso8601:20250101 .
-
-ex:AllMyNorthFacingRoofSectionsToday a building:AllNorthFacingRoofSections ;
-    rdfs:label "All North Facing Roof Sections" ;
-    rdfs:comment "An instance of `building:AllNorthFacingRoofSections` that represents all roof sections facing north in my house." ;
-    ies:eachMemberIsStateOf ex:MyRoofNow ;
-    rdfs:subClassOf [
-        a building:SurfaceArea ;
-        building:hasQuantity [
-                    a qudt:Quantity ;
-                    qudt:hasQuantityKind quantitykind:Area ;
-                    qudt:unit unit:M2 ;
-                    qudt:value 84 ]
-    ].
-
-ex:SA840M2 a building:SurfaceArea ;
-    qudt:hasQuantity [
-                    a qudt:Quantity ;
-                    qudt:hasQuantityKind quantitykind:Area ;
-                    qudt:unit unit:M2 ;
-                    qudt:value 840 
-                ] .
-
- ex:MyRoofSurfaceAreaNow a building:RoofState, ex:SA840M2 .
-    

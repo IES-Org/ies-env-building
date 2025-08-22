@@ -1,161 +1,162 @@
-@prefix ns1: <http://informationexchangestandard.org/ont/ies#> .
-@prefix ns2: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix data: <http://ndtp.co.uk/data#> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies#> .
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<http://ndtp.co.uk/data#AllAssessedFloorSectionsNoInsulationInFloor_100110434876_20250331> a ns2:AllAssessedFloorSection ;
-    ns1:isPartOf <http://ndtp.co.uk/data#AllAssessedFloorSections_100110434876>,
-        <http://ndtp.co.uk/data#AllAssessedFloorsNoInsulationInFloor_100110434876_20250331> .
+data:AllAssessedFloorSectionsNoInsulationInFloor_100110434876_20250331 a building:AllAssessedFloorSection ;
+    ies:isPartOf data:AllAssessedFloorSections_100110434876,
+        data:AllAssessedFloorsNoInsulationInFloor_100110434876_20250331 .
 
-<http://ndtp.co.uk/data#AssessFloorConstruction_100110434876_20250331> a ns2:AssessFloorConstruction ;
-    ns2:assessedStateForEnergyPerformance <http://ndtp.co.uk/data#AllAssessedFloorSectionsSolidFloor_100110434876_20250331> ;
-    ns1:isPartOf <http://ndtp.co.uk/data#EPCAssessment_100110434876_20250331> .
+data:AssessFloorConstruction_100110434876_20250331 a building:AssessFloorConstruction ;
+    building:assessedStateForEnergyPerformance data:AllAssessedFloorSectionsSolidFloor_100110434876_20250331 ;
+    ies:isPartOf data:EPCAssessment_100110434876_20250331 .
 
-<http://ndtp.co.uk/data#AssessRoofInsulation_100110434876_20250331> a ns2:DetermineRoofInsulationLocation ;
-    ns2:assessedStateForEnergyPerformance <http://ndtp.co.uk/data#AllAssessedRoofSections_100110434876_20250331> ;
-    ns1:isPartOf <http://ndtp.co.uk/data#EPCAssessment_100110434876_20250331> .
+data:AssessRoofInsulation_100110434876_20250331 a building:DetermineRoofInsulationLocation ;
+    building:assessedStateForEnergyPerformance data:AllAssessedRoofSections_100110434876_20250331 ;
+    ies:isPartOf data:EPCAssessment_100110434876_20250331 .
 
-<http://ndtp.co.uk/data#AssessWallConstruction_100110434876_20250331> a ns2:AssessWallConstruction ;
-    ns2:assessedStateForEnergyPerformance <http://ndtp.co.uk/data#AllAssessedWallSectionsCavityWall_100110434876_20250331> ;
-    ns1:isPartOf <http://ndtp.co.uk/data#EPCAssessment_100110434876_20250331> .
+data:AssessWallConstruction_100110434876_20250331 a building:AssessWallConstruction ;
+    building:assessedStateForEnergyPerformance data:AllAssessedWallSectionsCavityWall_100110434876_20250331 ;
+    ies:isPartOf data:EPCAssessment_100110434876_20250331 .
 
-<http://ndtp.co.uk/data#AssessWallInsulation_100110434876_20250331> a ns2:AssessWallInsulation ;
-    ns2:assessedStateForEnergyPerformance <http://ndtp.co.uk/data#AllAssessedWallSectionsInsulatedWall_100110434876_20250331> ;
-    ns1:isPartOf <http://ndtp.co.uk/data#EPCAssessment_100110434876_20250331> .
+data:AssessWallInsulation_100110434876_20250331 a building:AssessWallInsulation ;
+    building:assessedStateForEnergyPerformance data:AllAssessedWallSectionsInsulatedWall_100110434876_20250331 ;
+    ies:isPartOf data:EPCAssessment_100110434876_20250331 .
 
-<http://ndtp.co.uk/data#AssessWindowInsulation_100110434876_20250331> a ns2:AssessWindowInsulation ;
-    ns2:assessedStateForEnergyPerformance <http://ndtp.co.uk/data#AllAssessedWindowsDoubleGlazing_100110434876_20250331> ;
-    ns1:isPartOf <http://ndtp.co.uk/data#EPCAssessment_100110434876_20250331> .
+data:AssessWindowInsulation_100110434876_20250331 a building:AssessWindowInsulation ;
+    building:assessedStateForEnergyPerformance data:AllAssessedWindowsDoubleGlazing_100110434876_20250331 ;
+    ies:isPartOf data:EPCAssessment_100110434876_20250331 .
 
-<http://ndtp.co.uk/data#BuiltForm_100110434876_20250331> a ns2:MidTerrace ;
-    ns1:isPartOf <http://ndtp.co.uk/data#StructureUnitState_100110434876_20250331> ;
-    ns1:isStateOf <http://ndtp.co.uk/data#StructureUnit_100110434876> .
+data:BuiltForm_100110434876_20250331 a building:MidTerrace ;
+    ies:isPartOf data:StructureUnitState_100110434876_20250331 ;
+    ies:isStateOf data:StructureUnit_100110434876 .
 
-<http://ndtp.co.uk/data#EnergyPerformanceAssessmentResult_100110434876_20250331> a ns2:EnergyPerformanceAssessmentResult ;
-    ns2:lodgementDate <http://iso8601.iso.org/2025-03-31> ;
-    ns1:isParticipantIn <http://ndtp.co.uk/data#EPCAssessment_100110434876_20250331> .
+data:EnergyPerformanceAssessmentResult_100110434876_20250331 a building:EnergyPerformanceAssessmentResult ;
+    building:lodgementDate <http://iso8601.iso.org/2025-03-31> ;
+    ies:isParticipantIn data:EPCAssessment_100110434876_20250331 .
 
-<http://ndtp.co.uk/data#EnergyPerformanceCertificateCreated_100110434876_20250331> a ns1:Created ;
-    ns1:inPeriod <http://iso8601.iso.org/2025-03-31> ;
-    ns1:isPartOf <http://ndtp.co.uk/data#EPCAssessment_100110434876_20250331> ;
-    ns1:isStateOf <http://ndtp.co.uk/data#EnergyPerformanceCertificate_100110434876_20250331> .
+data:EnergyPerformanceCertificateCreated_100110434876_20250331 a ies:Created ;
+    ies:inPeriod <http://iso8601.iso.org/2025-03-31> ;
+    ies:isPartOf data:EPCAssessment_100110434876_20250331 ;
+    ies:isStateOf data:EnergyPerformanceCertificate_100110434876_20250331 .
 
-<http://ndtp.co.uk/data#EnvironmentalImpactRatingCalculation_100110434876_20250331> a ns2:EnvironmentalImpactRatingCalculation ;
-    ns2:assessedStateForEnergyPerformance [ a <http://ndtp.co.uk/data#EnvironmentalImpactRating_100110434876_20250331> ;
-            ns1:isPartOf <http://ndtp.co.uk/data#StructureUnitState_100110434876_20250331> ;
-            ns1:isStateOf <http://ndtp.co.uk/data#StructureUnit_100110434876> ] ;
-    ns1:isPartOf <http://ndtp.co.uk/data#EPCAssessment_100110434876_20250331> .
+data:EnvironmentalImpactRatingCalculation_100110434876_20250331 a building:EnvironmentalImpactRatingCalculation ;
+    building:assessedStateForEnergyPerformance [ a data:EnvironmentalImpactRating_100110434876_20250331 ;
+            ies:isPartOf data:StructureUnitState_100110434876_20250331 ;
+            ies:isStateOf data:StructureUnit_100110434876 ] ;
+    ies:isPartOf data:EPCAssessment_100110434876_20250331 .
 
-<http://ndtp.co.uk/data#MainPurposeOfUse_100110434876_20250331> a ns2:ResidentialDwelling ;
-    ns1:isPartOf <http://ndtp.co.uk/data#StructureUnitState_100110434876_20250331> ;
-    ns1:isStateOf <http://ndtp.co.uk/data#StructureUnit_100110434876> .
+data:MainPurposeOfUse_100110434876_20250331 a building:ResidentialDwelling ;
+    ies:isPartOf data:StructureUnitState_100110434876_20250331 ;
+    ies:isStateOf data:StructureUnit_100110434876 .
 
-<http://ndtp.co.uk/data#SAPRatingCalculation_100110434876_20250331> a ns2:SAPRatingCalculation ;
-    ns2:assessedStateForEnergyPerformance [ a <http://ndtp.co.uk/data#SAPRating_100110434876_20250331> ;
-            ns1:isPartOf <http://ndtp.co.uk/data#StructureUnitState_100110434876_20250331> ;
-            ns1:isStateOf <http://ndtp.co.uk/data#StructureUnit_100110434876> ] ;
-    ns1:isPartOf <http://ndtp.co.uk/data#EPCAssessment_100110434876_20250331> .
+data:SAPRatingCalculation_100110434876_20250331 a building:SAPRatingCalculation ;
+    building:assessedStateForEnergyPerformance [ a data:SAPRating_100110434876_20250331 ;
+            ies:isPartOf data:StructureUnitState_100110434876_20250331 ;
+            ies:isStateOf data:StructureUnit_100110434876 ] ;
+    ies:isPartOf data:EPCAssessment_100110434876_20250331 .
 
-<http://ndtp.co.uk/data#StructureUnitType_100110434876_20250331> a ns2:House ;
-    ns1:isPartOf <http://ndtp.co.uk/data#StructureUnitState_100110434876_20250331> ;
-    ns1:isStateOf <http://ndtp.co.uk/data#StructureUnit_100110434876> .
+data:StructureUnitType_100110434876_20250331 a building:House ;
+    ies:isPartOf data:StructureUnitState_100110434876_20250331 ;
+    ies:isStateOf data:StructureUnit_100110434876 .
 
-<http://ndtp.co.uk/data#AllAssessedFloorSectionsSolidFloor_100110434876_20250331> a ns2:AllAssessedFloorSection ;
-    ns1:isPartOf <http://ndtp.co.uk/data#AllAssessedFloorSections_100110434876>,
-        <http://ndtp.co.uk/data#AllAssessedFloorsSolidFloor_100110434876_20250331> .
+data:AllAssessedFloorSectionsSolidFloor_100110434876_20250331 a building:AllAssessedFloorSection ;
+    ies:isPartOf data:AllAssessedFloorSections_100110434876,
+        data:AllAssessedFloorsSolidFloor_100110434876_20250331 .
 
-<http://ndtp.co.uk/data#AllAssessedFloorsNoInsulationInFloor_100110434876_20250331> a ns2:AllAssessedFloor,
-        ns2:NoInsulationInFloor ;
-    ns1:isPartOf <http://ndtp.co.uk/data#StructureUnitState_100110434876_20250331> ;
-    ns1:isStateOf <http://ndtp.co.uk/data#AllAssessedFloors_100110434876> .
+data:AllAssessedFloorsNoInsulationInFloor_100110434876_20250331 a building:AllAssessedFloor,
+        building:NoInsulationInFloor ;
+    ies:isPartOf data:StructureUnitState_100110434876_20250331 ;
+    ies:isStateOf data:AllAssessedFloors_100110434876 .
 
-<http://ndtp.co.uk/data#AllAssessedFloorsSolidFloor_100110434876_20250331> a ns2:AllAssessedFloor,
-        ns2:SolidFloor ;
-    ns1:isPartOf <http://ndtp.co.uk/data#StructureUnitState_100110434876_20250331> ;
-    ns1:isStateOf <http://ndtp.co.uk/data#AllAssessedFloors_100110434876> .
+data:AllAssessedFloorsSolidFloor_100110434876_20250331 a building:AllAssessedFloor,
+        building:SolidFloor ;
+    ies:isPartOf data:StructureUnitState_100110434876_20250331 ;
+    ies:isStateOf data:AllAssessedFloors_100110434876 .
 
-<http://ndtp.co.uk/data#AllAssessedRoofSections_100110434876> a ns2:AllAssessedRoofSection ;
-    ns1:isPartOf <http://ndtp.co.uk/data#AllAssessedRoof_100110434876> .
+data:AllAssessedRoofSections_100110434876 a building:AllAssessedRoofSection ;
+    ies:isPartOf data:AllAssessedRoof_100110434876 .
 
-<http://ndtp.co.uk/data#AllAssessedRoofSections_100110434876_20250331> a ns2:AllAssessedRoofSection ;
-    ns1:isPartOf <http://ndtp.co.uk/data#AllAssessedRoofSections_100110434876>,
-        <http://ndtp.co.uk/data#AllAssessedRoof_100110434876_20250331> .
+data:AllAssessedRoofSections_100110434876_20250331 a building:AllAssessedRoofSection ;
+    ies:isPartOf data:AllAssessedRoofSections_100110434876,
+        data:AllAssessedRoof_100110434876_20250331 .
 
-<http://ndtp.co.uk/data#AllAssessedRoof_100110434876_20250331> a ns2:250mm_Insulation,
-        ns2:AllAssessedRoof,
-        ns2:LoftInsulation,
-        ns2:PitchedRoof ;
-    ns1:isPartOf <http://ndtp.co.uk/data#StructureUnitState_100110434876_20250331> ;
-    ns1:isStateOf <http://ndtp.co.uk/data#AllAssessedRoof_100110434876> .
+data:AllAssessedRoof_100110434876_20250331 a building:250mm_Insulation,
+        building:AllAssessedRoof,
+        building:LoftInsulation,
+        building:PitchedRoof ;
+    ies:isPartOf data:StructureUnitState_100110434876_20250331 ;
+    ies:isStateOf data:AllAssessedRoof_100110434876 .
 
-<http://ndtp.co.uk/data#AllAssessedWallSectionsCavityWall_100110434876_20250331> a ns2:AllAssessedWallSection ;
-    ns1:isPartOf <http://ndtp.co.uk/data#AllAssessedWallSections_100110434876>,
-        <http://ndtp.co.uk/data#AllAssessedWallsCavityWall_100110434876_20250331> .
+data:AllAssessedWallSectionsCavityWall_100110434876_20250331 a building:AllAssessedWallSection ;
+    ies:isPartOf data:AllAssessedWallSections_100110434876,
+        data:AllAssessedWallsCavityWall_100110434876_20250331 .
 
-<http://ndtp.co.uk/data#AllAssessedWallSectionsInsulatedWall_100110434876_20250331> a ns2:AllAssessedWallSection ;
-    ns1:isPartOf <http://ndtp.co.uk/data#AllAssessedWallSections_100110434876>,
-        <http://ndtp.co.uk/data#AllAssessedWallsInsulatedWall_100110434876_20250331> .
+data:AllAssessedWallSectionsInsulatedWall_100110434876_20250331 a building:AllAssessedWallSection ;
+    ies:isPartOf data:AllAssessedWallSections_100110434876,
+        data:AllAssessedWallsInsulatedWall_100110434876_20250331 .
 
-<http://ndtp.co.uk/data#AllAssessedWallsCavityWall_100110434876_20250331> a ns2:AllAssessedWall,
-        ns2:CavityWall ;
-    ns1:isPartOf <http://ndtp.co.uk/data#StructureUnitState_100110434876_20250331> ;
-    ns1:isStateOf <http://ndtp.co.uk/data#AllAssessedWalls_100110434876> .
+data:AllAssessedWallsCavityWall_100110434876_20250331 a building:AllAssessedWall,
+        building:CavityWall ;
+    ies:isPartOf data:StructureUnitState_100110434876_20250331 ;
+    ies:isStateOf data:AllAssessedWalls_100110434876 .
 
-<http://ndtp.co.uk/data#AllAssessedWallsInsulatedWall_100110434876_20250331> a ns2:AllAssessedWall,
-        ns2:InsulatedWall ;
-    ns1:isPartOf <http://ndtp.co.uk/data#StructureUnitState_100110434876_20250331> ;
-    ns1:isStateOf <http://ndtp.co.uk/data#AllAssessedWalls_100110434876> .
+data:AllAssessedWallsInsulatedWall_100110434876_20250331 a building:AllAssessedWall,
+        building:InsulatedWall ;
+    ies:isPartOf data:StructureUnitState_100110434876_20250331 ;
+    ies:isStateOf data:AllAssessedWalls_100110434876 .
 
-<http://ndtp.co.uk/data#AllAssessedWindowsDoubleGlazing_100110434876_20250331> a ns2:AllAssessedWindows,
-        ns2:DoubleGlazing ;
-    ns1:isPartOf <http://ndtp.co.uk/data#StructureUnitState_100110434876_20250331> ;
-    ns1:isStateOf <http://ndtp.co.uk/data#AllAssessedWindows_100110434876> .
+data:AllAssessedWindowsDoubleGlazing_100110434876_20250331 a building:AllAssessedWindows,
+        building:DoubleGlazing ;
+    ies:isPartOf data:StructureUnitState_100110434876_20250331 ;
+    ies:isStateOf data:AllAssessedWindows_100110434876 .
 
-<http://ndtp.co.uk/data#AllAssessedWindows_100110434876> a ns2:AllAssessedWindows ;
-    ns1:isPartOf <http://ndtp.co.uk/data#StructureUnit_100110434876> .
+data:AllAssessedWindows_100110434876 a building:AllAssessedWindows ;
+    ies:isPartOf data:StructureUnit_100110434876 .
 
-<http://ndtp.co.uk/data#EnergyPerformanceCertificate_100110434876_20250331> a ns2:UK_DOM_EPC_D .
+data:EnergyPerformanceCertificate_100110434876_20250331 a building:UK_DOM_EPC_D .
 
-<http://ndtp.co.uk/data#EnvironmentalImpactRating_100110434876_20250331> a ns2:EnvironmentalImpactRating ;
-    ns1:allHaveCharacteristic [ a ns2:EnvironmentalImpactRatingValue ;
-            ns1:hasValue [ a ns1:MeasureValue ;
-                    ns1:representationValue 49 ] ] .
+data:EnvironmentalImpactRating_100110434876_20250331 a building:EnvironmentalImpactRating ;
+    ies:allHaveCharacteristic [ a building:EnvironmentalImpactRatingValue ;
+            ies:hasValue [ a ies:MeasureValue ;
+                    ies:representationValue 49 ] ] .
 
-<http://ndtp.co.uk/data#SAPRating_100110434876_20250331> a ns2:SAPRating ;
-    ns1:allHaveCharacteristic [ a ns2:SAPRatingValue ;
-            ns1:hasValue [ a ns1:MeasureValue ;
-                    ns1:representationValue 56 ] ] .
+data:SAPRating_100110434876_20250331 a building:SAPRating ;
+    ies:allHaveCharacteristic [ a building:SAPRatingValue ;
+            ies:hasValue [ a ies:MeasureValue ;
+                    ies:representationValue 56 ] ] .
 
-<http://ndtp.co.uk/data#AllAssessedFloorSections_100110434876> a ns2:AllAssessedFloorSection ;
-    ns1:isPartOf <http://ndtp.co.uk/data#AllAssessedFloors_100110434876> .
+data:AllAssessedFloorSections_100110434876 a building:AllAssessedFloorSection ;
+    ies:isPartOf data:AllAssessedFloors_100110434876 .
 
-<http://ndtp.co.uk/data#AllAssessedRoof_100110434876> a ns2:AllAssessedRoof ;
-    ns1:isPartOf <http://ndtp.co.uk/data#Building_100110434876> .
+data:AllAssessedRoof_100110434876 a building:AllAssessedRoof ;
+    ies:isPartOf data:Building_100110434876 .
 
-<http://ndtp.co.uk/data#AllAssessedWallSections_100110434876> a ns2:AllAssessedWallSection ;
-    ns1:isPartOf <http://ndtp.co.uk/data#AllAssessedWalls_100110434876> .
+data:AllAssessedWallSections_100110434876 a building:AllAssessedWallSection ;
+    ies:isPartOf data:AllAssessedWalls_100110434876 .
 
-<http://ndtp.co.uk/data#AllAssessedFloors_100110434876> a ns2:AllAssessedFloor ;
-    ns1:isPartOf <http://ndtp.co.uk/data#Building_100110434876> .
+data:AllAssessedFloors_100110434876 a building:AllAssessedFloor ;
+    ies:isPartOf data:Building_100110434876 .
 
-<http://ndtp.co.uk/data#AllAssessedWalls_100110434876> a ns2:AllAssessedWall ;
-    ns1:isPartOf <http://ndtp.co.uk/data#Building_100110434876> .
+data:AllAssessedWalls_100110434876 a building:AllAssessedWall ;
+    ies:isPartOf data:Building_100110434876 .
 
-<http://ndtp.co.uk/data#Building_100110434876> a ns2:Building ;
-    ns1:inLocation <http://ndtp.co.uk/data#Location_100110434876> .
+data:Building_100110434876 a building:Building ;
+    ies:inLocation data:Location_100110434876 .
 
-<http://ndtp.co.uk/data#StructureUnit_100110434876> a ns2:StructureUnit ;
-    ns1:inLocation <http://ndtp.co.uk/data#AddressableLocation_100110434876>,
-        <http://ndtp.co.uk/data#LocationPoint_100110434876>,
-        <http://ndtp.co.uk/data#Location_100110434876> ;
-    ns1:isIdentifiedBy <http://ndtp.co.uk/data#FirstLineOfAddress_100110434876>,
-        <http://ndtp.co.uk/data#PCODE_DH6_3AG>,
-        <http://ndtp.co.uk/data#TOID_100110434876>,
-        <http://ndtp.co.uk/data#UPRN_100110434876> ;
-    ns1:isPartOf <http://ndtp.co.uk/data#Building_100110434876> .
+data:StructureUnit_100110434876 a building:StructureUnit ;
+    ies:inLocation data:AddressableLocation_100110434876,
+        data:LocationPoint_100110434876,
+        data:Location_100110434876 ;
+    ies:isIdentifiedBy data:FirstLineOfAddress_100110434876,
+        data:PCODE_DH6_3AG,
+        data:TOID_100110434876,
+        data:UPRN_100110434876 ;
+    ies:isPartOf data:Building_100110434876 .
 
-<http://ndtp.co.uk/data#EPCAssessment_100110434876_20250331> a ns2:EPCAssessment ;
-    ns2:assessedStateForEnergyPerformance <http://ndtp.co.uk/data#StructureUnitState_100110434876_20250331> .
+data:EPCAssessment_100110434876_20250331 a building:EPCAssessment ;
+    building:assessedStateForEnergyPerformance data:StructureUnitState_100110434876_20250331 .
 
-<http://ndtp.co.uk/data#StructureUnitState_100110434876_20250331> a ns2:StructureUnitState ;
-    ns1:isStateOf <http://ndtp.co.uk/data#StructureUnit_100110434876> .
+data:StructureUnitState_100110434876_20250331 a building:StructureUnitState ;
+    ies:isStateOf data:StructureUnit_100110434876 .
 

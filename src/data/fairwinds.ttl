@@ -3,6 +3,7 @@
 @prefix ex: <http://example.com/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies#> .
 @prefix iso8601: <http://iso8601.iso.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -79,13 +80,14 @@ ex:FairwindsRoof a building:Roof ;
 iso8601:20250101 a ies:ParticularPeriod .
 
 ex:FairwindsRoofNow a building:RoofState ;
-    ies:inPeriod iso8601:20250101 .
+    ies:inPeriod iso8601:20250101 ;
+    ies:isStateOf ex:FairwindsRoof .
 
-ex:AllFairwindsNorthFacingRoofSectionsToday a building:AllNorthFacingRoofSections ;
+ex:FairwindsNorthFacingRoofSectionsToday a building:NorthFacingRoofSectionsAggregate ;
     rdfs:label "All North Facing Roof Sections" ;
     rdfs:comment "All roof sections facing north on Fairwinds." ;
-    ies:eachMemberIsStateOf ex:FairwindsRoofNow ;
-    rdfs:subClassOf [
+    ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
+    building:hasCombinedSurfaceArea [
         a building:SurfaceArea ;
         building:hasQuantity [
             a qudt:Quantity ;
@@ -95,10 +97,10 @@ ex:AllFairwindsNorthFacingRoofSectionsToday a building:AllNorthFacingRoofSection
         ]
     ] .
 
-ex:AllFairwindsNorthEastFacingRoofSectionsToday a building:AllNorthEastFacingRoofSections ;
+ex:FairwindsNorthEastFacingRoofSectionsToday a building:NorthEastFacingRoofSectionsAggregate ;
     rdfs:label "All North-East Facing Roof Sections" ;
     rdfs:comment "All roof sections facing north-east on Fairwinds." ;
-    ies:eachMemberIsStateOf ex:FairwindsRoofNow ;
+    ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
     rdfs:subClassOf [
         a building:SurfaceArea ;
         building:hasQuantity [
@@ -109,10 +111,10 @@ ex:AllFairwindsNorthEastFacingRoofSectionsToday a building:AllNorthEastFacingRoo
         ]
     ] .
 
-ex:AllFairwindsEastFacingRoofSectionsToday a building:AllEastFacingRoofSections ;
+ex:FairwindsEastFacingRoofSectionsToday a building:EastFacingRoofSectionsAggregate ;
     rdfs:label "All East Facing Roof Sections" ;
     rdfs:comment "All roof sections facing east on Fairwinds." ;
-    ies:eachMemberIsStateOf ex:FairwindsRoofNow ;
+    ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
     rdfs:subClassOf [
         a building:SurfaceArea ;
         building:hasQuantity [
@@ -123,10 +125,10 @@ ex:AllFairwindsEastFacingRoofSectionsToday a building:AllEastFacingRoofSections 
         ]
     ] .
 
-ex:AllFairwindsSouthEastFacingRoofSectionsToday a building:AllSouthEastFacingRoofSections ;
+ex:FairwindsSouthEastFacingRoofSectionsToday a building:SouthEastFacingRoofSectionsAggregate ;
     rdfs:label "All South-East Facing Roof Sections" ;
     rdfs:comment "All roof sections facing south-east on Fairwinds." ;
-    ies:eachMemberIsStateOf ex:FairwindsRoofNow ;
+    ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
     rdfs:subClassOf [
         a building:SurfaceArea ;
         building:hasQuantity [
@@ -137,10 +139,10 @@ ex:AllFairwindsSouthEastFacingRoofSectionsToday a building:AllSouthEastFacingRoo
         ]
     ] .
 
-ex:AllFairwindsSouthFacingRoofSectionsToday a building:AllSouthFacingRoofSections ;
+ex:FairwindsSouthFacingRoofSectionsToday a building:SouthFacingRoofSectionsAggregate ;
     rdfs:label "All South Facing Roof Sections" ;
     rdfs:comment "All roof sections facing south on Fairwinds." ;
-    ies:eachMemberIsStateOf ex:FairwindsRoofNow ;
+    ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
     rdfs:subClassOf [
         a building:SurfaceArea ;
         building:hasQuantity [
@@ -151,10 +153,10 @@ ex:AllFairwindsSouthFacingRoofSectionsToday a building:AllSouthFacingRoofSection
         ]
     ] .
 
-ex:AllFairwindsSouthWestFacingRoofSectionsToday a building:AllSouthWestFacingRoofSections ;
+ex:FairwindsSouthWestFacingRoofSectionsToday a building:SouthWestFacingRoofSectionsAggregate ;
     rdfs:label "All South-West Facing Roof Sections" ;
     rdfs:comment "All roof sections facing south-west on Fairwinds." ;
-    ies:eachMemberIsStateOf ex:FairwindsRoofNow ;
+    ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
     rdfs:subClassOf [
         a building:SurfaceArea ;
         building:hasQuantity [
@@ -165,11 +167,11 @@ ex:AllFairwindsSouthWestFacingRoofSectionsToday a building:AllSouthWestFacingRoo
         ]
     ] .
 
-ex:AllFairwindsWestFacingRoofSectionsToday a building:AllWestFacingRoofSections ;
+ex:FairwindsWestFacingRoofSectionsToday a building:WestFacingRoofSectionsAggregate ;
     rdfs:label "All West Facing Roof Sections" ;
     rdfs:comment "All roof sections facing west on Fairwinds." ;
-    ies:eachMemberIsStateOf ex:FairwindsRoofNow ;
-    rdfs:subClassOf [
+    ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
+     building:hasCombinedSurfaceArea [
         a building:SurfaceArea ;
         building:hasQuantity [
             a qudt:Quantity ;
@@ -179,16 +181,17 @@ ex:AllFairwindsWestFacingRoofSectionsToday a building:AllWestFacingRoofSections 
         ]
     ] .
 
-ex:AllFairwindsNorthWestFacingRoofSectionsToday a building:AllNorthWestFacingRoofSections ;
+ex:FairwindsNorthWestFacingRoofSectionsToday a building:NorthWestFacingRoofSectionsAggregate ;
     rdfs:label "All North-West Facing Roof Sections" ;
     rdfs:comment "All roof sections facing north-west on Fairwinds." ;
-    ies:eachMemberIsStateOf ex:FairwindsRoofNow ;
-    rdfs:subClassOf [
+    ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
+    building:hasCombinedSurfaceArea [
         a building:SurfaceArea ;
         building:hasQuantity [
             a qudt:Quantity ;
             qudt:hasQuantityKind quantitykind:Area ;
             qudt:unit unit:M2 ;
-            qudt:value 131.0
+            qudt:value 131.0 
         ]
-    ] .
+    ].
+
