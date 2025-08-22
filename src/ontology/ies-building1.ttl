@@ -2486,6 +2486,40 @@ building:UnderConstructionState a building:PhysicalState ;
   rdfs:label "Under Construction" ;
   rdfs:comment "The building is currently being constructed (OS NGD Physical State: Under Construction)." .
 
+############### Roof Shape Classifiers ##################
+
+### Powertype (metaclass) for roof section shape
+building:RoofShape a owl:Class ;
+  rdfs:subClassOf building:ClassOfRoofState ;
+  rdfs:label "Roof Section Shape" ;
+  rdfs:comment "Powertype for classifying roof section shape according to OS NGD Roof Shape values (Flat, Pitched, Mixed, Unknown)." .
+
+### Facet values (punned classes and instances of the powertype)
+
+# Flat (pitch <= 15°)
+building:FlatRoofShape a building:RoofShape ;
+  rdfs:subClassOf building:RoofState ;
+  rdfs:label "Flat" ;
+  rdfs:comment "The section is predominantly comprised of faces with a pitch value of ≤ 15° (OS NGD Roof Shape: Flat)." .
+
+# Pitched (> 15°)
+building:PitchedRoofShape a building:RoofShape ;
+  rdfs:subClassOf building:RoofState ;
+  rdfs:label "Pitched" ;
+  rdfs:comment "The section is predominantly comprised of faces with a pitch value of > 15° (OS NGD Roof Shape: Pitched)." .
+
+# Mixed (near-equal areas of flat and pitched faces and/or differing aspects)
+building:MixedRoofShape a building:RoofShape ;
+  rdfs:subClassOf building:RoofState ;
+  rdfs:label "Mixed" ;
+  rdfs:comment "The section is comprised of multiple faces with different pitch and aspect values; there is no one predominant shape due to near-equal areas of flat (≤ 15°) and pitched (> 15°) faces (OS NGD Roof Shape: Mixed)." .
+
+# Unknown
+building:UnknownRoofShape a building:RoofShape ;
+  rdfs:subClassOf building:RoofState ;
+  rdfs:label "Unknown" ;
+  rdfs:comment "The shape could not be determined (e.g., obscured imagery or roof furniture); also used when the section was captured after imagery/height data and shape has not yet been derived (OS NGD Roof Shape: Unknown)." .
+
 ############### Use Classifiers ######################
 
 ### A combined class for use types
@@ -2988,40 +3022,6 @@ building:WaterproofMembraneOrConcrete a rdfs:Class, ies:ClassOfEntity ;
 building:WaterproofMembranePortion rdfs:subClassOf building:WaterproofMembraneOrConcrete .
 building:ConcretePortion rdfs:subClassOf building:WaterproofMembraneOrConcrete .
 
-
-#############################  Design Examples##########################
-ex:TheBricksInMyHouseNow a rdfs:Class, ies:FiniteClassOfElement ;
-    rdfs:label "The Bricks In My House" ;
-    rdfs:comment "An instance of `ies:FiniteClassOfElement` that is the specific bricks used in my house during the state MyHouseNow." ;
-    rdfs:subClassOf building:Brick ;
-    ies:finiteMembershipCount 10000 ;
-    ies:eachMemberIsPartOf ex:MyHouseNow.
-
-ex:MyHouseNow a building:BuildingState ;
-    rdfs:label "My House Now" ;
-    rdfs:comment "An instance of `building:Building` that is currently constructed and occupied." ;
-    ies:isStateOf ex:MyHouse .
-
-ex:MyHouse a building:Building ;
-    rdfs:label "My House" ;
-    rdfs:comment "An instance of `building:Building` that represents the physical structure of my house." .
-
-ex:MyHouse building:madeOf building:Brick .
-
-ex:TheConcreteInMyHouseNow a building:ConcretePortion ;
-    rdfs:label "The Concrete In My House" ;
-    rdfs:comment "An instance of `building:ConcretePortion` that is the specific concrete used in my house during the state MyHouseNow." ;
-    ies:isPartOf ex:MyHouse .
-
-ex:MyHouse building:madeOf building:ConcretePortion .
-
-ex:AllWallsInMyHouseNow a rdfs:Class, building:ClassOfWall, ies:FiniteClassOfElement ;
-    rdfs:label "All Walls In My House" ;
-    rdfs:comment "An instance of `ies:FiniteClassOfElement` that is the specific walls used in my house during the state MyHouseNow." ;
-    rdfs:subClassOf building:Wall ;
-    ies:finiteMembershipCount 4 ;
-    building:eachMemberIsMadeOf building:Brick ;
-    ies:eachMemberIsPartOf ex:MyHouseNow .
 
 ##############################  Roof Section "Fusions" ##########################
 

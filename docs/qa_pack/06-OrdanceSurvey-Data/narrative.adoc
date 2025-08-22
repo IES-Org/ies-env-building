@@ -417,6 +417,21 @@ This attribute is used for specifying the shape and pitch of the roof of a build
 
 link:https://docs.os.uk/osngd/code-lists/code-lists-overview/roofshapevalue[See code values]
 
+These code has been included as instances of the class `building:RoofShape`.  Turing to our sample data:
+
+RDE Hospital Main
+
+```turtle
+ex:RDEHospital_Main_Roof_Shape a building:RoofState, building:Pitched ;
+    ies:isStateOf ex:RDEHospital_Main .
+```
+
+and Fairwinds
+
+```turtle
+
+```
+
 === Solar panel presence
 
 The existence of *any* solar panels.
@@ -733,10 +748,6 @@ This classifier is used for specifying whether a building is in use, vacant, his
 === Building age period and year
 
 These attributes are intended for recording the period when the building was built. 
-
-=== Building connectivity
-
-The building connectivity attribute is concerned with the level of connection that a building entertains with other buildings, like being semi-connected or multi-connected. Look at connections model in IES 5.0
 
 === Building description
 

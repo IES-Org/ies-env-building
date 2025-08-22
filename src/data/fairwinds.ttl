@@ -101,7 +101,7 @@ ex:FairwindsNorthEastFacingRoofSectionsToday a building:NorthEastFacingRoofSecti
     rdfs:label "All North-East Facing Roof Sections" ;
     rdfs:comment "All roof sections facing north-east on Fairwinds." ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
-    rdfs:subClassOf [
+    building:hasCombinedSurfaceArea [
         a building:SurfaceArea ;
         building:hasQuantity [
             a qudt:Quantity ;
@@ -115,7 +115,7 @@ ex:FairwindsEastFacingRoofSectionsToday a building:EastFacingRoofSectionSum ;
     rdfs:label "All East Facing Roof Sections" ;
     rdfs:comment "All roof sections facing east on Fairwinds." ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
-    rdfs:subClassOf [
+    building:hasCombinedSurfaceArea [
         a building:SurfaceArea ;
         building:hasQuantity [
             a qudt:Quantity ;
@@ -129,7 +129,7 @@ ex:FairwindsSouthEastFacingRoofSectionsToday a building:SouthEastFacingRoofSecti
     rdfs:label "All South-East Facing Roof Sections" ;
     rdfs:comment "All roof sections facing south-east on Fairwinds." ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
-    rdfs:subClassOf [
+    building:hasCombinedSurfaceArea [
         a building:SurfaceArea ;
         building:hasQuantity [
             a qudt:Quantity ;
@@ -143,7 +143,7 @@ ex:FairwindsSouthFacingRoofSectionsToday a building:SouthFacingRoofSectionSum ;
     rdfs:label "All South Facing Roof Sections" ;
     rdfs:comment "All roof sections facing south on Fairwinds." ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
-    rdfs:subClassOf [
+    building:hasCombinedSurfaceArea [
         a building:SurfaceArea ;
         building:hasQuantity [
             a qudt:Quantity ;
@@ -157,7 +157,7 @@ ex:FairwindsSouthWestFacingRoofSectionsToday a building:SouthWestFacingRoofSecti
     rdfs:label "All South-West Facing Roof Sections" ;
     rdfs:comment "All roof sections facing south-west on Fairwinds." ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
-    rdfs:subClassOf [
+    building:hasCombinedSurfaceArea [
         a building:SurfaceArea ;
         building:hasQuantity [
             a qudt:Quantity ;
@@ -196,3 +196,9 @@ ex:FairwindsNorthWestFacingRoofSectionsToday a building:NorthWestFacingRoofSecti
     ].
 
 ex:FairwindsRoofNow building:isMadeOf building:TileOrStoneOrSlate .
+
+ex:Fairwinds_Main_Roof_Shape a building:RoofState, building:Pitched ;
+    ies:isStateOf ex:Fairwinds .
+
+ex:Fairwinds_Roof_Shape a building:RoofState, building:Pitched ;
+    ies:isStateOf ex:Fairwinds .
