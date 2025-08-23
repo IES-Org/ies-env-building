@@ -200,5 +200,13 @@ ex:FairwindsRoofNow building:isMadeOf building:TileOrStoneOrSlate .
 ex:Fairwinds_Main_Roof_Shape a building:RoofState, building:Pitched ;
     ies:isStateOf ex:Fairwinds .
 
-ex:Fairwinds_Roof_Shape a building:RoofState, building:Pitched ;
-    ies:isStateOf ex:Fairwinds .
+#####################################  Age Period #########################
+ex:FairwindsConstructedPeriod a building:ConstructedInPeriod ;
+    rdfs:label "1960-1979" ;
+    ies:startsIn iso8601:1960-01-01 ;
+    ies:endsIn iso8601:1979-12-31 .
+
+[] a building:ConstructedState ;
+    ies:inPeriod ex:FairwindsConstructedPeriod ;
+    building:isStateOf ex:Fairwinds .
+

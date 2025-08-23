@@ -200,4 +200,10 @@ ex:RDEHospital_Main_Solar a building:BuildingState ;
 ex:RDEHospital_Main_Roof_Shape a building:RoofState, building:Pitched ;
     ies:isStateOf ex:RDEHospital_Main .
 
-
+[] a building:ConstructedState ;
+    ies:isStateOf ex:RDEHospital_Main ;
+    ies:inPeriod [
+        a building:ConstructedInPeriod ;
+        ies:startsIn iso8601:1945-01-01 ;
+        ies:endsIn iso8601:1959-12-31 
+    ] .

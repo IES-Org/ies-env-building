@@ -6,6 +6,8 @@
 :built_directory: dist/adoc/chapter4/
 :built_filename: Chapter_5
 :source-highlighter: rouge
+:toc:
+:toclevels: 3
 
 = Ordnance Survey National Geographic Database
 
@@ -85,6 +87,161 @@ ex:RDEHospital ies:inLocation ex:RDEHospital_PrimarySite .
 ex:RDEHospital_PrimarySite_State a building:SiteState, building:MixedUse ;
     ies:isStateOf ex:RDEHospital_PrimarySite .
 ```
+
+=== Boundary
+
+OS NGD collapses together types of regions and types of boundaries. The values in question map to the types of institutional regions.  Some are related to defining areas of specific purposes, like administrative boundaries.   Others though describe types of boundaries in the natural environment, like hedge, or tree canopy.  Others still are from the built environment, like wall.  We only focus on the latter here.
+
+As mentioned earlier, OS NGD attaches geographic shapes to features.  The shapes are listed in wkt format as listed in the table below:
+
+[cols="1,2", options="header"]
+|===
+| Geometry Type
+| Interpretation
+
+| POINT
+| A single location in space (x, y) — may also include Z (elevation) and/or M (measure).
+
+| LINESTRING
+| A connected sequence of points forming a continuous line.
+
+| POLYGON
+| A closed shape with one exterior boundary and optional interior holes.
+
+| MULTIPOINT
+| A set of individual points.
+
+| MULTILINESTRING
+| A set of individual linestrings.
+
+| MULTIPOLYGON
+| A set of individual polygons.
+
+| GEOMETRYCOLLECTION
+| A collection of different geometry types (e.g., a point and a polygon together).
+
+| TRIANGLE
+| A polygon with exactly three vertices.
+
+| TIN
+| Triangulated Irregular Network — a set of connected triangles representing a surface.
+
+| POLYHEDRALSURFACE
+| A three-dimensional surface composed of polygons.
+
+| CIRCULARSTRING
+| A curved line defined by a sequence of points using arcs.
+
+| COMPOUNDCURVE
+| A continuous curve made from connected straight and curved segments.
+
+| CURVEPOLYGON
+| A polygon whose edges can include curves as well as straight lines.
+
+| MULTICURVE
+| A set of curve geometries (could be linestrings or other curves).
+
+| MULTISURFACE
+| A set of surface geometries (could be polygons or curve polygons).
+
+| CURVE
+| A generalised curve type (may be linestring or curved).
+
+| SURFACE
+| A generalised surface type (may be polygon or curve polygon).
+
+| Dimensional Variants (Z, M, ZM)
+| Extensions of any geometry to include elevation (Z), measure (M), or both (ZM).
+
+| EMPTY
+| Any geometry type with no spatial content, e.g., `POLYGON EMPTY`.
+|===
+
+While waiting for IES 6.x to be released with an enhanced geo-spatial model, we continue to use our existing practice of recording the wkt as text and if required, recording each vertex as an `ies:GeoPoint`.
+
+The provided boundary for Fairwinds is shown below; the boundary is indicated in white at the top-left of the image. Notice how it corresponds to the shape of the building.
+
+image::../../../assets/images/static/fairwinds_boundary.png[Fairwinds boundary]
+
+The Fairwinds WKT polygon from the Ordnance Survey NGD dataset, whose coordinates were in British National Grid (EPSG:27700) — measured in metres east and north from a false origin in the Isles of Scilly. While this format is perfect for UK-centric GIS work, it isn’t directly usable in Google mapping tools, which expect WGS84 latitude/longitude. To make it compatible, we first parsed the WKT into a geometry object and reprojected each vertex from EPSG:27700 into EPSG:4326, producing a list of [longitude, latitude] pairs in decimal degrees. This gave us a location in Devon, southwest England, but in a raw coordinate list. Since Google My Maps prefers KML, we then wrapped those transformed coordinates in a minimal KML structure, closing the polygon ring and adding basic style definitions. 
+
+This shows the importance of knowing the coordinate reference system together with the references.  IES has ies:ISO19125-WKT which is the equivalent of the ISO19125.  In order to accommodate this we have a placeholder group of classes and relationships:
+
+```turtle
+building:CoordinateReferenceSystem a rdfs:Class ;
+    rdfs:subClassOf ies:Thing ;
+    rdfs:label "Coordinate Reference System" ;
+    rdfs:comment "A defined coordinate system with an associated reference frame for interpreting coordinates, e.g., EPSG:27700." .
+
+building:epsg_27700 a building:CoordinateReferenceSystem ;
+    rdfs:label "EPSG 27700" ;
+    rdfs:comment "The equivalent of epsg:27700; which is known as OSGB 1936 / British National Grid" .
+
+building:epsg_4326 a building:CoordinateReferenceSystem ;
+    rdfs:label "EPSG 4326" ;
+    rdfs:comment "The equivalent of epsg:4326; which is known as WGS 84" .
+
+building:hasCoordinateReferenceOf a owl:ObjectProperty ;
+    rdfs:label "has Coordinate Reference Of" ;
+    rdfs:comment "A relationship that indicates how the given `ies:GeoRepresentation` should be interpreted" ;
+    rdfs:domain ies:GeoRepresentation ;
+    rdfs:range building:CoordinateReferenceSystem .
+```
+
+We are then able to supplement the data on Fairwinds with the boundary.
+
+```turtle
+ex:Loc_Fairwinds a ies:Location ;
+    rdfs:label "The location which is the area of earth covered by Fairwinds" ;
+    ies:isRepresentedAs [ 
+        a ies:ISO19125-WKT ;
+        ies:representationValue "POLYGON((290692.95 91519.05,290700.043 91523.487,290697.638 91527.335,290702.637 91530.459,290705.042 91526.611,290715.65 91533.2,290717.349 91530.472,290718.845 91531.404,290720.837 91528.206,290719.341 91527.274,290720.85 91524.85,290712.95 91519.9,290711.686 91521.965,290704.934 91517.696,290706.35 91515.45,290707.776 91513.168,290702.62 91509.946,290701.194 91512.227,290700.776 91511.966,290700.338 91511.692,290698.35 91510.45,290692.95 91519.05))" ;
+        building:hasCoordinateReferenceOf building:epsg_27700 ;
+    ] .
+```
+
+Finally, we simply place Fairwinds at that location.
+
+```turtle
+ex:Fairwinds_Boundary_State a building:BuildingState ;
+    ies:isStateOf ex:Fairwinds ;
+    ies:inLocation ex:Loc_Fairwinds .
+```
+
+Notice that we use a `building:BuildingState` here; not because we think Fairwinds will move but we can anticiapte that the boundary may change because of alterations and additions.
+
+=== Building age period and year
+
+These attributes are intended for recording the period when the building was built. The pattern is well estabilished in previous work.  Created the period and attach it as a state to the building as an instance of `building:ConstructedState`.
+
+Fairwinds:
+
+```turtle
+ex:FairwindsConstructedPeriod a building:ConstructedInPeriod ;
+    rdfs:label "1960-1979" ;
+    ies:startsIn iso8601:1960-01-01 ;
+    ies:endsIn iso8601:1979-12-31 .
+
+[] a building:ConstructedState ;
+    ies:inPeriod ex:FairwindsConstructedPeriod ;
+    building:isStateOf ex:Fairwinds .
+```
+
+and for RDEHospital_main:
+
+```turtle
+[] a building:ConstructedState ;
+    ies:isStateOf ex:RDEHospital_Main ;
+    ies:inPeriod [
+        a building:ConstructedInPeriod ;
+        ies:startsIn iso8601:1945-01-01 ;
+        ies:endsIn iso8601:1959-12-31 
+    ] .
+```
+
+For a slightly condensed version.
+
+
 
 === Physical State of the Building
 
@@ -407,7 +564,7 @@ At Fairwinds:
 
 and at RDEHospital Main:
 
-`ex:RDEMainRoofNow building:isMadeOf building:TileOrStoneOrSlate, building:Plant .``
+`ex:RDEMainRoofNow building:isMadeOf building:TileOrStoneOrSlate, building:Plant .`
 
 Notice that the hospital has some part of it made of vegetation (plants).  It is a granulariry choice of whether the user chooses to model it tagged to roof or the appropriate RoofSectionSum.
 
@@ -429,7 +586,8 @@ ex:RDEHospital_Main_Roof_Shape a building:RoofState, building:Pitched ;
 and Fairwinds
 
 ```turtle
-
+ex:Fairwinds_Roof_Shape a building:RoofState, building:Pitched ;
+    ies:isStateOf ex:Fairwinds .
 ```
 
 === Solar panel presence
@@ -447,7 +605,6 @@ ex:RDEHospital_Main_Solar a building:BuildingState ;
 [] a building:SolarPhotovoltaicSystem ;
     ies:isPartOf ex:RDEHospital_Main_Solar .
 ```
-
 
 === Building Connectivity
 
@@ -619,135 +776,10 @@ Notice that if you don't want to make a judgement about the impact on accessibil
 
 == Building 
 
-=== Boundary
-
-OS NGD collapses together types of regions and types of boundaries. The values in question map to the types of institutional regions.  Some are related to defining areas of specific purposes, like administrative boundaries.   Others though describe types of boundaries in the natural environment, like hedge, or tree canopy.  Others still are from the built environment, like wall.  We only focus on the latter here.
-
-As mentioned earlier, OS NGD attaches geographic shapes to features.  The shapes are listed in wkt format as listed in the table below:
-
-[cols="1,2", options="header"]
-|===
-| Geometry Type
-| Interpretation
-
-| POINT
-| A single location in space (x, y) — may also include Z (elevation) and/or M (measure).
-
-| LINESTRING
-| A connected sequence of points forming a continuous line.
-
-| POLYGON
-| A closed shape with one exterior boundary and optional interior holes.
-
-| MULTIPOINT
-| A set of individual points.
-
-| MULTILINESTRING
-| A set of individual linestrings.
-
-| MULTIPOLYGON
-| A set of individual polygons.
-
-| GEOMETRYCOLLECTION
-| A collection of different geometry types (e.g., a point and a polygon together).
-
-| TRIANGLE
-| A polygon with exactly three vertices.
-
-| TIN
-| Triangulated Irregular Network — a set of connected triangles representing a surface.
-
-| POLYHEDRALSURFACE
-| A three-dimensional surface composed of polygons.
-
-| CIRCULARSTRING
-| A curved line defined by a sequence of points using arcs.
-
-| COMPOUNDCURVE
-| A continuous curve made from connected straight and curved segments.
-
-| CURVEPOLYGON
-| A polygon whose edges can include curves as well as straight lines.
-
-| MULTICURVE
-| A set of curve geometries (could be linestrings or other curves).
-
-| MULTISURFACE
-| A set of surface geometries (could be polygons or curve polygons).
-
-| CURVE
-| A generalised curve type (may be linestring or curved).
-
-| SURFACE
-| A generalised surface type (may be polygon or curve polygon).
-
-| Dimensional Variants (Z, M, ZM)
-| Extensions of any geometry to include elevation (Z), measure (M), or both (ZM).
-
-| EMPTY
-| Any geometry type with no spatial content, e.g., `POLYGON EMPTY`.
-|===
-
-While waiting for IES 6.x to be released with an enhanced geo-spatial model, we continue to use our existing practice of recording the wkt as text and if required, recording each vertex as an `ies:GeoPoint`.
-
-The provided boundary for Fairwinds is shown below; the boundary is indicated in white at the top-left of the image. Notice how it corresponds to the shape of the building.
-
-image::../../../assets/images/static/fairwinds_boundary.png[Fairwinds boundary]
-
-The Fairwinds WKT polygon from the Ordnance Survey NGD dataset, whose coordinates were in British National Grid (EPSG:27700) — measured in metres east and north from a false origin in the Isles of Scilly. While this format is perfect for UK-centric GIS work, it isn’t directly usable in Google mapping tools, which expect WGS84 latitude/longitude. To make it compatible, we first parsed the WKT into a geometry object and reprojected each vertex from EPSG:27700 into EPSG:4326, producing a list of [longitude, latitude] pairs in decimal degrees. This gave us a location in Devon, southwest England, but in a raw coordinate list. Since Google My Maps prefers KML, we then wrapped those transformed coordinates in a minimal KML structure, closing the polygon ring and adding basic style definitions. 
-
-This shows the importance of knowing the coordinate reference system together with the references.  IES has ies:ISO19125-WKT which is the equivalent of the ISO19125.  In order to accommodate this we have a placeholder group of classes and relationships:
-
-```turtle
-building:CoordinateReferenceSystem a rdfs:Class ;
-    rdfs:subClassOf ies:Thing ;
-    rdfs:label "Coordinate Reference System" ;
-    rdfs:comment "A defined coordinate system with an associated reference frame for interpreting coordinates, e.g., EPSG:27700." .
-
-building:epsg_27700 a building:CoordinateReferenceSystem ;
-    rdfs:label "EPSG 27700" ;
-    rdfs:comment "The equivalent of epsg:27700; which is known as OSGB 1936 / British National Grid" .
-
-building:epsg_4326 a building:CoordinateReferenceSystem ;
-    rdfs:label "EPSG 4326" ;
-    rdfs:comment "The equivalent of epsg:4326; which is known as WGS 84" .
-
-building:hasCoordinateReferenceOf a owl:ObjectProperty ;
-    rdfs:label "has Coordinate Reference Of" ;
-    rdfs:comment "A relationship that indicates how the given `ies:GeoRepresentation` should be interpreted" ;
-    rdfs:domain ies:GeoRepresentation ;
-    rdfs:range building:CoordinateReferenceSystem .
-```
-
-We are then able to supplement the data on Fairwinds with the boundary.
-
-```turtle
-ex:Loc_Fairwinds a ies:Location ;
-    rdfs:label "The location which is the area of earth covered by Fairwinds" ;
-    ies:isRepresentedAs [ 
-        a ies:ISO19125-WKT ;
-        ies:representationValue "POLYGON((290692.95 91519.05,290700.043 91523.487,290697.638 91527.335,290702.637 91530.459,290705.042 91526.611,290715.65 91533.2,290717.349 91530.472,290718.845 91531.404,290720.837 91528.206,290719.341 91527.274,290720.85 91524.85,290712.95 91519.9,290711.686 91521.965,290704.934 91517.696,290706.35 91515.45,290707.776 91513.168,290702.62 91509.946,290701.194 91512.227,290700.776 91511.966,290700.338 91511.692,290698.35 91510.45,290692.95 91519.05))" ;
-        building:hasCoordinateReferenceOf building:epsg_27700 ;
-    ] .
-```
-
-Finally, we simply place Fairwinds at that location.
-
-```turtle
-ex:Fairwinds_Boundary_State a building:BuildingState ;
-    ies:isStateOf ex:Fairwinds ;
-    ies:inLocation ex:Loc_Fairwinds .
-```
-
-Notice that we use a `building:BuildingState` here; not because we think Fairwinds will move but we can anticiapte that the boundary may change because of alterations and additions.
 
 === Build status
 
 This classifier is used for specifying whether a building is in use, vacant, historic, or prebuild. 
-
-=== Building age period and year
-
-These attributes are intended for recording the period when the building was built. 
 
 === Building description
 
@@ -763,11 +795,6 @@ This attribute is meant to record lines representing walls. The data model of OS
 
 This attribute is intended for recording “... both absolute and relative...” heights of different parts of the building. 
 
-=== Building Use
-
-This attribute is used for specifying the function of a building. Its values are going to map very naturally to our pre-existing ontology of buildings, which already includes the meta-class `building:MainPurposeOfUse`.
-
-
 == Building Parts
 
 Despite its nomenclature, the attribute “building part description” has among its possible values both types of built elements and types of buildings; in addition to that, the latter classify buildings either according to their function – like and “Shelter” and “Air Traffic Control Power” – or according to their built form or structural conditions – such as “Floating Structure” , “Building under Construction”, and “Ruined Building”. Overall, mapping this information will only require minor additions to our pre-existing classification of building purposes and built forms.
@@ -782,16 +809,5 @@ This attribute is meant for recording (i) the presence of basement in a building
 
 This attribute is used for describing the level of a feature on a supported structure
 
-== Construction materials
-
-The attribute “Construction Material” is intended for recording information about the material that a structure is built with.
-
-Note:  This could have an impact on walls, roofs, etc. For example, we have timber frame for walls.
-
-=== Roof Material
-
-==== Green Roof
-
-Made from vegetation
 
 
