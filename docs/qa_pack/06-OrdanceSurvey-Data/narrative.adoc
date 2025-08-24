@@ -898,7 +898,20 @@ Our sample data only provided a cross-reference file to building parts.  We have
 
 === Basement
 
-This attribute is meant for recording (i) the presence of basement in a building, and (ii) and whether the basement in question hosts a self-contained flat.
+This attribute is meant for recording (i) the presence of basement in a building, and (ii) and whether the basement in question hosts a self-contained flat.  We add `building:Basement` as a specialization of `building:Storey` and use it in  the fake data example below:
+
+```turtle
+ex:MyMansion a building:Building .
+
+ex:MyMansionNow a building:BuildingState ;
+    ies:isStateOf ex:MyMansion .
+
+ex:MyNewBasement a building:Basement ;
+    ies:isPartOf ex:MyMansionNow .
+
+ex:MyBasementApartment a building:StructureUnit, building:Flat ;
+    ies:isPartOf ex:MyNewBasement .
+```
 
 === Physical level
 

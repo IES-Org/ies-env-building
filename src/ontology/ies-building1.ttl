@@ -3415,7 +3415,7 @@ building:FloatingStructure a rdfs:Class ;
   rdfs:comment "A StructureState that is the temporal condition of a Structure situated afloat upon the surface of water." ;
   rdfs:subClassOf building:StructureState .
 
-# ###################  Basement test ###############
+###################  Basement test ###############
 
 # ex:MyMansion a building:Building .
 
@@ -3425,3 +3425,5 @@ building:FloatingStructure a rdfs:Class ;
 # ex:MyNewBasement a building:Basement ;
 #     ies:isPartOf ex:MyMansionNow .
 
+# ex:MyBasementApartment a building:StructureUnit, building:Flat ;
+#     ies:isPartOf ex:MyNewBasement .
