@@ -13,131 +13,7 @@
 @prefix vann: <http://purl.org/vocab/vann/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-_:n1c210c7ecc8a4a67a6dc111612cefff6b1 a ies:ClassOfElement,
-        ies:ClassOfEntity,
-        ies:Representation,
-        ies:Thing,
-        rdfs:Class,
-        rdfs:Resource ;
-    ies:representationValue "2204" ;
-    rdfs:subClassOf ies:Element,
-        ies:Entity .
-
-_:n1c210c7ecc8a4a67a6dc111612cefff6b2 a ies:ClassOfElement,
-        ies:ClassOfEntity,
-        ies:Representation,
-        ies:Thing,
-        rdfs:Class,
-        rdfs:Resource ;
-    ies:representationValue "2106" ;
-    rdfs:subClassOf ies:Element,
-        ies:Entity .
-
-_:n832bc2acd68a4de89446ee15568a5f94b10 a building:SurfaceArea,
-        ies:Characteristic,
-        ies:ClassOfElement,
-        ies:Measure,
-        ies:Thing,
-        rdfs:Class,
-        rdfs:Resource ;
-    building:hasQuantity [ a qudt:Quantity ;
-            qudt:hasQuantityKind quantitykind:Area ;
-            qudt:unit unit:M2 ;
-            qudt:value 5970.6 ] ;
-    rdfs:subClassOf ies:Element .
-
-_:n832bc2acd68a4de89446ee15568a5f94b12 a building:SurfaceArea,
-        ies:Characteristic,
-        ies:ClassOfElement,
-        ies:Measure,
-        ies:Thing,
-        rdfs:Class,
-        rdfs:Resource ;
-    building:hasQuantity [ a qudt:Quantity ;
-            qudt:hasQuantityKind quantitykind:Area ;
-            qudt:unit unit:M2 ;
-            qudt:value 38.3 ] ;
-    rdfs:subClassOf ies:Element .
-
-_:n832bc2acd68a4de89446ee15568a5f94b14 a building:SurfaceArea,
-        ies:Characteristic,
-        ies:ClassOfElement,
-        ies:Measure,
-        ies:Thing,
-        rdfs:Class,
-        rdfs:Resource ;
-    building:hasQuantity [ a qudt:Quantity ;
-            qudt:hasQuantityKind quantitykind:Area ;
-            qudt:unit unit:M2 ;
-            qudt:value 8430.9 ] ;
-    rdfs:subClassOf ies:Element .
-
-_:n832bc2acd68a4de89446ee15568a5f94b16 a building:SurfaceArea,
-        ies:Characteristic,
-        ies:ClassOfElement,
-        ies:Measure,
-        ies:Thing,
-        rdfs:Class,
-        rdfs:Resource ;
-    building:hasQuantity [ a qudt:Quantity ;
-            qudt:hasQuantityKind quantitykind:Area ;
-            qudt:unit unit:M2 ;
-            qudt:value 49.3 ] ;
-    rdfs:subClassOf ies:Element .
-
-_:n832bc2acd68a4de89446ee15568a5f94b2 a building:SurfaceArea,
-        ies:Characteristic,
-        ies:ClassOfElement,
-        ies:Measure,
-        ies:Thing,
-        rdfs:Class,
-        rdfs:Resource ;
-    building:hasQuantity [ a qudt:Quantity ;
-            qudt:hasQuantityKind quantitykind:Area ;
-            qudt:unit unit:M2 ;
-            qudt:value 6499.1 ] ;
-    rdfs:subClassOf ies:Element .
-
-_:n832bc2acd68a4de89446ee15568a5f94b4 a building:SurfaceArea,
-        ies:Characteristic,
-        ies:ClassOfElement,
-        ies:Measure,
-        ies:Thing,
-        rdfs:Class,
-        rdfs:Resource ;
-    building:hasQuantity [ a qudt:Quantity ;
-            qudt:hasQuantityKind quantitykind:Area ;
-            qudt:unit unit:M2 ;
-            qudt:value 93.5 ] ;
-    rdfs:subClassOf ies:Element .
-
-_:n832bc2acd68a4de89446ee15568a5f94b6 a building:SurfaceArea,
-        ies:Characteristic,
-        ies:ClassOfElement,
-        ies:Measure,
-        ies:Thing,
-        rdfs:Class,
-        rdfs:Resource ;
-    building:hasQuantity [ a qudt:Quantity ;
-            qudt:hasQuantityKind quantitykind:Area ;
-            qudt:unit unit:M2 ;
-            qudt:value 8534.2 ] ;
-    rdfs:subClassOf ies:Element .
-
-_:n832bc2acd68a4de89446ee15568a5f94b8 a building:SurfaceArea,
-        ies:Characteristic,
-        ies:ClassOfElement,
-        ies:Measure,
-        ies:Thing,
-        rdfs:Class,
-        rdfs:Resource ;
-    building:hasQuantity [ a qudt:Quantity ;
-            qudt:hasQuantityKind quantitykind:Area ;
-            qudt:unit unit:M2 ;
-            qudt:value 35.1 ] ;
-    rdfs:subClassOf ies:Element .
-
-_:n9b4aa05bb486453580ddb310880a0b6eb1 a building:AllWallsOfAStructureUnit,
+_:n1c332013abdc46d28386d33b59d58241b1 a building:AllWallsOfAStructureUnit,
         building:ClassOfBuiltEntity,
         building:ClassOfWall,
         ies:ClassOfElement,
@@ -152,7 +28,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb1 a building:AllWallsOfAStructureUnit,
         ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb10 a building:AllRoofsOfAStructureUnit,
+_:n1c332013abdc46d28386d33b59d58241b10 a building:AllRoofsOfAStructureUnit,
         building:ClassOfBuiltEntity,
         building:ClassOfRoof,
         ies:ClassOfElement,
@@ -167,7 +43,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb10 a building:AllRoofsOfAStructureUnit,
         ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb11 a building:AllFloorsOfAStructureUnit,
+_:n1c332013abdc46d28386d33b59d58241b11 a building:AllFloorsOfAStructureUnit,
         building:ClassOfBuiltEntity,
         building:ClassOfFloor,
         ies:ClassOfElement,
@@ -193,7 +69,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb11 a building:AllFloorsOfAStructureUnit,
         ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb14 a building:AllFloorsOfAStructureUnit,
+_:n1c332013abdc46d28386d33b59d58241b14 a building:AllFloorsOfAStructureUnit,
         building:ClassOfBuiltEntity,
         building:ClassOfFloor,
         ies:ClassOfElement,
@@ -208,7 +84,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb14 a building:AllFloorsOfAStructureUnit,
         ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb19 a ies:ClassOfElement,
+_:n1c332013abdc46d28386d33b59d58241b19 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoIdentity,
         ies:Identifier,
@@ -222,7 +98,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb19 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb2 a building:AllWindowsOfAStructureUnit,
+_:n1c332013abdc46d28386d33b59d58241b2 a building:AllWindowsOfAStructureUnit,
         building:ClassOfBuiltEntity,
         building:ClassOfWindow,
         ies:ClassOfElement,
@@ -237,7 +113,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb2 a building:AllWindowsOfAStructureUnit,
         ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb20 a ies:ClassOfElement,
+_:n1c332013abdc46d28386d33b59d58241b20 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoIdentity,
         ies:Identifier,
@@ -251,7 +127,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb20 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb21 a ies:ClassOfElement,
+_:n1c332013abdc46d28386d33b59d58241b21 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoRepresentation,
         ies:ISO19125-WKT,
@@ -263,7 +139,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb21 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb23 a ies:ClassOfElement,
+_:n1c332013abdc46d28386d33b59d58241b23 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoIdentity,
         ies:Identifier,
@@ -277,7 +153,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb23 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb24 a ies:ClassOfElement,
+_:n1c332013abdc46d28386d33b59d58241b24 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoIdentity,
         ies:Identifier,
@@ -291,7 +167,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb24 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb25 a ies:ClassOfElement,
+_:n1c332013abdc46d28386d33b59d58241b25 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoRepresentation,
         ies:ISO19125-WKT,
@@ -303,7 +179,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb25 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb27 a ies:ClassOfElement,
+_:n1c332013abdc46d28386d33b59d58241b27 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoIdentity,
         ies:Identifier,
@@ -317,7 +193,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb27 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb28 a ies:ClassOfElement,
+_:n1c332013abdc46d28386d33b59d58241b28 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoIdentity,
         ies:Identifier,
@@ -331,7 +207,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb28 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb29 a ies:ClassOfElement,
+_:n1c332013abdc46d28386d33b59d58241b29 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoRepresentation,
         ies:ISO19125-WKT,
@@ -343,7 +219,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb29 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb3 a building:AllFloorsOfAStructureUnit,
+_:n1c332013abdc46d28386d33b59d58241b3 a building:AllFloorsOfAStructureUnit,
         building:ClassOfBuiltEntity,
         building:ClassOfFloor,
         ies:ClassOfElement,
@@ -358,7 +234,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb3 a building:AllFloorsOfAStructureUnit,
         ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb30 a ies:ClassOfElement,
+_:n1c332013abdc46d28386d33b59d58241b30 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoRepresentation,
         ies:ISO19125-WKT,
@@ -370,7 +246,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb30 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb37 a ies:Characteristic,
+_:n1c332013abdc46d28386d33b59d58241b37 a ies:Characteristic,
         ies:ClassOfElement,
         ies:Measure,
         ies:Thing,
@@ -379,7 +255,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb37 a ies:Characteristic,
     building:hasQuantity ex:Tonnes2Point3 ;
     rdfs:subClassOf ies:Element .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb38 a building:EnvironmentalImpactRatingValue,
+_:n1c332013abdc46d28386d33b59d58241b38 a building:EnvironmentalImpactRatingValue,
         building:MeasureOfTheEnvironment,
         ies:Characteristic,
         ies:ClassOfElement,
@@ -399,7 +275,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb38 a building:EnvironmentalImpactRatingValue
                 ies:Entity ] ;
     rdfs:subClassOf ies:Element .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb4 a building:AllRoofsOfAStructureUnit,
+_:n1c332013abdc46d28386d33b59d58241b4 a building:AllRoofsOfAStructureUnit,
         building:ClassOfBuiltEntity,
         building:ClassOfRoof,
         ies:ClassOfElement,
@@ -414,7 +290,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb4 a building:AllRoofsOfAStructureUnit,
         ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb40 a ies:ClassOfElement,
+_:n1c332013abdc46d28386d33b59d58241b40 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoIdentity,
         ies:Identifier,
@@ -428,7 +304,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb40 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb41 a ies:ClassOfElement,
+_:n1c332013abdc46d28386d33b59d58241b41 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoIdentity,
         ies:Identifier,
@@ -442,7 +318,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb41 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb42 a ies:ClassOfElement,
+_:n1c332013abdc46d28386d33b59d58241b42 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoRepresentation,
         ies:ISO19125-WKT,
@@ -454,7 +330,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb42 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb43 a ies:ClassOfElement,
+_:n1c332013abdc46d28386d33b59d58241b43 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoIdentity,
         ies:Identifier,
@@ -468,7 +344,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb43 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb44 a ies:ClassOfElement,
+_:n1c332013abdc46d28386d33b59d58241b44 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoIdentity,
         ies:Identifier,
@@ -482,7 +358,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb44 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb45 a ies:ClassOfElement,
+_:n1c332013abdc46d28386d33b59d58241b45 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoRepresentation,
         ies:ISO19125-WKT,
@@ -494,7 +370,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb45 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb46 a building:MeasureOfTheEnvironment,
+_:n1c332013abdc46d28386d33b59d58241b46 a building:MeasureOfTheEnvironment,
         building:SAPRatingValue,
         ies:Characteristic,
         ies:ClassOfElement,
@@ -514,7 +390,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb46 a building:MeasureOfTheEnvironment,
                 ies:Entity ] ;
     rdfs:subClassOf ies:Element .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb48 a building:NormalCalendarYear,
+_:n1c332013abdc46d28386d33b59d58241b48 a building:NormalCalendarYear,
         ies:Characteristic,
         ies:ClassOfElement,
         ies:Duration,
@@ -525,7 +401,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb48 a building:NormalCalendarYear,
         rdfs:Resource ;
     rdfs:subClassOf ies:Element .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb5 a building:AllRoofsOfAStructureUnit,
+_:n1c332013abdc46d28386d33b59d58241b5 a building:AllRoofsOfAStructureUnit,
         building:ClassOfBuiltEntity,
         building:ClassOfRoof,
         ies:ClassOfElement,
@@ -540,7 +416,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb5 a building:AllRoofsOfAStructureUnit,
         ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb50 a building:UK_EPC_Identifier,
+_:n1c332013abdc46d28386d33b59d58241b50 a building:UK_EPC_Identifier,
         ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:Identifier,
@@ -553,7 +429,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb50 a building:UK_EPC_Identifier,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb52 a building:UK_EPC_Identifier,
+_:n1c332013abdc46d28386d33b59d58241b52 a building:UK_EPC_Identifier,
         ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:Identifier,
@@ -567,7 +443,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb52 a building:UK_EPC_Identifier,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb56 a building:AllFloorsOfAStructureUnit,
+_:n1c332013abdc46d28386d33b59d58241b56 a building:AllFloorsOfAStructureUnit,
         building:ClassOfBuiltEntity,
         building:ClassOfFloor,
         ies:ClassOfElement,
@@ -583,7 +459,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb56 a building:AllFloorsOfAStructureUnit,
         ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb57 a building:UK_EPC_Identifier,
+_:n1c332013abdc46d28386d33b59d58241b57 a building:UK_EPC_Identifier,
         ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:Identifier,
@@ -597,7 +473,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb57 a building:UK_EPC_Identifier,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb60 a building:AllWindowsOfAStructureUnit,
+_:n1c332013abdc46d28386d33b59d58241b60 a building:AllWindowsOfAStructureUnit,
         building:ClassOfBuiltEntity,
         building:ClassOfWindow,
         ies:ClassOfElement,
@@ -612,7 +488,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb60 a building:AllWindowsOfAStructureUnit,
         ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb8 a building:AllWallsOfAStructureUnit,
+_:n1c332013abdc46d28386d33b59d58241b8 a building:AllWallsOfAStructureUnit,
         building:ClassOfBuiltEntity,
         building:ClassOfWall,
         ies:ClassOfElement,
@@ -627,7 +503,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb8 a building:AllWallsOfAStructureUnit,
         ies:Element,
         ies:Entity .
 
-_:n9b4aa05bb486453580ddb310880a0b6eb9 a building:AllOpenFireplacesInAStructureUnit,
+_:n1c332013abdc46d28386d33b59d58241b9 a building:AllOpenFireplacesInAStructureUnit,
         building:ClassOfFireplace,
         building:ClassOfTechnicalSystem,
         ies:ClassOfElement,
@@ -644,7 +520,7 @@ _:n9b4aa05bb486453580ddb310880a0b6eb9 a building:AllOpenFireplacesInAStructureUn
         ies:Element,
         ies:Entity .
 
-_:nf796ff8e96504cf2bf6f4461c732be2eb11 a building:SurfaceArea,
+_:n81cd595512a44490b42544da3ae0e12fb11 a building:SurfaceArea,
         ies:Characteristic,
         ies:ClassOfElement,
         ies:Measure,
@@ -657,7 +533,7 @@ _:nf796ff8e96504cf2bf6f4461c732be2eb11 a building:SurfaceArea,
             qudt:value 0.0 ] ;
     rdfs:subClassOf ies:Element .
 
-_:nf796ff8e96504cf2bf6f4461c732be2eb13 a building:SurfaceArea,
+_:n81cd595512a44490b42544da3ae0e12fb13 a building:SurfaceArea,
         ies:Characteristic,
         ies:ClassOfElement,
         ies:Measure,
@@ -670,7 +546,7 @@ _:nf796ff8e96504cf2bf6f4461c732be2eb13 a building:SurfaceArea,
             qudt:value 15.1 ] ;
     rdfs:subClassOf ies:Element .
 
-_:nf796ff8e96504cf2bf6f4461c732be2eb15 a building:SurfaceArea,
+_:n81cd595512a44490b42544da3ae0e12fb15 a building:SurfaceArea,
         ies:Characteristic,
         ies:ClassOfElement,
         ies:Measure,
@@ -683,7 +559,7 @@ _:nf796ff8e96504cf2bf6f4461c732be2eb15 a building:SurfaceArea,
             qudt:value 12.0 ] ;
     rdfs:subClassOf ies:Element .
 
-_:nf796ff8e96504cf2bf6f4461c732be2eb17 a building:SurfaceArea,
+_:n81cd595512a44490b42544da3ae0e12fb17 a building:SurfaceArea,
         ies:Characteristic,
         ies:ClassOfElement,
         ies:Measure,
@@ -696,7 +572,7 @@ _:nf796ff8e96504cf2bf6f4461c732be2eb17 a building:SurfaceArea,
             qudt:value 131.0 ] ;
     rdfs:subClassOf ies:Element .
 
-_:nf796ff8e96504cf2bf6f4461c732be2eb2 a ies:ClassOfElement,
+_:n81cd595512a44490b42544da3ae0e12fb2 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoRepresentation,
         ies:ISO19125-WKT,
@@ -709,7 +585,7 @@ _:nf796ff8e96504cf2bf6f4461c732be2eb2 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:nf796ff8e96504cf2bf6f4461c732be2eb3 a building:SurfaceArea,
+_:n81cd595512a44490b42544da3ae0e12fb3 a building:SurfaceArea,
         ies:Characteristic,
         ies:ClassOfElement,
         ies:Measure,
@@ -722,7 +598,7 @@ _:nf796ff8e96504cf2bf6f4461c732be2eb3 a building:SurfaceArea,
             qudt:value 0.0 ] ;
     rdfs:subClassOf ies:Element .
 
-_:nf796ff8e96504cf2bf6f4461c732be2eb5 a building:SurfaceArea,
+_:n81cd595512a44490b42544da3ae0e12fb5 a building:SurfaceArea,
         ies:Characteristic,
         ies:ClassOfElement,
         ies:Measure,
@@ -735,7 +611,7 @@ _:nf796ff8e96504cf2bf6f4461c732be2eb5 a building:SurfaceArea,
             qudt:value 41.6 ] ;
     rdfs:subClassOf ies:Element .
 
-_:nf796ff8e96504cf2bf6f4461c732be2eb7 a building:SurfaceArea,
+_:n81cd595512a44490b42544da3ae0e12fb7 a building:SurfaceArea,
         ies:Characteristic,
         ies:ClassOfElement,
         ies:Measure,
@@ -748,7 +624,7 @@ _:nf796ff8e96504cf2bf6f4461c732be2eb7 a building:SurfaceArea,
             qudt:value 0.0 ] ;
     rdfs:subClassOf ies:Element .
 
-_:nf796ff8e96504cf2bf6f4461c732be2eb9 a building:SurfaceArea,
+_:n81cd595512a44490b42544da3ae0e12fb9 a building:SurfaceArea,
         ies:Characteristic,
         ies:ClassOfElement,
         ies:Measure,
@@ -760,6 +636,130 @@ _:nf796ff8e96504cf2bf6f4461c732be2eb9 a building:SurfaceArea,
             qudt:unit unit:M2 ;
             qudt:value 129.9 ] ;
     rdfs:subClassOf ies:Element .
+
+_:nd866e38d93024334972dbd37e88ecb31b10 a building:SurfaceArea,
+        ies:Characteristic,
+        ies:ClassOfElement,
+        ies:Measure,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
+    building:hasQuantity [ a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 5970.6 ] ;
+    rdfs:subClassOf ies:Element .
+
+_:nd866e38d93024334972dbd37e88ecb31b12 a building:SurfaceArea,
+        ies:Characteristic,
+        ies:ClassOfElement,
+        ies:Measure,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
+    building:hasQuantity [ a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 38.3 ] ;
+    rdfs:subClassOf ies:Element .
+
+_:nd866e38d93024334972dbd37e88ecb31b14 a building:SurfaceArea,
+        ies:Characteristic,
+        ies:ClassOfElement,
+        ies:Measure,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
+    building:hasQuantity [ a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 8430.9 ] ;
+    rdfs:subClassOf ies:Element .
+
+_:nd866e38d93024334972dbd37e88ecb31b16 a building:SurfaceArea,
+        ies:Characteristic,
+        ies:ClassOfElement,
+        ies:Measure,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
+    building:hasQuantity [ a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 49.3 ] ;
+    rdfs:subClassOf ies:Element .
+
+_:nd866e38d93024334972dbd37e88ecb31b2 a building:SurfaceArea,
+        ies:Characteristic,
+        ies:ClassOfElement,
+        ies:Measure,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
+    building:hasQuantity [ a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 6499.1 ] ;
+    rdfs:subClassOf ies:Element .
+
+_:nd866e38d93024334972dbd37e88ecb31b4 a building:SurfaceArea,
+        ies:Characteristic,
+        ies:ClassOfElement,
+        ies:Measure,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
+    building:hasQuantity [ a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 93.5 ] ;
+    rdfs:subClassOf ies:Element .
+
+_:nd866e38d93024334972dbd37e88ecb31b6 a building:SurfaceArea,
+        ies:Characteristic,
+        ies:ClassOfElement,
+        ies:Measure,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
+    building:hasQuantity [ a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 8534.2 ] ;
+    rdfs:subClassOf ies:Element .
+
+_:nd866e38d93024334972dbd37e88ecb31b8 a building:SurfaceArea,
+        ies:Characteristic,
+        ies:ClassOfElement,
+        ies:Measure,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
+    building:hasQuantity [ a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 35.1 ] ;
+    rdfs:subClassOf ies:Element .
+
+_:nef71fd72129c45a3963305ba87cbdd40b1 a ies:ClassOfElement,
+        ies:ClassOfEntity,
+        ies:Representation,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
+    ies:representationValue "2204" ;
+    rdfs:subClassOf ies:Element,
+        ies:Entity .
+
+_:nef71fd72129c45a3963305ba87cbdd40b2 a ies:ClassOfElement,
+        ies:ClassOfEntity,
+        ies:Representation,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
+    ies:representationValue "2106" ;
+    rdfs:subClassOf ies:Element,
+        ies:Entity .
 
 ex:8179 a building:LevelInStructure,
         ies:ClassOfElement,
@@ -814,7 +814,7 @@ ex:EnvironmentalImpact73 a building:ClassOfStructureUnitState,
         ies:Thing,
         rdfs:Class,
         rdfs:Resource ;
-    ies:allHaveCharacteristic _:n9b4aa05bb486453580ddb310880a0b6eb38 ;
+    ies:allHaveCharacteristic _:n1c332013abdc46d28386d33b59d58241b38 ;
     rdfs:subClassOf building:StructureUnitState,
         ies:Element,
         ies:State .
@@ -843,7 +843,7 @@ ex:FairwindsEastFacingRoofSectionsToday a building:ClassOfBuiltEntity,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "All East Facing Roof Sections" ;
-    building:hasCombinedSurfaceArea _:nf796ff8e96504cf2bf6f4461c732be2eb7 ;
+    building:hasCombinedSurfaceArea _:n81cd595512a44490b42544da3ae0e12fb7 ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
     rdfs:comment "All roof sections facing east on Fairwinds." ;
     rdfs:subClassOf building:RoofSection,
@@ -859,7 +859,7 @@ ex:FairwindsNorthEastFacingRoofSectionsToday a building:ClassOfBuiltEntity,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "All North-East Facing Roof Sections" ;
-    building:hasCombinedSurfaceArea _:nf796ff8e96504cf2bf6f4461c732be2eb5 ;
+    building:hasCombinedSurfaceArea _:n81cd595512a44490b42544da3ae0e12fb5 ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
     rdfs:comment "All roof sections facing north-east on Fairwinds." ;
     rdfs:subClassOf building:RoofSection,
@@ -875,7 +875,7 @@ ex:FairwindsNorthFacingRoofSectionsToday a building:ClassOfBuiltEntity,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "All North Facing Roof Sections" ;
-    building:hasCombinedSurfaceArea _:nf796ff8e96504cf2bf6f4461c732be2eb3 ;
+    building:hasCombinedSurfaceArea _:n81cd595512a44490b42544da3ae0e12fb3 ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
     rdfs:comment "All roof sections facing north on Fairwinds." ;
     rdfs:subClassOf building:RoofSection,
@@ -891,7 +891,7 @@ ex:FairwindsNorthWestFacingRoofSectionsToday a building:ClassOfBuiltEntity,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "All North-West Facing Roof Sections" ;
-    building:hasCombinedSurfaceArea _:nf796ff8e96504cf2bf6f4461c732be2eb17 ;
+    building:hasCombinedSurfaceArea _:n81cd595512a44490b42544da3ae0e12fb17 ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
     rdfs:comment "All roof sections facing north-west on Fairwinds." ;
     rdfs:subClassOf building:RoofSection,
@@ -907,7 +907,7 @@ ex:FairwindsSouthEastFacingRoofSectionsToday a building:ClassOfBuiltEntity,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "All South-East Facing Roof Sections" ;
-    building:hasCombinedSurfaceArea _:nf796ff8e96504cf2bf6f4461c732be2eb9 ;
+    building:hasCombinedSurfaceArea _:n81cd595512a44490b42544da3ae0e12fb9 ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
     rdfs:comment "All roof sections facing south-east on Fairwinds." ;
     rdfs:subClassOf building:RoofSection,
@@ -923,7 +923,7 @@ ex:FairwindsSouthFacingRoofSectionsToday a building:ClassOfBuiltEntity,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "All South Facing Roof Sections" ;
-    building:hasCombinedSurfaceArea _:nf796ff8e96504cf2bf6f4461c732be2eb11 ;
+    building:hasCombinedSurfaceArea _:n81cd595512a44490b42544da3ae0e12fb11 ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
     rdfs:comment "All roof sections facing south on Fairwinds." ;
     rdfs:subClassOf building:RoofSection,
@@ -939,7 +939,7 @@ ex:FairwindsSouthWestFacingRoofSectionsToday a building:ClassOfBuiltEntity,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "All South-West Facing Roof Sections" ;
-    building:hasCombinedSurfaceArea _:nf796ff8e96504cf2bf6f4461c732be2eb13 ;
+    building:hasCombinedSurfaceArea _:n81cd595512a44490b42544da3ae0e12fb13 ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
     rdfs:comment "All roof sections facing south-west on Fairwinds." ;
     rdfs:subClassOf building:RoofSection,
@@ -955,7 +955,7 @@ ex:FairwindsWestFacingRoofSectionsToday a building:ClassOfBuiltEntity,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "All West Facing Roof Sections" ;
-    building:hasCombinedSurfaceArea _:nf796ff8e96504cf2bf6f4461c732be2eb15 ;
+    building:hasCombinedSurfaceArea _:n81cd595512a44490b42544da3ae0e12fb15 ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
     rdfs:comment "All roof sections facing west on Fairwinds." ;
     rdfs:subClassOf building:RoofSection,
@@ -1061,7 +1061,7 @@ ex:RDEMainEastFacingRoofSectionsToday a building:ClassOfBuiltEntity,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "East Facing Roof Sections Aggregate" ;
-    building:hasCombinedSurfaceArea _:n832bc2acd68a4de89446ee15568a5f94b6 ;
+    building:hasCombinedSurfaceArea _:nd866e38d93024334972dbd37e88ecb31b6 ;
     ies:eachMemberIsPartOf ex:RDEMainRoofNow ;
     rdfs:comment "An instance of `building:EastFacingRoofSectionSum` that represents all roof sections facing east in RDEHospital Main." ;
     rdfs:subClassOf building:RoofSection,
@@ -1077,7 +1077,7 @@ ex:RDEMainNorthEastFacingRoofSectionsToday a building:ClassOfBuiltEntity,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "North-East Facing Roof Sections Aggregate" ;
-    building:hasCombinedSurfaceArea _:n832bc2acd68a4de89446ee15568a5f94b4 ;
+    building:hasCombinedSurfaceArea _:nd866e38d93024334972dbd37e88ecb31b4 ;
     ies:eachMemberIsPartOf ex:RDEMainRoofNow ;
     rdfs:comment "An instance of `building:NorthEastFacingRoofSectionSum` that represents all roof sections facing north-east in RDEHospital Main." ;
     rdfs:subClassOf building:RoofSection,
@@ -1093,7 +1093,7 @@ ex:RDEMainNorthFacingRoofSectionsToday a building:ClassOfBuiltEntity,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "North Facing Roof Sections Aggregate" ;
-    building:hasCombinedSurfaceArea _:n832bc2acd68a4de89446ee15568a5f94b2 ;
+    building:hasCombinedSurfaceArea _:nd866e38d93024334972dbd37e88ecb31b2 ;
     ies:eachMemberIsPartOf ex:RDEMainRoofNow ;
     rdfs:comment "An instance of `building:NorthFacingRoofSectionSum` that represents all roof sections facing north in RDEHospital Main." ;
     rdfs:subClassOf building:RoofSection,
@@ -1109,7 +1109,7 @@ ex:RDEMainNorthWestFacingRoofSectionsToday a building:ClassOfBuiltEntity,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "North-West Facing Roof Sections Aggregate" ;
-    building:hasCombinedSurfaceArea _:n832bc2acd68a4de89446ee15568a5f94b16 ;
+    building:hasCombinedSurfaceArea _:nd866e38d93024334972dbd37e88ecb31b16 ;
     ies:eachMemberIsPartOf ex:RDEMainRoofNow ;
     rdfs:comment "An instance of `building:NorthWestFacingRoofSectionSum` that represents all roof sections facing north-west in RDEHospital Main." ;
     rdfs:subClassOf building:RoofSection,
@@ -1125,7 +1125,7 @@ ex:RDEMainSouthEastFacingRoofSectionsToday a building:ClassOfBuiltEntity,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "South-East Facing Roof Sections Aggregate" ;
-    building:hasCombinedSurfaceArea _:n832bc2acd68a4de89446ee15568a5f94b8 ;
+    building:hasCombinedSurfaceArea _:nd866e38d93024334972dbd37e88ecb31b8 ;
     ies:eachMemberIsPartOf ex:RDEMainRoofNow ;
     rdfs:comment "An instance of `building:SouthEastFacingRoofSectionSum` that represents all roof sections facing south-east in RDEHospital Main." ;
     rdfs:subClassOf building:RoofSection,
@@ -1141,7 +1141,7 @@ ex:RDEMainSouthFacingRoofSectionsToday a building:ClassOfBuiltEntity,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "South Facing Roof Sections Aggregate" ;
-    building:hasCombinedSurfaceArea _:n832bc2acd68a4de89446ee15568a5f94b10 ;
+    building:hasCombinedSurfaceArea _:nd866e38d93024334972dbd37e88ecb31b10 ;
     ies:eachMemberIsPartOf ex:RDEMainRoofNow ;
     rdfs:comment "An instance of `building:SouthFacingRoofSectionSum` that represents all roof sections facing south in RDEHospital Main." ;
     rdfs:subClassOf building:RoofSection,
@@ -1157,7 +1157,7 @@ ex:RDEMainSouthWestFacingRoofSectionsToday a building:ClassOfBuiltEntity,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "South-West Facing Roof Sections Aggregate" ;
-    building:hasCombinedSurfaceArea _:n832bc2acd68a4de89446ee15568a5f94b12 ;
+    building:hasCombinedSurfaceArea _:nd866e38d93024334972dbd37e88ecb31b12 ;
     ies:eachMemberIsPartOf ex:RDEMainRoofNow ;
     rdfs:comment "An instance of `building:SouthWestFacingRoofSectionSum` that represents all roof sections facing south-west in RDEHospital Main." ;
     rdfs:subClassOf building:RoofSection,
@@ -1173,7 +1173,7 @@ ex:RDEMainWestFacingRoofSectionsToday a building:ClassOfBuiltEntity,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "West Facing Roof Sections Aggregate" ;
-    building:hasCombinedSurfaceArea _:n832bc2acd68a4de89446ee15568a5f94b14 ;
+    building:hasCombinedSurfaceArea _:nd866e38d93024334972dbd37e88ecb31b14 ;
     ies:eachMemberIsPartOf ex:RDEMainRoofNow ;
     rdfs:comment "An instance of `building:WestFacingRoofSectionSum` that represents all roof sections facing west in RDEHospital Main." ;
     rdfs:subClassOf building:RoofSection,
@@ -1187,7 +1187,7 @@ ex:SAPRating74 a building:ClassOfStructureUnitState,
         ies:Thing,
         rdfs:Class,
         rdfs:Resource ;
-    ies:allHaveCharacteristic _:n9b4aa05bb486453580ddb310880a0b6eb46 ;
+    ies:allHaveCharacteristic _:n1c332013abdc46d28386d33b59d58241b46 ;
     rdfs:subClassOf building:StructureUnitState,
         ies:Element,
         ies:State .
@@ -1725,8 +1725,8 @@ building:AirSourceHeatPump a rdfs:Class ;
 
 building:AirTrafficControlTower a rdfs:Class ;
     rdfs:label "Air Traffic Control Tower" ;
-    rdfs:comment "A Structure that is a tall tower from which aircraft movements are monitored and directed." ;
-    rdfs:subClassOf building:Structure .
+    rdfs:comment "A Building that is a tall tower from which aircraft movements are monitored and directed." ;
+    rdfs:subClassOf building:Building .
 
 building:AirTransportUse a building:ClassOfStatesClassifiedByUse,
         building:ClassOfTransportUse,
@@ -1969,15 +1969,19 @@ building:BarrierState a rdfs:Class ;
     rdfs:subClassOf building:BuiltEntityState .
 
 building:Basement a rdfs:Class ;
-    rdfs:label "Basement"@en ;
-    rdfs:comment "A `building:Storey` that is wholly or partly below the ground level of a `building:Structure`, typically used for storage, parking, or mechanical equipment."@en ;
+    rdfs:label "Basement",
+        "Basement"@en ;
+    rdfs:comment "A `building:Storey` that is part of a `building:Structure` and below ground level.",
+        "A `building:Storey` that is wholly or partly below the ground level of a `building:Structure`, typically used for storage, parking, or mechanical equipment."@en ;
     rdfs:subClassOf building:BasementState,
         building:Storey .
 
 building:BasementState a rdfs:Class ;
-    rdfs:label "Basement State"@en ;
+    rdfs:label "Basement State",
+        "Basement State"@en ;
     ies:powertype building:ClassOfBasementState ;
-    rdfs:comment "An `ies:State` that is the temporal State of a Basement."@en ;
+    rdfs:comment "A `building:StoreyState` that is the temporal state of a `building:Basement`",
+        "An `ies:State` that is the temporal State of a Basement."@en ;
     rdfs:subClassOf building:StoreyState .
 
 building:BellTower a rdfs:Class ;
@@ -2064,8 +2068,8 @@ building:Block a ies:ClassOfElement,
 
 building:BoatHouse a rdfs:Class ;
     rdfs:label "Boat House" ;
-    rdfs:comment "A Structure that is a waterside building intended for the shelter and storage of boats, often with direct water access." ;
-    rdfs:subClassOf building:Structure .
+    rdfs:comment "A Building that is positioned by water and designed for the shelter and storage of boats, often with direct water access." ;
+    rdfs:subClassOf building:Building .
 
 building:BoilerHeatProductionSystem a rdfs:Class ;
     rdfs:label "Boiler Heat Production System" ;
@@ -2091,15 +2095,16 @@ building:Brick a ies:ClassOfElement,
 building:Building a rdfs:Class ;
     rdfs:label "Building" ;
     ies:powertype building:ClassOfBuilding ;
-    rdfs:comment "A Structure that includes a roof and walls forming enclosed space suitable for occupation or use.",
+    rdfs:comment "A Building that includes a roof and walls forming enclosed space suitable for occupation or use.",
         "A `building:Structure` that is created to serve specific functions, typically for human occupation or use, such as residential, commercial, industrial, or public purposes. Buildings are usually constructed in-place and are intended not to be regularly moved.  Like other structures, a building can exist in various states over time and is characterized by aspects like architectural design, construction methods, and materials used." ;
     rdfs:seeAlso <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuilding> ;
-    rdfs:subClassOf building:BuildingState,
+    rdfs:subClassOf building:Building,
+        building:BuildingState,
         building:Structure .
 
 building:BuildingAndDovecot a rdfs:Class ;
     rdfs:label "Building And Dovecot" ;
-    rdfs:comment "A StructureState that is the temporal condition of a Building equipped with openings and interior provision for dovecote roosting." ;
+    rdfs:comment "A StructureState that is the temporal condition of a Building equipped with internal provision for dovecote roosting." ;
     rdfs:subClassOf building:StructureState .
 
 building:BuildingAndLight a rdfs:Class ;
@@ -2112,6 +2117,13 @@ building:BuildingAndMadeSurface a rdfs:Class ;
     rdfs:comment "A BuiltEntity that is a man‑made surface which simultaneously serves as the roof to a Building below." ;
     rdfs:subClassOf building:BuiltEntity .
 
+building:BuildingInternalDivision a building:LocationAsBuildingLine,
+        rdfs:Class ;
+    rdfs:label "Building Internal Division"@en ;
+    dcterms:source <https://docs.os.uk/osngd/code-lists/code-lists-overview/buildinglinedescriptionvalue> ;
+    rdfs:comment "An ies:Location that denotes the alignment of a division internal to a building complex—either between two buildings with the same occupier, between individual garages within a block, or between buildings that have an overhanging outline or a shared occupation."@en ;
+    rdfs:subClassOf ies:Location .
+
 building:BuildingMaterial a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:Thing,
@@ -2123,6 +2135,13 @@ building:BuildingMaterial a ies:ClassOfElement,
         ies:Entity ;
     skos:example "Brick",
         "ConcretePortion" .
+
+building:BuildingOccupierDivision a building:LocationAsBuildingLine,
+        rdfs:Class ;
+    rdfs:label "Building Occupier Division"@en ;
+    dcterms:source <https://docs.os.uk/osngd/code-lists/code-lists-overview/buildinglinedescriptionvalue> ;
+    rdfs:comment "An ies:Location that denotes the alignment of the division between two buildings that have different occupiers."@en ;
+    rdfs:subClassOf ies:Location .
 
 building:BuildingState a rdfs:Class ;
     rdfs:label "Building State" ;
@@ -2144,6 +2163,18 @@ building:BuildingWithPathOnRoof a rdfs:Class ;
     rdfs:label "Building With Path On Roof" ;
     rdfs:comment "A StructureState that is the temporal condition of a Building whose roof provides a pedestrian pathway." ;
     rdfs:subClassOf building:StructureState .
+
+building:BuiltComplete a building:ClassOfStatesClassifiedByStatus,
+        ies:ClassOfElement,
+        ies:ClassOfState,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
+    rdfs:label "Built Complete" ;
+    rdfs:comment "A ClassOfStatesClassifiedByStatus that is a state in which a real-world object is physically complete and usable for the purpose by which it is classified, including completed buildings, land suitable for occupation, and structures such as advertising hoardings." ;
+    rdfs:subClassOf building:StatesClassifiedByStatus,
+        ies:Element,
+        ies:State .
 
 building:BuiltEntity a rdfs:Class ;
     rdfs:label "Built Entity" ;
@@ -2196,6 +2227,18 @@ building:BuiltState a building:ClassOfBuildingState,
         ies:Element,
         ies:State .
 
+building:BuiltUnoccupied a building:ClassOfStatesClassifiedByStatus,
+        ies:ClassOfElement,
+        ies:ClassOfState,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
+    rdfs:label "Built Unoccupied" ;
+    rdfs:comment "A ClassOfStatesClassifiedByStatus that is a state in which a real-world object is not usable or not fit for the purpose by which it is classified, including buildings not suitable for occupation." ;
+    rdfs:subClassOf building:StatesClassifiedByStatus,
+        ies:Element,
+        ies:State .
+
 building:Bungalow a building:ClassOfStructureUnitState,
         building:StructureUnitType,
         ies:ClassOfElement,
@@ -2232,13 +2275,13 @@ building:CableBridge a rdfs:Class ;
 
 building:Castle a rdfs:Class ;
     rdfs:label "Castle" ;
-    rdfs:comment "A Structure that is a fortified or pseudo‑fortified building complex of defensive character." ;
-    rdfs:subClassOf building:Structure .
+    rdfs:comment "A Building that is a fortified or pseudo‑fortified complex of defensive character." ;
+    rdfs:subClassOf building:Building .
 
 building:CastleWall a rdfs:Class ;
     rdfs:label "Castle Wall" ;
-    rdfs:comment "A BuiltEntity that is a defensive wall forming part of a castle or fortified complex." ;
-    rdfs:subClassOf building:BuiltEntity .
+    rdfs:comment "A Structure that is a defensive wall forming part of a castle or fortified complex." ;
+    rdfs:subClassOf building:Structure .
 
 building:CavityWall a building:ClassOfBuiltEntity,
         building:ClassOfWall,
@@ -2528,6 +2571,11 @@ building:ClassOfStairCase a rdfs:Class ;
     rdfs:comment "A classifier for instances of `building:StairCase`, used to group staircases with shared characteristics (e.g., straight flight, spiral, with landings)." ;
     rdfs:subClassOf building:ClassOfBuiltEntity .
 
+building:ClassOfStatesClassifiedByStatus a rdfs:Class ;
+    rdfs:label "Class Of Classifiable by Status" ;
+    rdfs:comment "A `ies:ClassOfState` whose states can be classified by status." ;
+    rdfs:subClassOf ies:ClassOfState .
+
 building:ClassOfStatesClassifiedByUse a rdfs:Class ;
     rdfs:label "Class Of Classifiable by Use" ;
     rdfs:comment "A `ies:ClassOfState` whose states can be classified by use." ;
@@ -2665,8 +2713,8 @@ building:Cob a building:ClassOfBuiltEntity,
 
 building:Columbarium a rdfs:Class ;
     rdfs:label "Columbarium" ;
-    rdfs:comment "A Structure that houses niches for urns containing human remains and provides access to those niches." ;
-    rdfs:subClassOf building:Structure .
+    rdfs:comment "A Building that houses niches for urns containing human remains and provides access to those niches." ;
+    rdfs:subClassOf building:Building .
 
 building:Commercial a building:ClassOfStructureUnitState,
         building:FunctionalClassOfStructureUnitState,
@@ -3351,7 +3399,7 @@ building:FlatRoofShape a building:ClassOfBuiltEntityState,
 
 building:FloatingStructure a rdfs:Class ;
     rdfs:label "Floating Structure" ;
-    rdfs:comment "A StructureState that is the temporal condition of a Building situated afloat upon the surface of water." ;
+    rdfs:comment "A StructureState that is the temporal condition of a Structure situated afloat upon the surface of water." ;
     rdfs:subClassOf building:StructureState .
 
 building:Floor a rdfs:Class ;
@@ -3593,6 +3641,18 @@ building:Hide a rdfs:Class ;
     rdfs:comment "A Structure that is a camouflaged shelter permitting observation of wildlife without disturbance." ;
     rdfs:subClassOf building:Structure .
 
+building:Historic a building:ClassOfStatesClassifiedByStatus,
+        ies:ClassOfElement,
+        ies:ClassOfState,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
+    rdfs:label "Historic" ;
+    rdfs:comment "A ClassOfStatesClassifiedByStatus that is a state in which a real-world object no longer exists, including buildings demolished or subdivided, removed objects, or superseded addresses such as development sites." ;
+    rdfs:subClassOf building:StatesClassifiedByStatus,
+        ies:Element,
+        ies:State .
+
 building:HistoricOrHeritageUse a building:ClassOfStatesClassifiedByUse,
         ies:ClassOfElement,
         ies:ClassOfState,
@@ -3757,8 +3817,8 @@ building:KerosenePortion a building:ClassOfEnergySourcePortion,
 
 building:Kiln a rdfs:Class ;
     rdfs:label "Kiln" ;
-    rdfs:comment "A Structure that contains a furnace or oven for burning, baking, or drying materials." ;
-    rdfs:subClassOf building:Structure .
+    rdfs:comment "A Building that contains a furnace or oven for burning, baking, or drying materials." ;
+    rdfs:subClassOf building:Building .
 
 building:LPGPortion a building:ClassOfEnergySourcePortion,
         building:ClassOfFuelPortion,
@@ -3787,8 +3847,8 @@ building:LevelRelativeToSurface a rdfs:Class ;
 
 building:Lighthouse a rdfs:Class ;
     rdfs:label "Lighthouse" ;
-    rdfs:comment "A Structure that is a tower containing a navigational light to aid maritime or aerial traffic." ;
-    rdfs:subClassOf building:Structure .
+    rdfs:comment "A Building that is a tower containing a navigational light to aid maritime or aerial traffic." ;
+    rdfs:subClassOf building:Building .
 
 building:LimitedFloorInsulation a building:ClassOfBuiltEntity,
         building:ClassOfFloor,
@@ -3846,6 +3906,11 @@ building:LiquidFossilFuelPortion a building:ClassOfEnergySourcePortion,
         building:FuelPortion,
         ies:Element .
 
+building:LocationAsBuildingLine a rdfs:Class ;
+    rdfs:label "Location As Building line" ;
+    rdfs:comment "An `ies:ClassOfLocation`" ;
+    rdfs:subClass ies:ClassOfLocationState .
+
 building:LoftInsulation a building:ClassOfBuiltEntity,
         building:ClassOfRoof,
         building:RoofInsulationLocation,
@@ -3900,8 +3965,8 @@ building:Maisonette a building:ClassOfStructureUnitState,
 
 building:MartelloTower a rdfs:Class ;
     rdfs:label "Martello Tower" ;
-    rdfs:comment "A Structure that is a low, round coastal defence tower historically designed to carry artillery." ;
-    rdfs:subClassOf building:Structure .
+    rdfs:comment "A Building that is a low, round coastal defence tower historically designed to carry artillery." ;
+    rdfs:subClassOf building:Building .
 
 building:Masonry a ies:ClassOfElement,
         ies:ClassOfEntity,
@@ -4075,8 +4140,8 @@ building:MultipleGlazing a building:ClassOfBuiltEntity,
 
 building:MultistoreyCarPark a rdfs:Class ;
     rdfs:label "Multistorey Car Park" ;
-    rdfs:comment "A Structure that comprises multiple levels dedicated to the parking or storage of vehicles." ;
-    rdfs:subClassOf building:Structure .
+    rdfs:comment "A Building that comprises multiple levels dedicated to the parking or storage of vehicles." ;
+    rdfs:subClassOf building:Building .
 
 building:NaturalGasPortion a building:ClassOfEnergySourcePortion,
         building:ClassOfFuelPortion,
@@ -4269,10 +4334,17 @@ building:OtherPremisesBelow a building:ClassOfBuiltEntity,
         ies:Element,
         ies:Entity .
 
+building:OverhangingBuildingEdge a building:LocationAsBuildingLine,
+        rdfs:Class ;
+    rdfs:label "Overhanging Building Edge"@en ;
+    dcterms:source <https://docs.os.uk/osngd/code-lists/code-lists-overview/buildinglinedescriptionvalue> ;
+    rdfs:comment "An ies:Location that denotes the edge delimiting the limit of a building element that overhangs and allows passage underneath."@en ;
+    rdfs:subClassOf ies:Location .
+
 building:Pagoda a rdfs:Class ;
     rdfs:label "Pagoda" ;
-    rdfs:comment "A Structure that is a multi‑storey building with ornamental roofs at each level, stylistically derived from temple forms." ;
-    rdfs:subClassOf building:Structure .
+    rdfs:comment "A Building that is a multi‑storey structure with ornamental roofs at each level, stylistically derived from temple forms." ;
+    rdfs:subClassOf building:Building .
 
 building:ParkHomeWall a building:ClassOfBuiltEntity,
         building:ClassOfWall,
@@ -4366,8 +4438,8 @@ building:PlantsPortion a building:ClassOfStuffPortion,
 
 building:PoliceCallBox a rdfs:Class ;
     rdfs:label "Police Call Box" ;
-    rdfs:comment "A Structure that is a small kiosk designed to house a telephone for contacting the police." ;
-    rdfs:subClassOf building:Structure .
+    rdfs:comment "A Building that is a small kiosk designed to house a telephone for contacting the police." ;
+    rdfs:subClassOf building:Building .
 
 building:PolycarbonatePortion a building:ClassOfStuffPortion,
         ies:ClassOfElement,
@@ -4387,6 +4459,18 @@ building:PortableHeater a rdfs:Class ;
     rdfs:label "Portable Heater" ;
     rdfs:comment "A heating system that is designed to be easily moved and is typically used for heating a space of a structure unit" ;
     rdfs:subClassOf building:HeatingSystem .
+
+building:Prebuild a building:ClassOfStatesClassifiedByStatus,
+        ies:ClassOfElement,
+        ies:ClassOfState,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
+    rdfs:label "Prebuild" ;
+    rdfs:comment "A ClassOfStatesClassifiedByStatus that is a state in which a real-world object is under construction, reconstruction, or redevelopment." ;
+    rdfs:subClassOf building:StatesClassifiedByStatus,
+        ies:Element,
+        ies:State .
 
 building:PrimaryPublicAccess a building:AccessPointByAccessPurpose,
         building:ClassOfAccessPoint,
@@ -4604,8 +4688,8 @@ building:RoofState a rdfs:Class ;
 
 building:RoofedBandstand a rdfs:Class ;
     rdfs:label "Roofed Bandstand" ;
-    rdfs:comment "A Structure that is a roofed performance platform, typically open at the sides, for public musical events." ;
-    rdfs:subClassOf building:Structure .
+    rdfs:comment "A Building that is a roofed performance platform, typically open at the sides, for public musical events." ;
+    rdfs:subClassOf building:Building .
 
 building:RoofedChimney a rdfs:Class ;
     rdfs:label "Roofed Chimney" ;
@@ -4737,13 +4821,13 @@ building:ServicedWithHeating a rdfs:Class ;
 
 building:Shelter a rdfs:Class ;
     rdfs:label "Shelter" ;
-    rdfs:comment "A Structure that provides cover for people against weather or adverse conditions." ;
-    rdfs:subClassOf building:Structure .
+    rdfs:comment "A Building that provides cover for people against weather or adverse conditions." ;
+    rdfs:subClassOf building:Building .
 
 building:SignalBox a rdfs:Class ;
     rdfs:label "Signal Box" ;
-    rdfs:comment "A Structure that is a distinctive railway‑side building historically housing the mechanisms for points and signals." ;
-    rdfs:subClassOf building:Structure .
+    rdfs:comment "A Building that is a distinctive railway‑side structure historically housing the mechanisms for points and signals." ;
+    rdfs:subClassOf building:Building .
 
 building:SingleGlazing a building:ClassOfBuiltEntity,
         building:ClassOfWindow,
@@ -4775,7 +4859,8 @@ building:SiteState a rdfs:Class ;
     rdfs:label "Site State" ;
     ies:powertype building:ClassOfSiteState ;
     rdfs:comment "A temporal state of a Site (e.g., as‑built extent, post‑expansion extent, remediation phase)." ;
-    rdfs:subClassOf building:StatesClassifiedByUse,
+    rdfs:subClassOf building:StatesClassifiedByStatus,
+        building:StatesClassifiedByUse,
         ies:LocationState .
 
 building:SlatePortion a building:ClassOfStuffPortion,
@@ -4962,15 +5047,20 @@ building:Standalone a building:BuildingConnectivity,
         ies:Element,
         ies:State .
 
+building:StatesClassifiedByStatus a rdfs:Class ;
+    rdfs:label "Classifed by Status" ;
+    rdfs:comment "A class that represents a category of `building:ClassifiableByStatus` based on shared characteristics." ;
+    rdfs:subClassOf ies:State .
+
 building:StatesClassifiedByUse a rdfs:Class ;
-    rdfs:label "Classifiable by Use" ;
+    rdfs:label "Classifed by Use" ;
     rdfs:comment "A class that represents a category of `building:ClassifiableByUse` based on shared characteristics." ;
     rdfs:subClassOf ies:State .
 
 building:StaticCaravanOrMobileHome a rdfs:Class ;
     rdfs:label "Static Caravan Or Mobile Home" ;
-    rdfs:comment "A Structure that is a relocatable dwelling originally designed for movement but positioned for residential or holiday use." ;
-    rdfs:subClassOf building:Structure .
+    rdfs:comment "A Building that is a relocatable dwelling originally designed for movement but positioned for residential or holiday use." ;
+    rdfs:subClassOf building:Building .
 
 building:SteamHeatDistributionSystem a rdfs:Class ;
     rdfs:label "Steam Heat Distribution System" ;
@@ -5045,7 +5135,8 @@ building:StructureState a rdfs:Class ;
     rdfs:label "Structure State" ;
     ies:powertype building:ClassOfStructureState ;
     rdfs:comment "An `ies:State` that is the temporal state of a `building:Structure`." ;
-    rdfs:subClassOf building:StatesClassifiedByUse,
+    rdfs:subClassOf building:StatesClassifiedByStatus,
+        building:StatesClassifiedByUse,
         ies:State .
 
 building:StructureUnit a rdfs:Class ;
@@ -5076,7 +5167,8 @@ building:StructureUnitState a rdfs:Class ;
     rdfs:label "Structure Unit State" ;
     ies:powertype building:ClassOfStructureUnitState ;
     rdfs:comment "An ies:State` that is the temporal state of `building:StructureUnit`" ;
-    rdfs:subClassOf building:StatesClassifiedByUse,
+    rdfs:subClassOf building:StatesClassifiedByStatus,
+        building:StatesClassifiedByUse,
         building:StructureUnitOrSpaceState,
         ies:State .
 
@@ -5273,8 +5365,8 @@ building:ToUnheatedSpace a building:ClassOfBuiltEntity,
 
 building:Tomb a rdfs:Class ;
     rdfs:label "Tomb" ;
-    rdfs:comment "A Structure that is a roofed edifice used for the interment of human remains." ;
-    rdfs:subClassOf building:Structure .
+    rdfs:comment "A Building that is a roofed edifice used for the interment of human remains." ;
+    rdfs:subClassOf building:Building .
 
 building:TransportUse a rdfs:Class ;
     rdfs:label "Transport Use" ;
@@ -5327,7 +5419,7 @@ building:UKCtrl_2106 a building:ClassOfHeatingControlSystem,
         rdfs:Resource ;
     rdfs:label "UK Heating Control Code 2106" ;
     building:heatingControlDescription "Programmer, room thermostat and TRVs" ;
-    ies:isIdentifiedBy _:n1c210c7ecc8a4a67a6dc111612cefff6b2 ;
+    ies:isIdentifiedBy _:nef71fd72129c45a3963305ba87cbdd40b2 ;
     rdfs:comment "Control code 2106 for `building:StructureUnits` with programmer, room thermostat and TRVs" ;
     rdfs:seeAlso <https://files.bregroup.com/SAP/SAP-2012_9-92.pdf> ;
     rdfs:subClassOf building:HeatingControlSystem,
@@ -5345,7 +5437,7 @@ building:UKCtrl_2204 a building:ClassOfHeatingControlSystem,
         rdfs:Resource ;
     rdfs:label "UK Heating Control Code 2204" ;
     building:heatingControlDescription "Programmer and room thermostat" ;
-    ies:isIdentifiedBy _:n1c210c7ecc8a4a67a6dc111612cefff6b1 ;
+    ies:isIdentifiedBy _:nef71fd72129c45a3963305ba87cbdd40b1 ;
     rdfs:comment "Control code 2204 for `building:StructureUnits` with programmer and room thermostat" ;
     rdfs:seeAlso <https://files.bregroup.com/SAP/SAP-2012_9-92.pdf> ;
     rdfs:subClassOf building:HeatingControlSystem,
@@ -5749,8 +5841,8 @@ building:WestFacingRoofSectionSum a building:RoofSectionsByCompassOrientation,
 
 building:WheelHouse a rdfs:Class ;
     rdfs:label "Wheel House" ;
-    rdfs:comment "A Structure that houses the lifting gear associated with mining operations." ;
-    rdfs:subClassOf building:Structure .
+    rdfs:comment "A Building that houses the lifting gear associated with mining operations." ;
+    rdfs:subClassOf building:Building .
 
 building:WindEnergyPortion a building:ClassOfEnergySourcePortion,
         ies:ClassOfElement,
@@ -5775,8 +5867,8 @@ building:WindTurbine a rdfs:Class ;
 
 building:Windmill a rdfs:Class ;
     rdfs:label "Windmill" ;
-    rdfs:comment "A Structure that is a building with sails designed to be wind‑driven for milling or pumping." ;
-    rdfs:subClassOf building:Structure .
+    rdfs:comment "A Building that is designed to be wind‑driven for milling or pumping and typically comprises an occupiable tower with sails." ;
+    rdfs:subClassOf building:Building .
 
 building:Window a rdfs:Class ;
     rdfs:label "Window"@en ;
@@ -9617,7 +9709,7 @@ ex:EV_0875 a building:AssessPerformanceOfInsulation,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedEachMemberOf _:n9b4aa05bb486453580ddb310880a0b6eb1 ;
+    building:assessedEachMemberOf _:n1c332013abdc46d28386d33b59d58241b1 ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_0d6a a building:AssessPerformanceOfInsulation,
@@ -9628,7 +9720,7 @@ ex:EV_0d6a a building:AssessPerformanceOfInsulation,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedEachMemberOf _:n9b4aa05bb486453580ddb310880a0b6eb2 ;
+    building:assessedEachMemberOf _:n1c332013abdc46d28386d33b59d58241b2 ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_1878 a building:AssessConstructionMethod,
@@ -9639,7 +9731,7 @@ ex:EV_1878 a building:AssessConstructionMethod,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedEachMemberOf _:n9b4aa05bb486453580ddb310880a0b6eb3 ;
+    building:assessedEachMemberOf _:n1c332013abdc46d28386d33b59d58241b3 ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_1a3 a building:DetermineStructureUnitType,
@@ -9680,7 +9772,7 @@ ex:EV_59b4 a building:AssessPerformanceOfInsulation,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedEachMemberOf _:n9b4aa05bb486453580ddb310880a0b6eb4 ;
+    building:assessedEachMemberOf _:n1c332013abdc46d28386d33b59d58241b4 ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_5a3e3f54 a building:CO2EmissionEstimate,
@@ -9709,7 +9801,7 @@ ex:EV_6a4f a building:AssessPerformanceOfInsulation,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedEachMemberOf _:n9b4aa05bb486453580ddb310880a0b6eb5 ;
+    building:assessedEachMemberOf _:n1c332013abdc46d28386d33b59d58241b5 ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_7e26 a building:DescribeHeatingSystem,
@@ -9719,7 +9811,8 @@ ex:EV_7e26 a building:DescribeHeatingSystem,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedStateForEnergyPerformance [ a building:StatesClassifiedByUse,
+    building:assessedStateForEnergyPerformance [ a building:StatesClassifiedByStatus,
+                building:StatesClassifiedByUse,
                 building:StructureUnitOrSpaceState,
                 building:StructureUnitState,
                 ies:Element,
@@ -9728,7 +9821,8 @@ ex:EV_7e26 a building:DescribeHeatingSystem,
                 rdfs:Resource ;
             building:isHeatedBy ex:HS_3156 ;
             ies:isPartOf ex:PROTO_ST_5a5 ],
-        [ a building:StatesClassifiedByUse,
+        [ a building:StatesClassifiedByStatus,
+                building:StatesClassifiedByUse,
                 building:StructureUnitOrSpaceState,
                 building:StructureUnitState,
                 ies:Element,
@@ -9746,7 +9840,7 @@ ex:EV_9072 a building:AssessConstructionMethod,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedEachMemberOf _:n9b4aa05bb486453580ddb310880a0b6eb8 ;
+    building:assessedEachMemberOf _:n1c332013abdc46d28386d33b59d58241b8 ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_92a6 a building:AssessHeatingSystem,
@@ -9757,7 +9851,7 @@ ex:EV_92a6 a building:AssessHeatingSystem,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedEachMemberOf _:n9b4aa05bb486453580ddb310880a0b6eb9 ;
+    building:assessedEachMemberOf _:n1c332013abdc46d28386d33b59d58241b9 ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_WallConstructionAt6Rosemount_At_Assessment_0180-2332 a building:AssessConstructionMethod,
@@ -9792,7 +9886,7 @@ ex:EV_c5cd a building:AssessConstructionMethod,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedEachMemberOf _:n9b4aa05bb486453580ddb310880a0b6eb10 ;
+    building:assessedEachMemberOf _:n1c332013abdc46d28386d33b59d58241b10 ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_d8e6 a building:DetermineTotalFloorArea,
@@ -9802,7 +9896,7 @@ ex:EV_d8e6 a building:DetermineTotalFloorArea,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedEachMemberOf _:n9b4aa05bb486453580ddb310880a0b6eb11 ;
+    building:assessedEachMemberOf _:n1c332013abdc46d28386d33b59d58241b11 ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_de72 a building:AssessFloorInsulation,
@@ -9813,7 +9907,7 @@ ex:EV_de72 a building:AssessFloorInsulation,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedEachMemberOf _:n9b4aa05bb486453580ddb310880a0b6eb14 ;
+    building:assessedEachMemberOf _:n1c332013abdc46d28386d33b59d58241b14 ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_f493 a building:DetermineConstructionAgeBand,
@@ -9841,11 +9935,12 @@ ex:FC_42AP a building:AssessConstructionMethod,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedEachMemberOf _:n9b4aa05bb486453580ddb310880a0b6eb56 ;
+    building:assessedEachMemberOf _:n1c332013abdc46d28386d33b59d58241b56 ;
     ies:isPartOf ex:Assessment_0382-1000 .
 
 ex:FairwindsPhysicalStateAtOSMeasurement a building:BuildingState,
         building:BuiltState,
+        building:StatesClassifiedByStatus,
         building:StatesClassifiedByUse,
         building:StructureState,
         ies:Element,
@@ -9857,6 +9952,7 @@ ex:FairwindsPhysicalStateAtOSMeasurement a building:BuildingState,
 
 ex:FairwindsPrimarySiteState a building:MedicalOrHealthUse,
         building:SiteState,
+        building:StatesClassifiedByStatus,
         building:StatesClassifiedByUse,
         ies:Element,
         ies:LocationState,
@@ -9868,6 +9964,7 @@ ex:FairwindsPrimarySiteState a building:MedicalOrHealthUse,
 
 ex:Fairwinds_Connectivity a building:BuildingState,
         building:Standalone,
+        building:StatesClassifiedByStatus,
         building:StatesClassifiedByUse,
         building:StructureState,
         ies:Element,
@@ -9878,6 +9975,7 @@ ex:Fairwinds_Connectivity a building:BuildingState,
     ies:isStateOf ex:Fairwinds .
 
 ex:Fairwinds_Footprint_State a building:BuildingState,
+        building:StatesClassifiedByStatus,
         building:StatesClassifiedByUse,
         building:StructureState,
         ies:Element,
@@ -9898,6 +9996,7 @@ ex:Fairwinds_Main_Roof_Shape a building:BuiltEntityState,
 
 ex:Fairwinds_ResidentialUse a building:BuildingState,
         building:ResidentialUse,
+        building:StatesClassifiedByStatus,
         building:StatesClassifiedByUse,
         building:StructureState,
         ies:Element,
@@ -9915,7 +10014,7 @@ ex:GL_6Rose a building:AssessPerformanceOfInsulation,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedEachMemberOf _:n9b4aa05bb486453580ddb310880a0b6eb60 ;
+    building:assessedEachMemberOf _:n1c332013abdc46d28386d33b59d58241b60 ;
     ies:isPartOf ex:Assessment_0180-2332 .
 
 ex:HP_42AP_Production a building:AirSourceHeatPump,
@@ -9939,7 +10038,8 @@ ex:HeatingCost_b11 a building:CostEstimate,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedStateForEnergyPerformance [ a building:StatesClassifiedByUse,
+    building:assessedStateForEnergyPerformance [ a building:StatesClassifiedByStatus,
+                building:StatesClassifiedByUse,
                 building:StructureUnitOrSpaceState,
                 building:StructureUnitState,
                 ies:Element,
@@ -9977,9 +10077,9 @@ ex:LOC_e851 a ies:Element,
                 ies:State,
                 ies:Thing,
                 rdfs:Resource ;
-            ies:isIdentifiedBy _:n9b4aa05bb486453580ddb310880a0b6eb19,
-                _:n9b4aa05bb486453580ddb310880a0b6eb20 ;
-            ies:isRepresentedAs _:n9b4aa05bb486453580ddb310880a0b6eb21 ],
+            ies:isIdentifiedBy _:n1c332013abdc46d28386d33b59d58241b19,
+                _:n1c332013abdc46d28386d33b59d58241b20 ;
+            ies:isRepresentedAs _:n1c332013abdc46d28386d33b59d58241b21 ],
         [ a ies:Element,
                 ies:Entity,
                 ies:GeoPoint,
@@ -9989,9 +10089,9 @@ ex:LOC_e851 a ies:Element,
                 ies:State,
                 ies:Thing,
                 rdfs:Resource ;
-            ies:isIdentifiedBy _:n9b4aa05bb486453580ddb310880a0b6eb23,
-                _:n9b4aa05bb486453580ddb310880a0b6eb24 ;
-            ies:isRepresentedAs _:n9b4aa05bb486453580ddb310880a0b6eb25 ],
+            ies:isIdentifiedBy _:n1c332013abdc46d28386d33b59d58241b23,
+                _:n1c332013abdc46d28386d33b59d58241b24 ;
+            ies:isRepresentedAs _:n1c332013abdc46d28386d33b59d58241b25 ],
         [ a ies:Element,
                 ies:Entity,
                 ies:GeoPoint,
@@ -10001,10 +10101,10 @@ ex:LOC_e851 a ies:Element,
                 ies:State,
                 ies:Thing,
                 rdfs:Resource ;
-            ies:isIdentifiedBy _:n9b4aa05bb486453580ddb310880a0b6eb27,
-                _:n9b4aa05bb486453580ddb310880a0b6eb28 ;
-            ies:isRepresentedAs _:n9b4aa05bb486453580ddb310880a0b6eb29 ] ;
-    ies:isRepresentedAs _:n9b4aa05bb486453580ddb310880a0b6eb30 .
+            ies:isIdentifiedBy _:n1c332013abdc46d28386d33b59d58241b27,
+                _:n1c332013abdc46d28386d33b59d58241b28 ;
+            ies:isRepresentedAs _:n1c332013abdc46d28386d33b59d58241b29 ] ;
+    ies:isRepresentedAs _:n1c332013abdc46d28386d33b59d58241b30 .
 
 ex:LightingCost_1ee a building:CostEstimate,
         building:DomesticLightingCostEstimate,
@@ -10014,7 +10114,8 @@ ex:LightingCost_1ee a building:CostEstimate,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedStateForEnergyPerformance [ a building:StatesClassifiedByUse,
+    building:assessedStateForEnergyPerformance [ a building:StatesClassifiedByStatus,
+                building:StatesClassifiedByUse,
                 building:StructureUnitOrSpaceState,
                 building:StructureUnitState,
                 ies:Element,
@@ -10038,6 +10139,33 @@ ex:LightingCost_1ee a building:CostEstimate,
 
 ex:MyBathroomWindow a ex:GL_ST_f05 .
 
+ex:MyHalfOfTheSemi a building:House,
+        building:StatesClassifiedByStatus,
+        building:StatesClassifiedByUse,
+        building:StructureUnit,
+        building:StructureUnitOrSpace,
+        building:StructureUnitOrSpaceState,
+        building:StructureUnitState,
+        ies:Asset,
+        ies:AssetState,
+        ies:Element,
+        ies:Entity,
+        ies:State,
+        ies:Thing,
+        rdfs:Resource ;
+    ies:inLocation ex:MyHalfOfTheSemiLoc .
+
+ex:OurBuildingLine a building:BuildingOccupierDivision,
+        ies:Element,
+        ies:Entity,
+        ies:Location,
+        ies:LocationState,
+        ies:State,
+        ies:Thing,
+        rdfs:Resource ;
+    ies:isPartOf ex:MyHalfOfTheSemiLoc,
+        ex:YourHalfOfTheSemiLoc .
+
 ex:PV_42AP a building:ElectricityGenerationSystem,
         building:SolarPhotovoltaicSystem,
         building:TechnicalSystem,
@@ -10047,7 +10175,8 @@ ex:PV_42AP a building:ElectricityGenerationSystem,
         ies:State,
         ies:Thing,
         rdfs:Resource ;
-    building:isEquipmentOfStructureUnitOrSpace [ a building:StatesClassifiedByUse,
+    building:isEquipmentOfStructureUnitOrSpace [ a building:StatesClassifiedByStatus,
+                building:StatesClassifiedByUse,
                 building:StructureUnitOrSpaceState,
                 building:StructureUnitState,
                 ies:Element,
@@ -10061,6 +10190,7 @@ ex:RDEHospital ies:inLocation ex:RDEHospital_PrimarySite .
 
 ex:RDEHospitalPhysicalStateAtOSMeasurement a building:BuildingState,
         building:BuiltState,
+        building:StatesClassifiedByStatus,
         building:StatesClassifiedByUse,
         building:StructureState,
         ies:Element,
@@ -10072,6 +10202,7 @@ ex:RDEHospitalPhysicalStateAtOSMeasurement a building:BuildingState,
 
 ex:RDEHospital_Main_Connectivity a building:BuildingState,
         building:Standalone,
+        building:StatesClassifiedByStatus,
         building:StatesClassifiedByUse,
         building:StructureState,
         ies:Element,
@@ -10092,6 +10223,7 @@ ex:RDEHospital_Main_Roof_Shape a building:BuiltEntityState,
 
 ex:RDEHospital_MixedUse a building:BuildingState,
         building:MixedUse,
+        building:StatesClassifiedByStatus,
         building:StatesClassifiedByUse,
         building:StructureState,
         ies:Element,
@@ -10103,6 +10235,7 @@ ex:RDEHospital_MixedUse a building:BuildingState,
 
 ex:RDEHospital_PrimarySite_State a building:MixedUse,
         building:SiteState,
+        building:StatesClassifiedByStatus,
         building:StatesClassifiedByUse,
         ies:Element,
         ies:LocationState,
@@ -10157,7 +10290,8 @@ ex:SH_42AP_Secondary a building:HeatingSystem,
         ies:State,
         ies:Thing,
         rdfs:Resource ;
-    building:isEquipmentOfStructureUnitOrSpace [ a building:StatesClassifiedByUse,
+    building:isEquipmentOfStructureUnitOrSpace [ a building:StatesClassifiedByStatus,
+                building:StatesClassifiedByUse,
                 building:StructureUnitOrSpaceState,
                 building:StructureUnitState,
                 ies:Element,
@@ -10168,6 +10302,7 @@ ex:SH_42AP_Secondary a building:HeatingSystem,
     building:isOperableWithEnergySource building:ElectricityPortion .
 
 ex:ST_52c5 a building:NaturalVentilation,
+        building:StatesClassifiedByStatus,
         building:StatesClassifiedByUse,
         building:StructureUnitOrSpaceState,
         building:StructureUnitState,
@@ -10200,6 +10335,7 @@ ex:ST_8f5545ae a building:EnergyPerformanceAssessment,
         ies:Thing,
         rdfs:Resource ;
     building:assessedStateForEnergyPerformance [ a ex:SAPRating74,
+                building:StatesClassifiedByStatus,
                 building:StatesClassifiedByUse,
                 building:StructureUnitOrSpaceState,
                 building:StructureUnitState,
@@ -10229,6 +10365,7 @@ ex:ST_c5a6f036 a building:EnergyPerformanceAssessment,
         ies:Thing,
         rdfs:Resource ;
     building:assessedStateForEnergyPerformance [ a ex:EnvironmentalImpact73,
+                building:StatesClassifiedByStatus,
                 building:StatesClassifiedByUse,
                 building:StructureUnitOrSpaceState,
                 building:StructureUnitState,
@@ -10300,7 +10437,8 @@ ex:WaterHeatingCost_fd9 a building:CostEstimate,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedStateForEnergyPerformance [ a building:StatesClassifiedByUse,
+    building:assessedStateForEnergyPerformance [ a building:StatesClassifiedByStatus,
+                building:StatesClassifiedByUse,
                 building:StructureUnitOrSpaceState,
                 building:StructureUnitState,
                 ies:Element,
@@ -10321,6 +10459,22 @@ ex:WaterHeatingCost_fd9 a building:CostEstimate,
             ies:isPartOf ex:PROTO_ST_5a5 ;
             ies:isStateOf ex:PROTO_da6be1e8 ] ;
     ies:isPartOf ex:EV_4d3a20ce .
+
+ex:YourHalfOfTheSemi a building:House,
+        building:StatesClassifiedByStatus,
+        building:StatesClassifiedByUse,
+        building:StructureUnit,
+        building:StructureUnitOrSpace,
+        building:StructureUnitOrSpaceState,
+        building:StructureUnitState,
+        ies:Asset,
+        ies:AssetState,
+        ies:Element,
+        ies:Entity,
+        ies:State,
+        ies:Thing,
+        rdfs:Resource ;
+    ies:inLocation ex:YourHalfOfTheSemiLoc .
 
 building: a owl:Ontology ;
     dcterms:license <https://spdx.org/licenses/MIT.html> ;
@@ -12365,7 +12519,7 @@ ex:CO2Tonnes2Point3 a building:ChemicalCompoundPortion,
         ies:Element,
         ies:Thing,
         rdfs:Resource ;
-    ies:hasCharacteristic _:n9b4aa05bb486453580ddb310880a0b6eb37 ;
+    ies:hasCharacteristic _:n1c332013abdc46d28386d33b59d58241b37 ;
     ies:isPartOf building:CO2 .
 
 ex:EV_41f8 a building:CO2Emission,
@@ -12409,6 +12563,7 @@ ex:FairwindsRoof a building:BuiltEntity,
 
 ex:FortyTwoAlltanPlace a building:Building,
         building:BuildingState,
+        building:StatesClassifiedByStatus,
         building:StatesClassifiedByUse,
         building:Structure,
         building:StructureState,
@@ -12431,9 +12586,9 @@ ex:LOC_7d44 a ies:Element,
         ies:State,
         ies:Thing,
         rdfs:Resource ;
-    ies:isIdentifiedBy _:n9b4aa05bb486453580ddb310880a0b6eb40,
-        _:n9b4aa05bb486453580ddb310880a0b6eb41 ;
-    ies:isRepresentedAs _:n9b4aa05bb486453580ddb310880a0b6eb42 .
+    ies:isIdentifiedBy _:n1c332013abdc46d28386d33b59d58241b40,
+        _:n1c332013abdc46d28386d33b59d58241b41 ;
+    ies:isRepresentedAs _:n1c332013abdc46d28386d33b59d58241b42 .
 
 ex:LOC_a332 a ies:Element,
         ies:Entity,
@@ -12444,9 +12599,9 @@ ex:LOC_a332 a ies:Element,
         ies:State,
         ies:Thing,
         rdfs:Resource ;
-    ies:isIdentifiedBy _:n9b4aa05bb486453580ddb310880a0b6eb43,
-        _:n9b4aa05bb486453580ddb310880a0b6eb44 ;
-    ies:isRepresentedAs _:n9b4aa05bb486453580ddb310880a0b6eb45 .
+    ies:isIdentifiedBy _:n1c332013abdc46d28386d33b59d58241b43,
+        _:n1c332013abdc46d28386d33b59d58241b44 ;
+    ies:isRepresentedAs _:n1c332013abdc46d28386d33b59d58241b45 .
 
 ex:LOC_f48d60dd a building:AddressableLocation,
         building:AddressableLocationState,
@@ -12485,6 +12640,7 @@ ex:NL3_d59 a ex:FE_e53,
     ies:isPartOf ex:NL_a2a .
 
 ex:RDEHospital_Main_Solar a building:BuildingState,
+        building:StatesClassifiedByStatus,
         building:StatesClassifiedByUse,
         building:StructureState,
         ies:Element,
@@ -12514,6 +12670,7 @@ ex:RES_EPC_0382-1000 a building:EnergyPerformanceAssessmentResult,
     ies:isParticipantIn ex:Assessment_0382-1000 .
 
 ex:ST_255cc2f0 a building:ResidentialUse,
+        building:StatesClassifiedByStatus,
         building:StatesClassifiedByUse,
         building:StructureUnitOrSpaceState,
         building:StructureUnitState,
@@ -12534,11 +12691,12 @@ ex:ST_2ab7 a building:CO2Released,
         ies:Thing,
         rdfs:Resource ;
     building:emitsChemical ex:CO2Tonnes2Point3 ;
-    ies:hasCharacteristic _:n9b4aa05bb486453580ddb310880a0b6eb48 ;
+    ies:hasCharacteristic _:n1c332013abdc46d28386d33b59d58241b48 ;
     ies:isPartOf ex:PROTO_ST_5a5 ;
     ies:isStateOf ex:EV_41f8 .
 
 ex:ST_ac8c a building:House,
+        building:StatesClassifiedByStatus,
         building:StatesClassifiedByUse,
         building:StructureUnitOrSpaceState,
         building:StructureUnitState,
@@ -12564,6 +12722,7 @@ ex:ST_ee9d13da a building:ConstructedState,
 
 ex:SixRosemount a building:Building,
         building:BuildingState,
+        building:StatesClassifiedByStatus,
         building:StatesClassifiedByUse,
         building:Structure,
         building:StructureState,
@@ -12651,7 +12810,8 @@ ex:Wall_Section_LHS a building:BuiltEntity,
     rdfs:label "A section of the wall between 51 and 53 woodbine that is shared between them" ;
     ies:isPartOf ex:Wall_51_53 .
 
-ex:_636 a building:StatesClassifiedByUse,
+ex:_636 a building:StatesClassifiedByStatus,
+        building:StatesClassifiedByUse,
         building:StructureUnit,
         building:StructureUnitOrSpace,
         building:StructureUnitOrSpaceState,
@@ -12831,7 +12991,7 @@ ex:EPC_0180-2332 a building:UK_DOM_EPC_D,
         rdfs:Resource ;
     rdfs:label "Energy Performance Certificate for 6 Rosemount Terrace, Aberdeen" ;
     ies:inLocation ex:Scotland ;
-    ies:isIdentifiedBy _:n9b4aa05bb486453580ddb310880a0b6eb57 .
+    ies:isIdentifiedBy _:n1c332013abdc46d28386d33b59d58241b57 .
 
 ex:EPC_0382-1000 a building:UK_DOM_EPC_A,
         ies:Asset,
@@ -12844,7 +13004,7 @@ ex:EPC_0382-1000 a building:UK_DOM_EPC_A,
         rdfs:Resource ;
     rdfs:label "Energy Performance Certificate for 42 Alltan Place, Inverness" ;
     ies:inLocation ex:Scotland ;
-    ies:isIdentifiedBy _:n9b4aa05bb486453580ddb310880a0b6eb52 .
+    ies:isIdentifiedBy _:n1c332013abdc46d28386d33b59d58241b52 .
 
 ex:EPC_6dcca6c8 a building:UK_DOM_EPC_C,
         ies:Asset,
@@ -12857,7 +13017,7 @@ ex:EPC_6dcca6c8 a building:UK_DOM_EPC_C,
         rdfs:Resource ;
     rdfs:label "A specific UK domestic epc certificate identified in the register as 8835-7022-4639-9107-7906" ;
     ies:inLocation ex:EnglandWales ;
-    ies:isIdentifiedBy _:n9b4aa05bb486453580ddb310880a0b6eb50 .
+    ies:isIdentifiedBy _:n1c332013abdc46d28386d33b59d58241b50 .
 
 ex:EPC_Acme a ies:Actor,
         ies:ActorState,
@@ -12875,6 +13035,7 @@ ex:EPC_Acme a ies:Actor,
 
 ex:Fairwinds_PrimarySite a building:Site,
         building:SiteState,
+        building:StatesClassifiedByStatus,
         building:StatesClassifiedByUse,
         ies:Element,
         ies:Entity,
@@ -12904,7 +13065,7 @@ ex:Loc_Fairwinds a ies:Element,
         ies:Thing,
         rdfs:Resource ;
     rdfs:label "The location which is the area of earth covered by Fairwinds" ;
-    ies:isRepresentedAs _:nf796ff8e96504cf2bf6f4461c732be2eb2 .
+    ies:isRepresentedAs _:n81cd595512a44490b42544da3ae0e12fb2 .
 
 ex:Loc_IV27TB a building:AddressableLocation,
         building:AddressableLocationState,
@@ -12917,8 +13078,19 @@ ex:Loc_IV27TB a building:AddressableLocation,
         rdfs:Resource ;
     ies:isIdentifiedBy ex:IV27TB .
 
+ex:MyHalfOfTheSemiLoc a building:AddressableLocation,
+        building:AddressableLocationState,
+        ies:Element,
+        ies:Entity,
+        ies:Location,
+        ies:LocationState,
+        ies:State,
+        ies:Thing,
+        rdfs:Resource .
+
 ex:NL_a2a a building:Building,
         building:BuildingState,
+        building:StatesClassifiedByStatus,
         building:StatesClassifiedByUse,
         building:Structure,
         building:StructureState,
@@ -12932,6 +13104,7 @@ ex:NL_a2a a building:Building,
 
 ex:RDEHospital_PrimarySite a building:Site,
         building:SiteState,
+        building:StatesClassifiedByStatus,
         building:StatesClassifiedByUse,
         ies:Element,
         ies:Entity,
@@ -12944,6 +13117,7 @@ ex:RDEHospital_PrimarySite a building:Site,
     ies:isIdentifiedBy ex:osid_6a22b43f-75b5-48ca-a24e-2a643956b2f7 .
 
 ex:ST_2cfc a building:MidTerrace,
+        building:StatesClassifiedByStatus,
         building:StatesClassifiedByUse,
         building:StructureUnitOrSpaceState,
         building:StructureUnitState,
@@ -12965,6 +13139,16 @@ ex:Scotland a ies:Country,
         ies:Thing,
         rdfs:Resource ;
     rdfs:label "Scotland" .
+
+ex:YourHalfOfTheSemiLoc a building:AddressableLocation,
+        building:AddressableLocationState,
+        ies:Element,
+        ies:Entity,
+        ies:Location,
+        ies:LocationState,
+        ies:State,
+        ies:Thing,
+        rdfs:Resource .
 
 building:isHeatedBy a owl:ObjectProperty ;
     rdfs:label "is Heated By" ;
@@ -13008,6 +13192,7 @@ iso8601:20250101 a ies:Element,
 
 ex:769214a3 a building:Building,
         building:BuildingState,
+        building:StatesClassifiedByStatus,
         building:StatesClassifiedByUse,
         building:Structure,
         building:StructureState,
@@ -13038,7 +13223,8 @@ ex:HS_42AP a building:CentralHeatingSystem,
         ies:State,
         ies:Thing,
         rdfs:Resource ;
-    building:isEquipmentOfStructureUnitOrSpace [ a building:StatesClassifiedByUse,
+    building:isEquipmentOfStructureUnitOrSpace [ a building:StatesClassifiedByStatus,
+                building:StatesClassifiedByUse,
                 building:StructureUnitOrSpaceState,
                 building:StructureUnitState,
                 ies:Element,
@@ -13069,7 +13255,8 @@ iso8601:2015-02-03 a ies:Element,
         rdfs:Resource ;
     rdfs:label "2015-02-03" .
 
-ex:42AlltanPlace a building:StatesClassifiedByUse,
+ex:42AlltanPlace a building:StatesClassifiedByStatus,
+        building:StatesClassifiedByUse,
         building:StructureUnit,
         building:StructureUnitOrSpace,
         building:StructureUnitOrSpaceState,
@@ -13097,7 +13284,8 @@ ex:HS_3156 a building:CentralHeatingSystem,
         ies:State,
         ies:Thing,
         rdfs:Resource ;
-    building:isEquipmentOfStructureUnitOrSpace [ a building:StatesClassifiedByUse,
+    building:isEquipmentOfStructureUnitOrSpace [ a building:StatesClassifiedByStatus,
+                building:StatesClassifiedByUse,
                 building:StructureUnitOrSpaceState,
                 building:StructureUnitState,
                 ies:Element,
@@ -13174,7 +13362,8 @@ Note: more often than not, this will be a statement of occasional visiting, so t
     rdfs:range ies:Location ;
     rdfs:subPropertyOf ies:inLocation .
 
-ex:6Rosemount a building:StatesClassifiedByUse,
+ex:6Rosemount a building:StatesClassifiedByStatus,
+        building:StatesClassifiedByUse,
         building:StructureUnit,
         building:StructureUnitOrSpace,
         building:StructureUnitOrSpaceState,
@@ -13193,7 +13382,8 @@ ex:6Rosemount a building:StatesClassifiedByUse,
         ex:UPRN_9051068082 ;
     ies:isPartOf ex:SixRosemount .
 
-ex:StanmoreStation a building:StatesClassifiedByUse,
+ex:StanmoreStation a building:StatesClassifiedByStatus,
+        building:StatesClassifiedByUse,
         building:Structure,
         building:StructureState,
         ies:Element,
@@ -13229,6 +13419,7 @@ You, you yesterday""" ;
 
 ex:Fairwinds a building:Building,
         building:BuildingState,
+        building:StatesClassifiedByStatus,
         building:StatesClassifiedByUse,
         building:Structure,
         building:StructureState,
@@ -13265,6 +13456,7 @@ ex:RDEMainRoofNow a building:BuiltEntityState,
 
 ex:RDEHospital_Main a building:Building,
         building:BuildingState,
+        building:StatesClassifiedByStatus,
         building:StatesClassifiedByUse,
         building:Structure,
         building:StructureState,
@@ -13277,7 +13469,8 @@ ex:RDEHospital_Main a building:Building,
     building:madeOf building:Masonry ;
     ies:isIdentifiedBy ex:osid_9ca476de-7c93-4335-b58b-83d9752e8058 .
 
-ex:PROTO_ST_5a5 a building:StatesClassifiedByUse,
+ex:PROTO_ST_5a5 a building:StatesClassifiedByStatus,
+        building:StatesClassifiedByUse,
         building:StructureUnitOrSpaceState,
         building:StructureUnitState,
         ies:Element,
@@ -13287,7 +13480,8 @@ ex:PROTO_ST_5a5 a building:StatesClassifiedByUse,
     rdfs:label "The State of the structure at the time of EPC assesment" ;
     ies:isStateOf ex:PROTO_da6be1e8 .
 
-ex:PROTO_da6be1e8 a building:StatesClassifiedByUse,
+ex:PROTO_da6be1e8 a building:StatesClassifiedByStatus,
+        building:StatesClassifiedByUse,
         building:StructureUnit,
         building:StructureUnitOrSpace,
         building:StructureUnitOrSpaceState,
@@ -13333,6 +13527,16 @@ ies:relationship a owl:ObjectProperty ;
     rdfs:domain ies:Thing ;
     rdfs:range ies:Thing .
 
+[] a building:ConstructedState,
+        ies:BoundingState,
+        ies:ContinuousState,
+        ies:Element,
+        ies:State,
+        ies:Thing,
+        rdfs:Resource ;
+    building:isStateOf ex:Fairwinds ;
+    ies:inPeriod ex:FairwindsConstructedPeriod .
+
 [] a building:ElectricityGenerationSystem,
         building:SolarPhotovoltaicSystem,
         building:TechnicalSystem,
@@ -13360,14 +13564,4 @@ ies:relationship a owl:ObjectProperty ;
             ies:endsIn iso8601:1959-12-31 ;
             ies:startsIn iso8601:1945-01-01 ] ;
     ies:isStateOf ex:RDEHospital_Main .
-
-[] a building:ConstructedState,
-        ies:BoundingState,
-        ies:ContinuousState,
-        ies:Element,
-        ies:State,
-        ies:Thing,
-        rdfs:Resource ;
-    building:isStateOf ex:Fairwinds ;
-    ies:inPeriod ex:FairwindsConstructedPeriod .
 
