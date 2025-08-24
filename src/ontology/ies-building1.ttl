@@ -14,6 +14,7 @@
 @prefix unit: <http://qudt.org/vocab/unit/> .
 @prefix vann: <http://purl.org/vocab/vann/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
 
 building: a owl:Ontology ;
    owl:versionInfo "1.0.0-rc1" ;
@@ -2344,7 +2345,6 @@ building:ClassOfTurnstile a rdfs:Class ;
     rdfs:comment "A class that represents a category of `building:Turnstile` based on shared characteristics." ;
     rdfs:subClassOf ies:ClassOfBuiltEntity .
 
-
 ### Elevator
 building:Elevator a rdfs:Class ;
     rdfs:label "Elevator" ;
@@ -2472,6 +2472,8 @@ building:AtSurfaceLevel a building:LevelRelativeToSurface ;
     rdfs:comment "An instance of `building:LevelRelativeToSurface` that is situated at the natural surface level, such as a standard building entrance or ground-level doorway." ;
     rdfs:subClassOf ies:Location .
 
+###########################  Locations describing building lines ####################
+
 ########################## Physical State of Structures ##########################
 
 ### Powertype (metaclass) for physical state
@@ -2529,6 +2531,51 @@ building:UnknownRoofShape a building:RoofShape ;
   rdfs:subClassOf building:RoofState ;
   rdfs:label "Unknown" ;
   rdfs:comment "The shape could not be determined (e.g., obscured imagery or roof furniture); also used when the section was captured after imagery/height data and shape has not yet been derived (OS NGD Roof Shape: Unknown)." .
+
+###########  Classified By Status #########################
+
+building:StatesClassifiedByStatus a rdfs:Class ;
+  rdfs:label "Classifed by Status" ;
+  rdfs:comment "A class that represents a category of `building:ClassifiableByStatus` based on shared characteristics." ;
+  rdfs:subClassOf ies:State .
+building:ClassOfStatesClassifiedByStatus a rdfs:Class ;
+  rdfs:label "Class Of Classifiable by Status" ;
+  rdfs:comment "A `ies:ClassOfState` whose states can be classified by status." ;
+  rdfs:subClassOf ies:ClassOfState .
+
+# Built Complete
+building:BuiltComplete
+  a building:ClassOfStatesClassifiedByStatus, rdfs:Class ;
+  rdfs:label "Built Complete" ;
+  rdfs:comment "A ClassOfStatesClassifiedByStatus that is a state in which a real-world object is physically complete and usable for the purpose by which it is classified, including completed buildings, land suitable for occupation, and structures such as advertising hoardings." ;
+  rdfs:subClassOf building:StatesClassifiedByStatus .
+
+# Built Unoccupied
+building:BuiltUnoccupied
+  a building:ClassOfStatesClassifiedByStatus, rdfs:Class ;
+  rdfs:label "Built Unoccupied" ;
+  rdfs:comment "A ClassOfStatesClassifiedByStatus that is a state in which a real-world object is not usable or not fit for the purpose by which it is classified, including buildings not suitable for occupation." ;
+  rdfs:subClassOf building:StatesClassifiedByStatus .
+
+# Historic
+building:Historic
+  a building:ClassOfStatesClassifiedByStatus, rdfs:Class ;
+  rdfs:label "Historic" ;
+  rdfs:comment "A ClassOfStatesClassifiedByStatus that is a state in which a real-world object no longer exists, including buildings demolished or subdivided, removed objects, or superseded addresses such as development sites." ;
+  rdfs:subClassOf building:StatesClassifiedByStatus .
+
+# Prebuild
+building:Prebuild
+  a building:ClassOfStatesClassifiedByStatus, rdfs:Class ;
+  rdfs:label "Prebuild" ;
+  rdfs:comment "A ClassOfStatesClassifiedByStatus that is a state in which a real-world object is under construction, reconstruction, or redevelopment." ;
+  rdfs:subClassOf building:StatesClassifiedByStatus .
+
+# Make the three states classifiable by use
+building:SiteState rdfs:subClassOf building:StatesClassifiedByStatus .
+building:StructureState rdfs:subClassOf building:StatesClassifiedByStatus .
+building:StructureUnitState rdfs:subClassOf building:StatesClassifiedByStatus .
+
 
 ############### Use Classifiers ######################
 
@@ -3415,15 +3462,49 @@ building:FloatingStructure a rdfs:Class ;
   rdfs:comment "A StructureState that is the temporal condition of a Structure situated afloat upon the surface of water." ;
   rdfs:subClassOf building:StructureState .
 
-###################  Basement test ###############
+###################### Named Location Classes #######################
 
-# ex:MyMansion a building:Building .
+building:LocationAsBuildingLine a rdfs:Class ;
+    rdfs:label "Location As Building line" ;
+    rdfs:comment "An `ies:ClassOfLocation`" ;
+    rdfs:subClass ies:ClassOfLocationState .
 
-# ex:MyMansionNow a building:BuildingState ;
-#     ies:isStateOf ex:MyMansion .
 
-# ex:MyNewBasement a building:Basement ;
-#     ies:isPartOf ex:MyMansionNow .
+### Building Internal Division
+building:BuildingInternalDivision
+  a rdfs:Class, building:LocationAsBuildingLine ;
+  rdfs:subClassOf ies:Location ;
+  rdfs:label "Building Internal Division"@en ;
+  rdfs:comment "An ies:Location that denotes the alignment of a division internal to a building complex—either between two buildings with the same occupier, between individual garages within a block, or between buildings that have an overhanging outline or a shared occupation."@en ;
+  dct:source <https://docs.os.uk/osngd/code-lists/code-lists-overview/buildinglinedescriptionvalue> .
 
-# ex:MyBasementApartment a building:StructureUnit, building:Flat ;
-#     ies:isPartOf ex:MyNewBasement .
+### Building Occupier Division
+building:BuildingOccupierDivision
+  a rdfs:Class, building:LocationAsBuildingLine ;
+  rdfs:subClassOf ies:Location ;
+  rdfs:label "Building Occupier Division"@en ;
+  rdfs:comment "An ies:Location that denotes the alignment of the division between two buildings that have different occupiers."@en ;
+  dct:source <https://docs.os.uk/osngd/code-lists/code-lists-overview/buildinglinedescriptionvalue> .
+
+### Overhanging Building Edge
+building:OverhangingBuildingEdge
+  a rdfs:Class, building:LocationAsBuildingLine ;
+  rdfs:subClassOf ies:Location ;
+  rdfs:label "Overhanging Building Edge"@en ;
+  rdfs:comment "An ies:Location that denotes the edge delimiting the limit of a building element that overhangs and allows passage underneath."@en ;
+  dct:source <https://docs.os.uk/osngd/code-lists/code-lists-overview/buildinglinedescriptionvalue> .
+
+  #################### building line test #################
+
+  ex:MyHalfOfTheSemiLoc a building:AddressableLocation .
+  ex:MyHalfOfTheSemi a building:StructureUnit, building:House ;
+    ies:inLocation ex:MyHalfOfTheSemiLoc .
+
+  ex:YourHalfOfTheSemiLoc a building:AddressableLocation .
+  ex:YourHalfOfTheSemi a building:StructureUnit, building:House ;
+    ies:inLocation ex:YourHalfOfTheSemiLoc .
+
+ex:OurBuildingLine a building:BuildingOccupierDivision ;
+    ies:isPartOf ex:YourHalfOfTheSemiLoc, ex:MyHalfOfTheSemiLoc .
+
+

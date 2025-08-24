@@ -881,12 +881,30 @@ Notice that if you don't want to make a judgement about the impact on accessibil
 
 === Build status
 
-This classifier is used for specifying whether a building is in use, vacant, historic, or prebuild. 
+This classifier is used for specifying whether a building is in use, vacant, historic, or prebuild. This is based on the code set found link:https://docs.os.uk/osngd/code-lists/code-lists-overview/buildstatuscode[here].
 
+We follw our usual pattern and introduce subClass(es)Of `building:StatesClassifiedByStatus`.
 
 === Building line
 
-This attribute is meant to record lines representing walls. The data model of OS NGD tends to confuse between walls and their linear representation on a map, but when constructing an ontology this confusion must be avoided.
+This attribute is meant to record lines representing walls. The data model of OS NGD tends to confuse between walls and their linear representation on a map.  Since, we have used this prepresentation approach before we can make a simple representation of the `building:BuiltEntity` as we did for the boundary of the `building:Structure`.  However, we also need to classifiy these in some way. In the section "Boundary" above.
+
+We establish an `ies:ClassOfLocation`` with vlaues from the code found link:https://docs.os.uk/osngd/code-lists/code-lists-overview/buildinglinedescriptionvalue[here].  We can then create instance of the location of those classes.
+
+For example,
+
+```turtle
+  ex:MyHalfOfTheSemiLoc a building:AddressableLocation .
+  ex:MyHalfOfTheSemi a building:StructureUnit, building:House ;
+    ies:inLocation ex:MyHalfOfTheSemiLoc .
+
+  ex:YourHalfOfTheSemiLoc a building:AddressableLocation .
+  ex:YourHalfOfTheSemi a building:StructureUnit, building:House ;
+    ies:inLocation ex:YourHalfOfTheSemiLoc .
+
+ex:OurBuildingLine a building:BuildingOccupierDivision ;
+    ies:isPartOf ex:YourHalfOfTheSemiLoc, ex:MyHalfOfTheSemiLoc .
+```
 
 === Building height
 
@@ -915,4 +933,4 @@ ex:MyBasementApartment a building:StructureUnit, building:Flat ;
 
 === Physical level
 
-This attribute is used for describing the level of a feature on a supported structure
+This attribute is used for describing the level of a feature on a supported structure.  To locate a feature on a particular level of a srtucture, simply created the storey and make the feature part of its state.
