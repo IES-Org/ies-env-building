@@ -241,7 +241,148 @@ and for RDEHospital_main:
 
 For a slightly condensed version.
 
+=== Building description
 
+Despite its nomenclature, the attribute “building part description” has among its possible values both types of built elements and types of buildings; in addition to that, the latter classify buildings either according to their function – like and “Shelter” and “Air Traffic Control Power” – or according to their built form or structural conditions – such as “Floating Structure” , “Building under Construction”, and “Ruined Building”. Overall, mapping this information will only require minor additions to our pre-existing classification of building purposes and built forms.
+
+link:https://docs.os.uk/osngd/code-lists/code-lists-overview/buildingpartdescriptionvalue[See code values]
+
+We followed this overall approach to classifying the list:
+
+1.	Is it a Building (vs non-building Structure)?
+•	Building if its primary identity is occupiable/use-specific (e.g., Boat House, Multistorey Car Park, Signal Box).
+•	Non-building Structure if primarily infrastructural/utility/landmark with incidental occupancy (e.g., Water Tower, Lighthouse, Windmill—edge cases may still be Buildings when designed for occupation).
+2.	Entity vs State
+•	Entity → classify at the Building or Structure level, for example, Lighthouse, Castle, Bell Tower, Air Traffic Control Tower.
+•	State → classify as BuildingState/StructureState of some underlying Building/Structure. For example, Building Under Construction, Ruined Building, Building With Car Park on Roof / Path on Roof.
+3.	If it’s a subdivision (apartment/shop/tenancy) → StructureUnit and its changes → StructureUnitState.
+4.	If it’s fabric (walls/roofs/windows/shafts/attached towers, etc.) → Built Elements layer (outside Structure/Building/Unit classes), possibly attached as parts of a StructureState.
+
+This list together with the earlier work yields the following practical taxonomies.
+
+---
+
+* Classifed by Use (see building:StatesClassifiedByUse)
+** Agriculture & Aquaculture Use (see building:AgricultureAndAquacultureUse)
+** Attraction Or Activity (see building:AttractionOrActivity)
+** Commercial Use (see building:CommercialUse)
+*** Commercial: Animal Services (see building:CommercialAnimalServicesUse)
+*** Commercial: Distribution or Storage (see building:CommercialDistributionOrStorageUse)
+*** Commercial: Industrial or Manufacturing (see building:CommercialIndustrialOrManufacturingUse)
+*** Commercial: Other (see building:CommercialOtherUse)
+*** Commercial: Retail (see building:CommercialRetailUse)
+** Community Use (see building:CommunityUse)
+*** Community: Emergency Services (see building:CommunityEmergencyServicesUse)
+*** Community: Funeral Services (see building:CommunityFuneralServicesUse)
+*** Community: Other (see building:CommunityOtherUse)
+*** Community: Religious Use (see building:CommunityReligiousUse)
+** Construction (Transitional) Use (see building:ConstructionTransitionalUse)
+** Construction Use (see building:ConstructionUse)
+** Defence Use (see building:DefenceUse)
+** Education Use (see building:EducationUse)
+** Governmanet Or Public Administration Use (see building:GovernmentOrPublicAdministrationUse)
+** Historic Or Heritage Use (see building:HistoricOrHeritageUse)
+** Hospitality & Temporary Stay Use (see building:HospitalityAndTemporaryStayUse)
+** Medical Or Health Use (see building:MedicalOrHealthUse)
+** Mixed Use (see building:MixedUse)
+** Residential Use (see building:ResidentialUse)
+** Sports And Recreation Use (see building:SportsAndRecreationUse)
+** Transport Use (see building:TransportUse)
+*** Air Transport Use (see building:AirTransportUse)
+*** Rail Transport Use (see building:RailTransportUse)
+*** Road, Track or Path Transport Use (see building:RoadTrackOrPathTransportUse)
+*** Water Transport Use (see building:WaterTransportUse)
+** Unknown Artificial Use (see building:UnknownArtificialUse)
+** Unknown Natural Use (see building:UnknownNaturalUse)
+** Utilities & Environmental Protection Use (see building:UtilitiesAndEnvironmentalProtectionUse)
+
+---
+
+* Structure (see building:Structure)
+** Bell Tower (see building:BellTower)
+** Bore Hole (see building:BoreHole)
+** Building (see building:Building)
+*** Air Traffic Control Tower (see building:AirTrafficControlTower)
+*** Boat House (see building:BoatHouse)
+*** Castle (see building:Castle)
+*** Columbarium (see building:Columbarium)
+*** Kiln (see building:Kiln)
+*** Lighthouse (see building:Lighthouse)
+*** Martello Tower (see building:MartelloTower)
+*** Multistorey Car Park (see building:MultistoreyCarPark)
+*** Pagoda (see building:Pagoda)
+*** Police Call Box (see building:PoliceCallBox)
+*** Roofed Bandstand (see building:RoofedBandstand)
+*** Shelter (see building:Shelter)
+*** Signal Box (see building:SignalBox)
+*** Static Caravan Or Mobile Home (see building:StaticCaravanOrMobileHome)
+*** Tomb (see building:Tomb)
+*** Wheel House (see building:WheelHouse)
+*** Windmill (see building:Windmill)
+** Cable Bridge (see building:CableBridge)
+** Castle Wall (see building:CastleWall)
+** Clock Tower (see building:ClockTower)
+** Crypt (see building:Crypt)
+** Fog Horn (see building:FogHorn)
+** Gantry (see building:Gantry)
+** Hide (see building:Hide)
+** Lych Gate (see building:LychGate)
+** Motor Vehicle Weighbridge (see building:MotorVehicleWeighbridge)
+** Rail Vehicle Weighbridge (see building:RailVehicleWeighbridge)
+** Roofed Clock Tower (see building:RoofedClockTower)
+** Roofed Shaft (see building:RoofedShaft)
+** Roofed Tower (see building:RoofedTower)
+** Roofed Well (see building:RoofedWell)
+** Stand (see building:Stand)
+** Telecommunications Mast (see building:TelecommunicationsMast)
+** Terraces (see building:Terraces)
+** Travelling Crane (see building:TravellingCrane)
+** Vehicle Dip (see building:VehicleDip)
+** Water Pumping Chamber (see building:WaterPumpingChamber)
+** Water Tower (see building:WaterTower)
+** Weir (see building:Weir)
+** Well (see building:Well)
+** Wind Pump (see building:WindPump)
+
+---
+
+* Built Entity (see building:BuiltEntity)
+** Access Point (see building:AccessPoint)
+*** Access Pedestrian And Vehicular (see building:AccessPedestrianAndVehicular)
+*** Access Pedestrian Only (see building:AccessPedestrianOnly)
+*** Access Vehicular Only (see building:AccessVehicularOnly)
+*** Constrained Access (see building:ConstrainedAccessPoint)
+*** Emergency Access (see building:EmergencyAccess)
+*** Facilitated Access (see building:FacilitatedAccessPoint)
+*** Primary Public Access (see building:PrimaryPublicAccess)
+*** Private Access (see building:PrivateAccess)
+*** Public Access (see building:PublicAccess)
+*** Unconstrained Access (see building:UnconstrainedAccessPoint)
+** Arch (see building:Arch)
+** Archway (see building:Archway)
+** Barrier (see building:Barrier)
+** Building And Made Surface (see building:BuildingAndMadeSurface)
+** Built Entity Section (see building:BuiltEntitySection)
+*** Floor Section (see building:FloorSection)
+*** Roof Section (see building:RoofSection)
+*** Wall Section (see building:WallSection)
+** Elevator (see building:Elevator)
+** Floor (see building:Floor)
+** Gate (see building:Gate)
+** Pergola (see building:Pergola)
+** Ramp (see building:Ramp)
+** Roof (see building:Roof)
+** Roofed Chimney (see building:RoofedChimney)
+** Roofed Leat (see building:RoofedLeat)
+** Roofed Outfall (see building:RoofedOutfall)
+** Staircase (see building:StairCase)
+** Step (see building:Step)
+** Supported Roofed Conveyor (see building:SupportedRoofedConveyor)
+** Turnstile (see building:Turnstile)
+** Ventilation Shaft (see building:VentilationShaft)
+** Wall (see building:Wall)
+** Waterwheel (see building:Waterwheel)
+** Window (see building:Window)
 
 === Physical State of the Building
 
@@ -781,11 +922,6 @@ Notice that if you don't want to make a judgement about the impact on accessibil
 
 This classifier is used for specifying whether a building is in use, vacant, historic, or prebuild. 
 
-=== Building description
-
-The building description attribute has a mixed range of possible values: some of the values are types of building classified according to their function or use, such as “Abbey” and “Art Gallery”; therefore, they fall under the current class `building:MainPurposeOfUse``. By contrast, other values consist in built forms, such as “Mid-terraced House” and “Detached House”. 
-
-link:https://docs.os.uk/osngd/code-lists/code-lists-overview/buildingdescriptionvalue[See code values]
 
 === Building line
 
@@ -801,146 +937,6 @@ This attribute is meant for recording (i) the presence of basement in a building
 
 == Building Parts
 
-Despite its nomenclature, the attribute “building part description” has among its possible values both types of built elements and types of buildings; in addition to that, the latter classify buildings either according to their function – like and “Shelter” and “Air Traffic Control Power” – or according to their built form or structural conditions – such as “Floating Structure” , “Building under Construction”, and “Ruined Building”. Overall, mapping this information will only require minor additions to our pre-existing classification of building purposes and built forms.
-
-link:https://docs.os.uk/osngd/code-lists/code-lists-overview/buildingpartdescriptionvalue[See code values]
-
-We followed this overall approach to classifying the list:
-
-1.	Is it a Building (vs non-building Structure)?
-•	Building if its primary identity is occupiable/use-specific (e.g., Boat House, Multistorey Car Park, Signal Box).
-•	Non-building Structure if primarily infrastructural/utility/landmark with incidental occupancy (e.g., Water Tower, Lighthouse, Windmill—edge cases may still be Buildings when designed for occupation).
-2.	Entity vs State
-•	Entity → classify at the Building or Structure level, for example, Lighthouse, Castle, Bell Tower, Air Traffic Control Tower.
-•	State → classify as BuildingState/StructureState of some underlying Building/Structure. For example, Building Under Construction, Ruined Building, Building With Car Park on Roof / Path on Roof.
-3.	If it’s a subdivision (apartment/shop/tenancy) → StructureUnit and its changes → StructureUnitState.
-4.	If it’s fabric (walls/roofs/windows/shafts/attached towers, etc.) → Built Elements layer (outside Structure/Building/Unit classes), possibly attached as parts of a StructureState.
-
-This list together with the earlier work yields the following practical taxonomies.
-
----
-
-* Classifed by Use (see building:StatesClassifiedByUse)
-** Agriculture & Aquaculture Use (see building:AgricultureAndAquacultureUse)
-** Attraction Or Activity (see building:AttractionOrActivity)
-** Commercial Use (see building:CommercialUse)
-*** Commercial: Animal Services (see building:CommercialAnimalServicesUse)
-*** Commercial: Distribution or Storage (see building:CommercialDistributionOrStorageUse)
-*** Commercial: Industrial or Manufacturing (see building:CommercialIndustrialOrManufacturingUse)
-*** Commercial: Other (see building:CommercialOtherUse)
-*** Commercial: Retail (see building:CommercialRetailUse)
-** Community Use (see building:CommunityUse)
-*** Community: Emergency Services (see building:CommunityEmergencyServicesUse)
-*** Community: Funeral Services (see building:CommunityFuneralServicesUse)
-*** Community: Other (see building:CommunityOtherUse)
-*** Community: Religious Use (see building:CommunityReligiousUse)
-** Construction (Transitional) Use (see building:ConstructionTransitionalUse)
-** Construction Use (see building:ConstructionUse)
-** Defence Use (see building:DefenceUse)
-** Education Use (see building:EducationUse)
-** Governmanet Or Public Administration Use (see building:GovernmentOrPublicAdministrationUse)
-** Historic Or Heritage Use (see building:HistoricOrHeritageUse)
-** Hospitality & Temporary Stay Use (see building:HospitalityAndTemporaryStayUse)
-** Medical Or Health Use (see building:MedicalOrHealthUse)
-** Mixed Use (see building:MixedUse)
-** Residential Use (see building:ResidentialUse)
-** Sports And Recreation Use (see building:SportsAndRecreationUse)
-** Transport Use (see building:TransportUse)
-*** Air Transport Use (see building:AirTransportUse)
-*** Rail Transport Use (see building:RailTransportUse)
-*** Road, Track or Path Transport Use (see building:RoadTrackOrPathTransportUse)
-*** Water Transport Use (see building:WaterTransportUse)
-** Unknown Artificial Use (see building:UnknownArtificialUse)
-** Unknown Natural Use (see building:UnknownNaturalUse)
-** Utilities & Environmental Protection Use (see building:UtilitiesAndEnvironmentalProtectionUse)
-
----
-
-* Structure (see building:Structure)
-** Bell Tower (see building:BellTower)
-** Bore Hole (see building:BoreHole)
-** Building (see building:Building)
-*** Air Traffic Control Tower (see building:AirTrafficControlTower)
-*** Boat House (see building:BoatHouse)
-*** Castle (see building:Castle)
-*** Columbarium (see building:Columbarium)
-*** Kiln (see building:Kiln)
-*** Lighthouse (see building:Lighthouse)
-*** Martello Tower (see building:MartelloTower)
-*** Multistorey Car Park (see building:MultistoreyCarPark)
-*** Pagoda (see building:Pagoda)
-*** Police Call Box (see building:PoliceCallBox)
-*** Roofed Bandstand (see building:RoofedBandstand)
-*** Shelter (see building:Shelter)
-*** Signal Box (see building:SignalBox)
-*** Static Caravan Or Mobile Home (see building:StaticCaravanOrMobileHome)
-*** Tomb (see building:Tomb)
-*** Wheel House (see building:WheelHouse)
-*** Windmill (see building:Windmill)
-** Cable Bridge (see building:CableBridge)
-** Castle Wall (see building:CastleWall)
-** Clock Tower (see building:ClockTower)
-** Crypt (see building:Crypt)
-** Fog Horn (see building:FogHorn)
-** Gantry (see building:Gantry)
-** Hide (see building:Hide)
-** Lych Gate (see building:LychGate)
-** Motor Vehicle Weighbridge (see building:MotorVehicleWeighbridge)
-** Rail Vehicle Weighbridge (see building:RailVehicleWeighbridge)
-** Roofed Clock Tower (see building:RoofedClockTower)
-** Roofed Shaft (see building:RoofedShaft)
-** Roofed Tower (see building:RoofedTower)
-** Roofed Well (see building:RoofedWell)
-** Stand (see building:Stand)
-** Telecommunications Mast (see building:TelecommunicationsMast)
-** Terraces (see building:Terraces)
-** Travelling Crane (see building:TravellingCrane)
-** Vehicle Dip (see building:VehicleDip)
-** Water Pumping Chamber (see building:WaterPumpingChamber)
-** Water Tower (see building:WaterTower)
-** Weir (see building:Weir)
-** Well (see building:Well)
-** Wind Pump (see building:WindPump)
-
----
-
-* Built Entity (see building:BuiltEntity)
-** Access Point (see building:AccessPoint)
-*** Access Pedestrian And Vehicular (see building:AccessPedestrianAndVehicular)
-*** Access Pedestrian Only (see building:AccessPedestrianOnly)
-*** Access Vehicular Only (see building:AccessVehicularOnly)
-*** Constrained Access (see building:ConstrainedAccessPoint)
-*** Emergency Access (see building:EmergencyAccess)
-*** Facilitated Access (see building:FacilitatedAccessPoint)
-*** Primary Public Access (see building:PrimaryPublicAccess)
-*** Private Access (see building:PrivateAccess)
-*** Public Access (see building:PublicAccess)
-*** Unconstrained Access (see building:UnconstrainedAccessPoint)
-** Arch (see building:Arch)
-** Archway (see building:Archway)
-** Barrier (see building:Barrier)
-** Building And Made Surface (see building:BuildingAndMadeSurface)
-** Built Entity Section (see building:BuiltEntitySection)
-*** Floor Section (see building:FloorSection)
-*** Roof Section (see building:RoofSection)
-*** Wall Section (see building:WallSection)
-** Elevator (see building:Elevator)
-** Floor (see building:Floor)
-** Gate (see building:Gate)
-** Pergola (see building:Pergola)
-** Ramp (see building:Ramp)
-** Roof (see building:Roof)
-** Roofed Chimney (see building:RoofedChimney)
-** Roofed Leat (see building:RoofedLeat)
-** Roofed Outfall (see building:RoofedOutfall)
-** Staircase (see building:StairCase)
-** Step (see building:Step)
-** Supported Roofed Conveyor (see building:SupportedRoofedConveyor)
-** Turnstile (see building:Turnstile)
-** Ventilation Shaft (see building:VentilationShaft)
-** Wall (see building:Wall)
-** Waterwheel (see building:Waterwheel)
-** Window (see building:Window)
 
 === Physical level
 
