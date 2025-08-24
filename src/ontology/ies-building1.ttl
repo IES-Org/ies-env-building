@@ -774,6 +774,16 @@ building:Storey a rdfs:Class ;
     rdfs:subClassOf building:StoreyState,
         ies:Entity .
 
+building:Basement a rdfs:Class ;
+    rdfs:label "Basement" ;
+    rdfs:comment "A `building:Storey` that is part of a `building:Structure` and below ground level." ;
+    rdfs:subClassOf building:Storey, building:BasementState .
+
+building:BasementState a rdfs:Class ;
+    rdfs:comment "A `building:StoreyState` that is the temporal state of a `building:Basement`" ;
+    rdfs:label "Basement State" ;
+    rdfs:subClassOf building:StoreyState .
+
 building:StoreyState a rdfs:Class ;
     rdfs:label "Storey State"@en ;
     ies:powertype building:ClassOfStoreyState ;
@@ -3025,6 +3035,81 @@ building:ConcretePortion rdfs:subClassOf building:WaterproofMembraneOrConcrete .
 
 
 ##############################  Roof Section "Fusions" ##########################
+
+building:hasCombinedSurfaceArea a owl:ObjectProperty ;
+    rdfs:label "has combined surface area" ;
+    rdfs:comment "A relationship that asserts the aggregate has particular total surface area" ;
+    rdfs:domain ies:ClassOfEntity ;
+    rdfs:range building:SurfaceArea ;
+    rdfs:subPropertyOf ies:relationship .
+
+building:ClassOfClassOfRoofSection a rdfs:Class ;
+    rdfs:label "Class of Class of Roof Section" ;
+    rdfs:comment "A class that represents a category of `ies:ClassOfRoofSection` based on shared characteristics." ;
+    rdfs:subClassOf ies:ClassOfRoofSection .
+
+building:ClassOfClassOfRoofSection a rdfs:Class ;
+    rdfs:label "Class of Class of Roof Section" ;
+    rdfs:comment "A class that represents a category of `ies:ClassOfRoofSection` based on shared characteristics." ;
+    rdfs:subClassOf ies:ClassOfBuiltEntity .
+
+building:RoofSectionsByCompassOrientation a rdfs:Class, building:ClassOfClassOfRoofSection ;
+    rdfs:label "Roof Sections By Aspect" ;
+    rdfs:comment "A `ies:ClassOfClassOfRoofSection` that classifies roof sections by their  compass orientation" ;
+    rdfs:subClassOf ies:ClassOfRoofSection .
+
+# 8-point compass classes for roof sections
+
+building:NorthFacingRoofSectionSum a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "North Facing Roof Sections" ;
+    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents the sum of roof sections that face north.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
+    rdfs:subClassOf building:ClassOfRoofSection ;
+    ies:eachMemberIsPartOfSomeMemberOf building:Roof .
+
+building:EastFacingRoofSectionSum a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "East Facing Roof Sections" ;
+    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents the sum of roof sections that face east.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
+    rdfs:subClassOf building:ClassOfRoofSection ;
+    ies:eachMemberIsPartOfSomeMemberOf building:Roof .
+
+building:SouthFacingRoofSectionSum a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "South Facing Roof Sections" ;
+    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents the sum of roof sections that face south.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
+    rdfs:subClassOf building:ClassOfRoofSection ;
+    ies:eachMemberIsPartOfSomeMemberOf building:Roof .
+
+building:WestFacingRoofSectionSum a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "West Facing Roof Sections" ;
+    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents the sum of roof sections that face west.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
+    rdfs:subClassOf building:ClassOfRoofSection ;
+    ies:eachMemberIsPartOfSomeMemberOf building:Roof .
+
+building:NorthEastFacingRoofSectionSum a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "North East Facing Roof Sections" ;
+    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents the sum of roof sections that face north east.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
+    rdfs:subClassOf building:ClassOfRoofSection ;
+    ies:eachMemberIsPartOfSomeMemberOf building:Roof .
+
+building:SouthEastFacingRoofSectionSum a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "South East Facing Roof Sections" ;
+    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents the sum of roof sections that face south east.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
+    rdfs:subClassOf building:ClassOfRoofSection ;
+    ies:eachMemberIsPartOfSomeMemberOf building:Roof .
+
+building:SouthWestFacingRoofSectionSum a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "South West Facing Roof Sections" ;
+    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents the sum of roof sections that face south west.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
+    rdfs:subClassOf building:ClassOfRoofSection ;
+    ies:eachMemberIsPartOfSomeMemberOf building:Roof .
+
+building:NorthWestFacingRoofSectionSum a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "North West Facing Roof Sections" ;
+    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents the sum of roof sections that face north west.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
+    rdfs:subClassOf building:ClassOfRoofSection ;
+    ies:eachMemberIsPartOfSomeMemberOf building:Roof .
+
+############################  Buildling parts code set alanysis ################################
+
 building:AirTrafficControlTower a rdfs:Class ;
   rdfs:label "Air Traffic Control Tower" ;
   rdfs:comment "A Building that is a tall tower from which aircraft movements are monitored and directed." ;
@@ -3329,4 +3414,14 @@ building:FloatingStructure a rdfs:Class ;
   rdfs:label "Floating Structure" ;
   rdfs:comment "A StructureState that is the temporal condition of a Structure situated afloat upon the surface of water." ;
   rdfs:subClassOf building:StructureState .
+
+# ###################  Basement test ###############
+
+# ex:MyMansion a building:Building .
+
+# ex:MyMansionNow a building:BuildingState ;
+#     ies:isStateOf ex:MyMansion .
+
+# ex:MyNewBasement a building:Basement ;
+#     ies:isPartOf ex:MyMansionNow .
 
