@@ -730,6 +730,37 @@ ex:RDEHospital_Main_Connectivity a building:BuildingState, building:Standalone ;
 
 ```
 
+=== Build status
+
+This classifier is used for specifying whether a building is in use, vacant, historic, or prebuild. This is based on the code set found link:https://docs.os.uk/osngd/code-lists/code-lists-overview/buildstatuscode[here].
+
+We follw our usual pattern and introduce subClass(es)Of `building:StatesClassifiedByStatus`.
+
+=== Building line
+
+This attribute is meant to record lines representing walls. The data model of OS NGD tends to confuse between walls and their linear representation on a map.  Since, we have used this prepresentation approach before we can make a simple representation of the `building:BuiltEntity` as we did for the boundary of the `building:Structure`.  However, we also need to classifiy these in some way. In the section "Boundary" above.
+
+We establish an `ies:ClassOfLocation`` with vlaues from the code found link:https://docs.os.uk/osngd/code-lists/code-lists-overview/buildinglinedescriptionvalue[here].  We can then create instance of the location of those classes.
+
+For example,
+
+```turtle
+  ex:MyHalfOfTheSemiLoc a building:AddressableLocation .
+  ex:MyHalfOfTheSemi a building:StructureUnit, building:House ;
+    ies:inLocation ex:MyHalfOfTheSemiLoc .
+
+  ex:YourHalfOfTheSemiLoc a building:AddressableLocation .
+  ex:YourHalfOfTheSemi a building:StructureUnit, building:House ;
+    ies:inLocation ex:YourHalfOfTheSemiLoc .
+
+ex:OurBuildingLine a building:BuildingOccupierDivision ;
+    ies:isPartOf ex:YourHalfOfTheSemiLoc, ex:MyHalfOfTheSemiLoc .
+```
+
+=== Building height
+
+This attribute is intended for recording “... both absolute and relative...” heights of different parts of the building. 
+
 == Building Access Points
 
 The OS NGD model includes various attributes for modelling information about the access of a site including the level, the purpose (e.g. private or public), and the type (e.g. pedestrian or vehicular) of the access.  The sample data which is extracted from the OS API suggests a link to a building:  as "in this building has this access point (at this location)".  It further shows the same building with multiple access points.  Consequently we suggest adding access point as a class of its own which can be set as part of the building, with various states and parts as usual.
@@ -878,37 +909,6 @@ ex:Access_1_Fairwinds a building:AccessPedestrianOnly, building:PublicAccess, bu
 ```
 
 Notice that if you don't want to make a judgement about the impact on accessibility of an obstruction, you can just leave out the classification, but still indicate the presence of some ramp.
-
-=== Build status
-
-This classifier is used for specifying whether a building is in use, vacant, historic, or prebuild. This is based on the code set found link:https://docs.os.uk/osngd/code-lists/code-lists-overview/buildstatuscode[here].
-
-We follw our usual pattern and introduce subClass(es)Of `building:StatesClassifiedByStatus`.
-
-=== Building line
-
-This attribute is meant to record lines representing walls. The data model of OS NGD tends to confuse between walls and their linear representation on a map.  Since, we have used this prepresentation approach before we can make a simple representation of the `building:BuiltEntity` as we did for the boundary of the `building:Structure`.  However, we also need to classifiy these in some way. In the section "Boundary" above.
-
-We establish an `ies:ClassOfLocation`` with vlaues from the code found link:https://docs.os.uk/osngd/code-lists/code-lists-overview/buildinglinedescriptionvalue[here].  We can then create instance of the location of those classes.
-
-For example,
-
-```turtle
-  ex:MyHalfOfTheSemiLoc a building:AddressableLocation .
-  ex:MyHalfOfTheSemi a building:StructureUnit, building:House ;
-    ies:inLocation ex:MyHalfOfTheSemiLoc .
-
-  ex:YourHalfOfTheSemiLoc a building:AddressableLocation .
-  ex:YourHalfOfTheSemi a building:StructureUnit, building:House ;
-    ies:inLocation ex:YourHalfOfTheSemiLoc .
-
-ex:OurBuildingLine a building:BuildingOccupierDivision ;
-    ies:isPartOf ex:YourHalfOfTheSemiLoc, ex:MyHalfOfTheSemiLoc .
-```
-
-=== Building height
-
-This attribute is intended for recording “... both absolute and relative...” heights of different parts of the building. 
 
 == Building Parts
 
