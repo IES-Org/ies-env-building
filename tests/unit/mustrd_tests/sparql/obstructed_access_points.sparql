@@ -1,0 +1,14 @@
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> 
+prefix ies: <http://informationexchangestandard.org/ont/ies#>
+prefix ex: <http://example.com/>
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+select ?build ?s ?t ?ob{
+    ?s a ?t .
+    ?t rdfs:subClassOf building:AccessPoint .
+    optional {
+        ?s building:accessibilityImpactedBy [a ?ob]
+    }
+    ?s ies:isPartOf | ies:isStateOf ?build .
+} 
+                 
