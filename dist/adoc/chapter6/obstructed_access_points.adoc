@@ -1,0 +1,31 @@
+
+
+```
+
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> 
+prefix ies: <http://informationexchangestandard.org/ont/ies#>
+prefix qudt: <http://qudt.org/schema/qudt/>
+prefix ex: <http://example.com/>
+
+select ?build ?s ?t ?ob{
+    ?s a ?t .
+    ?t rdfs:subClassOf building:AccessPoint .
+    optional {
+        ?s building:accessibilityImpactedBy [a ?ob]
+    }
+    ?s ies:isPartOf | ies:isStateOf ?build .
+} order by ?build ?s
+                 
+```             
+
+When the above query is run against the sample data in the appendix, it will yield the following result:
+
+|===
+|build|s|t|ob|
+|http://example.com/Fairwinds|http://example.com/Access_1_Fairwinds|http://ies.data.gov.uk/ontology/ies-building1#AccessPedestrianOnly|http://ies.data.gov.uk/ontology/ies-building1#Ramp|
+|http://example.com/Fairwinds|http://example.com/Access_1_Fairwinds|http://ies.data.gov.uk/ontology/ies-building1#PublicAccess|http://ies.data.gov.uk/ontology/ies-building1#Ramp|
+|http://example.com/RDEHospital_Main|http://example.com/Access_3cea02f6|http://ies.data.gov.uk/ontology/ies-building1#AccessPedestrianOnly||
+|http://example.com/RDEHospital_Main|http://example.com/Access_3cea02f6|http://ies.data.gov.uk/ontology/ies-building1#PublicAccess||
+|http://example.com/RDEHospital_Main|http://example.com/Access_d381fe93|http://ies.data.gov.uk/ontology/ies-building1#ConstrainedAccessPoint|http://ies.data.gov.uk/ontology/ies-building1#Step|
+
+|===
