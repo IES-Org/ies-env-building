@@ -1,0 +1,71 @@
+
+@prefix must: <https://mustrd.com/model/> . 
+@prefix test-data: <https://ttp://ies.data.gov.uk/ontology/test/> . 
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>  . 
+@prefix ies: <http://informationexchangestandard.org/ont/ies#> . 
+@prefix qudt: <http://qudt.org/schema/qudt/> . 
+@prefix ex: <http://example.com/> . 
+
+test-data:generally_south_facing_roofs
+    a          must:TestSpec ;
+    must:given 
+     
+    [ a must:FileDataset ;
+                    must:fileurl <file://./../../../src/data/data.ttl> ;
+                ] , 
+     
+    [ a must:FileDataset ;
+                    must:fileurl <file://./../../../common/src/ontology/ontology.ttl> ;
+                ] , 
+     
+    [ a must:FileDataset ;
+                    must:fileurl <file://./../../../src/ontology/ies-building1.ttl> ;
+                ]  ; 
+    
+    must:when  [ a must:FileSparqlSource ;
+                 must:file "sparql/generally_south_facing_roofs.sparql" ;
+                 must:queryType must:SelectSparql ;
+                ];
+    must:then [
+        a must:TableDataset ;
+        must:hasRow [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "building" ;
+                must:boundValue  <http://example.com/FairwindsRoof> ; 
+                ] , 
+        
+                [
+                must:variable "roof_state" ;
+                must:boundValue  <http://example.com/FairwindsRoofNow> ; 
+                ] , 
+        
+                [
+                must:variable "total" ;
+                must:boundValue  "145.0"^^<http://www.w3.org/2001/XMLSchema#decimal> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "building" ;
+                must:boundValue  <http://example.com/RDEMainRoof> ; 
+                ] , 
+        
+                [
+                must:variable "roof_state" ;
+                must:boundValue  <http://example.com/RDEMainRoofNow> ; 
+                ] , 
+        
+                [
+                must:variable "total" ;
+                must:boundValue  "6044.0"^^<http://www.w3.org/2001/XMLSchema#decimal> ; 
+                
+        
+         ]] 
+        
+    ] . 

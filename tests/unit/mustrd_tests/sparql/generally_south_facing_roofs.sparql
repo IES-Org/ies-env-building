@@ -1,0 +1,15 @@
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> 
+prefix ies: <http://informationexchangestandard.org/ont/ies#>
+prefix qudt: <http://qudt.org/schema/qudt/>
+prefix ex: <http://example.com/>
+
+select ?building ?roof_state (sum(?sarea) as ?total) {
+    ?s ?p ?orient .
+    ?s building:hasCombinedSurfaceArea/building:hasQuantity/qudt:value ?sarea .
+    ?s ies:eachMemberIsPartOf ?roof_state .
+    ?roof_state ies:isStateOf ?building .
+    filter(?orient in (building:SouthWestFacingRoofSectionSum, 
+                       building:SouthFacingRoofSectionSum, 
+                       building:SouthEastFacingRoofSectionSum         
+                    )) .
+    } group by ?building ?roof_state 
