@@ -1,0 +1,88 @@
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix ndt: <http://nationaldigitaltwin.gov.uk/ontology/ndt#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ndt:Saffron_Walden a building:CivilParish ;
+   ies:isPartOf ndt:Uttlesford .
+
+ndt:12_Constable_Avenue a building:Building;
+   ies:inLocation ndt:Saffron_Walden .
+
+ndt:Uttlesford a building:EnglishDistrict ;
+   ies:isPartOf ndt:Essex .
+
+ndt:Essex a building:EnglishAdministrativeCounty, building:CeremonialCounty ;
+   ies:isPartOf ndt:England .
+
+ndt:England a building:ConstituentCountry ;
+   ies:isPartOf ndt:United_Kingdom .
+
+ndt:United_Kingdom a building:SovereignCountry .
+
+ndt:Historic_Essex a building:HistoricCounty .
+
+ndt:Essex ies:isStateOf ndt:Historic_Essex .
+
+ndt:WGS84 a ies:CoordinateReferenceSystem .
+
+ndt:Essex_Approximation a ies:Element .
+
+ndt:Essex ies:hasGeometricApproximation ndt:Essex_Approximation .
+
+ndt:Essex_Approximation a ies:Element ;
+   ies:hasMapToMathsSpace ndt:Essex_Boundary_Mapping .
+
+ndt:Essex_Boundary_Mapping a ies:MapToMathsSpace ;
+   ies:hasCoordinateReferenceSystem ndt:WGS84 ;
+   ies:hasWKT """POLYGON((0.45229 51.58322, 0.45229 51.66994, 0.60161 51.66994, 0.60161 51.58322, 0.45229 51.58322))
+""" .  
+
+ndt:12_Constable_Avenue ies:inLocation ndt:North_West_Essex .
+
+ndt:North_West_Essex a building:UKParliamentConstituency ;
+   ies:isPartOf ndt:Essex .
+
+ndt:Saffron_Walden_Castle_Ward a building:Ward ;
+   ies:isPartOf ndt:Saffron_Walden .
+
+ndt:12_Constable_Avenue ies:inLocation ndt:Saffron_Walden_Castle_Ward .
+
+ndt:1974-1996-Period a ies:PeriodOfTime .
+
+ndt:Avon_County a building:EnglishAdministrativeCounty ; 
+   ies:inPeriod ndt:1974-1996-Period .
+
+ndt:Bath_and_North_East_Somerset a building:UnitaryAuthorityRegion ;
+   building:isSuccessorOf ndt:Avon_County .
+
+ndt:North_Somerset a building:UnitaryAuthorityRegion ;
+   building:isSuccessorOf ndt:Avon_County .
+
+ndt:South_Gloucestershire a building:UnitaryAuthorityRegion ;
+   building:isSuccessorOf ndt:Avon_County .
+
+ndt:Bristol a building:UnitaryAuthorityRegion ;
+   building:isSuccessorOf ndt:Avon_County .
+
+ndt:Isle_of_Man a building:CrownDependency ;
+   building:isDependencyOf ndt:United_Kingdom .
+
+ndt:River_Cam a building:Waterbody .
+
+ndt:River_Cam_Uttlesford_Stretch a building:Waterbody ;
+   ies:isPartOf ndt:River_Cam ;
+   ies:inLocation ndt:Uttlesford .
+
+ndt:River_Cam_Uttlesford_Stretch a building:NonTidalWaterbody .
+
+ndt:Map_1 a building:Map .
+
+ndt:Line_1 a building:BuildingLine ;
+   ies:inRepresentation ndt:Map_1 .
+
+ndt:Wall_1 a building:Wall ;
+   ies:isPartOf ndt:12_Constable_Avenue ;
+   ies:isRepresentedAs ndt:Line_1 .
