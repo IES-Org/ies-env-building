@@ -1808,6 +1808,11 @@ building:TMLicenceNumber a rdfs:Class ;
     rdfs:comment "The licence number a business obtains upon completing the TrustMark certification." ;
     rdfs:subClassOf ies:Identifier .
 
+building:TMIdentifier a rdfs:Class ;
+    rdfs:label "TrustMark Identifier"@en-gb ;
+    rdfs:comment "A `ies:Identifier` that is used to identify a `building:TrustMarkAssessment`." ;
+    rdfs:subClassOf ies:Identifier .
+
 building:hasTMLicence a owl:ObjectProperty ;
     rdfs:label "has TrustMark Licence"@en-gb ;
     rdfs:domain building:TMInstaller ;
@@ -1837,15 +1842,28 @@ building:Obligation a rdfs:Class ;
     skos:seeAlso <https://en.wikipedia.org/wiki/Law_of_obligations> ;
     rdfs:subClassOf building:NormativeRule .
 
+building:hasRole a owl:ObjectProperty ;
+    rdfs:label "has Role"@en-gb ;
+    rdfs:domain ies:EventParticipant ;
+    rdfs:range ies:State ;
+    rdfs:comment "The role of an `ies:EventParticipant` is a temporal state that defines the function of that participant in an event." ;
+    rdfs:subPropertyOf ies:isStateOf .
+
 building:EnergyCompanyObligation a rdfs:Class ;
     rdfs:label "Energy Company Obligation"@en-gb ;
     rdfs:comment "The Energy Company Obligation (ECO) is a government energy efficiency scheme in Great Britain designed to tackle fuel poverty and help reduce carbon emissions." ;
     skos:seeAlso <https://www.ofgem.gov.uk/environmental-and-social-schemes/energy-company-obligation-eco> ;
     rdfs:subClassOf building:Obligation .
 
-building:EcoSupplierReference a rdfs:Class ;
+building:ECOSupplier a rdfs:Class ;
+    rdfs:label "ECO Supplier"@en-gb ;
+    rdfs:comment "An `building:EnergySupplier` that has an obligation under the Energy Company Obligation (ECO) scheme." ;
+    rdfs:seeAlso building:ECOSupplierReference ;
+    rdfs:subClassOf building:EnergySupplier .
+
+building:ECOSupplierReference a rdfs:Class ;
     rdfs:label "ECO Supplier Reference"@en-gb ;
-    rdfs:comment "The reference of a business supplying energy to a `building:Structure`." ;
+    rdfs:comment "The `ies:Identifier` of a business supplying energy to a `building:Structure` under the Energy Company Obligation (ECO) scheme." ;
     skos:example "Avro Energy", "British Gas", "Bulb", "E", "EDF Energy", "E.ON Energy", "Green Network", "Green Star", "npower", "Octopus Energy", "OVO", "SSE", "ScottishPower", "Shell Energy (formerly First Utility)", "The Co-operative Energy", "The Utility Warehouse", "Utilita" ;
     rdfs:subClassOf ies:Identifier .
 

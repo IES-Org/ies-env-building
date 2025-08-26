@@ -26,14 +26,12 @@ Due to the difficulty of (or lack of top-level modelling concepts for) expressin
 * `building:SocialHousing`, and
 * `building:OtherTenure`.
 
-A minimal set of normative concepts have been defined in the `building:` name space, which are general enough to be eventually be migrated to the `ies:` top level. The class `building:NormativeRule` represents norms  and is modelled as an `ies:State` of actors bound by agreements, laws, or policies. Two sub-classes of normative rule are: `building:Constraint`, which focuses on legal constraints governing the behaviour of individuals or organisations, and `building:Obligation`, which is a legal bond by which one or more parties are bound to act or refrain from acting. This framework allows to finally define the sub-class of obligation, `building:EnergyCompanyObligation`, which  is a government energy efficiency scheme in Great Britain designed to tackle fuel poverty and help reduce carbon emissions.
+A minimal set of normative concepts have been defined in the `building:` name space, which are general enough to be eventually be migrated to the `ies:` top level. The class `building:NormativeRule` represents norms and is modelled as an `ies:State` of actors bound by agreements, laws, or policies. Two sub-classes of normative rule are: `building:Constraint`, which focuses on legal constraints governing the behaviour of individuals or organisations, and `building:Obligation`, which is a legal bond by which one or more parties are bound to act or refrain from acting. This framework allows to finally define:
 
-The commercial or residential dwellings are characterised by attributes such as:
+* The sub-class of obligation, `building:EnergyCompanyObligation` (ECO), which  is a government energy efficiency scheme in Great Britain designed to tackle fuel poverty and help reduce carbon emissions.
+* The sub-class of Constraint, `building:PlanningConstraint`, covering the constraints imposed by the local planning authority or a building control body. The data model requires this field only to be populated with a Yes/No value.
 
-* The energy supplier `building:EcoSupplierReference`, which is an event participant (`ies:isParticipantIn`) in a `building:EnergySupply`;
-  **Expand:** `building:EnergySupplier ies:isParticipantIn building:EnergyCompanyObligation` . **Note** that the sample data from the [TrustMark Retrofit Integration repository](https://github.com/trustmark-2005-ltd/TrustMark-Retrofit-Integration) do not contain any example of use for the vocabulary term `ecoSupplierReference`.
-* `building:PlanningConstraint`. The data model requires this field only to be populated with a Yes/No value. In the ontology, this class is modelled as a sub-class of `ies:Rights`, which is a very general asset covering the legal rights to something. More specific classes covering Laws and Regulations should be specified in the IES-Commons top ontology.
-  **TO DO:** reclassified as `building:NormativeRule`, `building:Constraint` and `building:Obligation`.
+The data vocabulary term `ecoSupplierReference` is used for commercial or residential dwellings, but the sample data from the [TrustMark Retrofit Integration repository](https://github.com/trustmark-2005-ltd/TrustMark-Retrofit-Integration) do not contain any example of use for this term. Despite the lack of an example of usage, the class `building:ECOSupplier` was defined for an event participant supplying energy under the ECO scheme  (e.g. `ies:isParticipantIn building:EnergySupply`). An ECO supplier is identified by a `building:ECOSupplierReference`. A new object property was defined to capture the temporal state that defines the function of an event participant in an event, such as in: `building:ECOSupplier building:hasRole building:EnergyCompanyObligation`. This object property has domain `ies:EventParticipant` and range `ies:State`; its general character makes this class naturally suited for the IES-Commons top ontology.
 
 The data dictionary has a *PropertyType* field to classify dwellings according to the RdSAP Appendix S1 (Dwelling types), using one instance of `building:StructureUnitType` and one of `building:BuiltForm`.  This classification is declared using the object property `building:hasPropertyType`, which has domain `building:StructureUnitState` and range one of the sub-classes of `building:ClassOfStructureUnitState`. Alternatively, the type of dwelling can be declared using the top-level `ies:isStateOf`.
 
@@ -183,6 +181,13 @@ building:Obligation a rdfs:Class ;
     rdfs:comment "An obligation is a legal bond by which one or more parties are bound to act or refrain from acting." ;
     skos:seeAlso <https://en.wikipedia.org/wiki/Law_of_obligations> ;
     rdfs:subClassOf building:NormativeRule .
+
+building:hasRole a owl:ObjectProperty ;
+    rdfs:label "has Role"@en-gb ;
+    rdfs:domain ies:EventParticipant ;
+    rdfs:range ies:State ;
+    rdfs:comment "The role of an `ies:EventParticipant` is a temporal state that defines the function of that participant in an event." ;
+    rdfs:subPropertyOf ies:isStateOf .
 ```
 
 ## Temp: stuff to describe
@@ -242,16 +247,24 @@ RDF serialisation based on the sanitised JSON data from [TrustMark-Retrofit-Inte
 Each field in the JSON data is part of the assessment, e.g. `address`, `propertyInformation`, `tenure`, etc.
 
 ## Competency Questions
+### CQ6
+Identify the kind of tenure of all the properties within a given postal code.
 
-Something around tenure: the kind of tenure for a given postal code.
+### CQ7
+Identify all the properties that are "OwnerOccupied" in a given postal code.
 
-​		-- give me all the properties that are "OwnerOccupied" in a given postal code.
+### CQ8
+Identify all the properties that were built in a particular period of time.
 
-Property age
-
+### CQ9
 For a particular UPRN, when was the last energy improvement (or retrofit) project performed?
+-- or --
+List the property with the oldest energy improvement (or retrofit) project performed.
+-- or --
+List the properties within a given postal code whith no record of energy improvement (or retrofit) project performed.
 
-​		-- and which kind of work was done (workConducted).
+### CQ10
+List the kind of work (workConducted) that was performed in all the properties in a given postal code.
 
 
 
