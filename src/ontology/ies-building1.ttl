@@ -139,8 +139,6 @@ building:ChemicalCompound a rdfs:Class ;
     rdfs:subClassOf ies:Stuff .
 
 building:ChemicalCompoundPortion a rdfs:Class ;
-    rdfs:label "A Portion Of Chemical Compound"@en-gb ;
-building:ChemicalCompoundPortion a rdfs:Class ;
     rdfs:label "A Portion Of Chemical Compound" ;
     rdfs:comment "A `building:StuffPortion` that is part of some `building:ChemicalCompound`" ;
     rdfs:subClassOf building:StuffPortion .
@@ -4307,18 +4305,3 @@ building:OverhangingBuildingEdge
   rdfs:label "Overhanging Building Edge"@en ;
   rdfs:comment "An ies:Location that denotes the edge delimiting the limit of a building element that overhangs and allows passage underneath."@en ;
   dct:source <https://docs.os.uk/osngd/code-lists/code-lists-overview/buildinglinedescriptionvalue> .
-
-  #################### building line test #################
-
-  ex:MyHalfOfTheSemiLoc a building:AddressableLocation .
-  ex:MyHalfOfTheSemi a building:StructureUnit, building:House ;
-    ies:inLocation ex:MyHalfOfTheSemiLoc .
-
-  ex:YourHalfOfTheSemiLoc a building:AddressableLocation .
-  ex:YourHalfOfTheSemi a building:StructureUnit, building:House ;
-    ies:inLocation ex:YourHalfOfTheSemiLoc .
-
-ex:OurBuildingLine a building:BuildingOccupierDivision ;
-    ies:isPartOf ex:YourHalfOfTheSemiLoc, ex:MyHalfOfTheSemiLoc .
-
-
