@@ -1,6 +1,6 @@
 
 @prefix must: <https://mustrd.com/model/> . 
-@prefix test-data: <https://ttp://ies.data.gov.uk/ontology/test/> . 
+@prefix test-data: <http://informationexchangestandard.org/ont/test/> . 
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> . 
 @prefix ies: <http://informationexchangestandard.org/ont/ies#> . 
 @prefix ex: <http://example.com> . 
@@ -21,27 +21,9 @@ test-data:structures_at_a_postal_code
                     must:fileurl <file://./../../../src/ontology/ies-building1.ttl> ;
                 ]  ; 
     
-    must:when  [ a must:TextSparqlSource ;
-                    must:queryText """
-
-prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
-prefix ies: <http://informationexchangestandard.org/ont/ies#>
-prefix ex: <http://example.com>
-select ?s ?o {
-    ?postal_code a ies:PostalCode .
-    ?postal_code ies:representationValue "PO30 1AE" .
-    ?location a ies:Location .
-    ?location ies:isIdentifiedBy ?postal_code .
-    ?location a ?loc_type .
-    ?loc_type rdfs:subClassOf* ies:Location .
-    ?s ies:inLocation ?location .
-    ?s a ?o .
-    ?o rdfs:subClassOf* building:Structure .
-    }
-
-
-                    """ ;
-                    must:queryType must:SelectSparql ;
+    must:when  [ a must:FileSparqlSource  ;
+                 must:file "sparql/structures_at_a_postal_code.sparql" ;
+                 must:queryType must:SelectSparql ;
                 ];
     must:then [
         a must:TableDataset ;

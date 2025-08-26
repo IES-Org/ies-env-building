@@ -1,0 +1,309 @@
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix building: <http://example.org/building#> .
+@prefix ex:     <http://example.org/osngd/buildingpartdescriptionvalue#> .
+
+ex:AirTrafficControlTower a rdfs:Class ;
+  rdfs:label "Air Traffic Control Tower" ;
+  rdfs:comment "A Structure that is a tall tower from which aircraft movements are monitored and directed." ;
+  rdfs:subClassOf building:Structure .
+
+ex:Archway a rdfs:Class ;
+  rdfs:label "Archway" ;
+  rdfs:comment "A BuiltEntity that is a roofed passage opening formed within a Structure allowing vehicular passage." ;
+  rdfs:subClassOf building:BuiltEntity .
+
+ex:Arch a rdfs:Class ;
+  rdfs:label "Arch" ;
+  rdfs:comment "A BuiltEntity that is a curved structural element spanning an opening and bearing load from above." ;
+  rdfs:subClassOf building:BuiltEntity .
+
+ex:BellTower a rdfs:Class ;
+  rdfs:label "Bell Tower" ;
+  rdfs:comment "A Structure that is a freestanding tower designed primarily to house and sound suspended bells." ;
+  rdfs:subClassOf building:Structure .
+
+ex:BoatHouse a rdfs:Class ;
+  rdfs:label "Boat House" ;
+  rdfs:comment "A Structure that is a waterside building intended for the shelter and storage of boats, often with direct water access." ;
+  rdfs:subClassOf building:Structure .
+
+ex:BoreHole a rdfs:Class ;
+  rdfs:label "Bore Hole" ;
+  rdfs:comment "A Structure that encloses a drilled hole used to extract substances such as water, oil, or gas." ;
+  rdfs:subClassOf building:Structure .
+
+ex:Building a rdfs:Class ;
+  rdfs:label "Building" ;
+  rdfs:comment "A Structure that includes a roof and walls forming enclosed space suitable for occupation or use." ;
+  rdfs:subClassOf building:Structure .
+
+ex:CableBridge a rdfs:Class ;
+  rdfs:label "Cable Bridge" ;
+  rdfs:comment "A Structure that is a bridge built to carry cables over an obstacle such as a river or road." ;
+  rdfs:subClassOf building:Structure .
+
+ex:Castle a rdfs:Class ;
+  rdfs:label "Castle" ;
+  rdfs:comment "A Structure that is a fortified or pseudo‑fortified building complex of defensive character." ;
+  rdfs:subClassOf building:Structure .
+
+ex:CastleWall a rdfs:Class ;
+  rdfs:label "Castle Wall" ;
+  rdfs:comment "A BuiltEntity that is a defensive wall forming part of a castle or fortified complex." ;
+  rdfs:subClassOf building:BuiltEntity .
+
+ex:ClockTower a rdfs:Class ;
+  rdfs:label "Clock Tower" ;
+  rdfs:comment "A Structure that is a tall tower incorporating one or more clock faces positioned near its summit." ;
+  rdfs:subClassOf building:Structure .
+
+ex:Columbarium a rdfs:Class ;
+  rdfs:label "Columbarium" ;
+  rdfs:comment "A Structure that houses niches for urns containing human remains and provides access to those niches." ;
+  rdfs:subClassOf building:Structure .
+
+ex:Crypt a rdfs:Class ;
+  rdfs:label "Crypt" ;
+  rdfs:comment "A Structure that is an underground or partly underground chamber used to inter the dead." ;
+  rdfs:subClassOf building:Structure .
+
+ex:FogHorn a rdfs:Class ;
+  rdfs:label "Fog Horn" ;
+  rdfs:comment "A Structure that contains apparatus to emit loud warning sounds in conditions of reduced visibility near navigable waters." ;
+  rdfs:subClassOf building:Structure .
+
+ex:Gantry a rdfs:Class ;
+  rdfs:label "Gantry" ;
+  rdfs:comment "A Structure that is an elevated framework supported on legs designed to carry loads or equipment such as signals, pipes or tackle." ;
+  rdfs:subClassOf building:Structure .
+
+ex:Hide a rdfs:Class ;
+  rdfs:label "Hide" ;
+  rdfs:comment "A Structure that is a camouflaged shelter permitting observation of wildlife without disturbance." ;
+  rdfs:subClassOf building:Structure .
+
+ex:Kiln a rdfs:Class ;
+  rdfs:label "Kiln" ;
+  rdfs:comment "A Structure that contains a furnace or oven for burning, baking, or drying materials." ;
+  rdfs:subClassOf building:Structure .
+
+ex:Lighthouse a rdfs:Class ;
+  rdfs:label "Lighthouse" ;
+  rdfs:comment "A Structure that is a tower containing a navigational light to aid maritime or aerial traffic." ;
+  rdfs:subClassOf building:Structure .
+
+ex:LychGate a rdfs:Class ;
+  rdfs:label "Lych Gate" ;
+  rdfs:comment "A Structure that is a roofed gateway typically at the entrance to a churchyard." ;
+  rdfs:subClassOf building:Structure .
+
+ex:MartelloTower a rdfs:Class ;
+  rdfs:label "Martello Tower" ;
+  rdfs:comment "A Structure that is a low, round coastal defence tower historically designed to carry artillery." ;
+  rdfs:subClassOf building:Structure .
+
+ex:MotorVehicleWeighbridge a rdfs:Class ;
+  rdfs:label "Motor Vehicle Weighbridge" ;
+  rdfs:comment "A Structure that houses apparatus for weighing road vehicles and their loads." ;
+  rdfs:subClassOf building:Structure .
+
+ex:MultistoreyCarPark a rdfs:Class ;
+  rdfs:label "Multistorey Car Park" ;
+  rdfs:comment "A Structure that comprises multiple levels dedicated to the parking or storage of vehicles." ;
+  rdfs:subClassOf building:Structure .
+
+ex:Pagoda a rdfs:Class ;
+  rdfs:label "Pagoda" ;
+  rdfs:comment "A Structure that is a multi‑storey building with ornamental roofs at each level, stylistically derived from temple forms." ;
+  rdfs:subClassOf building:Structure .
+
+ex:Pergola a rdfs:Class ;
+  rdfs:label "Pergola" ;
+  rdfs:comment "A BuiltEntity that is a colonnaded passage supporting a trellised roof intended for planting." ;
+  rdfs:subClassOf building:BuiltEntity .
+
+ex:PoliceCallBox a rdfs:Class ;
+  rdfs:label "Police Call Box" ;
+  rdfs:comment "A Structure that is a small kiosk designed to house a telephone for contacting the police." ;
+  rdfs:subClassOf building:Structure .
+
+ex:RailVehicleWeighbridge a rdfs:Class ;
+  rdfs:label "Rail Vehicle Weighbridge" ;
+  rdfs:comment "A Structure that houses apparatus for weighing rail vehicles and their loads." ;
+  rdfs:subClassOf building:Structure .
+
+ex:RoofedBandstand a rdfs:Class ;
+  rdfs:label "Roofed Bandstand" ;
+  rdfs:comment "A Structure that is a roofed performance platform, typically open at the sides, for public musical events." ;
+  rdfs:subClassOf building:Structure .
+
+ex:RoofedChimney a rdfs:Class ;
+  rdfs:label "Roofed Chimney" ;
+  rdfs:comment "A BuiltEntity that is a flue or chimney provided with a protective roof or capping." ;
+  rdfs:subClassOf building:BuiltEntity .
+
+ex:RoofedClockTower a rdfs:Class ;
+  rdfs:label "Roofed Clock Tower" ;
+  rdfs:comment "A Structure that is a tower incorporating a clock and covered by a roofed superstructure." ;
+  rdfs:subClassOf building:Structure .
+
+ex:RoofedLeat a rdfs:Class ;
+  rdfs:label "Roofed Leat" ;
+  rdfs:comment "A BuiltEntity that is a watercourse enclosed by a conventional roof, conveying water for processes." ;
+  rdfs:subClassOf building:BuiltEntity .
+
+ex:RoofedOutfall a rdfs:Class ;
+  rdfs:label "Roofed Outfall" ;
+  rdfs:comment "A BuiltEntity that is a roofed channel or structure used to discharge liquids to a receiving water body." ;
+  rdfs:subClassOf building:BuiltEntity .
+
+ex:RoofedShaft a rdfs:Class ;
+  rdfs:label "Roofed Shaft" ;
+  rdfs:comment "A Structure that encloses the vertical or near‑vertical entrance to a mine." ;
+  rdfs:subClassOf building:Structure .
+
+ex:RoofedTower a rdfs:Class ;
+  rdfs:label "Roofed Tower" ;
+  rdfs:comment "A Structure that is a tall, isolated tower covered by a roof and lacking an explicit functional specification." ;
+  rdfs:subClassOf building:Structure .
+
+ex:RoofedWell a rdfs:Class ;
+  rdfs:label "Roofed Well" ;
+  rdfs:comment "A Structure that is a water‑extraction well provided with a protective roof." ;
+  rdfs:subClassOf building:Structure .
+
+ex:Shelter a rdfs:Class ;
+  rdfs:label "Shelter" ;
+  rdfs:comment "A Structure that provides cover for people against weather or adverse conditions." ;
+  rdfs:subClassOf building:Structure .
+
+ex:SignalBox a rdfs:Class ;
+  rdfs:label "Signal Box" ;
+  rdfs:comment "A Structure that is a distinctive railway‑side building historically housing the mechanisms for points and signals." ;
+  rdfs:subClassOf building:Structure .
+
+ex:Stand a rdfs:Class ;
+  rdfs:label "Stand" ;
+  rdfs:comment "A Structure that provides tiered seating and/or standing accommodation for spectators, with at least one open side." ;
+  rdfs:subClassOf building:Structure .
+
+ex:StaticCaravanOrMobileHome a rdfs:Class ;
+  rdfs:label "Static Caravan Or Mobile Home" ;
+  rdfs:comment "A Structure that is a relocatable dwelling originally designed for movement but positioned for residential or holiday use." ;
+  rdfs:subClassOf building:Structure .
+
+ex:SupportedRoofedConveyor a rdfs:Class ;
+  rdfs:label "Supported Roofed Conveyor" ;
+  rdfs:comment "A BuiltEntity that is an elevated, roofed conveyor installation for transporting materials." ;
+  rdfs:subClassOf building:BuiltEntity .
+
+ex:TelecommunicationsMast a rdfs:Class ;
+  rdfs:label "Telecommunications Mast" ;
+  rdfs:comment "A Structure that is a tall mast supporting equipment for transmitting or receiving electronic signals." ;
+  rdfs:subClassOf building:Structure .
+
+ex:Terraces a rdfs:Class ;
+  rdfs:label "Terraces" ;
+  rdfs:comment "A Structure that comprises banked, wide steps forming spectator accommodation with at least one open side." ;
+  rdfs:subClassOf building:Structure .
+
+ex:Tomb a rdfs:Class ;
+  rdfs:label "Tomb" ;
+  rdfs:comment "A Structure that is a roofed edifice used for the interment of human remains." ;
+  rdfs:subClassOf building:Structure .
+
+ex:TravellingCrane a rdfs:Class ;
+  rdfs:label "Travelling Crane" ;
+  rdfs:comment "A Structure that houses rail‑mounted lifting machinery capable of moving loads along a track." ;
+  rdfs:subClassOf building:Structure .
+
+ex:VehicleDip a rdfs:Class ;
+  rdfs:label "Vehicle Dip" ;
+  rdfs:comment "A Structure that contains a sunken basin used for immersing vehicles in disinfectant solution." ;
+  rdfs:subClassOf building:Structure .
+
+ex:VentilationShaft a rdfs:Class ;
+  rdfs:label "Ventilation Shaft" ;
+  rdfs:comment "A BuiltEntity that is a vertical passage constructed to allow air flow to or from tunnels or underground spaces." ;
+  rdfs:subClassOf building:BuiltEntity .
+
+ex:WaterPumpingChamber a rdfs:Class ;
+  rdfs:label "Water Pumping Chamber" ;
+  rdfs:comment "A Structure that contains a void or chamber from which fresh water is pumped to regulate supply." ;
+  rdfs:subClassOf building:Structure .
+
+ex:WaterTower a rdfs:Class ;
+  rdfs:label "Water Tower" ;
+  rdfs:comment "A Structure that is a tall tower supporting a water tank to provide pressure and regulate supply." ;
+  rdfs:subClassOf building:Structure .
+
+ex:Waterwheel a rdfs:Class ;
+  rdfs:label "Waterwheel" ;
+  rdfs:comment "A BuiltEntity that is a large wheel driven by flowing water to transmit mechanical power." ;
+  rdfs:subClassOf building:BuiltEntity .
+
+ex:Weir a rdfs:Class ;
+  rdfs:label "Weir" ;
+  rdfs:comment "A Structure that is a barrier built across a watercourse to control or divert flow." ;
+  rdfs:subClassOf building:Structure .
+
+ex:Well a rdfs:Class ;
+  rdfs:label "Well" ;
+  rdfs:comment "A Structure that is a constructed shaft or hole for extracting water from the ground." ;
+  rdfs:subClassOf building:Structure .
+
+ex:WheelHouse a rdfs:Class ;
+  rdfs:label "Wheel House" ;
+  rdfs:comment "A Structure that houses the lifting gear associated with mining operations." ;
+  rdfs:subClassOf building:Structure .
+
+ex:WindPump a rdfs:Class ;
+  rdfs:label "Wind Pump" ;
+  rdfs:comment "A Structure that is a tower or mast supporting wind‑driven blades used to pump water." ;
+  rdfs:subClassOf building:Structure .
+
+ex:Windmill a rdfs:Class ;
+  rdfs:label "Windmill" ;
+  rdfs:comment "A Structure that is a building with sails designed to be wind‑driven for milling or pumping." ;
+  rdfs:subClassOf building:Structure .
+
+ex:BuildingUnderConstruction a rdfs:Class ;
+  rdfs:label "Building Under Construction" ;
+  rdfs:comment "A StructureState that is the temporal condition of a Building while construction is in progress and completion has not yet occurred." ;
+  rdfs:subClassOf building:StructureState .
+
+ex:RuinedBuilding a rdfs:Class ;
+  rdfs:label "Ruined Building" ;
+  rdfs:comment "A StructureState that is the temporal condition of a Building when much of its fabric has decayed or collapsed so it is no longer fully functional." ;
+  rdfs:subClassOf building:StructureState .
+
+ex:BuildingWithCarParkOnRoof a rdfs:Class ;
+  rdfs:label "Building With Car Park On Roof" ;
+  rdfs:comment "A StructureState that is the temporal condition of a Building whose roof is used as a car‑parking surface." ;
+  rdfs:subClassOf building:StructureState .
+
+ex:BuildingWithPathOnRoof a rdfs:Class ;
+  rdfs:label "Building With Path On Roof" ;
+  rdfs:comment "A StructureState that is the temporal condition of a Building whose roof provides a pedestrian pathway." ;
+  rdfs:subClassOf building:StructureState .
+
+ex:BuildingAndDovecot a rdfs:Class ;
+  rdfs:label "Building And Dovecot" ;
+  rdfs:comment "A StructureState that is the temporal condition of a Building equipped with openings and interior provision for dovecote roosting." ;
+  rdfs:subClassOf building:StructureState .
+
+ex:BuildingAndLight a rdfs:Class ;
+  rdfs:label "Building And Light" ;
+  rdfs:comment "A StructureState that is the temporal condition of a Building equipped with a light for illuminating surrounding areas." ;
+  rdfs:subClassOf building:StructureState .
+
+ex:FloatingStructure a rdfs:Class ;
+  rdfs:label "Floating Structure" ;
+  rdfs:comment "A StructureState that is the temporal condition of a Building situated afloat upon the surface of water." ;
+  rdfs:subClassOf building:StructureState .
+
+ex:BuildingAndMadeSurface a rdfs:Class ;
+  rdfs:label "Building And Made Surface" ;
+  rdfs:comment "A BuiltEntity that is a man‑made surface which simultaneously serves as the roof to a Building below." ;
+  rdfs:subClassOf building:BuiltEntity .
+
