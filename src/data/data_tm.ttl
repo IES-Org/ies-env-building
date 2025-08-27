@@ -76,11 +76,11 @@ ex:FLA_cd8a441a a ies:FirstLineOfAddress ;
     rdfs:label "42, Greenfield Road" .
 
 ex:PROTO_ST_965f2752a a building:StructureUnitState ;
-    rdfs:label "The State of 42 Greenfield Road at the beginning of the TrustMark assesment" ;
+    rdfs:label "The temporal state of 42 Greenfield Road at the beginning of the TrustMark assesment" ;
     ies:isStateOf ex:PROTO_f48d60dd .
 
 ex:PROTO_ST_162ade61 a building:StructureUnitState ;
-    rdfs:label "The State of 42 Greenfield Road after retrofit works" ;
+    rdfs:label "The temporal state of 42 Greenfield Road after retrofit works" ;
     ies:after ex:PROTO_ST_965f2752a ;
     ies:isStateOf ex:PROTO_f48d60dd .
 
@@ -151,13 +151,10 @@ ex:EV_b9c023d7 a building:AllBedroomsInAStructureUnit ;
 
 ex:EPC_b45248ba a building:UK_DOM_EPC_D ;
     rdfs:label "A specific UK domestic EPC certificate rating before retrofit works." ;
-    ies:isIdentifiedBy ex:ASS_1160b7cb ;
     ies:isPartOf ex:PROTO_ST_965f2752a, ex:ASS_1160b7cb .
 
 ex:EPC_38c9b3ef a building:UK_DOM_EPC_C ;
     rdfs:label "A specific UK domestic EPC certificate rating after retrofit works." ;
-    ies:isIdentifiedBy ex:ASS_1160b7cb ;
-    ies:after ex:EPC_b45248ba ;
     ies:isPartOf ex:PROTO_ST_162ade61, ex:ASS_1160b7cb .
 
 ex:MSR_10dff924 a building:RenovationProjectMeasure ;
@@ -169,6 +166,10 @@ ex:PROTO_931507ab a building:StructureUnit ;
     rdfs:label "Dwelling 2." ;
     ies:inLocation ex:LOC_5a7ae70, ex:LOC_14a86039 ;
     ies:isIdentifiedBy ex:PCODE_11a4ff61, ex:UPRN_1550f0cc .
+
+ex:PROTO_ST_184ba9fc a building:StructureUnitState ;
+    rdfs:label "The temportal state of dwelling 2." ;
+    ies:isStateOf ex:PROTO_931507ab .
 
 ex:LOC_14a86039 a building:AddressableLocation ;
     rdfs:label "An AddressableLocation in BA13 3CD." ;
@@ -196,3 +197,7 @@ ex:TIME_688879a8 a ies:ParticularPeriod ;
 
 iso8601:2024-12-03 a ies:ParticularPeriod ;
     ies:iso8601PeriodRepresentation "2024-12-03"^^xsd:date .
+
+ex:EPC_12f3e150 a building:UK_DOM_EPC_E ;
+    rdfs:label "A specific UK domestic EPC certificate." ;
+    ies:isPartOf ex:PROTO_ST_184ba9fc, ex:ASS_1265cd4e .
