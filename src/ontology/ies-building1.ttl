@@ -2424,7 +2424,7 @@ building:hasNumberOfOccupants a owl:ObjectProperty ;
 ##################### quick test ####################
 
 ex:MyHome a building:StructureUnit, building:House .
-ex:MyHomeOnCensusDay a building:TypicalOccupancy ;
+ex:MyHomeOnCensusDay a building:OccupancyState ;
     ies:isStateof ex:MyHome ;
     building:hasNumberOfOccupants [
         a building:NumberOfOccupants ;
