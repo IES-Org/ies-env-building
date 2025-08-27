@@ -240,11 +240,13 @@ building:Storage
 
 
 
-## N. Data Examples
+## Data Examples
 
 RDF serialisation based on the sanitised JSON data from [TrustMark-Retrofit-Integration](https://github.com/trustmark-2005-ltd/TrustMark-Retrofit-Integration). The file `project-hil.json` is based on `ReadmeIntegration-example-hil-standalonelodgement.md` (a standalone Home Improvement Lodgement work), with made-up data replacing the sanitised fields.
 
 Each field in the JSON data is part of the assessment, e.g. `address`, `propertyInformation`, `tenure`, etc.
+
+The sample data comprises two dwellings identified with the IRIs `ex:PROTO_f48d60dd` and `ex:PROTO_931507ab`, located within the same postcode but having different UPRN numbers and constructed in age bands B and D, respectively. For the first dwelling, two TrustMark assessments are recorded, with two different handover dates. For dwelling 2, only one assessment is recorded with a handover date older than the most recent handover date of dwelling 1, but newer that its oldest one. This sample allows to compare assessment dates and identify the most recent assessed properties, or which dwelling is in need of new retrofit works because it has the oldest assessment entry.
 
 ## Competency Questions
 ### CQ6
