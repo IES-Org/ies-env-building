@@ -1,6 +1,8 @@
 @prefix : <http://informationexchangestandard.org/ont/building/1.0.0-rc1#> .
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.com/> .
 @prefix exa: <http://example.com/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies#> .
 @prefix iso8601: <http://iso8601.iso.org/> .
@@ -14,7 +16,6 @@
 @prefix unit: <http://qudt.org/vocab/unit/> .
 @prefix vann: <http://purl.org/vocab/vann/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix dct: <http://purl.org/dc/terms/> .
 
 building: a owl:Ontology ;
    owl:versionInfo "1.0.0-rc1" ;
@@ -583,7 +584,7 @@ building:FloorArea a rdfs:Class ;
     rdfs:subClassOf ies:Measure .
 
 building:SurfaceArea a rdfs:Class ;
-    rdfs:label "Roof Area" ;
+    rdfs:label "Surface Area" ;
     rdfs:comment "An `ies:Measure` of the extent of an exposed building surface (e.g. roof, roof section, wall, façade, floor, or similar structural element), expressed in two dimensions." ;
     rdfs:subClassOf ies:Measure .
 
@@ -906,11 +907,6 @@ building:OSID a rdfs:Class ;
     skos:note """OSIDs are used internally within Ordnance Survey products and APIs to ensure consistency across dataset updates. 
     While some OSIDs appear in open datasets (such as certain linked data resources), many originate from licensed datasets like OS MasterMap and are not directly searchable in public web maps.""" ;
     skos:seeAlso <https://www.ordnancesurvey.co.uk/products/mastermap-topography> .
-
-building:VentilationClass a rdfs:Class ;
-    rdfs:label "StructureUnit by Ventilation" ;
-    rdfs:comment "A `building:ClassOfStructureUnit` that is a classifier of `building:StructureUnit` by the type of ventilation of the `building:StructureUnit`." ;
-    rdfs:subClassOf building:ClassOfStructureUnitState .
 
 building:Wall a rdfs:Class ;
     rdfs:label "Wall"@en ;
@@ -1266,15 +1262,21 @@ building:Maisonette a building:StructureUnitType ;
     rdfs:comment "An instance of `building:StructureType` that is the class of `StructureUnit`. A maisonette is a self-contained residential `building:StructureUnit` that occupies part of a larger `building:Building` and typically spans two or more floors. Maisonettes often have their own private entrance from the outside, rather than a shared hallway or lobby. It combines elements of both a house and an apartment, often featuring internal stairs and sometimes a small outdoor space like a balcony or garden." ;
     rdfs:subClassOf building:Flat .
 
-building:MechanicalExtractOnly a building:BuildingServicesVentilation ;
-    rdfs:label "Mechanical Extract Only"@en-gb ;
-    rdfs:comment "An instance of `building:BuildingServicesVentilation` that is a class of `building:StructureUnitState` that has mechanical extract only ventilation." ;
-    rdfs:subClassOf building:StructureUnitState .
+building:VentilationSystem a rdfs:Class ;
+    rdfs:label "Ventilation System" ;
+    rdfs:comment "A `building:TechnicalSystem` that exchanges stale air for fresh air in a `building:Structure` or `building:StructureUnit`." ;
+    rdfs:subClassOf building:TechnicalSystem .
 
-building:MechanicalSupplyAndExtract a building:BuildingServicesVentilation ;
+building:MechanicalExtractOnly a rdfs:Class ;
+    rdfs:label "Mechanical Extract Only"@en-gb ;
+    skos:altLabel "MEV"@en-gb ;
+    rdfs:comment "A `building:VentilationSystem` that uses mechanical systems to extract air." ;
+    rdfs:subClassOf building:VentilationSystem .
+
+building:MechanicalSupplyAndExtract a rdfs:Class ;
     rdfs:label "Mechanical Supply And Extract"@en-gb ;
-    rdfs:comment "An instance of `building:BuildingServicesVentilation` that is a class of `building:StructureUnitState` that has both mechanical supply and mechanisms methods ventilation." ;
-    rdfs:subClassOf building:StructureUnitState .
+    rdfs:comment "A `building:VentilationSystem` that both supplies and extracts air through mechanical systems" ;
+    rdfs:subClassOf building:VentilationSystem .
 
 building:MidTerrace a building:BuiltForm ;
     rdfs:label "Mid Terrace"@en-gb ;
@@ -1289,10 +1291,10 @@ building:MoreThan400mm_Insulation a building:RoofInsulationThickness ;
     rdfs:label "More Than 400mm Insulation"@en-gb ;
     rdfs:comment "An instance of `building:RoofInsulationThickness` that is the class of `building:Roof` with insulation that meets the specification of being thicker than 300mm." .
 
-building:NaturalVentilation a building:BuildingServicesVentilation ;
+building:NaturalVentilation a rdfs:Class ;
     rdfs:label "Natural Ventilation"@en-gb ;
-    rdfs:comment "An instance of `building:BuildingServicesVentilation` that is a class of `building:StructureUnitState` that has natural ventilation." ;
-    rdfs:subClassOf building:StructureUnitState .
+    rdfs:comment "A `building:VentilationSystem` that allows for the natural movement of air." ;
+    rdfs:subClassOf building:VentilationSystem .
 
 building:NoInsulationInFloor a building:FloorInsulation ;
     rdfs:label "No Insulation In Floor"@en-gb ;
@@ -2026,38 +2028,8 @@ building:hasTMLicence a owl:ObjectProperty ;
 
 building:EnergySupplier a rdfs:Class ;
     rdfs:label "Energy Supplier"@en-gb ;
-    rdfs:comment "A business supplying energy to a `building:Structure`. It is an event participant (`ies:isParticipantIn`) in a `building:EnergySupply` event." ;
+    rdfs:comment "A business supplying energy to a `building:Structure`. " ;
     rdfs:subClassOf ies:Supplier .
-
-building:NormativeRule a rdfs:Class ;
-    rdfs:label "Normative Rule"@en-gb ;
-    rdfs:comment "Normative rules (aka Norms) are shared expectations or rules within a community realised through agreements, laws, or policies. Norms are modelled as an `ies:State` of actors bound to these agreements." ;
-    skos:seeAlso <https://en.wikipedia.org/wiki/Normativity> ;
-    rdfs:subClassOf ies:State .
-
-building:Constraint a rdfs:Class ;
-    rdfs:label "Constraint"@en-gb ;
-    rdfs:comment "Legal constraints are `building:NormativeRule` and regulations established by law that govern the behavior of individuals and organizations." ;
-    rdfs:subClassOf building:NormativeRule .
-
-building:Obligation a rdfs:Class ;
-    rdfs:label "Obligation"@en-gb ;
-    rdfs:comment "An obligation is a legal bond by which one or more parties are bound to act or refrain from acting." ;
-    skos:seeAlso <https://en.wikipedia.org/wiki/Law_of_obligations> ;
-    rdfs:subClassOf building:NormativeRule .
-
-building:hasRole a owl:ObjectProperty ;
-    rdfs:label "has Role"@en-gb ;
-    rdfs:domain ies:EventParticipant ;
-    rdfs:range ies:State ;
-    rdfs:comment "The role of an `ies:EventParticipant` is a temporal state that defines the function of that participant in an event." ;
-    rdfs:subPropertyOf ies:isStateOf .
-
-building:EnergyCompanyObligation a rdfs:Class ;
-    rdfs:label "Energy Company Obligation"@en-gb ;
-    rdfs:comment "The Energy Company Obligation (ECO) is a government energy efficiency scheme in Great Britain designed to tackle fuel poverty and help reduce carbon emissions." ;
-    skos:seeAlso <https://www.ofgem.gov.uk/environmental-and-social-schemes/energy-company-obligation-eco> ;
-    rdfs:subClassOf building:Obligation .
 
 building:ECOSupplier a rdfs:Class ;
     rdfs:label "ECO Supplier"@en-gb ;
@@ -2071,7 +2043,7 @@ building:ECOSupplierReference a rdfs:Class ;
     skos:example "Avro Energy", "British Gas", "Bulb", "E", "EDF Energy", "E.ON Energy", "Green Network", "Green Star", "npower", "Octopus Energy", "OVO", "SSE", "ScottishPower", "Shell Energy (formerly First Utility)", "The Co-operative Energy", "The Utility Warehouse", "Utilita" ;
     rdfs:subClassOf ies:Identifier .
 
-building:SAP a rdfs:Class ;
+building:StandardAssessmentProcedure a rdfs:Class ;
     rdfs:label "Standard Assessment Procedure"@en-gb ;
     rdfs:comment "The Standard Assessment Procedure (SAP) is the UK Government's recommended method for measuring the energy rating of residential properties." ;
     rdfs:subClassOf building:EnergyPerformanceAssessment     .
@@ -2079,6 +2051,7 @@ building:SAP a rdfs:Class ;
 building:RdSAP a rdfs:Class ;
     rdfs:label "Reduced Data Standard Assessment Procedure"@en-gb ;
     rdfs:comment "The Reduced Data Standard Assessment Procedure (RdSAP) is a simplified version of the SAP used for residential properties." ;
+    skos:note "Often abbreviated rdSAP" ;
     rdfs:subClassOf building:EnergyPerformanceAssessment .
 
 building:RdSAPTransaction a rdfs:Class ;
@@ -2096,41 +2069,23 @@ building:RdSAPWorkType a rdfs:Class ;
     rdfs:comment "The type of renovation project classified according to the RdSAP. Instances of this class are `rdfs:subClassOf` `building:RenovationProject`." ;
     rdfs:subClassOf building:ClassOfRenovationProject .
 
-building:PlanningConstraint a rdfs:Class ;
-    rdfs:label "Planning Constraint"@en-gb ;
-    rdfs:comment """Planning constraints are imposed by the local planning authority or a building control body and include requirements for:
-    * Listed Building Consent,
-    * Party Wall Notices,
-    * Listing as of Special Architectural or Historic Interest,
-    * Conservation Area constraints,
-    * Tree Preservation orders, or
-    * Approval under the Building Regulations.""" ;
-    skos:note "A more specific class should be added to IES covering Laws and Regulations." ;
-    rdfs:seeAlso <https://cms.trustmark.org.uk/media/kymipbr3/pas2035-design-best-practice-guidance-final-002.pdf> ;
-    rdfs:subClassOf building:Constraint .
-
-building:BuildingServicesGas a rdfs:Class ;
-    rdfs:label "Building Services Gas"@en-gb ;
+building:GasSupplySystem a rdfs:Class ;
+    rdfs:label "Gas Supply System"@en-gb ;
     skos:altLabel "Gas Services"@en-gb ;
     rdfs:comment "A technical system for the supply of gas to a building." ;
     rdfs:subClassOf building:TechnicalSystem .
 
-building:BuildingServicesElectricity a rdfs:Class ;
+building:ElectrcitySupplySystem a rdfs:Class ;
     rdfs:label "Building Services Electricity"@en-gb ;
     skos:altLabel "Electricity Services"@en-gb ;
     rdfs:comment "A technical system for the supply of electricity to a building." ;
     rdfs:subClassOf building:TechnicalSystem .
 
-building:BuildingServicesHotWater a rdfs:Class ;
+building:HotWaterSupplySystem a rdfs:Class ;
     rdfs:label "Building Services Hot Water"@en-gb ;
     skos:altLabel "Hot Water Services"@en-gb ;
     rdfs:comment "A technical system for the supply of hot water to a building." ;
     rdfs:subClassOf building:TechnicalSystem .
-
-building:ValueInSquareMetres a rdfs:Class ;
-    rdfs:label "Value In Square Metres"^^xsd:string ;
-    rdfs:comment "A `ies:StandardMeasureValue` for area in square metres." ;
-    rdfs:subClassOf ies:StandardMeasureValue .
 
 # propertyType in the data dictionary, as spefified in RdSAP Appendix S1.
 building:ParkHome a building:StructureUnitType ;
@@ -2151,14 +2106,6 @@ building:StructureUnitByRiskGrade a rdfs:Class ;
     rdfs:label "Structure Unit by Risk Grade"@en-gb ;
     rdfs:comment "A `building:ClassOfStructureUnit` that is a classifier of `building:StructureUnit` by the risk grade." ;
     rdfs:subClassOf building:ClassOfStructureUnitState .
-
-building:hasBuiltPart a owl:ObjectProperty ;
-    rdfs:label "has Built Part"@en-gb ;
-    rdfs:comment "A relationship connecting the state of a built entity to a classifier of a built entity." ;
-    rdfs:domain ies:ClassOfState ;
-    rdfs:range building:ClassOfBuiltEntity ;
-    skos:example "A `building:StructureUnitState` comprises (`building:hasBuiltPart`) a built entity such as `building:CavityWall`." ;
-    rdfs:subPropertyOf ies:relationship .
 
 building:Conventional a building:StructureUnitByRiskGrade ;
     rdfs:label "Conventional"@en-gb ;
@@ -2195,7 +2142,7 @@ building:Protected a building:StructureUnitByRiskGrade ;
 
 building:ConstructionProject a rdfs:Class ;
     rdfs:label "Construction Project"@en-gb ;
-    rdfs:comment "A type of `ies:ClassOfEvent` limited to creation, maintainance, or destruction of a `building:structure`." ;
+    rdfs:comment "An `ies:Event`that is the creation, maintainance, or destruction of a `building:Structure` or `building:StructureUnit`." ;
     rdfs:subClassOf ies:Event .
 
 building:NewBuild a rdfs:Class ;
@@ -2229,244 +2176,228 @@ building:OtherProject a building:RdSAPWorkType ;
     rdfs:comment "A `building:RenovationProject` that does not fit into the other categories." ;
     rdfs:subClassOf building:RenovationProject .
 
-building:RenovationProjectMeasure a rdfs:Class ;
-    rdfs:label "Renovation Project Measure"@en-gb ;
-    rdfs:comment "A class of measures taken during renovation projects, e.g. a TrustMark retrofit work." ;
-    ies:powertype building:ClassOfRenovationProjectMeasure ;
-    rdfs:subClassOf ies:Measure .
+############################################  Event replacement for measures ########################
+### Fabric insulation
 
-building:ClassOfRenovationProjectMeasure a rdfs:Class ;
-    rdfs:label "Class of Renovation Project Measure"@en-gb ;
-    skos:altLabel "Measure Category"@en-gb ;
-    rdfs:comment "A classifier for `building:RenovationProjectMeasure`." ;
-    rdfs:subClassOf ies:ClassOfMeasure .
+building:ImproveCavityWallInsulation
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Improve cavity wall insulation"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Cavity Wall Insulation; RdSAP: Cavity wall insulation."@en-gb .
 
-building:hasMeasureCategory a owl:ObjectProperty ;
-    rdfs:label "has Measure Category"@en-gb ;
-    rdfs:domain building:RdSAPWorkType ;
-    rdfs:range building:ClassOfRenovationProjectMeasure ;
-    rdfs:comment "A `ies:assessed` relation connecting a Work Type to a Measure Category." ;
-    rdfs:subPropertyOf ies:assessed .
+building:ImproveSolidWallInsulationInternal
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Improve solid wall insulation – internal (IWI)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Solid Wall Insulation (internal); RdSAP: Solid wall insulation (internal)."@en-gb .
 
-building:hasMeasureType a owl:ObjectProperty ;
-    rdfs:label "has Measure Type"@en-gb ;
-    rdfs:domain building:RdSAPWorkType ;
-    rdfs:comment "A relation between a `building:RdSAPTransaction` and the type of work that is being performed." ;
-    rdfs:subPropertyOf ies:relationship .
+building:ImproveSolidWallInsulationExternal
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Improve solid wall insulation – external (EWI)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Solid Wall Insulation (external); RdSAP: Solid wall insulation (external)."@en-gb .
 
-building:hasWorkType a owl:ObjectProperty ;
-    rdfs:label "has Work Type"@en-gb ;
-    rdfs:domain building:RdSAPWorkType ;
-    rdfs:range building:RdSAPWorkType ;
-    rdfs:comment "A relation linking particular instances of `building:RdSAPWorkType` to the type of work that is being performed, that is, one of the subclasses of `building:RenovationProjectMeasure`." ;
-    rdfs:subPropertyOf ies:relationship .
+building:ImproveLoftInsulation
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Improve loft insulation"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Roof/Loft insulation; RdSAP: Loft insulation."@en-gb .
 
-# This axiom should go in the IES ontology along with ies:ClassOfMeasure.
-ies:Measure a rdfs:Class ;
-    ies:powertype ies:ClassOfMeasure .
+building:ImproveRoomInRoofInsulation
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Improve room-in-roof insulation"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Room-in-roof; RdSAP: Room-in-roof insulation."@en-gb .
 
-ies:ClassOfMeasure a rdfs:Class ;
-    rdfs:label "Class Of Measure"@en-gb ;
-    rdfs:comment "The powertype of `ies:Measure`." ;
-    skos:note "A Measure Category in TrustMark " ;
-    rdfs:subClassOf ies:ClassOfClassOfElement .
+building:ImproveFloorInsulation
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Improve floor insulation"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Floor insulation; RdSAP: Floor insulation."@en-gb .
 
-# Measure Categories from Lodgement Data Dictionary
-# Shall I add a subclassOf building:RenovationProjectMeasure declaration for each of these instances?
-building:Appliance a building:ClassOfRenovationProjectMeasure ;
-    rdfs:label "Appliance"@en-gb ;
-    rdfs:comment "A measure category for appliances." .
+building:ImproveParkHomeInsulation
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Improve park home insulation"@en-gb ;
+    skos:note "Coverage: TM-primary (RdSAP special). PAS/TM: Park Home Insulation; RdSAP: Modelled per conventions, limited/conditional."@en-gb .
 
-building:Assessment a building:ClassOfRenovationProjectMeasure ;
-    rdfs:label "Assessment"@en-gb ;
-    rdfs:comment "A measure category for assessments." .
+### Glazing & doors
 
-building:Boiler  a building:ClassOfRenovationProjectMeasure ;
-    rdfs:label "Boiler"@en-gb ;
-    rdfs:comment "A measure category for boilers." .
+building:UpgradeWindowsDoubleOrTripleGlazing
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Upgrade windows (double/triple glazing)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Windows; RdSAP: Glazing improvements."@en-gb .
 
-building:BuildingServices  a building:ClassOfRenovationProjectMeasure ;
-    rdfs:label "Building Services"@en-gb ;
-    rdfs:comment "A measure category for building services." .
+building:UpgradeExternalDoors
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Upgrade external doors"@en-gb ;
+    skos:note "Coverage: Both (limited in RdSAP). PAS/TM: Doors; RdSAP: Door improvements variably represented via U-values/assumptions."@en-gb .
 
-building:CavityWallInsulation a building:ClassOfRenovationProjectMeasure ;
-    rdfs:label "Cavity Wall Insulation"@en-gb ;
-    rdfs:comment "A measure category for cavity wall insulation." ;
-    rdfs:comment "A RdSAP work type for installing cavity wall insulation." .
+### Heating
 
-building:CentralHeating a building:ClassOfRenovationProjectMeasure ;
-    rdfs:label "Central Heating"@en-gb ;
-    rdfs:comment "A measure category for central heating." .
+building:ReplaceBoiler
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Replace boiler"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Boiler; RdSAP: Boiler replacement improvement."@en-gb .
 
-building:DistrictHeatingSystem a building:ClassOfRenovationProjectMeasure ;
-    rdfs:label "District Heating System"@en-gb ;
-    rdfs:comment "A measure category for district heating systems." .
+building:InstallAirSourceHeatPump
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Install air source heat pump (ASHP)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Other Heating/Microgeneration; RdSAP 10: Heat pumps supported."@en-gb .
 
-building:DoorsAndWindows a building:ClassOfRenovationProjectMeasure ;
-    rdfs:label "Doors and Windows"@en-gb ;
-    rdfs:comment "A measure category for doors and windows." .
+building:InstallGroundSourceHeatPump
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Install ground source heat pump (GSHP)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Other Heating/Microgeneration; RdSAP 10: Heat pumps supported."@en-gb .
 
-building:ESH a building:ClassOfRenovationProjectMeasure ;
-    rdfs:label "Electric Storage Eeating (ESH)"@en-gb ;
-    rdfs:comment "A measure category for electric storage heating (ESH)." .
+building:UpgradeHeatingControls
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Upgrade heating controls (programmer/room stat/TRVs/zoning/compensation)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Controls under building services; RdSAP: Heating control improvements."@en-gb .
 
-building:HeatRecovery a building:ClassOfRenovationProjectMeasure ;
-    rdfs:label "Heat Recovery"@en-gb ;
-    rdfs:comment "A measure category for heat recovery systems." .
+building:InstallOrUpgradeElectricStorageHeating
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Install or upgrade electric storage heating (incl. high heat retention)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Electric Storage Heating; RdSAP: Electric storage heating options."@en-gb .
 
-building:HotWater a building:ClassOfRenovationProjectMeasure ;
-    rdfs:label "Hot Water"@en-gb ;
-    rdfs:comment "A measure category for hot water systems." .
+building:ConnectToOrUpgradeDistrictHeatingIncluding
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Connect to or upgrade district heating (incl. HIU)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: District Heating; RdSAP: Community/district heating options."@en-gb .
 
-building:Improvement a building:ClassOfRenovationProjectMeasure ;
-    rdfs:label "Improvement"@en-gb ;
-    rdfs:comment "A measure category for general improvements." .
+building:UpgradeSecondaryHeating
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Upgrade secondary heating (e.g. room heater, gas/electric fire, wood stove)"@en-gb ;
+    skos:note "Coverage: RdSAP-primary (TM other heating). PAS/TM: Other Heating; RdSAP: Secondary heating recognised, limited improvement recommendations."@en-gb .
 
-building:Insulation a building:ClassOfRenovationProjectMeasure ;
-    rdfs:label "Insulation"@en-gb ;
-    rdfs:comment "A measure category for insulation." .
+### Hot water
 
-building:Lighting a building:ClassOfRenovationProjectMeasure ;
-    rdfs:label "Lighting"@en-gb ;
-    rdfs:comment "A measure category for lighting." .
+building:InsulateHotWaterCylinder
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Insulate hot water cylinder"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Hot water; RdSAP: Cylinder insulation improvement."@en-gb .
 
-building:Maintenance a building:ClassOfRenovationProjectMeasure ;
-    rdfs:label "Maintenance"@en-gb ;
-    rdfs:comment "A measure category for maintenance projects." .
+building:UpgradeHotWaterSystemOrControls
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Upgrade hot water system / controls"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Hot water; RdSAP: Efficient water heating / controls where supported."@en-gb .
 
-building:Micro-Generation a building:ClassOfRenovationProjectMeasure ;
-    rdfs:label "Micro-Generation"@en-gb ;
-    rdfs:comment "A measure category for micro-generation systems." .
+### Ventilation & airtightness
 
-building:Other a building:ClassOfRenovationProjectMeasure ;
-    rdfs:label "Other"@en-gb ;
-    rdfs:comment "A measure category for other elements not specified in the list." .
+building:InstallMechanicalExtractVentilation
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Install mechanical extract ventilation (MEV)"@en-gb ;
+    skos:note "Coverage: TM-primary (RdSAP partial). PAS/TM: Ventilation systems; RdSAP 10: Expanded inputs; improvement recommendation may be indirect."@en-gb .
 
-building:OtherHeating a building:ClassOfRenovationProjectMeasure ;
-    rdfs:label "Other Heating"@en-gb ;
-    rdfs:comment "A measure category for other heating systems not specified in the list." .
+building:InstallMechanicalVentilationWithHeatRecovery
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Install mechanical ventilation with heat recovery (MVHR)"@en-gb ;
+    skos:note "Coverage: TM-primary (RdSAP partial). PAS/TM: Heat recovery/MVHR; RdSAP 10: Partial/indirect handling."@en-gb .
 
-building:OtherInsulation a building:ClassOfRenovationProjectMeasure ;
-    rdfs:label "Other Insulation"@en-gb ;
-    rdfs:comment "A measure category for other insulation systems not specified in the list." .
+building:EnhanceAirtightness
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Enhance airtightness (fabric sealing)"@en-gb ;
+    skos:note "Coverage: TM-primary (RdSAP input). PAS/TM: Fabric QA; RdSAP 10: Accepts measured air test, but not typically a standalone recommendation."@en-gb .
 
-building:ParkHomeInsulation a building:ClassOfRenovationProjectMeasure ;
-    rdfs:label "Park Home Insulation"@en-gb ;
-    rdfs:comment "A measure category for insulation specific to park homes." .
+### Renewables & storage
 
-building:PestControl a building:ClassOfRenovationProjectMeasure ;
-    rdfs:label "Pest Control"@en-gb ;
-    rdfs:comment "A measure category for pest control elements." .
-building:Repair a building:ClassOfRenovationProjectMeasure ;
-    rdfs:label "Repair"@en-gb ;
-    rdfs:comment "A measure category for repair projects." .
+building:InstallSolarPhotovoltaics
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Install solar photovoltaics (PV)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Micro-Generation; RdSAP: Solar PV improvement."@en-gb .
 
-building:Retrofit a building:ClassOfRenovationProjectMeasure ;
-    rdfs:label "Retrofit"@en-gb ;
-    rdfs:comment "A measure category for retrofit projects." .
+building:InstallSolarThermalHotWater
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Install solar thermal hot water"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Micro-Generation; RdSAP: Solar hot water improvement."@en-gb .
 
-building:SolidWallInsulation a building:ClassOfRenovationProjectMeasure ;
-    rdfs:label "Solid Wall Insulation"@en-gb ;
-    rdfs:comment "A measure category for solid wall insulation." .
+building:InstallBatteryStorage
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Install battery storage"@en-gb ;
+    skos:note "Coverage: TM-only. PAS/TM: Storage referenced; RdSAP: Generally not directly modelled."@en-gb .
 
-building:Storage a building:ClassOfRenovationProjectMeasure ;
-    rdfs:label "Storage"@en-gb ;
-    rdfs:comment "A measure category for storage systems." .
+### Lighting
 
-# Measure Type from Lodgement Data Dictionary to be added if needed.
+building:UpgradeLightingLowEnergy
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Upgrade lighting (low-energy lamps/fixtures)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Lighting; RdSAP: Low energy lighting improvement."@en-gb .
 
-building:ExposureZone a rdfs:Class ;
-    rdfs:label "Exposure Zone"@en-gb ;
-    rdfs:comment "A part of `building:Space` related to the grade of exposure of a building to wind-driven rain." ;
-    rdfs:subClassOf building:Space .
+### Appliances
+
+building:ReplaceOrServiceAppliancesEfficientModels
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Replace or service appliances (efficient models)"@en-gb ;
+    skos:note "Coverage: TM-only. PAS/TM: Appliance intervention area; RdSAP: Appliances not modelled."@en-gb .
+
+
+#################################### end measure replacemnt #########################
+
+building:RenovationProjectTarget a rdfs:Class ;
+    rdfs:label "Renovation Project Intervention Target" ;
+    rdfs:comment "An `ies:EventParticipant` that is the expected target `ies:Entity` at which the `building:RenovationTarget` is aimed. " ;
+    rdfs:subClassOf ies:EventParticipant .
+
+################################ Describe the area for wind driven rain ###############################
+### Genus
+building:ExposureZoneLocation
+    a rdfs:Class ;
+    rdfs:subClassOf ies:Location ;
+    rdfs:label "Exposure zone location"@en-gb ;
+    rdfs:comment "A location classified by its characteristic exposure to wind-driven rain, used to judge suitability and detailing requirements for fabric interventions (e.g., cavity wall insulation) per UK practice informed by BS 8104."@en-gb .
+
+### Zone 1
+building:Zone1Location
+    a rdfs:Class ;
+    rdfs:subClassOf building:ExposureZoneLocation ;
+    rdfs:label "Exposure Zone 1 (sheltered/low)"@en-gb ;
+    rdfs:comment "An ExposureZoneLocation that is characterised by LOW wind-driven rain exposure, typically inland, sheltered by surrounding terrain/urban form, and away from prevailing-wind coasts; contrasted with Zone 2–4 by materially lower façade wetting risk. Retrofit implication: fabric measures (including CWI) generally suitable where substrate and detailing comply with specification."@en-gb .
+
+### Zone 2
+building:Zone2Location
+    a rdfs:Class ;
+    rdfs:subClassOf building:ExposureZoneLocation ;
+    rdfs:label "Exposure Zone 2 (moderate)"@en-gb ;
+    rdfs:comment "An ExposureZoneLocation that is characterised by MODERATE wind-driven rain exposure, commonly in reasonably open inland contexts without pronounced coastal or ridge exposure; contrasted with Zone 1 by greater façade wetting and with Zone 3–4 by absence of persistent severe exposure. Retrofit implication: CWI typically suitable subject to sound walls, verified cavities/ties, and compliant detailing/QA."@en-gb .
+
+### Zone 3
+building:Zone3Location
+    a rdfs:Class ;
+    rdfs:subClassOf building:ExposureZoneLocation ;
+    rdfs:label "Exposure Zone 3 (high)"@en-gb ;
+    rdfs:comment "An ExposureZoneLocation that is characterised by HIGH wind-driven rain exposure, often near windward coasts, elevated/open sites, or large unobstructed façades; contrasted with Zones 1–2 by sustained higher façade wetting and with Zone 4 by less extreme conditions. Retrofit implication: CWI only with specifically suitable systems and enhanced detailing/QA (e.g., appropriate beads/binders, closers/vents, verified cavity condition) and robust aftercare."@en-gb .
+
+### Zone 4
+building:Zone4Location
+    a rdfs:Class ;
+    rdfs:subClassOf building:ExposureZoneLocation ;
+    rdfs:label "Exposure Zone 4 (severe/very high)"@en-gb ;
+    rdfs:comment "An ExposureZoneLocation that is characterised by SEVERE wind-driven rain exposure, typically highly exposed coastal frontages, headlands, ridges, or fully open sites to prevailing winds; contrasted with Zones 1–3 by consistently extreme façade wetting. Retrofit implication: CWI may be unsuitable or restricted to specific certified systems with stringent moisture-risk design and maintenance; consider alternatives such as EWI/IWI subject to hygrothermal assessment."@en-gb .
 
 building:CombustionVentilationAcceptable a rdfs:Class ;
     rdfs:label "Combustion Ventilation Acceptable"@en-gb ;
     rdfs:comment "A `building:AssessHeatingSystem` establishing if the ventilation for combustion processes is acceptable or not." ;
     rdfs:subClassOf building:AssessHeatingSystem .
 
-building:Defect a rdfs:Class ;
-    rdfs:label "Defect"@en-gb ;
-    rdfs:comment "A temporal state of a `building:BuiltEntity` having one or more structural defects." ;
-    ies:powertype building:DefectType ;
-    rdfs:subClassOf building:BuiltEntityState .
-
-building:DefectType a rdfs:Class ;
-    rdfs:label "Defect Type"@en-gb ;
-    rdfs:comment "A `building:ClassOfBuiltEntityState` that is a classifier of `building:Defect`. Instances of this class are `rdfs:subClassOf` `building:Defect`." ;
-    rdfs:subClassOf building:ClassOfBuiltEntityState .
-
-building:CracksPointingDefects a building:DefectType ;
-    rdfs:label "Cracks or Pointing Defects"@en-gb ;
-    rdfs:comment "A `building:Defect` covering cracks and pointing defects." ;
-    rdfs:subClassOf building:Defect .
-
-building:StructuralDefect a building:DefectType ;
-    rdfs:label "Structural Defect"@en-gb ;
-    rdfs:comment "A `building:Defect` covering structural defects." ;
-    rdfs:subClassOf building:Defect .
-
-building:Leaks a building:DefectType ;
-    rdfs:label "Leaks"@en-gb ;
-    rdfs:comment "A `building:Defect` covering leaks." ;
-    rdfs:subClassOf building:Defect .
-
-building:Condensation a building:DefectType ;
-    rdfs:label "Condensation"@en-gb ;
-    rdfs:comment "A `building:Defect` covering condensation issues." ;
-    rdfs:subClassOf building:Defect .
-
-building:MouldGrowth a building:DefectType ;
-    rdfs:label "Mould Growth"@en-gb ;
-    rdfs:comment "A `building:Defect` covering mould growth issues." ;
-    rdfs:subClassOf building:Defect .
-
-building:RubbleinCavity a building:DefectType ;
-    rdfs:label "Rubble in Cavity"@en-gb ;
-    rdfs:comment "A `building:Defect` covering rubble in cavity." ;
-    rdfs:subClassOf building:Defect .
-
-building:RisingDamp a building:DefectType ;
-    rdfs:label "Rising Damp"@en-gb ;
-    rdfs:comment "A `building:Defect` covering rising damp." ;
-    rdfs:subClassOf building:Defect .
-
-building:WetRotDryRot a building:DefectType ;
-    rdfs:label "Wet Rot or Dry Rot"@en-gb ;
-    rdfs:comment "A `building:Defect` covering wet rot and dry rot issues." ;
-    rdfs:subClassOf building:Defect .
-
-building:OtherDescribe a building:DefectType ;
-    rdfs:label "Other Describe"@en-gb ;
-    rdfs:comment "A `building:Defect` covering other types of defects that need to be described." ;
-    rdfs:subClassOf building:Defect .
-
-building:hasDefectType a owl:ObjectProperty ;
-    rdfs:label "has Defect Type"@en-gb ;
-    rdfs:domain building:Defect ;
-    rdfs:range building:DefectType ;
-    rdfs:comment "A relation connecting a `building:Defect` to its `building:DefectType`." ;
-    rdfs:subPropertyOf ies:hasState .
-
-building:isDefectOf a owl:ObjectProperty ;
-    rdfs:label "is Defect Of"@en-gb ;
-    rdfs:domain building:Defect ;
-    rdfs:range building:BuiltEntity ;
-    rdfs:comment "A relation connecting a `building:Defect` to the `building:BuiltEntity` it is associated with." ;
-    rdfs:subPropertyOf ies:isStateOf .
-
-# The data model contains a list of 13 defect locations. Do we need to create a class/instance for each of them?
-building:DefectLocation a rdfs:Class ;
-    rdfs:label "Defect Location"@en-gb ;
-    rdfs:comment "The location of a structural defect in a `building:Space`." ;
-    rdfs:subClassOf ies:Location .
-
-building:hasDefectLocation a owl:ObjectProperty ;
-    rdfs:label "has Defect Location"@en-gb ;
-    rdfs:domain building:Defect ;
-    rdfs:range building:DefectLocation ;
-    rdfs:comment "A relation connecting a `building:Defect` to its `building:DefectLocation`." ;
-    rdfs:subPropertyOf ies:hasLocation .
 
 building:DestructiveTestsConducted a rdfs:Class ;
     rdfs:label "Destructive Tests Conducted"@en-gb ;
@@ -2478,22 +2409,32 @@ building:OccupancyState a rdfs:Class ;
     rdfs:comment "A temporal state of a `building:ResidentialDwelling` describing whether or not it is occupied by one or more persons." ;
     rdfs:subClassOf building:StructureUnitOrSpaceState   .
 
-building:TypicalOccupancy a rdfs:Class ;
-    rdfs:label "Typical Occupancy"@en-gb ;
-    rdfs:comment "A `building:OccupancyState` stating that a dwelling is typically occupied." ;
-    rdfs:subClassOf building:OccupancyState .
-
 building:NumberOfOccupants a rdfs:Class ;
     rdfs:label "Number of Occupants"@en-gb ;
-    rdfs:comment "The number of occupants in a `building:ResidentialDwelling`." ;
-    rdfs:subClassOf ies:MeasureValue, building:OccupancyState .
+    rdfs:comment "The number of occupants in a `building:StructureUnit`." ;
+    rdfs:subClassOf ies:Measure .
 
-building:hasOccupancyState a owl:ObjectProperty ;
-    rdfs:label "has Occupancy State"@en-gb ;
-    rdfs:comment "A relation connecting a `building:ResidentialDwelling` to its `building:OccupancyState`." ;
-    rdfs:domain building:ResidentialDwelling ;
-    rdfs:range building:OccupancyState ;
-    rdfs:subPropertyOf ies:hasState .
+building:hasNumberOfOccupants a owl:ObjectProperty ;
+    rdfs:label "has number of Occupants"@en-gb ;
+    rdfs:comment "A relation connecting a `building:StructureUnitOrSpaceState` to its `building:NumberOfOccupants`." ;
+    rdfs:domain building:StructureUnitOrSpaceState ;
+    rdfs:range building:NumberOfOccupants ;
+    rdfs:subPropertyOf ies:relationship .
+
+##################### quick test ####################
+
+ex:MyHome a building:StructureUnit, building:House .
+ex:MyHomeOnCensusDay a building:TypicalOccupancy ;
+    ies:isStateof ex:MyHome ;
+    building:hasNumberOfOccupants [
+        a building:NumberOfOccupants ;
+        building:hasQuantity [ 
+            a qudt:QuantityValue ;
+            qudt:numericValue 3 ;
+            qudt:unit unit:UNITLESS 
+    ]] .
+
+#######################################
 
 building:RRN a rdfs:Class ;
     rdfs:label "RRN"@en-gb ;
@@ -2501,52 +2442,46 @@ building:RRN a rdfs:Class ;
     rdfs:seeAlso <https://www.scottishepcregister.org.uk/> ;
     rdfs:subClassOf ies:Identifier .
 
-building:ExistingVentilationProvided a rdfs:Class ;
-    rdfs:label "Existing Ventilation Provided"@en-gb ;
-    rdfs:comment "A `building:StructureUnitState` asserting whether the ventilation provided in a building is acceptable or not." ;
-    rdfs:subClassOf building:StructureUnitState .
+# building:ExistingVentilationProvided a rdfs:Class ;
+#     rdfs:label "Existing Ventilation Provided"@en-gb ;
+#     rdfs:comment "A `building:StructureUnitState` asserting whether the ventilation provided in a building is acceptable or not." ;
+#     rdfs:subClassOf building:StructureUnitState .
 
-building:CentralisedMechanicalExtractVentilation a building:BuildingServicesVentilation ;
+building:CentralisedMechanicalExtractVentilation a rdfs:Class ;
     rdfs:label "Centralised Mechanical Extract Ventilation"@en-gb ;
     skos:altLabel "Centralised MEV"@en-gb ;
-    rdfs:comment "An instance of `building:BuildingServicesVentilation` that is a class of `building:StructureUnitState` that has a centralised mechanical extract ventilation system." ;
-    rdfs:subClassOf building:BuildingServicesVentilation .
+    rdfs:comment "A `building:VentilationSystem` that has centralised the mechanical systems required to extract air." ;
+    rdfs:subClassOf building:VentilationSystem .
 
-building:ContinuousMechanicalExtractVentilation a building:BuildingServicesVentilation ;
+building:ContinuousMechanicalExtractVentilation a rdfs::Class ;
     rdfs:label "Continuous Mechanical Extract Ventilation"@en-gb ;
     skos:altLabel "CMEV"@en-gb ;
-    rdfs:comment "An instance of `building:BuildingServicesVentilation` that is a class of `building:StructureUnitState` that has a continuous mechanical extract ventilation system." ;
-    rdfs:subClassOf building:BuildingServicesVentilation .
+    rdfs:comment "A `building:VentilationSystem` where the mechanical systems that extract air operate continuously." ;
+    rdfs:subClassOf building:VentilationSystem .
     
-building:IntermittentExtractVentilation a building:BuildingServicesVentilation ;
+building:IntermittentExtractVentilation a rdfs:Class ;
     rdfs:label "Intermittent Extract Ventilation"@en-gb ;
     skos:altLabel "IEV"@en-gb ;
-    rdfs:comment "An instance of `building:BuildingServicesVentilation` that is a class of `building:StructureUnitState` that has an intermittent extract ventilation system." ;
-    rdfs:subClassOf building:BuildingServicesVentilation .
+    rdfs:comment "A `building:VentilationSystem` where the mechanical systems that extract air operate intermittently." ;
+    rdfs:subClassOf building:VentilationSystem .
 
-building:MechanicalExtractVentillation a building:BuildingServicesVentilation ;
-    rdfs:label "Mechanical Extract Ventilation"@en-gb ;
-    skos:altLabel "MEV"@en-gb ;
-    rdfs:comment "An instance of `building:BuildingServicesVentilation` that is a class of `building:StructureUnitState` that has a mechanical extract ventilation system." ;
-    rdfs:subClassOf building:BuildingServicesVentilation .
-
-building:MechanicalVentilationHeatRecovery a building:BuildingServicesVentilation ;
+building:MechanicalVentilationHeatRecovery a rdfs:Class ;
     rdfs:label "Mechanical Ventilation Heat Recovery"@en-gb ;
     skos:altLabel "MVHR"@en-gb ;
-    rdfs:comment "An instance of `building:BuildingServicesVentilation` that is a class of `building:StructureUnitState` that has a mechanical ventilation heat recovery system." ;
-    rdfs:subClassOf building:BuildingServicesVentilation .
+    rdfs:comment "A `building:VentilationSystem` that recovers heat fomr the extracted air." ;
+    rdfs:subClassOf building:VentilationSystem .
 
-building:PassiveStackVentillation a building:BuildingServicesVentilation ;
+building:PassiveStackVentillation a rdfs:Class ;
     rdfs:label "Passive Stack Ventilation"@en-gb ;
     skos:altLabel "PSV"@en-gb ;
-    rdfs:comment "An instance of `building:BuildingServicesVentilation` that is a class of `building:StructureUnitState` that has a passive stack ventilation system." ;
-    rdfs:subClassOf building:BuildingServicesVentilation .
+    rdfs:comment "A `building:VentilationSystem` that ses differences in air temperature and pressure to move stale air out of a building and draw in fresh air—without the need for mechanical fans." ;
+    rdfs:subClassOf building:VentilationSystem .
 
-building:PositiveInputVentilation a building:BuildingServicesVentilation ;
+building:PositiveInputVentilation a rdfs:Class ;
     rdfs:label "Positive Input Ventilation"@en-gb ;
     skos:altLabel "PIV"@en-gb ;
-    rdfs:comment "An instance of `building:BuildingServicesVentilation` that is a class of `building:StructureUnitState` that has a positive input ventilation system." ;
-    rdfs:subClassOf building:BuildingServicesVentilation .
+    rdfs:comment "A `building:VentilationSystem` that uses a small, low-energy fan to push filtered fresh air into a building." ;
+    rdfs:subClassOf building:VentilationSystem .
 
 building:ClassOfTechnicalSystemState a rdfs:Class ;
     rdfs:label "Class of Technical System State"@en-gb ;
@@ -2572,155 +2507,7 @@ building:AppraisalOfHeritage a rdfs:Class ;
     rdfs:label "Appraisal of Heritage"@en-gb ;
     rdfs:comment "A `building:EnergyPerformanceAssessmentResult` asserting the appraisal of the dwelling's heritage, architectural features, structure, construction and condition and the installed building services (ventilation, heating, hot water and lighting) in sufficient detail to establish the suitability of the dwelling for improvement" ;
     rdfs:subClassOf building:EnergyPerformanceAssessmentResult .
-
-# Note: The concept of Goal (and possible worlds) will be migrated to the IES ontology.
-ies:Goal a rdfs:Class ;
-    rdfs:label "Goal"@en-gb ;
-    rdfs:comment "A temporal `ies:State` of an `ies:Event` representing a desired or intended future state of an element, which may or may not ever be realized." ;
-    rdfs:subClassOf ies:State .
-
-building:IntendedOutcome a rdfs:Class ;
-    rdfs:label "Intended Outcome"@en-gb ;
-    rdfs:comment "A `ies:Goal` that is the intended outcome of a `building:RenovationProject`." ;
-    rdfs:subClassOf ies:Goal .
-
-# Definitions from PAS 2035:2019.
-building:ReductionEnergyUse a rdfs:Class ;
-    rdfs:label "Reduction in Energy Use"@en-gb ;
-    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcomes are reductions in energy use." ;
-    rdfs:subClassOf building:IntendedOutcome .
-
-building:ReductionInEnergyCosts a rdfs:Class ;
-    rdfs:label "Reduction in Energy Costs"@en-gb ;
-    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcomes are reductions in energy costs and/or alleviation of fuel poverty." ;
-    rdfs:subClassOf building:IntendedOutcome .
-
-building:ReductionsInEmmisions a rdfs:Class ;
-    rdfs:label "Reductions in Emissions"@en-gb ;
-    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcomes are reductions in emissions associated with energy use." ;
-    rdfs:subClassOf building:IntendedOutcome .
-
-building:ImprovementsInInternalComfort a rdfs:Class ;
-    rdfs:label "Improvements in Internal Comfort"@en-gb ;
-    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcome is to improve the internal comfort of a building." ;
-    rdfs:subClassOf building:IntendedOutcome .
-
-building:ImprovementsOfIaq a rdfs:Class ;
-    rdfs:label "Improvements of Internal Air Quality"@en-gb ;
-    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcome is to improve the internal air quality (IAQ)." ;
-    rdfs:subClassOf building:IntendedOutcome .
-
-building:EliminationDampCondensationMould a rdfs:Class ;
-    rdfs:label "Elimination of Damp, Condensation and Mould"@en-gb ;
-    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcome is to eliminate damp, condensation and mould." ;
-    rdfs:subClassOf building:IntendedOutcome .
-
-building:ReduceRiskOverheating a rdfs:Class ;
-    rdfs:label "Reduce Risk of Overheating"@en-gb ;
-    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcome is to inhibit overheating of the dwelling during the installed life of the energy efficiency measures (EEMs)." ;
-    rdfs:subClassOf building:IntendedOutcome .
-
-building:ImprovementsInEnergyRating a rdfs:Class ;
-    rdfs:label "Improvements in Energy Rating"@en-gb ;
-    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcome is to improve the energy rating of the dwelling (e.g. SAP)." ;
-    rdfs:subClassOf building:IntendedOutcome .
-
-building:MeetPerformanceStandard a rdfs:Class ;
-    rdfs:label "Meet Performance Standard"@en-gb ;
-    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcome is meeting a performance standard (e.g. NZEB or Passive House EnerPHit)." ;
-    rdfs:subClassOf building:IntendedOutcome .
-
-building:ImprovementsInUsefulnessAndSustainability a rdfs:Class ;
-    rdfs:label "Improvements in Usefulness and Sustainability"@en-gb ;
-    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcome is to improve the usefulness or sustainability of the building." ;
-    rdfs:subClassOf building:IntendedOutcome .
-
-building:ProtectBuildingAgainstDecay a rdfs:Class ;
-    rdfs:label "Protect Building Against Decay"@en-gb ;
-    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcome is protecting the building against decay or deterioration." ;
-    rdfs:subClassOf building:IntendedOutcome .
-
-building:ResistanceFloodAndWaterPenetration a rdfs:Class ;
-    rdfs:label "Resistance to Flood and Water Penetration"@en-gb ;
-    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcome is improving resistance to water penetration and resilience against flood risk." ;
-    rdfs:subClassOf building:IntendedOutcome .
-
-building:ProtectionArchitecturalHeritage a rdfs:Class ;
-    rdfs:label "Protection of Architectural Heritage"@en-gb ;
-    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcome is to protect or enhance the architectural heritage of the building." ;
-    rdfs:subClassOf building:IntendedOutcome .
-
-building:IntegrationEemsAndOtherImprovements a rdfs:Class ;
-    rdfs:label "Integration of EEMs and Other Improvements"@en-gb ;
-    rdfs:comment "A `ies:Goal` of a `building:RenovationProject` whose intended outcome is the integration of energy efficiency measures (EEMs) with other improvements, e.g. extension, loft conversion or general refurbishment." ;
-    rdfs:subClassOf building:IntendedOutcome .
-
-building:MonitoringMethod a rdfs:Class ;
-    rdfs:label "Monitoring Method"@en-gb ;
-    rdfs:comment "A `ies:ClassOfEvent` that is a method used by the Retrofit Coordinator to monitor the work done to meet the project requirements (e.g. the `building:IntendedOutcome`s)." ;
-    rdfs:subClassOf ies:Event .
-
-building:ImprovementOptionEvaluation a rdfs:Class ;
-    rdfs:label "Improvement Option Evaluation"@en-gb ;
-    rdfs:comment "An `ies:EventParticipant` consisting in the evaluation of improvement options such as energy efficiency measures.";
-    rdfs:subClassOf ies:EventParticipant .
-
-building:AnnualFuelCostSaving a rdfs:Class ;
-    rdfs:label "Annual Fuel Cost Saving"@en-gb ;
-    rdfs:comment "The estimated fuel cost savings associated with the improvement options considered." ;
-    rdfs:subClassOf building:ImprovementOptionEvaluation .
-
-building:AnnualCO2Saving a rdfs:Class ;
-    rdfs:label "Annual CO2 Saving"@en-gb ;
-    rdfs:comment "The estimated CO2 savings associated with the improvement options considered." ;
-    rdfs:subClassOf building:ImprovementOptionEvaluation .
-
-building:SAPSavings a rdfs:Class ;
-    rdfs:label "SAP Savings"@en-gb ;
-    rdfs:comment "The energy savings associated with the improvement options considered, estimated using the SAP." ;
-    rdfs:subClassOf building:ImprovementOptionEvaluation .
-
-building:PotentialEnergyRating a rdfs:Class ;
-    rdfs:label "Potential Energy Rating"@en-gb ;
-    rdfs:comment "The potential energy rating of a building with the improvement options considered." ;
-    rdfs:subClassOf building:ImprovementOptionEvaluation .
-
-building:CarbonCostEffectiveness a rdfs:Class ;
-    rdfs:label "Carbon Cost Effectiveness"@en-gb ;
-    rdfs:comment "The carbon cost effectiveness is the lifetime cost of the EEM divided by the lifetime reduction of carbon dioxide emissions (i.e. annual reduction multiplied by estimated life in years)." ;
-    rdfs:subClassOf building:ImprovementOptionEvaluation .
-
-# Note: I could not find RiskPropertyConstructionBuiltForm in the data dictionary and data model.
-building:RiskPropertyConstructionBuiltForm a rdfs:Class ;
-    rdfs:label "Risk Property Construction Built Form"@en-gb ;
-    rdfs:comment "A `ies:RiskAssessmentResult` measuring the risk associated with the construction built form of a building." ;
-    rdfs:subClassOf ies:RiskAssessmentResult .
-
-ies:RiskAssessment a rdfs:Class ;
-    rdfs:label "Risk Assessment"@en ;
-    rdfs:comment "An Assessment Event in which an Actor evaluates the likelihood and potential impact of possible future events or states. A Risk Assessment may consider scenarios that have not occurred, and may not occur in the future." ;
-    rdfs:subClassOf ies:Assessment .
-
-ies:RiskAssessmentResult a rdfs:Class ;
-    rdfs:label "Risk Assessment Result"@en ;
-    rdfs:comment "An `ies:EventParticipant` which is the result of a `ies:RiskAssessment`." ;
-    rdfs:subClassOf ies:EventParticipant .
-
-building:DeclaredProjectRisk a rdfs:Class ;
-    rdfs:label "Declared Project Risk"@en-gb ;
-    rdfs:comment "A `ies:RiskAssessmentResult` that is a risk evaluated by the Retrofit Coordinator following the PAS 2035 risk assessment process, rated A, B, or C." ;
-    rdfs:subClassOf ies:RiskAssessmentResult .
-
-building:CalculatedProjectRisk a rdfs:Class ;
-    rdfs:label "Calculated Project Risk"@en-gb ;
-    rdfs:comment "A `ies:RiskAssessmentResult` that is a risk calculated by the Retrofit Coordinator." ;
-    rdfs:subClassOf ies:RiskAssessmentResult .
-
-building:InstallerQualityAssuranceClaimed a rdfs:Class ;
-    rdfs:label "Installer Quality Assurance Claimed"@en-gb ;
-    rdfs:comment "A `ies:RiskAssessmentResult` that is any industry quality assurance scheme used to claim a reduction of inherent technical risk." ;
-    rdfs:subClassOf ies:RiskAssessmentResult .
-
+ 
 building:assessedEachStateOf a owl:ObjectProperty ;
     rdfs:label "assessed Each State Of"@en-gb ;
     rdfs:comment "The relation between an assessment and a class of states if and only if the assessment has as target a class of states." ;
@@ -2729,8 +2516,8 @@ building:assessedEachStateOf a owl:ObjectProperty ;
 
 building:Bedroom a rdfs:Class ;
     rdfs:label "Bedroom"@en-gb ;
-    rdfs:comment "A `building:Space` that is a room in a building used primarily for sleeping." ;
-    rdfs:subClassOf building:Space .
+    rdfs:comment "A `building:Room` that is used primarily for sleeping." ;
+    rdfs:subClassOf building:Room .
 
 building:ClassOfBedroom a rdfs:Class ;
     rdfs:label "Class of Bedroom"@en-gb ;
@@ -2741,6 +2528,8 @@ building:AllBedroomsInAStructureUnit a rdfs:Class ;
     rdfs:label "All Bedrooms In A Structure Unit"@en-gb ;
     rdfs:comment "An entity representing the collection of all `building:Bedroom` instances located within a `building:StructureUnit`. Useful for reasoning over or querying aggregate sets of structure units in a built environment." ;
     rdfs:subClassOf ies:FiniteClassOfElement, building:ClassOfBedroom .
+
+
 ############ New fuel portions ######################
 building:EnergySourcePortion a rdfs:Class ;
     rdfs:label "Portion of Energy Source" ;
@@ -3361,6 +3150,12 @@ building:BuiltComplete
   rdfs:label "Built Complete" ;
   rdfs:comment "A ClassOfStatesClassifiedByStatus that is a state in which a real-world object is physically complete and usable for the purpose by which it is classified, including completed buildings, land suitable for occupation, and structures such as advertising hoardings." ;
   rdfs:subClassOf building:StatesClassifiedByStatus .
+
+building:Occupied 
+  a building:ClassOfStatesClassifiedByStatus, rdfs:Class ;
+    rdfs:label "Occupied"@en-gb ;
+    rdfs:comment "A ClassOfStatesClassifiedByStatus that is a state in which a `building:Structure`, `building:StructureUnit`, or `building:Space` is routinely occupied by one or more people." ;
+    rdfs:subClassOf building:StatesClassifiedByStatus   .
 
 # Built Unoccupied
 building:BuiltUnoccupied
