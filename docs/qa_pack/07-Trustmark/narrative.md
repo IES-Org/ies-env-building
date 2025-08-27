@@ -250,23 +250,23 @@ The sample data comprises two dwellings identified with the IRIs `ex:PROTO_f48d6
 
 ## Competency Questions
 ### CQ6
-Identify the kind of tenure of all the properties within a given postal code.
+Identify the kind of tenure of all the properties within a given postal code, e.g. "BA13 3CD".
 
 ### CQ7
-Identify all the properties that are "OwnerOccupied" in a given postal code.
+Identify all the properties that are "OwnerOccupied" in a given postal code, e.g. "BA13 3CD".
 
 ### CQ8
-Identify all the properties that were built in a particular period of time.
+Identify all the properties that were built in a particular period of time, e.g. in 1910.
 
 ### CQ9
 For a particular UPRN, when was the last energy improvement (or retrofit) project performed?
--- or --
-List the property with the oldest energy improvement (or retrofit) project performed.
--- or --
-List the properties within a given postal code whith no record of energy improvement (or retrofit) project performed.
+**Variant 1**
+List the property with the oldest TrustMark assessment in a certain area.
+**Variant 2**
+List the properties within a given postal code with no record of energy improvement (or retrofit) project performed.
 
 ### CQ10
-List the kind of work (workConducted) that was performed in all the properties in a given postal code.
+List the kind of work (workConducted) that was performed in all the properties within a given postal code.
 
 
 
