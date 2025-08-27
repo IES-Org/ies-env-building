@@ -146,31 +146,33 @@ Trustmark collects a lot more data than covered here.  Here are the broad catego
 - Project Risk Assessment
 - Cost Savings
 
-## N. Data Examples
+## Data Examples
 
 RDF serialisation based on the sanitised JSON data from [TrustMark-Retrofit-Integration](https://github.com/trustmark-2005-ltd/TrustMark-Retrofit-Integration). The file `project-hil.json` is based on `ReadmeIntegration-example-hil-standalonelodgement.md` (a standalone Home Improvement Lodgement work), with made-up data replacing the sanitised fields.
 
 Each field in the JSON data is part of the assessment, e.g. `address`, `propertyInformation`, `tenure`, etc.
 
+The sample data comprises two dwellings identified with the IRIs `ex:PROTO_f48d60dd` and `ex:PROTO_931507ab`, located within the same postcode but having different UPRN numbers and constructed in age bands B and D, respectively. For the first dwelling, two TrustMark assessments are recorded, with two different handover dates. For dwelling 2, only one assessment is recorded with a handover date older than the most recent handover date of dwelling 1, but newer that its oldest one. This sample allows to compare assessment dates and identify the most recent assessed properties, or which dwelling is in need of new retrofit works because it has the oldest assessment entry.
+
 ## Competency Questions
 ### CQ6
-Identify the kind of tenure of all the properties within a given postal code.
+Identify the kind of tenure of all the properties within a given postal code, e.g. "BA13 3CD".
 
 ### CQ7
-Identify all the properties that are "OwnerOccupied" in a given postal code.
+Identify all the properties that are "OwnerOccupied" in a given postal code, e.g. "BA13 3CD".
 
 ### CQ8
-Identify all the properties that were built in a particular period of time.
+Identify all the properties that were built in a particular period of time, e.g. in 1910.
 
 ### CQ9
 For a particular UPRN, when was the last energy improvement (or retrofit) project performed?
--- or --
-List the property with the oldest energy improvement (or retrofit) project performed.
--- or --
-List the properties within a given postal code whith no record of energy improvement (or retrofit) project performed.
+**Variant 1**
+List the property with the oldest TrustMark assessment in a certain area.
+**Variant 2**
+List the properties within a given postal code with no record of energy improvement (or retrofit) project performed.
 
 ### CQ10
-List the kind of work (workConducted) that was performed in all the properties in a given postal code.
+List the kind of work (workConducted) that was performed in all the properties within a given postal code.
 
 
 
