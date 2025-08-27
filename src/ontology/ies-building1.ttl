@@ -2962,6 +2962,10 @@ building:MetalPortion a rdfs:Class, building:ClassOfStuffPortion ;
     rdfs:comment "An `ies:Entity` that is a portion of `building:metal`." ;
     rdfs:subClassOf building:StuffPortion, building:BuildingMaterial .
 
+building:Plant a rdfs:Class, ies:ClassOfEntity ; 
+    rdfs:label "Plant" ;
+    rdfs:comment "An `ies:Entity` that is a living organism belonging to the kingdom Plantae, typically characterized by the ability to perform photosynthesis." ;
+    rdfs:subClassOf ies:Entity . 
 
 ### Plants
 building:plants a ies:Stuff ;
