@@ -163,12 +163,13 @@ ex:EPC_b45248ba a building:UK_DOM_EPC_D ;
     # ies:isPartOf ex:PROTO_ST_965f2752a, ex:AS_1160b7cb .
 
 ex:EPC_b45248ba_Created a ies:Created ;
-    ies:isParticipationOf ex:EPC_b45248ba .
+    ies:isParticipationOf ex:EPC_b45248ba ;
+    ies:isParticipantIn ex:AS_1160b7cb .
 
 ex:EPC_b45248ba_Reference a ies:EventParticipant ;
     skos:note "The before reference (D) for the new EPC (C)" ;
     ies:isParticipationOf ex:EPC_b45248ba ;
-    ies:isParticipantIn ex:AS_1160b7cb .
+    ies:isParticipantIn ex:AS_60cf6061 .
 
 ex:EPC_38c9b3ef a building:UK_DOM_EPC_C ;
     rdfs:label "A specific UK domestic EPC certificate rating after retrofit works." .
@@ -176,7 +177,7 @@ ex:EPC_38c9b3ef a building:UK_DOM_EPC_C ;
 
 ex:EPC_38c9b3ef_Created a ies:Created ;
     ies:isParticipationOf ex:EPC_38c9b3ef ;
-    ies:isParticipantIn ex:AS_1160b7cb .
+    ies:isParticipantIn ex:AS_60cf6061 .
 
 ex:Project1 a building:ReplaceBoiler .
 

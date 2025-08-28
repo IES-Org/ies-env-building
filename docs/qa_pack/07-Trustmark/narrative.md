@@ -203,8 +203,7 @@ EPC_12f3e150 (grade E), EPC_38c9b3ef (grade C), and EPC_b45248ba (grade D)
 
 8. Issue them as part of the assessment
 
-In the snippet below notice how for the old EPC D, we have the created event participant which is associated with the certificate, but not the assessment; it was presumably created through some earlier process.  Whereas, the new one has it's created event participant associate with the assessment which must have followed the project owrk.
-
+In the snippet below notice how for the old EPC D, we have the created event participant which is associated with the certificate, it was presumably created through some earlier assessment `ex:AS_1160b7cb` and acts a "reference" for the second assessment.  Whereas, the new one has it's created event participant associate with the assessment which must have followed the project work.
 
 
 ## 13. Competency Questions
