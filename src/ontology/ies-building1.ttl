@@ -2118,7 +2118,7 @@ building:ConstituentCountry a rdfs:Class ;
     rdfs:subClassOf ies:Country, ies:RegionOfCountry .
 
 building:UKLocalAdministrativeRegion a rdfs:Class ;
-   rdfs:label "Local Administrative Region" ;
+   rdfs:label "UK Local Administrative Region" ;
    rdfs:comment "A region of the UK that is an administrative division of one of its four constituent countries; local administrative regions have different names depending on the constituent countries in which they are located" ;
    rdfs:subClassOf ies:RegionOfCountry .
 
@@ -2178,42 +2178,42 @@ building:CivilParish a rdfs:Class ;
    rdfs:subClassOf building:LowerTierLocalAdministrativeRegion, building:CivilParishOrCommunityArea .
 
 building:WelshCommunityArea a rdfs:Class ;
-   rdfs:label "Community Area" ;
+   rdfs:label "Welsh Community Area" ;
    rdfs:comment "A lower-tier local administrative region that is a direct administrative division of a Welsh principale area; community areas can be viewed as the Welsh analog of English civil parishes and have similarly localized responsibilities" ;
    rdfs:subClassOf building:LowerTierLocalAdministrativeRegion, building:CivilParishOrCommunityArea .
 
 building:CivilParishOrCommunityArea a rdfs:Class ;
-   rdfs:label "Community Area" ;
+   rdfs:label "Civil Parish Or Community Area" ;
    rdfs:comment "A lower-tier local administrative region that is either an English civil parish or a Welsh community area" ;
    rdfs:subClassOf building:LowerTierLocalAdministrativeRegion .
 
 building:ConstituencyRegion a rdfs:Class ;
-   rdfs:label "Constituency" ;
+   rdfs:label "Constituency Region" ;
    rdfs:comment "A region of a country that is instituted for enabling the residing voters to elect their representatives in either the central government of the country or in some local administration" ;
    rdfs:subClassOf ies:RegionOfCountry .
 
 building:UKParliamentConstituencyRegion a rdfs:Class ;
-   rdfs:label "UK Parliamentary Constituency" ;
+   rdfs:label "UK Parliamentary Constituency Region" ;
    rdfs:comment "A constituency that is instituted for electing one member of the House of Commons in each UK general election" ;
    rdfs:subClassOf building:ConstituencyRegion .
 
 building:DevolvedParliamentConstituencyRegion a rdfs:Class ;
-   rdfs:label "Devolved Parliament Constituency" ;
+   rdfs:label "Devolved Parliament Constituency Region" ;
    rdfs:comment "A constituency that is instituted for electing members of one of the three devolved parliaments of the United Kingdom; the devolved parliaments of the United Kingdom are the Scottish Parliament, the Welsh Parliament (aka Senedd Cymru), and the Northern Ireland Assembly" ;
    rdfs:subClassOf building:ConstituencyRegion .
 
 building:ScottishParliamentConstituencyRegion a rdfs:Class ;
-   rdfs:label "Scottish Parliament Constituency" ;
+   rdfs:label "Scottish Parliament Constituency Region" ;
    rdfs:comment "A constituency that is instituting for electing one member of the Scottish Parliament in each Scottish Parliament election" ;
    rdfs:subClassOf building:DevolvedParliamentConstituencyRegion .
 
 building:SeneddConstituencyRegion a rdfs:Class ;
-   rdfs:label "Senedd Constituency" ;
+   rdfs:label "Senedd Constituency Region" ;
    rdfs:comment "A constituency that is instituted for electing one member of the Welsh Parliament (aka Senedd Cymru) in each Senedd election" ;
    rdfs:subClassOf building:DevolvedParliamentConstituencyRegion .
 
 building:AssemblyConstituencyRegion a rdfs:Class ;
-   rdfs:label "Assembly Constituency" ;
+   rdfs:label "Assembly Constituency Region" ;
    rdfs:comment "A constituency that is instituted for electing one member of the Northern Ireland Assembly in each Northern Ireland Assembly election" ;
    rdfs:subClassOf building:DevolvedParliamentConstituencyRegion .
 
@@ -2253,12 +2253,12 @@ building:HistoricCounty a rdfs:Class ;
    rdfs:subClassOf ies:RegionOfCountry .
 
 building:GeopoliticalDependency a rdfs:Class ;
-   rdfs:label "Dependency" ;
+   rdfs:label "Geopolitical Dependency" ;
    rdfs:comment "A location that (i) is not part of a sovereign country, and (ii) is in some respects under the jurisdiction of the institutions of a sovereign country; examples include Puerto Rico (which is a dependency of the USA), the Cook Islands (which are a dependency of New Zealand), and the British Overseas Territories - and the Falklands - which are dependencies of the United Kingdom" ;
    rdfs:subClassOf ies:Location .
 
 building:isGeopoliticalDependencyOf a owl:ObjectProperty ;
-   rdfs:label "is Dependency Of" ;
+   rdfs:label "is Geopolitical Dependency Of" ;
    rdfs:comment "The relation that obtains between a geopolitical dependency d and a sovereign country c if and only if the government of d is in some respects under the jurisdiction of the institutions of c" ;
    rdfs:domain building:Dependency ;
    rdfs:range building:SovereignCountry ;
@@ -2275,7 +2275,7 @@ building:BritishOverseasTerritory a rdfs:Class ;
    rdfs:subClassOf building:GeopoliticalDependency .
 
 building:isInstitutionalSuccessorOf a owl:ObjectProperty ;
-   rdfs:label "is Successor Of" ;
+   rdfs:label "is Institutional Successor Of" ;
    rdfs:comment "The sub-relation of ies:successorTo that obtains between two regions of a country (ies:RegionOfCountry) if and only if the former has replaced the latter within the administrative hierarchy of a country" ;
    rdfs:domain ies:RegionOfCountry ;
    rdfs:range ies:RegionOfCountry ;
@@ -2292,7 +2292,7 @@ building:TidalWaterbody a rdfs:Class ;
    rdfs:subClassOf building:Waterbody .
 
 building:NonTidalWaterbody a rdfs:Class ;
-   rdfs:label "Tidal Water Body" ;
+   rdfs:label "Non-Tidal Water Body" ;
    rdfs:comment "A waterbody that is not affected by tides" ;
    rdfs:subClassOf building:Waterbody .
 
