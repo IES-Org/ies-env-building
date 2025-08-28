@@ -2823,9 +2823,9 @@ building:ClassOfStuffPortion a rdfs:Class ;
 
 building:isSumOf a owl:ObjectProperty ;
     rdfs:label "is sum of" ;
-    rdfs:comment "A relationship that asserts that an instance of `ies:Stuff` is the mereological sum, the totality formed by combining one or more instances of `building:StuffPortion`." ;
-    rdfs:domain ies:Stuff ;
-    rdfs:range building:ClassOfStuffPortion .
+    rdfs:comment "A relationship that asserts that an instance of ies:Element is the mereological sum - that is, the totality formed by combining - the members of a building:ClassOfElement" ;
+    rdfs:domain ies:Element ;
+    rdfs:range ies:ClassOfElement .
 
 building:madeOf a owl:ObjectProperty ;
     rdfs:label "made of" ;
@@ -2868,7 +2868,7 @@ building:concrete a ies:Stuff ;
 building:ConcretePortion a rdfs:Class, building:ClassOfStuffPortion ;
     rdfs:label "Concrete Portion" ;
     rdfs:comment "An `ies:Entity` that is a portion of `building:concrete`." ;
-    rdfs:subClassOf building:StuffPortion, building:BuildingMaterial .
+    rdfs:subClassOf building:StuffPortion       , building:BuildingMaterial .  ##  what doea this mean
 
 ### Stone
 building:stone a ies:Stuff ;
