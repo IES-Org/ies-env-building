@@ -152,7 +152,60 @@ RDF serialisation based on the sanitised JSON data from [TrustMark-Retrofit-Inte
 
 Each field in the JSON data is part of the assessment, e.g. `address`, `propertyInformation`, `tenure`, etc.
 
-The sample data comprises two dwellings identified with the IRIs `ex:PROTO_f48d60dd` and `ex:PROTO_931507ab`, located within the same postcode but having different UPRN numbers and constructed in age bands B and D, respectively. For the first dwelling, two TrustMark assessments are recorded, with two different handover dates. For dwelling 2, only one assessment is recorded with a handover date older than the most recent handover date of dwelling 1, but newer that its oldest one. This sample allows to compare assessment dates and identify the most recent assessed properties, or which dwelling is in need of new retrofit works because it has the oldest assessment entry. One of the TrustMark assessments of dwelling 1 is linked to two `building:StructureUnitState`s, one at the beginning of the assessment, and one after retrofit works. The two states are linked to different EPC ratings, and are ordered using a `ies:after` relation, allowing to querying for the current EPC rating, or for which structure unit did not have any retrofit work done --thus potentially flagging it as eligible for e.g. ECO4 scheme.
+The sample data comprises two dwellings identified with the IRIs `ex:PROTO_f48d60dd` and `ex:PROTO_931507ab`, located within the same postcode but having different UPRN numbers and constructed in age bands B and D, respectively. For the first dwelling, two TrustMark assessments are recorded, with two different handover dates. For dwelling 2, only one assessment is recorded. 
+
+This sample allows to compare assessment dates and identify the most recent assessed properties, or which dwelling is in need of new retrofit works because it has the oldest assessment entry. 
+
+One of the TrustMark assessments of dwelling 1 is linked to two `building:StructureUnitState`s, one at the beginning of the assessment, and one after retrofit works. The two states are linked to different EPC ratings, and are ordered using a `ies:after` relation, allowing to querying for the current EPC rating, or for which structure unit did not have any retrofit work done --thus potentially flagging it as eligible for e.g. ECO4 scheme.
+
+We proceed to recognize this data as follow:
+
+1.  Create the two dwellings:
+
+- Dwelling 1: `ex:PROTO_f48d60dd`
+- Dwelling 2: `ex:PROTO_931507ab`
+
+2.  Recognize the three states:
+
+- Dwelling 1: before `ex:PROTO_ST_965f2752a`, after `ex:PROTO_ST_162ade61`.
+- Dwelling 2: `ex:PROTO_ST_184ba9fc`
+
+3.  Create the assessment (event)
+
+- Dwelling 1: before `ex:AS_1160b7cb`, after `ex:AS_60cf6061`
+- Dwelling 2: `ex:AS_1265cd4e`
+
+4.  What is being assessed?
+
+While the range of `ies:assessed` is `ies:Resource` (anything) we need to assert that we are assessing the states of the dwellings at a certain time.  Hence:
+
+- Dwelling 1: `ex:AS_1160b7cb` is linked to `ex:PROTO_ST_965f2752a` only, while `ex:AS_60cf6061` is linked to both the before and after states `ex:PROTO_ST_965f2752a`, and `ex:PROTO_ST_162ade61`.
+
+- Dwelling 2: `ex:AS_1265cd4e` is linked to `ex:PROTO_ST_184ba9fc`
+
+5. Create the Project.
+
+`ex:Project1 a building:ReplaceBoiler .`
+
+6. Identify the participating target of the project.
+
+`ex:MSR_10dff924 a building:RenovationProjectTarget ;`
+
+7. Identify who did the work.
+
+We have established the certified TMLicensee (`ies:OrganisationState`).  So we simply have to have the as an `building:TMInstaller` as an `ies:participantIn ex:AS_1160b7cb, ex:Project1 ;` asserting that they both worked on the project **and** the assessment.
+
+7. Create the various EPC certificates.
+
+Three EPC certificates are needed two for dwelling 1 and one for dwelling 2.
+
+EPC_12f3e150 (grade E), EPC_38c9b3ef (grade C), and EPC_b45248ba (grade D)
+
+8. Issue them as part of the assessment
+
+In the snippet below notice how for the old EPC D, we have the created event participant which is associated with the certificate, but not the assessment; it was presumably created through some earlier process.  Whereas, the new one has it's created event participant associate with the assessment which must have followed the project owrk.
+
+
 
 ## 13. Competency Questions
 ### CQ14

@@ -1994,6 +1994,11 @@ building:OtherTenure a building:Tenure ;
     rdfs:comment "A `building:Tenure` that does not fit into the other categories, such as temporary accommodation or shared ownership." ;
     rdfs:subClassOf building:StructureUnitState .
 
+building:TMLicensee a rdfs:Class ;
+    rdfs:label "Trust Mark Licensee" ;
+    rdf:comment "An `ies:OrganisationState` that asserts that the organisation has been certified under the Trustmark Quanlity Scheme" ;
+    rdfs:subClassOf ies:OrganisationState .
+
 building:Installer a rdfs:Class ;
     rdfs:label "Installer"@en-gb ;
     rdfs:comment "An `ies:EventParticipant` where a `ies:ResponsibleActor` has a role in a `building:ConstructionProject`." ;
@@ -2021,7 +2026,7 @@ building:TMIdentifier a rdfs:Class ;
 
 building:hasTMLicence a owl:ObjectProperty ;
     rdfs:label "has TrustMark Licence"@en-gb ;
-    rdfs:domain building:TMInstaller ;
+    rdfs:domain building:TMLicensee ;
     rdfs:range building:TMLicence ; 
     rdfs:comment "A relation between a `building:TMInstaller` and an asset (TrustMark licence) in their possession." ;
     rdfs:subPropertyOf ies:inPossessionOf .
@@ -4074,13 +4079,13 @@ building:FloatingStructure a rdfs:Class ;
 building:LocationAsBuildingLine a rdfs:Class ;
     rdfs:label "Location As Building line" ;
     rdfs:comment "An `ies:ClassOfLocation`" ;
-    rdfs:subClass ies:ClassOfLocationState .
+    rdfs:subClass ies:ClassOfLocationState .  # class of state
 
 
 ### Building Internal Division
 building:BuildingInternalDivision
   a rdfs:Class, building:LocationAsBuildingLine ;
-  rdfs:subClassOf ies:Location ;
+  rdfs:subClassOf ies:Location ; # State ;
   rdfs:label "Building Internal Division"@en ;
   rdfs:comment "An ies:Location that denotes the alignment of a division internal to a building complex—either between two buildings with the same occupier, between individual garages within a block, or between buildings that have an overhanging outline or a shared occupation."@en ;
   dct:source <https://docs.os.uk/osngd/code-lists/code-lists-overview/buildinglinedescriptionvalue> .

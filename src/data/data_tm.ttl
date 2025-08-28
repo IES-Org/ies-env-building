@@ -5,6 +5,7 @@
 @prefix ies: <http://informationexchangestandard.org/ont/ies#> .
 @prefix iso8601: <http://iso.org/iso8601#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <> dcterms:conformsTo <http://informationexchangestandard.org/ont/ies-building/1.0.0-rc1> .
@@ -15,7 +16,7 @@ ex:AS_1160b7cb a building:TrustMarkAssessment;
         a building:TMIdentifier ;
         ies:representationValue "api-e5b3e97b-b95e-467f-b082-60fcab47ec6d"^^xsd:string
     ] ;
-    ies:assessed ex:PROTO_f48d60dd .
+    ies:assessed ex:PROTO_ST_965f2752a .  # range is Resource but should be the corresponding state in this example
 
 
 ex:AS_60cf6061 a building:TrustMarkAssessment;
@@ -24,7 +25,7 @@ ex:AS_60cf6061 a building:TrustMarkAssessment;
         a building:TMIdentifier ;
         ies:representationValue "api-b6292331-94af-4f00-976b-ea55960c2f1c"^^xsd:string
     ] ;
-    ies:assessed ex:PROTO_f48d60dd .
+    ies:assessed ex:PROTO_ST_965f2752a, ex:PROTO_ST_162ade61 . # range is Resource but should be the corresponding state in this example
 
 ex:TIME_24a07755 a ies:ArbitraryPeriod ;
     rdfs:label "The handover date." ;
@@ -40,15 +41,26 @@ ex:AS_1265cd4e a building:TrustMarkAssessment;
         a building:TMIdentifier ;
         ies:representationValue "api-6b78c119-f86c-4b5e-ba6c-b42d25a64122"^^xsd:string
     ]  ;
-    ies:assessed ex:PROTO_931507ab .
+    ies:assessed ex:PROTO_ST_184ba9fc . # range is Resource but should be the corresponding state in this example
 
-ex:TRDPRSN_fce5b608 a building:TMInstaller ;
+ex:RetrofitAgency a ies:CommercialOrganisation ;
+    rdfs:label "My Retrofit Services Ltd" .
+
+ex:RetrofitAgency_As_TMInstaller a building:TMLicensee ;
+    rdfs:label "My Retrofit Services Ltd carries a license from TM Installer " ;
+    ies:isStateOf ex:RetrofitAgency ;
    building:hasTMLicence [
         a building:TMLicence ;
-        ies:representationValue "1234567"^^xsd:integer
-    ] ;
-    ies:isParticipationOf ex:AS_1265cd4e, ex:AS_1160b7cb, ex:AS_60cf6061 ;
-    rdfs:label "My Retrofit Services Ltd" .
+        ies:isRepresentedAs [
+            a building:TMLicenceNumber ;
+            ies:representationValue "1234567"^^xsd:integer
+        ]
+    ] .
+    
+ex:TRDPRSN_fce5b608 a building:TMInstaller ;
+    ies:isParticipationOf ex:RetrofitAgency ;
+    ies:isParticipantIn ex:AS_1160b7cb, ex:Project1 .
+    # ies:isParticipationOf ex:AS_1265cd4e, ex:AS_1160b7cb, ex:AS_60cf6061 ;
 
 ex:PROTO_f48d60dd a building:StructureUnit ;
     rdfs:label "Dwelling 1." ;
@@ -147,15 +159,31 @@ ex:EV_b9c023d7 a building:AllBedroomsInAStructureUnit ;
     ies:finiteMembershipCount 2 .
 
 ex:EPC_b45248ba a building:UK_DOM_EPC_D ;
-    rdfs:label "A specific UK domestic EPC certificate rating before retrofit works." ;
-    ies:isPartOf ex:PROTO_ST_965f2752a, ex:AS_1160b7cb .
+    rdfs:label "A specific UK domestic EPC certificate rating before retrofit works." .
+    # ies:isPartOf ex:PROTO_ST_965f2752a, ex:AS_1160b7cb .
+
+ex:EPC_b45248ba_Created a ies:Created ;
+    ies:isParticipationOf ex:EPC_b45248ba .
+
+ex:EPC_b45248ba_Reference a ies:EventParticipant ;
+    skos:note "The before reference (D) for the new EPC (C)" ;
+    ies:isParticipationOf ex:EPC_b45248ba ;
+    ies:isParticipantIn ex:AS_1160b7cb .
 
 ex:EPC_38c9b3ef a building:UK_DOM_EPC_C ;
-    rdfs:label "A specific UK domestic EPC certificate rating after retrofit works." ;
-    ies:isPartOf ex:PROTO_ST_162ade61, ex:AS_1160b7cb .
+    rdfs:label "A specific UK domestic EPC certificate rating after retrofit works." .
+    # ies:isPartOf ex:PROTO_ST_162ade61, ex:AS_1160b7cb .
+
+ex:EPC_38c9b3ef_Created a ies:Created ;
+    ies:isParticipationOf ex:EPC_38c9b3ef ;
+    ies:isParticipantIn ex:AS_1160b7cb .
+
+ex:Project1 a building:ReplaceBoiler .
 
 ex:MSR_10dff924 a building:RenovationProjectTarget ;
-    ies:isParticipantIn building:RepairMaintenanceImprovement, ex:AS_1160b7cb .
+    rdfs:label "The target's participation in the project1" ;
+    ies:isParticipantIn ex:Project1 ; # ex:AS_1160b7cb .  # and the project1
+    ies:isParticipationOf ex:PROTO_f48d60dd .
 
 # dwelling 2
 ex:PROTO_931507ab a building:StructureUnit ;
@@ -194,5 +222,5 @@ iso8601:2024-12-03 a ies:ParticularPeriod ;
     ies:iso8601PeriodRepresentation "2024-12-03"^^xsd:date .
 
 ex:EPC_12f3e150 a building:UK_DOM_EPC_E ;
-    rdfs:label "A specific UK domestic EPC certificate." ;
-    ies:isPartOf ex:PROTO_ST_184ba9fc, ex:AS_1265cd4e .
+    rdfs:label "A specific UK domestic EPC certificate." .
+    # ies:isPartOf ex:PROTO_ST_184ba9fc, ex:AS_1265cd4e .
