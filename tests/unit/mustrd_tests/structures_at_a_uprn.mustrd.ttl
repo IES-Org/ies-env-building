@@ -1,6 +1,6 @@
 
 @prefix must: <https://mustrd.com/model/> . 
-@prefix test-data: <https://ttp://ies.data.gov.uk/ontology/test/> . 
+@prefix test-data: <http://informationexchangestandard.org/ont/test/> . 
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> . 
 @prefix ies: <http://informationexchangestandard.org/ont/ies#> . 
 @prefix ex: <http://example.com> . 
@@ -21,25 +21,9 @@ test-data:structures_at_a_uprn
                     must:fileurl <file://./../../../src/ontology/ies-building1.ttl> ;
                 ]  ; 
     
-    must:when  [ a must:TextSparqlSource ;
-                    must:queryText """
-
-prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
-prefix ies: <http://informationexchangestandard.org/ont/ies#>
-prefix ex: <http://example.com>
-select ?s ?o {
-    ?uprn a building:UPRN .
-    ?uprn ies:representationValue "10023713141" .
-    ?location ies:isIdentifiedBy ?uprn .
-    ?location a ?loc_type .
-    ?loc_type rdfs:subClassOf* ies:Location .
-    ?s ies:inLocation ?location .
-    ?s a ?o .
-    ?o rdfs:subClassOf* building:StructureUnit .
-    }
-
-                    """ ;
-                    must:queryType must:SelectSparql ;
+    must:when  [ a must:FileSparqlSource  ;
+                 must:file "sparql/structures_at_a_uprn.sparql" ;
+                 must:queryType must:SelectSparql ;
                 ];
     must:then [
         a must:TableDataset ;

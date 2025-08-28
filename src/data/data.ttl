@@ -14,12 +14,12 @@
 
 ex:BST_194635b2 a building:EPCValidity ;
     rdfs:label "The bounding state of the EPC certificate's assertions." ;
-    building:isValidPeriodOf ex:EPC_6dcca6c8 ;
+    building:isValidityPeriodOf ex:EPC_6dcca6c8 ;
     ies:isEndOf iso8601:2025-02-02 ;
     ies:isStartOf iso8601:2015-02-03 .
 
 ex:B_002 a building:BoilerHeatProductionSystem ;
-    building:isOperableWithFuel building:FuelGas ;
+    building:isOperableWithFuel building:MainsGasPortion ;
     ies:isPartOf ex:HS_3156 .
 
 ex:CTL_40d a building:UKCtrl_2106 ;
@@ -250,7 +250,7 @@ ex:WaterHeatingCost_fd9 a building:DomesticWaterHeatingCostEstimate ;
 
 ex:_636 a building:StructureUnit ;
     rdfs:label "49 Napoleons Landing" ;
-    ies:inLocation ex:LOC_7d44 ;
+    ies:inLocation ex:LOC_7d44, ex:Loc_566a9b9c ;
     ies:isPartOf ex:NL3_d59 .
 
 ex:8179 a building:LevelInStructure ;
@@ -439,3 +439,247 @@ ex:EV_4d3a20ce a building:EPCAssessment ;
     # building:assessedStateForEnergyPerformance ex:PROTO_ST_5a5 .
     ies:assessed ex:PROTO_da6be1e8 .
 
+#  add in an assessment for Napoleon Landing
+
+ex:Ass_NP a building:EPCAssessment ;
+    rdfs:label "The engery perfomance assessment at Napoleon's Landing" ;
+    ies:assessed ex:_636 .
+
+######  integrate scottish 42 Alltan Place data ######################
+
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies#> .
+@prefix iso8601: <http://iso8601.iso.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<> dcterms:conformsTo <http://informationexchangestandard.org/ont/ies-building/1.0.0-rc1> .
+
+ex:Scotland a ies:Country ;
+    rdfs:label "Scotland" .
+
+ex:IV27TB a ies:PostalCode ;
+    rdfs:label "IV2 7TB" ;
+    ies:representationValue "IV2 7TB" .
+
+ex:Loc_IV27TB a building:AddressableLocation ;  
+    ies:isIdentifiedBy ex:IV27TB .
+
+ex:InvAP42 a ies:FirstLineOfAddress ;
+    rdfs:label "42 Alltan Place, Inverness" ;
+    ies:representationValue "42 Alltan Place, Inverness" .
+
+ex:FortyTwoAlltanPlace a building:Building ;
+    rdfs:label "The structure known as 42 Alltan Place, Inverness" ;
+    ies:inLocation ex:Loc_IV27TB ;
+    ies:isIdentifiedBy ex:InvAP42, ex:IV27TB .
+
+ex:UPRN_130079282 a building:UPRN ;
+    rdfs:label "UPRN 130079282" ;
+    ies:representationValue "130079282" .
+
+ex:42AlltanPlace a building:StructureUnit ;
+    rdfs:label "The bungalow at 42 Alltan Place, Inverness" ;
+    ies:inLocation ex:Loc_IV27TB ;
+    ies:isIdentifiedBy ex:UPRN_130079282, ex:InvAP42, ex:IV27TB ;
+    ies:isPartOf ex:FortyTwoAlltanPlace .
+
+ex:Assessment_0382-1000 a building:EPCAssessment ;
+    rdfs:label "EPC assessment for 42 Alltan Place, Inverness" ;
+    ies:assessed ex:42AlltanPlace .
+
+ex:RES_EPC_0382-1000 a building:EnergyPerformanceAssessmentResult ;
+    rdfs:label "Energy performance assessment result for 42 Alltan Place, Inverness" ;
+    ies:isParticipantIn ex:Assessment_0382-1000 ;
+    building:lodgementDate iso8601:2025-02-16 .
+
+ex:EPC_0382-1000 a building:UK_DOM_EPC_A ;
+    rdfs:label "Energy Performance Certificate for 42 Alltan Place, Inverness" ;
+    ies:inLocation ex:Scotland ;
+    ies:isIdentifiedBy [
+        a building:UK_EPC_Identifier ;
+        rdfs:label "Scot EPC 0382-1000-9201-5364-0204" ;
+        ies:representationValue "0382-1000-9201-5364-0204"
+    ] .
+
+ex:Create_Assessment_0382-1000 a ies:Created ;
+    rdfs:label "Creation of the EPC certificate for 42 Alltan Place, Inverness" ;
+    ies:inPeriod iso8601:2025-02-16-09-49 ;
+    ies:isStateOf ex:EPC_0382-1000 ;
+    ies:isPartOf ex:RES_EPC_0382-1000 ;
+    ies:isParticipantIn ex:Assessment_0382-1000 .
+
+ex:10_YrPeriod_2025-02-16 a building:EPCValidity ;
+    rdfs:label "10 year period from 2025-02-16" ;
+    ies:isStartOf iso8601:2025-02-16 ;
+    ies:isEndOf iso8601:2035-02-15 ;
+    building:isValidityPeriodOf ex:EPC_0382-1000 .
+
+iso8601:2025-02-16 a ies:ParticularPeriod .
+
+iso8601:2025-02-16-09-49 a ies:ParticularPeriod .
+
+ex:HS_42AP a building:CentralHeatingSystem ;
+    building:isEquipmentOfStructureUnitOrSpace [
+        a building:StructureUnitState ;
+        ies:isStateOf ex:42AlltanPlace
+    ] .
+
+ex:HP_42AP_Production a building:AirSourceHeatPump ;
+    building:isOperableWithEnergySource building:ElectricityPortion ;
+    ies:isPartOf ex:HS_42AP .
+
+ex:RH_42AP_Distribution a building:RadiatorHydronicHeatDistributionSystem ;
+    ies:isPartOf ex:HS_42AP .
+
+ex:CTL_42AP_Control a building:UKCtrl_2204 ;
+    ies:isPartOf ex:HS_42AP .
+
+ex:SH_42AP_Secondary a building:PortableHeater ;
+    building:isEquipmentOfStructureUnitOrSpace [
+        a building:StructureUnitState ;
+        ies:isStateOf ex:42AlltanPlace
+    ] ;
+    building:isOperableWithEnergySource building:ElectricityPortion .
+
+ex:PV_42AP a building:SolarPhotovoltaicSystem ;
+    building:isEquipmentOfStructureUnitOrSpace [
+        a building:StructureUnitState ;
+        ies:isStateOf ex:42AlltanPlace
+    ] ;
+    building:isOperableWithEnergySource building:SolarEnergyPortion .
+
+ex:FC_42AP a building:AssessFloorConstruction ;
+    building:assessedEachMemberOf [
+        a building:AllFloorsOfAStructureUnit ;
+        ies:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
+        rdfs:subClassOf building:Suspended, building:AsBuilt
+    ] ;
+    ies:isPartOf ex:Assessment_0382-1000 .
+
+################  Scottish data for 6 Rosemount ################
+
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies#> .
+@prefix iso8601: <http://iso8601.iso.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<> dcterms:conformsTo <http://informationexchangestandard.org/ont/ies-building/1.0.0-rc1> .
+
+ex:Scotland a ies:Country ;
+    rdfs:label "Scotland" .
+
+ex:AB252TG a ies:PostalCode ;  # ies:Identifier
+    rdfs:label "AB25 2TG" ;
+    ies:representationValue "AB25 2TG" .
+
+ex:Loc_AB252TG a building:AddressableLocation ;
+    rdfs:label "The location corresponding to a postal code of AB252TG" ;
+    ies:isIdentifiedBy ex:AB252TG .
+
+ex:AbRosT6 a ies:FirstLineOfAddress  ; # ies:Identifier
+    rdfs:label "6 Rosemount Terrace, Aberdeen" ;
+    ies:representationValue "6 Rosemount Terrace, Aberdeen" .
+
+ex:SixRosemount a building:Building ; 
+    rdfs:label "The structure known as 6 Rosemount Terrace, Aberdeen" ;
+    ies:isIdentifiedBy ex:AbRosT6, ex:AB252TG .
+
+ex:UPRN_9051068082 a building:UPRN ;  # ies:Identifier
+    rdfs:label "UPRN 9051068082" ;
+    ies:representationValue "9051068082" .
+
+ex:6Rosemount a building:StructureUnit ;
+    rdfs:label "The ground floor flat at 6 Rosemount Terrace, Aberdeen" ;
+    ies:inLocation ex:Loc_AB252TG ;
+    ies:isIdentifiedBy ex:UPRN_9051068082, ex:AbRosT6, ex:AB252TG ;
+    ies:isPartOf ex:SixRosemount .
+
+ex:Assessment_0180-2332 a building:EPCAssessment ;  # ies:Event
+    rdfs:label "EPC assessment for 6 Rosemount Terrace, Aberdeen" ;
+    ies:assessed ex:6Rosemount .
+
+ex:RES_EPC_0180-2332 a building:EnergyPerformanceAssessmentResult ;  # ies:EventParticipant
+    rdfs:label "Energy performance assessment result for 6 Rosemount Terrace, Aberdeen" ;
+    ies:isParticipantIn ex:Assessment_0180-2332 ;
+    building:lodgementDate iso8601:2025-02-13 .
+
+ex:EPC_0180-2332 a building:UK_DOM_EPC_D ;
+    rdfs:label "Energy Performance Certificate for 6 Rosemount Terrace, Aberdeen" ;
+    ies:inLocation ex:Scotland ;
+    ies:isIdentifiedBy [
+        a building:UK_EPC_Identifier ;
+        rdfs:label "Scot EPC 0180-2332-4020-2095-1011" ;
+        ies:representationValue "0180-2332-4020-2095-1011"
+    ] .
+
+ex:Create_Assessment_0180-2332 a ies:Created ;
+    rdfs:label "Creation of the EPC certificate for 6 Rosemount Terrace, Aberdeen" ;
+    ies:inPeriod iso8601:2025-02-13-16-44 ;
+    ies:isStateOf ex:EPC_0180-2332 ;
+    ies:isPartOf ex:RES_EPC_0180-2332 ;
+    ies:isParticipantIn ex:Assessment_0180-2332 .    
+
+ex:10_YrPeriod_2025-02-13 a building:EPCValidity ;
+    rdfs:label "10 year period from 2025-02-13" ;
+    ies:isStartOf iso8601:2025-02-13 ;
+    ies:isEndOf iso8601:2035-02-12 ;
+    building:isValidityPeriodOf ex:EPC_0180-2332 .
+
+iso8601:2025-02-13 a ies:ParticularPeriod .
+
+iso8601:2025-02-13-16-44 a ies:ParticularPeriod .
+
+# An experiment with sets of walls of differing characteristics
+
+ex:GraniteWallsAt6Rosemount a ies:FiniteClassOfElement, building:ClassOfWall ;
+    rdfs:label "Granite walls at 6 Rosemount Terrace, Aberdeen" ;
+    ies:eachMemberIsPartOf ex:6Rosemount ;
+    rdfs:subClassOf building:GraniteOrWhinstone, ex:SolidWallsOrGraniteWallsAt6Rosemount .
+    
+ex:SolidWallsAt6Rosemount a ies:FiniteClassOfElement, building:ClassOfWall ;
+    rdfs:label "Solid walls at 6 Rosemount Terrace, Aberdeen" ;
+    ies:eachMemberIsPartOf ex:6Rosemount ;
+    rdfs:subClassOf building:SolidBrick, ex:SolidWallsOrGraniteWallsAt6Rosemount .
+
+ex:SolidWallsOrGraniteWallsAt6Rosemount a ies:FiniteClassOfElement, building:ClassOfWall ;
+    rdfs:label "Solid or granite walls at 6 Rosemount Terrace, Aberdeen" ;
+    skos:note "In the absence of `owl:unionOf`, this is the union of solid walls and granite walls" ;
+    owl:unionOf (ex:GraniteWallsAt6Rosemount ex:SolidWallsAt6Rosemount) ;
+    ies:eachMemberIsPartOf ex:6Rosemount .
+
+ex:UninsulatedWallsAt6Rosemount a ies:FiniteClassOfElement, building:ClassOfWall ;
+    rdfs:label "Uninsulated walls at 6 Rosemount Terrace, Aberdeen" ;
+    ies:eachMemberIsPartOf ex:6Rosemount ;
+    rdfs:subClassOf building:NoInsulationInWall .
+
+ex:EV_WallInsulationAt6Rosemount_At_Assessment_0180-2332 a building:AssessWallInsulation ;
+    rdfs:label "Assessment of wall insulation at 6 Rosemount Terrace, Aberdeen as assumed uninsulated" ;
+    ies:isPartOf ex:Assessment_0180-2332 ;
+    building:assumedEachMemberOf ex:UninsulatedWallsAt6Rosemount .
+
+ex:EV_WallConstructionAt6Rosemount_At_Assessment_0180-2332 a building:AssessWallConstruction ;
+    rdfs:label "Assessment of wall construction at 6 Rosemount Terrace, Aberdeen as assumed solid or granite" ;
+    ies:isPartOf ex:Assessment_0180-2332 ;
+    building:assumedEachMemberOf ex:SolidWallsOrGraniteWallsAt6Rosemount .
+
+ex:GL_6Rose a building:AssessWindowInsulation ;
+    building:assessedEachMemberOf [ a building:AllWindowsOfAStructureUnit ;
+            ies:eachMemberIsPartOf ex:6Rosemount ;
+            rdfs:subClassOf building:SingleGlazing ] ;
+    ies:isPartOf ex:Assessment_0180-2332 .

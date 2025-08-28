@@ -29,7 +29,7 @@ building:hasQuantity a owl:ObjectProperty ;
 
 building:AccreditedEnergyAssessor a rdfs:Class ;
     rdfs:label "Accredited Energy Assessor" ;
-    rdfs:comment "An `ies:ResponsibleActorState` of a professional who has been trained and certified to evaluate the energy performance of  buildings and to produce an authorised result setting out the findings. In the UK, they must be a member of a government-approved accreditation scheme, which ensures that they meet specific competency standards and adhere to a code of conduct. Accreditation schemes also provide quality assurance for the work undertaken by their members, and they ensure that energy assessors maintain their skills and knowledge up to date through continuing professional development." ;
+    rdfs:comment "An `ies:ResponsibleActorState` of a professional who has been trained and certified to evaluate the energy performance of  buildings and to produce an authorised result setting out the findings. In the UK, they must be a member of a government-approved accreditation scheme, which ensures that they meet competency standards and adhere to a code of conduct. Accreditation schemes also provide quality assurance for the work undertaken by their members, and they ensure that energy assessors maintain their skills and knowledge up to date through continuing professional development." ;
     rdfs:subClassOf ies:PersonState .
 
 building:AddressableLocation a rdfs:Class ;
@@ -92,9 +92,14 @@ building:BuiltEntityState a rdfs:Class ;
     rdfs:comment "An`ies:State` that is the temporal state of a `building:BuiltEntity`" ;
     rdfs:subClassOf ies:State .
 
+building:AsBuilt a rdfs:Class ;
+    rdfs:label "As Built" ;
+    rdfs:comment "A `building:BuiltEntityState` that matches the actual condition of the `building:BuiltEntity` at the time it was completed." ;
+    rdfs:subClassOf building:BuiltEntityState .
+
 building:BuiltForm a rdfs:Class ;
     rdfs:label "Built Form" ;
-    rdfs:comment "A `building:ClassOfStructureUnit` that is a classifier of `building:StructureUnit` that defines the built form of a Structure.  Instances of this class are `rdfs:subClass(es)Of` `building:StructureUnit`." ;
+    rdfs:comment "A `building:ClassOfStructureUnit` that is a classifier of `building:StructureUnit` that defines the built form of a Structure.  Instances of this class are `rdfs:subClass(es)Of` `building:StructureUnitState`." ;
     skos:example "Detached", "Semi-Detached", "End of Terrace" ;
     rdfs:subClassOf building:ClassOfStructureUnitState .
 
@@ -116,7 +121,7 @@ building:CO2Released a rdfs:Class ;
 building:StuffPortion a rdfs:Class ;
     rdfs:label "A Portion Of Stuff" ;
     rdfs:comment "An `ies:Element` that is part of some stuff (`ies:Stuff`) and has the composition or origin that is characteristic of that stuff" ;
-    ies:eachMemberIsPartOf building:Stuff;
+    ies:eachMemberIsPartOfSomeMemberOf building:Stuff;
     rdfs:subClassOf ies:Element .
 
 building:ChemicalCompound a rdfs:Class ;
@@ -280,7 +285,7 @@ building:ClassOfSpaceState a rdfs:Class ;
 
 building:ClassOfStorey a rdfs:Class ;
     rdfs:label "Class Of Storey"@en ;
-    rdfs:comment """ A `ies:ClassOfEntity` that is a classifier of `Building:Storey`.  Instances of this class are `rdfs:subClass(es)Of` `building:Storey`.
+    rdfs:comment """ A `ies:ClassOfEntity` that is a classifier of `Building:Storey`.  Instances of this class are `rdfs:subClass(es)Of` `building:Storey`. 
       """ ;
     rdfs:subClassOf ies:ClassOfEntity .
 
@@ -481,7 +486,14 @@ building:assessedStateForEnergyPerformance a owl:ObjectProperty ;
     rdfs:label "assessed state for EPC" ;
     rdfs:domain building:EnergyPerformanceAssessment ;
     rdfs:range ies:State ;
-    rdfs:comment "A relation that holds between a `building:EnergyPerformanceAssessment` and a `building:StructureUnitState` that is the target of the assessment." ;
+    rdfs:comment "A relation that holds between a `building:EnergyPerformanceAssessment` and a `ies:State` that is the target of the assessment." ;
+    rdfs:subPropertyOf ies:assessed .
+
+building:assumedStateForEnergyPerformance a owl:ObjectProperty ;
+    rdfs:label "assumed state for EPC" ;
+    rdfs:domain building:EnergyPerformanceAssessment ;
+    rdfs:range ies:State ;
+    rdfs:comment "A relation that holds between a `building:EnergyPerformanceAssessment` and a `ies:State` that is the target of the assessment where the assessor has made a claim without any particular evidence." ;
     rdfs:subPropertyOf ies:assessed .
 
 building:EnergyPerformanceAssessmentResult a rdfs:Class ;
@@ -498,14 +510,14 @@ building:EnergyPerformanceAssessmentResult a rdfs:Class ;
 building:EnergyPerformanceCertificate a rdfs:Class ;
     rdfs:label "Energy Performance Certificate" ;
     rdfs:comment "A `ies:IndividualDocument` that is a certificate issued in the UK to provide evidence of a `building:EPCAssessment`." ;
-    rdfs:subClassOf ies:IndividualDocument .
+    rdfs:subClassOf ies:ClassOfIndividualDocument .
 
-building:isValidPeriodOf a owl:ObjectProperty ;
+building:isValidityPeriodOf a owl:ObjectProperty ;
     rdfs:label "is the valid period of (EPC)" ;
     rdfs:subPropertyOf ies:isStateOf ;
     rdfs:domain ies:BoundingState ;
-    rdfs:range building:EnergyPerformanceCertificate ;
-    rdfs:comment "An `ies:isStateOf` relationship that asserts the start and end `ies:ParticularPeriod`s during which the certificate can be considered to be valid." ;
+    rdfs:range ies:IndividualDocument ;
+    rdfs:comment "An `ies:isStateOf` relationship that asserts the start and end `ies:ParticularPeriod`s during which the document can be considered to be valid." ;
     skos:note "This differs from the treatment in IES 4.3 RC in that it establishes a `ies:State` for the `EPCAssessment`." . 
 
 building:EPCValidity a rdfs:Class ;
@@ -525,7 +537,7 @@ building:EnvironmentalImpactRatingCalculation a rdfs:Class ;
 
 building:Fireplace a rdfs:Class ;
     rdfs:label "Fireplace"@en ;
-    rdfs:comment """A type of `building:HeatProductionSystem` designed to contain a fire for heating, ambiance, or cooking. Can be either open or enclosed in design.""" ;
+    rdfs:comment """A `building:HeatProductionSystem` designed to contain a fire for heating, ambiance, or cooking. Can be either open or enclosed in design.""" ;
     rdfs:subClassOf building:HeatProductionSystem ;
     ies:powertype building:ClassOfFireplace.
 
@@ -651,7 +663,7 @@ building:InteriorOfAStructureUnit a rdfs:Class ;
 building:Roof a rdfs:Class ;
     rdfs:label "Roof"@en ;
     ies:powertype building:ClassOfRoof ;
-    rdfs:comment "A `building:BuiltEntity` that is the uppermost part of a `building:StructureOrStructureUnit` that provides protection against weather elements such as rain, snow, sunlight, and wind. It serves as a barrier between the interior of the `building:Structure` and the external environment, contributing to the structural integrity, thermal insulation, and aesthetic appearance.  In the case of a `building:StructureUnit`, it may only separate from the `building:StructureUnit` above." ;
+    rdfs:comment """A `building:BuiltEntity` that is the uppermost part of a `building:StructureOrStructureUnit` that provides protection against weather elements such as rain, snow, sunlight, and wind. It serves as a barrier between the interior of the `building:Structure` and the external environment, contributing to the structural integrity, thermal insulation, and aesthetic appearance.  In the case of a `building:StructureUnit`, it may only separate from the `building:StructureUnit` above.""" ;
     rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringROOFING>,
         <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSlabROOF> ;
     rdfs:subClassOf building:BuiltEntity,
@@ -712,7 +724,15 @@ building:Space a rdfs:Class ;
     rdfs:subClassOf building:SpaceState, 
         ies:Entity ,
         building:StructureUnitOrSpace .
+        building:Room a rdfs:Class ;
+            rdfs:label "Room" ;
+            rdfs:comment "A `building:Space` that is an enclosed area within a building, typically bounded by walls, floor, and ceiling, and designated for a specific function such as sleeping, cooking, or working." ;
+            rdfs:subClassOf building:Space .
 
+        building:RoomState a rdfs:Class ;
+            rdfs:label "Room State" ;
+            rdfs:comment "An `building:SpaceState` that is the temporal state of a building:Room." ;
+            rdfs:subClassOf building:SpaceState .
 building:SpaceState a rdfs:Class ;
     rdfs:label "Space State" ;
     ies:powertype building:ClassOfSpaceState ;
@@ -736,7 +756,7 @@ building:StructureUnitOrSpaceState a rdfs:Class ;
 building:Storey a rdfs:Class ;
     rdfs:label "Storey"@en ;
     ies:eachMemberHasPartSomeMemberOf building:Space;
-    ies:eachMemberIsPartOf building:StructureState;
+    ies:eachMemberIsPartOfSomeMemberOf building:StructureState;
     ies:powertype building:ClassOfStorey ;
     rdfs:comment "An `ies:Entity` that is a (primarily) horizontal aggregation of `building:Space`s, vertically delimited by structural boundaries such as floors and ceilings."@en ;
     rdfs:seeAlso <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuildingStorey> ;
@@ -770,7 +790,7 @@ building:StructureUnitType a rdfs:Class ;
 building:StructureUnit a rdfs:Class ;
     rdfs:label "Structure Unit (Collection of building:Space)" ;
     ies:eachMemberHasPartSomeMemberOf building:Space;
-    ies:eachMemberIsPartOf building:StructureState;
+    ies:eachMemberIsPartOfSomeMemberOf building:StructureState;
     ies:powertype building:ClassOfStructureUnit ;
     rdfs:comment "An `ies:Asset` that is the mereological sum of `buildling:Space`(s) meaning, a `building:StructureUnit` consists of `building:Space`s and the parts of those `building:Spaces`.  A unit typically may have shared or auxiliary spaces that support the primary function of the unit." ;
     rdfs:subClassOf building:StructureUnitState,
@@ -797,47 +817,40 @@ building:UKNonDomesticEPC a rdfs:Class ;
     rdfs:comment "A `building:UK_EPC` that is for commercial properties, such as offices, shops, or industrial buildings. If a commercial property is being sold, rented, or built, a Non-Domestic EPC is usually required." ;
     rdfs:subClassOf building:UK_EPC .
 
-building:UK_DOM_EPC_G a rdfs:Class ;
+building:UK_DOM_EPC_G a building:UKDomesticEPC ;
     ies:representationValue "G" ;
     rdfs:label "UK Domestic EPC G" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade G, corresponding to a `building:SAPRating` of between 1 and 20.  " ;
-    rdfs:subClassOf  building:UKDomesticEPC .
+    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade G, corresponding to a `building:SAPRating` of between 1 and 20.  " .
 
-building:UK_DOM_EPC_F a rdfs:Class ;
+building:UK_DOM_EPC_F a building:UKDomesticEPC ;
     rdfs:label "UK Domestic EPC F" ;
     ies:representationValue "F" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade F, corresponding to a `building:SAPRating` of between 21 and 38.  " ;
-    rdfs:subClassOf  building:UKDomesticEPC .
+    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade F, corresponding to a `building:SAPRating` of between 21 and 38.  " .
 
-building:UK_DOM_EPC_E a rdfs:Class ;
+building:UK_DOM_EPC_E a building:UKDomesticEPC ;
     rdfs:label "UK Domestic EPC E" ;
     ies:representationValue "E" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade E, corresponding to a `building:SAPRating` of between 39 and 54." ;
-    rdfs:subClassOf  building:UKDomesticEPC .
+    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade E, corresponding to a `building:SAPRating` of between 39 and 54." .
 
-building:UK_DOM_EPC_A a rdfs:Class ;
+building:UK_DOM_EPC_A a building:UKDomesticEPC ; 
     rdfs:label "UK Domestic EPC A" ;
     ies:representationValue "A" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade A, corresponding to a `building:SAPRating` of between 92 and 100.  " ;
-    rdfs:subClassOf  building:UKDomesticEPC .
+    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade A, corresponding to a `building:SAPRating` of between 92 and 100.  " .
 
-building:UK_DOM_EPC_B a rdfs:Class ;
+building:UK_DOM_EPC_B a building:UKDomesticEPC ;
     rdfs:label "UK Domestic EPC B" ;
     ies:representationValue "B" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade B, corresponding to a `building:SAPRating` of between 81 and 91.  " ;
-    rdfs:subClassOf  building:UKDomesticEPC .
+    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade B, corresponding to a `building:SAPRating` of between 81 and 91.  " .
 
-building:UK_DOM_EPC_C a rdfs:Class ;
+building:UK_DOM_EPC_C a building:UKDomesticEPC ;
     rdfs:label "UK Domestic EPC C" ;
     ies:representationValue "C" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade C, corresponding to a `building:SAPRating` of between 69 and 80.  " ;
-    rdfs:subClassOf  building:UKDomesticEPC .
+    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade C, corresponding to a `building:SAPRating` of between 69 and 80.  " .
 
-building:UK_DOM_EPC_D a rdfs:Class ;
+building:UK_DOM_EPC_D a building:UKDomesticEPC ;
     rdfs:label "UK Domestic EPC D" ;
     ies:representationValue "D" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade D, corresponding to a `building:SAPRating` of between 55 and 68.  " ;
-    rdfs:subClassOf  building:UKDomesticEPC .
+    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade D, corresponding to a `building:SAPRating` of between 55 and 68.  " .
 
 building:UK_EPC a rdfs:Class ;
     rdfs:label "UK Energy Performance Certificate" ;
@@ -867,7 +880,7 @@ building:VentilationClass a rdfs:Class ;
 building:Wall a rdfs:Class ;
     rdfs:label "Wall"@en ;
     ies:powertype building:ClassOfWall ;
-    rdfs:comment "A `building:BuiltEntity` that is a vertical structure that defines and encloses spaces within a building, providing support, shelter, and separation. Walls can be load-bearing, contributing to the structural integrity of the building, or non-load-bearing, primarily serving to divide interior spaces.  While openings (e.g., doors, windows) modify the geometry of a wall, they do not inherently divide it into separate entities unless the sections on either side of the opening are structurally, functionally, or materially distinct." ;
+    rdfs:comment """A `building:BuiltEntity` that is a vertical structure that defines and encloses spaces within a building, providing support, shelter, and separation. Walls can be load-bearing, contributing to the structural integrity of the building, or non-load-bearing, primarily serving to divide interior spaces.  While openings (e.g., doors, windows) modify the geometry of a wall, they do not inherently divide it into separate entities unless the sections on either side of the opening are structurally, functionally, or materially distinct.""" ;
     skos:example """
     A Long Facade Wall With Windows:
 	
@@ -1044,6 +1057,14 @@ building:AnotherDwellingBelow a building:FloorConstruction ;
     rdfs:label "Another Dwelling Below" ;
     rdfs:comment "An instance of `building:FloorConstruction` indicating that the floor is in fact another dwelling on the level below." .
 
+building:ToExternalAir a building:FloorConstruction ;
+    rdfs:label "To External Air" ;
+    rdfs:comment "An instance of `building:FloorConstruction` where the floor is directly exposed to the external environment." .
+
+building:ToUnheatedSpace a building:FloorConstruction ;
+    rdfs:label "To Unheated Space" ;
+    rdfs:comment "An instance of `building:FloorConstruction` where the floor is above an unheated space, such as a garage or cellar." .
+
 building:Bungalow a building:StructureUnitType ;
     rdfs:label "Bungalow" ;
     rdfs:comment "An instance of `building:StructureUnitType` that is a type of low-rise residential building, typically consisting of a single story or a partial second story built into a sloped roof. Bungalows are characterised by their compact layout, often featuring a broad, covered porch, wide eaves, and a low-pitched roof." ;
@@ -1057,9 +1078,17 @@ building:CeilingInsulated a building:RoofInsulationLocation ;
     rdfs:label "Ceiling Insulated" ;
     rdfs:comment "An instance of `building:RoofInsulationLocation` where the `building:Roof` has insulation in the ceiling." .
 
+building:AdditionalRoofInsulation a building:RoofInsulation ;
+    rdfs:label "Additional Roof Insulation" ;
+    rdfs:comment "An instance of `building:RoofInsulation` representing additional insulation applied to the roof." .
+
 building:Cob a building:WallConstruction ;
     rdfs:label "Cob" ;
     rdfs:comment "An instance of `building:WallConstruction` that is a type of wall construction made from a natural building material composed of subsoil, water, fibrous organic material (typically straw), and sometimes lime. Cob is a traditional building method, particularly common in regions with suitable soil, and is known for its durability, thermal mass, and ability to regulate humidity." .
+
+building:StoneOrLimestone a building:WallConstruction ;
+    rdfs:label "Stone or Limestone" ;
+    rdfs:comment "An instance of `building:WallConstruction` that is a type of wall construction made from natural stone, such as limestone, arranged and bonded together with mortar or other binding materials. This method is valued for its durability, thermal mass, and aesthetic qualities, and is commonly found in traditional and historic buildings." .
 
 building:Commercial a building:FunctionalClassOfStructureUnitState ;
     rdfs:label "Commercial" ;
@@ -1088,15 +1117,22 @@ building:DomesticWaterHeatingCostEstimate a building:DomesticEnergyRelatedCosts 
 
 building:DoubleGlazing a building:GlazingType ;
     rdfs:label "Double Glazing" ;
-    rdfs:comment "An instance of `building:GlazingType` that uses two panes of glass separated by a gap, usually filled with air or inert gas, to improve thermal insulation, reduce noise, and enhance energy efficiency.  " .
+    rdfs:comment "An instance of `building:GlazingType` that uses two panes of glass separated by a gap, usually filled with air or inert gas, to improve thermal insulation, reduce noise, and enhance energy efficiency.  " ;
+    rdfs:subClassOf building:MultipleGlazing .
+
+building:MultipleGlazing a building:GlazingType ;
+    rdfs:label "Multiple Glazing";
+    rdfs:comment "An instance of `building:GlazingType` that that consists of more than one pane of glass, such as double or triple glazing, to improve thermal insulation." .
 
 building:DoubleGlazingAfter2002 a building:GlazingType ;
     rdfs:label "Double Glazing After2002" ;
-    rdfs:comment "An instance of `building:GlazingType` that was manufactured after 2002.  In 2002 the UK, the government introduced changes to the Building Regulations, specifically Part L, which focused on energy conservation. These changes required that new or replacement windows (including double glazing) meet higher standards for thermal insulation." .
+    rdfs:comment "An instance of `building:GlazingType` that was manufactured after 2002.  In 2002 the UK, the government introduced changes to the Building Regulations, specifically Part L, which focused on energy conservation. These changes required that new or replacement windows (including double glazing) meet higher standards for thermal insulation." ;
+    rdfs:subClassOf building:MultipleGlazing .
 
 building:DoubleGlazingBefore2002 a building:GlazingType ;
     rdfs:label "Double Glazing Before2002" ;
-    rdfs:comment "An instance of `building:GlazingType` that was manufactured before 2002. In 2002 the UK, the government introduced changes to the Building Regulations, specifically Part L, which focused on energy conservation. These changes required that new or replacement windows (including double glazing) meet higher standards for thermal insulation." .
+    rdfs:comment "An instance of `building:GlazingType` that was manufactured before 2002. In 2002 the UK, the government introduced changes to the Building Regulations, specifically Part L, which focused on energy conservation. These changes required that new or replacement windows (including double glazing) meet higher standards for thermal insulation." ;
+    rdfs:subClassOf building:MultipleGlazing .
 
 building:TerraceHouse a building:BuiltForm ;
     rdfs:label "Terrace House" ;
@@ -1122,6 +1158,14 @@ building:ExternalInsulation a building:WallInsulation ;
     rdfs:label "External Insulation" ;
     rdfs:comment "An instance of `building:WallInsulation` that is a layer of insulating material applied to the exterior surface of a building's walls, typically covered with a protective and decorative finish. " .
 
+building:FilledWallCavityInsulation a building:WallInsulation ;
+    rdfs:label "Filled Wall Cavity Insulation" ;
+    rdfs:comment "An instance of `building:WallInsulation` where the cavity between inner and outer walls is completely filled with insulating material to improve thermal performance." .
+
+building:AdditionalWallInsulation a building:WallInsulation ;
+    rdfs:label "Additional Wall Insulation" ;
+    rdfs:comment "An instance of `building:WallInsulation` where extra insulating material is added to an existing wall to increase its thermal resistance and energy efficiency." .
+
 building:Flat a building:StructureUnitType ;
     rdfs:label "Flat" ;
     rdfs:comment "An instance `building:StructureType` that is a class of self-contained residential `building:StructureUnit` within a larger building, typically consisting of multiple rooms such as a living area, kitchen, bathroom, and one or more bedrooms. " ;
@@ -1143,9 +1187,6 @@ building:House a building:StructureUnitType ;
 building:Insulated a building:RoofInsulationLocation ;
     rdfs:label "Insulated (Roof)" ;
     rdfs:comment "An instance of `building:RoofInsulationLocation` that simply asserts that the `building:Roof` is insulated." .
-
-building:InsulatedAssumed a building:RoofInsulationLocation ;
-    rdfs:label "Insulated Assumed" .
 
 building:InsulatedAtRafters a building:RoofInsulationLocation ;
     rdfs:label "Insulated At Rafters" ;
@@ -1175,10 +1216,6 @@ building:LimitedFloorInsulation a building:FloorInsulation ;
 building:LimitedInsulation a building:RoofInsulationLocation ;
     rdfs:label "Limited Insulation" ;
     rdfs:comment "An instance of `building:RoofInsulationLocation` that is the class of `building:Roof` with limited insulation." .
-
-building:LimitedInsulationAssumed a building:RoofInsulationLocation ;
-    rdfs:label "Limited Insulation Assumed" ;
-    rdfs:comment "An instance of `building:FloorInsulation` that is the class of `building:Floor` with an assumed limited amount insulation." .
 
 building:LoftInsulation a building:RoofInsulationLocation ;
     rdfs:label "Loft Insulation" ;
@@ -1216,10 +1253,6 @@ building:NaturalVentilation a building:VentilationClass ;
     rdfs:label "Natural Ventilation" ;
     rdfs:comment "An instance of `building:VentilationClass` that is a class of `building:StructureUnit` that has natural ventilation." ;
     rdfs:subClassOf building:StructureUnitState .
-
-building:NoInsulationAssumedInRoof a building:RoofInsulationLocation ;
-    rdfs:label "No Insulation Assumed In Roof" ;
-    rdfs:comment "An instance of `building:RoofInsulationLocation` that is the class of `building:Roof` of `building:StructureUnits` that are assumed not to have any insulation." .
 
 building:NoInsulationInFloor a building:FloorInsulation ;
     rdfs:label "No Insulation In Floor" ;
@@ -1273,7 +1306,8 @@ building:Sandstone a building:WallConstruction ;
 
 building:SecondaryGlazing a building:GlazingType ;
     rdfs:label "Secondary Glazing" ;
-    rdfs:comment "An instance of `building:GlazingType` that is  an additional window pane or glazing unit installed on the interior side of an existing window. It is typically used to enhance thermal insulation, reduce noise, and improve energy efficiency in `building:StructureUnit` without replacing the original `building:window`s." .
+    rdfs:comment "An instance of `building:GlazingType` that is  an additional window pane or glazing unit installed on the interior side of an existing window. It is typically used to enhance thermal insulation, reduce noise, and improve energy efficiency in `building:StructureUnit` without replacing the original `building:window`s." ;
+    rdfs:subClassOf building:MultipleGlazing .
 
 building:SemiDetached a building:BuiltForm ;
     rdfs:label "Semi Detached" ;
@@ -1314,7 +1348,8 @@ building:TimberFrame a building:WallConstruction ;
 
 building:TripleGlazing a building:GlazingType ;
     rdfs:label "Triple Glazing" ;
-    rdfs:comment "An instance of `building:GlazingType` that is a type of window that incorporates three panes of glass separated by air or gas-filled spaces, providing enhanced thermal insulation, soundproofing, and energy efficiency compared to single or double glazed windows. " .
+    rdfs:comment "An instance of `building:GlazingType` that is a type of window that incorporates three panes of glass separated by air or gas-filled spaces, providing enhanced thermal insulation, soundproofing, and energy efficiency compared to single or double glazed windows. " ;
+    rdfs:subClassOf building:MultipleGlazing .
 
 building:lodgementDate a owl:ObjectProperty ;
     rdfs:label "Lodgement Date" ;
@@ -1325,6 +1360,11 @@ building:lodgementDate a owl:ObjectProperty ;
 
 building:assessedEachMemberOf a owl:ObjectProperty ;
     rdfs:comment "The relation that obtains between an assessment a and a class of elements E if and only a has as target the members of E" ;
+    rdfs:domain ies:Assessment ;
+    rdfs:range ies:ClassOfElement .
+
+building:assumedEachMemberOf a owl:ObjectProperty ;
+    rdfs:comment "The relation that obtains between an assessment a and a class of elements E if and only a has assumed as target the members of E" ;
     rdfs:domain ies:Assessment ;
     rdfs:range ies:ClassOfElement .
 
@@ -1381,6 +1421,21 @@ building:TechnicalSystemState a rdfs:Class ;
     rdfs:comment "An `ies:State` that is a temporal state of `building:TechnicalSystem`." ;
     rdfs:subClassOf ies:State .
 
+building:ElectricityGenerationSystem a rdfs:Class ;
+    rdfs:label "Electricity Generation System" ;
+    rdfs:comment "A technical system that is designed to generate electricity." ;
+    rdfs:subClassOf building:TechnicalSystem .
+
+building:SolarPhotovoltaicSystem a rdfs:Class ;
+    rdfs:label "Solar Photovoltaic System" ;
+    rdfs:comment "An electricity generation system that converts sunlight into electricity using photovoltaic panels." ;
+    rdfs:subClassOf building:ElectricityGenerationSystem .
+
+building:WindTurbine a rdfs:Class ;
+    rdfs:label "Wind Turbine" ;
+    rdfs:comment "An electricity generation system that converts wind energy into electricity." ;
+    rdfs:subClassOf building:ElectricityGenerationSystem .
+
 ##################### from prior work on heating systems (edited) ##############################
 
 building:AirSourceHeatPump a rdfs:Class ;
@@ -1392,6 +1447,11 @@ building:BoilerHeatProductionSystem a rdfs:Class ;
     rdfs:label "Boiler Heat Production System" ;
     rdfs:comment "A heat production system that operates by boiling an amount of water" ;
     rdfs:subClassOf building:HeatProductionSystem .
+
+building:B30K_Boiler a rdfs:Class ;
+    rdfs:label "B30K Boiler" ;
+    rdfs:comment "A `building:BoilerHeatProductionSystem` that is compatible with B30K fuel, a blend of kerosene and FAME biofuel." ;
+    rdfs:subClassOf building:BoilerHeatProductionSystem .
 
 building:CentralHeatingSystem a rdfs:Class ;
     rdfs:label "Central Heating System" ;
@@ -1418,48 +1478,84 @@ building:EnergySource a rdfs:Class ;
     rdfs:comment "A stuff - ies:Stuff - that can be used for releasing energy for various usages" ;
     rdfs:subClassOf ies:Stuff .
 
-building:Fuel a rdfs:Class ;
-    rdfs:label "Fuel" ;
-    rdfs:comment "An energy source that can be used for releasing thermal energy by making it undergo certain chemical reactions" ;
-    rdfs:subClassOf building:EnergySource .
+# building:Fuel a rdfs:Class ;
+#     rdfs:label "Fuel" ;
+#     rdfs:comment "An energy source that can be used for releasing thermal energy by making it undergo certain chemical reactions" ;
+#     rdfs:subClassOf building:EnergySource .
 
-building:Biofuel a building:Fuel, building:RenewableEnergySource ;
-        rdfs:comment "The fuel that consists of materials coming from animal waste or from the tissues of plants or algae" ;
-        rdfs:label "Biofuel" .
+# building:FossilFuel a rdfs:Class ;
+#     rdfs:label "Fossil Fuel" ;
+#     rdfs:comment "A `building:Fuel` that is formed from the remains of ancient organisms, typically consisting of hydrocarbons." ;
+#     rdfs:subClassOf building:Fuel .
 
-building:Biogas a building:Fuel, building:RenewableEnergySource ;
-        rdfs:comment "The part of building:Biofuel that under normal temperature and pressure occurs in gas state - as such, it is also a part of building:FuelGas; the heating value of biogas derives from its methane content; portions of biogas typically result from the decomposition of portions of biomass" ;
-        rdfs:label "Biogas" ;
-        ies:isPartOf building:Biofuel, building:FuelGas .
+# building:SolidFossilFuel a rdfs:Class ;
+#     rdfs:label "Solid Fossil Fuel" ;
+#     rdfs:comment "A `building:FossilFuel` that is a solid fuel formed from the remains of ancient organisms." ;
+#     rdfs:subClassOf building:FossilFuel .
 
-building:RawBiogas a building:Fuel, building:RenewableEnergySource ;
-    rdfs:label "Raw Biogas" ;
-        rdfs:comment "The part of building:Biogas that has a percentage of methane between 50 percent and 75 percent; it results from waste management processes, and has not been further refined to increase its methane content" ;
-        ies:isPartOf building:Biogas .
+# building:LiquidFossilFuel a rdfs:Class ;
+#     rdfs:label "Liquid Fossil Fuel" ;
+#     rdfs:comment "A `building:FossilFuel` that is liquid fuel formed from the remains of ancient organisms." ;
+#     rdfs:subClassOf building:FossilFuel .
 
-building:Biomethane a building:Fuel, building:RenewableEnergySource ;
-    rdfs:label "Biomethane" ;
-        rdfs:comment "The part of building:Biogas that has a percentage of methane above 75 percent; it is first produced by means of waste management processes and is then refined to increase its methane content" ;
-        ies:isPartOf building:Biogas .
+# building:GaseousFossilFuel a rdfs:Class ;
+#     rdfs:label "Gaseous Fossil Fuel" ;
+#     rdfs:comment "A `building:FossilFuel` that is a gaseous fuel formed from the remains of ancient organisms." ;
+#     rdfs:subClassOf building:FossilFuel .
 
-building:LiquidBiofuel a building:Fuel, building:RenewableEnergySource ;
-    rdfs:label "Liquid BioFuel" ;
-        rdfs:comment "The part of building:Biofuel that under normal temperature and pressure occurs in liquid state" ;
-        ies:isPartOf building:Biofuel .
+# building:Biofuel a building:Fuel, building:RenewableEnergySource ;
+#         rdfs:comment "The fuel that consists of materials coming from animal waste or from the tissues of plants or algae" ;
+#         rdfs:label "Biofuel" ;
+#         rdfs:subClassOf building:Fuel .
 
-building:Biodiesel a building:Fuel, building:RenewableEnergySource ;
-    rdfs:label "Biodiesel" ;
-        rdfs:comment "The part of building:LiquidBiofuel that (i) consists mostly of FAME (fatty acid methyl esters) and glycerin, and (ii) is produced through a process (transesterification) in which vegetables oils and/or animal fats are reacted with ethanol or methanol" ;
-        ies:isPartOf building:LiquidBiofuel .
+# building:SolidBiofuel a rdfs:Class ;
+#     rdfs:label "Solid Biofuel" ;
+#     rdfs:comment "A solid fuel derived from organic matter." ;
+#     rdfs:subClassOf building:Biofuel .
 
-building:BioOil a building:Fuel, building:RenewableEnergySource ;
-    rdfs:label "BioOil" ;
-        rdfs:comment "The part of building:LiquidBiofuel that is produced from biomasses through their thermal degradation in an inert atmosphere free from oxygen (pyrolysis)" ;
-        ies:isPartOf building:LiquidBiofuel .
+# building:LiquidBiofuel a rdfs:Class ;
+#     rdfs:label "Liquid Biofuel" ;
+#     rdfs:comment "A liquid fuel derived from organic matter." ;
+#     rdfs:subClassOf building:Biofuel .
 
-building:Kerosene a building:Fuel, building:EnergySource ;
-    rdfs:label "Kerosene" ;
-        rdfs:comment "The fuel that consists of a mixture of hydrocarbons of which the main constituents are saturated straght-chain and branched-chain paraffins; under normal pressure and temperature it occurs in liquid state; it is typically produced from petroleum through a process of fractional distillation" .
+# building:GaseousBiofuel a rdfs:Class ;
+#     rdfs:label "Gaseous Biofuel" ;
+#     rdfs:comment "A gaseous fuel derived from organic matter." ;
+#     rdfs:subClassOf building:Biofuel .
+
+# building:Biogas a building:GaseousBiofuel, building:RenewableEnergySource ;
+#         rdfs:comment "The part of building:Biofuel that under normal temperature and pressure occurs in gas state - as such, it is also a part of building:FuelGas; the heating value of biogas derives from its methane content; portions of biogas typically result from the decomposition of portions of biomass" ;
+#         rdfs:label "Biogas" ;
+#         ies:isPartOf building:Biofuel, building:FuelGas .
+
+# building:RawBiogas a building:GaseousBiofuel, building:RenewableEnergySource ;
+#     rdfs:label "Raw Biogas" ;
+#         rdfs:comment "The part of building:Biogas that has a percentage of methane between 50 percent and 75 percent; it results from waste management processes, and has not been further refined to increase its methane content" ;
+#         ies:isPartOf building:Biogas .
+
+# building:Biomethane a building:GaseousBiofuel, building:RenewableEnergySource ;
+#     rdfs:label "Biomethane" ;
+#         rdfs:comment "The part of building:Biogas that has a percentage of methane above 75 percent; it is first produced by means of waste management processes and is then refined to increase its methane content" ;
+#         ies:isPartOf building:Biogas .
+
+# building:LiquidBiofuel a building:Fuel, building:RenewableEnergySource ;
+#     rdfs:label "Liquid BioFuel" ;
+#         rdfs:comment "The part of building:Biofuel that under normal temperature and pressure occurs in liquid state" ;
+#         ies:isPartOf building:Biofuel .
+
+# building:Biodiesel a building:LiquidBiofuel, building:RenewableEnergySource ;
+#     rdfs:label "Biodiesel" ;
+#         rdfs:comment "The part of building:LiquidBiofuel that (i) consists mostly of FAME (fatty acid methyl esters) and glycerin, and (ii) is produced through a process (transesterification) in which vegetables oils and/or animal fats are reacted with ethanol or methanol" ;
+#         ies:isPartOf building:Biofuel .
+
+# building:BioOil a building:LiquidBiofuel, building:RenewableEnergySource ;
+#     rdfs:label "BioOil" ;
+#         rdfs:comment "The part of building:LiquidBiofuel that is produced from biomasses through their thermal degradation in an inert atmosphere free from oxygen (pyrolysis)" ;
+#         ies:isPartOf building:Biofuel .
+
+# building:Kerosene a building:LiquidFossilFuel, building:EnergySource ;
+#     rdfs:label "Kerosene" ;
+#         rdfs:comment "The fuel that consists of a mixture of hydrocarbons of which the main constituents are saturated straght-chain and branched-chain paraffins; under normal pressure and temperature it occurs in liquid state; it is typically produced from petroleum through a process of fractional distillation" .
 
 building:FurnaceHeatProductionSystem a rdfs:Class ;
     rdfs:label "Furnace Heat Production System" ;
@@ -1512,17 +1608,44 @@ building:ClassOfHeatingControlSystem a rdfs:Class ;
     rdfs:label "Class Of Heating Control System" ;
     rdfs:comment "A `building:ClassOfTechnicalSystem` that classifies `building:HeatingControlSystems" .
 
+building:heatingControlDescription a owl:DatatypeProperty ;
+    rdfs:label "Heating Control Description" ;
+    rdfs:comment "A description of the heating control system, typically a string of text" ;
+    rdfs:domain building:ClassOfHeatingControlSystem ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf ies:attribute .
+
+building:UKCtrl_2204 a building:ClassOfHeatingControlSystem ;
+    rdfs:label "UK Heating Control Code 2204" ;
+    rdfs:comment "Control code 2204 for `building:StructureUnits` with programmer and room thermostat" ;
+    building:heatingControlDescription "Programmer and room thermostat" ;
+    rdfs:seeAlso <https://files.bregroup.com/SAP/SAP-2012_9-92.pdf> ;
+    skos:note "There are a large number of codes as in the link above page 212 table 4e" ;
+    ies:isIdentifiedBy [
+        a ies:Representation ;
+        ies:representationValue "2204" 
+    ] .
+
 building:UKCtrl_2106 a building:ClassOfHeatingControlSystem ;
     rdfs:label "UK Heating Control Code 2106" ;
     rdfs:comment "Control code 2106 for `building:StructureUnits` with programmer, room thermostat and TRVs" ;
+    building:heatingControlDescription "Programmer, room thermostat and TRVs" ;
     rdfs:seeAlso <https://files.bregroup.com/SAP/SAP-2012_9-92.pdf> ;
-    skos:note "There are a large number of codes as in the link above page 212 able 4e" ;
-    ies:representationValue "2106" .
+    skos:note "There are a large number of codes as in the link above page 212 table 4e" ;
+    ies:isIdentifiedBy [
+        a ies:Representation ;
+        ies:representationValue "2106" 
+    ] .
 
 building:HeatingSystem a rdfs:Class ;
     rdfs:label "Heating System" ;
     rdfs:comment "A technical system that is designed for heating one structure unit, a group of structure units, or a space" ;
     rdfs:subClassOf building:TechnicalSystem .
+
+building:HeatStorageSystem a rdfs:Class ;
+    rdfs:label "Heat Storage System" ;
+    rdfs:comment "A heating system that stores thermal energy for later use." ;
+    rdfs:subClassOf building:HeatingSystem .
 
 building:HydronicHeatDistributionSystem a rdfs:Class ;
     rdfs:label "Hydronic Heat Distribution System" ;
@@ -1549,10 +1672,18 @@ building:RadiatorSteamHeatDistributionSystem a rdfs:Class ;
     rdfs:comment "A steam heat distribution system that operates by circulating hot water steam through a network of pipes and radiators" ;
     rdfs:subClassOf building:SteamHeatDistributionSystem .
 
-building:RenewableEnergySource a rdfs:Class ;
-    rdfs:label "Renewable Energy Source" ;
-    rdfs:comment "An energy source that can be replenished at a higher rate than it is consumed" ;
-    rdfs:subClassOf building:EnergySource .
+# building:RenewableEnergySource a rdfs:Class ;
+#     rdfs:label "Renewable Energy Source" ;
+#     rdfs:comment "An energy source that can be replenished at a higher rate than it is consumed" ;
+#     rdfs:subClassOf building:EnergySource .
+
+# building:Sunlight a building:RenewableEnergySource ;
+#     rdfs:label "Sunlight" ;
+#     rdfs:comment "The energy source that consists of electromagnetic radiation given off by the Sun." .
+
+# building:Wind a building:RenewableEnergySource ;
+#     rdfs:label "Wind" ;
+#     rdfs:comment "The energy source that consists of the bulk movement of air." .
 
 building:ServicedWithHeating a rdfs:Class ;
     rdfs:label "Serviced With Heating" ;
@@ -1564,10 +1695,20 @@ building:SingleUnitCentralHeatingSystem a rdfs:Class ;
     rdfs:comment "A central heating system that is designed for heating one structure unit" ;
     rdfs:subClassOf building:CentralHeatingSystem .
 
-building:SpaceHeater a rdfs:Class ;
-    rdfs:label "Space Heater" ;
-    rdfs:comment "A heating system that is designed for heating a space of a structure unit" ;
+building:PortableHeater a rdfs:Class ;
+    rdfs:label "Portable Heater" ;
+    rdfs:comment "A heating system that is designed to be easily moved and is typically used for heating a space of a structure unit" ;
     rdfs:subClassOf building:HeatingSystem .
+
+building:ElectricCeilingHeater a rdfs:Class ;
+    rdfs:label "Electric Ceiling Heater" ;
+    rdfs:comment:"A `building:HeatingSystem` that is mounted on the ceiling and uses electricity to generate heat, typically through resistance coils or infrared radiation." ;
+    rdfs:subClassOf building:HeatingSystem .
+
+building:FanCoilUnit a rdfs:Class ;
+rdfs:label "Fan Coil Unit" ;
+rdfs:comment "A `building:HeatDistributionSystem` that uses a coil and a fan to heat or cool air and distribute it within a space. Fan coil units are typically part of HVAC systems and can be used for both heating and cooling by circulating air over a coil containing hot or cold water." ;
+rdfs:subClassOf building:HeatDistributionSystem .
 
 building:SteamHeatDistributionSystem a rdfs:Class ;
     rdfs:label "Steam Heat Distribution System" ;
@@ -1599,57 +1740,72 @@ building:WaterSourceHeatPump a rdfs:Class ;
     rdfs:comment "A heat pump that operates by absorbing heat from an external body of water" ;
     rdfs:subClassOf building:HeatPump .
 
-building:Anthracite a building:Fuel ;
-    rdfs:label "Anthracite" ;
-    ies:isPartOf building:Coal ;
-    rdfs:comment "The part of building:Coal that has 86 percent or more of fixed carbon" .
+building:ExhaustAirHeatPump a rdfs:Class ;
+    rdfs:label "Exhaust Air Heat Pump" ;
+    rdfs:comment "A heat pump that operates by absorbing heat from the exhaust air from a source." ;
+    rdfs:subClassOf building:HeatPump .
 
-building:Biomass a building:Fuel ,
-        building:RenewableEnergySource ;
-    rdfs:label "Biomass" ;
-    rdfs:comment "The fuel that consists of materials coming from animal waste or from the tissues of plants or algae" ;
-    ies:isPartOf building:Biofuel .
+building:CommunityHeatPump a rdfs:Class ;
+    rdfs:label "Community Heat Pump" ;
+    rdfs:comment "A heat pump that is designed for heating a group of structure units" ;
+    rdfs:subClassOf building:HeatPump .
 
-building:Electricity a building:EnergySource ;
-    rdfs:label "Electricity" ;
-    rdfs:comment "The energy source - building:EnergySource - that consists of all the elements that are electrically charged" .
+# building:Anthracite a building:SolidFossilFuel ;
+#     rdfs:label "Anthracite" ;
+#     ies:isPartOf building:Coal ;
+#     rdfs:comment "The part of building:Coal that has 86 percent or more of fixed carbon" .
 
-building:LPG a building:Fuel ;
-    rdfs:label "Liquid Petroleum Gas" ;
-    ies:isPartOf building:FuelGas ;
-    rdfs:comment "The part of building:FuelGas that is mostly composed of a mixture of propene, propane, butene, and butane, with common additions of ethane, ethylene, and mercaptan; it is stored in liquid form by means of pressurisation, and it quickly evaporates under normal temperature and pressure" .
+# building:Biomass a building:Fuel ,
+#         building:RenewableEnergySource ;
+#     rdfs:label "Biomass" ;
+#     rdfs:comment "The fuel that consists of materials coming from animal waste or from the tissues of plants or algae" ;
+#     ies:isPartOf building:Biofuel .
 
-building:NaturalFuelGas a building:Fuel ;
-    rdfs:label "Natural Fuel Gas" ;
-    ies:isPartOf building:FuelGas ;
-    rdfs:comment "The part of building:FuelGas that has natural origin and is composed of a mixture of gaseous hydrocarbons - mostly methane" .
+# building:Electricity a building:EnergySource ;
+#     rdfs:label "Electricity" ;
+#     rdfs:comment "The energy source - building:EnergySource - that consists of all the elements that are electrically charged" .
 
-building:Oil a building:Fuel ;
-    rdfs:label "Oil" ;
-    rdfs:comment "The fuel that consists of a complex mixture of hydrocarbons that comes from geological formations and occurs in liquid state" .
+# building:LPG a building:GaseousFossilFuel ;
+#     rdfs:label "Liquid Petroleum Gas" ;
+#     ies:isPartOf building:FuelGas ;
+#     rdfs:comment "The part of building:FuelGas that is mostly composed of a mixture of propene, propane, butene, and butane, with common additions of ethane, ethylene, and mercaptan; it is stored in liquid form by means of pressurisation, and it quickly evaporates under normal temperature and pressure" .
 
-building:SmokelessCoal a building:Fuel ;
-    rdfs:label "Smokeless Coal" ;
-    ies:isPartOf building:Coal ;
-    rdfs:comment "The part of building:Coal that has the tendency to emit no visible smoke or minimal amounts of smoke during combustion" .
+# building:NaturalFuelGas a building:GaseousFossilFuel ;
+#     rdfs:label "Natural Fuel Gas" ;
+#     ies:isPartOf building:FuelGas ;
+#     rdfs:comment "The part of building:FuelGas that has natural origin and is composed of a mixture of gaseous hydrocarbons - mostly methane" .
 
-building:WoodChips a building:Fuel,
-        building:RenewableEnergySource ;
-    rdfs:label "Wood Chips" ;
-    ies:isPartOf building:Wood ;
-    rdfs:comment "The part of building:Wood that consists of small bits resulted from the cutting of larger chunks of wood" .
+# building:Oil a building:Fuel ;
+#     rdfs:label "Oil" ;
+#     rdfs:comment "The fuel that consists of a complex mixture of hydrocarbons that comes from geological formations and occurs in liquid state" .
 
-building:WoodLogs a building:Fuel,
-        building:RenewableEnergySource ;
-    rdfs:label "Wood Logs" ;
-    ies:isPartOf building:Wood ;
-    rdfs:comment "The part of building:Wood that consists of mid-sized portable chunks" .
+# building:SmokelessCoal a building:SolidFossilFuel ;
+#     rdfs:label "Smokeless Coal" ;
+#     ies:isPartOf building:Coal ;
+#     rdfs:comment "The part of building:Coal that has the tendency to emit no visible smoke or minimal amounts of smoke during combustion" .
 
-building:WoodPellets a building:Fuel,
-        building:RenewableEnergySource ;
-    rdfs:label "Wood Pellets" ;
-    ies:isPartOf building:Wood ;
-    rdfs:comment "The part of building:Wood that consists of small cylindrical units produced by compressing wood fibres" .
+# building:BituminousCoal a building:SolidFossilFuel ;
+#     rdfs:label "Bituminous Coal" ;
+#     ies:isPartOf building:Coal ;
+#     rdfs:comment "The part of `building:Coal` containing a high percentage of volatile matter, which produces smoke when burned." .
+
+# building:WoodChips a building:Fuel,
+#         building:RenewableEnergySource ;
+#     rdfs:label "Wood Chips" ;
+#     ies:isPartOf building:Wood ;
+#     rdfs:comment "The part of building:Wood that consists of small bits resulted from the cutting of larger chunks of wood" .
+
+# building:WoodLogs a building:Fuel,
+#         building:RenewableEnergySource ;
+#     rdfs:label "Wood Logs" ;
+#     ies:isPartOf building:Wood ;
+#     rdfs:comment "The part of building:Wood that consists of mid-sized portable chunks" .
+
+# building:WoodPellets a building:Fuel,
+#         building:RenewableEnergySource ;
+#     rdfs:label "Wood Pellets" ;
+#     ies:isPartOf building:Wood ;
+#     rdfs:comment "The part of building:Wood that consists of small cylindrical units produced by compressing wood fibres" .
 
 building:isEquipmentOf a owl:ObjectProperty ;
     rdfs:label "is Equipment Of" ;
@@ -1671,18 +1827,32 @@ building:isHeatedBy a owl:ObjectProperty ;
     rdfs:range building:HeatingSystem ;
     rdfs:subPropertyOf building:isServicedBy .
 
+building:isPrimarilyHeatedBy a owl:ObjectProperty ;
+    rdfs:label "is Primarily Heated By" ;
+    rdfs:comment "The sub-relation of building:isHeatedBy that obtains between a state of a structure unit or space and the heating system that is considered the primary source of heating." ;
+    rdfs:domain building:StructureUnitOrSpaceState ;
+    rdfs:range building:HeatingSystem ;
+    rdfs:subPropertyOf building:isHeatedBy .
+
+building:isSecondarilyHeatedBy a owl:ObjectProperty ;
+    rdfs:label "is Secondarily Heated By" ;
+    rdfs:comment "The sub-relation of building:isHeatedBy that obtains between a state of a structure unit or space and a heating system that is considered a secondary source of heating." ;
+    rdfs:domain building:StructureUnitOrSpaceState ;
+    rdfs:range building:HeatingSystem ;
+    rdfs:subPropertyOf building:isHeatedBy .
+
 building:isOperableWithFuel a owl:ObjectProperty ;
     rdfs:label "is Operable With Fuel" ;
     rdfs:comment "The sub-relation of building:isOperableWithEnergySource that obtains between a technical system and a fuel on which that technical system can operate" ;
     rdfs:domain building:TechnicalSystem ;
-    rdfs:range building:Fuel ;
+    rdfs:range building:ClassOfFuelPortion ;
     rdfs:subPropertyOf building:isOperableWithEnergySource .
 
 building:isOperableWithEnergySource a owl:ObjectProperty ;
     rdfs:label "is Operable With Energy Source" ;
     rdfs:comment "The relation that obtains between a technical system and an energy source on which that technical system can operate" ;
     rdfs:domain building:TechnicalSystem ;
-    rdfs:range building:EnergySource .
+    rdfs:range building:ClassOfEnergySourcePortion .
 
 building:isServicedBy a owl:ObjectProperty ;
     rdfs:label "is Serviced By" ;
@@ -1690,18 +1860,18 @@ building:isServicedBy a owl:ObjectProperty ;
     rdfs:domain building:StructureUnitOrSpaceState ;
     rdfs:range building:TechnicalSystem .
 
-building:Coal a building:Fuel ;
-    rdfs:label "Coal" ;
-    rdfs:comment "The fuel that consists of a solid carbon-rich material with more than 50 percent by mass - or 70 percent by volume - of carbonaceous matter" .
+# building:Coal a building:SolidFossilFuel ;
+#     rdfs:label "Coal" ;
+#     rdfs:comment "The fuel that consists of a solid carbon-rich material with more than 50 percent by mass - or 70 percent by volume - of carbonaceous matter" .
 
-building:FuelGas a building:Fuel ;
-    rdfs:label "Fuel Gas" ;
-    rdfs:comment "The fuel that under normal temperature and pressure occurs in gas state" .
+# building:FuelGas a building:Fuel ;
+#     rdfs:label "Fuel Gas" ;
+#     rdfs:comment "The fuel that under normal temperature and pressure occurs in gas state" .
 
-building:Wood a building:Fuel,
-        building:RenewableEnergySource ;
-    rdfs:label "Wood" ;
-    rdfs:comment "The stuff - ies:Stuff - that consists of all the matter that is part of or originates from the nutrient-conducting tissues of trees, shrubs, or lianas; it is a fuel, since it can be used for releasing thermal energy by making it undergo combustion" .
+# building:Wood a building:Fuel,
+#         building:RenewableEnergySource ;
+#     rdfs:label "Wood" ;
+#     rdfs:comment "The stuff - ies:Stuff - that consists of all the matter that is part of or originates from the nutrient-conducting tissues of trees, shrubs, or lianas; it is a fuel, since it can be used for releasing thermal energy by making it undergo combustion" .
 
 
 ##################### Nature of supply ###############
@@ -1724,3 +1894,211 @@ building:locationBoundaryPoint a owl:ObjectProperty ;
     rdfs:domain ies:Location ;
     rdfs:range ies:GeoPoint .
 
+############ New fuel portions ######################
+building:EnergySourcePortion a rdfs:Class ;
+    rdfs:label "Portion of Energy Source" ;
+    rdfs:comment "A `building:StuffPortion` that can be used for releasing energy for various usages" ;
+    ies:powertype building:ClassOfEnergySourcePortion ;
+    rdfs:subClassOf building:StuffPortion ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff .
+
+building:ClassOfEnergySourcePortion a rdfs:Class ;
+    rdfs:label "Class Of Portion Of Energy Source" ;
+    rdfs:comment "An `ies:ClassOfElement that is a classifier of `building:EnergySourcePortion`.  Instances of this class are `rdfs:subClass(es)Of` `building:EnergySourcePortion`." ;
+    rdfs:subClassOf ies:ClassOfElement .
+
+building:FuelPortion a rdfs:Class ;
+    rdfs:label "Fuel Portion" ;
+    rdfs:comment "A portion of energy source that can be used for releasing energy by making it undergo a chemical or nuclear reaction" ;
+    rdfs:subClassOf building:EnergySourcePortion ;
+    ies:powertype building:ClassOfFuelPortion ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff .
+
+building:ClassOfFuelPortion a rdfs:Class ;
+    rdfs:label "Class Of Fuel Portion" ;
+    rdfs:comment "An `ies:ClassOfElement that is a classifier of `building:FuelPortion`.  Instances of this class are `rdfs:subClass(es)Of` `building:FuelPortion`." ;
+    rdfs:subClassOf building:ClassOfEnergySourcePortion .
+
+building:FossilFuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Fossil Fuel Portion" ;
+    rdfs:comment "A portion of fuel formed from the remains of ancient plants and animals, such as coal, oil, or natural gas." ;
+    rdfs:subClassOf building:NonRenewableEnergySourcePortion .
+
+building:SolidFossilFuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Solid Fossil Fuel Portion" ;
+    rdfs:comment "A portion of fossil fuel that is in a solid state at standard temperature and pressure, such as coal or lignite." ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
+    rdfs:subClassOf building:FossilFuelPortion .
+
+building:LiquidFossilFuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Liquid Fossil Fuel Portion" ;
+    rdfs:comment "A portion of fossil fuel that is in a liquid state at standard temperature and pressure, such as gasoline or diesel." ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
+    rdfs:subClassOf building:FossilFuelPortion .
+building:Kerosene a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Kerosene" ;
+    rdfs:comment "A `building:LiquidFossilFuel` that is distilled from crude oil, typically used for heating, lighting, and as jet fuel." ;
+    rdfs:subClassOf building:LiquidFossilFuelPortion .
+
+building:GaseousFossilFuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Gaseous Fossil Fuel Portion" ;
+    rdfs:comment "A portion of fossil fuel that is in a gaseous state at standard temperature and pressure, such as natural gas or propane." ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
+    rdfs:subClassOf building:FossilFuelPortion .
+
+building:RenewableEnergySourcePortion a rdfs:Class, building:ClassOfEnergySourcePortion ;
+    rdfs:label "Renewable Energy Source" ;
+    rdfs:comment "A portion of an energy source where an equivalent portion can be replenished on a human timescale, such as solar, wind, rain, tides, waves, and geothermal heat." ;
+    rdfs:subClassOf building:EnergySourcePortion .
+
+building:NonRenewableEnergySourcePortion a rdfs:Class, building:ClassOfEnergySourcePortion ;
+    rdfs:label "Non-Renewable Energy Source Portion";
+    rdfs:comment "A portion of an energy source that is produced from fuels that are consumed faster than they can be replaced by natural means or whose use and consumption is unsustainable for the foreseeable future." ;
+    rdfs:subClassOf building:EnergySourcePortion .
+
+building:PartiallyRenewableEnergySourcePortion a rdfs:Class, building:ClassOfEnergySourcePortion ;
+    rdfs:label "Partially Renewable Energy Source" ;
+    rdfs:comment "A `building:EnergySourcePortion` derived from a mixture of renewable and non-renewable sources, such as a blend of biodiesel and fossil-derived kerosene." ;
+    rdfs:subClassOf building:EnergySourcePortion .
+
+building:B30K_FuelPortion a rdfs:Class, building:ClassOfEnergySourcePortion ;
+    rdfs:label "B30K Fuel Portion" ;
+    rdfs:comment "A `building:PartiallyRenewableEnergySourcePortion` that is a liquid fuel blend consisting of 30% FAME biodiesel and 70% kerosene by volume, making it partially renewable." ;
+    rdfs:subClassOf building:PartiallyRenewableEnergySourcePortion ;
+    ies:eachMemberHasPartSomeMemberOf building:FAME, building:Kerosene .
+
+building:BiomassPortion a rdfs:Class, building:ClassOfEnergySourcePortion ;
+    rdfs:label "Biomass Portion" ;
+    rdfs:comment "A portion of renewable energy source derived from organic matter, such as wood, crops, or waste." ;
+    rdfs:subClassOf building:RenewableEnergySourcePortion .
+
+building:BiofuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Biofuel Portion" ;
+    rdfs:comment "A portion of fuel derived directly from living matter (biomass)." ;
+    rdfs:subClassOf building:BiomassPortion .
+
+building:SolidBiofuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Solid Biofuel Portion" ;
+    rdfs:comment "A portion of biofuel that is in a solid state at standard temperature and pressure, such as wood pellets or charcoal." ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
+    rdfs:subClassOf building:BiofuelPortion .
+
+building:LiquidBiofuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Liquid Biofuel Portion" ;
+    rdfs:comment "A portion of biofuel that is in a liquid state at standard temperature and pressure, such as bioethanol or biodiesel." ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
+    rdfs:subClassOf building:BiofuelPortion .
+
+building:FAME a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "FAME" ;
+    rdfs:comment "A liquid biofuel consisting of fatty acid methyl esters, produced from vegetable oils or animal fats via transesterification." ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
+    rdfs:subClassOf building:LiquidBiofuelPortion .
+
+building:GaseousBiofuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Gaseous Biofuel Portion" ;
+    rdfs:comment "A portion of biofuel that is in a gaseous state at standard temperature and pressure, such as biogas or syngas." ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
+    rdfs:subClassOf building:BiofuelPortion .
+
+building:ElectricityPortion a rdfs:Class, building:ClassOfEnergySourcePortion ;
+    rdfs:label "Electricity Portion" ;
+    rdfs:comment "A quantity of energy resulting from the flow of electric charge, which is a secondary energy source." ;
+    rdfs:subClassOf building:EnergySourcePortion .
+
+building:SolarEnergyPortion a rdfs:Class, building:ClassOfEnergySourcePortion ;
+    rdfs:label "Solar Energy Portion" ;
+    rdfs:comment "A portion of renewable energy derived from the sun's radiation." ;
+    rdfs:subClassOf building:RenewableEnergySourcePortion .
+
+building:WindEnergyPortion a rdfs:Class, building:ClassOfEnergySourcePortion ;
+    rdfs:label "Wind Energy Portion" ;
+    rdfs:comment "A portion of renewable energy derived from the movement of air." ;
+    rdfs:subClassOf building:RenewableEnergySourcePortion .
+
+building:HydroEnergyPortion a rdfs:Class, building:ClassOfEnergySourcePortion ;
+    rdfs:label "Hydro Energy Portion" ;
+    rdfs:comment "A portion of renewable energy derived from the movement of water." ;
+    rdfs:subClassOf building:RenewableEnergySourcePortion .
+
+building:GeothermalEnergyPortion a rdfs:Class, building:ClassOfEnergySourcePortion ;
+    rdfs:label "Geothermal Energy Portion" ;
+    rdfs:comment "A portion of renewable energy derived from heat within the Earth." ;
+    rdfs:subClassOf building:RenewableEnergySourcePortion .
+
+building:NuclearEnergyPortion a rdfs:Class, building:ClassOfEnergySourcePortion ;
+    rdfs:label "Nuclear Energy Portion" ;
+    rdfs:comment "A quantity of energy released from atomic nuclei, via fission or fusion." ;
+    rdfs:subClassOf building:NonRenewableEnergySourcePortion .
+
+building:WoodPortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Wood Portion" ;
+    rdfs:comment "A portion of solid biofuel derived from trees." ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
+    rdfs:subClassOf building:SolidBiofuelPortion .
+
+building:WoodChipsPortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Wood Chips Portion" ;
+    rdfs:comment "A portion of solid biofuel consisting of small pieces of wood." ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
+    rdfs:subClassOf building:SolidBiofuelPortion .
+
+building:WoodPelletsPortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Wood Pellets Portion" ;
+    rdfs:comment "A portion of solid biofuel made from compressed sawdust or other wood waste." ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
+    rdfs:subClassOf building:SolidBiofuelPortion .
+
+building:CoalPortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Coal Portion" ;
+    rdfs:comment "A combustible sedimentary rock containing more than 50% by weight (or 70% by volume) of carbonaceous matter derived from plant material, typically found in underground deposits and widely used as a fuel." ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
+    rdfs:subClassOf building:SolidFossilFuelPortion .
+
+building:AnthracitePortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Anthracite Portion" ;
+    rdfs:comment "A hard, high-rank coal containing more than 86% fixed carbon on a dry, mineral-matter-free basis, with a high lustre, low volatile matter, and the highest energy content of all coal types." ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
+    rdfs:subClassOf building:CoalPortion .
+
+building:SmokelessCoalPortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Smokeless Coal Portion" ;
+    rdfs:comment "A coal portion that has been treated to remove the volatile compounds that produce smoke when burned." ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
+    rdfs:subClassOf building:CoalPortion .
+
+building:BituminousCoalPortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Bituminous Coal Portion" ;
+    rdfs:comment "A relatively soft coal containing a tarlike substance called bitumen or asphalt. It is of lower rank than anthracite and higher than lignite." ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
+    rdfs:subClassOf building:CoalPortion .
+
+building:LPGPortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "LPG Portion" ;
+    rdfs:comment "Liquefied petroleum gas; a flammable mixture of hydrocarbon gases used as fuel in heating appliances, cooking equipment, and vehicles." ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
+    rdfs:subClassOf building:GaseousFossilFuelPortion .
+
+building:NaturalGasPortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Natural Gas Portion" ;
+    rdfs:comment "A naturally occurring hydrocarbon gas mixture consisting primarily of methane, but commonly including varying amounts of other higher alkanes, and sometimes a small percentage of carbon dioxide, nitrogen, hydrogen sulfide, or helium." ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
+    rdfs:subClassOf building:GaseousFossilFuelPortion .
+
+building:MainsGasPortion a rdfs:Class, building:ClassOfFuelPortion, building:ClassOfEnergySourcePortion ;
+    rdfs:label "Mains Gas Portion" ;
+    rdfs:comment "A portion of gaseous fossil fuel supplied through the UK national gas grid, consisting primarily of natural gas (methane) sourced from fossil reserves, but which may include a small proportion of biomethane or other renewable gaseous fuels." ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
+    rdfs:subClassOf building:GaseousFossilFuelPortion .
+
+building:BiodieselPortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Biodiesel Portion" ;
+    rdfs:comment "A biodegradable fuel derived from vegetable oils or animal fats." ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
+    rdfs:subClassOf building:LiquidBiofuelPortion .
+
+building:BiogasPortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Biogas Portion" ;
+    rdfs:comment "A mixture of gases, primarily consisting of methane and carbon dioxide, produced from raw materials such as agricultural waste, manure, municipal waste, plant material, sewage, green waste or food waste." ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
+    rdfs:subClassOf building:GaseousBiofuelPortion .
