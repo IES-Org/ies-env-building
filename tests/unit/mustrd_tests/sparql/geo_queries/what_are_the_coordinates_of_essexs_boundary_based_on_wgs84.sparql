@@ -1,0 +1,16 @@
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
+prefix geo: <http://ies.data.gov.uk/ontology/ies-geospatial1#>
+prefix ies: <http://ies.data.gov.uk/ontology/ies4#>
+prefix ex: <http://example.com/> 
+prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# What are the coordinates of Essex's boundary based on WGS84?
+
+SELECT ?coordinates
+WHERE {
+        ex:Essex ies:hasGeometricApproximation ?approximation .
+        ?approximation ies:hasMapToMathsSpace ?map_to_maths_space .
+        ?map_to_maths_space ies:hasCoordinateReferenceSystem ex:WGS84 .
+        ?map_to_maths_space ies:hasWKT ?coordinates .
+}
