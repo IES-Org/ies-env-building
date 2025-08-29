@@ -240,10 +240,8 @@ Identify all the properties that were built in a particular period of time, e.g.
 
 ### CQ17
 For a particular UPRN, when was the last energy improvement (or retrofit) project performed?
-**Variant 1**
+**Variant**
 List the property with the oldest TrustMark assessment in a certain area.
-**Variant 2**
-List the properties within a given postal code with no record of energy improvement (or retrofit) project performed.
 
 ### CQ18
 List the kind of work (workConducted) that was performed in all the properties within a given postal code.
@@ -252,5 +250,8 @@ List the kind of work (workConducted) that was performed in all the properties w
 List the most recent EPC rating of all dwellings within a given postcode, e.g. "BA13 3CD".
 
 ### CQ20
-List the dwellings within a given postcode which do not have any retrofit work done.
-This query is executed by looking for the presence of two states linked by a `ies:after` relation, each connected to a different EPC rating.
+List the properties within a given postcode with no record of change in EPC rating as a result of some TrustMark retrofit project.
+This query is executed by filtering the properties with two states linked by a `ies:after` relation.
+**Variant**
+List the properties within a given postal code with no record of energy improvement (or retrofit) project performed.
+This query is executed by excluding properties which have a `building:RenovationProjectTarget` declared.

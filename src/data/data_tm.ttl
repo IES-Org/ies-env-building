@@ -1,9 +1,7 @@
-@prefix : <file:///home/otello/ontologies/ies-building/src/data/data_tm.ttl#> .
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ex: <http://example.com/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies#> .
-@prefix iso8601: <http://iso.org/iso8601#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -29,11 +27,8 @@ ex:AS_60cf6061 a building:TrustMarkAssessment;
 
 ex:TIME_24a07755 a ies:ArbitraryPeriod ;
     rdfs:label "The handover date." ;
-    ies:endsIn iso8601:2025-08-27 ;
+    ies:endsIn "2025-08-27"^^xsd:date ;
     ies:isPartOf ex:AS_60cf6061 .
-
-iso8601:2025-08-27 a ies:ParticularPeriod ;
-    ies:iso8601PeriodRepresentation "2025-08-27"^^xsd:date .
 
 ex:AS_1265cd4e a building:TrustMarkAssessment;
    rdfs:label "A TrustMark assessment entry for dwelling 2." ;
@@ -102,34 +97,19 @@ ex:ST_102ff13ab8 a building:Detached, building:House ;
 
 ex:TIME_103b1f39 a ies:ArbitraryPeriod ;
     rdfs:label "The handover date." ;
-    ies:endsIn iso8601:2023-01-20 ;
+    ies:endsIn "2023-01-20"^^xsd:date ;
     ies:isPartOf ex:AS_1160b7cb .
-
-iso8601:2023-01-20 a ies:ParticularPeriod ;
-    ies:iso8601PeriodRepresentation "2023-01-20"^^xsd:date .
 
 # Table S2 Age bands from RdSAP 9.93
 ex:EW_B a building:ConstructedInPeriod ;
     rdfs:label "Age band B in England and Wales." ;
-    ies:startsIn iso8601:1900-01-01 ;
-    ies:endsIn iso8601:1929-12-31 .
+    ies:startsIn "1900-01-01"^^xsd:date ;
+    ies:endsIn "1929-12-31"^^xsd:date .
 
 ex:EW_D a building:ConstructedInPeriod ;
     rdfs:label "Age band D in England and Wales." ;
-    ies:startsIn iso8601:1950-01-01 ;
-    ies:endsIn iso8601:1966-12-31 .
-
-iso8601:1900-01-01 a ies:ParticularPeriod ;
-    ies:iso8601PeriodRepresentation "1900-01-01"^^xsd:date .
-
-iso8601:1929-12-31 a ies:ParticularPeriod ;
-    ies:iso8601PeriodRepresentation "1929-12-31"^^xsd:date .
-
-iso8601:1950-01-01 a ies:ParticularPeriod ;
-    ies:iso8601PeriodRepresentation "1950-01-01"^^xsd:date .
-
-iso8601:1966-12-31 a ies:ParticularPeriod ;
-    ies:iso8601PeriodRepresentation "1966-12-31"^^xsd:date .
+    ies:startsIn "1950-01-01"^^xsd:date ;
+    ies:endsIn "1966-12-31"^^xsd:date .
 
 ex:EV_d58c5c67 a building:DetermineConstructionAgeBand ;
     building:assessedStateForEnergyPerformance [
@@ -164,6 +144,7 @@ ex:EPC_b45248ba a building:UK_DOM_EPC_D ;
 
 ex:EPC_b45248ba_Created a ies:Created ;
     ies:isParticipationOf ex:EPC_b45248ba ;
+    ies:isStateOf ex:PROTO_ST_965f2752a ;
     ies:isParticipantIn ex:AS_1160b7cb .
 
 ex:EPC_b45248ba_Reference a ies:EventParticipant ;
@@ -177,6 +158,7 @@ ex:EPC_38c9b3ef a building:UK_DOM_EPC_C ;
 
 ex:EPC_38c9b3ef_Created a ies:Created ;
     ies:isParticipationOf ex:EPC_38c9b3ef ;
+    ies:isStateOf ex:PROTO_ST_162ade61 ;
     ies:isParticipantIn ex:AS_60cf6061 .
 
 ex:Project1 a building:ReplaceBoiler .
@@ -205,7 +187,8 @@ ex:UPRN_1550f0cc a building:UPRN ;
     ies:representationValue "100067704415"^^xsd:integer .
 ex:CL_91cc23f9 a building:Tenure ;
     rdfs:label "The portion of the assessment characterising the type of tenure." ;
-    ies:eachMemberIsStateOfSomeMemberOf building:PrivateRentalSector .
+    ies:eachMemberIsStateOfSomeMemberOf building:PrivateRentalSector ;
+    ies:eachMemberIsPartOf ex:PROTO_ST_184ba9fc, ex:AS_1265cd4e .
 
 ex:EV_4e2bb871 a building:DetermineConstructionAgeBand ;
     building:assessedStateForEnergyPerformance [
@@ -216,12 +199,14 @@ ex:EV_4e2bb871 a building:DetermineConstructionAgeBand ;
 
 ex:TIME_688879a8 a ies:ArbitraryPeriod ;
     rdfs:label "The handover date." ;
-    ies:endsIn iso8601:2024-12-03 ;
+    ies:endsIn "2024-12-03"^^xsd:date ;
     ies:isPartOf ex:AS_1265cd4e .
-
-iso8601:2024-12-03 a ies:ParticularPeriod ;
-    ies:iso8601PeriodRepresentation "2024-12-03"^^xsd:date .
 
 ex:EPC_12f3e150 a building:UK_DOM_EPC_E ;
     rdfs:label "A specific UK domestic EPC certificate." .
     # ies:isPartOf ex:PROTO_ST_184ba9fc, ex:AS_1265cd4e .
+
+ex:EPC_12f3e150_Created a ies:Created ;
+    ies:isParticipationOf ex:EPC_12f3e150 ;
+    ies:isStateOf ex:PROTO_ST_184ba9fc ;
+    ies:isParticipantIn ex:AS_1265cd4e .
