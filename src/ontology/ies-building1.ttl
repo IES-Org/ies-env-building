@@ -1430,7 +1430,7 @@ building:hasParentUPRN a owl:ObjectProperty ;
     rdfs:comment "An `ies:isPartOf` relationship that allows for UPRNs to group into a hierarchy" ;
     rdfs:domain building:UPRN ;
     rdfs:range building:UPRN ;
-    rdfs:subProperty ies:isPartOf .
+    rdfs:subPropertyOf ies:isPartOf .
 
 building:isBoundedByPartOf a owl:ObjectProperty ;
     rdfs:label "is bounded by part Of"@en-gb ;
@@ -4079,7 +4079,7 @@ building:FloatingStructure a rdfs:Class ;
 building:LocationAsBuildingLine a rdfs:Class ;
     rdfs:label "Location As Building line" ;
     rdfs:comment "An `ies:ClassOfLocation`" ;
-    rdfs:subClass ies:ClassOfLocationState .  # class of state
+    rdfs:subClassOf ies:ClassOfLocationState .  # class of state
 
 
 ### Building Internal Division
