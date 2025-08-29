@@ -205,6 +205,28 @@ EPC_12f3e150 (grade E), EPC_38c9b3ef (grade C), and EPC_b45248ba (grade D)
 
 In the snippet below notice how for the old EPC D, we have the created two event participants which is associated with the certificate, it was presumably created through some earlier assessment `ex:AS_1160b7cb` and acts a "reference" for the second assessment.  Whereas, the new one has it's created event participant associate with the assessment which must have followed the project work.
 
+```
+ex:EPC_b45248ba a building:UK_DOM_EPC_D ;
+    rdfs:label "A specific UK domestic EPC certificate rating before retrofit works." .
+    # ies:isPartOf ex:PROTO_ST_965f2752a, ex:AS_1160b7cb .
+
+ex:EPC_b45248ba_Created a ies:Created ;
+    ies:isParticipationOf ex:EPC_b45248ba ;
+    ies:isParticipantIn ex:AS_1160b7cb .
+
+ex:EPC_b45248ba_Reference a ies:EventParticipant ;
+    skos:note "The before reference (D) for the new EPC (C)" ;
+    ies:isParticipationOf ex:EPC_b45248ba ;
+    ies:isParticipantIn ex:AS_60cf6061 .
+
+ex:EPC_38c9b3ef a building:UK_DOM_EPC_C ;
+    rdfs:label "A specific UK domestic EPC certificate rating after retrofit works." .
+    # ies:isPartOf ex:PROTO_ST_162ade61, ex:AS_1160b7cb .
+
+ex:EPC_38c9b3ef_Created a ies:Created ;
+    ies:isParticipationOf ex:EPC_38c9b3ef ;
+    ies:isParticipantIn ex:AS_60cf6061 .
+```
 
 ## 13. Competency Questions
 ### CQ14
