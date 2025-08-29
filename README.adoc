@@ -80,6 +80,39 @@ The key capability this enables is the ability to search for properties within a
 
 link:dist/adoc/chapter4/Chapter_4.adoc[github] link:dist/pdf/chapter4.pdf[pdf]
 
+==== 05 - Scottish EPC Register
+
+This section focuses on incorporating Scottish Energy Performance Certificate (EPC) data.  While the whole of the UK use the same Reduced Data Standard Assessment Procedure (rdSSAP), Scotland's data products offer a larger number of attributes, and the sample data extends some of the categories.
+
+After a detailed comparison of the Scottish EPC data 2025Q1 this sections lists further addition to the previous sections. The extension aims to enhance the ontology by integrating specific attributes and classifications relevant to the domain ontology as a whole, rather than incorporate any particular Scottish only considerations..
+
+link:dist/adoc/chapter5/Chapter_5.adoc[github] link:dist/pdf/chapter5.pdf[pdf]
+
+==== 06 - Ordnance Survey National Geographic Data
+
+In the NGD mapping and geospatial data, Ordnance Survey (OS), make an important distinction between:
+
+	1.	Features – the real-world things you can see or know exist (roads, rivers, buildings, trees, boundaries, etc.).
+	2.	Locations – the geographic position where those features are placed on the Earth’s surface.
+
+OS (and most geographic information systems) usually distinguishes these with specific terminology:
+
+	•	Feature: A representation of a real-world entity (e.g. a school, a road, a woodland). In OS MasterMap and other OS data products, a feature has both descriptive information (attributes) and geometry.
+	•	Geometry: The spatial representation of the feature (e.g. a point, line, or polygon). This is what ties the feature to a precise location on the Earth.
+	•	Coordinate reference system (CRS): The system used to specify the exact position on the Earth (in OS, usually the British National Grid).
+
+In order to accommodate the OS NGD data separate these into the sections below:
+
+===== 06a - From Features to `ies-building`
+
+We base this section on the sample buildings data product covering Exeter in the UK.  
+
+This section details the integration of data from the Ordnance Survey National Geographic Database (OS NGD) into the project's ontology. It explains how to represent OS NGD features like buildings, building access, and sites.  We cover physical states, construction materials, roof orientations, and access points, into the ontology, complete with practical examples and competency questions.
+
+link:dist/adoc/chapter6/Chapter_6.adoc[github] link:dist/pdf/Chapter6.pdf[pdf]
+
+===== 06b - From Geometry to `ies-building` 
+
 == Main Components
 
 === The `ies-building` Ontology
