@@ -156,20 +156,32 @@ building:ChemicalCompoundReleased a rdfs:Class ;
 
 building:ClassOfAddressableLocation a rdfs:Class ;
     rdfs:label "Class Of Addressable Location"@en-gb ;
-    rdfs:comment "An `ies:ClassOfLocation` that classifies `building:AddressableLocation`.  Instances of this class are subClasses of `building:AddressableLocation`." ;
-    rdfs:subClassOf ies:ClassOfLocation .
+    rdfs:comment "An `building:ClassOfLocation` that classifies `building:AddressableLocation`.  Instances of this class are subClasses of `building:AddressableLocation`." ;
+    rdfs:subClassOf building:ClassOfLocation .
+
+building:ClassOfLocation a rdfs:Class ;
+    rdfs:label "Class Of Location"@en-gb ;
+    rdfs:comment "An `ies:ClassOfEntity` that is a classifier of `ies:Location`.  Instances of this class are `rdfs:subClass(es)Of` `ies:Location`." ;
+    skos:note "To be migrated in future IES releases" ;
+    rdfs:subClassOf ies:ClassOfEntity .
 
 building:ClassOfAddressableLocationState a rdfs:Class ;
     rdfs:label "Class Of Addressable Location State"@en-gb ;
-    rdfs:comment """An `ies:ClassOfLocationState` that classifies `building:AddressableLocationState`. Instances of this class are subClasses of `building:AddressableLocationState`.
+    rdfs:comment """An `building:ClassOfLocationState` that classifies `building:AddressableLocationState`. Instances of this class are subClasses of `building:AddressableLocationState`.
 """ ;
-    rdfs:subClassOf ies:ClassOfLocationState .
+    rdfs:subClassOf building:ClassOfLocationState .
 
-# building:ClassOfAssetState a rdfs:Class ;
-#     rdfs:label "Class Of Asset State"@en-gb ;
-#     ies:powertype ies:ClassOfAssetState ;
-#     rdfs:comment "An`ies:ClassOfState` that classifies `ies:AssetState`.  Instances of this class are `rdfs:subClass(es)Of` `ies:AssetState`." ;
-#     rdfs:subClassOf ies:ClassOfState .
+building:ClassOfLocationState a rdfs:Class ;
+    rdfs:label "Class Of Location State"@en-gb ;
+    rdfs:comment "An `ies:ClassOfState` that is a classifier of `ies:LocationState`. Instances of this class are `rdfs:subClass(es)Of` `ies:LocationState`. " ;
+    skos:note "To be migrated in future IES releases" ;
+    rdfs:subClassOf ies:ClassOfState .
+
+building:ClassOfAssetState a rdfs:Class ;
+    rdfs:label "Class Of Asset State"@en-gb ;
+#    ies:powertype ies:ClassOfAssetState ;
+    rdfs:comment "An`ies:ClassOfState` that classifies `ies:AssetState`.  Instances of this class are `rdfs:subClass(es)Of` `ies:AssetState`." ;
+    rdfs:subClassOf ies:ClassOfState .
 
 building:ClassOfBuilding a rdfs:Class ;
     rdfs:label "Class Of Building"@en-gb ;
@@ -199,8 +211,9 @@ building:ClassOfClassOfBuiltEntity a rdfs:Class ;
 
 building:ClassOfClassOfBuiltEntityState a rdfs:Class ;
     rdfs:label "Class Of Class Of Built Entity State"@en-gb ;
-    rdfs:comment "A `ies:ClassOfClassOfState` that classifies `building:ClassOfBuiltEntityState`. Instances of this class are `rdfs:subClass(es)Of` `building:ClassOfBuiltEntityState`." ;
-    rdfs:subClassOf ies:ClassOfClassOfState .
+    rdfs:comment "A `ies:ClassOfClassOfElement` that classifies `building:ClassOfBuiltEntityState`. Instances of this class are `rdfs:subClass(es)Of` `building:ClassOfBuiltEntityState`." ;
+    skos:note "It will eventually be made a subclass of `ies:ClassOfClassOfState`." ;
+    rdfs:subClassOf ies:ClassOfClassOfElement .
 
 building:ClassOfEntityState a rdfs:Class ;
     rdfs:subClassOf ies:ClassOfState ;
@@ -213,8 +226,14 @@ building:ClassOfEntityState a rdfs:Class ;
 
 building:ClassOfEnergyPerformanceCertificate a rdfs:Class ;
     rdfs:label "Class Of Energy Performance Certificate"@en-gb ;
-    rdfs:comment "An `ies: ClassOfWorkOfDocumentation` that classifies `building:EnergyPerformanceCertificate`.  Instances of this class are `rdfs:subClass(es)Of `building:EnergyPerformanceCertificate`." ;
-    rdfs:subClassOf ies:ClassOfWorkOfDocumentation .
+    rdfs:comment "A `building:ClassOfWorkOfDocumentation` that classifies `building:EnergyPerformanceCertificate`.  Instances of this class are `rdfs:subClass(es)Of `building:EnergyPerformanceCertificate`." ;
+    rdfs:subClassOf building:ClassOfWorkOfDocumentation .
+
+building:ClassOfWorkOfDocumentation a rdfs:Class ;
+    rdfs:label "Class Of Work Of Documentation"@en-gb ;
+    rdfs:comment "An `ies:ClassOfClassOfEntity` that classifies `ies:WorkOfDocumentation`.  Instances of this class are `rdfs:subClass(es)Of` `ies:WorkOfDocumentation`." ;
+    skos:note "To be migrated in future IES releases" ;
+    rdfs:subClassOf ies:ClassOfClassOfEntity .
 
 building:ClassOfFireplace a rdfs:Class ;
     rdfs:label "Class Of Fireplace"@en-gb ;
@@ -242,6 +261,12 @@ building:ClassOfClassOfFireplace a rdfs:Class ;
     rdfs:label "Class Of Class Of Fireplace"@en-gb ;
     rdfs:comment """A meta-class that classifies `building:ClassOfFireplace` and its subclasses, such as `building:ClassOfOpenFireplace` and `building:ClassOfEnclosedFireplace`. Part of the meta-modelling layer that organizes classes of classifiers.""" ;
     rdfs:subClassOf building:ClassOfClassOfTechnicalSystem .
+
+building:ClassOfClassOfTechnicalSystem a rdfs:Class ;
+    rdfs:label "Class Of Class Of Technical System"@en-gb ;
+    rdfs:comment "A meta-class that classifies `building:ClassOfTechnicalSystem` and its subclasses. This is part of the meta-modelling layer that organizes classifiers of technical systems." ;
+    rdfs:subClassOf ies:ClassOfClassOfEntity .
+
 building:ClassOfFloorState a rdfs:Class ;
     rdfs:label "Class Of Floor State"@en ;
     rdfs:comment "A `building:ClassOfBuiltEntityState` that is a classifier of `building:FloorState`.  Instances of this class are `rdfs:subClass(es)Of` `building:FloorState`." ;
@@ -271,7 +296,7 @@ building:ClassOfRoof a rdfs:Class ;
 building:ClassOfClassOfRoof a rdfs:Class ;
     rdfs:label "Class Of Class Of Roof"@en ;
     rdfs:comment """A meta-class that classifies `building:ClassOfRoof` and its subclasses. This is part of the meta-modelling layer that organizes classifiers of roofs.""" ;
-    rdfs:subClassOf ies:ClassOfClassOfBuiltEntity .
+    rdfs:subClassOf building:ClassOfClassOfBuiltEntity .
 
 building:AllRoofsOfAStructureUnit a rdfs:Class, building:ClassOfClassOfRoof ;
     rdfs:label "All Roofs Of A Structure Unit"@en ;
@@ -360,7 +385,7 @@ building:ClassOfWindow a rdfs:Class ;
 building:ClassOfClassOfWindow a rdfs:Class ;
     rdfs:label "Class Of Class Of Window"@en ;
     rdfs:comment """A meta-class that classifies `building:ClassOfWindow` and its subclasses. This is part of the meta-modelling layer that organizes classifiers of windows.""" ;
-    rdfs:subClassOf ies:ClassOfClassOfBuiltEntity .
+    rdfs:subClassOf building:ClassOfClassOfBuiltEntity .
 
 building:AllWindowsOfAStructureUnit a rdfs:Class, building:ClassOfClassOfWindow ;
     rdfs:label "All Windows Of A Structure Unit"@en ;
@@ -1136,6 +1161,11 @@ building:Detached a building:BuiltForm ;
     rdfs:comment "An instance of `building:BuiltForm` that is a standalone residential building that is not attached to any other building or structure. It is typically designed for a single family, offering privacy and exclusive use of the surrounding land, which may include a garden, driveway, or garage. " ;
     rdfs:subClassOf building:StructureUnitState .
 
+building:DomesticEnergyRelatedCosts a rdfs:Class ;
+    rdfs:label "Domestic Energy Related Costs"@en-gb ;
+    rdfs:comment "A `building:CostEstimate` that is an estimate of the energy-related costs for a domestic `building:StructureUnit`." ;
+    rdfs:subClassOf building:CostEstimate .
+
 building:DomesticHeatingCostEstimate a building:DomesticEnergyRelatedCosts ;
     rdfs:label "Domestic Heating Cost Estimate"@en-gb ;
     rdfs:comment "A `building:CostEstimate` that is an estimate of the cost of heating a domestic `building:StructureUnit`." ;
@@ -1158,7 +1188,8 @@ building:DoubleGlazing a building:GlazingType ;
 
 building:MultipleGlazing a building:GlazingType ;
     rdfs:label "Multiple Glazing";
-    rdfs:comment "An instance of `building:GlazingType` that that consists of more than one pane of glass, such as double or triple glazing, to improve thermal insulation." .
+    rdfs:comment "An instance of `building:GlazingType` that that consists of more than one pane of glass, such as double or triple glazing, to improve thermal insulation." ;
+    rdfs:subClassOf building:Window .
 
 building:DoubleGlazingAfter2002 a building:GlazingType ;
     rdfs:label "Double Glazing After2002" ;
@@ -2760,12 +2791,12 @@ building:AccessPointState a rdfs:Class ;
 
 building:ClassOfAccessPoint a rdfs:Class ;
     rdfs:label "Class of Access Point Location" ;
-    rdfs:comment "An `ies:ClassOfLocation` that acts as a classifier for types of AccessPoint, e.g., pedestrian-only access, vehicular access, or mixed-use access points." ;
+    rdfs:comment "An `building:ClassOfLocation` that acts as a classifier for types of AccessPoint, e.g., pedestrian-only access, vehicular access, or mixed-use access points." ;
     rdfs:subClassOf building:ClassOfBuiltEntity .
 
 building:ClassOfAccessPointState a rdfs:Class ;
     rdfs:label "Class of Access Point State" ;
-    rdfs:comment "An `ies:ClassOfLocationState` that acts as a classifier for types of AccessPointState, e.g., open, closed, restricted, or temporarily diverted access points." ;
+    rdfs:comment "An `building:ClassOfLocationState` that acts as a classifier for types of AccessPointState, e.g., open, closed, restricted, or temporarily diverted access points." ;
     rdfs:subClassOf building:ClassOfBuiltEntityState .
 
 # Classifier for access mode (parallel to AccessPointByLevel)
@@ -2868,7 +2899,7 @@ building:RampState a rdfs:Class ;
 building:ClassOfRamp a rdfs:Class ;
     rdfs:label "Class of Ramp" ;
     rdfs:comment "A class that represents a category of `building:Ramp` based on shared characteristics." ;
-    rdfs:subClassOf ies:ClassOfBuiltEntity .
+    rdfs:subClassOf building:ClassOfBuiltEntity .
 
 
 ### Step
@@ -2889,7 +2920,7 @@ building:StepState a rdfs:Class ;
 building:ClassOfStep a rdfs:Class ;
     rdfs:label "Class of Step" ;
     rdfs:comment "A class that represents a category of `building:Step` based on shared characteristics." ;
-    rdfs:subClassOf ies:ClassOfBuiltEntity .
+    rdfs:subClassOf building:ClassOfBuiltEntity .
 
 ### Staircase
 
@@ -2930,7 +2961,7 @@ building:BarrierState a rdfs:Class ;
 building:ClassOfBarrier a rdfs:Class ;
     rdfs:label "Class of Barrier" ;
     rdfs:comment "A class that represents a category of `building:Barrier` based on shared characteristics." ;
-    rdfs:subClassOf ies:ClassOfBuiltEntity .
+    rdfs:subClassOf building:ClassOfBuiltEntity .
 
 
 ### Turnstile
@@ -2949,7 +2980,7 @@ building:TurnstileState a rdfs:Class ;
 building:ClassOfTurnstile a rdfs:Class ;
     rdfs:label "Class of Turnstile" ;
     rdfs:comment "A class that represents a category of `building:Turnstile` based on shared characteristics." ;
-    rdfs:subClassOf ies:ClassOfBuiltEntity .
+    rdfs:subClassOf building:ClassOfBuiltEntity .
 
 ### Elevator
 building:Elevator a rdfs:Class ;
@@ -2967,7 +2998,7 @@ building:ElevatorState a rdfs:Class ;
 building:ClassOfElevator a rdfs:Class ;
     rdfs:label "Class of Elevator" ;
     rdfs:comment "A class that represents a category of `building:Elevator` based on shared characteristics." ;
-    rdfs:subClassOf ies:ClassOfBuiltEntity .
+    rdfs:subClassOf building:ClassOfBuiltEntity .
 
 
 ### Gate
@@ -2986,7 +3017,7 @@ building:GateState a rdfs:Class ;
 building:ClassOfGate a rdfs:Class ;
     rdfs:label "Class of Gate" ;
     rdfs:comment "A class that represents a category of `building:Gate` based on shared characteristics." ;
-    rdfs:subClassOf ies:ClassOfBuiltEntity .
+    rdfs:subClassOf building:ClassOfBuiltEntity .
 
 #####################  Obstructed Access Point An Event ########################
 building:ObstructionEvent a rdfs:Class ;
@@ -3013,8 +3044,8 @@ building:BasementState a rdfs:Class ;
 
 building:ClassOfSite a rdfs:Class ;
   rdfs:label "Class of Site" ;
-  rdfs:comment "An `ies:ClassOfLocation` that classifies `building:Site`" ;
-  rdfs:subClassOf ies:ClassOfLocation .
+  rdfs:comment "An `building:ClassOfLocation` that classifies `building:Site`" ;
+  rdfs:subClassOf building:ClassOfLocation .
 
 building:Site a rdfs:Class ;
   rdfs:label "Site" ;
@@ -3030,8 +3061,8 @@ building:SiteState a rdfs:Class ;
 
 building:ClassOfSiteState a rdfs:Class ;
   rdfs:label "Class of Site State" ;
-  rdfs:comment "An `ies:ClassOfLocationState` that classifies `building:SiteState`" ;
-  rdfs:subClassOf ies:ClassOfLocationState .
+  rdfs:comment "An `building:ClassOfLocationState` that classifies `building:SiteState`" ;
+  rdfs:subClassOf building:ClassOfLocationState .
 
 
 ###################  Minimal CRS ###########################
@@ -3061,7 +3092,7 @@ building:hasCoordinateReferenceOf a owl:ObjectProperty ;
 building:LevelRelativeToSurface a rdfs:Class ;
     rdfs:label "Level Relative to Surface" ;
     rdfs:comment "An `ies:Characteristic` that indicates the level the element relative to the natural surface level, such as above, below, or at surface level." ;
-    rdfs:subClassOf ies:Characteristics, ies:ClassOfLocation .
+    rdfs:subClassOf ies:Characteristic, building:ClassOfLocation .
 
 building:AboveSurfaceLevel a building:LevelRelativeToSurface ;
     rdfs:label "Access Above Surface Level" ;
@@ -3620,7 +3651,7 @@ building:glass a ies:Stuff ;
 building:GlassPortion a rdfs:Class, building:ClassOfStuffPortion ;
     rdfs:label "Glass Portion" ;
     rdfs:comment "An `ies:Entity` that is a portion of `building:glass`." ;
-    rdfs:subClassOf building:StuffPortionbuilding:BuildingMaterial .
+    rdfs:subClassOf building:StuffPortion, building:BuildingMaterial .
 
 
 ### Polycarbonate
@@ -3704,18 +3735,18 @@ building:hasCombinedSurfaceArea a owl:ObjectProperty ;
 
 building:ClassOfClassOfRoofSection a rdfs:Class ;
     rdfs:label "Class of Class of Roof Section" ;
-    rdfs:comment "A class that represents a category of `ies:ClassOfRoofSection` based on shared characteristics." ;
-    rdfs:subClassOf ies:ClassOfRoofSection .
+    rdfs:comment "A class that represents a category of `building:ClassOfRoofSection` based on shared characteristics." ;
+    rdfs:subClassOf building:ClassOfRoofSection .
 
 building:ClassOfClassOfRoofSection a rdfs:Class ;
     rdfs:label "Class of Class of Roof Section" ;
-    rdfs:comment "A class that represents a category of `ies:ClassOfRoofSection` based on shared characteristics." ;
-    rdfs:subClassOf ies:ClassOfBuiltEntity .
+    rdfs:comment "A class that represents a category of `building:ClassOfRoofSection` based on shared characteristics." ;
+    rdfs:subClassOf building:ClassOfBuiltEntity .
 
 building:RoofSectionsByCompassOrientation a rdfs:Class, building:ClassOfClassOfRoofSection ;
     rdfs:label "Roof Sections By Aspect" ;
     rdfs:comment "A `ies:ClassOfClassOfRoofSection` that classifies roof sections by their  compass orientation" ;
-    rdfs:subClassOf ies:ClassOfRoofSection .
+    rdfs:subClassOf building:ClassOfRoofSection .
 
 # 8-point compass classes for roof sections
 
@@ -4078,8 +4109,8 @@ building:FloatingStructure a rdfs:Class ;
 
 building:LocationAsBuildingLine a rdfs:Class ;
     rdfs:label "Location As Building line" ;
-    rdfs:comment "An `ies:ClassOfLocation`" ;
-    rdfs:subClassOf ies:ClassOfLocationState .  # class of state
+    rdfs:comment "An `building:ClassOfLocation`" ;
+    rdfs:subClassOf building:ClassOfLocationState .  # class of state
 
 
 ### Building Internal Division
