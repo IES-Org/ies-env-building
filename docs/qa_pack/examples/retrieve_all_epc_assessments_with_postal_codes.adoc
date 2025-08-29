@@ -11,7 +11,7 @@ select ?subj ?postal_code ?assessment {
     ?subj ies:inLocation ?location .
     ?location a ?loc_type .
     ?loc_type rdfs:subClassOf* ies:Location .
-    ?location a ies:Location .
+#     ?location a ies:Location .
     ?postal_code a ies:PostalCode .
     ?location ies:isIdentifiedBy ?postal_code .  # location must be a postal code
     ?postal_code ies:representationValue ?postal_code_repr .

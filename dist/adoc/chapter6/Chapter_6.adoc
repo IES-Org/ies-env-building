@@ -1,0 +1,940 @@
+
+= Ordnance Survey National Geographic Database
+
+We need to accommodate selected data attributes from the Ordnance Survey National Geographic Database (OS NGD).  The changes have been made to respond to these requirements.  In same case we simply highlight how the existing work might be used to reflect the requirements.
+
+OS NGD is a rich, authoritative source of identifiers, classifications, and geometries for features across Great Britain. In this extension, we treat the OS NGD outputs in a realist 4D manner: a Site, Building, or Space in our model represents an enduring real-world entity, located in a spatio-temporal extent; while the “shape” of that entity—its geographic extent—is simply one of many properties associated with its URI. This means we can attach OS NGD geometries as representations of those things without conflating the representation with the thing itself.
+
+OS NGD datasets are focussed on features. Features cover a broad range of entities, including buildings, roads, and natural features. In the OS dataset they are defined by their geometry (shape), attributes (properties), and relationships to other features. The OS datasets are divided into collections, each representing a specific type of feature or set of related features, like buildings, land features, and water features.  In this extension, we focus on the built environment, particularly buildings and their attributes.
+
+== A brief diversion into geo-spatial deficiencies
+
+OS NGD datasets are focussed on features of the built environment.  Yet, they need to be placed on earth with reference to some coordinate system.  In IES and its 4d approach geo-spatial concepts are receiving a lot of attention, with a more comprehensive treatment expected in IES V6.  The present use cases do not really call for that degree of sophistication.
+
+We preserve the canonical OS identifiers (UUIDs in the NGD) and associate them with stable instance URIs, adding coordinate-based representations as supplementary properties. 
+
+In the short term, we continue to use our existing ies:ISO19125-WKT pattern for Well-Known Text geometries; when the broader GeoSPARQL-based framework in IES V6 becomes available, these representations can be transitioned with minimal disruption to the core ontology.
+
+== OS ID
+
+The Ordnance Survey recently moved from long numeric Topographic Identifiers (TOIDs) to Universally Unique Identifiers (UUIDs) as part of its transition to the National Geographic Database (NGD) data platform. TOIDs, familiar from OS MasterMap, were persistent numeric strings prefixed with “osgb” that identified individual topographic features. In the NGD, features such as Sites, Buildings, and Administrative Boundaries are now assigned 128-bit UUIDs. These identifiers are globally unique, opaque (no embedded meaning), and remain stable for the life of the feature. UUIDs bring the NGD in line with modern data integration practices, avoid the format constraints of TOIDs, and simplify linking OS features across datasets and APIs.
+
+We add an `rdfs:subClassOf` `ies:GeoIdentity` defined as "An `ies:GeoIdentity` that is the persistent unique identifier assigned by Ordnance Survey UK to a real-world geographic feature within its authoritative datasets, such as the OS MasterMap Topography Layer. An OSID enables the consistent referencing of a feature over time, even if its geometry or attributes change. It is assigned when the feature is first captured in the dataset and remains in place until the feature is removed."
+
+== Sample datasets
+
+We have a number of datasets covering around 50,000 buildings in Exeter. They are all taken from the buildings collection: buildings, building access locations, building lines, and building parts.  Throughout we try to focus on just two buildings in order to have a consistent set of examples.
+
+We have chosen OS ID 53236cb8-9402-40ef-942d-f752df3dea11, which corresponds to two UPRNs 100040214089, 100040214088 which is Fairwinds; Franklyn Drive; Exeter; EX2 9HR and OS ID 9ca476de-7c93-4335-b58b-83d9752e8058, with 15 UPRNs at the Royal Devon and Exeter Hospital.
+
+== Buildings
+
+=== Building as Part of a Site
+
+Our sample data does not include site specific data, but some indication is provided in the following manner.  There is a building site mapping file and additionally there is a site classification for the primary site the the building is part of.  We analyze that here.
+
+The building file references a code list for OS Land Use Tier A value found link:https://docs.os.uk/osngd/code-lists/code-lists-overview/oslandusetieravalue[here].  It is similar to the building use code list, but is more focused on the land use of the site.  It is a flat list of values, with no hierarchy.
+
+We compared the list provided with the StateClassifiedByUse earlier and found the following differences:
+
+. Government Services.  The earlier list has `building:PublicAdministrationUse` which is a sub-class of `building:CommunityServicesUse`, we change that to `building:GovernmentOrPublicAdministrationUse`.
+
+. There were two additional "unknown" values: Unknown Artificial and Unknown Natural.  We reviewed the existing "unknown" classifiers and replaced them with `building:UnknownArtificialUse` and `building:UnknownNaturalUse`.
+
+With these adjustments we have a unified UseStateClassifier that can be used for Sites, Structures, and StructureUnits.
+
+Finally we created `building:Site`, `building:SiteState`, and the ClassOfxxx classes.
+
+Returning to the sample data, at Fairwinds we have:
+
+```turtle
+ex:Fairwinds_PrimarySite a building:Site ;
+    rdfs:label "The primary site of Fairwinds" ;
+    ies:isIdentifiedBy ex:osid_53bbc04f-db04-45a9-8225-5efc2e4fb812 .
+
+ex:Fairwinds ies:inLocation ex:Fairwinds_PrimarySite .
+    
+ex:FairwindsPrimarySiteState a building:SiteState, building:MedicalOrHealthUse ;
+    rdfs:label "The state of Fairwinds as a primary site" ;
+    ies:isStateOf ex:Fairwinds_PrimarySite .
+```
+
+Notice that the site use state differs from the building use state, which is residential. 
+
+We see the pattern repeated with RDE Hospital, whose primary site is mixed use, but the building is health use:
+
+```turtle
+
+ex:osid_6a22b43f-75b5-48ca-a24e-2a643956b2f7 a building:OSID ;
+    ies:hasRepresentationValue "6a22b43f-75b5-48ca-a24e-2a643956b2f7" .
+
+ex:RDEHospital_PrimarySite a building:Site ;
+    rdfs:label "The primary site of RDE Hospital" ;
+    ies:isIdentifiedBy ex:osid_6a22b43f-75b5-48ca-a24e-2a643956b2f7 .
+
+ex:RDEHospital ies:inLocation ex:RDEHospital_PrimarySite .
+
+ex:RDEHospital_PrimarySite_State a building:SiteState, building:MixedUse ;
+    ies:isStateOf ex:RDEHospital_PrimarySite .
+```
+
+=== Boundary
+
+OS NGD collapses together types of regions and types of boundaries. The values in question map to the types of institutional regions.  Some are related to defining areas of specific purposes, like administrative boundaries.   Others though describe types of boundaries in the natural environment, like hedge, or tree canopy.  Others still are from the built environment, like wall.  We only focus on the latter here.
+
+As mentioned earlier, OS NGD attaches geographic shapes to features.  The shapes are listed in wkt format as listed in the table below:
+
+[cols="1,2", options="header"]
+|===
+| Geometry Type
+| Interpretation
+
+| POINT
+| A single location in space (x, y) — may also include Z (elevation) and/or M (measure).
+
+| LINESTRING
+| A connected sequence of points forming a continuous line.
+
+| POLYGON
+| A closed shape with one exterior boundary and optional interior holes.
+
+| MULTIPOINT
+| A set of individual points.
+
+| MULTILINESTRING
+| A set of individual linestrings.
+
+| MULTIPOLYGON
+| A set of individual polygons.
+
+| GEOMETRYCOLLECTION
+| A collection of different geometry types (e.g., a point and a polygon together).
+
+| TRIANGLE
+| A polygon with exactly three vertices.
+
+| TIN
+| Triangulated Irregular Network — a set of connected triangles representing a surface.
+
+| POLYHEDRALSURFACE
+| A three-dimensional surface composed of polygons.
+
+| CIRCULARSTRING
+| A curved line defined by a sequence of points using arcs.
+
+| COMPOUNDCURVE
+| A continuous curve made from connected straight and curved segments.
+
+| CURVEPOLYGON
+| A polygon whose edges can include curves as well as straight lines.
+
+| MULTICURVE
+| A set of curve geometries (could be linestrings or other curves).
+
+| MULTISURFACE
+| A set of surface geometries (could be polygons or curve polygons).
+
+| CURVE
+| A generalised curve type (may be linestring or curved).
+
+| SURFACE
+| A generalised surface type (may be polygon or curve polygon).
+
+| Dimensional Variants (Z, M, ZM)
+| Extensions of any geometry to include elevation (Z), measure (M), or both (ZM).
+
+| EMPTY
+| Any geometry type with no spatial content, e.g., `POLYGON EMPTY`.
+|===
+
+While waiting for IES 6.x to be released with an enhanced geo-spatial model, we continue to use our existing practice of recording the wkt as text and if required, recording each vertex as an `ies:GeoPoint`.
+
+The provided boundary for Fairwinds is shown below; the boundary is indicated in white at the top-left of the image. Notice how it corresponds to the shape of the building.
+
+image::fairwinds_boundary.png[Fairwinds boundary]
+
+The Fairwinds WKT polygon from the Ordnance Survey NGD dataset, whose coordinates were in British National Grid (EPSG:27700) — measured in metres east and north from a false origin in the Isles of Scilly. While this format is perfect for UK-centric GIS work, it isn’t directly usable in Google mapping tools, which expect WGS84 latitude/longitude. To make it compatible, we first parsed the WKT into a geometry object and reprojected each vertex from EPSG:27700 into EPSG:4326, producing a list of [longitude, latitude] pairs in decimal degrees. This gave us a location in Devon, southwest England, but in a raw coordinate list. Since Google My Maps prefers KML, we then wrapped those transformed coordinates in a minimal KML structure, closing the polygon ring and adding basic style definitions. 
+
+This shows the importance of knowing the coordinate reference system together with the references.  IES has ies:ISO19125-WKT which is the equivalent of the ISO19125.  In order to accommodate this we have a placeholder group of classes and relationships:
+
+```turtle
+building:CoordinateReferenceSystem a rdfs:Class ;
+    rdfs:subClassOf ies:Thing ;
+    rdfs:label "Coordinate Reference System" ;
+    rdfs:comment "A defined coordinate system with an associated reference frame for interpreting coordinates, e.g., EPSG:27700." .
+
+building:epsg_27700 a building:CoordinateReferenceSystem ;
+    rdfs:label "EPSG 27700" ;
+    rdfs:comment "The equivalent of epsg:27700; which is known as OSGB 1936 / British National Grid" .
+
+building:epsg_4326 a building:CoordinateReferenceSystem ;
+    rdfs:label "EPSG 4326" ;
+    rdfs:comment "The equivalent of epsg:4326; which is known as WGS 84" .
+
+building:hasCoordinateReferenceOf a owl:ObjectProperty ;
+    rdfs:label "has Coordinate Reference Of" ;
+    rdfs:comment "A relationship that indicates how the given `ies:GeoRepresentation` should be interpreted" ;
+    rdfs:domain ies:GeoRepresentation ;
+    rdfs:range building:CoordinateReferenceSystem .
+```
+
+We are then able to supplement the data on Fairwinds with the boundary.
+
+```turtle
+ex:Loc_Fairwinds a ies:Location ;
+    rdfs:label "The location which is the area of earth covered by Fairwinds" ;
+    ies:isRepresentedAs [ 
+        a ies:ISO19125-WKT ;
+        ies:representationValue "POLYGON((290692.95 91519.05,290700.043 91523.487,290697.638 91527.335,290702.637 91530.459,290705.042 91526.611,290715.65 91533.2,290717.349 91530.472,290718.845 91531.404,290720.837 91528.206,290719.341 91527.274,290720.85 91524.85,290712.95 91519.9,290711.686 91521.965,290704.934 91517.696,290706.35 91515.45,290707.776 91513.168,290702.62 91509.946,290701.194 91512.227,290700.776 91511.966,290700.338 91511.692,290698.35 91510.45,290692.95 91519.05))" ;
+        building:hasCoordinateReferenceOf building:epsg_27700 ;
+    ] .
+```
+
+Finally, we simply place Fairwinds at that location.
+
+```turtle
+ex:Fairwinds_Boundary_State a building:BuildingState ;
+    ies:isStateOf ex:Fairwinds ;
+    ies:inLocation ex:Loc_Fairwinds .
+```
+
+Notice that we use a `building:BuildingState` here; not because we think Fairwinds will move but we can anticiapte that the boundary may change because of alterations and additions.
+
+=== Building age period and year
+
+These attributes are intended for recording the period when the building was built. The pattern is well estabilished in previous work.  Created the period and attach it as a state to the building as an instance of `building:ConstructedState`.
+
+Fairwinds:
+
+```turtle
+ex:FairwindsConstructedPeriod a building:ConstructedInPeriod ;
+    rdfs:label "1960-1979" ;
+    ies:startsIn iso8601:1960-01-01 ;
+    ies:endsIn iso8601:1979-12-31 .
+
+[] a building:ConstructedState ;
+    ies:inPeriod ex:FairwindsConstructedPeriod ;
+    building:isStateOf ex:Fairwinds .
+```
+
+and for RDEHospital_main:
+
+```turtle
+[] a building:ConstructedState ;
+    ies:isStateOf ex:RDEHospital_Main ;
+    ies:inPeriod [
+        a building:ConstructedInPeriod ;
+        ies:startsIn iso8601:1945-01-01 ;
+        ies:endsIn iso8601:1959-12-31 
+    ] .
+```
+
+For a slightly condensed version.
+
+=== Building description
+
+Despite its nomenclature, the attribute “building part description” has among its possible values both types of built elements and types of buildings; in addition to that, the latter classify buildings either according to their function – like and “Shelter” and “Air Traffic Control Power” – or according to their built form or structural conditions – such as “Floating Structure” , “Building under Construction”, and “Ruined Building”. Overall, mapping this information will only require minor additions to our pre-existing classification of building purposes and built forms.
+
+link:https://docs.os.uk/osngd/code-lists/code-lists-overview/buildingpartdescriptionvalue[See code values]
+
+We followed this overall approach to classifying the list:
+
+1.	Is it a Building (vs non-building Structure)?
+•	Building if its primary identity is occupiable/use-specific (e.g., Boat House, Multistorey Car Park, Signal Box).
+•	Non-building Structure if primarily infrastructural/utility/landmark with incidental occupancy (e.g., Water Tower, Lighthouse, Windmill—edge cases may still be Buildings when designed for occupation).
+2.	Entity vs State
+•	Entity → classify at the Building or Structure level, for example, Lighthouse, Castle, Bell Tower, Air Traffic Control Tower.
+•	State → classify as BuildingState/StructureState of some underlying Building/Structure. For example, Building Under Construction, Ruined Building, Building With Car Park on Roof / Path on Roof.
+3.	If it’s a subdivision (apartment/shop/tenancy) → StructureUnit and its changes → StructureUnitState.
+4.	If it’s fabric (walls/roofs/windows/shafts/attached towers, etc.) → Built Elements layer (outside Structure/Building/Unit classes), possibly attached as parts of a StructureState.
+
+This list together with the earlier work yields the following practical taxonomies; classification by use is in a later section).
+
+---
+
+* Structure (see building:Structure)
+** Bell Tower (see building:BellTower)
+** Bore Hole (see building:BoreHole)
+** Building (see building:Building)
+*** Air Traffic Control Tower (see building:AirTrafficControlTower)
+*** Boat House (see building:BoatHouse)
+*** Castle (see building:Castle)
+*** Columbarium (see building:Columbarium)
+*** Kiln (see building:Kiln)
+*** Lighthouse (see building:Lighthouse)
+*** Martello Tower (see building:MartelloTower)
+*** Multistorey Car Park (see building:MultistoreyCarPark)
+*** Pagoda (see building:Pagoda)
+*** Police Call Box (see building:PoliceCallBox)
+*** Roofed Bandstand (see building:RoofedBandstand)
+*** Shelter (see building:Shelter)
+*** Signal Box (see building:SignalBox)
+*** Static Caravan Or Mobile Home (see building:StaticCaravanOrMobileHome)
+*** Tomb (see building:Tomb)
+*** Wheel House (see building:WheelHouse)
+*** Windmill (see building:Windmill)
+** Cable Bridge (see building:CableBridge)
+** Castle Wall (see building:CastleWall)
+** Clock Tower (see building:ClockTower)
+** Crypt (see building:Crypt)
+** Fog Horn (see building:FogHorn)
+** Gantry (see building:Gantry)
+** Hide (see building:Hide)
+** Lych Gate (see building:LychGate)
+** Motor Vehicle Weighbridge (see building:MotorVehicleWeighbridge)
+** Rail Vehicle Weighbridge (see building:RailVehicleWeighbridge)
+** Roofed Clock Tower (see building:RoofedClockTower)
+** Roofed Shaft (see building:RoofedShaft)
+** Roofed Tower (see building:RoofedTower)
+** Roofed Well (see building:RoofedWell)
+** Stand (see building:Stand)
+** Telecommunications Mast (see building:TelecommunicationsMast)
+** Terraces (see building:Terraces)
+** Travelling Crane (see building:TravellingCrane)
+** Vehicle Dip (see building:VehicleDip)
+** Water Pumping Chamber (see building:WaterPumpingChamber)
+** Water Tower (see building:WaterTower)
+** Weir (see building:Weir)
+** Well (see building:Well)
+** Wind Pump (see building:WindPump)
+
+---
+
+* Built Entity (see building:BuiltEntity)
+** Access Point (see building:AccessPoint)
+*** Access Pedestrian And Vehicular (see building:AccessPedestrianAndVehicular)
+*** Access Pedestrian Only (see building:AccessPedestrianOnly)
+*** Access Vehicular Only (see building:AccessVehicularOnly)
+*** Constrained Access (see building:ConstrainedAccessPoint)
+*** Emergency Access (see building:EmergencyAccess)
+*** Facilitated Access (see building:FacilitatedAccessPoint)
+*** Primary Public Access (see building:PrimaryPublicAccess)
+*** Private Access (see building:PrivateAccess)
+*** Public Access (see building:PublicAccess)
+*** Unconstrained Access (see building:UnconstrainedAccessPoint)
+** Arch (see building:Arch)
+** Archway (see building:Archway)
+** Barrier (see building:Barrier)
+** Building And Made Surface (see building:BuildingAndMadeSurface)
+** Built Entity Section (see building:BuiltEntitySection)
+*** Floor Section (see building:FloorSection)
+*** Roof Section (see building:RoofSection)
+*** Wall Section (see building:WallSection)
+** Elevator (see building:Elevator)
+** Floor (see building:Floor)
+** Gate (see building:Gate)
+** Pergola (see building:Pergola)
+** Ramp (see building:Ramp)
+** Roof (see building:Roof)
+** Roofed Chimney (see building:RoofedChimney)
+** Roofed Leat (see building:RoofedLeat)
+** Roofed Outfall (see building:RoofedOutfall)
+** Staircase (see building:StairCase)
+** Step (see building:Step)
+** Supported Roofed Conveyor (see building:SupportedRoofedConveyor)
+** Turnstile (see building:Turnstile)
+** Ventilation Shaft (see building:VentilationShaft)
+** Wall (see building:Wall)
+** Waterwheel (see building:Waterwheel)
+** Window (see building:Window)
+
+=== Physical State of the Building
+
+The OS NGD classifies the physical state of a feature using a controlled vocabulary, where each value represents a specific condition or status (such as "existing", "proposed", "demolished", etc.) as defined by the OS NGD PhysicalStateValue code list. This enables consistent representation of the current or intended state of buildings and other features across datasets.
+
+We implement this as a powertype of `ies:PhysicalState` as illustrated in the diagram below:
+
+
+diagram_spec::{diagram_specs}/physicalstate.ttl
+
+image::BuildingClassifiersForPhysicalState.png[Building Classifiers For Physical State]
+
+This is very simply deployed in our sample data as:
+
+```turtle
+ex:FairwindsPhysicalStateAtOSMeasurement a building:BuiltState ;
+    ies:isStateOf ex:Fairwinds ;
+    rdfs:label "The physical state of Fairwinds at OS measurement" .
+```
+
+and 
+
+```turtle
+ex:RDEHospitalPhysicalStateAtOSMeasurement a building:BuiltState ;
+    ies:isStateOf ex:RDEHospital_Main ;
+    rdfs:label "The physical state of RDE Hospital at OS measurement" .
+```
+
+=== Building Use
+
+We currently have a `building:MainPurposeOfUse`, which applies at the level of `building:StructureUnit` and contains only the distinction between residential and commercial. This was in order to accommodate specific assessments for domestic energy performance which is measured on single units at a time. We replace it with a combined code list as set out in diagram below:
+
+diagram_spec::{diagram_specs}/mainuse.ttl
+
+image::Main Use Classifiers.png[Main Use Classifiers]
+
+Notice that we are classifying at `ies:State` level in order to accommodate the possibility of any of `building:Site`, `building:Structure`, and `building:StructureUnit` having a use listed by this classifier.
+
+This operates as follows:
+
+If we have a building `ex:MyBuilding a building:Building .`; with a state `ex:MyBuildingState a building:BuildingState ; ies:isStateOf ex:MyBuilding .` we can deduce that is can be classified by `building:ClassifiedByUse`.  If we *in addition* have `ex:MyBuildingState a building:BuildingState, building:CommercialUse .` we are additionally asserting that it is a commercial building.
+
+If we had only said `ex:MyBuildingState a building:CommercialUse .` we would not be able to deduce that it is a state of a building, only that is a state of *something* that has a commercial use.
+
+We then complete the full OS NGD code list.
+
+The complete classification hierarchy is shown in summary below:
+
+==== Building Use – Hierarchy (States Classified by Use)
+
+===== Residential
+* `{prefix}ResidentialUse`
+
+===== Commercial
+
+* `{prefix}CommercialUse`
+** `{prefix}CommercialRetailUse`
+** `{prefix}CommercialIndustrialOrManufacturingUse`
+** `{prefix}CommercialDistributionOrStorageUse`
+** `{prefix}CommercialAnimalServicesUse`
+** `{prefix}CommercialOtherUse`
+
+===== Community Services
+* `{prefix}CommunityServicesUse`
+** `{prefix}CommunityEmergencyServicesUse`
+** `{prefix}CommunityReligiousWorshipUse`
+** `{prefix}CommunityFuneraryUse`
+** `{prefix}CommunityOtherUse`
+
+===== Public Administration
+* `{prefix}PublicAdministrationUse`
+
+===== Health
+* `{prefix}HealthUse`
+
+===== Education
+* `{prefix}EducationUse`
+
+===== Hospitality & Temporary Stay
+* `{prefix}HospitalityAndTemporaryStayUse`
+
+===== Leisure & Culture
+* `{prefix}LeisureAndCultureUse`
+** `{prefix}LeisureAttractionOrActivityUse`
+** `{prefix}SportsAttractionOrFacilityUse`
+** `{prefix}HistoricUse`
+
+===== Transport & Mobility
+* `{prefix}TransportAndMobilityUse`
+** `{prefix}TransportAirUse`
+** `{prefix}TransportRailUse`
+** `{prefix}TransportRoadTrackOrPathUse`
+** `{prefix}TransportWaterUse`
+
+===== Utilities & Environmental Protection
+* `{prefix}UtilitiesAndEnvironmentalProtectionUse`
+
+===== Defence
+* `{prefix}DefenceUse`
+
+===== Agriculture & Aquaculture
+* `{prefix}AgricultureAndAquacultureUse`
+
+===== Construction (Transitional)
+* `{prefix}ConstructionTransitionalUse`
+
+===== Mixed or Unknown
+* `{prefix}MixedOrUnknownUse`
+** `{prefix}MixedUse`
+** `{prefix}UnknownUseCategory`
+** `{prefix}UnknownSpecificUse`
+
+We retrofit this new pattern into our previous example as follows:
+
+```turtle
+ex:ST_255cc2f0 a building:ResidentialDwelling ;
+  ...
+```
+
+becomes
+
+```turtle
+ex:ST_255cc2f0 a building:ResidentialUse, building:StructureUnitState ;
+    rdfs:label "At the time of  assessment, 53 Woodbine is residential dwelling." ;
+    ies:isPartOf ex:PROTO_ST_5a5 ;
+    ies:isStateOf ex:PROTO_da6be1e8 .
+```
+
+For our two new sample buildings we have:
+
+```turtle
+ex:Fairwinds_ResidentialUse a building:ResidentialUse, building:BuildingState ;
+    rdfs:label "A state when Fairwinds is a residential use building" ;
+    ies:isStateOf ex:Fairwinds .
+```
+
+and 
+
+```turtle
+ex:RDEHospital_MixedUse a building:MixedUse, building:BuildingState ;
+    rdfs:label "A state when RDE Hospital is a health use building" ;
+    ies:isStateOf ex:RDEHospital_Main .
+```
+
+=== Building Construction Material
+
+The sample data includes an indication of the construction material of the building.  Material is a complex subject that essentially divides into two main themes: material that can be counted, like bricks, and material that is a portion of a larger whole, like concrete.  In common English, we have three (if not four) uses for the word "concrete": "I need 30 cubic meters of concrete for my foundation" (a portion of concrete), "My floors are made of concrete" (concrete as a classifier); and "concrete is a mix of sand, stone, water, and cement" (concrete substance).  While we are mainly interested in the classifier, we have modelled the other two.
+
+==== A repeatable use pattern
+
+In this section we illustrate a repeatable use pattern for construction material.  We start by illustrating the countable pattern and the substance pattern.
+
+```turtle
+building:Brick a rdfs:Class, ies:ClassOfEntity ; 
+    rdfs:label "Brick" ;
+    rdfs:comment "An `ies:entity` that is made from fired clay, typically used in construction for walls, pavements, and other structures." ;
+    rdfs:subClassOf ies:Entity . 
+
+building:concrete a ies:Stuff 
+    rdfs:label "concrete" ;
+    building:isSumOf building:ConcretePortion ;
+    rdfs:comment "An instance of `ies:Stuff` that is composed of aggregate (stone, sand) bound with cement and water." .
+
+building:ConcretePortion a rdfs:Class, building:ClassOfStuffPortion ;
+    rdfs:label "Concrete Portion" ;
+    rdfs:comment "An `ies:Entity` that is a portion of `building:Concrete`" ;
+    rdfs:subClassOf building:StuffPortion .
+```
+
+Notice that we follow the convention of using lower case name for instances, like `ies:Stuff`.  `ies:Stuff` is the pattern we adopt for uncountable material, like concrete, while `ies:ClassOfEntity` is the pattern we adopt for countable material, like bricks.
+
+While we can talk of a brick, we can't of "a concrete", we need a *portion* of concrete.  Further, we assert that `building:concrete` is made up of `building:ConcretePortion`s. 
+
+===== The "made of" classifier
+
+Recognizing that many `ies:Entity` s can be used as a construction material, we provide a broad property `building:madeOf` with a domain of `ies:Entity` and a range of `ies:ClassOfEntity`.  This allows us to directly express the construction material used.
+
+We illustrate this with an example of a building that is made of bricks and concrete.  We use the `building:Building` class to represent the physical structure of the building, and we use the `building:madeOf` property to indicate the materials used in its construction.
+
+```turtle
+ex:MyHouse a building:Building ;
+    rdfs:label "My House" ;
+    rdfs:comment "An instance of `building:Building` that represents the physical structure of my house." .
+
+ex:MyHouse building:madeOf building:Brick .
+ex:MyHouse building:madeOf building:ConcretePortion .
+```
+
+There is the ontological/philosophical question of whether a building can retain its identity if its material composition changes.  We suggest that the answer is no.
+
+===== When the domain is a class
+
+We also need to cover the situation where we are asserting the construction material of a class of entities.  For example, "all the floors in the house are made of concrete".  In this case, we are not talking about a specific instance of a wall, but rather a class of walls that share a common material. 
+
+We introduce the relationship `building:eachMemberIsMadeOf` with a domain of `ies:ClassOfEntity` and a range of `ies:ClassOfEntity`.  This allows us to express that all members of a class are made from the same material.  This is illustrated below:
+
+```turtle
+ex:TheConcreteInMyHouseNow a building:ConcretePortion ;
+    rdfs:label "The Concrete In My House" ;
+    rdfs:comment "An instance of `building:ConcretePortion` that is the specific concrete used in my house during the state MyHouseNow." ;
+    ies:isPartOf ex:MyHouse .
+
+ex:AllWallsInMyHouseNow a rdfs:Class, building:ClassOfWall, ies:FiniteClassOfElement ;
+    rdfs:label "All Walls In My House" ;
+    rdfs:comment "An instance of `ies:FiniteClassOfElement` that is the specific walls used in my house during the state MyHouseNow." ;
+    rdfs:subClassOf building:Wall ;
+    ies:finiteMembershipCount 4 ;
+    building:eachMemberIsMadeOf building:Brick ;
+    ies:eachMemberIsPartOf ex:MyHouse .
+```
+
+Notice how we can use the `ies:FiniteClassOfElement` to indicate that all the walls in the house are made of concrete.  We can also use the `ies:eachMemberIsPartOf` to indicate that all the walls are part of the house.  Meaning that any specific wall I might find is made of brick, and is part of the house.
+
+==== The material taxonomy
+
+We have based this first pass taxonomy on the OS NGD code list for construction materials, which is available link:https://docs.os.uk/osngd/code-lists/code-lists-overview/constructionmaterialvalue[here]. 
+
+The diagram below illustrates the current state of the material taxonomy:
+
+diagram_spec::{diagram_specs}/material.ttl
+
+image::MaterialClassifiers.png[Material Classifiers]
+
+==== Sample data
+
+Applying this to our sample data, we have:
+
+`ex:Fairwinds building:madeOf building:Masonry .`
+
+bearing in mind that `building:Masonry` is defined as:  
+
+```turtle
+building:Masonry a rdfs:Class ;
+    rdfs:label "Masonry" ;
+    rdfs:comment "Union class representing masonry made of brick, block, or stone." .
+
+building:Brick rdfs:subClassOf building:Masonry .
+building:Block rdfs:subClassOf building:Masonry .
+building:StonePortion rdfs:subClassOf building:Masonry .
+```
+
+and
+
+`ex:RDEHospital_Main building:madeOf building:Masonry .`
+as well.
+
+In some cases the code list provides for various mixed materials, like plaster and timber.  To handle this we just would add extra `building:madeOf` statements, like:
+
+`ex:MyBuilding building:madeOf building:Plaster, building:Timber .`
+
+=== Building Roof Orientation
+
+This attribute consists of eight directional values in square metres, used for specifying the shape of a roof; more detailed about its format are provided link:https://docs.os.uk/osngd/data-structure/buildings/building-features/building[here].  For example, roofshapeaspect_areafacingnorth_m2.  "The sum of all roof face areas with an aspect >= 337.5° and < 360° or >= 0 and < 22.5°. Note that this measured area value is geometric (3D) rather than the planimetric (2D) measured area represented by geometry_area_m2."
+
+Beyond this, the data concerns the collective area size of these roof sections in the various orientations.  In order to accommodate this we add classes for each.  We will list here just the first one and the others all follow this pattern.
+
+```turtle
+building:NorthFacingRoofSectionSum a rdfs:Class, building:RoofSectionsByCompassOrientation ;
+    rdfs:label "North Facing Roof Sections" ;
+    rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents the sum of roof sections which face north.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
+    rdfs:subClassOf building:ClassOfRoofSection ;
+    ies:eachMemberIsPartOfSomeMemberOf building:Roof .
+```
+
+While we have established property patterns in IES which utilize or descend from `rdfs:type`, we add a short-cut relationship to assert the aggregate total surface area in order to facilitate understanding and expressiveness.
+
+```turtle
+building:hasCombinedSurfaceArea a owl:ObjectProperty ;
+    rdfs:label "has combined surface area" ;
+    rdfs:comment "A relationship that asserts the aggregate has particular total surface area" ;
+    rdfs:domain ies:ClassOfEntity ;
+    rdfs:range building:SurfaceArea ;
+    rdfs:subPropertyOf ies:relationship .
+```
+
+We can now assert the areas of any of the eight orientations as follows:
+
+```turtle
+ex:FairwindsNorthFacingRoofSectionsToday a building:NorthFacingRoofSectionSum ;
+    rdfs:label "Fairwinds North Facing Roof Sections" ;
+    rdfs:comment "All roof sections facing north on Fairwinds." ;
+    ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
+    building:hasCombinedSurfaceArea [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+            a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 0.0
+        ]
+    ] .
+```
+
+=== Roof Material
+
+To accommodate the roof material (source: link:https://docs.os.uk/osngd/code-lists/code-lists-overview/roofmaterialvalue[here]) into the general material taxonomy we add:
+
+- Tile
+- Slate
+- Metal
+- Plants
+- Waterproof Membrane
+- Fabric
+- Glass
+- Polycarbonate
+- Thatch
+
+In addition we add the indicate combination classes of: 
+
+- Glass or Polycarbonate
+- Tile Or Stone Or Slate
+- Waterproof Membrane Or Concrete
+
+We now have a simple classifier for roof construction material that we have seen before:
+
+At Fairwinds:
+
+`ex:FairwindsRoofNow building:isMadeOf building:TileOrStoneOrSlate .`
+
+and at RDEHospital Main:
+
+`ex:RDEMainRoofNow building:isMadeOf building:TileOrStoneOrSlate, building:Plant .`
+
+Notice that the hospital has some part of it made of vegetation (plants).  It is a granulariry choice of whether the user chooses to model it tagged to roof or the appropriate RoofSectionSum.
+
+=== Roof shape
+
+This attribute is used for specifying the shape and pitch of the roof of a building.
+
+link:https://docs.os.uk/osngd/code-lists/code-lists-overview/roofshapevalue[See code values]
+
+These code has been included as instances of the class `building:RoofShape`.  Turing to our sample data:
+
+RDE Hospital Main
+
+```turtle
+ex:RDEHospital_Main_Roof_Shape a building:RoofState, building:Pitched ;
+    ies:isStateOf ex:RDEHospital_Main .
+```
+
+and Fairwinds
+
+```turtle
+ex:Fairwinds_Roof_Shape a building:RoofState, building:Pitched ;
+    ies:isStateOf ex:Fairwinds .
+```
+
+=== Solar panel presence
+
+The existence of *any* solar panels.
+
+In the previous chapter (Scottish EPC data) we added `building:SolarPhotovoltaicSystem` as a type of `building:ElectricityGenerationSystem`.  To assert the presence of solar panels simply create an annonymous one as part of the building.
+
+Only RDE Hospital Main has solar panels thus:
+
+```turtle
+ex:RDEHospital_Main_Solar a building:BuildingState ;
+    ies:isStateOf ex:RDEHospital_Main .
+
+[] a building:SolarPhotovoltaicSystem ;
+    ies:isPartOf ex:RDEHospital_Main_Solar .
+```
+
+=== Building Connectivity
+
+The OS NGD provides a `Connectivity` attribute for buildings, which indicates how the building is connected to other buildings or structures. This is useful for understanding the relationships between buildings and their surroundings, such as whether they are physically connected or adjacent to other structures.
+
+We establish `building:Connectivity` following our usual classifier pattern.  The instance are based on link:   https://docs.os.uk/osngd/code-lists/code-lists-overview/buildingconnectivitytypevalue[here].  
+
+Both of our samples are stand-alone structures as in the extract below:
+
+```turtle
+ex:Fairwinds_Connectivity a building:BuildingState, building:Standalone ;
+    rdfs:label "A state when Fairwinds is a standalone building" ;
+    ies:isStateOf ex:Fairwinds .
+
+ex:RDEHospital_Main_Connectivity a building:BuildingState, building:Standalone ;
+    rdfs:label "A state when RDE Hospital Main Building is a standalone building" ;
+    ies:isStateOf ex:RDEHospital_Main .
+
+```
+
+=== Build status
+
+This classifier is used for specifying whether a building is in use, vacant, historic, or prebuild. This is based on the code set found link:https://docs.os.uk/osngd/code-lists/code-lists-overview/buildstatuscode[here].
+
+We follw our usual pattern and introduce subClass(es)Of `building:StatesClassifiedByStatus`.
+
+=== Building line
+
+This attribute is meant to record lines representing walls. The data model of OS NGD tends to confuse between walls and their linear representation on a map.  Since, we have used this prepresentation approach before we can make a simple representation of the `building:BuiltEntity` as we did for the boundary of the `building:Structure`.  However, we also need to classifiy these in some way. In the section "Boundary" above.
+
+We establish an `ies:ClassOfLocation`` with vlaues from the code found link:https://docs.os.uk/osngd/code-lists/code-lists-overview/buildinglinedescriptionvalue[here].  We can then create instance of the location of those classes.
+
+For example,
+
+```turtle
+  ex:MyHalfOfTheSemiLoc a building:AddressableLocation .
+  ex:MyHalfOfTheSemi a building:StructureUnit, building:House ;
+    ies:inLocation ex:MyHalfOfTheSemiLoc .
+
+  ex:YourHalfOfTheSemiLoc a building:AddressableLocation .
+  ex:YourHalfOfTheSemi a building:StructureUnit, building:House ;
+    ies:inLocation ex:YourHalfOfTheSemiLoc .
+
+ex:OurBuildingLine a building:BuildingOccupierDivision ;
+    ies:isPartOf ex:YourHalfOfTheSemiLoc, ex:MyHalfOfTheSemiLoc .
+```
+
+=== Building height
+
+This attribute is intended for recording “... both absolute and relative...” heights of different parts of the building. 
+
+== Building Access Points
+
+The OS NGD model includes various attributes for modelling information about the access of a site including the level, the purpose (e.g. private or public), and the type (e.g. pedestrian or vehicular) of the access.  The sample data which is extracted from the OS API suggests a link to a building:  as "in this building has this access point (at this location)".  It further shows the same building with multiple access points.  Consequently we suggest adding access point as a class of its own which can be set as part of the building, with various states and parts as usual.
+
+As we focus on the built environment we assume access points are constructed in either a stand alone capacity (as in a gate) or as part of a building (as in a doorway).  We therefore establish a new subClassOf `building:BuiltEntity` for access points and adjusted the definition of `building:BuiltEntity` accordingly.
+
+OS NGD make provision for the following details about access:
+
+
+=== Access Point Location
+
+The OS defines this as "A feature which has a point geometry".  IES has numerous ways in which Elements can be located (in space) and we simply redeploy those.
+
+=== Access Level
+
+This is an OS classifier of AccessPoint.  We establish `building:LevelRelativeToSurface` as an `ies:Characteristic`.  
+
+=== Access Mode
+
+This is an OS classifier of AccessPoint.  We implement it as a subClassOf `ies:ClassOfAccessPoint`, `building:AccessPointByAccessMode`.
+
+=== Access Purpose
+
+This is an OS classifier of AccessPoint.  We implement it as a subClassOf `ies:ClassOfAccessPoint, `building:AccessPointByAccessPurpose`.
+
+=== Access Obstruction
+
+The OS code list contains a list of physical built entities (ramp, step, other) that can act as obstructions to an access point.  We have taken a more nuanced approach. 
+
+In the sample data, each access point has an attribute describing features that affect accessibility, such as “this access point has a step.” While a step may be usable for some people, it can be a significant obstacle for individuals with limited mobility or those using wheelchairs.
+
+We therefore introduce a classification of the access point by accessibility with instances:
+
+- Unconstrained - an access point with no notable features expected to significantly constrain or facilitate mobility for most users.
+- Facilitated - an access point whose features facilitate mobility for many users (e.g., ramp with appropriate slope, automatic door).
+- Constrained - an access point whose features are likely to constrain mobility for some users (e.g., step, narrow doorway, steep gradient).
+
+The sample for Royal Devon and Exeter Hospital has 78 access points of which only one is above ground level with a step.  We have chosen that one for inclusion; osid d381fe93-c3cb-4a37-89b8-7a9cd6848971.
+
+Here is the turtle snippet for a constrained access point :
+
+```turtle
+ex:Access_d381fe93 a building:ConstrainedAccessPoint, building:AccessAboveSurfaceLevel ;
+    rdfs:label "An above surface access point" ;
+    ies:isPartOf ex:RDEHospital_Main ;
+    building:accessibilityImpactedBy [a building:Step] ;
+    ies:isIdentifiedBy ex:osid_d381fe93-c3cb-4a37-89b8-7a9cd6848971 .
+```
+
+Here is a snippet for an unconstrained access point:
+
+```turtle
+ex:Access_3cea02f6 a building:AccessAtSurfaceLevel, building:PublicAccess, building:AccessPedestrianOnly ;
+    rdfs:label "An unconstrained, pedestrian, public access point at RDE Hospital" ;
+    ies:isPartOf ex:RDEHospital_Main .
+```
+
+Notice how we simply add any additional access point classifiers, like 'pedestrian only' amd 'piblic access'
+
+At Fairwinds
+
+==== Obstruction as an Event
+
+There is a more detailed approach to obstructions that treats obstructions as an event with the obstructed "thing", the "thing" doing the obstructing, and the "thing(s)" affected by the obstruction, as participants in the obstruction event.  For example, the station platform access point via an elevator could be obstructed by the failure of the elevator which affects me in my broken leg state.
+
+We add `building:ObstructionEvent` as an `rdfs:subClassOf` `ies:Event` to cover this possibility.
+
+==== Ramp and Step and Other
+
+We added these as `rdfs:subClassOf` `building:BuiltEntity`.  
+
+The OS code lists as other barriers, turnstiles, elevators and gates; which have been created as well.
+
+==== Obstructed Access Point
+
+We now need a relationship between a `building:Access Point`` and a `building:BuiltEntity` that describes the impact on mobility.  We introduce `building:accessibilityImpactedBy` which has a domain of `building:AccessPoint` and a range of `building:BuiltEntity`.
+
+We illustrate with with access points for Stanmore Station.
+
+In the two images below we identify three access points: "A" at the top of the ramp from the parking lot (it could also be "a" at the bottom of the ramp), "B" at the top of the stairs from the parking lot (it could also be "b"), and "C" from the main street entrance.
+
+image::stanmore1.jpg[Stanmore Station From Parking Level]
+
+image::stanmore2.jpg[Stanmore Station From Street Level]
+
+Access point "A" is facilitated access by  the ramp, while access points "B" and "C" are constrained by the stairs.
+
+Using the ontology and some fake data we would get:
+
+```turtle
+ex:StanmoreStation a building:Structure . # should be building:TrainStation; not yet in the ontology
+
+ex:Stanmore_Aa a building:Ramp ;
+    ies:isPartOf ex:StanmoreStation .
+
+ex:Stanmore_Access_A a building:FacilitatedAccessPoint ;
+    ies:isPartOf ex:StanmoreStation ;
+    building:accessibilityImpactedBy ex:Stanmore_Aa .
+
+ex:Stanmore_Bb a building:StairCase ;
+    ies:isPartOf ex:StanmoreStation .
+
+ex:Stanmore_Access_B a building:ConstrainedAccessPoint ;
+    ies:isPartOf ex:StanmoreStation ;
+    building:accessibilityImpactedBy ex:Stanmore_Bb .
+
+ex:Stanmore_C a building:StairCase ;
+    ies:isPartOf ex:StanmoreStation .
+
+ex:Stanmore_Main_Entrance a building:ConstrainedAccessPoint ;
+    ies:isPartOf ex:StanmoreStation ;
+    building:accessibilityImpactedBy ex:Stanmore_C .
+```
+
+=== Access sample data
+
+We were provided with 202 sample access points from Exeter in the UK.  The sample for Royal Devon and Exeter Hospital has 78 access points of which only one is above ground level with a step.  We have chosen that one for inclusion here; osid d381fe93-c3cb-4a37-89b8-7a9cd6848971.
+
+Here is the turtle snippet for a constrained access point :
+
+```turtle
+ex:Access_d381fe93 a building:ConstrainedAccessPoint, building:AccessAboveSurfaceLevel ;
+    rdfs:label "An above surface access point" ;
+    ies:isPartOf ex:RDEHospital_Main ;
+    building:accessibilityImpactedBy [a building:Step] ;
+    ies:isIdentifiedBy ex:osid_d381fe93-c3cb-4a37-89b8-7a9cd6848971 .
+```
+
+Here is a snippet for an unconstrained access point:
+
+```turtle
+ex:Access_3cea02f6 a building:AccessAtSurfaceLevel, building:PublicAccess, building:AccessPedestrianOnly ;
+    rdfs:label "An unconstrained, pedestrian, public access point at RDE Hospital" ;
+    ies:isPartOf ex:RDEHospital_Main .
+```
+
+Notice how we simply add any additional access point classifiers, like 'pedestrian only' amd 'public access'
+
+At Fairwinds one of the access points is defined as:
+
+```turtle
+ex:Access_1_Fairwinds a building:AccessPedestrianOnly, building:PublicAccess, building:AccessAtSurfaceLevel ;
+    rdfs:label "Access Point 1 at Fairwinds" ;
+    building:accessibilityImpactedBy [a building:Ramp] ;
+    ies:isIdentifiedBy ex:osid_2901170d .
+```
+
+Notice that if you don't want to make a judgement about the impact on accessibility of an obstruction, you can just leave out the classification, but still indicate the presence of some ramp.
+
+== Building Parts
+
+Our sample data only provided a cross-reference file to building parts.  We have covered parts via some of the detail needed in the earlier energy performance analysis.  Here we simply look at the presence of a basement and a StrutureUnit within it.
+
+=== Basement
+
+This attribute is meant for recording (i) the presence of basement in a building, and (ii) and whether the basement in question hosts a self-contained flat.  We add `building:Basement` as a specialization of `building:Storey` and use it in  the fake data example below:
+
+```turtle
+ex:MyMansion a building:Building .
+
+ex:MyMansionNow a building:BuildingState ;
+    ies:isStateOf ex:MyMansion .
+
+ex:MyNewBasement a building:Basement ;
+    ies:isPartOf ex:MyMansionNow .
+
+ex:MyBasementApartment a building:StructureUnit, building:Flat ;
+    ies:isPartOf ex:MyNewBasement .
+```
+
+=== Physical level
+
+This attribute is used for describing the level of a feature on a supported structure.  To locate a feature on a particular level of a srtucture, simply created the storey and make the feature part of its state.
+
+== Competency Questions
+
+We have provided additional sample data for Fairwinds and Royal Devon and Exeter Hospital Main Building.  Here are some additional competency quetions.
+
+CQ12: What is the total generally south facing roof area per building?
+
+include::generally_south_facing_roofs.adoc[]
+
+Notice how we include all three generally south facing orientations and then aggreate them.
+
+CQ13: Show buildings by access point and whether there are any obstructions.
+
+include::obstructed_access_points.adoc[]
+

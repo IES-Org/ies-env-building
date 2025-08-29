@@ -1,6 +1,6 @@
 
 @prefix must: <https://mustrd.com/model/> . 
-@prefix test-data: <https://ttp://ies.data.gov.uk/ontology/test/> . 
+@prefix test-data: <http://informationexchangestandard.org/ont/test/> . 
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> . 
 @prefix ies: <http://informationexchangestandard.org/ont/ies#> . 
 @prefix ex: <http://example.com> . 
@@ -21,29 +21,9 @@ test-data:heating_system_fuel_used
                     must:fileurl <file://./../../../src/ontology/ies-building1.ttl> ;
                 ]  ; 
     
-    must:when  [ a must:TextSparqlSource ;
-                    must:queryText """
-
-prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
-prefix ies: <http://informationexchangestandard.org/ont/ies#>
-prefix ex: <http://example.com>
-select ?subj ?assessment_details ?heating_system ?fuel_dependent ?heating_fuel{
-    ?type rdfs:subClassOf* building:StructureUnit .
-    ?subj a ?type .  # all structure units
-    ?assessment ies:assessed ?subj .
-    ?assessment a building:EPCAssessment .  # assessment event 
-    ?assessment_details ies:isPartOf ?assessment .
-    ?assessment_details a ?assessment_details_type .
-    ?assessment_details_type rdfs:subClassOf* building:DescribeHeatingSystem .
-    ?assessment_details building:assessedStateForEnergyPerformance ?heating_states .
-    ?heating_states building:isHeatedBy ?heating_system .
-    ?requires_some_fuel ies:isPartOf ?heating_system .
-    ?requires_some_fuel a ?fuel_dependent .
-    ?requires_some_fuel building:isOperableWithFuel ?heating_fuel .
-    }
-
-                    """ ;
-                    must:queryType must:SelectSparql ;
+    must:when  [ a must:FileSparqlSource  ;
+                 must:file "sparql/heating_system_fuel_used.sparql" ;
+                 must:queryType must:SelectSparql ;
                 ];
     must:then [
         a must:TableDataset ;
@@ -73,7 +53,7 @@ select ?subj ?assessment_details ?heating_system ?fuel_dependent ?heating_fuel{
         
                 [
                 must:variable "heating_fuel" ;
-                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#FuelGas> ; 
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#MainsGasPortion> ; 
                 
         
          ]] 
