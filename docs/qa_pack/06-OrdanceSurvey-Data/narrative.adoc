@@ -25,6 +25,23 @@ We preserve the canonical OS identifiers (UUIDs in the NGD) and associate them w
 
 In the short term, we continue to use our existing ies:ISO19125-WKT pattern for Well-Known Text geometries; when the broader GeoSPARQL-based framework in the future becomes available, these representations can be transitioned with minimal disruption to the core ontology.
 
+In most of the OS mapping and geospatial data, like other approaches to geographic information systems (GIS), an important distinction between:
+
+	1.	Features – the real-world things you can see or know exist (roads, rivers, buildings, trees, boundaries, etc.).
+	2.	Locations – the geographic position where those features are placed on the Earth’s surface.
+
+They introduce this distinction with specific terminology:
+
+	•	Feature: A representation of a real-world entity (e.g. a school, a road, a woodland). In OS MasterMap and other OS data products, a feature has both descriptive information (attributes) and geometry.
+	•	Geometry: The spatial representation of the feature (e.g. a point, line, or polygon). This is what ties the feature to a precise location on the Earth.
+	•	Coordinate reference system (CRS): The system used to specify the exact position on the Earth (in OS, usually the British National Grid).
+
+We cover our approach to integrating these ideas in the separate documents provided.
+
+link:../../../dist/docs/Chapter6b-OS-Geo.docx[ms word] and link:Chapter6b-OS-Geo.pdf[pdf]
+
+However the competency questions used are covered in the section on competency below.
+
 == OS ID
 
 The Ordnance Survey recently moved from long numeric Topographic Identifiers (TOIDs) to Universally Unique Identifiers (UUIDs) as part of its transition to the National Geographic Database (NGD) data platform. TOIDs, familiar from OS MasterMap, were persistent numeric strings prefixed with “osgb” that identified individual topographic features. In the NGD, features such as Sites, Buildings, and Administrative Boundaries are now assigned 128-bit UUIDs. These identifiers are globally unique, opaque (no embedded meaning), and remain stable for the life of the feature. UUIDs bring the NGD in line with modern data integration practices, avoid the format constraints of TOIDs, and simplify linking OS features across datasets and APIs.
@@ -949,3 +966,22 @@ CQ13: Show buildings by access point and whether there are any obstructions.
 
 include::../examples/obstructed_access_points.adoc[]
 
+=== Geo related competency questions
+
+While the sample data used for the OS NGD geographically oriented competency qestions are factually correct, they have not come from the official OS GDN api.
+
+. In what civil parish is the building at 12 constable avenue located
+. During what period did the avon county exist
+. In what district is the building at 12 constable avenue located
+. Is the stretch of the river cam that runs through the uttlesford district non-tidal
+. In what county is the uttlesford district located
+. What waterbodies are located in the uttlesford district
+. What regions have replaced the avon county
+. What are the coordinates of essexs boundary based on wgs84
+. What historic county does correspond to essex
+. Is the stretch of the river cam that runs through the uttlesford district tidal
+. In what ward is the building at 12 constable avenue located
+
+The directory `tests/unit/mustrd_tests/sparql/geo_queries` houses the sparql equivalents of each of these queries.
+
+They are repeated here with the expected results based on the data file `src/data/os-geo-data.ttl`
