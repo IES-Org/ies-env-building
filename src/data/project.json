@@ -1,0 +1,201 @@
+{
+  "version": "2022-04-01",
+  "identity": {
+    "trustmarkId": "api-e5b3e97b-b95e-467f-b082-60fcab47ec6d"
+  },
+  "clientRequestToken": "66b174f3-0486-40c1-a2f2-aa61d1cf5525",
+  "request": {
+    "assessmentReference": "A1024",
+    "ownerTMLN": "1234567",
+    "schemeId": "testscheme",
+    "fundingOrganisationName": "Green Homes Trust",
+    "fundingComment": "Grant awarded for energy efficiency improvements.",
+    "projectType": "ECO4",
+    "yourProjectReference": "api16",
+    "tenure": {
+      "premisesTenure": "Owner Occupied",
+      "residentName": "John Smith",
+      "residentContactNumber": "+44 7911 123456",
+      "residentAlternativeContactNumber": "+44 7911 654321",
+      "ownerName": "Sarah Johnson",
+      "ownerContactNumber": "+44 7911 987654",
+      "ownerAlternativeContactNumber": "+44 7911 456789",
+      "ownerEmail": "sarah.johnson@example.com"
+    },
+    "propertyInformation": {
+      "propertyType": "House",
+      "propertyDetachment": "Detached",
+      "propertyAge": "B",
+      "propertyConstruction": [
+        "Conventional, not high-rise, not protected - cavity wall"
+      ],
+      "propertyBedrooms": "2"
+    },
+    "assessmentDefects": [
+      {
+        "actualRepairCost": 250,
+        "toBeAddressedInProject": true,
+        "defectId": "DEF-001"
+      }
+    ],
+    "projectDefects": [
+      {
+        "yourReference": "PD01",
+        "defectType": "Leaks",
+        "comment": "Minor water leak detected in bedroom window.",
+        "severity": "Low",
+        "locations": [
+          "Bedroom"
+        ],
+        "repairCost": 150,
+        "resolutionBeforeRetrofit": "Can",
+        "destructiveTestsConducted": "None",
+        "hasEvidence": true,
+        "actualRepairCost": 150,
+        "toBeAddressedInProject": true,
+        "evidenceImageUrl": [
+          {
+            "fileUploadToken": "rac-0c815e54-429d-40d8-98b5-37f8c7913181t20220426t9959c6afec404be5b28ff57544acb6a2t132954467702961840",
+            "filename": "evidence1.png"
+          }
+        ]
+      }
+    ],
+    "intendedOutcomes": {
+      "reductionEnergyUse": true,
+      "reductionInEnergyCosts": true,
+      "reductionsInEmissions": true,
+      "improvementsInInternalComfort": true,
+      "improvementsOfIAQ": true,
+      "eliminationDampCondensationMould": true,
+      "reduceRiskOverheating": true,
+      "improvementsInEnergyRating": true,
+      "meetPerformanceStandard": true,
+      "improvementsInUsefulnessSustainability": true,
+      "protectBuildingAgainstDecay": true,
+      "resistanceFloodAndWaterPenetration": true,
+      "protectionArchitecturalHeritage": true,
+      "integrationEEMSAndOtherImprovements": true,
+      "otherRelevantIssues": "None.",
+      "monitoringMethod": "Monthly inspection."
+    },
+    "improvementOptionEvaluations": [
+      {
+        "reference": "EVAL-001",
+        "calculationMethodology": "SAP 10.2",
+        "householdContribution": 500,
+        "measuresEvaluated": [
+          {
+            "yourReference": "ioem1",
+            "workTypeCode": "DW-101",
+            "product": "SuperWall Insulation",
+            "measureEligibilityStatus": "Eligible",
+            "measureInstallationCost": 1200,
+            "annualFuelCostSaving": 200,
+            "lifetimeOfMeasure": 25,
+            "potentialEnergyRating": 85,
+            "repaymentYears": 6,
+            "annualCO2Savings": 1.2,
+            "carbonCostEffectiveness": 100
+          }
+        ],
+        "intendedOutcomes": {
+          "reductionEnergyUse": true,
+          "reductionInEnergyCosts": true,
+          "reductionsInEmissions": true,
+          "improvementsInInternalComfort": true,
+          "improvementsOfIAQ": true,
+          "eliminationDampCondensationMould": true,
+          "reduceRiskOverheating": true,
+          "improvementsInEnergyRating": true,
+          "meetPerformanceStandard": true,
+          "improvementsInUsefulnessSustainability": true,
+          "protectBuildingAgainstDecay": true,
+          "resistanceFloodAndWaterPenetration": true,
+          "protectionArchitecturalHeritage": true,
+          "integrationEEMSAndOtherImprovements": true,
+          "otherRelevantIssues": "Reduce noise from nearby road.",
+          "monitoringMethod": "Quarterly review."
+        },
+        "isMediumTermPlanBase": true
+      }
+    ],
+    "mediumTermImprovementPlan": {
+      "reference": "MTIP-2025",
+      "savingsMoney": 800,
+      "savingsSAPPoints": 10,
+      "stages": [
+        {
+          "sequence": 1,
+          "dependentStages": [],
+          "savingsMoney": 400,
+          "savingsSAPPoints": 5,
+          "stageDurationInWeeks": 4,
+          "keyEventComments": "Install wall insulation.",
+          "inScopeCurrentProject": true,
+          "improvementOptionEvaluationMeasureReferences": [
+            "ioem1"
+          ]
+        },
+        {
+          "sequence": 2,
+          "dependentStages": [1],
+          "savingsMoney": 400,
+          "savingsSAPPoints": 5,
+          "stageDurationInWeeks": 3,
+          "keyEventComments": "Upgrade windows to triple glazing.",
+          "inScopeCurrentProject": false,
+          "improvementOptionEvaluationMeasureReferences": [
+            "ioem2"
+          ]
+        }
+      ]
+    },
+    "riskAssessment": {
+      "declaredProjectRisk": "A",
+      "highestRiskCombination": "Green"
+    },
+    "retrofitDesigns": [
+      {
+        "isRegisteredWithTrustmark": true,
+        "designerTMLN": "10000",
+        "designerName": "Emily Carter",
+        "designerQualification": "Architect (ARB)",
+        "improvementOptionEvaluationMeasureReferences": [
+          "ioem1"
+        ],
+        "ventilationTreatmentType": "Proportional Intervention",
+        "thermalBridgeActionDescription": "Install insulated cavity closers.",
+        "thermalBridgeTreatment": "Mitigation",
+        "thermalBridgeRiskPresent": true,
+        "defectResolutions": [
+          {
+            "assessmentDefectId": "6h_rdZ7olzrgOpRD_0mAZ",
+            "projectDefectYourReference": "PD01",
+            "resolution": "Seal window frame and apply waterproof membrane."
+          }
+        ],
+        "ventilationTreatmentStrategy": "Specific Room",
+        "ventilationStrategyNotes": "Install trickle vents in bedrooms."
+      }
+    ],
+    "roles": {
+      "installerTMLNs": [
+        "10002"
+      ],
+      "evaluatorTMLN": "10003"
+    },
+    "supportingDocumentAttachments": [
+      {
+        "fileUploadToken": "rac-0c815e54-429d-40d8-98b5-37f8c7913181t20220426t9959c6afec404be5b28ff57544acb6a2t132954467702961840",
+        "documentType": "Risk assessment",
+        "comments": "PAS 2035 risk assessment attached.",
+        "filename": "TestRA.pdf"
+      }
+    ],
+    "notes": [
+      "Resident prefers work to be completed before winter.",
+      "Owner requests updates via email."
+    ]
+  }
+}

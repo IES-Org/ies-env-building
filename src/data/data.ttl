@@ -69,7 +69,7 @@ ex:EV_1a3 a building:DetermineStructureUnitType ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_20f a building:DetermineTypeOfVentilation ;
-    building:assessedStateForEnergyPerformance ex:ST_2cfc ;
+    building:assessedStateForEnergyPerformance ex:ST_52c5 ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_4a4 a building:DetermineMainPurposeOfUse ;
@@ -206,10 +206,15 @@ ex:MyBathroomWindow a ex:GL_ST_f05 .
 ex:R_6f92 a building:RadiatorHydronicHeatDistributionSystem ;
     ies:isPartOf ex:HS_3156 .
 
-ex:ST_52c5 a building:NaturalVentilation ;
+ex:Vent_0bd7 a building:NaturalVentilation .
+
+ex:Vent_0bd7_Installed a building:TechnicalSystemState ;
+    ies:isPartOf ex:ST_52c5 ;
+    ies:isStateOf ex:Vent_0bd7 .
+
+ex:ST_52c5 a building:StructureUnitState ;
     rdfs:label "At the time of assessment, 53 Woodbine had natural ventilation." ;
-    ies:isPartOf ex:PROTO_ST_5a5 ;
-    ies:isStateOf ex:PROTO_da6be1e8 .
+    ies:isPartOf ex:PROTO_ST_5a5 .
 
 ex:ST_6a894473 a building:ConstructedState ;
     rdfs:label "A ContructedState relating to completion of the unit known as 53 Woodbine" ;

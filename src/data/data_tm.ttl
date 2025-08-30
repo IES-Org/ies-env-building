@@ -1,0 +1,212 @@
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<> dcterms:conformsTo <http://informationexchangestandard.org/ont/ies-building/1.0.0-rc1> .
+
+ex:AS_1160b7cb a building:TrustMarkAssessment;
+   rdfs:label "A TrustMark assessment entry recording some retrofit works for dwelling 1." ;
+   ies:isIdentifiedBy [
+        a building:TMIdentifier ;
+        ies:representationValue "api-e5b3e97b-b95e-467f-b082-60fcab47ec6d"^^xsd:string
+    ] ;
+    ies:assessed ex:PROTO_ST_965f2752a .  # range is Resource but should be the corresponding state in this example
+
+
+ex:AS_60cf6061 a building:TrustMarkAssessment;
+   rdfs:label "A second TrustMark assessment recording the most recent works for dwelling 1." ;
+   ies:isIdentifiedBy [
+        a building:TMIdentifier ;
+        ies:representationValue "api-b6292331-94af-4f00-976b-ea55960c2f1c"^^xsd:string
+    ] ;
+    ies:assessed ex:PROTO_ST_965f2752a, ex:PROTO_ST_162ade61 . # range is Resource but should be the corresponding state in this example
+
+ex:TIME_24a07755 a ies:ArbitraryPeriod ;
+    rdfs:label "The handover date." ;
+    ies:endsIn "2025-08-27"^^xsd:date ;
+    ies:isPartOf ex:AS_60cf6061 .
+
+ex:AS_1265cd4e a building:TrustMarkAssessment;
+   rdfs:label "A TrustMark assessment entry for dwelling 2." ;
+   ies:isIdentifiedBy [
+        a building:TMIdentifier ;
+        ies:representationValue "api-6b78c119-f86c-4b5e-ba6c-b42d25a64122"^^xsd:string
+    ]  ;
+    ies:assessed ex:PROTO_ST_184ba9fc . # range is Resource but should be the corresponding state in this example
+
+ex:RetrofitAgency a ies:CommercialOrganisation ;
+    rdfs:label "My Retrofit Services Ltd" .
+
+ex:RetrofitAgency_As_TMInstaller a building:TMLicensee ;
+    rdfs:label "My Retrofit Services Ltd carries a license from TM Installer " ;
+    ies:isStateOf ex:RetrofitAgency ;
+   building:hasTMLicence [
+        a building:TMLicence ;
+        ies:isRepresentedAs [
+            a building:TMLicenceNumber ;
+            ies:representationValue "1234567"^^xsd:integer
+        ]
+    ] .
+    
+ex:TRDPRSN_fce5b608 a building:TMInstaller ;
+    ies:isParticipationOf ex:RetrofitAgency ;
+    ies:isParticipantIn ex:AS_1160b7cb, ex:Project1 .
+    # ies:isParticipationOf ex:AS_1265cd4e, ex:AS_1160b7cb, ex:AS_60cf6061 ;
+
+ex:PROTO_f48d60dd a building:StructureUnit ;
+    rdfs:label "Dwelling 1." ;
+    ies:inLocation ex:LOC_5a7ae70, ex:LOC_237a8c2d ;
+    ies:isIdentifiedBy ex:PCODE_11a4ff61, ex:UPRN_16849a9b, ex:FLA_cd8a441a .
+
+ex:LOC_5a7ae70 a ies:Location ;
+    rdfs:label "The actual location of BA13 3CD" ;
+    ies:isIdentifiedBy ex:PCODE_11a4ff61 .
+
+ex:LOC_237a8c2d a building:AddressableLocation ;
+    rdfs:label "An AddressableLocation in BA13 3CD." ;
+    ies:isIdentifiedBy ex:UPRN_16849a9b .
+
+ex:UPRN_16849a9b a building:UPRN ;
+    rdfs:label "100021123456" ;
+    ies:representationValue "100021123456"^^xsd:integer .
+
+ex:PCODE_11a4ff61 a ies:PostalCode ;
+    rdfs:label "BA13 3CD" ;
+    ies:representationValue "BA13 3CD"^^xsd:string .
+
+ex:FLA_cd8a441a a ies:FirstLineOfAddress ;
+    rdfs:label "42, Greenfield Road" .
+
+ex:PROTO_ST_965f2752a a building:StructureUnitState ;
+    rdfs:label "The temporal state of 42 Greenfield Road at the beginning of the TrustMark assesment" ;
+    ies:isStateOf ex:PROTO_f48d60dd .
+
+ex:PROTO_ST_162ade61 a building:StructureUnitState ;
+    rdfs:label "The temporal state of 42 Greenfield Road after retrofit works" ;
+    ies:after ex:PROTO_ST_965f2752a ;
+    ies:isStateOf ex:PROTO_f48d60dd .
+
+ex:ST_102ff13ab8 a building:Detached, building:House ;
+    rdfs:label "At the time of assessment, 42 Greenfield Road is a detached house." ;
+    ies:isPartOf ex:PROTO_ST_162ade61, ex:PROTO_ST_965f2752a, ex:AS_1160b7cb ;
+    ies:isStateOf ex:PROTO_f48d60dd .
+
+ex:TIME_103b1f39 a ies:ArbitraryPeriod ;
+    rdfs:label "The handover date." ;
+    ies:endsIn "2023-01-20"^^xsd:date ;
+    ies:isPartOf ex:AS_1160b7cb .
+
+# Table S2 Age bands from RdSAP 9.93
+ex:EW_B a building:ConstructedInPeriod ;
+    rdfs:label "Age band B in England and Wales." ;
+    ies:startsIn "1900-01-01"^^xsd:date ;
+    ies:endsIn "1929-12-31"^^xsd:date .
+
+ex:EW_D a building:ConstructedInPeriod ;
+    rdfs:label "Age band D in England and Wales." ;
+    ies:startsIn "1950-01-01"^^xsd:date ;
+    ies:endsIn "1966-12-31"^^xsd:date .
+
+ex:EV_d58c5c67 a building:DetermineConstructionAgeBand ;
+    building:assessedStateForEnergyPerformance [
+        a building:ConstructedState ;
+        ies:inPeriod ex:EW_B
+    ] ;
+    ies:isPartOf ex:AS_1160b7cb .
+
+ex:ACM_12e8ac4a a building:AssessConstructionMethod ;
+    building:assessedEachStateOf building:Conventional ;
+    ies:isPartOf ex:AS_1160b7cb .
+
+ex:CL_7d1945a3 a building:Tenure ;
+    rdfs:label "The portion of the assessment characterising the type of tenure." ;
+    ies:eachMemberIsStateOfSomeMemberOf building:OwnerOccupied ;
+    ies:eachMemberIsPartOf ex:PROTO_ST_162ade61, ex:PROTO_ST_965f2752a, ex:AS_1160b7cb, ex:ST_edc8581a .
+
+ex:ST_edc8581a a building:Resident ;
+    ies:isRepresentedAs [ 
+        a ies:Name ;
+        ies:representationValue "Jane Smith"^^xsd:string ;
+    ] ;
+    ies:isPartOf ex:AS_1160b7cb .
+
+ex:EV_b9c023d7 a building:AllBedroomsInAStructureUnit ;
+    ies:eachMemberIsPartOf ex:PROTO_f48d60dd, ex:AS_1160b7cb ;
+    ies:finiteMembershipCount 2 .
+
+ex:EPC_b45248ba a building:UK_DOM_EPC_D ;
+    rdfs:label "A specific UK domestic EPC certificate rating before retrofit works." .
+    # ies:isPartOf ex:PROTO_ST_965f2752a, ex:AS_1160b7cb .
+
+ex:EPC_b45248ba_Created a ies:Created ;
+    ies:isParticipationOf ex:EPC_b45248ba ;
+    ies:isStateOf ex:PROTO_ST_965f2752a ;
+    ies:isParticipantIn ex:AS_1160b7cb .
+
+ex:EPC_b45248ba_Reference a ies:EventParticipant ;
+    skos:note "The before reference (D) for the new EPC (C)" ;
+    ies:isParticipationOf ex:EPC_b45248ba ;
+    ies:isParticipantIn ex:AS_60cf6061 .
+
+ex:EPC_38c9b3ef a building:UK_DOM_EPC_C ;
+    rdfs:label "A specific UK domestic EPC certificate rating after retrofit works." .
+    # ies:isPartOf ex:PROTO_ST_162ade61, ex:AS_1160b7cb .
+
+ex:EPC_38c9b3ef_Created a ies:Created ;
+    ies:isParticipationOf ex:EPC_38c9b3ef ;
+    ies:isStateOf ex:PROTO_ST_162ade61 ;
+    ies:isParticipantIn ex:AS_60cf6061 .
+
+ex:Project1 a building:ReplaceBoiler .
+
+ex:MSR_10dff924 a building:RenovationProjectTarget ;
+    rdfs:label "The target's participation in the project1" ;
+    ies:isParticipantIn ex:Project1 ; # ex:AS_1160b7cb .  # and the project1
+    ies:isParticipationOf ex:PROTO_f48d60dd .
+
+# dwelling 2
+ex:PROTO_931507ab a building:StructureUnit ;
+    rdfs:label "Dwelling 2." ;
+    ies:inLocation ex:LOC_5a7ae70, ex:LOC_14a86039 ;
+    ies:isIdentifiedBy ex:PCODE_11a4ff61, ex:UPRN_1550f0cc .
+
+ex:PROTO_ST_184ba9fc a building:StructureUnitState ;
+    rdfs:label "The temportal state of dwelling 2." ;
+    ies:isStateOf ex:PROTO_931507ab .
+
+ex:LOC_14a86039 a building:AddressableLocation ;
+    rdfs:label "An AddressableLocation in BA13 3CD." ;
+    ies:isIdentifiedBy ex:UPRN_1550f0cc .
+
+ex:UPRN_1550f0cc a building:UPRN ;
+    rdfs:label "100067704415" ;
+    ies:representationValue "100067704415"^^xsd:integer .
+ex:CL_91cc23f9 a building:Tenure ;
+    rdfs:label "The portion of the assessment characterising the type of tenure." ;
+    ies:eachMemberIsStateOfSomeMemberOf building:PrivateRentalSector ;
+    ies:eachMemberIsPartOf ex:PROTO_ST_184ba9fc, ex:AS_1265cd4e .
+
+ex:EV_4e2bb871 a building:DetermineConstructionAgeBand ;
+    building:assessedStateForEnergyPerformance [
+        a building:ConstructedState ;
+        ies:inPeriod ex:EW_D
+    ] ;
+    ies:isPartOf ex:AS_1265cd4e .
+
+ex:TIME_688879a8 a ies:ArbitraryPeriod ;
+    rdfs:label "The handover date." ;
+    ies:endsIn "2024-12-03"^^xsd:date ;
+    ies:isPartOf ex:AS_1265cd4e .
+
+ex:EPC_12f3e150 a building:UK_DOM_EPC_E ;
+    rdfs:label "A specific UK domestic EPC certificate." .
+    # ies:isPartOf ex:PROTO_ST_184ba9fc, ex:AS_1265cd4e .
+
+ex:EPC_12f3e150_Created a ies:Created ;
+    ies:isParticipationOf ex:EPC_12f3e150 ;
+    ies:isStateOf ex:PROTO_ST_184ba9fc ;
+    ies:isParticipantIn ex:AS_1265cd4e .

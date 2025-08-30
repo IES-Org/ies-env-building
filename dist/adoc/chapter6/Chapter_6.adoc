@@ -9,11 +9,28 @@ OS NGD datasets are focussed on features. Features cover a broad range of entiti
 
 == A brief diversion into geo-spatial deficiencies
 
-OS NGD datasets are focussed on features of the built environment.  Yet, they need to be placed on earth with reference to some coordinate system.  In IES and its 4d approach geo-spatial concepts are receiving a lot of attention, with a more comprehensive treatment expected in IES V6.  The present use cases do not really call for that degree of sophistication.
+OS NGD datasets are focussed on features of the built environment.  Yet, they need to be placed on earth with reference to some coordinate system.  In IES and its 4d approach geo-spatial concepts are receiving a lot of attention, with a more comprehensive treatment expected in the future.  The present use cases do not really call for that degree of sophistication.
 
 We preserve the canonical OS identifiers (UUIDs in the NGD) and associate them with stable instance URIs, adding coordinate-based representations as supplementary properties. 
 
-In the short term, we continue to use our existing ies:ISO19125-WKT pattern for Well-Known Text geometries; when the broader GeoSPARQL-based framework in IES V6 becomes available, these representations can be transitioned with minimal disruption to the core ontology.
+In the short term, we continue to use our existing ies:ISO19125-WKT pattern for Well-Known Text geometries; when the broader GeoSPARQL-based framework in the future becomes available, these representations can be transitioned with minimal disruption to the core ontology.
+
+In most of the OS mapping and geospatial data, like other approaches to geographic information systems (GIS), an important distinction between:
+
+	1.	Features – the real-world things you can see or know exist (roads, rivers, buildings, trees, boundaries, etc.).
+	2.	Locations – the geographic position where those features are placed on the Earth’s surface.
+
+They introduce this distinction with specific terminology:
+
+	•	Feature: A representation of a real-world entity (e.g. a school, a road, a woodland). In OS MasterMap and other OS data products, a feature has both descriptive information (attributes) and geometry.
+	•	Geometry: The spatial representation of the feature (e.g. a point, line, or polygon). This is what ties the feature to a precise location on the Earth.
+	•	Coordinate reference system (CRS): The system used to specify the exact position on the Earth (in OS, usually the British National Grid).
+
+We cover our approach to integrating these ideas in the separate documents provided.
+
+link:Chapter6b-OS-Geo.docx[ms word] and link:Chapter6b-OS-Geo.pdf[pdf]
+
+However the competency questions used are covered in the section on competency below.
 
 == OS ID
 
@@ -727,9 +744,9 @@ We follw our usual pattern and introduce subClass(es)Of `building:StatesClassifi
 
 === Building line
 
-This attribute is meant to record lines representing walls. The data model of OS NGD tends to confuse between walls and their linear representation on a map.  Since, we have used this prepresentation approach before we can make a simple representation of the `building:BuiltEntity` as we did for the boundary of the `building:Structure`.  However, we also need to classifiy these in some way. In the section "Boundary" above.
+This attribute is meant to record lines representing walls. The data model of OS NGD tends to confuse between walls and their linear representation on a map.  Since, we have used this representation approach before we can make a simple representation of the `building:BuiltEntity` as we did for the boundary of the `building:Structure`.  However, we also need to classifiy these in some way. In the section "Boundary" above.
 
-We establish an `ies:ClassOfLocation`` with vlaues from the code found link:https://docs.os.uk/osngd/code-lists/code-lists-overview/buildinglinedescriptionvalue[here].  We can then create instance of the location of those classes.
+We establish an `ies:ClassOfLocation`` with values from the code found link:https://docs.os.uk/osngd/code-lists/code-lists-overview/buildinglinedescriptionvalue[here].  We can then create instance of the location of those classes.
 
 For example,
 
@@ -937,4 +954,62 @@ Notice how we include all three generally south facing orientations and then agg
 CQ13: Show buildings by access point and whether there are any obstructions.
 
 include::obstructed_access_points.adoc[]
+
+=== Geo related competency questions
+
+While the sample data used for the OS NGD geographically oriented competency qestions are factually correct, they have not come from the official OS GDN api.
+
+. In what civil parish is the building at 12 constable avenue located
+. During what period did the avon county exist
+. In what district is the building at 12 constable avenue located
+. Is the stretch of the river cam that runs through the uttlesford district non-tidal
+. In what county is the uttlesford district located
+. What waterbodies are located in the uttlesford district
+. What regions have replaced the avon county
+. What are the coordinates of essexs boundary based on wgs84
+. What historic county does correspond to essex
+. Is the stretch of the river cam that runs through the uttlesford district tidal
+. In what ward is the building at 12 constable avenue located
+
+The directory `tests/unit/mustrd_tests/sparql/geo_queries` houses the sparql equivalents of each of these queries.
+
+They are repeated here with the expected results based on the data file `src/data/os-geo-data.ttl`
+
+==== 1. In what civil parish is the building at 12 constable avenue located
+
+include::in_what_civil_parish_is_the_building_at_12_constable_avenue_located.adoc[]
+
+==== 2. During what period did the avon county exist
+
+include::during_what_period_did_the_avon_county_exist.adoc[]
+
+==== 3. In what district is the building at 12 constable avenue located
+
+include::in_what_district_is_the_building_at_12_constable_avenue_located.adoc[]
+
+==== 4. In what county is the uttlesford district located
+
+include::in_what_county_is_the_uttlesford_district_located.adoc[]
+
+==== 5. What waterbodies are located in the uttlesford district
+
+include::what_waterbodies_are_located_in_the_uttlesford_district.adoc[]
+
+==== 6. What regions have replaced the avon county
+
+include::what_regions_have_replaced_the_avon_county.adoc[]
+
+==== 7. What are the coordinates of essexs boundary based on wgs84
+
+include::what_are_the_coordinates_of_essexs_boundary_based_on_wgs84.adoc[]
+
+Note:  This example assumes that the new min geo is accepted.  TODO replace this example
+
+==== 8. What historic county does correspond to essex
+
+include::what_historic_county_does_correspond_to_essex.adoc[]
+
+==== 9. In what ward is the building at 12 constable avenue located
+
+include::in_what_ward_is_the_building_at_12_constable_avenue_located.adoc[]
 
