@@ -1,3 +1,6 @@
+
+
+```
 prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
 prefix ies: <http://informationexchangestandard.org/ont/ies#>
 prefix xsd: <http://www.w3.org/2001/XMLSchema#> 
@@ -18,5 +21,14 @@ WHERE {
         ies:endsIn ?end ;
         ies:isPartOf ?assessment .
 }
-ORDER BY DESC(?end)
-LIMIT 1
+// ORDER BY DESC(?end)
+// LIMIT 1
+```             
+
+When the above query is run against the sample data in the appendix, it will yield the following result:
+
+|===
+|propertyLabel|assLabel|end|
+|Dwelling 1.|A second TrustMark assessment recording the most recent works for dwelling 1.|2025-08-27|
+
+|===

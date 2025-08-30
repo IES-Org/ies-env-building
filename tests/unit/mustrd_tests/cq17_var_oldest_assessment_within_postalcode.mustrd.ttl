@@ -1,0 +1,47 @@
+
+@prefix must: <https://mustrd.com/model/> . 
+@prefix test-data: <https://ttp://ies.data.gov.uk/ontology/test/> . 
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> . 
+@prefix ies: <http://informationexchangestandard.org/ont/ies#> . 
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>  . 
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . 
+
+test-data:cq17_var_oldest_assessment_within_postalcode
+    a          must:TestSpec ;
+    must:given 
+     
+    [ a must:FileDataset ;
+                    must:fileurl <file://./../../../src/data/data_tm.ttl> ;
+                ] , 
+     
+    [ a must:FileDataset ;
+                    must:fileurl <file://./../../../common/src/ontology/ontology.ttl> ;
+                ] , 
+     
+    [ a must:FileDataset ;
+                    must:fileurl <file://./../../../src/ontology/ies-building1.ttl> ;
+                ]  ; 
+    
+    must:when  [ a must:FileSparqlSource ;
+                    must:file "sparql/tm_queries/CQ17_var_oldest_assessment_within_postalcode.sparql" ;
+                    must:queryType must:SelectSparql ;
+                ];
+    must:then [
+        a must:TableDataset ;
+        must:hasRow [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "propertyLabel" ;
+                must:boundValue  "Dwelling 2." ; 
+                ] , 
+        
+                [
+                must:variable "lastDate" ;
+                must:boundValue  "2024-12-03"^^<http://www.w3.org/2001/XMLSchema#date> ; 
+                
+        
+         ]] 
+        
+    ] . 

@@ -3,7 +3,6 @@
 @prefix ex: <http://example.com/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies#> .
 @prefix iso8601: <http://iso8601.iso.org/> .
-@prefix iso86011: <http://iso.org/iso8601#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
@@ -14,7 +13,102 @@
 @prefix vann: <http://purl.org/vocab/vann/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-_:n35f51436a70641889c559ca05975194cb1 a building:AllWallsOfAStructureUnit,
+_:naaad8582cd274403a04e5a3c4c2e4249b1 a building:TMIdentifier,
+        ies:ClassOfElement,
+        ies:ClassOfEntity,
+        ies:Identifier,
+        ies:Name,
+        ies:Representation,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
+    ies:representationValue "api-e5b3e97b-b95e-467f-b082-60fcab47ec6d"^^xsd:string ;
+    rdfs:subClassOf ies:Element,
+        ies:Entity .
+
+_:naaad8582cd274403a04e5a3c4c2e4249b2 a building:TMIdentifier,
+        ies:ClassOfElement,
+        ies:ClassOfEntity,
+        ies:Identifier,
+        ies:Name,
+        ies:Representation,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
+    ies:representationValue "api-b6292331-94af-4f00-976b-ea55960c2f1c"^^xsd:string ;
+    rdfs:subClassOf ies:Element,
+        ies:Entity .
+
+_:naaad8582cd274403a04e5a3c4c2e4249b3 a building:TMIdentifier,
+        ies:ClassOfElement,
+        ies:ClassOfEntity,
+        ies:Identifier,
+        ies:Name,
+        ies:Representation,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
+    ies:representationValue "api-6b78c119-f86c-4b5e-ba6c-b42d25a64122"^^xsd:string ;
+    rdfs:subClassOf ies:Element,
+        ies:Entity .
+
+_:naaad8582cd274403a04e5a3c4c2e4249b5 a building:TMLicenceNumber,
+        ies:ClassOfElement,
+        ies:ClassOfEntity,
+        ies:Identifier,
+        ies:Name,
+        ies:Representation,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
+    ies:representationValue 1234567 ;
+    rdfs:subClassOf ies:Element,
+        ies:Entity .
+
+_:naaad8582cd274403a04e5a3c4c2e4249b7 a ies:ClassOfElement,
+        ies:ClassOfEntity,
+        ies:Name,
+        ies:Representation,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
+    ies:representationValue "Jane Smith"^^xsd:string ;
+    rdfs:subClassOf ies:Element,
+        ies:Entity .
+
+_:nbd5fb0a80d324c2f828df5008572c6b1b1 a ies:ClassOfElement,
+        ies:ClassOfEntity,
+        ies:Representation,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
+    ies:representationValue "2204" ;
+    rdfs:subClassOf ies:Element,
+        ies:Entity .
+
+_:nbd5fb0a80d324c2f828df5008572c6b1b2 a ies:ClassOfElement,
+        ies:ClassOfEntity,
+        ies:Representation,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
+    ies:representationValue "2106" ;
+    rdfs:subClassOf ies:Element,
+        ies:Entity .
+
+_:nbd5fb0a80d324c2f828df5008572c6b1b3 a building:NumberOfOccupants,
+        ies:Characteristic,
+        ies:ClassOfElement,
+        ies:Measure,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
+    building:hasQuantity [ a qudt:QuantityValue ;
+            qudt:numericValue 3 ;
+            qudt:unit unit:UNITLESS ] ;
+    rdfs:subClassOf ies:Element .
+
+_:nc542cc4df4e44c1ea032d5310a6599cbb1 a building:AllWallsOfAStructureUnit,
         building:ClassOfBuiltEntity,
         building:ClassOfWall,
         ies:ClassOfElement,
@@ -29,7 +123,7 @@ _:n35f51436a70641889c559ca05975194cb1 a building:AllWallsOfAStructureUnit,
         ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb10 a building:AllRoofsOfAStructureUnit,
+_:nc542cc4df4e44c1ea032d5310a6599cbb10 a building:AllRoofsOfAStructureUnit,
         building:ClassOfBuiltEntity,
         building:ClassOfRoof,
         ies:ClassOfElement,
@@ -44,7 +138,7 @@ _:n35f51436a70641889c559ca05975194cb10 a building:AllRoofsOfAStructureUnit,
         ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb11 a building:AllFloorsOfAStructureUnit,
+_:nc542cc4df4e44c1ea032d5310a6599cbb11 a building:AllFloorsOfAStructureUnit,
         building:ClassOfBuiltEntity,
         building:ClassOfFloor,
         ies:ClassOfElement,
@@ -70,7 +164,7 @@ _:n35f51436a70641889c559ca05975194cb11 a building:AllFloorsOfAStructureUnit,
         ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb14 a building:AllFloorsOfAStructureUnit,
+_:nc542cc4df4e44c1ea032d5310a6599cbb14 a building:AllFloorsOfAStructureUnit,
         building:ClassOfBuiltEntity,
         building:ClassOfFloor,
         ies:ClassOfElement,
@@ -85,7 +179,7 @@ _:n35f51436a70641889c559ca05975194cb14 a building:AllFloorsOfAStructureUnit,
         ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb19 a ies:ClassOfElement,
+_:nc542cc4df4e44c1ea032d5310a6599cbb19 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoIdentity,
         ies:Identifier,
@@ -99,7 +193,7 @@ _:n35f51436a70641889c559ca05975194cb19 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb2 a building:AllWindowsOfAStructureUnit,
+_:nc542cc4df4e44c1ea032d5310a6599cbb2 a building:AllWindowsOfAStructureUnit,
         building:ClassOfBuiltEntity,
         building:ClassOfWindow,
         ies:ClassOfElement,
@@ -114,7 +208,7 @@ _:n35f51436a70641889c559ca05975194cb2 a building:AllWindowsOfAStructureUnit,
         ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb20 a ies:ClassOfElement,
+_:nc542cc4df4e44c1ea032d5310a6599cbb20 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoIdentity,
         ies:Identifier,
@@ -128,7 +222,7 @@ _:n35f51436a70641889c559ca05975194cb20 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb21 a ies:ClassOfElement,
+_:nc542cc4df4e44c1ea032d5310a6599cbb21 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoRepresentation,
         ies:ISO19125-WKT,
@@ -140,7 +234,7 @@ _:n35f51436a70641889c559ca05975194cb21 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb23 a ies:ClassOfElement,
+_:nc542cc4df4e44c1ea032d5310a6599cbb23 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoIdentity,
         ies:Identifier,
@@ -154,7 +248,7 @@ _:n35f51436a70641889c559ca05975194cb23 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb24 a ies:ClassOfElement,
+_:nc542cc4df4e44c1ea032d5310a6599cbb24 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoIdentity,
         ies:Identifier,
@@ -168,7 +262,7 @@ _:n35f51436a70641889c559ca05975194cb24 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb25 a ies:ClassOfElement,
+_:nc542cc4df4e44c1ea032d5310a6599cbb25 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoRepresentation,
         ies:ISO19125-WKT,
@@ -180,7 +274,7 @@ _:n35f51436a70641889c559ca05975194cb25 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb27 a ies:ClassOfElement,
+_:nc542cc4df4e44c1ea032d5310a6599cbb27 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoIdentity,
         ies:Identifier,
@@ -194,7 +288,7 @@ _:n35f51436a70641889c559ca05975194cb27 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb28 a ies:ClassOfElement,
+_:nc542cc4df4e44c1ea032d5310a6599cbb28 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoIdentity,
         ies:Identifier,
@@ -208,7 +302,7 @@ _:n35f51436a70641889c559ca05975194cb28 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb29 a ies:ClassOfElement,
+_:nc542cc4df4e44c1ea032d5310a6599cbb29 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoRepresentation,
         ies:ISO19125-WKT,
@@ -220,7 +314,7 @@ _:n35f51436a70641889c559ca05975194cb29 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb3 a building:AllFloorsOfAStructureUnit,
+_:nc542cc4df4e44c1ea032d5310a6599cbb3 a building:AllFloorsOfAStructureUnit,
         building:ClassOfBuiltEntity,
         building:ClassOfFloor,
         ies:ClassOfElement,
@@ -235,7 +329,7 @@ _:n35f51436a70641889c559ca05975194cb3 a building:AllFloorsOfAStructureUnit,
         ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb30 a ies:ClassOfElement,
+_:nc542cc4df4e44c1ea032d5310a6599cbb30 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoRepresentation,
         ies:ISO19125-WKT,
@@ -247,7 +341,7 @@ _:n35f51436a70641889c559ca05975194cb30 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb37 a ies:Characteristic,
+_:nc542cc4df4e44c1ea032d5310a6599cbb37 a ies:Characteristic,
         ies:ClassOfElement,
         ies:Measure,
         ies:Thing,
@@ -256,7 +350,7 @@ _:n35f51436a70641889c559ca05975194cb37 a ies:Characteristic,
     building:hasQuantity ex:Tonnes2Point3 ;
     rdfs:subClassOf ies:Element .
 
-_:n35f51436a70641889c559ca05975194cb38 a building:EnvironmentalImpactRatingValue,
+_:nc542cc4df4e44c1ea032d5310a6599cbb38 a building:EnvironmentalImpactRatingValue,
         building:MeasureOfTheEnvironment,
         ies:Characteristic,
         ies:ClassOfElement,
@@ -276,7 +370,7 @@ _:n35f51436a70641889c559ca05975194cb38 a building:EnvironmentalImpactRatingValue
                 ies:Entity ] ;
     rdfs:subClassOf ies:Element .
 
-_:n35f51436a70641889c559ca05975194cb4 a building:AllRoofsOfAStructureUnit,
+_:nc542cc4df4e44c1ea032d5310a6599cbb4 a building:AllRoofsOfAStructureUnit,
         building:ClassOfBuiltEntity,
         building:ClassOfRoof,
         ies:ClassOfElement,
@@ -291,7 +385,7 @@ _:n35f51436a70641889c559ca05975194cb4 a building:AllRoofsOfAStructureUnit,
         ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb40 a ies:ClassOfElement,
+_:nc542cc4df4e44c1ea032d5310a6599cbb40 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoIdentity,
         ies:Identifier,
@@ -305,7 +399,7 @@ _:n35f51436a70641889c559ca05975194cb40 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb41 a ies:ClassOfElement,
+_:nc542cc4df4e44c1ea032d5310a6599cbb41 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoIdentity,
         ies:Identifier,
@@ -319,7 +413,7 @@ _:n35f51436a70641889c559ca05975194cb41 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb42 a ies:ClassOfElement,
+_:nc542cc4df4e44c1ea032d5310a6599cbb42 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoRepresentation,
         ies:ISO19125-WKT,
@@ -331,7 +425,7 @@ _:n35f51436a70641889c559ca05975194cb42 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb43 a ies:ClassOfElement,
+_:nc542cc4df4e44c1ea032d5310a6599cbb43 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoIdentity,
         ies:Identifier,
@@ -345,7 +439,7 @@ _:n35f51436a70641889c559ca05975194cb43 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb44 a ies:ClassOfElement,
+_:nc542cc4df4e44c1ea032d5310a6599cbb44 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoIdentity,
         ies:Identifier,
@@ -359,7 +453,7 @@ _:n35f51436a70641889c559ca05975194cb44 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb45 a ies:ClassOfElement,
+_:nc542cc4df4e44c1ea032d5310a6599cbb45 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoRepresentation,
         ies:ISO19125-WKT,
@@ -371,7 +465,7 @@ _:n35f51436a70641889c559ca05975194cb45 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb46 a building:MeasureOfTheEnvironment,
+_:nc542cc4df4e44c1ea032d5310a6599cbb46 a building:MeasureOfTheEnvironment,
         building:SAPRatingValue,
         ies:Characteristic,
         ies:ClassOfElement,
@@ -391,7 +485,7 @@ _:n35f51436a70641889c559ca05975194cb46 a building:MeasureOfTheEnvironment,
                 ies:Entity ] ;
     rdfs:subClassOf ies:Element .
 
-_:n35f51436a70641889c559ca05975194cb48 a building:NormalCalendarYear,
+_:nc542cc4df4e44c1ea032d5310a6599cbb48 a building:NormalCalendarYear,
         ies:Characteristic,
         ies:ClassOfElement,
         ies:Duration,
@@ -402,7 +496,7 @@ _:n35f51436a70641889c559ca05975194cb48 a building:NormalCalendarYear,
         rdfs:Resource ;
     rdfs:subClassOf ies:Element .
 
-_:n35f51436a70641889c559ca05975194cb5 a building:AllRoofsOfAStructureUnit,
+_:nc542cc4df4e44c1ea032d5310a6599cbb5 a building:AllRoofsOfAStructureUnit,
         building:ClassOfBuiltEntity,
         building:ClassOfRoof,
         ies:ClassOfElement,
@@ -417,7 +511,7 @@ _:n35f51436a70641889c559ca05975194cb5 a building:AllRoofsOfAStructureUnit,
         ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb50 a building:UK_EPC_Identifier,
+_:nc542cc4df4e44c1ea032d5310a6599cbb50 a building:UK_EPC_Identifier,
         ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:Identifier,
@@ -430,7 +524,7 @@ _:n35f51436a70641889c559ca05975194cb50 a building:UK_EPC_Identifier,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb52 a building:UK_EPC_Identifier,
+_:nc542cc4df4e44c1ea032d5310a6599cbb52 a building:UK_EPC_Identifier,
         ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:Identifier,
@@ -444,7 +538,7 @@ _:n35f51436a70641889c559ca05975194cb52 a building:UK_EPC_Identifier,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb56 a building:AllFloorsOfAStructureUnit,
+_:nc542cc4df4e44c1ea032d5310a6599cbb56 a building:AllFloorsOfAStructureUnit,
         building:ClassOfBuiltEntity,
         building:ClassOfFloor,
         ies:ClassOfElement,
@@ -460,7 +554,7 @@ _:n35f51436a70641889c559ca05975194cb56 a building:AllFloorsOfAStructureUnit,
         ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb57 a building:UK_EPC_Identifier,
+_:nc542cc4df4e44c1ea032d5310a6599cbb57 a building:UK_EPC_Identifier,
         ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:Identifier,
@@ -474,7 +568,7 @@ _:n35f51436a70641889c559ca05975194cb57 a building:UK_EPC_Identifier,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb60 a building:AllWindowsOfAStructureUnit,
+_:nc542cc4df4e44c1ea032d5310a6599cbb60 a building:AllWindowsOfAStructureUnit,
         building:ClassOfBuiltEntity,
         building:ClassOfWindow,
         ies:ClassOfElement,
@@ -489,7 +583,7 @@ _:n35f51436a70641889c559ca05975194cb60 a building:AllWindowsOfAStructureUnit,
         ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb62 a ies:ClassOfElement,
+_:nc542cc4df4e44c1ea032d5310a6599cbb62 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoRepresentation,
         ies:ISO19125-WKT,
@@ -502,7 +596,7 @@ _:n35f51436a70641889c559ca05975194cb62 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb63 a building:SurfaceArea,
+_:nc542cc4df4e44c1ea032d5310a6599cbb63 a building:SurfaceArea,
         ies:Characteristic,
         ies:ClassOfElement,
         ies:Measure,
@@ -515,7 +609,7 @@ _:n35f51436a70641889c559ca05975194cb63 a building:SurfaceArea,
             qudt:value 0.0 ] ;
     rdfs:subClassOf ies:Element .
 
-_:n35f51436a70641889c559ca05975194cb65 a building:SurfaceArea,
+_:nc542cc4df4e44c1ea032d5310a6599cbb65 a building:SurfaceArea,
         ies:Characteristic,
         ies:ClassOfElement,
         ies:Measure,
@@ -528,7 +622,7 @@ _:n35f51436a70641889c559ca05975194cb65 a building:SurfaceArea,
             qudt:value 41.6 ] ;
     rdfs:subClassOf ies:Element .
 
-_:n35f51436a70641889c559ca05975194cb67 a building:SurfaceArea,
+_:nc542cc4df4e44c1ea032d5310a6599cbb67 a building:SurfaceArea,
         ies:Characteristic,
         ies:ClassOfElement,
         ies:Measure,
@@ -541,7 +635,7 @@ _:n35f51436a70641889c559ca05975194cb67 a building:SurfaceArea,
             qudt:value 0.0 ] ;
     rdfs:subClassOf ies:Element .
 
-_:n35f51436a70641889c559ca05975194cb69 a building:SurfaceArea,
+_:nc542cc4df4e44c1ea032d5310a6599cbb69 a building:SurfaceArea,
         ies:Characteristic,
         ies:ClassOfElement,
         ies:Measure,
@@ -554,7 +648,7 @@ _:n35f51436a70641889c559ca05975194cb69 a building:SurfaceArea,
             qudt:value 129.9 ] ;
     rdfs:subClassOf ies:Element .
 
-_:n35f51436a70641889c559ca05975194cb71 a building:SurfaceArea,
+_:nc542cc4df4e44c1ea032d5310a6599cbb71 a building:SurfaceArea,
         ies:Characteristic,
         ies:ClassOfElement,
         ies:Measure,
@@ -567,7 +661,7 @@ _:n35f51436a70641889c559ca05975194cb71 a building:SurfaceArea,
             qudt:value 0.0 ] ;
     rdfs:subClassOf ies:Element .
 
-_:n35f51436a70641889c559ca05975194cb73 a building:SurfaceArea,
+_:nc542cc4df4e44c1ea032d5310a6599cbb73 a building:SurfaceArea,
         ies:Characteristic,
         ies:ClassOfElement,
         ies:Measure,
@@ -580,7 +674,7 @@ _:n35f51436a70641889c559ca05975194cb73 a building:SurfaceArea,
             qudt:value 15.1 ] ;
     rdfs:subClassOf ies:Element .
 
-_:n35f51436a70641889c559ca05975194cb75 a building:SurfaceArea,
+_:nc542cc4df4e44c1ea032d5310a6599cbb75 a building:SurfaceArea,
         ies:Characteristic,
         ies:ClassOfElement,
         ies:Measure,
@@ -593,7 +687,7 @@ _:n35f51436a70641889c559ca05975194cb75 a building:SurfaceArea,
             qudt:value 12.0 ] ;
     rdfs:subClassOf ies:Element .
 
-_:n35f51436a70641889c559ca05975194cb77 a building:SurfaceArea,
+_:nc542cc4df4e44c1ea032d5310a6599cbb77 a building:SurfaceArea,
         ies:Characteristic,
         ies:ClassOfElement,
         ies:Measure,
@@ -606,7 +700,7 @@ _:n35f51436a70641889c559ca05975194cb77 a building:SurfaceArea,
             qudt:value 131.0 ] ;
     rdfs:subClassOf ies:Element .
 
-_:n35f51436a70641889c559ca05975194cb8 a building:AllWallsOfAStructureUnit,
+_:nc542cc4df4e44c1ea032d5310a6599cbb8 a building:AllWallsOfAStructureUnit,
         building:ClassOfBuiltEntity,
         building:ClassOfWall,
         ies:ClassOfElement,
@@ -621,7 +715,7 @@ _:n35f51436a70641889c559ca05975194cb8 a building:AllWallsOfAStructureUnit,
         ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb81 a building:SurfaceArea,
+_:nc542cc4df4e44c1ea032d5310a6599cbb81 a building:SurfaceArea,
         ies:Characteristic,
         ies:ClassOfElement,
         ies:Measure,
@@ -634,7 +728,7 @@ _:n35f51436a70641889c559ca05975194cb81 a building:SurfaceArea,
             qudt:value 6499.1 ] ;
     rdfs:subClassOf ies:Element .
 
-_:n35f51436a70641889c559ca05975194cb83 a building:SurfaceArea,
+_:nc542cc4df4e44c1ea032d5310a6599cbb83 a building:SurfaceArea,
         ies:Characteristic,
         ies:ClassOfElement,
         ies:Measure,
@@ -647,7 +741,7 @@ _:n35f51436a70641889c559ca05975194cb83 a building:SurfaceArea,
             qudt:value 93.5 ] ;
     rdfs:subClassOf ies:Element .
 
-_:n35f51436a70641889c559ca05975194cb85 a building:SurfaceArea,
+_:nc542cc4df4e44c1ea032d5310a6599cbb85 a building:SurfaceArea,
         ies:Characteristic,
         ies:ClassOfElement,
         ies:Measure,
@@ -660,7 +754,7 @@ _:n35f51436a70641889c559ca05975194cb85 a building:SurfaceArea,
             qudt:value 8534.2 ] ;
     rdfs:subClassOf ies:Element .
 
-_:n35f51436a70641889c559ca05975194cb87 a building:SurfaceArea,
+_:nc542cc4df4e44c1ea032d5310a6599cbb87 a building:SurfaceArea,
         ies:Characteristic,
         ies:ClassOfElement,
         ies:Measure,
@@ -673,7 +767,7 @@ _:n35f51436a70641889c559ca05975194cb87 a building:SurfaceArea,
             qudt:value 35.1 ] ;
     rdfs:subClassOf ies:Element .
 
-_:n35f51436a70641889c559ca05975194cb89 a building:SurfaceArea,
+_:nc542cc4df4e44c1ea032d5310a6599cbb89 a building:SurfaceArea,
         ies:Characteristic,
         ies:ClassOfElement,
         ies:Measure,
@@ -686,7 +780,7 @@ _:n35f51436a70641889c559ca05975194cb89 a building:SurfaceArea,
             qudt:value 5970.6 ] ;
     rdfs:subClassOf ies:Element .
 
-_:n35f51436a70641889c559ca05975194cb9 a building:AllOpenFireplacesInAStructureUnit,
+_:nc542cc4df4e44c1ea032d5310a6599cbb9 a building:AllOpenFireplacesInAStructureUnit,
         building:ClassOfFireplace,
         building:ClassOfTechnicalSystem,
         ies:ClassOfElement,
@@ -703,7 +797,7 @@ _:n35f51436a70641889c559ca05975194cb9 a building:AllOpenFireplacesInAStructureUn
         ies:Element,
         ies:Entity .
 
-_:n35f51436a70641889c559ca05975194cb91 a building:SurfaceArea,
+_:nc542cc4df4e44c1ea032d5310a6599cbb91 a building:SurfaceArea,
         ies:Characteristic,
         ies:ClassOfElement,
         ies:Measure,
@@ -716,7 +810,7 @@ _:n35f51436a70641889c559ca05975194cb91 a building:SurfaceArea,
             qudt:value 38.3 ] ;
     rdfs:subClassOf ies:Element .
 
-_:n35f51436a70641889c559ca05975194cb93 a building:SurfaceArea,
+_:nc542cc4df4e44c1ea032d5310a6599cbb93 a building:SurfaceArea,
         ies:Characteristic,
         ies:ClassOfElement,
         ies:Measure,
@@ -729,7 +823,7 @@ _:n35f51436a70641889c559ca05975194cb93 a building:SurfaceArea,
             qudt:value 8430.9 ] ;
     rdfs:subClassOf ies:Element .
 
-_:n35f51436a70641889c559ca05975194cb95 a building:SurfaceArea,
+_:nc542cc4df4e44c1ea032d5310a6599cbb95 a building:SurfaceArea,
         ies:Characteristic,
         ies:ClassOfElement,
         ies:Measure,
@@ -740,101 +834,6 @@ _:n35f51436a70641889c559ca05975194cb95 a building:SurfaceArea,
             qudt:hasQuantityKind quantitykind:Area ;
             qudt:unit unit:M2 ;
             qudt:value 49.3 ] ;
-    rdfs:subClassOf ies:Element .
-
-_:n47af392e626d4d68b8e5f0f5b732bfedb1 a building:TMIdentifier,
-        ies:ClassOfElement,
-        ies:ClassOfEntity,
-        ies:Identifier,
-        ies:Name,
-        ies:Representation,
-        ies:Thing,
-        rdfs:Class,
-        rdfs:Resource ;
-    ies:representationValue "api-e5b3e97b-b95e-467f-b082-60fcab47ec6d"^^xsd:string ;
-    rdfs:subClassOf ies:Element,
-        ies:Entity .
-
-_:n47af392e626d4d68b8e5f0f5b732bfedb2 a building:TMIdentifier,
-        ies:ClassOfElement,
-        ies:ClassOfEntity,
-        ies:Identifier,
-        ies:Name,
-        ies:Representation,
-        ies:Thing,
-        rdfs:Class,
-        rdfs:Resource ;
-    ies:representationValue "api-b6292331-94af-4f00-976b-ea55960c2f1c"^^xsd:string ;
-    rdfs:subClassOf ies:Element,
-        ies:Entity .
-
-_:n47af392e626d4d68b8e5f0f5b732bfedb3 a building:TMIdentifier,
-        ies:ClassOfElement,
-        ies:ClassOfEntity,
-        ies:Identifier,
-        ies:Name,
-        ies:Representation,
-        ies:Thing,
-        rdfs:Class,
-        rdfs:Resource ;
-    ies:representationValue "api-6b78c119-f86c-4b5e-ba6c-b42d25a64122"^^xsd:string ;
-    rdfs:subClassOf ies:Element,
-        ies:Entity .
-
-_:n47af392e626d4d68b8e5f0f5b732bfedb5 a building:TMLicenceNumber,
-        ies:ClassOfElement,
-        ies:ClassOfEntity,
-        ies:Identifier,
-        ies:Name,
-        ies:Representation,
-        ies:Thing,
-        rdfs:Class,
-        rdfs:Resource ;
-    ies:representationValue 1234567 ;
-    rdfs:subClassOf ies:Element,
-        ies:Entity .
-
-_:n47af392e626d4d68b8e5f0f5b732bfedb7 a ies:ClassOfElement,
-        ies:ClassOfEntity,
-        ies:Name,
-        ies:Representation,
-        ies:Thing,
-        rdfs:Class,
-        rdfs:Resource ;
-    ies:representationValue "Jane Smith"^^xsd:string ;
-    rdfs:subClassOf ies:Element,
-        ies:Entity .
-
-_:n7838243b81f345dcb9e3b304dde7e0beb1 a ies:ClassOfElement,
-        ies:ClassOfEntity,
-        ies:Representation,
-        ies:Thing,
-        rdfs:Class,
-        rdfs:Resource ;
-    ies:representationValue "2204" ;
-    rdfs:subClassOf ies:Element,
-        ies:Entity .
-
-_:n7838243b81f345dcb9e3b304dde7e0beb2 a ies:ClassOfElement,
-        ies:ClassOfEntity,
-        ies:Representation,
-        ies:Thing,
-        rdfs:Class,
-        rdfs:Resource ;
-    ies:representationValue "2106" ;
-    rdfs:subClassOf ies:Element,
-        ies:Entity .
-
-_:n7838243b81f345dcb9e3b304dde7e0beb3 a building:NumberOfOccupants,
-        ies:Characteristic,
-        ies:ClassOfElement,
-        ies:Measure,
-        ies:Thing,
-        rdfs:Class,
-        rdfs:Resource ;
-    building:hasQuantity [ a qudt:QuantityValue ;
-            qudt:numericValue 3 ;
-            qudt:unit unit:UNITLESS ] ;
     rdfs:subClassOf ies:Element .
 
 ex:8179 a building:LevelInStructure,
@@ -908,6 +907,8 @@ ex:CL_91cc23f9 a building:ClassOfStructureUnitState,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "The portion of the assessment characterising the type of tenure." ;
+    ies:eachMemberIsPartOf ex:AS_1265cd4e,
+        ex:PROTO_ST_184ba9fc ;
     ies:eachMemberIsStateOfSomeMemberOf building:PrivateRentalSector ;
     rdfs:subClassOf building:StructureUnitState,
         ies:Element,
@@ -936,7 +937,7 @@ ex:EnvironmentalImpact73 a building:ClassOfStructureUnitState,
         ies:Thing,
         rdfs:Class,
         rdfs:Resource ;
-    ies:allHaveCharacteristic _:n35f51436a70641889c559ca05975194cb38 ;
+    ies:allHaveCharacteristic _:nc542cc4df4e44c1ea032d5310a6599cbb38 ;
     rdfs:subClassOf building:StructureUnitState,
         ies:Element,
         ies:State .
@@ -971,128 +972,200 @@ ex:FLA_cd8a441a a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-ex:FairwindsEastFacingRoofSectionsToday a building:ClassOfBuiltEntity,
+ex:FairwindsEastFacingRoofSectionsToday a building:BuiltEntity,
+        building:BuiltEntitySection,
+        building:BuiltEntitySectionState,
+        building:BuiltEntityState,
+        building:ClassOfBuiltEntity,
         building:ClassOfRoofSection,
         building:EastFacingRoofSectionSum,
+        building:RoofSection,
+        building:RoofSectionState,
         ies:ClassOfElement,
         ies:ClassOfEntity,
+        ies:Element,
+        ies:Entity,
+        ies:State,
         ies:Thing,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "All East Facing Roof Sections" ;
-    building:hasCombinedSurfaceArea _:n35f51436a70641889c559ca05975194cb67 ;
+    building:hasCombinedSurfaceArea _:nc542cc4df4e44c1ea032d5310a6599cbb67 ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
     rdfs:comment "All roof sections facing east on Fairwinds." ;
     rdfs:subClassOf building:RoofSection,
         ies:Element,
         ies:Entity .
 
-ex:FairwindsNorthEastFacingRoofSectionsToday a building:ClassOfBuiltEntity,
+ex:FairwindsNorthEastFacingRoofSectionsToday a building:BuiltEntity,
+        building:BuiltEntitySection,
+        building:BuiltEntitySectionState,
+        building:BuiltEntityState,
+        building:ClassOfBuiltEntity,
         building:ClassOfRoofSection,
         building:NorthEastFacingRoofSectionSum,
+        building:RoofSection,
+        building:RoofSectionState,
         ies:ClassOfElement,
         ies:ClassOfEntity,
+        ies:Element,
+        ies:Entity,
+        ies:State,
         ies:Thing,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "All North-East Facing Roof Sections" ;
-    building:hasCombinedSurfaceArea _:n35f51436a70641889c559ca05975194cb65 ;
+    building:hasCombinedSurfaceArea _:nc542cc4df4e44c1ea032d5310a6599cbb65 ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
     rdfs:comment "All roof sections facing north-east on Fairwinds." ;
     rdfs:subClassOf building:RoofSection,
         ies:Element,
         ies:Entity .
 
-ex:FairwindsNorthFacingRoofSectionsToday a building:ClassOfBuiltEntity,
+ex:FairwindsNorthFacingRoofSectionsToday a building:BuiltEntity,
+        building:BuiltEntitySection,
+        building:BuiltEntitySectionState,
+        building:BuiltEntityState,
+        building:ClassOfBuiltEntity,
         building:ClassOfRoofSection,
         building:NorthFacingRoofSectionSum,
+        building:RoofSection,
+        building:RoofSectionState,
         ies:ClassOfElement,
         ies:ClassOfEntity,
+        ies:Element,
+        ies:Entity,
+        ies:State,
         ies:Thing,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "All North Facing Roof Sections" ;
-    building:hasCombinedSurfaceArea _:n35f51436a70641889c559ca05975194cb63 ;
+    building:hasCombinedSurfaceArea _:nc542cc4df4e44c1ea032d5310a6599cbb63 ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
     rdfs:comment "All roof sections facing north on Fairwinds." ;
     rdfs:subClassOf building:RoofSection,
         ies:Element,
         ies:Entity .
 
-ex:FairwindsNorthWestFacingRoofSectionsToday a building:ClassOfBuiltEntity,
+ex:FairwindsNorthWestFacingRoofSectionsToday a building:BuiltEntity,
+        building:BuiltEntitySection,
+        building:BuiltEntitySectionState,
+        building:BuiltEntityState,
+        building:ClassOfBuiltEntity,
         building:ClassOfRoofSection,
         building:NorthWestFacingRoofSectionSum,
+        building:RoofSection,
+        building:RoofSectionState,
         ies:ClassOfElement,
         ies:ClassOfEntity,
+        ies:Element,
+        ies:Entity,
+        ies:State,
         ies:Thing,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "All North-West Facing Roof Sections" ;
-    building:hasCombinedSurfaceArea _:n35f51436a70641889c559ca05975194cb77 ;
+    building:hasCombinedSurfaceArea _:nc542cc4df4e44c1ea032d5310a6599cbb77 ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
     rdfs:comment "All roof sections facing north-west on Fairwinds." ;
     rdfs:subClassOf building:RoofSection,
         ies:Element,
         ies:Entity .
 
-ex:FairwindsSouthEastFacingRoofSectionsToday a building:ClassOfBuiltEntity,
+ex:FairwindsSouthEastFacingRoofSectionsToday a building:BuiltEntity,
+        building:BuiltEntitySection,
+        building:BuiltEntitySectionState,
+        building:BuiltEntityState,
+        building:ClassOfBuiltEntity,
         building:ClassOfRoofSection,
+        building:RoofSection,
+        building:RoofSectionState,
         building:SouthEastFacingRoofSectionSum,
         ies:ClassOfElement,
         ies:ClassOfEntity,
+        ies:Element,
+        ies:Entity,
+        ies:State,
         ies:Thing,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "All South-East Facing Roof Sections" ;
-    building:hasCombinedSurfaceArea _:n35f51436a70641889c559ca05975194cb69 ;
+    building:hasCombinedSurfaceArea _:nc542cc4df4e44c1ea032d5310a6599cbb69 ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
     rdfs:comment "All roof sections facing south-east on Fairwinds." ;
     rdfs:subClassOf building:RoofSection,
         ies:Element,
         ies:Entity .
 
-ex:FairwindsSouthFacingRoofSectionsToday a building:ClassOfBuiltEntity,
+ex:FairwindsSouthFacingRoofSectionsToday a building:BuiltEntity,
+        building:BuiltEntitySection,
+        building:BuiltEntitySectionState,
+        building:BuiltEntityState,
+        building:ClassOfBuiltEntity,
         building:ClassOfRoofSection,
+        building:RoofSection,
+        building:RoofSectionState,
         building:SouthFacingRoofSectionSum,
         ies:ClassOfElement,
         ies:ClassOfEntity,
+        ies:Element,
+        ies:Entity,
+        ies:State,
         ies:Thing,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "All South Facing Roof Sections" ;
-    building:hasCombinedSurfaceArea _:n35f51436a70641889c559ca05975194cb71 ;
+    building:hasCombinedSurfaceArea _:nc542cc4df4e44c1ea032d5310a6599cbb71 ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
     rdfs:comment "All roof sections facing south on Fairwinds." ;
     rdfs:subClassOf building:RoofSection,
         ies:Element,
         ies:Entity .
 
-ex:FairwindsSouthWestFacingRoofSectionsToday a building:ClassOfBuiltEntity,
+ex:FairwindsSouthWestFacingRoofSectionsToday a building:BuiltEntity,
+        building:BuiltEntitySection,
+        building:BuiltEntitySectionState,
+        building:BuiltEntityState,
+        building:ClassOfBuiltEntity,
         building:ClassOfRoofSection,
+        building:RoofSection,
+        building:RoofSectionState,
         building:SouthWestFacingRoofSectionSum,
         ies:ClassOfElement,
         ies:ClassOfEntity,
+        ies:Element,
+        ies:Entity,
+        ies:State,
         ies:Thing,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "All South-West Facing Roof Sections" ;
-    building:hasCombinedSurfaceArea _:n35f51436a70641889c559ca05975194cb73 ;
+    building:hasCombinedSurfaceArea _:nc542cc4df4e44c1ea032d5310a6599cbb73 ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
     rdfs:comment "All roof sections facing south-west on Fairwinds." ;
     rdfs:subClassOf building:RoofSection,
         ies:Element,
         ies:Entity .
 
-ex:FairwindsWestFacingRoofSectionsToday a building:ClassOfBuiltEntity,
+ex:FairwindsWestFacingRoofSectionsToday a building:BuiltEntity,
+        building:BuiltEntitySection,
+        building:BuiltEntitySectionState,
+        building:BuiltEntityState,
+        building:ClassOfBuiltEntity,
         building:ClassOfRoofSection,
+        building:RoofSection,
+        building:RoofSectionState,
         building:WestFacingRoofSectionSum,
         ies:ClassOfElement,
         ies:ClassOfEntity,
+        ies:Element,
+        ies:Entity,
+        ies:State,
         ies:Thing,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "All West Facing Roof Sections" ;
-    building:hasCombinedSurfaceArea _:n35f51436a70641889c559ca05975194cb75 ;
+    building:hasCombinedSurfaceArea _:nc542cc4df4e44c1ea032d5310a6599cbb75 ;
     ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
     rdfs:comment "All roof sections facing west on Fairwinds." ;
     rdfs:subClassOf building:RoofSection,
@@ -1204,128 +1277,200 @@ ex:PCODE_PO36_8JS a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-ex:RDEMainEastFacingRoofSectionsToday a building:ClassOfBuiltEntity,
+ex:RDEMainEastFacingRoofSectionsToday a building:BuiltEntity,
+        building:BuiltEntitySection,
+        building:BuiltEntitySectionState,
+        building:BuiltEntityState,
+        building:ClassOfBuiltEntity,
         building:ClassOfRoofSection,
         building:EastFacingRoofSectionSum,
+        building:RoofSection,
+        building:RoofSectionState,
         ies:ClassOfElement,
         ies:ClassOfEntity,
+        ies:Element,
+        ies:Entity,
+        ies:State,
         ies:Thing,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "East Facing Roof Sections Aggregate" ;
-    building:hasCombinedSurfaceArea _:n35f51436a70641889c559ca05975194cb85 ;
+    building:hasCombinedSurfaceArea _:nc542cc4df4e44c1ea032d5310a6599cbb85 ;
     ies:eachMemberIsPartOf ex:RDEMainRoofNow ;
     rdfs:comment "An instance of `building:EastFacingRoofSectionSum` that represents all roof sections facing east in RDEHospital Main." ;
     rdfs:subClassOf building:RoofSection,
         ies:Element,
         ies:Entity .
 
-ex:RDEMainNorthEastFacingRoofSectionsToday a building:ClassOfBuiltEntity,
+ex:RDEMainNorthEastFacingRoofSectionsToday a building:BuiltEntity,
+        building:BuiltEntitySection,
+        building:BuiltEntitySectionState,
+        building:BuiltEntityState,
+        building:ClassOfBuiltEntity,
         building:ClassOfRoofSection,
         building:NorthEastFacingRoofSectionSum,
+        building:RoofSection,
+        building:RoofSectionState,
         ies:ClassOfElement,
         ies:ClassOfEntity,
+        ies:Element,
+        ies:Entity,
+        ies:State,
         ies:Thing,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "North-East Facing Roof Sections Aggregate" ;
-    building:hasCombinedSurfaceArea _:n35f51436a70641889c559ca05975194cb83 ;
+    building:hasCombinedSurfaceArea _:nc542cc4df4e44c1ea032d5310a6599cbb83 ;
     ies:eachMemberIsPartOf ex:RDEMainRoofNow ;
     rdfs:comment "An instance of `building:NorthEastFacingRoofSectionSum` that represents all roof sections facing north-east in RDEHospital Main." ;
     rdfs:subClassOf building:RoofSection,
         ies:Element,
         ies:Entity .
 
-ex:RDEMainNorthFacingRoofSectionsToday a building:ClassOfBuiltEntity,
+ex:RDEMainNorthFacingRoofSectionsToday a building:BuiltEntity,
+        building:BuiltEntitySection,
+        building:BuiltEntitySectionState,
+        building:BuiltEntityState,
+        building:ClassOfBuiltEntity,
         building:ClassOfRoofSection,
         building:NorthFacingRoofSectionSum,
+        building:RoofSection,
+        building:RoofSectionState,
         ies:ClassOfElement,
         ies:ClassOfEntity,
+        ies:Element,
+        ies:Entity,
+        ies:State,
         ies:Thing,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "North Facing Roof Sections Aggregate" ;
-    building:hasCombinedSurfaceArea _:n35f51436a70641889c559ca05975194cb81 ;
+    building:hasCombinedSurfaceArea _:nc542cc4df4e44c1ea032d5310a6599cbb81 ;
     ies:eachMemberIsPartOf ex:RDEMainRoofNow ;
     rdfs:comment "An instance of `building:NorthFacingRoofSectionSum` that represents all roof sections facing north in RDEHospital Main." ;
     rdfs:subClassOf building:RoofSection,
         ies:Element,
         ies:Entity .
 
-ex:RDEMainNorthWestFacingRoofSectionsToday a building:ClassOfBuiltEntity,
+ex:RDEMainNorthWestFacingRoofSectionsToday a building:BuiltEntity,
+        building:BuiltEntitySection,
+        building:BuiltEntitySectionState,
+        building:BuiltEntityState,
+        building:ClassOfBuiltEntity,
         building:ClassOfRoofSection,
         building:NorthWestFacingRoofSectionSum,
+        building:RoofSection,
+        building:RoofSectionState,
         ies:ClassOfElement,
         ies:ClassOfEntity,
+        ies:Element,
+        ies:Entity,
+        ies:State,
         ies:Thing,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "North-West Facing Roof Sections Aggregate" ;
-    building:hasCombinedSurfaceArea _:n35f51436a70641889c559ca05975194cb95 ;
+    building:hasCombinedSurfaceArea _:nc542cc4df4e44c1ea032d5310a6599cbb95 ;
     ies:eachMemberIsPartOf ex:RDEMainRoofNow ;
     rdfs:comment "An instance of `building:NorthWestFacingRoofSectionSum` that represents all roof sections facing north-west in RDEHospital Main." ;
     rdfs:subClassOf building:RoofSection,
         ies:Element,
         ies:Entity .
 
-ex:RDEMainSouthEastFacingRoofSectionsToday a building:ClassOfBuiltEntity,
+ex:RDEMainSouthEastFacingRoofSectionsToday a building:BuiltEntity,
+        building:BuiltEntitySection,
+        building:BuiltEntitySectionState,
+        building:BuiltEntityState,
+        building:ClassOfBuiltEntity,
         building:ClassOfRoofSection,
+        building:RoofSection,
+        building:RoofSectionState,
         building:SouthEastFacingRoofSectionSum,
         ies:ClassOfElement,
         ies:ClassOfEntity,
+        ies:Element,
+        ies:Entity,
+        ies:State,
         ies:Thing,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "South-East Facing Roof Sections Aggregate" ;
-    building:hasCombinedSurfaceArea _:n35f51436a70641889c559ca05975194cb87 ;
+    building:hasCombinedSurfaceArea _:nc542cc4df4e44c1ea032d5310a6599cbb87 ;
     ies:eachMemberIsPartOf ex:RDEMainRoofNow ;
     rdfs:comment "An instance of `building:SouthEastFacingRoofSectionSum` that represents all roof sections facing south-east in RDEHospital Main." ;
     rdfs:subClassOf building:RoofSection,
         ies:Element,
         ies:Entity .
 
-ex:RDEMainSouthFacingRoofSectionsToday a building:ClassOfBuiltEntity,
+ex:RDEMainSouthFacingRoofSectionsToday a building:BuiltEntity,
+        building:BuiltEntitySection,
+        building:BuiltEntitySectionState,
+        building:BuiltEntityState,
+        building:ClassOfBuiltEntity,
         building:ClassOfRoofSection,
+        building:RoofSection,
+        building:RoofSectionState,
         building:SouthFacingRoofSectionSum,
         ies:ClassOfElement,
         ies:ClassOfEntity,
+        ies:Element,
+        ies:Entity,
+        ies:State,
         ies:Thing,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "South Facing Roof Sections Aggregate" ;
-    building:hasCombinedSurfaceArea _:n35f51436a70641889c559ca05975194cb89 ;
+    building:hasCombinedSurfaceArea _:nc542cc4df4e44c1ea032d5310a6599cbb89 ;
     ies:eachMemberIsPartOf ex:RDEMainRoofNow ;
     rdfs:comment "An instance of `building:SouthFacingRoofSectionSum` that represents all roof sections facing south in RDEHospital Main." ;
     rdfs:subClassOf building:RoofSection,
         ies:Element,
         ies:Entity .
 
-ex:RDEMainSouthWestFacingRoofSectionsToday a building:ClassOfBuiltEntity,
+ex:RDEMainSouthWestFacingRoofSectionsToday a building:BuiltEntity,
+        building:BuiltEntitySection,
+        building:BuiltEntitySectionState,
+        building:BuiltEntityState,
+        building:ClassOfBuiltEntity,
         building:ClassOfRoofSection,
+        building:RoofSection,
+        building:RoofSectionState,
         building:SouthWestFacingRoofSectionSum,
         ies:ClassOfElement,
         ies:ClassOfEntity,
+        ies:Element,
+        ies:Entity,
+        ies:State,
         ies:Thing,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "South-West Facing Roof Sections Aggregate" ;
-    building:hasCombinedSurfaceArea _:n35f51436a70641889c559ca05975194cb91 ;
+    building:hasCombinedSurfaceArea _:nc542cc4df4e44c1ea032d5310a6599cbb91 ;
     ies:eachMemberIsPartOf ex:RDEMainRoofNow ;
     rdfs:comment "An instance of `building:SouthWestFacingRoofSectionSum` that represents all roof sections facing south-west in RDEHospital Main." ;
     rdfs:subClassOf building:RoofSection,
         ies:Element,
         ies:Entity .
 
-ex:RDEMainWestFacingRoofSectionsToday a building:ClassOfBuiltEntity,
+ex:RDEMainWestFacingRoofSectionsToday a building:BuiltEntity,
+        building:BuiltEntitySection,
+        building:BuiltEntitySectionState,
+        building:BuiltEntityState,
+        building:ClassOfBuiltEntity,
         building:ClassOfRoofSection,
+        building:RoofSection,
+        building:RoofSectionState,
         building:WestFacingRoofSectionSum,
         ies:ClassOfElement,
         ies:ClassOfEntity,
+        ies:Element,
+        ies:Entity,
+        ies:State,
         ies:Thing,
         rdfs:Class,
         rdfs:Resource ;
     rdfs:label "West Facing Roof Sections Aggregate" ;
-    building:hasCombinedSurfaceArea _:n35f51436a70641889c559ca05975194cb93 ;
+    building:hasCombinedSurfaceArea _:nc542cc4df4e44c1ea032d5310a6599cbb93 ;
     ies:eachMemberIsPartOf ex:RDEMainRoofNow ;
     rdfs:comment "An instance of `building:WestFacingRoofSectionSum` that represents all roof sections facing west in RDEHospital Main." ;
     rdfs:subClassOf building:RoofSection,
@@ -1339,7 +1484,7 @@ ex:SAPRating74 a building:ClassOfStructureUnitState,
         ies:Thing,
         rdfs:Class,
         rdfs:Resource ;
-    ies:allHaveCharacteristic _:n35f51436a70641889c559ca05975194cb46 ;
+    ies:allHaveCharacteristic _:nc542cc4df4e44c1ea032d5310a6599cbb46 ;
     rdfs:subClassOf building:StructureUnitState,
         ies:Element,
         ies:State .
@@ -1772,6 +1917,20 @@ building:75mm_Insulation a building:ClassOfBuiltEntity,
         ies:Element,
         ies:Entity .
 
+building:AboveSurfaceLevel a building:ClassOfLocation,
+        building:LevelRelativeToSurface,
+        ies:Characteristic,
+        ies:ClassOfElement,
+        ies:ClassOfEntity,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
+    rdfs:label "Access Above Surface Level" ;
+    rdfs:comment "An instance of `building:LevelRelativeToSurface` that is situated above the natural surface level, such as an elevated walkway, footbridge, or raised platform access point." ;
+    rdfs:subClassOf ies:Element,
+        ies:Entity,
+        ies:Location .
+
 building:AccessPedestrianAndVehicular a building:AccessPointByAccessMode,
         building:ClassOfAccessPoint,
         building:ClassOfBuiltEntity,
@@ -1947,18 +2106,30 @@ building:AllFloorsOfAStructureUnit a building:ClassOfClassOfBuiltEntity,
 
 building:AllOpenFireplacesInAStructureUnit a building:ClassOfClassOfFireplace,
         building:ClassOfClassOfTechnicalSystem,
-        rdfs:Class ;
+        ies:ClassOfClassOfElement,
+        ies:ClassOfClassOfEntity,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
     rdfs:label "All Open Fireplaces In A Structure Unit"@en-gb ;
     rdfs:comment "An instance of `building:ClassOfClassOfFireplace` representing the collection of all `building:OpenFireplace` instances located within a `building:StructureUnit`. Useful for reasoning over or querying aggregate sets of technical systems in a built environment." ;
     rdfs:subClassOf building:ClassOfFireplace,
+        ies:ClassOfElement,
+        ies:ClassOfEntity,
         ies:FiniteClassOfElement .
 
-building:AllRoofsOfAStructureUnit a building:ClassOfClassOfRoof,
-        ies:ClassOfClassOfBuiltEntity,
-        rdfs:Class ;
+building:AllRoofsOfAStructureUnit a building:ClassOfClassOfBuiltEntity,
+        building:ClassOfClassOfRoof,
+        ies:ClassOfClassOfElement,
+        ies:ClassOfClassOfEntity,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
     rdfs:label "All Roofs Of A Structure Unit"@en ;
     rdfs:comment "An instance of `building:ClassOfClassOfRoof` representing the collection of all `building:Roof` instances located within a `building:StructureUnit`. Enables reasoning and querying over the set of roofs in a building unit." ;
     rdfs:subClassOf building:ClassOfRoof,
+        ies:ClassOfElement,
+        ies:ClassOfEntity,
         ies:FiniteClassOfElement .
 
 building:AllStoreysOfAStructure a building:ClassOfClassOfStorey,
@@ -1988,12 +2159,18 @@ building:AllWallsOfAStructureUnit a building:ClassOfClassOfBuiltEntity,
         ies:ClassOfEntity,
         ies:FiniteClassOfElement .
 
-building:AllWindowsOfAStructureUnit a building:ClassOfClassOfWindow,
-        ies:ClassOfClassOfBuiltEntity,
-        rdfs:Class ;
+building:AllWindowsOfAStructureUnit a building:ClassOfClassOfBuiltEntity,
+        building:ClassOfClassOfWindow,
+        ies:ClassOfClassOfElement,
+        ies:ClassOfClassOfEntity,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
     rdfs:label "All Windows Of A Structure Unit"@en ;
     rdfs:comment "An instance of `building:ClassOfClassOfWindow` representing the collection of all `building:Window` instances located within a `building:StructureUnit`. Enables reasoning and querying over the set of windows within a building unit." ;
     rdfs:subClassOf building:ClassOfWindow,
+        ies:ClassOfElement,
+        ies:ClassOfEntity,
         ies:FiniteClassOfElement .
 
 building:AnotherDwellingAbove a building:ClassOfBuiltEntity,
@@ -2071,6 +2248,11 @@ building:AsBuilt a rdfs:Class ;
     rdfs:comment "A `building:BuiltEntityState` that matches the actual condition of the `building:BuiltEntity` at the time it was completed." ;
     rdfs:subClassOf building:BuiltEntityState .
 
+building:AssemblyConstituencyRegion a rdfs:Class ;
+    rdfs:label "Assembly Constituency Region" ;
+    rdfs:comment "A constituency that is instituted for electing one member of the Northern Ireland Assembly in each Northern Ireland Assembly election" ;
+    rdfs:subClassOf building:DevolvedParliamentConstituencyRegion .
+
 building:AssessConstructionMethod a rdfs:Class ;
     rdfs:label "AssessConstructionMethod"@en-gb ;
     rdfs:comment "A `building:EnergyPerformanceAssessment` that assesses the method of construction of the `built:Entities` that are part of a `building:StructureUnit`" ;
@@ -2120,6 +2302,20 @@ building:AssessWindowInsulation a rdfs:Class ;
     rdfs:label "Assess Window Insulation"@en-gb ;
     rdfs:comment "A `building:AssessPerformanceOfInsulation` that assesses the glazing of a `building:StructureUnit" ;
     rdfs:subClassOf building:AssessPerformanceOfInsulation .
+
+building:AtSurfaceLevel a building:ClassOfLocation,
+        building:LevelRelativeToSurface,
+        ies:Characteristic,
+        ies:ClassOfElement,
+        ies:ClassOfEntity,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
+    rdfs:label "Access at Surface Level" ;
+    rdfs:comment "An instance of `building:LevelRelativeToSurface` that is situated at the natural surface level, such as a standard building entrance or ground-level doorway." ;
+    rdfs:subClassOf ies:Element,
+        ies:Entity,
+        ies:Location .
 
 building:AttractionOrActivity a building:ClassOfStatesClassifiedByUse,
         ies:ClassOfElement,
@@ -2188,6 +2384,20 @@ building:BellTower a rdfs:Class ;
     rdfs:label "Bell Tower" ;
     rdfs:comment "A Structure that is a freestanding tower designed primarily to house and sound suspended bells." ;
     rdfs:subClassOf building:Structure .
+
+building:BelowSurfaceLevel a building:ClassOfLocation,
+        building:LevelRelativeToSurface,
+        ies:Characteristic,
+        ies:ClassOfElement,
+        ies:ClassOfEntity,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
+    rdfs:label "Access Below Surface Level" ;
+    rdfs:comment "An instance of `building:LevelRelativeToSurface` that is situated below the natural surface level, such as a basement entrance, underground tunnel, or subway station access point." ;
+    rdfs:subClassOf ies:Element,
+        ies:Entity,
+        ies:Location .
 
 building:BiodieselPortion a building:ClassOfEnergySourcePortion,
         building:ClassOfFuelPortion,
@@ -2292,6 +2502,11 @@ building:Brick a ies:ClassOfElement,
         ies:Element,
         ies:Entity .
 
+building:BritishOverseasTerritory a rdfs:Class ;
+    rdfs:label "British Overseas Territory" ;
+    rdfs:comment "A geopolitical dependency that (i) is a dependency of the United Kingdom, (ii) is located outside of the British Isles, and (iii) is under the rule of the United Kingdom's government; most British overseas territories are former colonies of the British Empire, but some are not: for example, the British Antarctic Territory and South Georgia and the South Sandwich Islands, both of which are mainly used for research purposes" ;
+    rdfs:subClassOf building:GeopoliticalDependency .
+
 building:Building a rdfs:Class ;
     rdfs:label "Building",
         "Building"@en-gb ;
@@ -2318,12 +2533,19 @@ building:BuildingAndMadeSurface a rdfs:Class ;
     rdfs:comment "A BuiltEntity that is a man‑made surface which simultaneously serves as the roof to a Building below." ;
     rdfs:subClassOf building:BuiltEntity .
 
-building:BuildingInternalDivision a building:LocationAsBuildingLine,
-        rdfs:Class ;
+building:BuildingInternalDivision a building:ClassOfLocationState,
+        building:LocationAsBuildingLine,
+        ies:ClassOfElement,
+        ies:ClassOfState,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
     rdfs:label "Building Internal Division"@en ;
     dcterms:source <https://docs.os.uk/osngd/code-lists/code-lists-overview/buildinglinedescriptionvalue> ;
     rdfs:comment "An ies:Location that denotes the alignment of a division internal to a building complex—either between two buildings with the same occupier, between individual garages within a block, or between buildings that have an overhanging outline or a shared occupation."@en ;
-    rdfs:subClassOf ies:Location .
+    rdfs:subClassOf ies:Element,
+        ies:Location,
+        ies:State .
 
 building:BuildingMaterial a ies:ClassOfElement,
         ies:ClassOfEntity,
@@ -2337,12 +2559,19 @@ building:BuildingMaterial a ies:ClassOfElement,
     skos:example "Brick",
         "ConcretePortion" .
 
-building:BuildingOccupierDivision a building:LocationAsBuildingLine,
-        rdfs:Class ;
+building:BuildingOccupierDivision a building:ClassOfLocationState,
+        building:LocationAsBuildingLine,
+        ies:ClassOfElement,
+        ies:ClassOfState,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
     rdfs:label "Building Occupier Division"@en ;
     dcterms:source <https://docs.os.uk/osngd/code-lists/code-lists-overview/buildinglinedescriptionvalue> ;
     rdfs:comment "An ies:Location that denotes the alignment of the division between two buildings that have different occupiers."@en ;
-    rdfs:subClassOf ies:Location .
+    rdfs:subClassOf ies:Element,
+        ies:Location,
+        ies:State .
 
 building:BuildingState a rdfs:Class ;
     rdfs:label "Building State"@en-gb ;
@@ -2524,6 +2753,11 @@ building:CentralisedMechanicalExtractVentilation a rdfs:Class ;
     rdfs:subClassOf building:VentilationSystem ;
     skos:altLabel "Centralised MEV"@en-gb .
 
+building:CeremonialCounty a rdfs:Class ;
+    rdfs:label "Ceremonial County" ;
+    rdfs:comment "A region of a the UK that is instituted for appointing a Lord Lieutenant and possibly one or two High Sheriffs, who serve respectively as personal and judicial representative of the regnant king or queen; many ceremonial counties approximately correspond or are even identical to administrative regions of the UK" ;
+    rdfs:subClassOf ies:RegionOfCountry .
+
 building:ChemicalCompound a rdfs:Class ;
     rdfs:label "Chemical Compound"@en-gb ;
     rdfs:comment "An `ies:Stuff` that consists of atoms of two or more chemical elements." ;
@@ -2544,31 +2778,47 @@ building:ChemicalCompoundReleased a rdfs:Class ;
     rdfs:comment "An `ies:BoundingState` that marks the end of the `building:ChemicalCompound` released event." ;
     rdfs:subClassOf ies:BoundingState .
 
+building:CivilParish a rdfs:Class ;
+    rdfs:label "Civil Parish" ;
+    rdfs:comment "A lower-tier local administrative region that is a direct administrative division of either a unitary authority or an English district; civil parishes are the lowest-level administrative divisions of England, since they have no smaller administrative divisions; civil parishes are typically - but not exclusively - found in rural areas" ;
+    rdfs:subClassOf building:CivilParishOrCommunityArea,
+        building:LowerTierLocalAdministrativeRegion .
+
+building:CivilParishOrCommunityArea a rdfs:Class ;
+    rdfs:label "Civil Parish Or Community Area" ;
+    rdfs:comment "A lower-tier local administrative region that is either an English civil parish or a Welsh community area" ;
+    rdfs:subClassOf building:LowerTierLocalAdministrativeRegion .
+
 building:ClassOfAccessPoint a rdfs:Class ;
     rdfs:label "Class of Access Point Location" ;
-    rdfs:comment "An `ies:ClassOfLocation` that acts as a classifier for types of AccessPoint, e.g., pedestrian-only access, vehicular access, or mixed-use access points." ;
+    rdfs:comment "An `building:ClassOfLocation` that acts as a classifier for types of AccessPoint, e.g., pedestrian-only access, vehicular access, or mixed-use access points." ;
     rdfs:subClassOf building:ClassOfBuiltEntity .
 
 building:ClassOfAccessPointState a rdfs:Class ;
     rdfs:label "Class of Access Point State" ;
-    rdfs:comment "An `ies:ClassOfLocationState` that acts as a classifier for types of AccessPointState, e.g., open, closed, restricted, or temporarily diverted access points." ;
+    rdfs:comment "An `building:ClassOfLocationState` that acts as a classifier for types of AccessPointState, e.g., open, closed, restricted, or temporarily diverted access points." ;
     rdfs:subClassOf building:ClassOfBuiltEntityState .
 
 building:ClassOfAddressableLocation a rdfs:Class ;
     rdfs:label "Class Of Addressable Location"@en-gb ;
-    rdfs:comment "An `ies:ClassOfLocation` that classifies `building:AddressableLocation`.  Instances of this class are subClasses of `building:AddressableLocation`." ;
-    rdfs:subClassOf ies:ClassOfLocation .
+    rdfs:comment "An `building:ClassOfLocation` that classifies `building:AddressableLocation`.  Instances of this class are subClasses of `building:AddressableLocation`." ;
+    rdfs:subClassOf building:ClassOfLocation .
 
 building:ClassOfAddressableLocationState a rdfs:Class ;
     rdfs:label "Class Of Addressable Location State"@en-gb ;
-    rdfs:comment """An `ies:ClassOfLocationState` that classifies `building:AddressableLocationState`. Instances of this class are subClasses of `building:AddressableLocationState`.
+    rdfs:comment """An `building:ClassOfLocationState` that classifies `building:AddressableLocationState`. Instances of this class are subClasses of `building:AddressableLocationState`.
 """ ;
-    rdfs:subClassOf ies:ClassOfLocationState .
+    rdfs:subClassOf building:ClassOfLocationState .
+
+building:ClassOfAssetState a rdfs:Class ;
+    rdfs:label "Class Of Asset State"@en-gb ;
+    rdfs:comment "An`ies:ClassOfState` that classifies `ies:AssetState`.  Instances of this class are `rdfs:subClass(es)Of` `ies:AssetState`." ;
+    rdfs:subClassOf ies:ClassOfState .
 
 building:ClassOfBarrier a rdfs:Class ;
     rdfs:label "Class of Barrier" ;
     rdfs:comment "A class that represents a category of `building:Barrier` based on shared characteristics." ;
-    rdfs:subClassOf ies:ClassOfBuiltEntity .
+    rdfs:subClassOf building:ClassOfBuiltEntity .
 
 building:ClassOfBedroom a rdfs:Class ;
     rdfs:label "Class of Bedroom"@en-gb ;
@@ -2602,8 +2852,9 @@ building:ClassOfClassOfBuiltEntity a rdfs:Class ;
 
 building:ClassOfClassOfBuiltEntityState a rdfs:Class ;
     rdfs:label "Class Of Class Of Built Entity State"@en-gb ;
-    rdfs:comment "A `ies:ClassOfClassOfState` that classifies `building:ClassOfBuiltEntityState`. Instances of this class are `rdfs:subClass(es)Of` `building:ClassOfBuiltEntityState`." ;
-    rdfs:subClassOf ies:ClassOfClassOfState .
+    rdfs:comment "A `ies:ClassOfClassOfElement` that classifies `building:ClassOfBuiltEntityState`. Instances of this class are `rdfs:subClass(es)Of` `building:ClassOfBuiltEntityState`." ;
+    rdfs:subClassOf ies:ClassOfClassOfElement ;
+    skos:note "It will eventually be made a subclass of `ies:ClassOfClassOfState`." .
 
 building:ClassOfClassOfFireplace a rdfs:Class ;
     rdfs:label "Class Of Class Of Fireplace"@en-gb ;
@@ -2623,13 +2874,13 @@ building:ClassOfClassOfFloorState a rdfs:Class ;
 building:ClassOfClassOfRoof a rdfs:Class ;
     rdfs:label "Class Of Class Of Roof"@en ;
     rdfs:comment "A meta-class that classifies `building:ClassOfRoof` and its subclasses. This is part of the meta-modelling layer that organizes classifiers of roofs." ;
-    rdfs:subClassOf ies:ClassOfClassOfBuiltEntity .
+    rdfs:subClassOf building:ClassOfClassOfBuiltEntity .
 
 building:ClassOfClassOfRoofSection a rdfs:Class ;
     rdfs:label "Class of Class of Roof Section" ;
-    rdfs:comment "A class that represents a category of `ies:ClassOfRoofSection` based on shared characteristics." ;
-    rdfs:subClassOf ies:ClassOfBuiltEntity,
-        ies:ClassOfRoofSection .
+    rdfs:comment "A class that represents a category of `building:ClassOfRoofSection` based on shared characteristics." ;
+    rdfs:subClassOf building:ClassOfBuiltEntity,
+        building:ClassOfRoofSection .
 
 building:ClassOfClassOfRoofSectionState a rdfs:Class ;
     rdfs:label "Class Of Class Of Roof Section" ;
@@ -2641,6 +2892,11 @@ building:ClassOfClassOfStorey a rdfs:Class ;
     rdfs:comment "A meta-class that classifies `building:ClassOfStorey` and its subclasses. Part of the meta-modelling layer that organizes classifiers of storeys." ;
     rdfs:subClassOf ies:ClassOfClassOfEntity .
 
+building:ClassOfClassOfTechnicalSystem a rdfs:Class ;
+    rdfs:label "Class Of Class Of Technical System"@en-gb ;
+    rdfs:comment "A meta-class that classifies `building:ClassOfTechnicalSystem` and its subclasses. This is part of the meta-modelling layer that organizes classifiers of technical systems." ;
+    rdfs:subClassOf ies:ClassOfClassOfEntity .
+
 building:ClassOfClassOfWall a rdfs:Class ;
     rdfs:label "Class Of Class Of Wall"@en-gb ;
     rdfs:comment "A meta-class that classifies `building:ClassOfWall` and its subclasses. This class is part of the meta-modelling layer that organizes classifiers of wall elements." ;
@@ -2649,7 +2905,7 @@ building:ClassOfClassOfWall a rdfs:Class ;
 building:ClassOfClassOfWindow a rdfs:Class ;
     rdfs:label "Class Of Class Of Window"@en ;
     rdfs:comment "A meta-class that classifies `building:ClassOfWindow` and its subclasses. This is part of the meta-modelling layer that organizes classifiers of windows." ;
-    rdfs:subClassOf ies:ClassOfClassOfBuiltEntity .
+    rdfs:subClassOf building:ClassOfClassOfBuiltEntity .
 
 building:ClassOfCommercialUse a rdfs:Class ;
     rdfs:label "Commercial Use" ;
@@ -2664,7 +2920,7 @@ building:ClassOfCommunityUse a rdfs:Class ;
 building:ClassOfElevator a rdfs:Class ;
     rdfs:label "Class of Elevator" ;
     rdfs:comment "A class that represents a category of `building:Elevator` based on shared characteristics." ;
-    rdfs:subClassOf ies:ClassOfBuiltEntity .
+    rdfs:subClassOf building:ClassOfBuiltEntity .
 
 building:ClassOfEnclosedFireplace a rdfs:Class ;
     rdfs:label "Class Of Enclosed Fireplace"@en-gb ;
@@ -2674,8 +2930,8 @@ building:ClassOfEnclosedFireplace a rdfs:Class ;
 
 building:ClassOfEnergyPerformanceCertificate a rdfs:Class ;
     rdfs:label "Class Of Energy Performance Certificate"@en-gb ;
-    rdfs:comment "An `ies: ClassOfWorkOfDocumentation` that classifies `building:EnergyPerformanceCertificate`.  Instances of this class are `rdfs:subClass(es)Of `building:EnergyPerformanceCertificate`." ;
-    rdfs:subClassOf ies:ClassOfWorkOfDocumentation .
+    rdfs:comment "A `building:ClassOfWorkOfDocumentation` that classifies `building:EnergyPerformanceCertificate`.  Instances of this class are `rdfs:subClass(es)Of `building:EnergyPerformanceCertificate`." ;
+    rdfs:subClassOf building:ClassOfWorkOfDocumentation .
 
 building:ClassOfEnergySourcePortion a rdfs:Class ;
     rdfs:label "Class Of Portion Of Energy Source" ;
@@ -2710,7 +2966,7 @@ building:ClassOfFuelPortion a rdfs:Class ;
 building:ClassOfGate a rdfs:Class ;
     rdfs:label "Class of Gate" ;
     rdfs:comment "A class that represents a category of `building:Gate` based on shared characteristics." ;
-    rdfs:subClassOf ies:ClassOfBuiltEntity .
+    rdfs:subClassOf building:ClassOfBuiltEntity .
 
 building:ClassOfHeatingControlSystem a rdfs:Class ;
     rdfs:label "Class Of Heating Control System"@en-gb ;
@@ -2722,6 +2978,18 @@ building:ClassOfIndividualDocumentState a rdfs:Class ;
     rdfs:comment "A `building:ClassOfAssetState` that is a classifier of `building:IndividualDocumentState`.  Instances of this class are `rdfs:subClass(es)Of` `building:IndividualDocumentState`. " ;
     rdfs:subClassOf building:ClassOfAssetState .
 
+building:ClassOfLocation a rdfs:Class ;
+    rdfs:label "Class Of Location"@en-gb ;
+    rdfs:comment "An `ies:ClassOfEntity` that is a classifier of `ies:Location`.  Instances of this class are `rdfs:subClass(es)Of` `ies:Location`." ;
+    rdfs:subClassOf ies:ClassOfEntity ;
+    skos:note "To be migrated in future IES releases" .
+
+building:ClassOfLocationState a rdfs:Class ;
+    rdfs:label "Class Of Location State"@en-gb ;
+    rdfs:comment "An `ies:ClassOfState` that is a classifier of `ies:LocationState`. Instances of this class are `rdfs:subClass(es)Of` `ies:LocationState`. " ;
+    rdfs:subClassOf ies:ClassOfState ;
+    skos:note "To be migrated in future IES releases" .
+
 building:ClassOfOpenFireplace a rdfs:Class ;
     rdfs:label "Class Of Open Fireplace"@en-gb ;
     rdfs:comment "A `building:ClassOfFirePlace` that classifies instances of `building:OpenFireplace`. This is a subclass of `building:ClassOfFireplace`." ;
@@ -2730,7 +2998,7 @@ building:ClassOfOpenFireplace a rdfs:Class ;
 building:ClassOfRamp a rdfs:Class ;
     rdfs:label "Class of Ramp" ;
     rdfs:comment "A class that represents a category of `building:Ramp` based on shared characteristics." ;
-    rdfs:subClassOf ies:ClassOfBuiltEntity .
+    rdfs:subClassOf building:ClassOfBuiltEntity .
 
 building:ClassOfRenovationProject a rdfs:Class ;
     rdfs:label "Class Of Renovation Project"@en-gb ;
@@ -2766,13 +3034,13 @@ building:ClassOfRoofState a rdfs:Class ;
 
 building:ClassOfSite a rdfs:Class ;
     rdfs:label "Class of Site" ;
-    rdfs:comment "An `ies:ClassOfLocation` that classifies `building:Site`" ;
-    rdfs:subClassOf ies:ClassOfLocation .
+    rdfs:comment "An `building:ClassOfLocation` that classifies `building:Site`" ;
+    rdfs:subClassOf building:ClassOfLocation .
 
 building:ClassOfSiteState a rdfs:Class ;
     rdfs:label "Class of Site State" ;
-    rdfs:comment "An `ies:ClassOfLocationState` that classifies `building:SiteState`" ;
-    rdfs:subClassOf ies:ClassOfLocationState .
+    rdfs:comment "An `building:ClassOfLocationState` that classifies `building:SiteState`" ;
+    rdfs:subClassOf building:ClassOfLocationState .
 
 building:ClassOfSpace a rdfs:Class ;
     rdfs:label "Class Of Space"@en-gb ;
@@ -2802,7 +3070,7 @@ building:ClassOfStatesClassifiedByUse a rdfs:Class ;
 building:ClassOfStep a rdfs:Class ;
     rdfs:label "Class of Step" ;
     rdfs:comment "A class that represents a category of `building:Step` based on shared characteristics." ;
-    rdfs:subClassOf ies:ClassOfBuiltEntity .
+    rdfs:subClassOf building:ClassOfBuiltEntity .
 
 building:ClassOfStorey a rdfs:Class ;
     rdfs:label "Class Of Storey"@en ;
@@ -2866,7 +3134,7 @@ building:ClassOfTransportUse a rdfs:Class ;
 building:ClassOfTurnstile a rdfs:Class ;
     rdfs:label "Class of Turnstile" ;
     rdfs:comment "A class that represents a category of `building:Turnstile` based on shared characteristics." ;
-    rdfs:subClassOf ies:ClassOfBuiltEntity .
+    rdfs:subClassOf building:ClassOfBuiltEntity .
 
 building:ClassOfWall a rdfs:Class ;
     rdfs:label "Class Of Wall"@en-gb ;
@@ -2898,6 +3166,12 @@ building:ClassOfWindowState a rdfs:Class ;
     rdfs:label "Class Of Window State"@en-gb ;
     rdfs:comment "A `building:ClassOfBuiltEntityState` the is a classifier of `building:WindowState`. Instances of this class are `rdfs:subClass(es)Of` `building:WindowState`." ;
     rdfs:subClassOf building:ClassOfBuiltEntityState .
+
+building:ClassOfWorkOfDocumentation a rdfs:Class ;
+    rdfs:label "Class Of Work Of Documentation"@en-gb ;
+    rdfs:comment "An `ies:ClassOfClassOfEntity` that classifies `ies:WorkOfDocumentation`.  Instances of this class are `rdfs:subClass(es)Of` `ies:WorkOfDocumentation`." ;
+    rdfs:subClassOf ies:ClassOfClassOfEntity ;
+    skos:note "To be migrated in future IES releases" .
 
 building:ClockTower a rdfs:Class ;
     rdfs:label "Clock Tower" ;
@@ -3111,6 +3385,17 @@ building:ConnectToOrUpgradeDistrictHeatingIncluding a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     skos:note "Coverage: Both. PAS/TM: District Heating; RdSAP: Community/district heating options."@en-gb .
 
+building:ConstituencyRegion a rdfs:Class ;
+    rdfs:label "Constituency Region" ;
+    rdfs:comment "A region of a country that is instituted for enabling the residing voters to elect their representatives in either the central government of the country or in some local administration" ;
+    rdfs:subClassOf ies:RegionOfCountry .
+
+building:ConstituentCountry a rdfs:Class ;
+    rdfs:label "Constituent Country" ;
+    rdfs:comment "A country that is a region of another country; constituent countries have typically been devolved a high degree of autonomy because of its distinctive historical and cultural identity; England, Scotland, Wales, and Northern Ireland are the four constituent countries of the United Kingdom of Great Britain and Northern Ireland; other examples of constituent countries include Denmark, Greenland, and the Faroe Islands, which are the three constituent countries of the Kingdom of Denmark" ;
+    rdfs:subClassOf ies:Country,
+        ies:RegionOfCountry .
+
 building:ConstrainedAccessPoint a building:AccessPointByAccessibility,
         building:ClassOfAccessPoint,
         building:ClassOfBuiltEntity,
@@ -3165,6 +3450,12 @@ building:ConstructionUse a building:ClassOfStatesClassifiedByUse,
         ies:Element,
         ies:State .
 
+building:ContinuousMechanicalExtractVentilation a rdfs:Class ;
+    rdfs:label "Continuous Mechanical Extract Ventilation"@en-gb ;
+    rdfs:comment "A `building:VentilationSystem` where the mechanical systems that extract air operate continuously." ;
+    rdfs:subClassOf building:VentilationSystem ;
+    skos:altLabel "CMEV"@en-gb .
+
 building:Conventional a building:ClassOfStructureUnitState,
         building:StructureUnitByRiskGrade,
         ies:ClassOfElement,
@@ -3194,6 +3485,11 @@ building:CountNumberOfOpenFireplaces a rdfs:Class ;
     rdfs:label "Count Number Of Open Fireplaces"@en-gb ;
     rdfs:comment "A `building:AssessHeatingSystem` that counts the number of open fireplaces." ;
     rdfs:subClassOf building:AssessHeatingSystem .
+
+building:CrownDependency a rdfs:Class ;
+    rdfs:label "Crown Dependency" ;
+    rdfs:comment "A geopolitical dependency that (i) is a dependency of the United Kingdom, (ii) is part of the British Isles, and (iii) is under the sovereignty of the British Crown; there are three Crown dependencies: the Isle of Man, the Bailiwick of Jersey, and the Bailiwick of Guernsey" ;
+    rdfs:subClassOf building:GeopoliticalDependency .
 
 building:Crypt a rdfs:Class ;
     rdfs:label "Crypt" ;
@@ -3290,6 +3586,16 @@ building:DetermineTypeOfVentilation a rdfs:Class ;
     rdfs:comment "A `building:EnergyPerformanceAssessment` to establish the type of ventilation of the `building:StructureUnit`." ;
     rdfs:subClassOf building:EnergyPerformanceAssessment .
 
+building:DevolvedParliamentConstituencyRegion a rdfs:Class ;
+    rdfs:label "Devolved Parliament Constituency Region" ;
+    rdfs:comment "A constituency that is instituted for electing members of one of the three devolved parliaments of the United Kingdom; the devolved parliaments of the United Kingdom are the Scottish Parliament, the Welsh Parliament (aka Senedd Cymru), and the Northern Ireland Assembly" ;
+    rdfs:subClassOf building:ConstituencyRegion .
+
+building:DomesticEnergyRelatedCosts a rdfs:Class ;
+    rdfs:label "Domestic Energy Related Costs"@en-gb ;
+    rdfs:comment "A `building:CostEstimate` that is an estimate of the energy-related costs for a domestic `building:StructureUnit`." ;
+    rdfs:subClassOf building:CostEstimate .
+
 building:DoubleGlazing a building:ClassOfBuiltEntity,
         building:ClassOfWindow,
         building:GlazingType,
@@ -3373,13 +3679,30 @@ building:EPCValidity a rdfs:Class ;
     rdfs:comment "An `ies:BoundingState` that asserts that an `building:EnergyPerformanceCertificate` is valid." ;
     rdfs:subClassOf ies:BoundingState .
 
-building:EastFacingRoofSectionSum a building:RoofSectionsByCompassOrientation,
-        ies:ClassOfRoofSection,
-        rdfs:Class ;
+building:EastFacingRoofSectionSum a building:BuiltEntity,
+        building:BuiltEntitySection,
+        building:BuiltEntitySectionState,
+        building:BuiltEntityState,
+        building:ClassOfBuiltEntity,
+        building:ClassOfRoofSection,
+        building:RoofSection,
+        building:RoofSectionState,
+        building:RoofSectionsByCompassOrientation,
+        ies:ClassOfElement,
+        ies:ClassOfEntity,
+        ies:Element,
+        ies:Entity,
+        ies:State,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
     rdfs:label "East Facing Roof Sections" ;
     ies:eachMemberIsPartOfSomeMemberOf building:Roof ;
     rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents the sum of roof sections that face east.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
-    rdfs:subClassOf building:ClassOfRoofSection .
+    rdfs:subClassOf building:ClassOfRoofSection,
+        building:RoofSection,
+        ies:Element,
+        ies:Entity .
 
 building:EducationUse a building:ClassOfStatesClassifiedByUse,
         ies:ClassOfElement,
@@ -3567,6 +3890,21 @@ building:EnergySupply a rdfs:Class ;
     rdfs:label "Energy Supply"@en-gb ;
     rdfs:comment "An instance of `ies:ClassOfEvent` that is the supply of a portion usable energy. " ;
     rdfs:subClassOf ies:Event .
+
+building:EnglishAdministrativeCounty a rdfs:Class ;
+    rdfs:label "English Administrative County" ;
+    rdfs:comment "An upper-tier local administrative region that (i) is a direct administrative division of England, and (ii) is further divided into districts; county councils are responsible for strategic, higher cost services like education, social services, and transport, whereas more localized services are responsibility of district councils" ;
+    rdfs:subClassOf building:UpperTierLocalAdministrativeRegion .
+
+building:EnglishCeremonialCounty a rdfs:Class ;
+    rdfs:label "English Ceremonial County" ;
+    rdfs:comment "A ceremonial county that is part of England; each English ceremonial county has one Lord Lieutenant and one or two High Sheriffs" ;
+    rdfs:subClassOf building:CeremonialCounty .
+
+building:EnglishDistrict a rdfs:Class ;
+    rdfs:label "English District" ;
+    rdfs:comment "A lower-tier local administrative region that is a direct administrative division of an English administrative county" ;
+    rdfs:subClassOf building:LowerTierLocalAdministrativeRegion .
 
 building:EnhanceAirtightness a rdfs:Class ;
     rdfs:label "Enhance airtightness (fabric sealing)"@en-gb ;
@@ -3864,6 +4202,11 @@ building:GateState a rdfs:Class ;
     rdfs:comment "A temporal state of a `building:Gate` during its lifecycle." ;
     rdfs:subClassOf building:BuiltEntityState .
 
+building:GeopoliticalDependency a rdfs:Class ;
+    rdfs:label "Geopolitical Dependency" ;
+    rdfs:comment "A location that (i) is not part of a sovereign country, and (ii) is in some respects under the jurisdiction of the institutions of a sovereign country; examples include Puerto Rico (which is a dependency of the USA), the Cook Islands (which are a dependency of New Zealand), and the British Overseas Territories - and the Falklands - which are dependencies of the United Kingdom" ;
+    rdfs:subClassOf ies:Location .
+
 building:GeothermalEnergyPortion a building:ClassOfEnergySourcePortion,
         ies:ClassOfElement,
         ies:Thing,
@@ -3893,8 +4236,9 @@ building:GlassPortion a building:ClassOfStuffPortion,
         rdfs:Resource ;
     rdfs:label "Glass Portion" ;
     rdfs:comment "An `ies:Entity` that is a portion of `building:glass`." ;
-    rdfs:subClassOf building:GlassOrPolycarbonate,
-        <http://ies.data.gov.uk/ontology/ies-building1#StuffPortionbuilding:BuildingMaterial>,
+    rdfs:subClassOf building:BuildingMaterial,
+        building:GlassOrPolycarbonate,
+        building:StuffPortion,
         ies:Element,
         ies:Entity .
 
@@ -3999,6 +4343,11 @@ building:Historic a building:ClassOfStatesClassifiedByStatus,
     rdfs:subClassOf building:StatesClassifiedByStatus,
         ies:Element,
         ies:State .
+
+building:HistoricCounty a rdfs:Class ;
+    rdfs:label "Historic County" ;
+    rdfs:comment "A region of the UK that was initially instituted as a feudal or administrative division in a time span that goes from the Early Middle Ages to the Tudor period; historic counties are linked to cultural and local identities, and are still referred to for certain purposes, like sport initiatives or even judicial purposes" ;
+    rdfs:subClassOf ies:RegionOfCountry .
 
 building:HistoricOrHeritageUse a building:ClassOfStatesClassifiedByUse,
         ies:ClassOfElement,
@@ -4286,8 +4635,8 @@ building:LevelInStructure a rdfs:Class ;
 building:LevelRelativeToSurface a rdfs:Class ;
     rdfs:label "Level Relative to Surface" ;
     rdfs:comment "An `ies:Characteristic` that indicates the level the element relative to the natural surface level, such as above, below, or at surface level." ;
-    rdfs:subClassOf ies:Characteristics,
-        ies:ClassOfLocation .
+    rdfs:subClassOf building:ClassOfLocation,
+        ies:Characteristic .
 
 building:Lighthouse a rdfs:Class ;
     rdfs:label "Lighthouse" ;
@@ -4352,8 +4701,8 @@ building:LiquidFossilFuelPortion a building:ClassOfEnergySourcePortion,
 
 building:LocationAsBuildingLine a rdfs:Class ;
     rdfs:label "Location As Building line" ;
-    rdfs:comment "An `ies:ClassOfLocation`" ;
-    rdfs:subClass ies:ClassOfLocationState .
+    rdfs:comment "An `building:ClassOfLocation`" ;
+    rdfs:subClassOf building:ClassOfLocationState .
 
 building:LoftInsulation a building:ClassOfBuiltEntity,
         building:ClassOfRoof,
@@ -4368,6 +4717,11 @@ building:LoftInsulation a building:ClassOfBuiltEntity,
     rdfs:subClassOf building:Roof,
         ies:Element,
         ies:Entity .
+
+building:LowerTierLocalAdministrativeRegion a rdfs:Class ;
+    rdfs:label "Lower-Tier Local Administrative Region" ;
+    rdfs:comment "A UK local administrative region that is not a direct administrative division of one of the constituent countries of the United Kingdom; the councils of lower-tier local administrative regions are only responsible for localized services like housing, waste collection, and leisure" ;
+    rdfs:subClassOf building:UKLocalAdministrativeRegion .
 
 building:LychGate a rdfs:Class ;
     rdfs:label "Lych Gate" ;
@@ -4469,6 +4823,11 @@ building:MetalPortion a building:ClassOfStuffPortion,
         building:StuffPortion,
         ies:Element,
         ies:Entity .
+
+building:MetropolitanCounty a rdfs:Class ;
+    rdfs:label "Metropolitan County" ;
+    rdfs:comment "An English administrative county that approximately corresponds to one large town or city" ;
+    rdfs:subClassOf building:EnglishAdministrativeCounty .
 
 building:MidTerrace a building:BuiltForm,
         building:ClassOfStructureUnitState,
@@ -4644,6 +5003,11 @@ building:NoInsulationInWall a building:ClassOfBuiltEntity,
         ies:Element,
         ies:Entity .
 
+building:NonMetropolitanCounty a rdfs:Class ;
+    rdfs:label "Non-Metropolitan County" ;
+    rdfs:comment "An English administrative county that does not correspond to one large town or city, and typically encompasses various settlements and rural areas" ;
+    rdfs:subClassOf building:EnglishAdministrativeCounty .
+
 building:NonRenewableEnergySourcePortion a building:ClassOfEnergySourcePortion,
         ies:ClassOfElement,
         ies:Thing,
@@ -4659,34 +5023,101 @@ building:NonServicedWithHeating a rdfs:Class ;
     rdfs:comment "The characteristic of states of structure units or spaces that consists in having no heating system in place for heating it" ;
     rdfs:subClassOf building:StructureUnitOrSpaceState .
 
+building:NonTidalWaterbody a rdfs:Class ;
+    rdfs:label "Non-Tidal Water Body" ;
+    rdfs:comment "A waterbody that is not affected by tides" ;
+    rdfs:subClassOf building:Waterbody .
+
 building:NormalCalendarYear a rdfs:Class ;
     rdfs:label "Normal Calendar Year"@en-gb ;
     rdfs:comment "An `ies:Duration` that is 365 days long" ;
     rdfs:subClassOf ies:Duration .
 
-building:NorthEastFacingRoofSectionSum a building:RoofSectionsByCompassOrientation,
-        ies:ClassOfRoofSection,
-        rdfs:Class ;
+building:NorthEastFacingRoofSectionSum a building:BuiltEntity,
+        building:BuiltEntitySection,
+        building:BuiltEntitySectionState,
+        building:BuiltEntityState,
+        building:ClassOfBuiltEntity,
+        building:ClassOfRoofSection,
+        building:RoofSection,
+        building:RoofSectionState,
+        building:RoofSectionsByCompassOrientation,
+        ies:ClassOfElement,
+        ies:ClassOfEntity,
+        ies:Element,
+        ies:Entity,
+        ies:State,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
     rdfs:label "North East Facing Roof Sections" ;
     ies:eachMemberIsPartOfSomeMemberOf building:Roof ;
     rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents the sum of roof sections that face north east.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
-    rdfs:subClassOf building:ClassOfRoofSection .
+    rdfs:subClassOf building:ClassOfRoofSection,
+        building:RoofSection,
+        ies:Element,
+        ies:Entity .
 
-building:NorthFacingRoofSectionSum a building:RoofSectionsByCompassOrientation,
-        ies:ClassOfRoofSection,
-        rdfs:Class ;
+building:NorthFacingRoofSectionSum a building:BuiltEntity,
+        building:BuiltEntitySection,
+        building:BuiltEntitySectionState,
+        building:BuiltEntityState,
+        building:ClassOfBuiltEntity,
+        building:ClassOfRoofSection,
+        building:RoofSection,
+        building:RoofSectionState,
+        building:RoofSectionsByCompassOrientation,
+        ies:ClassOfElement,
+        ies:ClassOfEntity,
+        ies:Element,
+        ies:Entity,
+        ies:State,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
     rdfs:label "North Facing Roof Sections" ;
     ies:eachMemberIsPartOfSomeMemberOf building:Roof ;
     rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents the sum of roof sections that face north.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
-    rdfs:subClassOf building:ClassOfRoofSection .
+    rdfs:subClassOf building:ClassOfRoofSection,
+        building:RoofSection,
+        ies:Element,
+        ies:Entity .
 
-building:NorthWestFacingRoofSectionSum a building:RoofSectionsByCompassOrientation,
-        ies:ClassOfRoofSection,
-        rdfs:Class ;
+building:NorthWestFacingRoofSectionSum a building:BuiltEntity,
+        building:BuiltEntitySection,
+        building:BuiltEntitySectionState,
+        building:BuiltEntityState,
+        building:ClassOfBuiltEntity,
+        building:ClassOfRoofSection,
+        building:RoofSection,
+        building:RoofSectionState,
+        building:RoofSectionsByCompassOrientation,
+        ies:ClassOfElement,
+        ies:ClassOfEntity,
+        ies:Element,
+        ies:Entity,
+        ies:State,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
     rdfs:label "North West Facing Roof Sections" ;
     ies:eachMemberIsPartOfSomeMemberOf building:Roof ;
     rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents the sum of roof sections that face north west.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
-    rdfs:subClassOf building:ClassOfRoofSection .
+    rdfs:subClassOf building:ClassOfRoofSection,
+        building:RoofSection,
+        ies:Element,
+        ies:Entity .
+
+building:NorthernIrelandDistrict a rdfs:Class ;
+    rdfs:label "Northern Ireland District" ;
+    rdfs:comment "An upper-tier local administrative region that is a direct administrative division of Northern Ireland; all Northern Ireland Districts are unitary authority regions" ;
+    rdfs:subClassOf building:UnitaryAuthorityRegion,
+        building:UpperTierLocalAdministrativeRegion .
+
+building:NorthernIrelandLieutenancyArea a rdfs:Class ;
+    rdfs:label "Northern Ireland Lieutenancy Area" ;
+    rdfs:comment "A ceremonial county that is part of Northern Ireland; each Northern Ireland Lieutenancy Area has one Lord Lieutenant, but no High Sheriff" ;
+    rdfs:subClassOf building:CeremonialCounty .
 
 building:NuclearEnergyPortion a building:ClassOfEnergySourcePortion,
         ies:ClassOfElement,
@@ -4814,12 +5245,19 @@ building:OtherTenure a building:ClassOfStructureUnitState,
         ies:Element,
         ies:State .
 
-building:OverhangingBuildingEdge a building:LocationAsBuildingLine,
-        rdfs:Class ;
+building:OverhangingBuildingEdge a building:ClassOfLocationState,
+        building:LocationAsBuildingLine,
+        ies:ClassOfElement,
+        ies:ClassOfState,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
     rdfs:label "Overhanging Building Edge"@en ;
     dcterms:source <https://docs.os.uk/osngd/code-lists/code-lists-overview/buildinglinedescriptionvalue> ;
     rdfs:comment "An ies:Location that denotes the edge delimiting the limit of a building element that overhangs and allows passage underneath."@en ;
-    rdfs:subClassOf ies:Location .
+    rdfs:subClassOf ies:Element,
+        ies:Location,
+        ies:State .
 
 building:OwnerOccupied a building:ClassOfStructureUnitState,
         building:Tenure,
@@ -5288,13 +5726,20 @@ building:RoofSectionState a rdfs:Class ;
     rdfs:comment "A `building:BuiltEntityState` that is the state of the `building:RoofSection` from time to time." ;
     rdfs:subClassOf building:BuiltEntitySectionState .
 
-building:RoofSectionsByCompassOrientation a building:ClassOfClassOfRoofSection,
-        ies:ClassOfBuiltEntity,
-        ies:ClassOfRoofSection,
-        rdfs:Class ;
+building:RoofSectionsByCompassOrientation a building:ClassOfBuiltEntity,
+        building:ClassOfClassOfRoofSection,
+        building:ClassOfRoofSection,
+        ies:ClassOfElement,
+        ies:ClassOfEntity,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
     rdfs:label "Roof Sections By Aspect" ;
     rdfs:comment "A `ies:ClassOfClassOfRoofSection` that classifies roof sections by their  compass orientation" ;
-    rdfs:subClassOf ies:ClassOfRoofSection .
+    rdfs:subClassOf building:ClassOfRoofSection,
+        building:RoofSection,
+        ies:Element,
+        ies:Entity .
 
 building:RoofState a rdfs:Class ;
     rdfs:label "Roof State"@en ;
@@ -5388,6 +5833,22 @@ building:Sandstone a building:ClassOfBuiltEntity,
         ies:Element,
         ies:Entity .
 
+building:ScottishCouncilArea a rdfs:Class ;
+    rdfs:label "Scottish Council Area" ;
+    rdfs:comment "An upper-tier local administrative region that is a direct administrative division of Scotland; all Scottish council areas are unitary authory regions" ;
+    rdfs:subClassOf building:UnitaryAuthorityRegion,
+        building:UpperTierLocalAdministrativeRegion .
+
+building:ScottishLieutenancyArea a rdfs:Class ;
+    rdfs:label "Scottish Lieutenancy Area" ;
+    rdfs:comment "A ceremonial county that is part of Scotland; each Scottish Lieutenancy Area has one Lord Lieutenant, but no High Sheriff" ;
+    rdfs:subClassOf building:CeremonialCounty .
+
+building:ScottishParliamentConstituencyRegion a rdfs:Class ;
+    rdfs:label "Scottish Parliament Constituency Region" ;
+    rdfs:comment "A constituency that is instituting for electing one member of the Scottish Parliament in each Scottish Parliament election" ;
+    rdfs:subClassOf building:DevolvedParliamentConstituencyRegion .
+
 building:SecondaryGlazing a building:ClassOfBuiltEntity,
         building:ClassOfWindow,
         building:GlazingType,
@@ -5430,6 +5891,11 @@ building:SemiDetached a building:BuiltForm,
     rdfs:subClassOf building:StructureUnitState,
         ies:Element,
         ies:State .
+
+building:SeneddConstituencyRegion a rdfs:Class ;
+    rdfs:label "Senedd Constituency Region" ;
+    rdfs:comment "A constituency that is instituted for electing one member of the Welsh Parliament (aka Senedd Cymru) in each Senedd election" ;
+    rdfs:subClassOf building:DevolvedParliamentConstituencyRegion .
 
 building:ServicedWithHeating a rdfs:Class ;
     rdfs:label "Serviced With Heating"@en-gb ;
@@ -5593,29 +6059,85 @@ building:SolidFossilFuelPortion a building:ClassOfEnergySourcePortion,
         building:FuelPortion,
         ies:Element .
 
-building:SouthEastFacingRoofSectionSum a building:RoofSectionsByCompassOrientation,
-        ies:ClassOfRoofSection,
-        rdfs:Class ;
+building:SouthEastFacingRoofSectionSum a building:BuiltEntity,
+        building:BuiltEntitySection,
+        building:BuiltEntitySectionState,
+        building:BuiltEntityState,
+        building:ClassOfBuiltEntity,
+        building:ClassOfRoofSection,
+        building:RoofSection,
+        building:RoofSectionState,
+        building:RoofSectionsByCompassOrientation,
+        ies:ClassOfElement,
+        ies:ClassOfEntity,
+        ies:Element,
+        ies:Entity,
+        ies:State,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
     rdfs:label "South East Facing Roof Sections" ;
     ies:eachMemberIsPartOfSomeMemberOf building:Roof ;
     rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents the sum of roof sections that face south east.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
-    rdfs:subClassOf building:ClassOfRoofSection .
+    rdfs:subClassOf building:ClassOfRoofSection,
+        building:RoofSection,
+        ies:Element,
+        ies:Entity .
 
-building:SouthFacingRoofSectionSum a building:RoofSectionsByCompassOrientation,
-        ies:ClassOfRoofSection,
-        rdfs:Class ;
+building:SouthFacingRoofSectionSum a building:BuiltEntity,
+        building:BuiltEntitySection,
+        building:BuiltEntitySectionState,
+        building:BuiltEntityState,
+        building:ClassOfBuiltEntity,
+        building:ClassOfRoofSection,
+        building:RoofSection,
+        building:RoofSectionState,
+        building:RoofSectionsByCompassOrientation,
+        ies:ClassOfElement,
+        ies:ClassOfEntity,
+        ies:Element,
+        ies:Entity,
+        ies:State,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
     rdfs:label "South Facing Roof Sections" ;
     ies:eachMemberIsPartOfSomeMemberOf building:Roof ;
     rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents the sum of roof sections that face south.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
-    rdfs:subClassOf building:ClassOfRoofSection .
+    rdfs:subClassOf building:ClassOfRoofSection,
+        building:RoofSection,
+        ies:Element,
+        ies:Entity .
 
-building:SouthWestFacingRoofSectionSum a building:RoofSectionsByCompassOrientation,
-        ies:ClassOfRoofSection,
-        rdfs:Class ;
+building:SouthWestFacingRoofSectionSum a building:BuiltEntity,
+        building:BuiltEntitySection,
+        building:BuiltEntitySectionState,
+        building:BuiltEntityState,
+        building:ClassOfBuiltEntity,
+        building:ClassOfRoofSection,
+        building:RoofSection,
+        building:RoofSectionState,
+        building:RoofSectionsByCompassOrientation,
+        ies:ClassOfElement,
+        ies:ClassOfEntity,
+        ies:Element,
+        ies:Entity,
+        ies:State,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
     rdfs:label "South West Facing Roof Sections" ;
     ies:eachMemberIsPartOfSomeMemberOf building:Roof ;
     rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents the sum of roof sections that face south west.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
-    rdfs:subClassOf building:ClassOfRoofSection .
+    rdfs:subClassOf building:ClassOfRoofSection,
+        building:RoofSection,
+        ies:Element,
+        ies:Entity .
+
+building:SovereignCountry a rdfs:Class ;
+    rdfs:label "Sovereign Country" ;
+    rdfs:comment "A country that is the whole region ruled by a sovereign state, and is not a region of another country; a few examples include the United Kingdom, Italy, Japan, Kenya, and the USA; England, Scotland, Wales, and Northern Ireland are not sovereign countries, but rather constituent countries" ;
+    rdfs:subClassOf ies:Country .
 
 building:Space a rdfs:Class ;
     rdfs:label "Space"@en-gb ;
@@ -5991,6 +6513,11 @@ building:ThatchedWithAdditionalInsulation a building:ClassOfBuiltEntity,
         ies:Element,
         ies:Entity .
 
+building:TidalWaterbody a rdfs:Class ;
+    rdfs:label "Tidal Water Body" ;
+    rdfs:comment "A waterbody that is affected by tides - that is, cyclical changes in the water level due to the gravitational pull of the Moon and the Sun; besides seas, oceans, and their parts, other types of waterbody can also be tidal, including rivers and lakes that are connected to the sea" ;
+    rdfs:subClassOf building:Waterbody .
+
 building:TileOrStoneOrSlate a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:Thing,
@@ -6135,7 +6662,7 @@ building:UKCtrl_2106 a building:ClassOfHeatingControlSystem,
         rdfs:Resource ;
     rdfs:label "UK Heating Control Code 2106"@en-gb ;
     building:heatingControlDescription "Programmer, room thermostat and TRVs" ;
-    ies:isIdentifiedBy _:n7838243b81f345dcb9e3b304dde7e0beb2 ;
+    ies:isIdentifiedBy _:nbd5fb0a80d324c2f828df5008572c6b1b2 ;
     rdfs:comment "Control code 2106 for `building:StructureUnits` with programmer, room thermostat and TRVs" ;
     rdfs:seeAlso <https://files.bregroup.com/SAP/SAP-2012_9-92.pdf> ;
     rdfs:subClassOf building:HeatingControlSystem,
@@ -6153,7 +6680,7 @@ building:UKCtrl_2204 a building:ClassOfHeatingControlSystem,
         rdfs:Resource ;
     rdfs:label "UK Heating Control Code 2204" ;
     building:heatingControlDescription "Programmer and room thermostat" ;
-    ies:isIdentifiedBy _:n7838243b81f345dcb9e3b304dde7e0beb1 ;
+    ies:isIdentifiedBy _:nbd5fb0a80d324c2f828df5008572c6b1b1 ;
     rdfs:comment "Control code 2204 for `building:StructureUnits` with programmer and room thermostat" ;
     rdfs:seeAlso <https://files.bregroup.com/SAP/SAP-2012_9-92.pdf> ;
     rdfs:subClassOf building:HeatingControlSystem,
@@ -6167,10 +6694,20 @@ building:UKDomesticEPC a rdfs:Class ;
     rdfs:comment "A `building:UK_EPC` that is for residential properties. If someone is selling or renting out a home, they'll need a Domestic EPC for potential buyers or tenants to view." ;
     rdfs:subClassOf building:UK_EPC .
 
+building:UKLocalAdministrativeRegion a rdfs:Class ;
+    rdfs:label "UK Local Administrative Region" ;
+    rdfs:comment "A region of the UK that is an administrative division of one of its four constituent countries; local administrative regions have different names depending on the constituent countries in which they are located" ;
+    rdfs:subClassOf ies:RegionOfCountry .
+
 building:UKNonDomesticEPC a rdfs:Class ;
     rdfs:label "UK Non-Domestic EPC"@en-gb ;
     rdfs:comment "A `building:UK_EPC` that is for commercial properties, such as offices, shops, or industrial buildings. If a commercial property is being sold, rented, or built, a Non-Domestic EPC is usually required." ;
     rdfs:subClassOf building:UK_EPC .
+
+building:UKParliamentConstituencyRegion a rdfs:Class ;
+    rdfs:label "UK Parliamentary Constituency Region" ;
+    rdfs:comment "A constituency that is instituted for electing one member of the House of Commons in each UK general election" ;
+    rdfs:subClassOf building:ConstituencyRegion .
 
 building:UK_DOM_EPC_A a building:EnergyPerformanceCertificate,
         building:UKDomesticEPC,
@@ -6355,6 +6892,11 @@ building:UnderfloorSteamHeatDistributionSystem a rdfs:Class ;
     rdfs:comment "A steam heat distribution system that operates by circulating hot water steam through a network of pipes that are positioned beneath the floor" ;
     rdfs:subClassOf building:SteamHeatDistributionSystem .
 
+building:UnitaryAuthorityRegion a rdfs:Class ;
+    rdfs:label "Unitary Authority Region" ;
+    rdfs:comment "An upper-tier local administrative region whose administration is responsible for all government functions and services in a given area; informally, a unitary authority can be said to combine the functions of a county council and those of a district council" ;
+    rdfs:subClassOf building:UpperTierLocalAdministrativeRegion .
+
 building:UnknownArtificialUse a building:ClassOfStatesClassifiedByUse,
         ies:ClassOfElement,
         ies:ClassOfState,
@@ -6423,6 +6965,11 @@ building:UpgradeWindowsDoubleOrTripleGlazing a rdfs:Class ;
     rdfs:label "Upgrade windows (double/triple glazing)"@en-gb ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     skos:note "Coverage: Both. PAS/TM: Windows; RdSAP: Glazing improvements."@en-gb .
+
+building:UpperTierLocalAdministrativeRegion a rdfs:Class ;
+    rdfs:label "Upper-Tier Local Administrative Region" ;
+    rdfs:comment "A UK local administrative region that is a direct administrative division of one of the constituent countries of the United Kingdom; the councils of upper-tier local administrative regions are responsible for strategic, high cost services in the related region; some - which are called 'unitary authorities' -  are also responsible for more localized services, hence serving all government functions in the region" ;
+    rdfs:subClassOf building:UKLocalAdministrativeRegion .
 
 building:UtilitiesAndEnvironmentalProtectionUse a building:ClassOfStatesClassifiedByUse,
         ies:ClassOfElement,
@@ -6505,6 +7052,11 @@ building:WallState a rdfs:Class ;
     rdfs:comment "A `building:BuiltEntityState` that is the temporal State of a `building:Wall`." ;
     rdfs:subClassOf building:BuiltEntityState .
 
+building:Ward a rdfs:Class ;
+    rdfs:label "Ward" ;
+    rdfs:comment "A constituency that is instituted for electing one or more representatives in local elections" ;
+    rdfs:subClassOf building:ConstituencyRegion .
+
 building:WarmAirHeatDistributionSystem a rdfs:Class ;
     rdfs:label "Warm Air Heat Distribution System"@en-gb ;
     rdfs:comment "A heat distribution system that operates by circulating warm air through a network of ducts" ;
@@ -6537,6 +7089,11 @@ building:WaterTransportUse a building:ClassOfStatesClassifiedByUse,
     rdfs:subClassOf building:TransportUse,
         ies:Element,
         ies:State .
+
+building:Waterbody a rdfs:Class ;
+    rdfs:label "Waterbody" ;
+    rdfs:comment "A geographic feature that is a large water mass; for example, a sea or a stream - conceived as a mass of water, rather than the channel conveying it" ;
+    rdfs:subClassOf ies:GeographicFeature .
 
 building:WaterproofMembraneOrConcrete a ies:ClassOfElement,
         ies:ClassOfEntity,
@@ -6577,13 +7134,47 @@ building:Well a rdfs:Class ;
     rdfs:comment "A Structure that is a constructed shaft or hole for extracting water from the ground." ;
     rdfs:subClassOf building:Structure .
 
-building:WestFacingRoofSectionSum a building:RoofSectionsByCompassOrientation,
-        ies:ClassOfRoofSection,
-        rdfs:Class ;
+building:WelshCommunityArea a rdfs:Class ;
+    rdfs:label "Welsh Community Area" ;
+    rdfs:comment "A lower-tier local administrative region that is a direct administrative division of a Welsh principale area; community areas can be viewed as the Welsh analog of English civil parishes and have similarly localized responsibilities" ;
+    rdfs:subClassOf building:CivilParishOrCommunityArea,
+        building:LowerTierLocalAdministrativeRegion .
+
+building:WelshPreservedCounty a rdfs:Class ;
+    rdfs:label "Welsh Preserved County" ;
+    rdfs:comment "A ceremonial county that is part of Wales; each Welsh Preserved County has one Lord Lieutenant and one High Sheriff" ;
+    rdfs:subClassOf building:CeremonialCounty .
+
+building:WelshPrincipalArea a rdfs:Class ;
+    rdfs:label "Welsh Principal Area" ;
+    rdfs:comment "An upper-tier local administrative region that is a direct administrative division of Wales; all Welsh principal areas are unitary authority regiond" ;
+    rdfs:subClassOf building:UnitaryAuthorityRegion,
+        building:UpperTierLocalAdministrativeRegion .
+
+building:WestFacingRoofSectionSum a building:BuiltEntity,
+        building:BuiltEntitySection,
+        building:BuiltEntitySectionState,
+        building:BuiltEntityState,
+        building:ClassOfBuiltEntity,
+        building:ClassOfRoofSection,
+        building:RoofSection,
+        building:RoofSectionState,
+        building:RoofSectionsByCompassOrientation,
+        ies:ClassOfElement,
+        ies:ClassOfEntity,
+        ies:Element,
+        ies:Entity,
+        ies:State,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
     rdfs:label "West Facing Roof Sections" ;
     ies:eachMemberIsPartOfSomeMemberOf building:Roof ;
     rdfs:comment "An instance of `ies:RoofSectionsByCompassOrientation` that represents the sum of roof sections that face west.  They need not be contiguous.  Instances are `rdfs:subClassOf building:RoofSection`." ;
-    rdfs:subClassOf building:ClassOfRoofSection .
+    rdfs:subClassOf building:ClassOfRoofSection,
+        building:RoofSection,
+        ies:Element,
+        ies:Entity .
 
 building:WheelHouse a rdfs:Class ;
     rdfs:label "Wheel House" ;
@@ -10443,16 +11034,17 @@ ex:Create_Assessment_0382-1000 a ies:BoundingState,
 ex:EPCAssertions_e5a a building:EPCAssertions ;
     rdfs:label "A possible world that describes all the facts asserted on the EPC" .
 
-ex:EPC_12f3e150 a building:UK_DOM_EPC_E,
-        ies:Asset,
-        ies:AssetState,
+ex:EPC_12f3e150_Created a ies:BoundingState,
+        ies:ContinuousState,
+        ies:Created,
         ies:Element,
-        ies:Entity,
-        ies:IndividualDocument,
+        ies:EventParticipant,
         ies:State,
         ies:Thing,
         rdfs:Resource ;
-    rdfs:label "A specific UK domestic EPC certificate." .
+    ies:isParticipantIn ex:AS_1265cd4e ;
+    ies:isParticipationOf ex:EPC_12f3e150 ;
+    ies:isStateOf ex:PROTO_ST_184ba9fc .
 
 ex:EPC_2fca1963 a ies:BoundingState,
         ies:ContinuousState,
@@ -10477,8 +11069,9 @@ ex:EPC_38c9b3ef_Created a ies:BoundingState,
         ies:State,
         ies:Thing,
         rdfs:Resource ;
-    ies:isParticipantIn ex:AS_1160b7cb ;
-    ies:isParticipationOf ex:EPC_38c9b3ef .
+    ies:isParticipantIn ex:AS_60cf6061 ;
+    ies:isParticipationOf ex:EPC_38c9b3ef ;
+    ies:isStateOf ex:PROTO_ST_162ade61 .
 
 ex:EPC_Acme_as_EnergyAssessor a building:AccreditedEnergyAssessor,
         ies:ActorState,
@@ -10499,14 +11092,16 @@ ex:EPC_b45248ba_Created a ies:BoundingState,
         ies:State,
         ies:Thing,
         rdfs:Resource ;
-    ies:isParticipationOf ex:EPC_b45248ba .
+    ies:isParticipantIn ex:AS_1160b7cb ;
+    ies:isParticipationOf ex:EPC_b45248ba ;
+    ies:isStateOf ex:PROTO_ST_965f2752a .
 
 ex:EPC_b45248ba_Reference a ies:Element,
         ies:EventParticipant,
         ies:State,
         ies:Thing,
         rdfs:Resource ;
-    ies:isParticipantIn ex:AS_1160b7cb ;
+    ies:isParticipantIn ex:AS_60cf6061 ;
     ies:isParticipationOf ex:EPC_b45248ba ;
     skos:note "The before reference (D) for the new EPC (C)" .
 
@@ -10528,7 +11123,7 @@ ex:EV_0875 a building:AssessPerformanceOfInsulation,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedEachMemberOf _:n35f51436a70641889c559ca05975194cb1 ;
+    building:assessedEachMemberOf _:nc542cc4df4e44c1ea032d5310a6599cbb1 ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_0d6a a building:AssessPerformanceOfInsulation,
@@ -10539,7 +11134,7 @@ ex:EV_0d6a a building:AssessPerformanceOfInsulation,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedEachMemberOf _:n35f51436a70641889c559ca05975194cb2 ;
+    building:assessedEachMemberOf _:nc542cc4df4e44c1ea032d5310a6599cbb2 ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_1878 a building:AssessConstructionMethod,
@@ -10550,7 +11145,7 @@ ex:EV_1878 a building:AssessConstructionMethod,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedEachMemberOf _:n35f51436a70641889c559ca05975194cb3 ;
+    building:assessedEachMemberOf _:nc542cc4df4e44c1ea032d5310a6599cbb3 ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_1a3 a building:DetermineStructureUnitType,
@@ -10608,7 +11203,7 @@ ex:EV_59b4 a building:AssessPerformanceOfInsulation,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedEachMemberOf _:n35f51436a70641889c559ca05975194cb4 ;
+    building:assessedEachMemberOf _:nc542cc4df4e44c1ea032d5310a6599cbb4 ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_5a3e3f54 a building:CO2EmissionEstimate,
@@ -10637,7 +11232,7 @@ ex:EV_6a4f a building:AssessPerformanceOfInsulation,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedEachMemberOf _:n35f51436a70641889c559ca05975194cb5 ;
+    building:assessedEachMemberOf _:nc542cc4df4e44c1ea032d5310a6599cbb5 ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_7e26 a building:DescribeHeatingSystem,
@@ -10676,7 +11271,7 @@ ex:EV_9072 a building:AssessConstructionMethod,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedEachMemberOf _:n35f51436a70641889c559ca05975194cb8 ;
+    building:assessedEachMemberOf _:nc542cc4df4e44c1ea032d5310a6599cbb8 ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_92a6 a building:AssessHeatingSystem,
@@ -10687,7 +11282,7 @@ ex:EV_92a6 a building:AssessHeatingSystem,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedEachMemberOf _:n35f51436a70641889c559ca05975194cb9 ;
+    building:assessedEachMemberOf _:nc542cc4df4e44c1ea032d5310a6599cbb9 ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_WallConstructionAt6Rosemount_At_Assessment_0180-2332 a building:AssessConstructionMethod,
@@ -10722,7 +11317,7 @@ ex:EV_c5cd a building:AssessConstructionMethod,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedEachMemberOf _:n35f51436a70641889c559ca05975194cb10 ;
+    building:assessedEachMemberOf _:nc542cc4df4e44c1ea032d5310a6599cbb10 ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_d58c5c67 a building:DetermineConstructionAgeBand,
@@ -10749,7 +11344,7 @@ ex:EV_d8e6 a building:DetermineTotalFloorArea,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedEachMemberOf _:n35f51436a70641889c559ca05975194cb11 ;
+    building:assessedEachMemberOf _:nc542cc4df4e44c1ea032d5310a6599cbb11 ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_de72 a building:AssessFloorInsulation,
@@ -10760,7 +11355,7 @@ ex:EV_de72 a building:AssessFloorInsulation,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedEachMemberOf _:n35f51436a70641889c559ca05975194cb14 ;
+    building:assessedEachMemberOf _:nc542cc4df4e44c1ea032d5310a6599cbb14 ;
     ies:isPartOf ex:EV_4d3a20ce .
 
 ex:EV_f493 a building:DetermineConstructionAgeBand,
@@ -10788,7 +11383,7 @@ ex:FC_42AP a building:AssessConstructionMethod,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedEachMemberOf _:n35f51436a70641889c559ca05975194cb56 ;
+    building:assessedEachMemberOf _:nc542cc4df4e44c1ea032d5310a6599cbb56 ;
     ies:isPartOf ex:Assessment_0382-1000 .
 
 ex:FairwindsPhysicalStateAtOSMeasurement a building:BuildingState,
@@ -10867,7 +11462,7 @@ ex:GL_6Rose a building:AssessPerformanceOfInsulation,
         ies:Event,
         ies:Thing,
         rdfs:Resource ;
-    building:assessedEachMemberOf _:n35f51436a70641889c559ca05975194cb60 ;
+    building:assessedEachMemberOf _:nc542cc4df4e44c1ea032d5310a6599cbb60 ;
     ies:isPartOf ex:Assessment_0180-2332 .
 
 ex:HP_42AP_Production a building:AirSourceHeatPump,
@@ -10930,9 +11525,9 @@ ex:LOC_e851 a ies:Element,
                 ies:State,
                 ies:Thing,
                 rdfs:Resource ;
-            ies:isIdentifiedBy _:n35f51436a70641889c559ca05975194cb19,
-                _:n35f51436a70641889c559ca05975194cb20 ;
-            ies:isRepresentedAs _:n35f51436a70641889c559ca05975194cb21 ],
+            ies:isIdentifiedBy _:nc542cc4df4e44c1ea032d5310a6599cbb19,
+                _:nc542cc4df4e44c1ea032d5310a6599cbb20 ;
+            ies:isRepresentedAs _:nc542cc4df4e44c1ea032d5310a6599cbb21 ],
         [ a ies:Element,
                 ies:Entity,
                 ies:GeoPoint,
@@ -10942,9 +11537,9 @@ ex:LOC_e851 a ies:Element,
                 ies:State,
                 ies:Thing,
                 rdfs:Resource ;
-            ies:isIdentifiedBy _:n35f51436a70641889c559ca05975194cb23,
-                _:n35f51436a70641889c559ca05975194cb24 ;
-            ies:isRepresentedAs _:n35f51436a70641889c559ca05975194cb25 ],
+            ies:isIdentifiedBy _:nc542cc4df4e44c1ea032d5310a6599cbb23,
+                _:nc542cc4df4e44c1ea032d5310a6599cbb24 ;
+            ies:isRepresentedAs _:nc542cc4df4e44c1ea032d5310a6599cbb25 ],
         [ a ies:Element,
                 ies:Entity,
                 ies:GeoPoint,
@@ -10954,10 +11549,10 @@ ex:LOC_e851 a ies:Element,
                 ies:State,
                 ies:Thing,
                 rdfs:Resource ;
-            ies:isIdentifiedBy _:n35f51436a70641889c559ca05975194cb27,
-                _:n35f51436a70641889c559ca05975194cb28 ;
-            ies:isRepresentedAs _:n35f51436a70641889c559ca05975194cb29 ] ;
-    ies:isRepresentedAs _:n35f51436a70641889c559ca05975194cb30 .
+            ies:isIdentifiedBy _:nc542cc4df4e44c1ea032d5310a6599cbb27,
+                _:nc542cc4df4e44c1ea032d5310a6599cbb28 ;
+            ies:isRepresentedAs _:nc542cc4df4e44c1ea032d5310a6599cbb29 ] ;
+    ies:isRepresentedAs _:nc542cc4df4e44c1ea032d5310a6599cbb30 .
 
 ex:LightingCost_1ee a building:CostEstimate,
         building:DomesticLightingCostEstimate,
@@ -11008,7 +11603,7 @@ ex:MyHomeOnCensusDay a building:OccupancyState,
         ies:State,
         ies:Thing,
         rdfs:Resource ;
-    building:hasNumberOfOccupants _:n7838243b81f345dcb9e3b304dde7e0beb3 ;
+    building:hasNumberOfOccupants _:nbd5fb0a80d324c2f828df5008572c6b1b3 ;
     ies:isStateof ex:MyHome .
 
 ex:PV_42AP a building:ElectricityGenerationSystem,
@@ -11131,7 +11726,7 @@ ex:RetrofitAgency_As_TMInstaller a building:TMLicensee,
                 ies:State,
                 ies:Thing,
                 rdfs:Resource ;
-            ies:isRepresentedAs _:n47af392e626d4d68b8e5f0f5b732bfedb5 ] ;
+            ies:isRepresentedAs _:naaad8582cd274403a04e5a3c4c2e4249b5 ] ;
     ies:isStateOf ex:RetrofitAgency .
 
 ex:SH_42AP_Secondary a building:HeatingSystem,
@@ -11252,7 +11847,7 @@ ex:TIME_103b1f39 a ies:ArbitraryPeriod,
         ies:Thing,
         rdfs:Resource ;
     rdfs:label "The handover date." ;
-    ies:endsIn iso86011:2023-01-20 ;
+    ies:endsIn "2023-01-20"^^xsd:date ;
     ies:isPartOf ex:AS_1160b7cb .
 
 ex:TIME_24a07755 a ies:ArbitraryPeriod,
@@ -11261,7 +11856,7 @@ ex:TIME_24a07755 a ies:ArbitraryPeriod,
         ies:Thing,
         rdfs:Resource ;
     rdfs:label "The handover date." ;
-    ies:endsIn iso86011:2025-08-27 ;
+    ies:endsIn "2025-08-27"^^xsd:date ;
     ies:isPartOf ex:AS_60cf6061 .
 
 ex:TIME_688879a8 a ies:ArbitraryPeriod,
@@ -11270,7 +11865,7 @@ ex:TIME_688879a8 a ies:ArbitraryPeriod,
         ies:Thing,
         rdfs:Resource ;
     rdfs:label "The handover date." ;
-    ies:endsIn iso86011:2024-12-03 ;
+    ies:endsIn "2024-12-03"^^xsd:date ;
     ies:isPartOf ex:AS_1265cd4e .
 
 ex:TRDPRSN_fce5b608 a building:Installer,
@@ -11331,26 +11926,6 @@ building: a owl:Ontology ;
     vann:preferredNamespaceUri "http://informationexchangestandard.org/ont/ies-building#" ;
     owl:versionIRI <http://informationexchangestandard.org/ont/building/1.0.0-rc1> ;
     owl:versionInfo "1.0.0-rc1" .
-
-building:AboveSurfaceLevel a building:LevelRelativeToSurface,
-        ies:Characteristics,
-        ies:ClassOfLocation ;
-    rdfs:label "Access Above Surface Level" ;
-    rdfs:comment "An instance of `building:LevelRelativeToSurface` that is situated above the natural surface level, such as an elevated walkway, footbridge, or raised platform access point." ;
-    rdfs:subClassOf ies:Location .
-
-building:BelowSurfaceLevel a building:LevelRelativeToSurface,
-        ies:Characteristics,
-        ies:ClassOfLocation ;
-    rdfs:label "Access Below Surface Level" ;
-    rdfs:comment "An instance of `building:LevelRelativeToSurface` that is situated below the natural surface level, such as a basement entrance, underground tunnel, or subway station access point." ;
-    rdfs:subClassOf ies:Location .
-
-building:ContinuousMechanicalExtractVentilation a <http://www.w3.org/2000/01/rdf-schema#:Class> ;
-    rdfs:label "Continuous Mechanical Extract Ventilation"@en-gb ;
-    rdfs:comment "A `building:VentilationSystem` where the mechanical systems that extract air operate continuously." ;
-    rdfs:subClassOf building:VentilationSystem ;
-    skos:altLabel "CMEV"@en-gb .
 
 building:TrustMark a ies:Actor,
         ies:ActorState,
@@ -11485,7 +12060,7 @@ building:hasParentUPRN a owl:ObjectProperty ;
     rdfs:comment "An `ies:isPartOf` relationship that allows for UPRNs to group into a hierarchy" ;
     rdfs:domain building:UPRN ;
     rdfs:range building:UPRN ;
-    rdfs:subProperty ies:isPartOf .
+    rdfs:subPropertyOf ies:isPartOf .
 
 building:hasPropertyType a owl:ObjectProperty ;
     rdfs:label "has Property Type"@en-gb ;
@@ -11543,6 +12118,20 @@ building:isEquipmentOfStructureUnitOrSpace a owl:ObjectProperty ;
     rdfs:domain ies:Element ;
     rdfs:range building:StructureUnitOrSpaceState ;
     rdfs:subPropertyOf building:isEquipmentOf .
+
+building:isGeopoliticalDependencyOf a owl:ObjectProperty ;
+    rdfs:label "is Geopolitical Dependency Of" ;
+    rdfs:comment "The relation that obtains between a geopolitical dependency d and a sovereign country c if and only if the government of d is in some respects under the jurisdiction of the institutions of c" ;
+    rdfs:domain building:GeopoliticalDependency ;
+    rdfs:range building:SovereignCountry ;
+    rdfs:subPropertyOf ies:relationship .
+
+building:isInstitutionalSuccessorOf a owl:ObjectProperty ;
+    rdfs:label "is Institutional Successor Of" ;
+    rdfs:comment "The sub-relation of ies:successorTo that obtains between two regions of a country (ies:RegionOfCountry) if and only if the former has replaced the latter within the administrative hierarchy of a country" ;
+    rdfs:domain ies:RegionOfCountry ;
+    rdfs:range ies:RegionOfCountry ;
+    rdfs:subPropertyOf ies:successorTo .
 
 building:isOperableWithFuel a owl:ObjectProperty ;
     rdfs:label "is Operable With Fuel"@en-gb ;
@@ -13221,12 +13810,6 @@ ies:strengthOfInterest a owl:DatatypeProperty ;
     rdfs:domain ies:Interested ;
     rdfs:subPropertyOf ies:attribute .
 
-ies:successorTo a owl:ObjectProperty ;
-    rdfs:label "successor To"^^xsd:string ;
-    dcterms:identifier "{BEC84E4F-F407-4a20-BC68-AD1723A3F860}" ;
-    rdfs:comment "An after relationship linking two Elements where one ends and the other comes after as a replacement" ;
-    rdfs:subPropertyOf ies:after .
-
 ies:supplierTo a owl:ObjectProperty ;
     rdfs:label "supplier To"^^xsd:string ;
     dcterms:identifier "{4F013D3F-E237-489a-96D5-5E9E54C6A388}" ;
@@ -13407,25 +13990,24 @@ ex:AR_604 a building:EnergyPerformanceAssessmentResult,
     building:lodgementDate iso8601:2015-02-03 ;
     ies:isParticipantIn ex:EV_4d3a20ce .
 
-ex:AS_60cf6061 a building:EnergyPerformanceAssessment,
-        building:TrustMarkAssessment,
-        ies:Assessment,
-        ies:Element,
-        ies:Event,
-        ies:Thing,
-        rdfs:Resource ;
-    rdfs:label "A second TrustMark assessment recording the most recent works for dwelling 1." ;
-    ies:assessed ex:PROTO_ST_162ade61,
-        ex:PROTO_ST_965f2752a ;
-    ies:isIdentifiedBy _:n47af392e626d4d68b8e5f0f5b732bfedb2 .
-
 ex:CO2Tonnes2Point3 a building:ChemicalCompoundPortion,
         building:StuffPortion,
         ies:Element,
         ies:Thing,
         rdfs:Resource ;
-    ies:hasCharacteristic _:n35f51436a70641889c559ca05975194cb37 ;
+    ies:hasCharacteristic _:nc542cc4df4e44c1ea032d5310a6599cbb37 ;
     ies:isPartOf building:CO2 .
+
+ex:EPC_12f3e150 a building:UK_DOM_EPC_E,
+        ies:Asset,
+        ies:AssetState,
+        ies:Element,
+        ies:Entity,
+        ies:IndividualDocument,
+        ies:State,
+        ies:Thing,
+        rdfs:Resource ;
+    rdfs:label "A specific UK domestic EPC certificate." .
 
 ex:EPC_38c9b3ef a building:UK_DOM_EPC_C,
         ies:Asset,
@@ -13452,8 +14034,8 @@ ex:EW_B a building:ConstructedInPeriod,
         ies:Thing,
         rdfs:Resource ;
     rdfs:label "Age band B in England and Wales." ;
-    ies:endsIn iso86011:1929-12-31 ;
-    ies:startsIn iso86011:1900-01-01 .
+    ies:endsIn "1929-12-31"^^xsd:date ;
+    ies:startsIn "1900-01-01"^^xsd:date .
 
 ex:EW_D a building:ConstructedInPeriod,
         ies:ArbitraryPeriod,
@@ -13462,8 +14044,8 @@ ex:EW_D a building:ConstructedInPeriod,
         ies:Thing,
         rdfs:Resource ;
     rdfs:label "Age band D in England and Wales." ;
-    ies:endsIn iso86011:1966-12-31 ;
-    ies:startsIn iso86011:1950-01-01 .
+    ies:endsIn "1966-12-31"^^xsd:date ;
+    ies:startsIn "1950-01-01"^^xsd:date .
 
 ex:EnglandWales a ies:Element,
         ies:Entity,
@@ -13546,9 +14128,9 @@ ex:LOC_7d44 a ies:Element,
         ies:State,
         ies:Thing,
         rdfs:Resource ;
-    ies:isIdentifiedBy _:n35f51436a70641889c559ca05975194cb40,
-        _:n35f51436a70641889c559ca05975194cb41 ;
-    ies:isRepresentedAs _:n35f51436a70641889c559ca05975194cb42 .
+    ies:isIdentifiedBy _:nc542cc4df4e44c1ea032d5310a6599cbb40,
+        _:nc542cc4df4e44c1ea032d5310a6599cbb41 ;
+    ies:isRepresentedAs _:nc542cc4df4e44c1ea032d5310a6599cbb42 .
 
 ex:LOC_a332 a ies:Element,
         ies:Entity,
@@ -13559,9 +14141,9 @@ ex:LOC_a332 a ies:Element,
         ies:State,
         ies:Thing,
         rdfs:Resource ;
-    ies:isIdentifiedBy _:n35f51436a70641889c559ca05975194cb43,
-        _:n35f51436a70641889c559ca05975194cb44 ;
-    ies:isRepresentedAs _:n35f51436a70641889c559ca05975194cb45 .
+    ies:isIdentifiedBy _:nc542cc4df4e44c1ea032d5310a6599cbb43,
+        _:nc542cc4df4e44c1ea032d5310a6599cbb44 ;
+    ies:isRepresentedAs _:nc542cc4df4e44c1ea032d5310a6599cbb45 .
 
 ex:LOC_f48d60dd a building:AddressableLocation,
         building:AddressableLocationState,
@@ -13633,17 +14215,6 @@ ex:PROTO_931507ab a building:StatesClassifiedByStatus,
     ies:isIdentifiedBy ex:PCODE_11a4ff61,
         ex:UPRN_1550f0cc .
 
-ex:PROTO_ST_184ba9fc a building:StatesClassifiedByStatus,
-        building:StatesClassifiedByUse,
-        building:StructureUnitOrSpaceState,
-        building:StructureUnitState,
-        ies:Element,
-        ies:State,
-        ies:Thing,
-        rdfs:Resource ;
-    rdfs:label "The temportal state of dwelling 2." ;
-    ies:isStateOf ex:PROTO_931507ab .
-
 ex:RDEHospital_Main_Solar a building:BuildingState,
         building:StatesClassifiedByStatus,
         building:StatesClassifiedByUse,
@@ -13709,7 +14280,7 @@ ex:ST_2ab7 a building:CO2Released,
         ies:Thing,
         rdfs:Resource ;
     building:emitsChemical ex:CO2Tonnes2Point3 ;
-    ies:hasCharacteristic _:n35f51436a70641889c559ca05975194cb48 ;
+    ies:hasCharacteristic _:nc542cc4df4e44c1ea032d5310a6599cbb48 ;
     ies:isPartOf ex:PROTO_ST_5a5 ;
     ies:isStateOf ex:EV_41f8 .
 
@@ -13751,7 +14322,7 @@ ex:ST_edc8581a a building:Resident,
         ies:Visiting,
         rdfs:Resource ;
     ies:isPartOf ex:AS_1160b7cb ;
-    ies:isRepresentedAs _:n47af392e626d4d68b8e5f0f5b732bfedb7 .
+    ies:isRepresentedAs _:naaad8582cd274403a04e5a3c4c2e4249b7 .
 
 ex:ST_ee9d13da a building:ConstructedState,
         ies:BoundingState,
@@ -13850,13 +14421,6 @@ ex:_636 a building:StatesClassifiedByStatus,
         ex:Loc_566a9b9c ;
     ies:isPartOf ex:NL3_d59 .
 
-building:AtSurfaceLevel a building:LevelRelativeToSurface,
-        ies:Characteristics,
-        ies:ClassOfLocation ;
-    rdfs:label "Access at Surface Level" ;
-    rdfs:comment "An instance of `building:LevelRelativeToSurface` that is situated at the natural surface level, such as a standard building entrance or ground-level doorway." ;
-    rdfs:subClassOf ies:Location .
-
 building:CO2 a building:ChemicalCompound,
         ies:Element,
         ies:Stuff,
@@ -13865,17 +14429,38 @@ building:CO2 a building:ChemicalCompound,
     rdfs:label "CO2"@en-gb ;
     rdfs:comment "An instance `building:ChemicalCompound` otherwise known as carbon dioxide. CO2 is a colourless, odourless gas that is naturally present in Earth's atmosphere. It is composed of one carbon atom and two oxygen atoms. CO2 is produced by the burning of fossil fuels, respiration in living organisms, and the decay of organic matter. It is utilised by plants during photosynthesis and is a significant greenhouse gas, contributing to the greenhouse effect and climate change when present in elevated levels." .
 
-building:DomesticHeatingCostEstimate a building:DomesticEnergyRelatedCosts ;
+building:DomesticHeatingCostEstimate a building:CostEstimate,
+        building:DomesticEnergyRelatedCosts,
+        building:EnergyPerformanceAssessment,
+        ies:Assessment,
+        ies:Element,
+        ies:Event,
+        ies:Thing,
+        rdfs:Resource ;
     rdfs:label "Domestic Heating Cost Estimate"@en-gb ;
     rdfs:comment "A `building:CostEstimate` that is an estimate of the cost of heating a domestic `building:StructureUnit`." ;
     rdfs:subClassOf building:CostEstimate .
 
-building:DomesticLightingCostEstimate a building:DomesticEnergyRelatedCosts ;
+building:DomesticLightingCostEstimate a building:CostEstimate,
+        building:DomesticEnergyRelatedCosts,
+        building:EnergyPerformanceAssessment,
+        ies:Assessment,
+        ies:Element,
+        ies:Event,
+        ies:Thing,
+        rdfs:Resource ;
     rdfs:label "Domestic Lighting Cost Estimate"@en-gb ;
     rdfs:comment "A `building:CostEstimate` that is an estimate of the cost of lighting a domestic `building:StructureUnit`." ;
     rdfs:subClassOf building:CostEstimate .
 
-building:DomesticWaterHeatingCostEstimate a building:DomesticEnergyRelatedCosts ;
+building:DomesticWaterHeatingCostEstimate a building:CostEstimate,
+        building:DomesticEnergyRelatedCosts,
+        building:EnergyPerformanceAssessment,
+        ies:Assessment,
+        ies:Element,
+        ies:Event,
+        ies:Thing,
+        rdfs:Resource ;
     rdfs:label "Domestic Water Heating Cost Estimate"@en-gb ;
     rdfs:comment "A `building:CostEstimate` that is an estimate of the cost of heating the water supply of a domestic `building:StructureUnit`." ;
     rdfs:subClassOf building:CostEstimate .
@@ -13972,6 +14557,12 @@ ies:representationValue a owl:DatatypeProperty ;
     rdfs:domain ies:Representation ;
     rdfs:subPropertyOf ies:attribute .
 
+ies:successorTo a owl:ObjectProperty ;
+    rdfs:label "successor To"^^xsd:string ;
+    dcterms:identifier "{BEC84E4F-F407-4a20-BC68-AD1723A3F860}" ;
+    rdfs:comment "An after relationship linking two Elements where one ends and the other comes after as a replacement" ;
+    rdfs:subPropertyOf ies:after .
+
 ies:transferValue a owl:ObjectProperty ;
     rdfs:label "transfer Value"^^xsd:string ;
     dcterms:identifier "{A9D01DAB-281E-48ae-BB33-8518701ABBDE}" ;
@@ -13979,55 +14570,6 @@ ies:transferValue a owl:ObjectProperty ;
     rdfs:domain ies:MoneyTransfer ;
     rdfs:range ies:AmountOfMoney ;
     rdfs:subPropertyOf ies:relationship .
-
-iso86011:1900-01-01 a ies:Element,
-        ies:ParticularPeriod,
-        ies:PeriodOfTime,
-        ies:Thing,
-        rdfs:Resource ;
-    ies:iso8601PeriodRepresentation "1900-01-01"^^xsd:date .
-
-iso86011:1929-12-31 a ies:Element,
-        ies:ParticularPeriod,
-        ies:PeriodOfTime,
-        ies:Thing,
-        rdfs:Resource ;
-    ies:iso8601PeriodRepresentation "1929-12-31"^^xsd:date .
-
-iso86011:1950-01-01 a ies:Element,
-        ies:ParticularPeriod,
-        ies:PeriodOfTime,
-        ies:Thing,
-        rdfs:Resource ;
-    ies:iso8601PeriodRepresentation "1950-01-01"^^xsd:date .
-
-iso86011:1966-12-31 a ies:Element,
-        ies:ParticularPeriod,
-        ies:PeriodOfTime,
-        ies:Thing,
-        rdfs:Resource ;
-    ies:iso8601PeriodRepresentation "1966-12-31"^^xsd:date .
-
-iso86011:2023-01-20 a ies:Element,
-        ies:ParticularPeriod,
-        ies:PeriodOfTime,
-        ies:Thing,
-        rdfs:Resource ;
-    ies:iso8601PeriodRepresentation "2023-01-20"^^xsd:date .
-
-iso86011:2024-12-03 a ies:Element,
-        ies:ParticularPeriod,
-        ies:PeriodOfTime,
-        ies:Thing,
-        rdfs:Resource ;
-    ies:iso8601PeriodRepresentation "2024-12-03"^^xsd:date .
-
-iso86011:2025-08-27 a ies:Element,
-        ies:ParticularPeriod,
-        ies:PeriodOfTime,
-        ies:Thing,
-        rdfs:Resource ;
-    ies:iso8601PeriodRepresentation "2025-08-27"^^xsd:date .
 
 iso8601:2003-01-01 a ies:Element,
         ies:ParticularPeriod,
@@ -14060,17 +14602,6 @@ iso8601:2025-02-16-09-49 a ies:Element,
         ies:Thing,
         rdfs:Resource .
 
-ex:AS_1265cd4e a building:EnergyPerformanceAssessment,
-        building:TrustMarkAssessment,
-        ies:Assessment,
-        ies:Element,
-        ies:Event,
-        ies:Thing,
-        rdfs:Resource ;
-    rdfs:label "A TrustMark assessment entry for dwelling 2." ;
-    ies:assessed ex:PROTO_ST_184ba9fc ;
-    ies:isIdentifiedBy _:n47af392e626d4d68b8e5f0f5b732bfedb3 .
-
 ex:EPC_0180-2332 a building:UK_DOM_EPC_D,
         ies:Asset,
         ies:AssetState,
@@ -14082,7 +14613,7 @@ ex:EPC_0180-2332 a building:UK_DOM_EPC_D,
         rdfs:Resource ;
     rdfs:label "Energy Performance Certificate for 6 Rosemount Terrace, Aberdeen" ;
     ies:inLocation ex:Scotland ;
-    ies:isIdentifiedBy _:n35f51436a70641889c559ca05975194cb57 .
+    ies:isIdentifiedBy _:nc542cc4df4e44c1ea032d5310a6599cbb57 .
 
 ex:EPC_0382-1000 a building:UK_DOM_EPC_A,
         ies:Asset,
@@ -14095,7 +14626,7 @@ ex:EPC_0382-1000 a building:UK_DOM_EPC_A,
         rdfs:Resource ;
     rdfs:label "Energy Performance Certificate for 42 Alltan Place, Inverness" ;
     ies:inLocation ex:Scotland ;
-    ies:isIdentifiedBy _:n35f51436a70641889c559ca05975194cb52 .
+    ies:isIdentifiedBy _:nc542cc4df4e44c1ea032d5310a6599cbb52 .
 
 ex:EPC_6dcca6c8 a building:UK_DOM_EPC_C,
         ies:Asset,
@@ -14108,7 +14639,7 @@ ex:EPC_6dcca6c8 a building:UK_DOM_EPC_C,
         rdfs:Resource ;
     rdfs:label "A specific UK domestic epc certificate identified in the register as 8835-7022-4639-9107-7906" ;
     ies:inLocation ex:EnglandWales ;
-    ies:isIdentifiedBy _:n35f51436a70641889c559ca05975194cb50 .
+    ies:isIdentifiedBy _:nc542cc4df4e44c1ea032d5310a6599cbb50 .
 
 ex:EPC_Acme a ies:Actor,
         ies:ActorState,
@@ -14177,7 +14708,7 @@ ex:Loc_Fairwinds a ies:Element,
         ies:Thing,
         rdfs:Resource ;
     rdfs:label "The location which is the area of earth covered by Fairwinds" ;
-    ies:isRepresentedAs _:n35f51436a70641889c559ca05975194cb62 .
+    ies:isRepresentedAs _:nc542cc4df4e44c1ea032d5310a6599cbb62 .
 
 ex:Loc_IV27TB a building:AddressableLocation,
         building:AddressableLocationState,
@@ -14323,6 +14854,18 @@ ex:769214a3 a building:Building,
     rdfs:label "A terrace of units in Woodbine Close" ;
     ies:inLocation ex:LOC_1e9467 .
 
+ex:AS_60cf6061 a building:EnergyPerformanceAssessment,
+        building:TrustMarkAssessment,
+        ies:Assessment,
+        ies:Element,
+        ies:Event,
+        ies:Thing,
+        rdfs:Resource ;
+    rdfs:label "A second TrustMark assessment recording the most recent works for dwelling 1." ;
+    ies:assessed ex:PROTO_ST_162ade61,
+        ex:PROTO_ST_965f2752a ;
+    ies:isIdentifiedBy _:naaad8582cd274403a04e5a3c4c2e4249b2 .
+
 ex:Assessment_0382-1000 a building:EPCAssessment,
         building:EnergyPerformanceAssessment,
         ies:Assessment,
@@ -14352,7 +14895,7 @@ ex:HS_42AP a building:CentralHeatingSystem,
                 rdfs:Resource ;
             ies:isStateOf ex:42AlltanPlace ] .
 
-ex:PROTO_ST_162ade61 a building:StatesClassifiedByStatus,
+ex:PROTO_ST_184ba9fc a building:StatesClassifiedByStatus,
         building:StatesClassifiedByUse,
         building:StructureUnitOrSpaceState,
         building:StructureUnitState,
@@ -14360,9 +14903,8 @@ ex:PROTO_ST_162ade61 a building:StatesClassifiedByStatus,
         ies:State,
         ies:Thing,
         rdfs:Resource ;
-    rdfs:label "The temporal state of 42 Greenfield Road after retrofit works" ;
-    ies:after ex:PROTO_ST_965f2752a ;
-    ies:isStateOf ex:PROTO_f48d60dd .
+    rdfs:label "The temportal state of dwelling 2." ;
+    ies:isStateOf ex:PROTO_931507ab .
 
 ex:P_b12ea97e a building:ConstructedInPeriod,
         ies:ArbitraryPeriod,
@@ -14406,6 +14948,17 @@ ex:42AlltanPlace a building:StatesClassifiedByStatus,
         ex:UPRN_130079282 ;
     ies:isPartOf ex:FortyTwoAlltanPlace .
 
+ex:AS_1265cd4e a building:EnergyPerformanceAssessment,
+        building:TrustMarkAssessment,
+        ies:Assessment,
+        ies:Element,
+        ies:Event,
+        ies:Thing,
+        rdfs:Resource ;
+    rdfs:label "A TrustMark assessment entry for dwelling 2." ;
+    ies:assessed ex:PROTO_ST_184ba9fc ;
+    ies:isIdentifiedBy _:naaad8582cd274403a04e5a3c4c2e4249b3 .
+
 ex:HS_3156 a building:CentralHeatingSystem,
         building:HeatingSystem,
         building:TechnicalSystem,
@@ -14434,6 +14987,18 @@ ex:LOC_1e9467 a ies:Element,
         rdfs:Resource ;
     rdfs:label "A location within PO30 1AE" ;
     ies:isIdentifiedBy ex:PCODE_PO30_1AE .
+
+ex:PROTO_ST_162ade61 a building:StatesClassifiedByStatus,
+        building:StatesClassifiedByUse,
+        building:StructureUnitOrSpaceState,
+        building:StructureUnitState,
+        ies:Element,
+        ies:State,
+        ies:Thing,
+        rdfs:Resource ;
+    rdfs:label "The temporal state of 42 Greenfield Road after retrofit works" ;
+    ies:after ex:PROTO_ST_965f2752a ;
+    ies:isStateOf ex:PROTO_f48d60dd .
 
 building:BuildingConnectivity a owl:Class ;
     rdfs:label "Building Connectivity" ;
@@ -14482,17 +15047,6 @@ ex:Assessment_0180-2332 a building:EPCAssessment,
         rdfs:Resource ;
     rdfs:label "EPC assessment for 6 Rosemount Terrace, Aberdeen" ;
     ies:assessed ex:6Rosemount .
-
-ex:PROTO_ST_965f2752a a building:StatesClassifiedByStatus,
-        building:StatesClassifiedByUse,
-        building:StructureUnitOrSpaceState,
-        building:StructureUnitState,
-        ies:Element,
-        ies:State,
-        ies:Thing,
-        rdfs:Resource ;
-    rdfs:label "The temporal state of 42 Greenfield Road at the beginning of the TrustMark assesment" ;
-    ies:isStateOf ex:PROTO_f48d60dd .
 
 ex:PROTO_f48d60dd a building:StatesClassifiedByStatus,
         building:StatesClassifiedByUse,
@@ -14543,6 +15097,17 @@ ex:6Rosemount a building:StatesClassifiedByStatus,
         ex:AbRosT6,
         ex:UPRN_9051068082 ;
     ies:isPartOf ex:SixRosemount .
+
+ex:PROTO_ST_965f2752a a building:StatesClassifiedByStatus,
+        building:StatesClassifiedByUse,
+        building:StructureUnitOrSpaceState,
+        building:StructureUnitState,
+        ies:Element,
+        ies:State,
+        ies:Thing,
+        rdfs:Resource ;
+    rdfs:label "The temporal state of 42 Greenfield Road at the beginning of the TrustMark assesment" ;
+    ies:isStateOf ex:PROTO_f48d60dd .
 
 ies:isPartOf a owl:ObjectProperty ;
     rdfs:label "is Part Of"^^xsd:string ;
@@ -14607,6 +15172,17 @@ ex:RDEMainRoofNow a building:BuiltEntityState,
     ies:inPeriod iso8601:20250101 ;
     ies:isStateOf ex:RDEMainRoof .
 
+ex:AS_1160b7cb a building:EnergyPerformanceAssessment,
+        building:TrustMarkAssessment,
+        ies:Assessment,
+        ies:Element,
+        ies:Event,
+        ies:Thing,
+        rdfs:Resource ;
+    rdfs:label "A TrustMark assessment entry recording some retrofit works for dwelling 1." ;
+    ies:assessed ex:PROTO_ST_965f2752a ;
+    ies:isIdentifiedBy _:naaad8582cd274403a04e5a3c4c2e4249b1 .
+
 ex:RDEHospital_Main a building:Building,
         building:BuildingState,
         building:StatesClassifiedByStatus,
@@ -14621,17 +15197,6 @@ ex:RDEHospital_Main a building:Building,
     rdfs:label "Royal Devon and Exeter Hospital Main Building" ;
     building:madeOf building:Masonry ;
     ies:isIdentifiedBy ex:osid_9ca476de-7c93-4335-b58b-83d9752e8058 .
-
-ex:AS_1160b7cb a building:EnergyPerformanceAssessment,
-        building:TrustMarkAssessment,
-        ies:Assessment,
-        ies:Element,
-        ies:Event,
-        ies:Thing,
-        rdfs:Resource ;
-    rdfs:label "A TrustMark assessment entry recording some retrofit works for dwelling 1." ;
-    ies:assessed ex:PROTO_ST_965f2752a ;
-    ies:isIdentifiedBy _:n47af392e626d4d68b8e5f0f5b732bfedb1 .
 
 ex:PROTO_ST_5a5 a building:StatesClassifiedByStatus,
         building:StatesClassifiedByUse,
