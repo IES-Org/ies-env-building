@@ -2149,6 +2149,14 @@ building:StructureUnitByRiskGrade a rdfs:Class ;
     rdfs:comment "A `building:ClassOfStructureUnit` that is a classifier of `building:StructureUnit` by the risk grade." ;
     rdfs:subClassOf building:ClassOfStructureUnitState .
 
+building:hasBuiltPart a owl:ObjectProperty ;
+    rdfs:label "has Built Part"@en-gb ;
+    rdfs:comment "A relationship connecting the state of a built entity to a classifier of a built entity." ;
+    rdfs:domain ies:ClassOfState ;
+    rdfs:range building:ClassOfBuiltEntity ;
+    skos:example "A `building:StructureUnitState` comprises (`building:hasBuiltPart`) a built entity such as `building:CavityWall`." ;
+    rdfs:subPropertyOf ies:relationship .
+
 building:Conventional a building:StructureUnitByRiskGrade ;
     rdfs:label "Conventional"@en-gb ;
     rdfs:comment "An instance of `building:StructureUnitByRiskGrade` specified in PAS 2035:19 Table B.1, which means masonry cavity wall construction (brick and/or block) with or without render, tile hanging or other external cladding." ;

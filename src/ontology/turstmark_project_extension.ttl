@@ -304,11 +304,3 @@ building:PlanningConstraint a rdfs:Class ;
     rdfs:seeAlso <https://cms.trustmark.org.uk/media/kymipbr3/pas2035-design-best-practice-guidance-final-002.pdf> ;
     rdfs:subClassOf building:Constraint .
 
-building:hasBuiltPart a owl:ObjectProperty ;
-    rdfs:label "has Built Part"@en-gb ;
-    rdfs:comment "A relationship connecting the state of a built entity to a classifier of a built entity." ;
-    rdfs:domain ies:ClassOfState ;
-    rdfs:range building:ClassOfBuiltEntity ;
-    skos:example "A `building:StructureUnitState` comprises (`building:hasBuiltPart`) a built entity such as `building:CavityWall`." ;
-    rdfs:subPropertyOf ies:relationship .
-
