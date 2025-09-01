@@ -1,0 +1,438 @@
+:imagesdir: ../../../assets/images/
+:diagram_specs: docs/diagrams/diagram_specifications/
+:generate_into: generated/png/
+:svg_location: generated/svg/
+:puml_location: generated/puml/
+:built_directory: dist/adoc/chapter5/
+:built_filename: Chapter_5
+:source-highlighter: rouge
+
+= Extending IES Building Ontology with Scottish EPC Data
+
+== Background
+
+While Scotland follows the same EPC methodology as the rest of the UK, it has its own set of EPC data. This data is available from a different register and therefore may contain additional content.  The work covered here is to extend the IES Building Ontology with this Scottish EPC data, ensuring that it is compatible with the existing ontology and can be used in conjunction with the data from the rest of the UK.
+
+The result of the requirements can be found link:docs/requirements/05-Scottish-EPC-Data.adoc[here].
+
+== Sample Data
+
+The sample data used in this work is available in the file link:src/data/epc_scot_sample.ttl[epc_scot_sample.ttl]. This file contains a small subset of Scottish EPC data, which has been manually curated to ensure it is representative of the types of data found in the full Scottish EPC register.  It is one row of the file link:src/data/2025Q1.csv[2025Q1.csv] and is used to test the ontology extensions and the SPARQL queries.  The row from the CSV expressed in json is as follows:
+
+include::../../../src/data/RosemountTerrace6-sample.json[][sample data in json format]
+
+== Ontology Extensions
+
+=== Multiple Class Values
+
+The Scottish EPC data includes elements that can belong to multiple classes. For example, a wall may be classified as either a solid wall or a granite wall. To accommodate this, the ontology has been extended to allow for multiple class values. 
+
+Where the instance belongs to multiple classes or has multiple values for a given `owl:ObjectProperty` or `owl:DataProperty` the conventional approach to create additional triples to represent this. However there are a few cases where this does not work.  When we are dealing with a group of elements rather than individual instances, we need to use a different approach.  For example, our sample data at 6 Rosemount Terrace has data as follows:
+
+    "WALL_DESCRIPTION": "Granite or whinstone, as built, no insulation (assumed) | Solid brick, as built, no insulation (assumed) "
+
+We interpret this as meaning that the individuals walls at 6 Rosemount Terrace are either granite or whinstone, *or* solid brick.  
+
+Our previously established pattern applies but need some additional work to handle the case where the class is not a single class but a union of classes.  The usual approach is via `owl:unionOf` property.  This allows us to create a class that is the union of multiple classes, which can then be used to classify the elements in the sample data.  There is some debate about how much `owl` modelling can be done in IES.  To date the only `owl` construct in use is `owl:ObjectProperty` and `owl:DataProperty`.
+
+To make explicit we create the union class and then make the individual classes subclasses of this union class.  For example, in our sample data we have the following classes:
+
+```turtle
+ex:SolidWallsAt6Rosemount a ies:FiniteClassOfElement, building:ClassOfWall ;
+    rdfs:label "Solid walls at 6 Rosemount Terrace, Aberdeen" ;
+    ies:eachMemberIsPartOf ex:6Rosemount ;
+    rdfs:subClassOf building:SolidBrick, ex:SolidWallsOrGraniteWallsAt6Rosemount .
+
+ex:GraniteWallsAt6Rosemount a ies:FiniteClassOfElement, building:ClassOfWall ;
+    rdfs:label "Granite walls at 6 Rosemount Terrace, Aberdeen" ;
+    ies:eachMemberIsPartOf ex:6Rosemount ;
+    rdfs:subClassOf building:GraniteWall, ex:SolidWallsOrGraniteWallsAt6Rosemount .
+
+ex:SolidWallsOrGraniteWallsAt6Rosemount a ies:FiniteClassOfElement, building:ClassOfWall ;
+    rdfs:label "Solid or granite walls at 6 Rosemount Terrace, Aberdeen" ;
+    skos:note "In the absence of `owl:unionOf`, this is the union of solid walls and granite walls" ;
+    owl:unionOf (ex:GraniteWallsAt6Rosemount ex:SolidWallsAt6Rosemount) ;
+    ies:eachMemberIsPartOf ex:6Rosemount .
+```
+
+This allows us to represent the fact that the walls at 6 Rosemount Terrace are either solid or granite.  We recommend additionally using the `skos:note` property to provide a human-readable explanation of the union class, as shown above.  Note the explicit `rdfs:subClassOf` the union class, which is implied if we rely on `owl` and some inference.  In the example above, we have added the `owl:unionOf` property, this is a useful way to document the ontology and make it easier to understand as shown above.
+
+Another consideration for multiple values is whether there should be a distinction between primary and secondary values. This is especially prevalent when it comes to heating systems and energy sources.  We could specialize `building:isHeatedBy` with `building:isPrimarilyHeatedBy` and `building:isSecondarilyHeatedBy` properties.  This would allow us to distinguish between the primary and secondary heating systems, which is useful for understanding the energy performance of a building.  
+
+=== Assumed Values
+
+As you can see in the sample data, there are cases where the EPC assessor has assumed a value for a property.  For example, the `WALL_DESCRIPTION` property has a value of "Granite or whinstone, as built, no insulation (assumed)".  This means that the assessor has assumed that the wall has insulation, but this is not explicitly stated in the data.
+
+To achieve this we have extended the ontology to include two new properties `building:assumedStateForEnergyPerformance`, to indicate that the state being asserted is based on an assumption; and `building:assumedEachMemberOf`, which operates at the class level.  
+
+```turtle
+building:assumedStateForEnergyPerformance a owl:ObjectProperty ;
+    rdfs:label "assumed state for EPC" ;
+    rdfs:domain building:EnergyPerformanceAssessment ;
+    rdfs:range ies:State ;
+    rdfs:comment "A relation that holds between a `building:EnergyPerformanceAssessment` and a `ies:State` that is the target of the assessment where the assessor has made a claim without any particular evidence." ;
+    rdfs:subPropertyOf ies:assessed .    
+
+building:assumedEachMemberOf a owl:ObjectProperty ;
+    rdfs:comment "The relation that obtains between an assessment a and a class of elements E if and only a has assumed as target the members of E" ;
+    rdfs:domain ies:Assessment ;
+    rdfs:range ies:ClassOfElement .
+
+```
+
+The effect of this is to simplify the various classes in the taxonomies that had explicit assumed values, such as `building:InsulatedAssumed`, `building:LimitedInsulationAssumed`, and `building:NoInsulationAssumedInRoof`.
+
+=== Renewable Energy Sources
+
+While `ies-building` includes a range of renewable energy sources, the Scottish EPC data introduces
+additional  categories  that  need  to  be  incorporated. It additionally includes specific field describing the nature of renewables deployed.  There is some confusion about how this field would interact with heating systems and their fuel types.  The sample data from another row in the Scottish EPC data is as follows:
+
+```json
+{
+  "BUILDING_REFERENCE_NUMBER": "1000006592",
+  "OSG_REFERENCE_NUMBER": "130079282",
+  "ADDRESS1": "42 ALLTAN PLACE",
+  "ADDRESS2": "CULLODEN",
+  "ADDRESS3": "INVERNESS",
+  "POSTCODE": "IV2 7TB",
+  "INSPECTION_DATE": "2024-09-08",
+  "TYPE_OF_ASSESSMENT": "RdSAP, existing dwelling",
+  "LODGEMENT_DATE": "2025-02-16",
+  "ENERGY_CONSUMPTION_CURRENT": "113.00",
+  "TOTAL_FLOOR_AREA": "57",
+  "3_YR_ENERGY_COST_CURRENT": "3384.0000",
+  "3_YR_ENERGY_SAVINGS_POTENTIAL": "723.0000",
+  "CURRENT_ENERGY_EFFICIENCY": "92",
+  "CURRENT_ENERGY_RATING": "A",
+  "POTENTIAL_ENERGY_EFFICIENCY": "98",
+  "POTENTIAL_ENERGY_RATING": "A",
+  "ENVIRONMENT_IMPACT_CURRENT": "89",
+  "CURRENT_ENVIRONMENTAL_RATING": "B",
+  "ENVIRONMENT_IMPACT_POTENTIAL": "98",
+  "POTENTIAL_ENVIRONMENTAL_RATING": "A",
+  "CO2_EMISS_CURR_PER_FLOOR_AREA": "19.00",
+  "IMPROVEMENTS": "Description: Floor insulation (suspended floor); Indicative Cost: £800 - £1,200; Typical Saving: 66; Energy Rating after improvement: A 94; Environmental Rating after improvement: B 90; Green Deal Eligible: Y | Description: Time and temperature zone control; Indicative Cost: £350 - £450; Typical Saving: 77; Energy Rating after improvement: A 96; Environmental Rating after improvement: A 92; Green Deal Eligible: Y | Description: Solar water heating; Indicative Cost: £4,000 - £6,000; Typical Saving: 98; Energy Rating after improvement: A 98; Environmental Rating after improvement: A 98; Green Deal Eligible: Y | ",
+  "WALL_DESCRIPTION": "Timber frame, as built, insulated (assumed)",
+  "WALL_ENERGY_EFF": "Good",
+  "WALL_ENV_EFF": "Good",
+  "ROOF_DESCRIPTION": "Pitched, 200 mm loft insulation",
+  "ROOF_ENERGY_EFF": "Good",
+  "ROOF_ENV_EFF": "Good",
+  "FLOOR_DESCRIPTION": "Suspended, insulated (assumed)",
+  "FLOOR_ENERGY_EFF": "N/A",
+  "FLOOR_ENV_EFF": "N/A",
+  "WINDOWS_DESCRIPTION": "Description: Fully double glazed",
+  "WINDOWS_ENERGY_EFF": "Good",
+  "WINDOWS_ENV_EFF": "Good",
+  "MAINHEAT_DESCRIPTION": "Air source heat pump, radiators, electric",
+  "MAINHEAT_ENERGY_EFF": "Average",
+  "MAINHEAT_ENV_EFF": "Very Good",
+  "MAINHEATCONT_DESCRIPTION": "Programmer and room thermostat",
+  "MAINHEATC_ENERGY_EFF": "Average",
+  "MAINHEATC_ENV_EFF": "Average",
+  "SECONDHEAT_DESCRIPTION": "Room heaters, electric",
+  "SHEATING_ENERGY_EFF": "N/A",
+  "SHEATING_ENV_EFF": "N/A",
+  "HOTWATER_DESCRIPTION": "Electric immersion, off-peak",
+  "HOT_WATER_ENERGY_EFF": "Poor",
+  "HOT_WATER_ENV_EFF": "Poor",
+  "LIGHTING_DESCRIPTION": "Low energy lighting in all fixed outlets",
+  "LIGHTING_ENERGY_EFF": "Very Good",
+  "LIGHTING_ENV_EFF": "Very Good",
+  "AIR_TIGHTNESS_DESCRIPTION": "",
+  "AIR_TIGHTNESS_ENERGY_EFF": "",
+  "AIR_TIGHTNESS_ENV_EFF": "",
+  "CO2_EMISSIONS_CURRENT": "1.10",
+  "CO2_EMISSIONS_POTENTIAL": "0.70",
+  "HEATING_COST_CURRENT": "2298.0000",
+  "HEATING_COST_POTENTIAL": "1887.0000",
+  "HOT_WATER_COST_CURRENT": "858.00",
+  "HOT_WATER_COST_POTENTIAL": "546.00",
+  "LIGHTING_COST_CURRENT": "228.00",
+  "LIGHTING_COST_POTENTIAL": "228.00",
+  "ALTERNATIVE_IMPROVEMENTS": "",
+  "LZC_ENERGY_SOURCES": "Description: Air source heat pump | Description: Solar photovoltaics | ",
+  "SPACE_HEATING_DEMAND": "6519",
+  "WATER_HEATING_DEMAND": "1795",
+  "IMPACT_LOFT_INSULATION": "0",
+  "IMPACT_CAVITY_WALL_INSULATION": "0",
+  "IMPACT_SOLID_WALL_INSULATION": "0",
+  "ADDENDUM_TEXT": "",
+  "CONSTRUCTION_AGE_BAND": "1999-2002",
+  "FLOOR_HEIGHT": "2.38",
+  "DATA_ZONE": "S01003856 (Inverness Culloden and Balloch)",
+  "ENERGY_CONSUMPTION_POTENTIAL": "40.00",
+  "EXTENSION_COUNT": "0",
+  "FIXED_LIGHTING_OUTLETS_COUNT": "7",
+  "LOW_ENERGY_FIXED_LIGHT_COUNT": "7",
+  "LOW_ENERGY_LIGHTING": "100.00",
+  "FLOOR_LEVEL": "",
+  "FLAT_TOP_STOREY": "",
+  "GLAZED_AREA": "4",
+  "NUMBER_HABITABLE_ROOMS": "3",
+  "HEAT_LOSS_CORRIDOOR": "",
+  "NUMBER_HEATED_ROOMS": "3",
+  "LOCAL_AUTHORITY_LABEL": "Highland",
+  "MAINS_GAS_FLAG": "",
+  "MAIN_HEATING_CATEGORY": "heat pump with radiators or underfloor heating",
+  "MAIN_FUEL": "electricity (not community)",
+  "MAIN_HEATING_CONTROLS": "2204",
+  "MECHANICAL_VENTILATION": "natural",
+  "ENERGY_TARIFF": "dual",
+  "MULTI_GLAZE_PROPORTION": "0",
+  "GLAZED_TYPE": "not defined",
+  "NUMBER_OPEN_FIREPLACES": "0",
+  "PHOTO_SUPPLY": "Array: Roof Area: 50%; Connection: connected to dwelling’s electricity meter; | ",
+  "SOLAR_WATER_HEATING_FLAG": "N",
+  "TENURE": "owner-occupied",
+  "TRANSACTION_TYPE": "none of the above",
+  "UNHEATED_CORRIDOR_LENGTH": "",
+  "CONSTITUENCY": "00QTMT",
+  "CONSTITUENCY_LABEL": "Culloden and Ardersier",
+  "WIND_TURBINE_COUNT": "0",
+  "BUILT_FORM": "Semi-Detached",
+  "PROPERTY_TYPE": "Bungalow",
+  "DATA_ZONE_2011": "S01010572 (Inverness Culloden and Balloch - 02)",
+  "CREATED_AT": "16/02/2025 09:49:26",
+  "REPORT_REFERENCE_NUMBER": "0382-1000-9201-5364-0204"
+}
+```
+
+Notice how air source heat pump is listed as a renewable energy source (low or zero carbon energy source LZC_ENERGY_SOURCE), but it is also listed as the main heating system.  The other value in the sample is for solar photovoltaics, which is also listed as a renewable energy source but not anywhere else.  We have chosen to add `building:ElectricityGenerationSystem` to the `ies-building` ontology to represent this. The following table summarises the renewable energy sources in the Scottish EPC data and how they were incorporated into the `ies-building` ontology:
+
+[cols="3,3,3"]
+|===
+| data | energy source | heat production system
+
+| Air source heat pump
+|
+| Exists
+
+| Biomass community heating
+| Biomass (exists)
+| Assumed to be a community central heating system
+
+| Biomass main heating
+| Biomass (exists)
+| Consider using new property `building:isPrimarilyHeatedBy`
+
+| Biomass secondary heating
+| Biomass (exists)
+| Consider using new property `building:isSecondarilyHeatedBy`
+
+| Community combined heat
+|
+| New requirement
+
+| Community heat pump
+|
+| New requirement
+
+| Exhaust air heat pump
+|
+| New requirement
+
+| Ground source heat pump
+|
+| Exists
+
+| Solar photovoltaics
+|
+| New requirement
+
+| Solar water heating
+|
+| New requirement
+
+| Water source heat pump
+|
+| Exists
+
+| Wind turbine
+|
+| New requirement
+|===
+
+=== Heat Storage System
+
+The Scottish EPC data includes specific heat storage systems that are not currently represented in the `ies-building` ontology. These systems should be added to `building:HeatingSystem`.  
+
+=== Heating System Controls Descriptions
+
+`ies-building` lists `building:HeatingSystemControl`s with numeric values that seem to be identifiers for the control system types. The Scottish EPC data includes specific descriptions of each which is useful additional content to be included.  We have extended the ontology to include a new property `building:heatingControlDescription` to allow for this.
+
+The definition of the heating control system in our chosen sample example is as follows:
+
+```turtle
+building:UKCtrl_2204 a building:ClassOfHeatingControlSystem ;
+    rdfs:label "UK Heating Control Code 2204" ;
+    rdfs:comment "Control code 2204 for `building:StructureUnits` with programmer and room thermostat" ;
+    building:heatingControlDescription "Programmer and room thermostat" ;
+    ies:isIdentifiedBy [
+        a ies:Representation ;
+        ies:representationValue "2204" 
+    ] .
+```
+
+=== Mineral Fuels
+
+The Scottish EPC data includes data that has the general category `mineral fuel` that consists of anthracite, bituminous coal, and manufactured smokeless. The `building:EnergySource` taxonomy needs to be reviewed to include mineral fuel.
+
+In addition we took this opportunity to refine and simplify the `building:EnergySource` taxonomy.  `building:EnergySource` is an `rdfs:subClassOf` of `ies:Stuff` and is the superclass of all energy sources.  `ies:Stuff` is defined as "An element that is highly dissective or generally uncountable. For example, sand, water, gas and coffee.".
+
+One could question whether it is possible to have any subClasses of `ies:Stuff` or whether it is totally flat, relying on `ies:isPartOf` to create the hierarchy.  We had allowed for subclasses of `ies:Stuff` in the past, but this has led to some confusion and the somewhat arbitrary determination of where classification via `rdfs:subClassOf` ends and where mereology (`ies:isPartOf`) begins. For example is `building:BituminousCoal` a subclass of `building:Coal` or is it a part of `building:Coal`?  
+
+In order to simplify this, we have removed the subclasses of `ies:Stuff`. We now have the problem of needing an energy source taxonomy.  It needs to have the feature of being able to say, for example, "my stove can burn solid fossil fuel (mineral fuel) or wood".  We have introduced the relationship `building:isOperableWithEnergySource` to indicate that a heating system is operable with a given energy source.  RDF requires an instance of a class to be the object of a relationship, so we need to create instances of `building:EnergySource`.  What class might they belong to?  
+
+For countable elements we have used `ies:FiniteClassOfElement`, but this is not appropriate for dissective or generally uncountable elements such as energy sources.  Yet, we still require something that is both an instance so that it can work with our relationship, and be `ies:isPartOf` `ies:Stuff`; but also provide the utility of a taxonomy. 
+
+If we think of individuating at the level of portion of x and change our example above to: "my stove can burn portions of solid fossil fuel (mineral fuel) or portions of wood", then we can use a subclass hierarchy from `ies:Element`.
+
+```turtle
+building:PortionOfEnergySource a rdfs:Class ;
+    rdfs:subClassOf ies:Element ;
+    ies:eachMemberIsPartOf ies:Stuff .
+
+building:PortionOfFuel a rdfs:Class ;
+    rdfs:subClassOf building:PortionOfEnergySource .
+
+building:FossilFuelPortion a rdfs:Class ;
+    rdfs:subClassOf building:PortionOfFuel .
+
+building:SolidFossilFuelPortion a rdfs:Class ;
+    rdfs:subClassOf building:FossilFuelPortion .
+
+ex:MyStove a building:HeatProductionSystem ;
+    building:isOperableWithFuel [
+        a building:SolidFossilFuelPortion 
+    ]
+```
+
+The above snippet does not work, as it only says "my stove is operable with this anonymous portion of solid fossil fuel".  To be general we to work at the ClassOfEnergySource level.  So our target is:
+
+```turtle
+ex:MyStove a building:HeatProductionSystem ;
+    building:isOperableWithFuel building:SolidFossilFuelPortion .
+
+building:SolidFossilFuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Solid Fossil Fuel Portion" ;
+    rdfs:comment "A portion of fossil fuel that is in a solid state at standard temperature and pressure, such as coal or lignite." ;
+    ies:eachMemberIsPartOf ies:Stuff ;
+    rdfs:subClassOf building:FossilFuelPortion .
+
+building:FossilFuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Fossil Fuel Portion" ;
+    rdfs:comment "A portion of fuel formed from the remains of ancient plants and animals, such as coal, oil, or natural gas." ;
+    rdfs:subClassOf building:FuelPortion .
+
+building:FuelPortion a rdfs:Class ;
+    rdfs:label "Fuel Portion" ;
+    rdfs:comment "A portion of an energy source that is consumed to produce energy, typically through combustion." ;
+    rdfs:subClassOf building:PortionOfEnergySource ;
+    ies:powertype building:ClassOfFuelPortion ;
+    ies:eachMemberIsPartOf ies:Stuff .
+
+```
+
+There are two important features of this snippet:
+
+1. We do not elaborate via mereology on `ies:Stuff`. As Steen footnote:[Steen, K. 2022. The Metaphysics of Mass Expression. In Stanford Encyclopedia of Philosophy], writing in the the Stanford Encyclopedia of Philosophy, concludes "The category of Stuff is still under-developed, and seems to be where the category Event was decades ago. Stuff and stuff-talk represent either (i) an important ontological category, which remains poorly understood, or, (ii) a distinct way of conceiving or talking about objects, where its interface with object-talk is, again, poorly understood. In the absence of consensus on the referents and logico-linguistic mechanics of mass expressions, controversy about stuff is bound to continue."  So for now, we suggest that recognising individual portions of an energy source as `ies:PartOf` `ies:Stuff` is sufficient.
+
+2. We do not build out the entire ClassOfPortionOfEnergySource hierarchy, other than ClassOfFuelPortion.  Instead we build the entire hierarchy for PortionOfEnergySource.  There is an `ies:powertype` relation between PortionOfEnergySource and ClassOfPortionOfEnergySource, and between FuelPortion and ClassOfFuelPortion.  The interplay between these operates as follows: At the ClassOfPortionOfEnergySource level instances are `rdfs:subClassOf` `building:EnergySourcePortion`, which is also the case indirectly via the explicit taxonomy provided.
+
+We need of course to adjust the range of `building:isOperableWithFuel` and `building:isOperableWithEnergySource`.
+
+Finally, the Scottish EPC data includes data that describes dual fuel `building:SpaceHeater`s which are operable with both 'mineral fuel' and 'wood'.  We understand "mineral fuels" as `building:SolidFossilFuel`. 
+
+The *original* EnergySource diagram is provided below:
+
+diagram_spec::{diagram_specs}/energy_source.ttl
+
+The proposed apparatus is shown diagrammatically below:
+
+diagram_spec::{diagram_specs}/energy_portions.ttl
+
+image::generated/png/EnergyPortions.png[Energy Portions]
+
+TODO:  ALign with IRENA
+
+=== Fan Coil Units
+
+This specific type of heating system is not currently represented in the `ies-building` ontology. It has been added to the `building:HeatingSystem` taxonomy.
+
+=== Room Heater
+
+At the moment `ies-building` has `building:SpaceHeater` as a subclass of `building:HeatingSystem`. The Scottish EPC data includes room heaters.  We added `building:Room`.  However, we changed `building:SpaceHeater` to become `building:PortableHeater` to highlight a more essential feature of such heating systems.
+
+=== Electric Ceiling Heaters
+
+The Scottish EPC data includes electric ceiling heaters, which are not currently represented in the `ies-building` ontology. This was added to `building:HeatingSystem`.
+
+=== B30K
+
+The B30K in the UK is an oil boiler that is compatible with a fuel blend called B30K, which consists of 70% kerosene and 30% Fatty Acid Methyl Ester (FAME) biofuel.  We add the boiler and then introduce      `building:PartiallyRenewableEnergySourcePortion` and use the restriction `ies:eachMemberHasPartSomeMemberOf` to indicate the constituent parts.
+
+This is illustrated in the diagram below:
+
+diagram_spec::{diagram_specs}/b30k.ttl
+
+image::generated/png/B30K.png[B30K Blend]
+
+=== Wall Construction and Insulation
+
+The Scottish EPC data includes specific wall construction and insulation types that are not currently represented in the `ies-building` ontology. The following wall construction types have been added:
+
+. as-built
++
+We have added `building:AsBuilt` as an `rdfs:subClassOf` `building:BuiltEntityState`.  An example is the snippet below from "42 Alltan Place"
++
+```turtle
+ex:FC_42AP a building:AssessFloorConstruction ;
+    building:assessedEachMemberOf [
+        a building:AllFloorsOfAStructureUnit ;
+        ies:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
+        rdfs:subClassOf building:Suspended, building:AsBuilt
+    ] ;
+    ies:isPartOf ex:Assessment_0382-1000 .
+```
+
+. filled cavity - added as an instance of `building:WallInsulation`
+
+. stone or limestone - added as an instance of `building:WallConstruction`.
+
+. additional insulation - added as an instance of `building:WallInsulation`.
+
+=== Floor Construction and Insulation
+
+. To external air: added instance of `building:FloorConstruction`.
+
+. To unheated space: added instance of `building:FloorConstruction.
+
+=== Roof Construction and Insulation
+
+. additional insulation: added an instance of `building:RoofInsulation`.
+
+== Marked out of scope
+
+The approach used to determine Scottish EPC extension was that it should be restricted to extensions to classes and patterns already available in the main EPC dataset.  Two items in the requirements are therefore deemed out of scope:
+
+=== Level of Multiple Glazing Achieved
+
+The Scottish EPC data includes a level of multiple glazing achieved, which is not currently represented in the `ies-building` original data at all.
+
+=== Thermal Transmittance
+
+The Scottish EPC data includes specific thermal transmittance values.  Thermal transmittance is a measure of how much heat is lost through a `building:BuiltEntity` measured in watts per square meter Kelvin (W/m²K).  The original dataset did nopt have any values for thermal transmittance and is thus out of scope for this extension.
+
+== Competency Questions
+
+We have provided additional sample data for 42 Alltan Place and 6 Rosemount Terrace and added it to the complete data.ttl file.  Here are the sparql query and expected results for these competency questions.
+
+CQ10: Identify all dwellings with some level of renewable energy sources
+
+include::../examples/renewables.adoc[]
+
+CQ11: Identify all dwellings with single glazing
+
+include::../examples/single_glazing.adoc[]
+

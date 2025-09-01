@@ -1,0 +1,61 @@
+
+@prefix must: <https://mustrd.com/model/> . 
+@prefix test-data: <http://informationexchangestandard.org/ont/test/> . 
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> . 
+@prefix ies: <http://informationexchangestandard.org/ont/ies#> . 
+@prefix ex: <http://example.com> . 
+
+test-data:retrieve_all_epc_ratings
+    a          must:TestSpec ;
+    must:given 
+     
+    [ a must:FileDataset ;
+        must:fileurl <file://./../../../src/data/data.ttl> ;
+                ] , 
+     
+    [ a must:FileDataset ;
+                    must:fileurl <file://./../../../common/src/ontology/ontology.ttl> ;
+                ] , 
+     
+    [ a must:FileDataset ;
+                    must:fileurl <file://./../../../src/ontology/ies-building1.ttl> ;
+                ]  ; 
+    
+    must:when  [ a must:FileSparqlSource  ;
+                 must:file "sparql/retrieve_all_epc_ratings.sparql" ;
+                 must:queryType must:SelectSparql ;
+                ];
+    must:then [
+        a must:TableDataset ;
+        must:hasRow [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment" ;
+                must:boundValue  <http://example.com/EV_4d3a20ce> ; 
+                ] , 
+        
+                [
+                must:variable "rating" ;
+                must:boundValue  <http://example.com/ST_8f5545ae> ; 
+                ] , 
+        
+                [
+                must:variable "rating_class" ;
+                must:boundValue  <http://example.com/SAPRating74> ; 
+                ] , 
+        
+                [
+                must:variable "rating_value_repr" ;
+                must:boundValue  "74"^^<http://www.w3.org/2001/XMLSchema#integer> ; 
+                
+        
+         ]] 
+        
+    ] . 

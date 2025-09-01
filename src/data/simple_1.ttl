@@ -1,0 +1,12 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix : <file:///Users/simonshapiro/ies-building/src/data/simple_1.ttl#> .
+
+:FiniteClassOfElement a rdfs:Class .
+
+:AllWalls a :FiniteClassOfElement ;
+          a rdfs:Class .
+
+:AllMyWalls a :FiniteClassOfElement , rdfs:Class ;
+            rdfs:subClassOf :AllWalls .
+
+:MySouthFacingBedroomWall a :AllMyWalls .

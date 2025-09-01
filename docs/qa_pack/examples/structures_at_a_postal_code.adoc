@@ -1,0 +1,29 @@
+
+
+```
+
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
+prefix ies: <http://informationexchangestandard.org/ont/ies#>
+prefix ex: <http://example.com>
+select ?s ?o {
+    ?postal_code a ies:PostalCode .
+    ?postal_code ies:representationValue "PO30 1AE" .
+#     ?location a ies:Location .
+    ?location ies:isIdentifiedBy ?postal_code .
+    ?location a ?loc_type .
+    ?loc_type rdfs:subClassOf* ies:Location .
+    ?s ies:inLocation ?location .
+    ?s a ?o .
+    ?o rdfs:subClassOf* building:Structure .
+    }
+
+
+```             
+
+When the above query is run against the sample data in the appendix, it will yield the following result:
+
+|===
+|s|o|
+|http://example.com/769214a3|http://ies.data.gov.uk/ontology/ies-building1#Building|
+
+|===

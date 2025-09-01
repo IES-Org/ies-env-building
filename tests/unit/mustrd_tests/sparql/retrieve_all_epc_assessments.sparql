@@ -1,0 +1,14 @@
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
+prefix ies: <http://informationexchangestandard.org/ont/ies#>
+prefix ex: <http://example.com>
+select ?subj ?postal_code ?assessment {
+    ?type rdfs:subClassOf* building:StructureUnit .
+    ?subj a ?type .  # all structure units
+    ?assessment ies:assessed ?subj .
+    ?assessment a building:EPCAssessment .  # assessment event    
+    }
+
+                    

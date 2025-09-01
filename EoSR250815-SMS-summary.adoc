@@ -1,0 +1,33 @@
+= Summary of Changes for EoSR250815-SMS
+
+== Heating Systems and Fuel Types
+
+* The ontology has been extended to include new renewable energy sources from the Scottish EPC data, such as "Air source heat pump", "Solar photovoltaics", and "Wind turbine".
+* `building:HeatStorageSystem` has been added to the `building:HeatingSystem` taxonomy.
+* A `building:heatingControlDescription` property has been added to `building:HeatingSystemControl` to allow for more descriptive text.
+* The `building:EnergySource` taxonomy has been refactored to use a "portions" model, which better represents the composition of fuels like "mineral fuel" and B30K.
+* "Fan Coil Units" and "Electric Ceiling Heaters" have been added to the `building:HeatingSystem` taxonomy.
+* `building:SpaceHeater` has been renamed to `building:PortableHeater`.
+
+== Wall, Floor, and Roof Construction and Insulation
+
+* The concept of "as-built" has been added as a `building:BuiltEntityState`.
+* "filled cavity" and "additional insulation" have been added to `building:WallInsulation`.
+* "stone or limestone" has been added to `building:WallConstruction`.
+* "To external air" and "To unheated space" have been added to `building:FloorConstruction`.
+* "additional insulation" has been added to `building:RoofInsulation`.
+
+== Windows and Glazing
+
+* `building:MultipleGlazing` has been added as an instance of `building:GlazedType`.
+* The "Level of Multiple Glazing Achieved" and "Thermal Transmittance" requirements were determined to be out of scope.
+
+== Competency Questions & Data
+
+* New competency questions have been added to identify dwellings with renewable energy sources and single glazing.
+* New sample data for two properties, "42 Alltan Place" and "6 Rosemount Terrace", has been added to test the new ontology extensions.
+
+== Documentation and Testing
+
+* Extensive new documentation has been added to describe the Scottish EPC data extension.
+* Numerous new and updated tests have been added to validate the changes.
