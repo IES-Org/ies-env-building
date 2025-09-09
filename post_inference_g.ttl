@@ -3911,7 +3911,7 @@ building:EducationUse a building:ClassOfStatesClassifiedByUse,
         ies:Element,
         ies:State .
 
-building:ElectrcitySupplySystem a rdfs:Class ;
+building:ElectricitySupplySystem a rdfs:Class ;
     rdfs:label "Building Services Electricity"@en-gb ;
     rdfs:comment "A technical system for the supply of electricity to a building." ;
     rdfs:subClassOf building:TechnicalSystem ;
@@ -5582,7 +5582,7 @@ building:PartiallyRenewableEnergySourcePortion a building:ClassOfEnergySourcePor
     rdfs:subClassOf building:EnergySourcePortion,
         ies:Element .
 
-building:PassiveStackVentillation a rdfs:Class ;
+building:PassiveStackVentilation a rdfs:Class ;
     rdfs:label "Passive Stack Ventilation"@en-gb ;
     rdfs:comment "A `building:VentilationSystem` that ses differences in air temperature and pressure to move stale air out of a building and draw in fresh air—without the need for mechanical fans." ;
     rdfs:subClassOf building:VentilationSystem ;
@@ -12550,7 +12550,7 @@ building:stone a ies:Element,
     building:isSumOf building:StonePortion ;
     rdfs:comment "An instance of `ies:Stuff` consisting of natural rock used as a construction material (e.g., rubble, ashlar, cladding)." .
 
-building:syntheticMaterial a ies:Element,
+building:SyntheticMaterial a ies:Element,
         ies:Stuff,
         ies:Thing,
         rdfs:Resource ;
