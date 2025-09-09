@@ -1134,7 +1134,7 @@ building:ToUnheatedSpace a building:FloorConstruction ;
 
 building:Bungalow a building:StructureUnitType ;
     rdfs:label "Bungalow"@en-gb ;
-    rdfs:comment "An instance of `building:StructureUnitType` that is a type of low-rise residential building, typically consisting of a single story or a partial second story built into a sloped roof. Bungalows are characterized by their compact layout, often featuring a broad, covered porch, wide eaves, and a low-pitched roof." ;
+    rdfs:comment "An instance of `building:StructureUnitType` that is a type of low-rise residential building, typically consisting of a single story or a partial second story built into a sloped roof. Bungalows are characterised by their compact layout, often featuring a broad, covered porch, wide eaves, and a low-pitched roof." ;
     rdfs:subClassOf building:House .
 
 building:CavityWall a building:WallConstruction ;
@@ -1411,7 +1411,7 @@ building:Suspended a building:FloorConstruction ;
 
 building:SystemBuilt a building:WallConstruction ;
     rdfs:label "System Built"@en-gb ;
-    rdfs:comment "An instance of `building:WallConstruction` that is a type of wall construction that utilizes prefabricated components or modules, which are manufactured off-site and then assembled on-site to create the wall " .
+    rdfs:comment "An instance of `building:WallConstruction` that is a type of wall construction that utilises prefabricated components or modules, which are manufactured off-site and then assembled on-site to create the wall " .
 
 building:ThatchedRoof a building:RoofConstruction ;
     rdfs:label "Thatched Roof"@en-gb ;
@@ -1625,7 +1625,7 @@ building:EnergySource a rdfs:Class ;
 
 # building:Biodiesel a building:LiquidBiofuel, building:RenewableEnergySource ;
 #     rdfs:label "Biodiesel" ;
-#         rdfs:comment "The part of building:LiquidBiofuel that (i) consists mostly of FAME (fatty acid methyl esters) and glycerin, and (ii) is produced through a process (trans-esterification) in which vegetables oils and/or animal fats are reacted with ethanol or methanol" ;
+#         rdfs:comment "The part of building:LiquidBiofuel that (i) consists mostly of FAME (fatty acid methyl esters) and glycerin, and (ii) is produced through a process (transesterification) in which vegetables oils and/or animal fats are reacted with ethanol or methanol" ;
 #         ies:isPartOf building:Biofuel .
 
 # building:BioOil a building:LiquidBiofuel, building:RenewableEnergySource ;
@@ -2677,7 +2677,7 @@ building:LiquidBiofuelPortion a rdfs:Class, building:ClassOfFuelPortion ;
 
 building:FAME a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:label "FAME" ;
-    rdfs:comment "A liquid biofuel consisting of fatty acid methyl esters, produced from vegetable oils or animal fats via trans-esterification." ;
+    rdfs:comment "A liquid biofuel consisting of fatty acid methyl esters, produced from vegetable oils or animal fats via transesterification." ;
     ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
     rdfs:subClassOf building:LiquidBiofuelPortion .
 
