@@ -2,7 +2,7 @@
 
 ![IES Logo](assets/images/IES-logo-dark.png)
 
-**Repository:** `IES` Built Environment Ontology`
+**Repository:** `IES Built Environment Ontology`
 **Description:** `This repository contains the development artifacts for the IES Built Environment domain ontology. It follows the standard IES ontology development repository structure and incorporates shared IES tools and GitHub workflows.`  
 **Repository Status:** `Private – NDTP InnerSource`  
 
