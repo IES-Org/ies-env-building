@@ -27,6 +27,8 @@ Please see [Contributing Guide][docs-contrib] for guidelines on how to contribut
 
 ## Licensing
 
+See [LICENSE.md][license] for full details.
+
 > ⚠️ This repository is **not open source**.  
 > Redistribution, disclosure, or publication of any part of this repository is prohibited without the **explicit, written approval** of the NDTP Management Team.
 
@@ -70,6 +72,7 @@ GOV.UK Pay aims to stay secure for everyone. If you are a security researcher an
 [gh-readme]: .github/github-README.md
 [ies-core]: core/README.md
 [ies-tools]: ies-tools/README.md
+[license][LICENSE.md]
 [ont-template]: https://github.com/IES-Org/ies-ontology-template
 [pyproject.toml]: pyproject.toml
 [sec]: https://vdp.cabinetoffice.gov.uk/.well-known/security.txt
