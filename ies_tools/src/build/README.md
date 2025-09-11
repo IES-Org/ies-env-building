@@ -161,9 +161,4 @@ ies-common:aCopyOfRangeShape a sh:NodeShape ;
 4. Update documentation
 5. Submit PR
 
-## License
-
-MIT - see [LICENCE][LICENSE]
-
 [ies-common-repo]: https://github.com/IES-Org/ies-common
-[LICENSE]: ../../../LICENCE
