@@ -39,7 +39,7 @@ When using this ontology, you must include the attribution: [© Crown Copyright 
 This project includes third party software and tools under different licenses. See individual dependency documentation for details.
 
 ## Acknowledgements  
-This repository has benefited from collaboration with various organisations. For a list of acknowledgments, see `ACKNOWLEDGEMENTS.md`.  
+This repository has benefited from collaboration with various organisations. For a list of acknowledgments, see [ACKNOWLEDGEMENTS.md][ack].  
 
 ## Support and Contact  
 For questions or support, check our Issues or contact the NDTP team on ndtp@businessandtrade.gov.uk.
@@ -58,6 +58,7 @@ GOV.UK Pay aims to stay secure for everyone. If you are a security researcher an
 
 © Crown Copyright 2025. This work has been developed by the National Digital Twin Programme and is legally attributed to the Department for Business and Trade (UK) as the governing entity.
 
+[ack]: ACKNOWLEDGEMENTS.md
 [build-readme]: build/README.md
 [build-tools-readme]: ies-tools/src/build/README.md
 [CHANGELOG]: CHANGELOG.md
