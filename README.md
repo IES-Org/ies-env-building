@@ -72,7 +72,7 @@ GOV.UK Pay aims to stay secure for everyone. If you are a security researcher an
 [gh-readme]: .github/github-README.md
 [ies-core]: core/README.md
 [ies-tools]: ies-tools/README.md
-[license][LICENSE.md]
+[license]: LICENSE.md
 [ont-template]: https://github.com/IES-Org/ies-ontology-template
 [pyproject.toml]: pyproject.toml
 [sec]: https://vdp.cabinetoffice.gov.uk/.well-known/security.txt
