@@ -1,0 +1,57 @@
+@prefix ies: <http://informationexchangestandard.org/ont/ies#> .
+@prefix ex: <http://example.com/> .
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:BPalace a building:Structure ;
+    rdfs:label "The primary home of the ruling monarch of the United Kingdom" ;
+    ies:isLocatedAt ex:Loc_BuckinghamSite, ex:Loc_SW11AA .
+
+ex:BPalace_FootprintNow a building:StructureState ;
+    rdfs:label "The footprint of the palace as it is now" ;
+    ies:isStateOf ex:BPalace ;
+    ies:isRepresentedAs [ 
+    a ies:ISO19125-WKT ;
+    ies:representationValue """
+        POLYGON ((-0.143994 51.5011792, 
+                    -0.1435139 51.5007401, 
+                    -0.1435622 51.5007134, 
+                    -0.1434308 51.5005832, 
+                    -0.1433718 51.5006132, 
+                    -0.1430633 51.5003027, 
+                    -0.1431438 51.5002693, 
+                    -0.1430016 51.5001474, 
+                    -0.1427455 51.5002592, 
+                    -0.1426382 51.5001465, 
+                    -0.1426033 51.5001607, 
+                    -0.1425389 51.5001039, 
+                    -0.1426838 51.5000488, 
+                    -0.1425657 51.4999336, 
+                    -0.1424129 51.4999853, 
+                    -0.1423565 51.4999469, 
+                    -0.1419515 51.5001306, 
+                    -0.1419757 51.500179, 
+                    -0.1418174 51.5002441, 
+                    -0.1422278 51.5006432, 
+                    -0.1413266 51.5009705, 
+                    -0.1414446 51.501109, 
+                    -0.1414982 51.5011007, 
+                    -0.1417182 51.5013211, 
+                    -0.1416887 51.5013395, 
+                    -0.1418308 51.5014881, 
+                    -0.141871 51.5014747, 
+                    -0.1421124 51.5016834, 
+                    -0.1420964 51.5017051, 
+                    -0.1421929 51.5018086, 
+                    -0.1425041 51.5016901, 
+                    -0.1427857 51.5019656, 
+                    -0.1428822 51.5019238, 
+                    -0.142834 51.5018771, 
+                    -0.1428018 51.5018955, 
+                    -0.1425336 51.5016467, 
+                    -0.1435823 51.5012226, 
+                    -0.1436681 51.5013077, 
+                    -0.143994 51.5011792))
+    """ ;
+    building:hasCoordinateReferenceOf building:epsg_4326 ;
+] .
