@@ -118,8 +118,36 @@ This is shown in turtle below:
 
 Notice that were this data in a rdf triple-store with a `geosparql` engine, we could deduce that the footprint shape is within both the postal code SW1 1AA and Buckingham Palace Site.  This is a shortcut as we should have defined the location.  We recommend in the case of structures we use this shortcut of saying "the structure is currently (ie has a state) represented by the footprint"; rather than the more wordy "the structure has a current state that is in a location represented by the footprint coordinates".  
 
+## Space
+
+In architecture, construction, and decorating a space is a defined volume enclosed or framed by physical boundaries such as walls, floors, ceilings, and openings, shaped through form, function, light, and material to influence how people experience and interact within it.  In `ies-building` we use this definition "a volume or area bounded some sections of walls, floors, and roofs; focussing more on the physical aspects than the utility or perceptual aspects.
+
+This gives us a construct with which to create logical units that are part of a structure and divide it up in some ways.
+
 ## Structure Units
 
-## Measuring Energy Performance
+Many buildings (structures) are sub-divided into smaller units.  In residential each unit typically houses a single household, in commercial each unit typically houses a single company.  The term we use in `ies-building` for this is structure unit: "the composite whole of one or more spaces".  A unit typically may have shared or auxiliary spaces that support the primary function of the unit.
+
+The simplest way to understand this is that it is the unit that is rented or sold in real estate transactions.  This gives us a mechanism to split and recombine different units typical of the flexibility required for the changing needs within a single structure.  For example, a large house that is converted into four residential units and then subsequently two of them are recombined. [^5]
+
+[^5]: When these units recombine they become new units and are state changes for the structure.
+
+### Illustration 6
+
+![37 Dury Road, Barnet](assets/Rays%20place%20composite.png)
+
+In illustration 6, we pivot away from the Royal residence to a more likely scenario that we might want to record.  In the images above you see the facade of a structure located at 37 Dury Rd, Barnet EN5 5PU.  This property likely dates back to the late 19th century as a villa.  Sometime before 2008, it was converted into Residential Care Home.  In 2017 the Care Home went into administration.  The structure was then converted into a number of residential apartments.
+
+```turtle
+{% include-markdown "../examples/illustration6.ttl" %}
+```
+
+We are asserting, inter alia, that: Stage 1 is a state of the structure that had the structure unit, the Villa, as (the only) part of it, and the villa was used as a residential dwelling; Stage 2 is a state of the structure where the villa was used used for medical or health care; finally, Stage 3 is a state of the structure where it had four flats as part of it.  Of course the flats could subsequently be converted into another use, for example a doctors rooms. [^7]
+
+[^7]: We took a shortcut here by not calling out the separate states each flat as `building:ResidentialDwelling`.  The focus of this illustration is not detailed modelled of usage, rather we are illustrating the utility of differentiating between the structure and the structure unit.
 
 ## Parts of Structure Units
+
+### Built Entities
+
+### Access Points

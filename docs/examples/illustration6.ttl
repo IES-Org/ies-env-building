@@ -1,0 +1,49 @@
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:EN55PU a ies:PostalCode ;
+    ies:representationValue "EN5 5PU" .
+
+ex:Loc_EN55PU a ies:Location ;
+    ies:isIdentifiedBy ex:EN55PU .
+
+ex:StructureAt37Dury a building:Structure ;
+    ies:inLocation ex:Loc_EN55PU .
+
+ex:StructureAt37Dury_Stage1 a building:StructureState ;
+    ies:isStateOf ex:StructureAt37Dury .
+
+ex:DuryVilla a building:StructureUnit ;
+    ies:isPartOf ex:StructureAt37Dury_Stage1, ex:StructureAt37Dury_Stage2 .
+
+ex:DuryVilla_Residential a building:ResidentialDwelling ;
+    ies:isStateOf ex:DuryVilla ;
+    ies:isPartOf ex:StructureAt37Dury_Stage1 .
+
+ex:StructureAt37Dury_Stage2 a building:StructureUnitState ;
+    ies:isStateOf ex:StructureAt37Dury ;
+    ies:successorTo ex:StructureAt37Dury_Stage1 .
+
+ex:DuryVilla_AsCareHome a building:MedicalOrHealthUse ;
+    ies:isStateOf ex:DuryVilla ;
+    ies:successorTo ex:DuryVilla_Residential ;
+    ies:isPartOf ex:StructureAt37Dury_Stage2 .
+
+ex:StructureAt37Dury_Stage3 a building:StructureUnitState ;
+    ies:isStateOf ex:StructureAt37Dury ;
+    ies:successorTo ex:StructureAt37Dury_Stage2 .
+
+ex:NewFlat1 a building:StructureUnit ;
+    ies:isPartOf ex:StructureAt37Dury_Stage3 .
+
+ex:NewFlat2 a building:StructureUnit ;
+    ies:isPartOf ex:StructureAt37Dury_Stage3 .
+
+ex:NewFlat3 a building:StructureUnit ;
+    ies:isPartOf ex:StructureAt37Dury_Stage3 .
+
+ex:NewFlat4 a building:StructureUnit ;
+    ies:isPartOf ex:StructureAt37Dury_Stage3 .
