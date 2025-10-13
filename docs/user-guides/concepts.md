@@ -20,13 +20,13 @@ Where it makes sense, some of the sample data can be directly expressed in `ies`
 
 Significant, for our purposes, are those representations that are used as identifiers "a representation that is used to refer to something (its name) that is unique in some context".  Obvious identifiers in `ies` that we care about are those that are geo identities (A unique Identifier attributed to the respective Location) like postal code, ordnance survey grid reference, and address. 
 
-These geo identities are often used loosely, "The postal code of my house is SW1A 1AA".  That is a shorthand for "my house is the building in the location identified by the postal code SW1A 1AA".  We recommend consistently referring to the location and then recognizing individuals (entities) at that location.
+These geo identities are often used loosely, "The postal code of my house is SW1A 1AA".  That is a shorthand for "my house is the building in the location identified by the postal code SW1A 1AA".  We recommend consistently referring to the location and then recognising individuals (entities) at that location.
 
 ## Geo Representation
 
 Further, `ies` sets out a special category of representation for locations: geo representation.  These provide interoperability with geographic information systems (GIS).  The three most common are GeoJSON (a JSON-based format for encoding a variety of geographic data structures), GML (Geography Markup Language, an XML grammar for expressing geographical features), and ISO19125-WKT (Well-Known Text, a text markup language for representing vector geometry objects).
 
-We recommend WKT as many GIS extensions of modern data bases and rdf triple stores have built in processing for WKT. This support is grounded in the OGC Simple Features standard, which defines a common geometry model along with standardized text and binary encodings (WKT and WKB). Just as importantly, it specifies a set of spatial predicates—such as ST_Intersects, ST_Within, ST_Contains, and ST_Touches—for evaluating topological relationships, and spatial functions—such as ST_Buffer, ST_Union, ST_Distance, and ST_Centroid—for geometric computation and analysis. Because most spatially-enabled data stores implement this standard, WKT can be imported and then used directly in queries that combine storage, retrieval, and advanced spatial reasoning.
+We recommend WKT as many GIS extensions of modern data bases and rdf triple stores have built in processing for WKT. This support is grounded in the OGC Simple Features standard, which defines a common geometry model along with standardised text and binary encodings (WKT and WKB). Just as importantly, it specifies a set of spatial predicates—such as ST_Intersects, ST_Within, ST_Contains, and ST_Touches—for evaluating topological relationships, and spatial functions—such as ST_Buffer, ST_Union, ST_Distance, and ST_Centroid—for geometric computation and analysis. Because most spatially-enabled data stores implement this standard, WKT can be imported and then used directly in queries that combine storage, retrieval, and advanced spatial reasoning.
 
 There are also GeoSPARQL-enabled RDF triple stores (e.g., GraphDB, Stardog, Apache Jena) that can evaluate spatial predicates like geof:sfWithin, geof:sfIntersects, and geof:distance on WKT literals, making spatial reasoning possible in semantic queries.
 
@@ -34,7 +34,7 @@ There are also GeoSPARQL-enabled RDF triple stores (e.g., GraphDB, Stardog, Apac
 
 There is a need to be able to state precisely where something is at some point in time.  In the building data, this is usually with reference to some coordinate reference system, which we introduce here as "A defined coordinate system with an associated reference frame for interpreting coordinates".  Notable examples, are latitude and longitude *together with its reference system*; the ordnance survey grid of eastings and northings; or more mundanely, the single glazed window is the one that is two metres from the top and 4 meters from the left of that wall.  
 
-`ies` uses 19125-WKT which defines a standard syntax for representing geometric objects such as points, lines, and polygons. In this form, the coordinate reference system (CRS) is not embedded in the WKT string itself; instead, it must be associated separately.  We use the `building:hasCoordinateReference` for this purpose.
+`ies` uses 19125-WKT which defines a standard syntax for representing geometric objects such as points, lines, and polygons. In this form, the coordinate reference system (CRS) is not embedded in the WKT string itself; instead, it must be associated separately.  We use `building:hasCoordinateReference` for this purpose.
 
 ### Illustration 1
 
@@ -76,11 +76,11 @@ In illustration 2 below we have an assumed Buckingham Palace Site [^3] which as 
 
 The real-world is messy and doesn't always fit into neat boxes.  In `ies-building` we have attempted to provide features that when mixed and matched appropriately will provide sufficient semantic flexibility to meet most needs.
 
-After we have a site, which is an `ies:Location`, we need to recognize structures at that site.  We define a structure as "An `ies:Entity` that is human-made, has a defined shape and stability and is meant to protect a region of space from atmospheric agents; a structure can exist in different states over time."
+After we have a site, which is an `ies:Location`, we need to recognise structures at that site.  We define a structure as "An `ies:Entity` that is human-made, has a defined shape and stability and is meant to protect a region of space from atmospheric agents; a structure can exist in different states over time."
 
 `ies` is a 4D ontology meaning that when we consider an individual we have to think about the various states that are part of it as well.  What can we say about the spatial nature of the structure?  We recommend that structures that are built in place and somewhat permanent (like a large building)[^4] be established as a structure in its location, while those are more temporally oriented (like a site office or mobile home) have the location established as a structure state.
 
-[^4]:There are fringe cases of entire buildings being uprooted and placed as is in a new location.  One of the most famous is the original London Bridge, which was moved in 1968 to Lake Havasu City, Arizona, USA, where it was reconstructed and still stands today. It is a point of philosophical debate about whether that is the same bridge or a new bridge with the same name.  There are other examples of buildings being moved as a single building to a new location.  Pragmatism suggests we should ignore these marginal cases.
+[^4]:There are fringe cases of entire buildings being uprooted and placed as is in a new location.  One of the most famous is the original London Bridge, which was moved in 1968 to Lake Havasu City, Arizona, USA, where it was reconstructed and still stands today. It is a point of philosophical debate about whether that is the same bridge or a new bridge with the same name.  There are other examples of buildings being moved as a single building to a new location.  Pragmatism suggests we should ignore these marginal cases. 
 
 ### Illustration 3
 
@@ -142,12 +142,56 @@ In illustration 6, we pivot away from the Royal residence to a more likely scena
 {% include-markdown "../examples/illustration6.ttl" %}
 ```
 
-We are asserting, inter alia, that: Stage 1 is a state of the structure that had the structure unit, the Villa, as (the only) part of it, and the villa was used as a residential dwelling; Stage 2 is a state of the structure where the villa was used used for medical or health care; finally, Stage 3 is a state of the structure where it had four flats as part of it.  Of course the flats could subsequently be converted into another use, for example a doctors rooms. [^7]
+We are asserting, inter alia, that: Stage 1 is a state of the structure that had the structure unit, the Villa, as (the only) part of it, and the villa was used as a residential dwelling; Stage 2 is a state of the structure where the villa was used used for medical or health care; finally, Stage 3 is a state of the structure where it had four flats as part of it.  Of course the flats could subsequently be converted into another use, for example a doctors rooms. [^6] [^6a]
 
-[^7]: We took a shortcut here by not calling out the separate states each flat as `building:ResidentialDwelling`.  The focus of this illustration is not detailed modelled of usage, rather we are illustrating the utility of differentiating between the structure and the structure unit.
+[^6]: We took a shortcut here by not calling out the separate states each flat as `building:ResidentialDwelling`.  The focus of this illustration is not detailed modelled of usage, rather we are illustrating the utility of differentiating between the structure and the structure unit.
+
+[^6a]: While we use some classifications in this illustration, a detailed discussion of them are in a later section.
 
 ## Parts of Structure Units
 
+Earlier we saw that structure units were made of spaces that are bounded volumes.  The boundaries of spaces are walls, floors, roofs, windows, etc.  We call these parts of structure units, built entities.
+
 ### Built Entities
 
+Built entities are defined as something primarily intended to be incorporated into a structure, but may have all or part of its existence separate from any structure, like a garden wall.  The full list of sub classes of built entity are set out in the Appendix. [^7]
+
+[^7]: The list is based on the analysis of the Ordnance Survey Geographic Data Buildings data product.
+
+In this guide we illustrate the core concepts with built walls, and access points. All the other classes and examples are held over to later chapters.
+
+#### Walls and Sections of a Wall
+
+The image below shows the google street view from the front of two sample buildings.
+
+![Front of 53 Woodbine and Napoleon's Landing](assets/DefiningAWall.png)
+
+In the upper image we see the front of an apartment building.  It could be argued from the image that the front of the building consists of a number of walls as there are clear concrete separators between each storey.  In this sort of construction, the skeleton is cast for the whole building and then the walls are built between them. [^8] It is more difficult to argue that there is a separate wall in front of each flat/apartment on each storey.  We would rather create sections of the wall that are the boundaries of each flat.
+
+[^8]: Of course we may not care about that based on the level of detail we are trying to convey.  We are not trying to recreate the engineering artifacts, we merely need as much precision as necessary for our specific use case.  
+
+In the case of the lower panel, the wall between units 51 and 53 also have some nuance.  Is it one wall with each unit sharing a section of it, or do we regard them as separate walls?  Ultimately, is a question of modelling at an appropriate level of grain.
+
+#### Illustration 7
+
+In illustration 7, we focus on the case where we have one wall shared between structure units.
+
+```turtle
+{% include-markdown "../examples/illustration7.ttl" %}
+```
+
 ### Access Points
+
+We now illustrate how to record the various points of access into a site, structure, or structure unit.  In the image below we see a station parking lot, with two access points: a ramp and a set of stairs.
+
+![Access to a Station](assets/station-access.png)
+
+#### Illustration 8
+
+```turtle
+{% include-markdown "../examples/illustration8.ttl" %}
+```
+
+Notice how we record the access points as part of the current state of the station, as access points can change over time.
+
+In the balance of the guide we will delve into more details into the extent and usage of the building extension.
