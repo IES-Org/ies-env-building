@@ -760,7 +760,7 @@ building:isBoundedBy a owl:ObjectProperty ;
 building:Space a rdfs:Class ;
     rdfs:label "Space"@en-gb ;
     ies:powertype building:ClassOfSpace ;
-    rdfs:comment "An `ies:Entity` that is a volume or area bounded some `building:WallSection`, `building:FloorSection`, or `building:RoofSection`. 'Space' is a common term in architecture." ;
+    rdfs:comment "An `ies:Entity` that is a defined volume enclosed or framed by physical or theoretical boundaries; shaped through form, function, light, and material to influence how people experience and interact within it." ;
     rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> ;
     rdfs:subClassOf building:SpaceState, 
         ies:Entity ,
@@ -3057,7 +3057,7 @@ building:ClassOfSite a rdfs:Class ;
 building:Site a rdfs:Class ;
   rdfs:label "Site" ;
   ies:powertype building:ClassOfSite ;
-  rdfs:comment "An `ies:Location`that is the total extent of a defined property, parcel, or facility." ;
+  rdfs:comment "An `ies:Location` that serves as the physical context for one or more buildings, structures, or related infrastructure. A Site may include land, sub-surface, and above-ground extents, and may contain multiple facilities or components." ;
   rdfs:subClassOf ies:Location, building:SiteState .
 
 building:SiteState a rdfs:Class ;
