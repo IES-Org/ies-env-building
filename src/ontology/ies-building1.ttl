@@ -3405,18 +3405,6 @@ building:SlatePortion a rdfs:Class, building:ClassOfStuffPortion ;
     rdfs:comment "An `ies:Entity` that is a portion of `building:slate`." ;
     rdfs:subClassOf building:StuffPortion, building:BuildingMaterial .
 
-
-### Metal
-building:metal a ies:Stuff ;
-    rdfs:label "metal" ;
-    building:isSumOf building:MetalPortion ;
-    rdfs:comment "An instance of `ies:Stuff` consisting of metal used as a construction material. Includes materials such as steel, aluminium, copper, or zinc sheets and components." .
-
-building:MetalPortion a rdfs:Class, building:ClassOfStuffPortion ;
-    rdfs:label "Metal Portion" ;
-    rdfs:comment "An `ies:Entity` that is a portion of `building:metal`." ;
-    rdfs:subClassOf building:StuffPortion, building:BuildingMaterial .
-
 ### Plants
 building:Plant a rdfs:Class, ies:ClassOfEntity ; 
     rdfs:label "Plant" ;
