@@ -25,13 +25,6 @@ building: a owl:Ontology ;
    vann:preferredNamespaceUri "http://informationexchangestandard.org/ont/ies-building#" ;
    dcterms:license <https://spdx.org/licenses/MIT.html> .
 
-building:hasQuantity a owl:ObjectProperty ;
-    rdfs:domain ies:Measure ;
-    rdfs:range qudt:Quantity ;
-    rdfs:label "has Quantity"@en-gb ;
-    rdfs:comment "A relationship between an `ies:Measure` and a `qudt:Quantity` that acts as a bridge to the `qudt` ontology." ;
-    skos:note "This bridge was intended for IES 4.3.x but was postponed" .
-
 building:AccreditedEnergyAssessor a rdfs:Class ;
     rdfs:label "Accredited Energy Assessor"@en-gb ;
     rdfs:comment "An `ies:ResponsibleActorState` of a professional who has been trained and certified to evaluate the energy performance of  buildings and to produce an authorised result setting out the findings. In the UK, they must be a member of a government-approved accreditation scheme, which ensures that they meet specific competency standards and adhere to a code of conduct. Accreditation schemes also provide quality assurance for the work undertaken by their members, and they ensure that energy assessors maintain their skills and knowledge up to date through continuing professional development." ;
@@ -1436,8 +1429,8 @@ building:hasQuantity a owl:ObjectProperty ;
       units of measure, quantity kind, dimensions and data types.'
       """@en ;
     rdfs:domain ies:Measure ;
-    rdfs:range <http://qudt.org/schema/qudt/Quantity> ;
-    skos:note "Expected in IES 4.4" .
+    rdfs:range qudt:Quantity ;
+    skos:note "This bridge was intended for IES 4.3.x but was postponed that is now expected in IES 4.4" .
 
 building:hasParentUPRN a owl:ObjectProperty ;
     rdfs:label "has Parent UPRN"@en-gb ;
@@ -2521,12 +2514,6 @@ building:NuclearEnergyPortion a rdfs:Class, building:ClassOfEnergySourcePortion 
     rdfs:comment "A quantity of energy released from atomic nuclei, via fission or fusion." ;
     rdfs:subClassOf building:NonRenewableEnergySourcePortion .
 
-building:WoodPortion a rdfs:Class, building:ClassOfFuelPortion ;
-    rdfs:label "Wood Portion" ;
-    rdfs:comment "A portion of solid biofuel derived from trees." ;
-    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
-    rdfs:subClassOf building:SolidBiofuelPortion .
-
 building:WoodChipsPortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:label "Wood Chips Portion" ;
     rdfs:comment "A portion of solid biofuel consisting of small pieces of wood." ;
@@ -3342,10 +3329,16 @@ building:wood a ies:Stuff ;
     building:isSumOf building:WoodPortion ;
     rdfs:comment "An instance of `ies:Stuff` consisting of timber/wood used as structural members, cladding, or other components." .
 
-building:WoodPortion a rdfs:Class, building:ClassOfStuffPortion ;
+building:LumberPortion a rdfs:Class, building:ClassOfStuffPortion ;
     rdfs:label "Wood Portion" ;
-    rdfs:comment "An `ies:Entity` that is a portion of `building:wood`." ;
+    rdfs:comment "An `ies:Entity` that is a portion of `building:wood` that has been processed into beams and planks, a stage beyond raw timber." ;
     rdfs:subClassOf building:StuffPortion, building:BuildingMaterial .
+
+building:WoodPortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Wood Portion" ;
+    rdfs:comment "A portion of solid biofuel derived from trees." ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
+    rdfs:subClassOf building:SolidBiofuelPortion .
 
 ### Metal
 building:metal a ies:Stuff ;
