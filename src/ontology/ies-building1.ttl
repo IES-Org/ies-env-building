@@ -788,14 +788,10 @@ building:Storey a rdfs:Class ;
     rdfs:subClassOf building:StoreyState,
         ies:Entity .
 
-building:Basement a rdfs:Class ;
-    rdfs:label "Basement" ;
-    rdfs:comment "A `building:Storey` that is part of a `building:Structure` and below ground level." ;
-    rdfs:subClassOf building:Storey, building:BasementState .
-
 building:BasementState a rdfs:Class ;
+    rdfs:label "Basement State"@en ;
+    ies:powertype building:ClassOfBasementState ;
     rdfs:comment "A `building:StoreyState` that is the temporal state of a `building:Basement`" ;
-    rdfs:label "Basement State" ;
     rdfs:subClassOf building:StoreyState .
 
 building:StoreyState a rdfs:Class ;
@@ -2860,12 +2856,6 @@ building:Basement a rdfs:Class ;
     rdfs:comment "A `building:Storey` that is wholly or partly below the ground level of a `building:Structure`, typically used for storage, parking, or mechanical equipment."@en ;
     rdfs:subClassOf building:BasementState,
         building:Storey .
-
-building:BasementState a rdfs:Class ;
-    rdfs:label "Basement State"@en ;
-    ies:powertype building:ClassOfBasementState ;
-    rdfs:comment "An `ies:State` that is the temporal State of a Basement."@en ;
-    rdfs:subClassOf building:StoreyState .
 
 #########  Prepare for built environment ######################
 
