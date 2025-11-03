@@ -1565,11 +1565,6 @@ building:ClassOfTechnicalSystem a rdfs:Class ;
     rdfs:comment "An `ies:ClassOfEntity` that is the various classes of building:TechnicalSystem`." ;
     rdfs:subClassOf ies:ClassOfEntity .
 
-building:ClassOfTechnicalSystemState a rdfs:Class ;
-    rdfs:label "Class Of Technical System"@en-gb ;
-    rdfs:comment "An `ies:ClassOfEntityState` that is the various classes of building:TechnicalSystemState`." ;
-    rdfs:subClassOf building:ClassOfEntityState .
-
 building:HeatPump a rdfs:Class ;
     rdfs:label "Heat Pump"@en-gb ;
     rdfs:comment "A heat production system that operates by absorbing heat from the external environment" ;
@@ -3537,11 +3532,6 @@ building:hasCombinedSurfaceArea a owl:ObjectProperty ;
     rdfs:domain ies:ClassOfEntity ;
     rdfs:range building:SurfaceArea ;
     rdfs:subPropertyOf ies:relationship .
-
-building:ClassOfClassOfRoofSection a rdfs:Class ;
-    rdfs:label "Class of Class of Roof Section" ;
-    rdfs:comment "A class that represents a category of `building:ClassOfRoofSection` based on shared characteristics." ;
-    rdfs:subClassOf building:ClassOfRoofSection .
 
 building:ClassOfClassOfRoofSection a rdfs:Class ;
     rdfs:label "Class of Class of Roof Section" ;
