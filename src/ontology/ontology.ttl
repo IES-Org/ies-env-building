@@ -262,3 +262,38 @@ building:WoodPelletsFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlo
    rdfs:label "Wood Pellets Flow" ;
    rdfs:comment "A wood flow that comes in the form of cylinders of compressed sawdust and other wood waste" ;
    rdfs:subClassOf building:WoodFlow .
+
+building:ElectricityFlow a rdfs:Class, building:ClassOfEnergyCarrierFlow ;
+   rdfs:label "Electricity Flow" ;
+   rdfs:comment "An energy carrier flow that consists of electricity, that is, negatively charged electrons that move across a conductor; electricity per se is neither renewable nor non-renewable, but it can be renewable or non-renewable depending on the primary energy source that is used for its generation" ;
+   rdfs:subClassOf building:EnergyCarrierFlow .
+
+building:SolarElectricityFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
+   rdfs:label "Solar Electricity Flow" ;
+   rdfs:comment "An electricity flow that is generated using the energy derived from sun's radiations" ;
+   rdfs:subClassOf building:ElectricityFlow .
+
+building:GeothermalElectricityFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
+   rdfs:label "Geothermal Electricity Flow" ;
+   rdfs:comment "An electricity flow that is generated using the energy that is stored as heat under the surface of the solid Earth" ;
+   rdfs:subClassOf building:ElectricityFlow .
+
+building:WindGeneratedElectricityFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
+   rdfs:label "Wind-Generated Electricity Flow" ;
+   rdfs:comment "An electricity flow that is generated using the energy derived from the movement of air" ;
+   rdfs:subClassOf building:ElectricityFlow .
+
+building:HydroElectricityFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
+   rdfs:label "Hydro-Electricity Flow" ;
+   rdfs:comment "An electricity flow that is generated using the energy derived from the movement of water" ;
+   rdfs:subClassOf building:ElectricityFlow .
+
+building:NuclearElectricityFlow a rdfs:Class, building:NonRenewableClassOfEnergyCarrierFlow ;
+   rdfs:label "Nuclear Electricity Flow" ;
+   rdfs:comment "An electricity flow that is generated using the energy released by atomic nuclei via fission or fusion" ;
+   rdfs:subClassOf building:ElectricityFlow .
+
+building:FossilElectricityFlow a rdfs:Class, building:NonRenewableClassOfEnergyCarrierFlow ;
+   rdfs:label "Fossil Electricity Flow" ;
+   rdfs:comment "An electricity flow that is generated through the combustion of fossil fuel, such as coal, oil, or natural gas" ;
+   rdfs:subClassOf building:ElectricityFlow .
