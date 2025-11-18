@@ -308,3 +308,17 @@ building:isOperableWith a owl:ObjectProperty ;
    rdfs:domain ies:Device ;
    rdfs:range building:ClassOfEnergyCarrierFlow ;
    rdfs:subPropertyOf ies:relationship .
+
+#####################
+# Device operations #
+#####################
+
+building:DeviceOperation a owl:ObjectProperty ;
+   rdfs:label "Device Operation" ;
+   rdfs:comment "An event that consists in a device functioning; one of the core participants of a device operation is the device itself" ;
+   rdfs:subClassOf ies:Event .
+
+building:HeatingSystemOperation a owl:ObjectProperty ;
+   rdfs:label "Heating System Operation" ;
+   rdfs:comment "A device operation that consists in a heating system or a state of a heating system functioning; the core participants of a heating system operation are the heating system (or state) itself and the energy carrier flow powering it" ;
+   rdfs:subClassOf ies:DeviceOperation .
