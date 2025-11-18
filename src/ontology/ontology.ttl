@@ -5,9 +5,9 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-#############################################
-# Approach by Heating System Classification #
-#############################################
+##############################
+# Class of walls by material #
+##############################
 
 building:BrickOrConcreteOrStoneWall a rdfs:Class, building:WallByMaterial ;
    rdfs:label "Brick Or Concrete Or Stone Wall" ;
@@ -88,6 +88,10 @@ building:MetalCladdedWall a rdfs:Class, building:WallByMaterial ;
    rdfs:label "Metal-cladded Wall" ;
    rdfs:comment "A wall that is cladded with sheets of metal" ;
    rdfs:subClassOf building:Wall .
+
+##############################
+# Class of roofs by material #
+##############################
 
 building:ClayRoof a rdfs:Class, building:RoofByMaterial ;
    rdfs:label "Clay Roof" ;
@@ -178,3 +182,33 @@ building:GreenRoof a rdfs:Class, building:RoofByMaterial ;
    rdfs:label "Green Roof" ;
    rdfs:comment "A roof that is predominantly covered with vegetation; " ;
    rdfs:subClassOf building:Roof .
+
+####################################
+# Taxonomy of Energy Carrier Flows #
+####################################
+
+building:EnergyCarrierFlow a rdfs:Class, building:ClassOfElement ;
+   rdfs:label "Energy Carrier Flow" ;
+   rdfs:comment "A flow that consists of some energy carrier participating in an event" ;
+   ies:powertype building:ClassOfEnergyCarrierFlow ;
+   rdfs:subClassOf ies:Flow, ies:EventParticipant . 
+
+building:ClassOfEnergyCarrierFlow a rdfs:Class, ies:ClassOfClassOfElement ;
+   rdfs:label "Class Of Energy Carrier Flow" ;
+   rdfs:comment "A class of energy carrier flows - that is, a subclass of building:EnergyCarrierFlow" ;
+   rdfs:subClassOf building:ClassOfElement .
+
+building:RenewableClassOfEnergyCarrierFlow a rdfs:Class, building:ClassOfClassOfElement ;
+   rdfs:label "Renewable Energy Carrier Flow" ;
+   rdfs:comment "A type of energy carrier flow (building:ClassOfEnergyCarrierFlow) that consists of a source that can be replenished at a faster rate than it is consumed" ;
+   rdfs:subClassOf building:ClassOfEnergyCarrierFlow .
+
+building:NonRenewableClassOfEnergyCarrierFlow a rdfs:Class, ies:ClassOfClassOfElement ;
+   rdfs:label "Non-Renewable Energy Carrier Flow" ;
+   rdfs:comment "A type of energy carrier flow (building:ClassOfEnergyCarrierFlow) that consists of a source that cannot be replenished at a faster rate than it is consumed" ;
+   rdfs:subClassOf ies:ClassOfEnergyCarrierFlow .
+
+building:PartlyRenewableClassOfEnergyCarrierFlow a rdfs:Class, ies:ClassOfClassOfElement ;
+   rdfs:label "Partly Renewable Energy Carrier Flow" ;
+   rdfs:comment "A type of energy carrier flow (building:ClassOfEnergyCarrierFlow) that consists of a mixture of different sources, of which some are renewable and some non-renewable" ;
+   rdfs:subClassOf ies:ClassOfEnergyCarrierFlow .
