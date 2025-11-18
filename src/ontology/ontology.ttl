@@ -297,3 +297,14 @@ building:FossilElectricityFlow a rdfs:Class, building:NonRenewableClassOfEnergyC
    rdfs:label "Fossil Electricity Flow" ;
    rdfs:comment "An electricity flow that is generated through the combustion of fossil fuel, such as coal, oil, or natural gas" ;
    rdfs:subClassOf building:ElectricityFlow .
+
+##############################################################
+# Relations for modelling heating systems and their fuelling #
+##############################################################
+
+building:isOperableWith a owl:ObjectProperty ;
+   rdfs:label "is Operable With" ;
+   rdfs:comment "The relation that obtains between a device and a class of energy carrier flows if and only if the former can operate with instances of the latter" ;
+   rdfs:domain ies:Device ;
+   rdfs:range building:ClassOfEnergyCarrierFlow ;
+   rdfs:subPropertyOf ies:relationship .
