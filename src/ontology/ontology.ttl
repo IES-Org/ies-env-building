@@ -263,6 +263,26 @@ building:WoodPelletsFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlo
    rdfs:comment "A wood flow that comes in the form of cylinders of compressed sawdust and other wood waste" ;
    rdfs:subClassOf building:WoodFlow .
 
+building:BiomassFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
+   rdfs:label "Natural Gas Flow" ;
+   rdfs:comment "An energy carrier flow that derives from organic matter, such as wood, crops, or waste" ;
+   rdfs:subClassOf building:EnergyCarrierFlow .
+
+building:BiofuelFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
+   rdfs:label "Biofuel Flow" ;
+   rdfs:comment "A biomass flow that consists of " ;
+   rdfs:subClassOf building:EnergyCarrierFlow .
+
+building:FAMEFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
+   rdfs:label "FAME Flow" ;
+   rdfs:comment "A biofuel flow that consists of FAME, which are fatty acid methyl esters made by reacting vegetable oil or animal fat with methanol in a transesterification process" ;
+   rdfs:subClassOf building:BiofuelFlow .
+
+building:B30KFlow a rdfs:Class, building:PartlyRenewableClassOfEnergyCarrierFlow ;
+   rdfs:label "B30K Flow" ;
+   rdfs:comment "An energy carrier flow that consists of a mixture of 30% FAME and 70% kerosene by volume; it is a partly renewable source" ;
+   rdfs:subClassOf building:EnergyCarrierFlow .
+
 building:ElectricityFlow a rdfs:Class, building:ClassOfEnergyCarrierFlow ;
    rdfs:label "Electricity Flow" ;
    rdfs:comment "An energy carrier flow that consists of electricity, that is, negatively charged electrons that move across a conductor; electricity per se is neither renewable nor non-renewable, but it can be renewable or non-renewable depending on the primary energy source that is used for its generation" ;
