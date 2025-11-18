@@ -342,3 +342,27 @@ building:HeatingSystemOperation a owl:ObjectProperty ;
    rdfs:label "Heating System Operation" ;
    rdfs:comment "A device operation that consists in a heating system or a state of a heating system functioning; the core participants of a heating system operation are the heating system (or state) itself and the energy carrier flow powering it" ;
    rdfs:subClassOf ies:DeviceOperation .
+
+#############
+# Emissions #
+#############
+
+building:Emission a rdfs:Class, building:ClassOfElement ;
+   rdfs:label "Emission" ;
+   rdfs:comment "A flow that consists of the matter released into the atmosphere as a by-product of some event - in our domain of interest, primarily of device operations" ;
+   rdfs:subClassOf ies:Flow, ies:EventParticipant . 
+
+building:CarbonEmission a rdfs:Class, building:ClassOfElement ;
+   rdfs:label "Carbon Emission" ;
+   rdfs:comment "An emission that consists of carbon-based gases; carbon emissions are among the main causes of anthropogenic climate change; among carbon emissions, the most impactful on atmosphere are those consisting of carbon dioxide and those consisting of methane" ;
+   rdfs:subClassOf ies:Emission, ies:EventParticipant . 
+
+building:CO2Emission a rdfs:Class, building:ClassOfElement ;
+   rdfs:label "CO2 Emission" ;
+   rdfs:comment "A carbon emission that consists of carbon dioxide (CO2)" ;
+   rdfs:subClassOf ies:CarbonEmission .
+
+building:MethaneEmission a rdfs:Class, building:ClassOfElement ;
+   rdfs:label "CO2 Emission" ;
+   rdfs:comment "A carbon emission that consists of methane (CH4)" ;
+   rdfs:subClassOf ies:CarbonEmission .
