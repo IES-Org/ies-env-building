@@ -324,6 +324,20 @@ building:isOperableWith a owl:ObjectProperty ;
    rdfs:range building:ClassOfEnergyCarrierFlow ;
    rdfs:subPropertyOf ies:relationship .
 
+building:isMainlyOperableWith a owl:ObjectProperty ;
+   rdfs:label "is Operable With" ;
+   rdfs:comment "The sub-relation of building:isOperableWith that obtains between a device and a class of energy carrier flows if and only if the former has the latter as its main energy source" ;
+   rdfs:domain ies:Device ;
+   rdfs:range building:ClassOfEnergyCarrierFlow ;
+   rdfs:subPropertyOf building:isOperableWith .
+
+building:isSecondarilyOperableWith a owl:ObjectProperty ;
+   rdfs:label "is Operable With" ;
+   rdfs:comment "The sub-relation of building:isOperableWith that obtains between a device and a class of energy carrier flows if and only if the former has the latter as a secondary energy source" ;
+   rdfs:domain ies:Device ;
+   rdfs:range building:ClassOfEnergyCarrierFlow ;
+   rdfs:subPropertyOf building:isOperableWith .
+
 #####################
 # Device operations #
 #####################
