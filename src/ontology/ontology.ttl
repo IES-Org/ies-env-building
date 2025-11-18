@@ -64,3 +64,28 @@ building:PolycarbonateWall a rdfs:Class, building:WallByMaterial ;
     rdfs:label "Polycarbonate Wall" ;
     rdfs:comment "A wall that is made of sheets or panels of polycarbonate material" ;
     rdfs:subClassOf building:Wall .
+
+building:BrickCladdedWall a rdfs:Class, building:WallByMaterial ;
+    rdfs:label "Brick-cladded Wall" ;
+    rdfs:comment "A wall that is cladded with bricks" ;
+    rdfs:subClassOf building:Wall .
+
+building:SlateCladdedWall a rdfs:Class, building:WallByMaterial ;
+    rdfs:label "Slate-cladded Wall" ;
+    rdfs:comment "A wall that is cladded with sheets of slate, which is a fine-grained, foliated, homogenous, metamorphic rock" ;
+    rdfs:subClassOf building:Wall .
+
+building:TimberCladdedWall a rdfs:Class, building:WallByMaterial ;
+    rdfs:label "Slate-cladded Wall" ;
+    rdfs:comment "A wall that is cladded with sheets or boards of timber" ;
+    rdfs:subClassOf building:Wall .
+
+building:FibreCementCladdedWall a rdfs:Class, building:WallByMaterial ;
+    rdfs:label "Fibre-cement-cladded Wall" ;
+    rdfs:comment "A wall that is cladded with sheets of fibre-cement" ;
+    rdfs:subClassOf building:Wall .
+
+building:MetalCladdedWall a rdfs:Class, building:WallByMaterial ;
+    rdfs:label "Metal-cladded Wall" ;
+    rdfs:comment "A wall that is cladded with sheets of metal" ;
+    rdfs:subClassOf building:Wall .
