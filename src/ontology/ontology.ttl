@@ -138,3 +138,23 @@ building:AsbestosRoof a rdfs:Class, building:RoofByMaterial ;
    rdfs:label "Asbestos Roof" ;
    rdfs:comment "A roof that is made of tiles or sheets of asbestos" ;
    rdfs:subClassOf building:Roof .
+
+building:WaterproofMembraneRoof a rdfs:Class, building:RoofByMaterial ;
+   rdfs:label "Waterproof Membrane Roof" ;
+   rdfs:comment "A roof that consists of solid surface covered with a continuous watertight barrier" ;
+   rdfs:subClassOf building:Roof .
+
+building:BitumenRoof a rdfs:Class, building:RoofByMaterial ;
+   rdfs:label "Bitumen Roof" ;
+   rdfs:comment "A waterproof membrane roof that consists of a solid surface coated with bitumen" ;
+   rdfs:subClassOf building:ConcreteOrWaterprofMembraneRoof .
+
+building:ConcreteOrWaterprofMembraneRoof a rdfs:Class, building:RoofByMaterial ;
+   rdfs:label "Concrete Or Waterproof Membrane Roof" ;
+   rdfs:comment "A roof that is either made of concrete or is a waterproof membrane roof" ;
+   rdfs:subClassOf building:Roof .
+
+building:FabricRoof a rdfs:Class, building:RoofByMaterial ;
+   rdfs:label "Fabric Roof" ;
+   rdfs:comment "A roof that consists of a fabric - such as PVC or canvas - usually stretched over a steel frame; fabric roofs are commonly used in stadium construction" ;
+   rdfs:subClassOf building:Roof .
