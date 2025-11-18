@@ -89,3 +89,53 @@ building:MetalCladdedWall a rdfs:Class, building:WallByMaterial ;
     rdfs:label "Metal-cladded Wall" ;
     rdfs:comment "A wall that is cladded with sheets of metal" ;
     rdfs:subClassOf building:Wall .
+
+building:ClayRoof a rdfs:Class, building:RoofByMaterial ;
+    rdfs:label "Clay Roof" ;
+    rdfs:comment "A roof that is made of clay tiles" ;
+    rdfs:subClassOf building:Roof .
+
+building:ConcreteRoof a rdfs:Class, building:RoofByMaterial ;
+    rdfs:label "Concrete Roof" ;
+    rdfs:comment "A roof that is made of concrete tiles" ;
+    rdfs:subClassOf building:ConcreteOrWaterprofMembraneRoof .
+
+building:MetalRoof a rdfs:Class, building:RoofByMaterial ;
+    rdfs:label "Metal Roof" ;
+    rdfs:comment "A roof that is made of metal panels or sheets" ;
+    rdfs:subClassOf building:Roof .
+
+building:StoneRoof a rdfs:Class, building:RoofByMaterial ;
+    rdfs:label "Stone Roof" ;
+    rdfs:comment "A roof that is made of tiles or sheets of stone" ;
+    rdfs:subClassOf building:Roof .
+
+building:SlateRoof a rdfs:Class, building:RoofByMaterial ;
+    rdfs:label "Slate Roof" ;
+    rdfs:comment "A stone roof that is made of tiles or sheets of slate, which is a fine-grained, foliated, homogenous, metamorphic rock" ;
+    rdfs:subClassOf building:StoneRoof .
+
+building:GlassOrPolycarbonateRoof a rdfs:Class, building:RoofByMaterial ;
+    rdfs:label "Glass Or Polycarbonate Roof" ;
+    rdfs:comment "A roof that is made of sheets of glass or polycarbonate or a combination of both, usually supported by a metal or UPVC frame" ;
+    rdfs:subClassOf building:Roof .
+
+building:GlassRoof a rdfs:Class, building:RoofByMaterial ;
+    rdfs:label "Glass Roof" ;
+    rdfs:comment "A roof that is made of sheets of glass, usually supported by a metal or UPVC frame" ;
+    rdfs:subClassOf building:GlassOrPolycarbonateRoof .
+
+building:PolycarbonateRoof a rdfs:Class, building:RoofByMaterial ;
+    rdfs:label "Polycarbonate Roof" ;
+    rdfs:comment "A roof that is made of sheets of polycarbonate material, usually supported by a metal or UPVC frame" ;
+    rdfs:subClassOf building:GlassOrPolycarbonateRoof .
+
+building:ThatchRoof a rdfs:Class, building:RoofByMaterial ;
+    rdfs:label "Thatch Roof" ;
+    rdfs:comment "A roof that is made of dry plant materials, such as straw, reeds, sedge, rushes, or heathers" ;
+    rdfs:subClassOf building:Roof .
+
+building:AsbestosRoof a rdfs:Class, building:RoofByMaterial ;
+    rdfs:label "Asbestos Roof" ;
+    rdfs:comment "A roof that is made of tiles or sheets of asbestos" ;
+    rdfs:subClassOf building:Roof .
