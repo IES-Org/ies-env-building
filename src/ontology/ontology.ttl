@@ -1,64 +1,66 @@
-@prefix ies: <http://ies.data.gov.uk/ontology/ies-core#> .
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix ndt: <http://nationaldigitaltwin.gov.uk/ontology/ndt#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix vann: <http://purl.org/vocab/vann/> .
-@prefix domain: <http://ies.data.gov.uk/ontology/ies-domain#> .
 
-# Ontology Definition & Metadata
-# ToDo - replace [domain] with the actual domain name
-domain: a owl:Ontology ;
-   dcterms:title "IES [Domain] Ontology"@en-GB ;
-   dcterms:description "Description of the [domain] ontology"@en-GB ;
-   dcterms:audience "Domain experts and data modelers"@en-GB ;
-   dcterms:coverage "Concepts and relations for the [domain] domain"@en-GB ;
-   dcterms:type "IES Domain Ontology"@en-GB ;
-   dcterms:created "2024-12-26"^^xsd:date ;
-   dcterms:modified "2024-12-26"^^xsd:date ;
-   dcterms:publisher "UK Department for Business and Trade"@en-GB ;
-   dcterms:language "en-GB" ;
-   dcterms:rights "Crown Copyright"@en-GB ;
-   dcterms:dateCopyrighted "2024"^^xsd:gYear ;
-   vann:preferredNamespacePrefix "[domain]" ;
-   vann:preferredNamespaceUri "http://ies.data.gov.uk/ontology/ies-domain#" ;
-   owl:versionInfo "0.1.0" ;
-   owl:imports ies: .
+#############################################
+# Approach by Heating System Classification #
+#############################################
 
-# Class Definitions
-# Example:
-# domain:MyDomainEntity a owl:Class ;
-#     rdfs:label "Example domain Entity class extension"@en ;
-#     rdfs:comment "Description of the specialised Entity class"@en ;
-#     rdfs:subClassOf ies:Entity .
+building:BrickOrConcreteOrStoneWall a rdfs:Class, building:WallByMaterial ;
+    rdfs:label "Brick Or Concrete Or Stone Wall" ;
+    rdfs:comment "A wall that is made of bricks or stones or concrete blocks or panels" ;
+    rdfs:subClassOf building:Wall .
 
-# Object Properties
-# Example:
-# domain:hasRelation a owl:ObjectProperty ;
-#     rdfs:label "has relation"@en ;
-#     rdfs:comment "Description of the relation"@en ;
-#     rdfs:domain domain:MyDomainEntity ;
-#     rdfs:range domain:MyDomainEntity .
+building:BrickWall a rdfs:Class, building:WallByMaterial ;
+    rdfs:label "Brick Wall" ;
+    rdfs:comment "A wall that is made of bricks glued together with mortar" ;
+    rdfs:subClassOf building:BrickOrConcreteOrStoneWall .
 
-# Data Properties
-# Example:
-# domain:hasValue a owl:DatatypeProperty ;
-#     rdfs:label "has value"@en ;
-#     rdfs:comment "Description of the value"@en ;
-#     rdfs:domain domain:MyDomainEntity ;
-#     rdfs:range xsd:string .
+building:ConcreteWall a rdfs:Class, building:WallByMaterial ;
+    rdfs:label "Concrete Wall" ;
+    rdfs:comment "A wall that is made of blocks or panels of concrete" ;
+    rdfs:subClassOf building:BrickOrConcreteOrStoneWall .
 
-# Annotation Properties
-# Example:
-# domain:note a owl:AnnotationProperty ;
-#     rdfs:label "note"@en ;
-#     rdfs:comment "Additional notes about a resource"@en .
+building:StoneWall a rdfs:Class, building:WallByMaterial ;
+    rdfs:label "Stone Wall" ;
+    rdfs:comment "A wall that is made of blocks of stone glued together with mortar" ;
+    rdfs:subClassOf building:BrickOrConcreteOrStoneWall .
 
-# Individuals
-# Note: Individuals should be used sparingly and only when necessary. Typically, "data" individuals should be stored in
-# `./src/data/data.ttl`
-# Example:
-# domain:exampleInstance a domain:ExampleClass ;
-#     rdfs:label "Example Instance"@en ;
-#     domain:hasValue "Some value" .
+building:LimestoneWall a rdfs:Class, building:WallByMaterial ;
+    rdfs:label "Limestone Wall" ;
+    rdfs:comment "A stone wall that is made of blocks of limestone glued together with mortar" ;
+    rdfs:subClassOf building:StoneWall .
+
+building:SandstoneWall a rdfs:Class, building:WallByMaterial ;
+    rdfs:label "Sandstone Wall" ;
+    rdfs:comment "A stone wall that is made of blocks of sandstone glued together with mortar" ;
+    rdfs:subClassOf building:StoneWall .
+
+building:GraniteWall a rdfs:Class, building:WallByMaterial ;
+    rdfs:label "Stone Wall" ;
+    rdfs:comment "A stone wall that is made of blocks of granite glued together with mortar" ;
+    rdfs:subClassOf building:StoneWall .
+
+building:TimberFrameWall a rdfs:Class, building:WallByMaterial ;
+    rdfs:label "Timber Frame Wall" ;
+    rdfs:comment "A wall that consists of a frame of timber studs cladded with various materials" ;
+    rdfs:subClassOf building:Wall .
+
+building:SteelFrameWall a rdfs:Class, building:WallByMaterial ;
+    rdfs:label "Steel Frame Wall" ;
+    rdfs:comment "A wall that consists of a frame of steel studs cladded with various materials" ;
+    rdfs:subClassOf building:Wall .
+
+building:GlassWall a rdfs:Class, building:WallByMaterial ;
+    rdfs:label "Glass Wall" ;
+    rdfs:comment "A wall that consists of sheets of glass" ;
+    rdfs:subClassOf building:Wall .
+
+building:PolycarbonateWall a rdfs:Class, building:WallByMaterial ;
+    rdfs:label "Polycarbonate Wall" ;
+    rdfs:comment "A wall that is made of sheets or panels of polycarbonate material" ;
+    rdfs:subClassOf building:Wall .
