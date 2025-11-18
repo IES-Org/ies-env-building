@@ -1,5 +1,4 @@
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
-@prefix ex: <http://example.com/> .
 @prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
 @prefix ndt: <http://nationaldigitaltwin.gov.uk/ontology/ndt#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -11,131 +10,131 @@
 #############################################
 
 building:BrickOrConcreteOrStoneWall a rdfs:Class, building:WallByMaterial ;
-    rdfs:label "Brick Or Concrete Or Stone Wall" ;
-    rdfs:comment "A wall that is made of bricks or stones or concrete blocks or panels" ;
-    rdfs:subClassOf building:Wall .
+   rdfs:label "Brick Or Concrete Or Stone Wall" ;
+   rdfs:comment "A wall that is made of bricks or stones or concrete blocks or panels" ;
+   rdfs:subClassOf building:Wall .
 
 building:BrickWall a rdfs:Class, building:WallByMaterial ;
-    rdfs:label "Brick Wall" ;
-    rdfs:comment "A wall that is made of bricks glued together with mortar" ;
-    rdfs:subClassOf building:BrickOrConcreteOrStoneWall .
+   rdfs:label "Brick Wall" ;
+   rdfs:comment "A wall that is made of bricks glued together with mortar" ;
+   rdfs:subClassOf building:BrickOrConcreteOrStoneWall .
 
 building:ConcreteWall a rdfs:Class, building:WallByMaterial ;
-    rdfs:label "Concrete Wall" ;
-    rdfs:comment "A wall that is made of blocks or panels of concrete" ;
-    rdfs:subClassOf building:BrickOrConcreteOrStoneWall .
+   rdfs:label "Concrete Wall" ;
+   rdfs:comment "A wall that is made of blocks or panels of concrete" ;
+   rdfs:subClassOf building:BrickOrConcreteOrStoneWall .
 
 building:StoneWall a rdfs:Class, building:WallByMaterial ;
-    rdfs:label "Stone Wall" ;
-    rdfs:comment "A wall that is made of blocks of stone glued together with mortar" ;
-    rdfs:subClassOf building:BrickOrConcreteOrStoneWall .
+   rdfs:label "Stone Wall" ;
+   rdfs:comment "A wall that is made of blocks of stone glued together with mortar" ;
+   rdfs:subClassOf building:BrickOrConcreteOrStoneWall .
 
 building:LimestoneWall a rdfs:Class, building:WallByMaterial ;
-    rdfs:label "Limestone Wall" ;
-    rdfs:comment "A stone wall that is made of blocks of limestone glued together with mortar" ;
-    rdfs:subClassOf building:StoneWall .
+   rdfs:label "Limestone Wall" ;
+   rdfs:comment "A stone wall that is made of blocks of limestone glued together with mortar" ;
+   rdfs:subClassOf building:StoneWall .
 
 building:SandstoneWall a rdfs:Class, building:WallByMaterial ;
-    rdfs:label "Sandstone Wall" ;
-    rdfs:comment "A stone wall that is made of blocks of sandstone glued together with mortar" ;
-    rdfs:subClassOf building:StoneWall .
+   rdfs:label "Sandstone Wall" ;
+   rdfs:comment "A stone wall that is made of blocks of sandstone glued together with mortar" ;
+   rdfs:subClassOf building:StoneWall .
 
 building:GraniteWall a rdfs:Class, building:WallByMaterial ;
-    rdfs:label "Stone Wall" ;
-    rdfs:comment "A stone wall that is made of blocks of granite glued together with mortar" ;
-    rdfs:subClassOf building:StoneWall .
+   rdfs:label "Stone Wall" ;
+   rdfs:comment "A stone wall that is made of blocks of granite glued together with mortar" ;
+   rdfs:subClassOf building:StoneWall .
 
 building:TimberFrameWall a rdfs:Class, building:WallByMaterial ;
-    rdfs:label "Timber Frame Wall" ;
-    rdfs:comment "A wall that consists of a frame of timber studs cladded with various materials" ;
-    rdfs:subClassOf building:Wall .
+   rdfs:label "Timber Frame Wall" ;
+   rdfs:comment "A wall that consists of a frame of timber studs cladded with various materials" ;
+   rdfs:subClassOf building:Wall .
 
 building:SteelFrameWall a rdfs:Class, building:WallByMaterial ;
-    rdfs:label "Steel Frame Wall" ;
-    rdfs:comment "A wall that consists of a frame of steel studs cladded with various materials" ;
-    rdfs:subClassOf building:Wall .
+   rdfs:label "Steel Frame Wall" ;
+   rdfs:comment "A wall that consists of a frame of steel studs cladded with various materials" ;
+   rdfs:subClassOf building:Wall .
 
 building:GlassWall a rdfs:Class, building:WallByMaterial ;
-    rdfs:label "Glass Wall" ;
-    rdfs:comment "A wall that consists of sheets of glass" ;
-    rdfs:subClassOf building:Wall .
+   rdfs:label "Glass Wall" ;
+   rdfs:comment "A wall that consists of sheets of glass" ;
+   rdfs:subClassOf building:Wall .
 
 building:PolycarbonateWall a rdfs:Class, building:WallByMaterial ;
-    rdfs:label "Polycarbonate Wall" ;
-    rdfs:comment "A wall that is made of sheets or panels of polycarbonate material" ;
-    rdfs:subClassOf building:Wall .
+   rdfs:label "Polycarbonate Wall" ;
+   rdfs:comment "A wall that is made of sheets or panels of polycarbonate material" ;
+   rdfs:subClassOf building:Wall .
 
 building:BrickCladdedWall a rdfs:Class, building:WallByMaterial ;
-    rdfs:label "Brick-cladded Wall" ;
-    rdfs:comment "A wall that is cladded with bricks" ;
-    rdfs:subClassOf building:Wall .
+   rdfs:label "Brick-cladded Wall" ;
+   rdfs:comment "A wall that is cladded with bricks" ;
+   rdfs:subClassOf building:Wall .
 
 building:SlateCladdedWall a rdfs:Class, building:WallByMaterial ;
-    rdfs:label "Slate-cladded Wall" ;
-    rdfs:comment "A wall that is cladded with sheets of slate, which is a fine-grained, foliated, homogenous, metamorphic rock" ;
-    rdfs:subClassOf building:Wall .
+   rdfs:label "Slate-cladded Wall" ;
+   rdfs:comment "A wall that is cladded with sheets of slate, which is a fine-grained, foliated, homogenous, metamorphic rock" ;
+   rdfs:subClassOf building:Wall .
 
 building:TimberCladdedWall a rdfs:Class, building:WallByMaterial ;
-    rdfs:label "Slate-cladded Wall" ;
-    rdfs:comment "A wall that is cladded with sheets or boards of timber" ;
-    rdfs:subClassOf building:Wall .
+   rdfs:label "Slate-cladded Wall" ;
+   rdfs:comment "A wall that is cladded with sheets or boards of timber" ;
+   rdfs:subClassOf building:Wall .
 
 building:FibreCementCladdedWall a rdfs:Class, building:WallByMaterial ;
-    rdfs:label "Fibre-cement-cladded Wall" ;
-    rdfs:comment "A wall that is cladded with sheets of fibre-cement" ;
-    rdfs:subClassOf building:Wall .
+   rdfs:label "Fibre-cement-cladded Wall" ;
+   rdfs:comment "A wall that is cladded with sheets of fibre-cement" ;
+   rdfs:subClassOf building:Wall .
 
 building:MetalCladdedWall a rdfs:Class, building:WallByMaterial ;
-    rdfs:label "Metal-cladded Wall" ;
-    rdfs:comment "A wall that is cladded with sheets of metal" ;
-    rdfs:subClassOf building:Wall .
+   rdfs:label "Metal-cladded Wall" ;
+   rdfs:comment "A wall that is cladded with sheets of metal" ;
+   rdfs:subClassOf building:Wall .
 
 building:ClayRoof a rdfs:Class, building:RoofByMaterial ;
-    rdfs:label "Clay Roof" ;
-    rdfs:comment "A roof that is made of clay tiles" ;
-    rdfs:subClassOf building:Roof .
+   rdfs:label "Clay Roof" ;
+   rdfs:comment "A roof that is made of clay tiles" ;
+   rdfs:subClassOf building:Roof .
 
 building:ConcreteRoof a rdfs:Class, building:RoofByMaterial ;
-    rdfs:label "Concrete Roof" ;
-    rdfs:comment "A roof that is made of concrete tiles" ;
-    rdfs:subClassOf building:ConcreteOrWaterprofMembraneRoof .
+   rdfs:label "Concrete Roof" ;
+   rdfs:comment "A roof that is made of concrete tiles" ;
+   rdfs:subClassOf building:ConcreteOrWaterprofMembraneRoof .
 
 building:MetalRoof a rdfs:Class, building:RoofByMaterial ;
-    rdfs:label "Metal Roof" ;
-    rdfs:comment "A roof that is made of metal panels or sheets" ;
-    rdfs:subClassOf building:Roof .
+   rdfs:label "Metal Roof" ;
+   rdfs:comment "A roof that is made of metal panels or sheets" ;
+   rdfs:subClassOf building:Roof .
 
 building:StoneRoof a rdfs:Class, building:RoofByMaterial ;
-    rdfs:label "Stone Roof" ;
-    rdfs:comment "A roof that is made of tiles or sheets of stone" ;
-    rdfs:subClassOf building:Roof .
+   rdfs:label "Stone Roof" ;
+   rdfs:comment "A roof that is made of tiles or sheets of stone" ;
+   rdfs:subClassOf building:Roof .
 
 building:SlateRoof a rdfs:Class, building:RoofByMaterial ;
-    rdfs:label "Slate Roof" ;
-    rdfs:comment "A stone roof that is made of tiles or sheets of slate, which is a fine-grained, foliated, homogenous, metamorphic rock" ;
-    rdfs:subClassOf building:StoneRoof .
+   rdfs:label "Slate Roof" ;
+   rdfs:comment "A stone roof that is made of tiles or sheets of slate, which is a fine-grained, foliated, homogenous, metamorphic rock" ;
+   rdfs:subClassOf building:StoneRoof .
 
 building:GlassOrPolycarbonateRoof a rdfs:Class, building:RoofByMaterial ;
-    rdfs:label "Glass Or Polycarbonate Roof" ;
-    rdfs:comment "A roof that is made of sheets of glass or polycarbonate or a combination of both, usually supported by a metal or UPVC frame" ;
-    rdfs:subClassOf building:Roof .
+   rdfs:label "Glass Or Polycarbonate Roof" ;
+   rdfs:comment "A roof that is made of sheets of glass or polycarbonate or a combination of both, usually supported by a metal or UPVC frame" ;
+   rdfs:subClassOf building:Roof .
 
 building:GlassRoof a rdfs:Class, building:RoofByMaterial ;
-    rdfs:label "Glass Roof" ;
-    rdfs:comment "A roof that is made of sheets of glass, usually supported by a metal or UPVC frame" ;
-    rdfs:subClassOf building:GlassOrPolycarbonateRoof .
+   rdfs:label "Glass Roof" ;
+   rdfs:comment "A roof that is made of sheets of glass, usually supported by a metal or UPVC frame" ;
+   rdfs:subClassOf building:GlassOrPolycarbonateRoof .
 
 building:PolycarbonateRoof a rdfs:Class, building:RoofByMaterial ;
-    rdfs:label "Polycarbonate Roof" ;
-    rdfs:comment "A roof that is made of sheets of polycarbonate material, usually supported by a metal or UPVC frame" ;
-    rdfs:subClassOf building:GlassOrPolycarbonateRoof .
+   rdfs:label "Polycarbonate Roof" ;
+   rdfs:comment "A roof that is made of sheets of polycarbonate material, usually supported by a metal or UPVC frame" ;
+   rdfs:subClassOf building:GlassOrPolycarbonateRoof .
 
 building:ThatchRoof a rdfs:Class, building:RoofByMaterial ;
-    rdfs:label "Thatch Roof" ;
-    rdfs:comment "A roof that is made of dry plant materials, such as straw, reeds, sedge, rushes, or heathers" ;
-    rdfs:subClassOf building:Roof .
+   rdfs:label "Thatch Roof" ;
+   rdfs:comment "A roof that is made of dry plant materials, such as straw, reeds, sedge, rushes, or heathers" ;
+   rdfs:subClassOf building:Roof .
 
 building:AsbestosRoof a rdfs:Class, building:RoofByMaterial ;
-    rdfs:label "Asbestos Roof" ;
-    rdfs:comment "A roof that is made of tiles or sheets of asbestos" ;
-    rdfs:subClassOf building:Roof .
+   rdfs:label "Asbestos Roof" ;
+   rdfs:comment "A roof that is made of tiles or sheets of asbestos" ;
+   rdfs:subClassOf building:Roof .
