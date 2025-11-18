@@ -158,3 +158,18 @@ building:FabricRoof a rdfs:Class, building:RoofByMaterial ;
    rdfs:label "Fabric Roof" ;
    rdfs:comment "A roof that consists of a fabric - such as PVC or canvas - usually stretched over a steel frame; fabric roofs are commonly used in stadium construction" ;
    rdfs:subClassOf building:Roof .
+
+building:MixedMaterialRoof a rdfs:Class, building:RoofByMaterial ;
+   rdfs:label "Mixed Material Roof" ;
+   rdfs:comment "A roof that is made of multiple different materials, with none of those materials account for more than 60% of the entire roof" ;
+   rdfs:subClassOf building:Roof .
+
+building:TileRoof a rdfs:Class, building:RoofByMaterial ;
+   rdfs:label "Tile Roof" ;
+   rdfs:comment "A roof that is made of tiles - that is, small pieces with a thin, slate-like edge; tiles can be of various materials, such as clay, concrete, or slate" ;
+   rdfs:subClassOf building:Roof .
+
+building:SheetRoof a rdfs:Class, building:RoofByMaterial ;
+   rdfs:label "Sheet Roof" ;
+   rdfs:comment "A roof that is made of sheets - that is, large panels; sheets can be of various materials, such as metal, concrete, or polycarbonate" ;
+   rdfs:subClassOf building:Roof .
