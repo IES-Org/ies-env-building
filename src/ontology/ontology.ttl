@@ -215,12 +215,12 @@ building:PartlyRenewableClassOfEnergyCarrierFlow a rdfs:Class, ies:ClassOfClassO
 
 building:CoalFlow a rdfs:Class, building:NonRenewableClassOfEnergyCarrierFlow ;
    rdfs:label "Coal Flow" ;
-   rdfs:comment "An energy carrier flow that consists of coal" ;
+   rdfs:comment "An energy carrier flow that consists of coal, that is, a solid material that has more than 50 percent by mass or 70 percent by volume of carbonaceous matter produced by the compaction and hardening of altered plant remains" ;
    rdfs:subClassOf building:EnergyCarrierFlow .
 
 building:AnthraciteFlow a rdfs:Class, building:NonRenewableClassOfEnergyCarrierFlow ;
    rdfs:label "Anthracite Flow" ;
-   rdfs:comment "A coal flow that consists of anthracite" ;
+   rdfs:comment "A coal flow that consists of anthracite, that is, a type of coal that has at 87 percent of fixed carbon" ;
    rdfs:subClassOf building:CoalFlow .
 
 building:SmokelessCoalFlow a rdfs:Class, building:NonRenewableClassOfEnergyCarrierFlow ;
@@ -235,30 +235,30 @@ building:BituminousCoalFlow a rdfs:Class, building:NonRenewableClassOfEnergyCarr
 
 building:NaturalGasFlow a rdfs:Class, building:NonRenewableClassOfEnergyCarrierFlow ;
    rdfs:label "Natural Gas Flow" ;
-   rdfs:comment "An energy carrier flow that consists of natural gas" ;
+   rdfs:comment "An energy carrier flow that consists of natural gas, that is, a naturally occurring mixture of hydrocarbons, predominantly methane (CH4)" ;
    rdfs:subClassOf building:EnergyCarrierFlow .
 
 building:LPGFlow a rdfs:Class, building:NonRenewableClassOfEnergyCarrierFlow ;
    rdfs:label "Natural Gas Flow" ;
-   rdfs:comment "An energy carrier flow that consists of liquid petrolium gas (LPG), which is a flammable mixture of hydrocarbon gases" ;
+   rdfs:comment "An energy carrier flow that consists of liquid petrolium gas (LPG), which is a mixture of the hydrocarbons propene, propane, butene, and butane; typical commercial mixtures can also contain ethane and ethylene, as well as the odorant mercaptan" ;
    rdfs:subClassOf building:EnergyCarrierFlow .
 
 building:KeroseneFlow a rdfs:Class, building:NonRenewableClassOfEnergyCarrierFlow ;
    rdfs:label "Kerosene Flow" ;
-   rdfs:comment "An energy carrier flow that consists of kerosene, which is a flammable hydrocarbon liquid distilled from crude oil and consisting mostly of saturated straight-chain and branched-chain paraffins" ;
+   rdfs:comment "An energy carrier flow that consists of kerosene, which is a flammable hydrocarbon liquid distilled from crude oil and consisting mainly of saturated straight-chain and branched-chain paraffins" ;
    rdfs:subClassOf building:EnergyCarrierFlow .
 
 building:WoodFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
    rdfs:label "Natural Gas Flow" ;
-   rdfs:comment "An energy carrier flow that consists of wood, which " ;
+   rdfs:comment "An energy carrier flow that consists of wood, that is, the streghtening and nutrient-conducting tissues of trees, " ;
    rdfs:subClassOf building:EnergyCarrierFlow .
 
 building:WoodChipsFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
    rdfs:label "Wood Chips Flow" ;
-   rdfs:comment "A wood flow that comes into small pieces" ;
+   rdfs:comment "A wood flow that comes into small bits" ;
    rdfs:subClassOf building:WoodFlow .
 
 building:WoodPelletsFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
    rdfs:label "Wood Pellets Flow" ;
-   rdfs:comment "A wood flow that comes in the form of compressed sawdust or other wood waste" ;
+   rdfs:comment "A wood flow that comes in the form of cylinders of compressed sawdust and other wood waste" ;
    rdfs:subClassOf building:WoodFlow .
