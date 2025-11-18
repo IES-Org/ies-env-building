@@ -1,28 +1,65 @@
-# NOTE: THIS IS AN EXAMPLE FILE ONLY. IT IS NOT MEANT TO BE USED IN PRODUCTION.
-# YOU SHOULD PROVIDE YOUR OWN VALIDATION QUERIES.
-
-@prefix ies: <http://ies.data.gov.uk/ontology/ies#> .
-@prefix domain: <http://ies.data.gov.uk/ontology/ies-domain#> .
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix ndt: <http://nationaldigitaltwin.gov.uk/ontology/ndt#> .
+@prefix ex: <http://example.com/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix void: <http://rdfs.org/ns/void#> .
 
-# Dataset Metadata
-# ToDo - replace [domain] with the actual domain name
-[] a void:Dataset ;
-    dcterms:title "IES [Domain] Data"@en-GB ;
-    dcterms:description "Instance data for the IES [Domain] ontology"@en-GB ;
-    dcterms:created "2024-12-26"^^xsd:date ;
-    dcterms:modified "2024-12-26"^^xsd:date ;
-    dcterms:publisher "UK Department for Business and Trade"@en-GB ;
-    dcterms:rights "Crown Copyright"@en-GB ;
-    dcterms:dateCopyrighted "2024"^^xsd:gYear ;
-    dcterms:language "en-GB" ;
-    dcterms:conformsTo domain: .
+ex:Saffron_Walden a building:CivilParish .
 
-# Example Individuals
-# domain:exampleInstance a domain:ExampleClass ;
-#     rdfs:label "Example Instance"@en-GB ;
-#     domain:hasValue "Some value" ;
-#     domain:hasRelation domain:otherInstance .
+ex:158_Constable_Avenue a building:Building ;
+    ies:inLocation ex:Saffron_Walden ;
+    building:isServicedBy ex:heating_system_1 .
+
+ex:roof_1 a building:ClayRoof, building:TileRoof ;
+    ies:isPartOf ex:158_Constable_Avenue .
+
+ex:wall_1 a building:BrickWall, building:CavityWall ;
+    ies:isPartOf ex:158_Constable_Avenue .
+
+ex:heating_system_1 a building:HeatingSystem ;
+    building:isOperableWith building:NaturalGasFlow, building:ElectricityFlow .
+
+ex:32_Purcell_Way a building:Building ;
+    ies:inLocation ex:Saffron_Walden ;
+    building:isServicedBy ex:heating_system_2 .
+
+ex:roof_2 a building:SlateRoof, building:TileRoof ;
+    ies:isPartOf ex:32_Purcell_Way .
+
+ex:wall_2 a building:ConcreteWall, building:SolidWall ;
+    ies:isPartOf ex:32_Purcell_Way .
+
+ex:heating_system_2 a building:HeatingSystem ;
+    building:isOperableWith building:KeroseneFlow .
+
+ex:year_2024 a ies:PeriodOfTime .
+
+ex:operation_2024_at_158_Constable_Avenue a building:HeatingSystemOperation ;
+    ies:inPeriod ex:year_2024 .
+
+ex:158_Constable_Avenue_state_2024 a ies:State ;
+    ies:isStateOf ex:heating_system_1 ;
+    ies:inPeriod ex:year_2024 ;
+    ies:isParticipantIn ex:operation_2024_at_158_Constable_Avenue .
+
+ex:flow_1 a building:NaturalGasFlow ;
+    ies:isParticipantIn ex:operation_2024_at_158_Constable_Avenue .
+
+ex:emission_1 a building:CO2Emission ;
+    ies:isParticipantIn ex:operation_2024_at_158_Constable_Avenue .
+
+ex:operation_2024_at_32_Purcell_Way a building:HeatingSystemOperation ;
+    ies:inPeriod ex:year_2024 .
+
+ex:32_Purcell_Way_state_2024 a ies:State ;
+    ies:isStateOf ex:heating_system_2 ;
+    ies:inPeriod ex:year_2024 ;
+    ies:isParticipantIn ex:operation_2024_at_32_Purcell_Way .
+
+ex:flow_2 a building:KeroseneFlow ;
+    ies:isParticipantIn ex:operation_2024_at_32_Purcell_Way .
+
+ex:emission_2 a building:CO2Emission ;
+    ies:isParticipantIn ex:operation_2024_at_32_Purcell_Way .
