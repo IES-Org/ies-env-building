@@ -67,6 +67,18 @@ ex:42_Alltan_Place_state_2024 a ies:State ;
 ex:flow_2 a building:SolarElectricityFlow ;
     ies:isParticipantIn ex:operation_2024_at_42_Alltan_Place .
 
+######################################
+# Multiple Residential Accommodation #
+######################################
+
+ex:multiple_residential_accommodation a building:Building .
+
+ex:multiple_residential_accommodation a building:BrickOrConcreteOrStoneWall ;
+    ies:isPartOf ex:multiple_residential_accommodation .
+
+ex:roof_1 a building:GreenRoof ;
+    ies:isPartOf ex:multiple_residential_accommodation .
+
 ############
 # Hospital #
 ############
@@ -76,7 +88,7 @@ ex:hospital_1 a building:Hospital .
 ex:wall_1 a building:BrickOrConcreteOrStoneWall ;
     ies:isPartOf ex:hospital_1 .
 
-ex:roof_1 a building:GreenRoof ;
+ex:roof_1 a building:ClayOrStoneRoof ;
     ies:isPartOf ex:hospital_1 .
 
 #######################

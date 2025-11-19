@@ -1,5 +1,6 @@
-@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix : <file:///Users/matteobenocci/Documents/Development/ies-building/src/ontology/ontology.ttl#> .
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
 @prefix ndt: <http://nationaldigitaltwin.gov.uk/ontology/ndt#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -96,7 +97,7 @@ building:MetalCladdedWall a rdfs:Class, building:WallByMaterial ;
 building:ClayRoof a rdfs:Class, building:RoofByMaterial ;
    rdfs:label "Clay Roof" ;
    rdfs:comment "A roof that is made of clay tiles" ;
-   rdfs:subClassOf building:Roof .
+   rdfs:subClassOf building:ClayOrStoneRoof .
 
 building:ConcreteRoof a rdfs:Class, building:RoofByMaterial ;
    rdfs:label "Concrete Roof" ;
@@ -111,6 +112,11 @@ building:MetalRoof a rdfs:Class, building:RoofByMaterial ;
 building:StoneRoof a rdfs:Class, building:RoofByMaterial ;
    rdfs:label "Stone Roof" ;
    rdfs:comment "A roof that is made of tiles or sheets of stone" ;
+   rdfs:subClassOf building:ClayOrStoneRoof .
+
+building:ClayOrStoneRoof a rdfs:Class, building:RoofByMaterial ;
+   rdfs:label "Clay Or Stone Roof" ;
+   rdfs:comment "A roof that is made of clay tiles or of sheets or stiles of stone" ;
    rdfs:subClassOf building:Roof .
 
 building:SlateRoof a rdfs:Class, building:RoofByMaterial ;
