@@ -6,61 +6,97 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-ex:Saffron_Walden a building:CivilParish .
 
-ex:158_Constable_Avenue a building:Building ;
-    ies:inLocation ex:Saffron_Walden ;
+########################
+# 12 Napoleons Landing #
+########################
+ex:Sandown a building:CivilParish .
+
+ex:12_Napoleons_Landing a building:Dwelling ;
+    ies:inLocation ex:Sandown ;
     building:isHeatedBy ex:heating_system_1 .
 
-ex:roof_1 a building:ClayRoof, building:TileRoof ;
-    ies:isPartOf ex:158_Constable_Avenue .
-
-ex:wall_1 a building:BrickWall, building:CavityWall ;
-    ies:isPartOf ex:158_Constable_Avenue .
-
-ex:heating_system_1 a building:HeatingSystem ;
-    building:isMainlyOperableWith building:NaturalGasFlow ;
-    building:isOperableWith building:ElectricityFlow .
-
-ex:32_Purcell_Way a building:Building ;
-    ies:inLocation ex:Saffron_Walden ;
-    building:isServicedBy ex:heating_system_2 .
-
-ex:roof_2 a building:SlateRoof, building:TileRoof ;
-    ies:isPartOf ex:32_Purcell_Way .
-
-ex:wall_2 a building:ConcreteWall, building:SolidWall ;
-    ies:isPartOf ex:32_Purcell_Way .
-
-ex:heating_system_2 a building:HeatingSystem ;
-    building:isOperableWith building:KeroseneFlow .
+ex:heating_system_1 a building:BoilerHeatingSystem ;
+    building:isMainlyOperableWith building:NaturalGasFlow .
 
 ex:year_2024 a ies:PeriodOfTime .
 
-ex:operation_2024_at_158_Constable_Avenue a building:HeatingSystemOperation ;
+ex:operation_2024_at_12_Napoleons_Landing a building:HeatingSystemOperation ;
     ies:inPeriod ex:year_2024 .
 
-ex:158_Constable_Avenue_state_2024 a ies:State ;
+ex:12_Napoleons_Landing_state_2024 a ies:State ;
     ies:isStateOf ex:heating_system_1 ;
     ies:inPeriod ex:year_2024 ;
-    ies:isParticipantIn ex:operation_2024_at_158_Constable_Avenue .
+    ies:isParticipantIn ex:operation_2024_at_12_Napoleons_Landing .
 
 ex:flow_1 a building:NaturalGasFlow ;
-    ies:isParticipantIn ex:operation_2024_at_158_Constable_Avenue .
+    ies:isParticipantIn ex:operation_2024_at_12_Napoleons_Landing .
 
 ex:emission_1 a building:CO2Emission ;
-    ies:isParticipantIn ex:operation_2024_at_158_Constable_Avenue .
+    ies:isParticipantIn ex:operation_2024_at_12_Napoleons_Landing .
 
-ex:operation_2024_at_32_Purcell_Way a building:HeatingSystemOperation ;
+
+###################
+# 42 Alltan Place #
+###################
+
+ex:Inverness a building:ScottishCouncilArea .
+
+ex:42_Alltan_Place a building:Dwelling ;
+    ies:inLocation ex:Inverness ;
+    building:isHeatedBy ex:heating_system_2 ;
+    building:isHeatedBy ex:portable_heater_1.
+
+ex:wall_1 a building:TimberFrameWall ;
+    ies:isPartOf ex:42_Alltan_Place .
+
+ex:heating_system_2 a building:AirSourceHeatPump ;
+    building:isOperableWith building:ElectricityFlow .
+
+ex:portable_heater_1 a building:PortableHeater ;
+    building:isOperableWith building:ElectricityFlow .
+
+ex:operation_2024_at_42_Alltan_Place a building:HeatingSystemOperation ;
     ies:inPeriod ex:year_2024 .
 
-ex:32_Purcell_Way_state_2024 a ies:State ;
+ex:42_Alltan_Place_state_2024 a ies:State ;
     ies:isStateOf ex:heating_system_2 ;
     ies:inPeriod ex:year_2024 ;
-    ies:isParticipantIn ex:operation_2024_at_32_Purcell_Way .
+    ies:isParticipantIn ex:operation_2024_at_42_Alltan_Place .
 
-ex:flow_2 a building:KeroseneFlow ;
-    ies:isParticipantIn ex:operation_2024_at_32_Purcell_Way .
+ex:flow_2 a building:SolarElectricityFlow ;
+    ies:isParticipantIn ex:operation_2024_at_42_Alltan_Place .
 
-ex:emission_2 a building:CO2Emission ;
-    ies:isParticipantIn ex:operation_2024_at_32_Purcell_Way .
+############
+# Hospital #
+############
+
+ex:hospital_1 a building:Hospital .
+
+ex:wall_1 a building:BrickOrConcreteOrStoneWall ;
+    ies:isPartOf ex:hospital_1 .
+
+ex:roof_1 a building:GreenRoof ;
+    ies:isPartOf ex:hospital_1 .
+
+#######################
+# 6 Resemount Terrace #
+#######################
+
+ex:Aberdeen a building:ScottishCouncilArea .
+
+ex:6_Rosemount_Terrace a building:Dwelling ;
+    ies:inLocation ex:Aberdeen ;
+    building:isHeatedBy ex:heating_system_3 ;
+    building:isHeatedBy ex:portable_heater_2 .
+
+ex:wall_1 a building:GraniteWall ;
+    ies:isPartOf ex:6_Rosemount_Terrace .
+
+ex:heating_system_3 a building:BoilerHeatingSystem ;
+    building:isOperableWith building:NaturalGasFlow .
+
+ex:portable_heater_2 a building:PortableHeater ;
+    building:isOperableWith building:ElectricityFlow ;
+    building:isOperableWith building:MineralFuelFlow .
+
