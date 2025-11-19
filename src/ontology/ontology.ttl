@@ -11,7 +11,7 @@
 
 building:BrickOrConcreteOrStoneWall a rdfs:Class, building:WallByMaterial ;
    rdfs:label "Brick Or Concrete Or Stone Wall" ;
-   rdfs:comment "A wall that is made of bricks or stones or concrete blocks or panels" ;
+   rdfs:comment "A wall that is made of bricks or stones or concrete blocks or panels glued together with mortar" ;
    rdfs:subClassOf building:Wall .
 
 building:BrickWall a rdfs:Class, building:WallByMaterial ;
@@ -40,7 +40,7 @@ building:SandstoneWall a rdfs:Class, building:WallByMaterial ;
    rdfs:subClassOf building:StoneWall .
 
 building:GraniteWall a rdfs:Class, building:WallByMaterial ;
-   rdfs:label "Stone Wall" ;
+   rdfs:label "Granite Wall" ;
    rdfs:comment "A stone wall that is made of blocks of granite glued together with mortar" ;
    rdfs:subClassOf building:StoneWall .
 
@@ -65,27 +65,27 @@ building:PolycarbonateWall a rdfs:Class, building:WallByMaterial ;
    rdfs:subClassOf building:Wall .
 
 building:BrickCladdedWall a rdfs:Class, building:WallByMaterial ;
-   rdfs:label "Brick-cladded Wall" ;
+   rdfs:label "Brick-Cladded Wall" ;
    rdfs:comment "A wall that is cladded with bricks" ;
    rdfs:subClassOf building:Wall .
 
 building:SlateCladdedWall a rdfs:Class, building:WallByMaterial ;
-   rdfs:label "Slate-cladded Wall" ;
+   rdfs:label "Slate-Cladded Wall" ;
    rdfs:comment "A wall that is cladded with sheets of slate, which is a fine-grained, foliated, homogenous, metamorphic rock" ;
    rdfs:subClassOf building:Wall .
 
 building:TimberCladdedWall a rdfs:Class, building:WallByMaterial ;
-   rdfs:label "Slate-cladded Wall" ;
+   rdfs:label "Timber-Cladded Wall" ;
    rdfs:comment "A wall that is cladded with sheets or boards of timber" ;
    rdfs:subClassOf building:Wall .
 
 building:FibreCementCladdedWall a rdfs:Class, building:WallByMaterial ;
-   rdfs:label "Fibre-cement-cladded Wall" ;
+   rdfs:label "Fibre-Cement-Cladded Wall" ;
    rdfs:comment "A wall that is cladded with sheets of fibre-cement" ;
    rdfs:subClassOf building:Wall .
 
 building:MetalCladdedWall a rdfs:Class, building:WallByMaterial ;
-   rdfs:label "Metal-cladded Wall" ;
+   rdfs:label "Metal-Cladded Wall" ;
    rdfs:comment "A wall that is cladded with sheets of metal" ;
    rdfs:subClassOf building:Wall .
 
@@ -101,7 +101,7 @@ building:ClayRoof a rdfs:Class, building:RoofByMaterial ;
 building:ConcreteRoof a rdfs:Class, building:RoofByMaterial ;
    rdfs:label "Concrete Roof" ;
    rdfs:comment "A roof that is made of concrete tiles" ;
-   rdfs:subClassOf building:ConcreteOrWaterprofMembraneRoof .
+   rdfs:subClassOf building:ConcreteOrWaterproofMembraneRoof .
 
 building:MetalRoof a rdfs:Class, building:RoofByMaterial ;
    rdfs:label "Metal Roof" ;
@@ -153,9 +153,9 @@ building:BitumenRoof a rdfs:Class, building:RoofByMaterial ;
    rdfs:comment "A waterproof membrane roof that consists of a solid surface coated with bitumen" ;
    rdfs:subClassOf building:ConcreteOrWaterprofMembraneRoof .
 
-building:ConcreteOrWaterprofMembraneRoof a rdfs:Class, building:RoofByMaterial ;
+building:ConcreteOrWaterproofMembraneRoof a rdfs:Class, building:RoofByMaterial ;
    rdfs:label "Concrete Or Waterproof Membrane Roof" ;
-   rdfs:comment "A roof that is either made of concrete or is a waterproof membrane roof" ;
+   rdfs:comment "A roof that is either made of concrete or consists of a solid surface covered with continuous a water-tight barrier" ;
    rdfs:subClassOf building:Roof .
 
 building:FabricRoof a rdfs:Class, building:RoofByMaterial ;
@@ -165,7 +165,7 @@ building:FabricRoof a rdfs:Class, building:RoofByMaterial ;
 
 building:MixedMaterialRoof a rdfs:Class, building:RoofByMaterial ;
    rdfs:label "Mixed Material Roof" ;
-   rdfs:comment "A roof that is made of multiple different materials, with none of those materials account for more than 60% of the entire roof" ;
+   rdfs:comment "A roof that is made of multiple different materials, with none of those materials accounting for more than 60% of the entire roof" ;
    rdfs:subClassOf building:Roof .
 
 building:TileRoof a rdfs:Class, building:RoofByMaterial ;
@@ -180,7 +180,7 @@ building:SheetRoof a rdfs:Class, building:RoofByMaterial ;
 
 building:GreenRoof a rdfs:Class, building:RoofByMaterial ;
    rdfs:label "Green Roof" ;
-   rdfs:comment "A roof that is predominantly covered with vegetation; " ;
+   rdfs:comment "A roof that is partly or completely covered with vegetation and a growing medium, planted on a waterproof membrane" ;
    rdfs:subClassOf building:Roof .
 
 ####################################
@@ -200,12 +200,12 @@ building:ClassOfEnergyCarrierFlow a rdfs:Class, ies:ClassOfClassOfElement ;
 
 building:RenewableClassOfEnergyCarrierFlow a rdfs:Class, building:ClassOfClassOfElement ;
    rdfs:label "Renewable Energy Carrier Flow" ;
-   rdfs:comment "A type of energy carrier flow (building:ClassOfEnergyCarrierFlow) that consists of a source that can be replenished at a faster rate than it is consumed" ;
+   rdfs:comment "A type of energy carrier flow (building:ClassOfEnergyCarrierFlow) that can be replenished at a faster rate than it is consumed" ;
    rdfs:subClassOf building:ClassOfEnergyCarrierFlow .
 
 building:NonRenewableClassOfEnergyCarrierFlow a rdfs:Class, ies:ClassOfClassOfElement ;
    rdfs:label "Non-Renewable Energy Carrier Flow" ;
-   rdfs:comment "A type of energy carrier flow (building:ClassOfEnergyCarrierFlow) that consists of a source that cannot be replenished at a faster rate than it is consumed" ;
+   rdfs:comment "A type of energy carrier flow (building:ClassOfEnergyCarrierFlow) that cannot be replenished at a faster rate than it is consumed" ;
    rdfs:subClassOf ies:ClassOfEnergyCarrierFlow .
 
 building:PartlyRenewableClassOfEnergyCarrierFlow a rdfs:Class, ies:ClassOfClassOfElement ;
@@ -225,7 +225,7 @@ building:CoalFlow a rdfs:Class, building:NonRenewableClassOfEnergyCarrierFlow ;
 
 building:AnthraciteFlow a rdfs:Class, building:NonRenewableClassOfEnergyCarrierFlow ;
    rdfs:label "Anthracite Flow" ;
-   rdfs:comment "A coal flow that consists of anthracite, that is, a type of coal that has at 87 percent of fixed carbon" ;
+   rdfs:comment "A coal flow that consists of anthracite, that is, a type of coal that has at least 87 percent of fixed carbon" ;
    rdfs:subClassOf building:CoalFlow .
 
 building:SmokelessCoalFlow a rdfs:Class, building:NonRenewableClassOfEnergyCarrierFlow ;
@@ -259,8 +259,8 @@ building:KeroseneFlow a rdfs:Class, building:NonRenewableClassOfEnergyCarrierFlo
    rdfs:subClassOf building:HeatingOilFlow .
 
 building:WoodFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
-   rdfs:label "Natural Gas Flow" ;
-   rdfs:comment "An energy carrier flow that consists of wood, that is, the streghtening and nutrient-conducting tissues of trees, " ;
+   rdfs:label "Wood Flow" ;
+   rdfs:comment "An energy carrier flow that consists of wood, that is, the streghtening and nutrient-conducting tissues of trees, lianas, " ;
    rdfs:subClassOf building:EnergyCarrierFlow .
 
 building:WoodLogsFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
@@ -289,7 +289,7 @@ building:BiomassFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
    rdfs:subClassOf building:BiofuelFlow .
 
 building:BiogasFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
-   rdfs:label "Biomass Flow" ;
+   rdfs:label "Biogas Flow" ;
    rdfs:comment "A biofuel flow that comes in a gaseous aggregation state" ;
    rdfs:subClassOf building:BiofuelFlow .
 
@@ -305,17 +305,17 @@ building:BiodieselFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow 
 
 building:FAMEFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
    rdfs:label "FAME Flow" ;
-   rdfs:comment "A liquid biofuel flow that consists of FAME, which are fatty acid methyl esters made by reacting vegetable oil or animal fat with methanol in a transesterification process" ;
+   rdfs:comment "A liquid biofuel flow that consists of FAME - namely, fatty acid methyl esters made by reacting vegetable oil or animal fat with methanol in a transesterification process" ;
    rdfs:subClassOf building:LiquidBiofuelFlow .
 
 building:B30KFlow a rdfs:Class, building:PartlyRenewableClassOfEnergyCarrierFlow ;
    rdfs:label "B30K Flow" ;
-   rdfs:comment "An energy carrier flow that consists of a mixture of 30% FAME and 70% kerosene by volume; it is a partly renewable source" ;
+   rdfs:comment "An energy carrier flow that consists of a mixture of 30% FAME and 70% kerosene by volume" ;
    rdfs:subClassOf building:EnergyCarrierFlow .
 
 building:ElectricityFlow a rdfs:Class, building:ClassOfEnergyCarrierFlow ;
    rdfs:label "Electricity Flow" ;
-   rdfs:comment "An energy carrier flow that consists of electricity, that is, negatively charged electrons that move across a conductor; electricity per se is neither renewable nor non-renewable, but it can be renewable or non-renewable depending on the primary energy source that is used for its generation" ;
+   rdfs:comment "An energy carrier flow that consists of electricity, that is, electrons that move across a conductor; electricity per se is neither renewable nor non-renewable, but it can be renewable or non-renewable depending on the primary energy source that is used for its generation" ;
    rdfs:subClassOf building:EnergyCarrierFlow .
 
 building:SolarElectricityFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
@@ -393,12 +393,12 @@ building:HeatingSystemOperation a owl:ObjectProperty ;
 
 building:Emission a rdfs:Class, building:ClassOfElement ;
    rdfs:label "Emission" ;
-   rdfs:comment "A flow that consists of the matter released into the atmosphere as a by-product of some event - in our domain of interest, primarily of device operations" ;
+   rdfs:comment "A flow that consists of matter released into the atmosphere as a by-product of some event - in our domain of interest, primarily of device operations" ;
    rdfs:subClassOf ies:Flow, ies:EventParticipant . 
 
 building:CarbonEmission a rdfs:Class, building:ClassOfElement ;
    rdfs:label "Carbon Emission" ;
-   rdfs:comment "An emission that consists of carbon-based gases; carbon emissions are among the main causes of anthropogenic climate change; among carbon emissions, the most impactful on atmosphere are those consisting of carbon dioxide and those consisting of methane" ;
+   rdfs:comment "An emission that consists of carbon-based gases; carbon emissions are among the main causes of anthropogenic climate change; among carbon emissions, the most impactful on atmosphere are carbon dioxide emissions and methane emissions" ;
    rdfs:subClassOf ies:Emission, ies:EventParticipant . 
 
 building:CO2Emission a rdfs:Class, building:ClassOfElement ;

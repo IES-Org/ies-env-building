@@ -10,7 +10,7 @@ ex:Saffron_Walden a building:CivilParish .
 
 ex:158_Constable_Avenue a building:Building ;
     ies:inLocation ex:Saffron_Walden ;
-    building:isServicedBy ex:heating_system_1 .
+    building:isHeatedBy ex:heating_system_1 .
 
 ex:roof_1 a building:ClayRoof, building:TileRoof ;
     ies:isPartOf ex:158_Constable_Avenue .
@@ -19,7 +19,8 @@ ex:wall_1 a building:BrickWall, building:CavityWall ;
     ies:isPartOf ex:158_Constable_Avenue .
 
 ex:heating_system_1 a building:HeatingSystem ;
-    building:isOperableWith building:NaturalGasFlow, building:ElectricityFlow .
+    building:isMainlyOperableWith building:NaturalGasFlow ;
+    building:isOperableWith building:ElectricityFlow .
 
 ex:32_Purcell_Way a building:Building ;
     ies:inLocation ex:Saffron_Walden ;
