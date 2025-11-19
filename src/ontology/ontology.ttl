@@ -153,6 +153,11 @@ building:BitumenRoof a rdfs:Class, building:RoofByMaterial ;
    rdfs:comment "A waterproof membrane roof that consists of a solid surface coated with bitumen" ;
    rdfs:subClassOf building:ConcreteOrWaterprofMembraneRoof .
 
+building:GreenRoof a rdfs:Class, building:RoofByMaterial ;
+   rdfs:label "Green Roof" ;
+   rdfs:comment "A roof that consists of a waterproof membrane that is partly or completely covered with vegetation and a growing medium" ;
+   rdfs:subClassOf building:WaterproofMembraneRoof .
+
 building:ConcreteOrWaterproofMembraneRoof a rdfs:Class, building:RoofByMaterial ;
    rdfs:label "Concrete Or Waterproof Membrane Roof" ;
    rdfs:comment "A roof that is either made of concrete or consists of a solid surface covered with continuous a water-tight barrier" ;
@@ -176,11 +181,6 @@ building:TileRoof a rdfs:Class, building:RoofByMaterial ;
 building:SheetRoof a rdfs:Class, building:RoofByMaterial ;
    rdfs:label "Sheet Roof" ;
    rdfs:comment "A roof that is made of sheets - that is, large panels; sheets can be of various materials, such as metal, concrete, or polycarbonate" ;
-   rdfs:subClassOf building:Roof .
-
-building:GreenRoof a rdfs:Class, building:RoofByMaterial ;
-   rdfs:label "Green Roof" ;
-   rdfs:comment "A roof that is partly or completely covered with vegetation and a growing medium, planted on a waterproof membrane" ;
    rdfs:subClassOf building:Roof .
 
 ####################################
