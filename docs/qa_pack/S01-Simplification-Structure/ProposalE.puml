@@ -1,0 +1,47 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Entity" << (C,#ccccff) >> #ebe134;text:000000
+class "Location" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) ies:GeographicFeature >> #ebe134;text:000000
+note bottom of "ArtificialFeature": "A location that is human-made, \ncreated to serve a structural, \nfunctional, or symbolic purpose."
+note bottom of "ArtificialFeature": "New"  
+class "Space" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+note bottom of "Space": "Move"
+}
+package building {
+class "BuildingOrEnclosedSpace" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+note bottom of "BuildingOrEnclosedSpace": "Replaces StructureUnit"
+class "Waterbody" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+class "Zone" << (C,#ccccff) ies:Space >> #ebe134;text:000000
+note bottom of "Zone": "New"
+class "EnclosedSpace" << (C,#ccccff) ies:Space >> #ebe134;text:000000
+note bottom of "EnclosedSpace": "Old PhysicallyBoundedSpace"
+class "Storey" << (C,#ccccff) building:EnclosedSpace >> #ebe134;text:000000
+note bottom of "Storey": "Move"
+class "Building" << (C,#ccccff) ies:ArtArtificialFeature >> #ebe134;text:000000
+class "BoatHouse" << (C,#ccccff) building:Building >> #ebe134;text:000000
+class "Castle" << (C,#ccccff) building:Building >> #ebe134;text:000000
+class "Wall" << (C,#ccccff) ies:ArtArtificialFeature >> #ebe134;text:000000
+class "Gate" << (C,#ccccff) ies:ArtArtificialFeature >> #ebe134;text:000000
+class "Bridge" << (C,#ccccff) ies:ArtArtificialFeature >> #ebe134;text:000000
+}
+Location -[#blue]up-|> Entity
+Waterbody -[#blue]up-|> Location
+Space -[#blue]up-|> Location
+BuildingOrEnclosedSpace -[#blue]up-|> Location
+EnclosedSpace -[#blue]up-|> BuildingOrEnclosedSpace
+Zone -[#blue]up-|> Space
+EnclosedSpace -[#blue]up-|> Space   
+Storey -[#blue]up-|> EnclosedSpace
+ArtificialFeature -[#blue]up-|> Location
+Building -[#blue]up-|> ArtificialFeature
+Building -[#blue]up-|> BuildingOrEnclosedSpace
+BoatHouse -[#blue]up-|> Building
+Castle -[#blue]up-|> Building
+Wall -[#blue]up-|> ArtificialFeature
+Gate -[#blue]up-|> ArtificialFeature
+Bridge -[#blue]up-|> ArtificialFeature
+hide members
+@enduml

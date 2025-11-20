@@ -1,0 +1,38 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package qudt {
+class "Area" << (I,#ccccff) ies-common:Quantity >> #34a5eb;text:000000
+class "QuantityKind" << (I,#ccccff) ies-common:ClassOfQuantity >> #34ebd6;text:000000
+}
+package ies-common {
+class "ClassOfQuantity" << (C,#ccccff) ies-common:ClassOfCharacteristic >> #34ebd6;text:000000
+class "Element" << (C,#ccccff) ies-common:Thing >> #eeeeee;text:000000
+class "ClassOfClassOfElement" << (C,#ccccff) ies-common:Thing >> #34ebd6;text:000000
+class "ClassOfCharacteristic" << (C,#ccccff) ies-common:ClassOfClassOfElement >> #34ebd6;text:000000
+class "Characteristic" << (C,#ccccff) ies-common:ClassOfElement >> #34a5eb;text:000000
+class "ClassOfElement" << (C,#ccccff) ies-common:Thing >> #34a5eb;text:000000
+class "Quantity" << (C,#ccccff) ies-common:Characteristic >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) http://www.w3.org/2000/01/rdf-schema#:Resource >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (I,#ccccff) >> #eeeeee;text:000000
+}
+"Element" -[#red,thickness=2]up-> "ClassOfElement"
+"ClassOfClassOfElement" -[#blue]up-|> "Thing"
+"ClassOfCharacteristic" -[#blue]up-|> "ClassOfClassOfElement"
+"ClassOfQuantity" -[#blue]up-|> "ClassOfCharacteristic"
+"QuantityKind" -[#blue]up-|> "ClassOfQuantity"
+"Area" -[#blue]up-|> "Quantity"
+"Quantity" -[#red,thickness=2]up-> "ClassOfQuantity"
+"Element" -[#blue]up-|> "Thing"
+"Characteristic" -[#blue]up-|> "ClassOfElement"
+"Quantity" -[#blue]up-|> "Characteristic"
+"Area" -[#red,dashed]up-> "QuantityKind"
+"ClassOfElement" -[#red,thickness=2]up-> "ClassOfClassOfElement"
+"Characteristic" -[#red,thickness=2]up-> "ClassOfCharacteristic"
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfElement" -[#blue]up-|> "Thing"
+
+hide members
+@enduml

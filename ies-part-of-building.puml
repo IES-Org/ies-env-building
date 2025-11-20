@@ -1,0 +1,34 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-common {
+class "State" << (C,#ccccff) ies-common:Element >> #f5c720;text:000000
+class "Structure" << (C,#ccccff) ies-common:Entity >> #ebe134;text:000000
+class "Space" << (C,#ccccff) ies-common:LocationState >> #f5c720;text:000000
+class "GeographicFeature" << (C,#ccccff) ies-common:Location >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) http://www.w3.org/2000/01/rdf-schema#:Resource >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) ies-common:Element >> #ebe134;text:000000
+class "Site" << (C,#ccccff) ies-common:LocationState >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) ies-common:State >> #f5c720;text:000000
+class "ArtificialFeature" << (C,#ccccff) ies-common:LocationState >> #f5c720;text:000000
+class "Element" << (C,#ccccff) ies-common:Thing >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) ies-common:Entity >> #ebe134;text:000000
+}
+package http {
+class "Resource" << (I,#ccccff) >> #eeeeee;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "LocationState"
+"Structure" -[#blue]up-|> "Entity"
+"LocationState" -[#blue]up-|> "State"
+"Space" -[#blue]up-|> "LocationState"
+"GeographicFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "LocationState"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"Site" -[#blue]up-|> "LocationState"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+
+hide members
+@enduml

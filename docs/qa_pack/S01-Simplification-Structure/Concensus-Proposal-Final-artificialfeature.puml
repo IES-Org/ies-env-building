@@ -1,0 +1,39 @@
+@startuml
+skinparam linetype ortho
+left to right direction 
+package ies {
+class "Entity" << (C,#ccccff) >> #ebe134;text:000000
+class "Location" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) ies:GeographicFeature >> #ebe134;text:000000
+note bottom of "ArtificialFeature": "A Location that is an artificially occurring feature on the earth."
+note bottom of "ArtificialFeature": "New"  
+}
+package building {
+class "BuildingUnit" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+note bottom of "BuildingUnit": "Replaces StructureUnit"
+class "Waterbody" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+class "Storey" << (C,#ccccff) building:EnclosedSpace >> #ebe134;text:000000
+note bottom of "Storey": "Move"
+class "Building" << (C,#ccccff) ies:ArtArtificialFeature >> #ebe134;text:000000
+class "BoatHouse" << (C,#ccccff) building:Building >> #ebe134;text:000000
+class "Castle" << (C,#ccccff) building:Building >> #ebe134;text:000000
+class "Wall" << (C,#ccccff) ies:ArtArtificialFeature >> #ebe134;text:000000
+class "Gate" << (C,#ccccff) ies:ArtArtificialFeature >> #ebe134;text:000000
+class "Bridge" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+class "Envelope" << (C,#ccccff) building:BuildingUnit >> #ebe134;text:000000
+note bottom of "Envelope": "New"
+}
+Location -[#blue]up-|> Entity
+ArtificialFeature -[#blue]up-|> Location
+Waterbody -[#blue]up-|> Location
+Storey -[#blue]up-|> Location
+Building -[#blue]up-|> ArtificialFeature
+BoatHouse -[#blue]up-|> Building
+Castle -[#blue]up-|> Building
+Wall -[#blue]up-|> ArtificialFeature
+Gate -[#blue]up-|> ArtificialFeature
+Bridge -[#blue]up-|> ArtificialFeature
+BuildingUnit -[#blue]up-|> ArtificialFeature
+Envelope -[#blue]up-|> ArtificialFeature
+hide members
+@enduml

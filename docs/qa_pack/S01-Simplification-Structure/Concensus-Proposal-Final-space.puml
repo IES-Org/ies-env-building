@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Entity" << (C,#ccccff) >> #ebe134;text:000000
+class "Location" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+class "Space" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+note bottom of "Space": "Move"
+}
+package building {
+class "EnclosedSpace" << (C,#ccccff) ies:Space >> #ebe134;text:000000
+class "OpenSpace" << (C,#ccccff) ies:Space >> #ebe134;text:000000
+class "PartiallyEnclosedSpace" << (C,#ccccff) ies:Space >> #ebe134;text:000000
+class "ShelteredSpace" << (C,#ccccff) ies:Space >> #ebe134;text:000000
+class "Zone" << (C,#ccccff) ies:Space >> #ebe134;text:000000
+}
+Location -[#blue]up-|> Entity
+Space -[#blue]up-|> Location
+EnclosedSpace -[#blue]up-|> Space
+OpenSpace -[#blue]up-|> Space
+PartiallyEnclosedSpace -[#blue]up-|> Space
+ShelteredSpace -[#blue]up-|> Space
+Zone -[#blue]up-|> Space
+hide members
+@enduml

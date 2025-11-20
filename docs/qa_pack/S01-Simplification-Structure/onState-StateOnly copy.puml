@@ -1,0 +1,24 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction
+
+' Styles for containers
+package "ies" as IES  {
+    class "Element" << (C,#ccccff) ies:Thing >> #ebe134
+    class "Entity" << (C,#ccccff) ies:Element  >> #ebe134
+    class "State" << (C,#ccccff)  ies:Element   >> #ebe134;text:000000
+    class "Location" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+    class "LocationState" << (C,#ccccff) ies:State >> #ebe134;text:000000
+    class "ArtificialFeature" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+    class "ArtificialFeatureState" << (C,#ccccff) ies:State >> #ebe134;text:000000
+}
+
+' Example relationships (adjust or remove as needed)
+Entity -[#blue]up-|> Element
+State -[#blue]up-|> Element
+Location -[#blue]up-|> LocationState
+LocationState -[#blue]up-|> State
+ArtificialFeature -[#blue]up-|> ArtificialFeatureState
+ArtificialFeatureState -[#blue]up-|> LocationState
+hide members
+@enduml
