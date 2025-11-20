@@ -360,22 +360,22 @@ building:FossilElectricityFlow a rdfs:Class, building:NonRenewableClassOfEnergyC
 
 building:isOperableWith a owl:ObjectProperty ;
    rdfs:label "is Operable With" ;
-   rdfs:comment "The relation that obtains between a device and a class of energy carrier flows if and only if the former can operate with instances of the latter" ;
-   rdfs:domain ies:Device ;
+   rdfs:comment "The relation that obtains between a technical system state and a class of energy carrier flows if and only if the former can operate with instances of the latter" ;
+   rdfs:domain building:TechnicalSystemState ;
    rdfs:range building:ClassOfEnergyCarrierFlow ;
    rdfs:subPropertyOf ies:relationship .
 
 building:isMainlyOperableWith a owl:ObjectProperty ;
    rdfs:label "is Operable With" ;
-   rdfs:comment "The sub-relation of building:isOperableWith that obtains between a device and a class of energy carrier flows if and only if the former has the latter as its main energy source" ;
-   rdfs:domain ies:Device ;
+   rdfs:comment "The sub-relation of building:isOperableWith that obtains between a technical system state and a class of energy carrier flows if and only if the former has the latter as its main energy source" ;
+   rdfs:domain building:TechnicalSystemState ;
    rdfs:range building:ClassOfEnergyCarrierFlow ;
    rdfs:subPropertyOf building:isOperableWith .
 
 building:isSecondarilyOperableWith a owl:ObjectProperty ;
    rdfs:label "is Operable With" ;
-   rdfs:comment "The sub-relation of building:isOperableWith that obtains between a device and a class of energy carrier flows if and only if the former has the latter as a secondary energy source" ;
-   rdfs:domain ies:Device ;
+   rdfs:comment "The sub-relation of building:isOperableWith that obtains between a technical system state and a class of energy carrier flows if and only if the former has the latter as a secondary energy source" ;
+   rdfs:domain building:TechnicalSystemState ;
    rdfs:range building:ClassOfEnergyCarrierFlow ;
    rdfs:subPropertyOf building:isOperableWith .
 
@@ -383,14 +383,14 @@ building:isSecondarilyOperableWith a owl:ObjectProperty ;
 # Device operations #
 #####################
 
-building:DeviceOperation a owl:ObjectProperty ;
+building:TechnicalSystemOperation a owl:ObjectProperty ;
    rdfs:label "Device Operation" ;
-   rdfs:comment "An event that consists in a device functioning; one of the core participants of a device operation is the device itself" ;
+   rdfs:comment "An event that consists in a technical system state functioning; one of the core participants of a technical system operation is the technical system itself or a state of it" ;
    rdfs:subClassOf ies:Event .
 
 building:HeatingSystemOperation a owl:ObjectProperty ;
    rdfs:label "Heating System Operation" ;
-   rdfs:comment "A device operation that consists in a heating system or a state of a heating system functioning; the core participants of a heating system operation are the heating system (or state) itself and the energy carrier flow powering it" ;
+   rdfs:comment "A technical system operation that consists in a heating system or a state of a heating system functioning; the core participants of a heating system operation are the heating system (or state) itself and the energy carrier flow powering it" ;
    rdfs:subClassOf ies:DeviceOperation .
 
 #############
@@ -399,7 +399,7 @@ building:HeatingSystemOperation a owl:ObjectProperty ;
 
 building:Emission a rdfs:Class, building:ClassOfElement ;
    rdfs:label "Emission" ;
-   rdfs:comment "A flow that consists of matter released into the atmosphere as a by-product of some event - in our domain of interest, primarily of device operations" ;
+   rdfs:comment "A flow that consists of matter released into the atmosphere as a by-product of some event - in our domain of interest, primarily of technical system operations" ;
    rdfs:subClassOf ies:Flow, ies:EventParticipant . 
 
 building:CarbonEmission a rdfs:Class, building:ClassOfElement ;
