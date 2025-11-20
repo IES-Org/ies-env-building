@@ -418,7 +418,7 @@ building:MethaneEmission a rdfs:Class, building:ClassOfElement ;
    rdfs:subClassOf ies:CarbonEmission .
 
 #############################################
-# Revisions of the heating systems taxonomy #
+# Revisions to the heating systems taxonomy #
 #############################################
 
 building:RadiatorHeatDistributionSystem a rdfs:Class ;
@@ -427,12 +427,12 @@ building:RadiatorHeatDistributionSystem a rdfs:Class ;
    rdfs:subClassOf building:HeatDistributionSystem .
 
 building:RadiatorHydronicHeatDistributionSystem a rdfs:Class ;
-   rdfs:label "Radiator Hydronic Heat Distribution System"@en-gb ;
+   rdfs:label "Radiator Hydronic Heat Distribution System" ;
    rdfs:comment "A radiator heat distribution system that operates by circulating hot liquid water through a network of pipes and radiators" ;
    rdfs:subClassOf building:HydronicHeatDistributionSystem, building:RadiatorHeatDistributionSystem .
 
 building:RadiatorSteamHeatDistributionSystem a rdfs:Class ;
-   rdfs:label "Radiator Steam Heat Distribution System"@en-gb ;
+   rdfs:label "Radiator Steam Heat Distribution System" ;
    rdfs:comment "A radiator heat distribution system that operates by circulating hot water steam through a network of pipes and radiators" ;
    rdfs:subClassOf building:SteamHeatDistributionSystem, building:RadiatorHeatDistributionSystem .
 
