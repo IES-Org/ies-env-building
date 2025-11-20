@@ -1,11 +1,11 @@
-@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix bui: <> .
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
-@prefix ndt: <http://nationaldigitaltwin.gov.uk/ontology/ndt#> .
 @prefix ex: <http://example.com/> .
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix ndt: <http://nationaldigitaltwin.gov.uk/ontology/ndt#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-
 
 ########################
 # 12 Napoleons Landing #
@@ -16,8 +16,12 @@ ex:12_Napoleons_Landing a building:Dwelling ;
     ies:inLocation ex:Sandown ;
     building:isHeatedBy ex:heating_system_1 .
 
-ex:heating_system_1 a building:BoilerHeatingSystem ;
+ex:heat_production_system_1 a building:BoilerHeatProductionSystem ;
+    ies:isPartOf ex:heating_system_1 ;
     building:isMainlyOperableWith building:NaturalGasFlow .
+
+ex:heat_distribution_system_1 a building:RadiatorHeatDistributionSystem ;
+    ies:isPartOf ex:heating_system_1 .
 
 ex:year_2024 a ies:PeriodOfTime .
 
@@ -45,13 +49,16 @@ ex:Inverness a building:ScottishCouncilArea .
 ex:42_Alltan_Place a building:Dwelling ;
     ies:inLocation ex:Inverness ;
     building:isHeatedBy ex:heating_system_2 ;
+    building:isHeatedBy ex:heating_system_3 ;
     building:isHeatedBy ex:portable_heater_1.
 
 ex:wall_1 a building:TimberFrameWall ;
     ies:isPartOf ex:42_Alltan_Place .
 
-ex:heating_system_2 a building:AirSourceHeatPump ;
+ex:heating_system_2 a building:AirSourceHeatPump, building:CentralHeatingSystem ;
     building:isOperableWith building:ElectricityFlow .
+
+ex:heat_production_system_3 a building:ElectricRadiantHeatingSystem .
 
 ex:portable_heater_1 a building:PortableHeater ;
     building:isOperableWith building:ElectricityFlow .
@@ -105,7 +112,8 @@ ex:6_Rosemount_Terrace a building:Dwelling ;
 ex:wall_1 a building:GraniteWall ;
     ies:isPartOf ex:6_Rosemount_Terrace .
 
-ex:heating_system_3 a building:BoilerHeatingSystem ;
+ex:heat_production_system_3 a building:BoilerHeatProductionSystem ;
+    ies:isPartOf ex:heating_system_3 ;
     building:isOperableWith building:NaturalGasFlow .
 
 ex:portable_heater_2 a building:PortableHeater ;
