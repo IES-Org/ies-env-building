@@ -416,3 +416,23 @@ building:MethaneEmission a rdfs:Class, building:ClassOfElement ;
    rdfs:label "CO2 Emission" ;
    rdfs:comment "A carbon emission that consists of methane (CH4)" ;
    rdfs:subClassOf ies:CarbonEmission .
+
+#############################################
+# Revisions of the heating systems taxonomy #
+#############################################
+
+building:RadiatorHeatDistributionSystem a rdfs:Class ;
+   rdfs:label "Radiator Heat Distribution System" ;
+   rdfs:comment "A heat distribution system that operates by circulating hot water - either liquid or as steam - through a network of pipes and radiators" ;
+   rdfs:subClassOf building:HeatDistributionSystem .
+
+building:RadiatorHydronicHeatDistributionSystem a rdfs:Class ;
+   rdfs:label "Radiator Hydronic Heat Distribution System"@en-gb ;
+   rdfs:comment "A radiator heat distribution system that operates by circulating hot liquid water through a network of pipes and radiators" ;
+   rdfs:subClassOf building:HydronicHeatDistributionSystem, building:RadiatorHeatDistributionSystem .
+
+building:RadiatorSteamHeatDistributionSystem a rdfs:Class ;
+   rdfs:label "Radiator Steam Heat Distribution System"@en-gb ;
+   rdfs:comment "A radiator heat distribution system that operates by circulating hot water steam through a network of pipes and radiators" ;
+   rdfs:subClassOf building:SteamHeatDistributionSystem, building:RadiatorHeatDistributionSystem .
+
