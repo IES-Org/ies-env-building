@@ -35,3 +35,14 @@ WHERE {
       ?wall a ?wall_material .
       ?wall_material a building:WallByMaterial .
    }
+
+# 4. What dwellings are heated by natural gas in the Aberdeen council area?
+
+SELECT ?dwelling
+WHERE {
+      ?dwelling a building::Dwelling .
+      ?dwelling ies:inLocation ex:Aberdeen .
+      ex:Aberdeen a building:ScottishCouncilArea .
+      ?dwelling building:isHeatedBy ?heating_system .
+      ?heating_system building:isOperableWith building:NaturalGasFlow .
+}
