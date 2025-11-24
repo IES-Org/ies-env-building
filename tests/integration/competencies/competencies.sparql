@@ -27,9 +27,11 @@ WHERE {
       ?heating_system building:isMainlyOperableWith ?fuel_flow_type .
    }
 
-# 3.
+# 3. What's the material of 6 Rosemount Terrace's walls?
 
-SELECT ?s
+SELECT ?wall_material
 WHERE {
-      ?s ?p ?o .
+      ?wall ies:isPartOf ex:6_Rosemount_Terrace .
+      ?wall a ?wall_material .
+      ?wall_material a building:WallByMaterial .
    }
