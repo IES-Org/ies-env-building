@@ -57,7 +57,8 @@ ex:wall_1 a building:TimberFrameWall ;
 ex:heating_system_2 a building:AirSourceHeatPump, building:CentralHeatingSystem ;
     building:isOperableWith building:ElectricityFlow .
 
-ex:heat_production_system_3 a building:ElectricRadiantHeatingSystem .
+ex:heat_production_system_3 a building:ElectricRadiantHeatingSystem ;
+    building:isOperableWith building:ElectricityFlow .
 
 ex:portable_heater_1 a building:PortableHeater ;
     building:isOperableWith building:ElectricityFlow .

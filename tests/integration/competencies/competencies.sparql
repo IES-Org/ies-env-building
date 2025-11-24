@@ -7,18 +7,24 @@ prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 prefix owl: <http://www.w3.org/2002/07/owl#> 
 
 
-# 1.
+# 1. What is the main fuel of the heating system of 12 Napoleons Landing?
 
-SELECT ?s
+SELECT ?main_fuel_type
 WHERE {
-      ?s ?p ?o .
+      ex:12_Napoleons_Landing building:isHeatedBy ?heating_system .
+      ?heating_system a building::HeatingSystem .
+      ?heat_production_system a building:HeatProductionSystem .
+      ?heat_production_system ies:isPartOf ?heating_system .
+      ?heating_production_system building:isMainlyOperableWith ?fuel_flow_type .
    }
 
-# 2.
+# 2. What is the main fuel of the central heating system of 42 Alltan Place?
 
-SELECT ?s
+SELECT ?main_fuel__type
 WHERE {
-      ?s ?p ?o .
+      ex:42_Alltan_Place building:isHeatedBy ?heating_system .
+      ?heating_system a building::HeatingSystem .
+      ?heating_system building:isMainlyOperableWith ?fuel_flow_type .
    }
 
 # 3.
