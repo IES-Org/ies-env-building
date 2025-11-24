@@ -1,36 +1,28 @@
-##############################################
-# Note this file is a template and should be #
-# updated with the actual content.           #
-##############################################
-#################################################################
-# Competency Questions / Use Cases for IES [Domain] Ontology
-#################################################################
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
+prefix geo: <http://ies.data.gov.uk/ontology/ies-geospatial1#>
+prefix ies: <http://ies.data.gov.uk/ontology/ies4#>
+prefix ndt: <http://nationaldigitaltwin.gov.uk/ontology/ndt#>
+prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-# ToDo - replace [domain] with the actual domain name
 
-# CQ1: Find all entities of type X
-PREFIX domain: <http://ies.data.gov.uk/ontology/ies-domain#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+# 1.
 
-SELECT ?entity ?label
+SELECT ?s
 WHERE {
-   ?entity a domain:ExampleClass ;
-           rdfs:label ?label .
-}
+      ?s ?p ?o .
+   }
 
-# CQ2: Find relationships between entities
-PREFIX domain: <http://ies.data.gov.uk/ontology/ies-domain#>
+# 2.
 
-SELECT ?entity1 ?entity2
+SELECT ?s
 WHERE {
-   ?entity1 domain:hasRelation ?entity2 .
-}
+      ?s ?p ?o .
+   }
 
-# CQ3: Complex path query example
-PREFIX domain: <http://ies.data.gov.uk/ontology/ies-domain#>
+# 3.
 
-SELECT ?start ?middle ?end
+SELECT ?s
 WHERE {
-   ?start domain:hasRelation+ ?middle .
-   ?middle domain:hasValue ?end .
-}
+      ?s ?p ?o .
+   }
