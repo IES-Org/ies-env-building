@@ -51,7 +51,7 @@ ex:42_Alltan_Place a building:Dwelling ;
     building:isHeatedBy ex:heating_system_3 ;
     building:isHeatedBy ex:portable_heater_1.
 
-ex:wall_1 a building:TimberFrameWall ;
+ex:walling_1 a building:TimberFrameWalling ;
     ies:isPartOf ex:42_Alltan_Place .
 
 ex:heating_system_2 a building:AirSourceHeatPump, building:CentralHeatingSystem ;
@@ -80,10 +80,10 @@ ex:flow_2 a building:SolarElectricityFlow ;
 
 ex:multiple_residential_accommodation a building:Building .
 
-ex:multiple_residential_accommodation a building:BrickOrConcreteOrStoneWall ;
+ex:walling_2 a building:BrickOrConcreteOrStoneWalling ;
     ies:isPartOf ex:multiple_residential_accommodation .
 
-ex:roof_1 a building:GreenRoof ;
+ex:roofing_1 a building:GreenRoofing ;
     ies:isPartOf ex:multiple_residential_accommodation .
 
 ############
@@ -92,10 +92,10 @@ ex:roof_1 a building:GreenRoof ;
 
 ex:hospital_1 a building:Hospital .
 
-ex:wall_1 a building:BrickOrConcreteOrStoneWall ;
+ex:walling_1 a building:BrickOrConcreteOrStoneWalling ;
     ies:isPartOf ex:hospital_1 .
 
-ex:roof_1 a building:ClayOrStoneRoof ;
+ex:roofing_1 a building:ClayOrStoneRoofing ;
     ies:isPartOf ex:hospital_1 .
 
 #######################
@@ -109,7 +109,7 @@ ex:6_Rosemount_Terrace a building:Dwelling ;
     building:isHeatedBy ex:heating_system_4 ;
     building:isHeatedBy ex:portable_heater_2 .
 
-ex:wall_1 a building:GraniteWall ;
+ex:walling_1 a building:GraniteWalling ;
     ies:isPartOf ex:6_Rosemount_Terrace .
 
 ex:heat_production_system_4 a building:BoilerHeatProductionSystem ;
