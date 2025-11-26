@@ -88,20 +88,6 @@ It is also worth mentioning that such ontologies might make the classification-b
 
 In conclusion, this pattern would be not only ill-suited for future requirements, but also unstable, since any more powerful ontological models of energy sources and/or construction materials might make it redundant altogether. 
 
-### 1.5 Heating Systems or Heat Production Systems?
-
-Until now, we have only considered the overall strategy underlying the classification-based approach. However, for applying to fuels we need to decide exactly what devices we are going to classify based on their fuelling. In particular, we can decide to treat those as subclasses of building:HeatProductionSystem or rather of `building:HeatingSystem`. The former solution is more granular, because strictly speaking it is not the whole heating system that operates with a given energy source; instead, it is particularly its heat production subsystem, whereas the heat distribution subsystem does not typically rely on an energy source. 
-
-The latter solution is less granular, because it neglects the distinction between a heating system and its subsystem. On the other hand, it has two practical advantages: 
-
-1. Fewer triples are needed to model a particular heating system and its fuelling, because there is no need for modelling the heat production subsystem. 
-
-2. We can elude from the start those cases in which no clear distinction between the broader system and the heat production subsystem is possible. For example, radiant heating systems directly radiate the heat into the serviced space, so they don’t obviously divide into a heat production subsystem and a heat distribution subsystem. Similar considerations apply to portable heaters. 
-
-3. The very distinction between heat production systems and heat distribution systems might be removed from the ontology, hence leaving only a taxonomy of heating systems – that is, an overarching building:HeatingSystem class with various subclasses. This would lead to a further simplification of the heating systems and fuels ontology. 
-
-Ultimately, which of the two variants is the best one is going to depend on the specificities of our use case. If we have no need to model data about heat distribution systems, then the second approach will do. 
-
 ## 2. Fuel Portions Approach
 
 The second approach consist in modelling fuels as well as construction marerials as things on their own right, but with an ontological apparatus that is simpler than the one currently in use. In particular, the current ontology of fuels is complicated by the co-existence of two hierarchies: (i) a taxonomy of fuel types and (ii) a meronomy of fuels – construed as instances of the IES Common class ies:Stuff. Similarly, the ontology of construction materials is complicated by the co-existence of a taxonomy of material types and a meronomy of materials – also construed as instances of ies:Stuff. 
@@ -146,37 +132,18 @@ ex:wall_1 building:isMadeOf building:ConcretePortion .
 
 Since in the ontology we normally use classes and taxonomy for organising concepts hierarchically, and since even in this case we can fulfil all our modelling needs with a taxonomy, there is no need to maintain a duality of taxonomy and meronomy. Therefore, a significant simplification of the ontology can be made by just removing the meronomy revolving around the concept of stuff (`ies:Stuff`). A further argument in favour of this simplification is that IES’s stuff pattern is currently ill-defined, and thus we don’t know whether the way in which we have been using it is the one originally intended by the developers of IES Common. 
 
-### 2.4 From an Ontology of Stuff to an Ontology of Portions?
+### 2.4 From Portions in General to Flows
 
-A concern that has been raised about this approach is that the concept of a portion seems ill-defined, or that it does not belong in IES; in other words, it seems like we are avoiding an ill-defined IES pattern – the stuff pattern – for adopting a pattern that in IES is not contemplated in the first place.  
+. However, for meeting the current requirements there is no need for a general portion pattern. Instead, we can only focus on the countable units that we have to deal with for our use case. Since we are concerned with the operations of heating systems, the portions or countable units of fuels that we are concerned with are *flows*. The concept of a flow has already been regimented with the class `ies:Flow`, which has been target of dedicated ontology work in the past. With this in mind, a model of fuels revolving around the concept of a flow is already on solid foundations. Flows has been defined in the following way:
 
-The response to this worry is that portions are not a distinctive type of elements; instead, “portion” is a word that we simply use for referring to individual elements. In particular, the portion-talk is a wording device that we use for constructing a countable class name in those cases in which English only offers an uncountable noun. For example, “wood” is uncountable, so for encompassing individuals wood longs and individual wood chips we use the expression “wood portion”2. Similarly, “water” is uncountable, so for encompassing all amounts of water we use the expression “water portion”. Therefore, what we are proposing here is not an ontology or data modelling pattern in its own right, but merely a nomenclature pattern. 
+```
+ies:Flow rdfs:comment "" .
+```
+Given this definition, the extent of .
 
-It is worth stressing that “portion” is not the only word that can be used for forming countable phrases out of uncountable nouns; however, it is overall the most convenient for our use case, because of its high level of abstraction. For example, we talk of wood logs and wood chips, but the words “log” and “chip” only refer to portions with a certain shape and/or size, so they are too specific for many purposes. Similarly, we talk of lumps and heaps only for portions of certain materials, like clay or sand. The word “piece” is also very broad, but is typically used for solid materials: we talk of pieces of wood and pieces of metal, whereas talking of pieces of water and pieces of gas would sound odd. By contrast, “portion” seems maximally general and neutral, since it can be applied to any type of matter and irrespective of the shape. Another similarly general term is “amount”: we can meaningfully talk of amounts of water, amounts of wood, and amounts of natural gas; however, IES already contains the specialised classes ies:AmountOfMoney and ies:AmountOfSubstance, whose names use the term “amount” with different meanings. For this reason, we propose to base this pattern on the word “portion”, rather than “amount”. 
+The concept of a flow also makes it easy to model electricity: while constructing a general ontology of electricity is very problematic, it is much easier to define electricity flows specifically. An electricity flow will simply consist of electrons that travel , and such elegantly fits the pre-existing definition of a flow.
 
-### 2.5 Portion-talk as a Nomenclature Pattern
 
-In conclusion, the portion-talk does not carry any distinctive ontological commitment; instead, it is a phraseology that can help avoid confusions, but is ontologically dispensable. 
-
-If we decide to use the portion-talk systematically, the resulting nomenclature pattern is easy to define. We can formulate the following guideline: 
-
-*Whenever you need to create a class and the corresponding English noun is uncountable, construct the class name by concatenating the word “portion” to the noun – as in the schema :[Noun]Portion*
-
-Since “water”, “wood”, and “natural gas” are uncountable, the corresponding classes will be named `:WaterPortion`, `building:WoodPortion`, and `building:NaturalGasPortion`, in conformance to the guideline above. As we have already seen, we can use more specific terms whenever we need to create a subclass of the portions that have a certain shape and/or size: for this purpose, we simply propose to reuse as much as possible pre-existent countable English words, many of which are of common usage. For example, “log” and “chip” are commonly used for referring to certain portions of wood. Similarly, the word “lump” is often used for referring to large, spatially contiguous portions of coal. 
-
-As an alternative solution, we might decide to stretch ordinary English’s grammar, using terms like “wood” and “water” as countable. For example, we might agree to define a class like `building:Wood`, which will have as instances all the portions or pieces of wood in the universe. Similarly, we might agree to define a class `:Water`, which will have as instances all the individuals amounts or portions of water in the universe. The resulting triples will look along the following lines: 
-
-'''
-building:WoodLog rdfs:subClassOf building:Wood . 
-
-ex:wood_1 a building:WoodLog . 
-
-ex:wood_1 a building:Wood . 
-
-ex:heating_system_1 building:isOperableWith building:Wood . 
-'''
-
-In fact, sometimes similar wordings are used in relaxed conversations: for example, we might colloquially use the phrase “one butter” for referring to a block or stick of butter3. The main concern with this solution is that ontology users might find this phraseology confusing, because expressions like “two woods” or “three waters” can sound odd or puzzling. Another risk is that these expressions are interpreted as referring to types, hence inferring that “three waters” refers to three different types of water, rather than three individual portions of water. By contrast, expressions like “wood portion” and “water portions” are unequivocally countable. For these reasons, keeping all class names countable is a policy also recommended by influential ontologists (Arp, Smith and Spear 2015). 
 
 ### 2.6 Virtues of the Portion-based Approach
 
@@ -192,60 +159,25 @@ The main advantages of this approach over the classification-based approach are 
 
 On the other hand, we have already seen that the greater granularity comes with non-trivial conceptual problems: the relation `building:isMadeOf` is difficult to analyse rigorously, and electricity does not fit easily the model using for fuels. Overall, this approach is significantly more powerful than the classification-based one, but it also brings more conceptual and structural complexity. 
 
-## 3. Patterns Comparison
 
-In this section, we are going to make a summary of the two patterns explored in this document and their respective pros and cons. 
+In the case of heating systems and their fuelling, we have decided to model countable units of energy sources because . By contrast, in the case of construction materials there is currently no type of event that we need to model. Consequently, a classification-based approach is still preferable because of its simplicity: for specifying the material constitution of walls and roofs, we will simply define classes like `building:BrickWall`, `building:ConcreteWall`, `building:TimberFrameWall`, `building:ClayRoof`, and `building:ConcreteRoof`. These classes group walls and roof according to their material, so they are instances of the meta-classes `building:WallByMaterial` and `building:RoofByMaterial` respectively. For representing the fact that a wall has a certain material composition, we will simply use instantiation statements:
 
-### 3.1 Classification-based Pattern 
+```
+ex:wall_1 a building:BrickWall ;
+    ies:isPartOf ex:building_1 .
 
-Overall strategy: create classes that group heating systems according to their fuelling and built elements according to their material composition; create meta-classes that have those classes as instances. 
+ex:roof_1 a building:ClayRoof ;
+    ies:isPartOf ex:building_1 .
+```
 
-Examples of classes: `building:HeatingSystemOperableWithCoal`, `building:HeatingSystemOperableWithNaturalGas`, `building:DualSourceHeatingSystem`, `building:BrickWall`, `building:ConcreteWall`. 
+It is important to keep in mind that walls often consists of multiple layers made of different materials. Until now, we have seen classes that group walls depending on the material used for their core substratum, like `building:BrickWall` and `building:TimberFrameWall`. That being said, it is also good to have classes that groups roofs according to the material used for their exterior cladding, like `building:TimberCladdedWall` and `building:BrickCladdedWall`; these will also be instances of the meta-class `building:RoofByMaterial`. These classes are not mutually exclusive, so if we need to specify, for example, that a wall consists of a steel frame cladded with timber, we can just use multiple instantiation statements:
 
-Examples of meta-classes: `building:HeatingSystemByEnergySource`, `building:WallByMaterial`. 
+```
+ex:wall_1 a building:SteelFrameWall, building:TimberCladdedWall .
+```
+In principle one could define specialised meta-classes like `building:RoofByCoreMaterial` and `building:RoofByCladdingMaterial`, which would both be subclasses of `building:RoofByMaterial`. However, it seems that for our current use case we don't need such a level of granularity. 
 
-Pros: 
-
-1. Simplicity 
-
-2. Tricky concepts and definitions avoided from the start 
-
-Cons: 
-
-1. Scalability issues 
-
-2. Instability 
-
-3. Likely need for cumbersome, overloaded classes 
-
-4. Risk of combinatorial explosion 
-
-NB an important decision to make is to choose whether to group heating systems or heat production subsystems according to their energy source. 
-
-### 3.2 Portion-based Pattern 
-
-Overall strategy: create classes for different types of fuels and construction materials; use the word “portion” for constructing countable class names; define specialised relations for linking heating systems to their fuel type and built elements to their construction material. 
-
-Examples of classes: `building:CoalPortion`, `building:NaturalGasPortion`, `building:Brick`, `building:ConcretePortion`. 
-
-Examples of relations: `building:isOperableWith`, `building:isMadeOf`. 
-
-Pros: 
-
-1. Greater granularity 
-
-2. Scalability 
-
-3. Expressive power; functional even with multiple fuels and renewables 
-
-Cons: 
-
-1. Greater complexity 
-
-2. A few tricky concepts to address 
-
- 
-NB the classes can also be name as in `building:Coal`, `building:NaturalGas`, and `building:Concrete` – provided that we agree to intend them as countable. The class nomenclature gains in elegance, but can sound counter-intuitive. 
+Together with specific classes like the ones that we have seen until now, it is also useful to have disjunctive classes like `building:BrickOrConcreteOrStoneWall` and `building:ClayOrStoneRoof`, which are intended to map values that are recurrent in our data. More generally, these will be useful whenever the information that needs to be modelled is under-specified.
 
 
 ## References 
