@@ -1,0 +1,20 @@
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:Terrace a building:Structure .
+
+ex:Terrace_Unit1 a building:StructureUnit ;
+    ies:isPartOf ex:Terrace .
+
+ex:Terrace_Unit2 a building:StructureUnit ;
+    ies:isPartOf ex:Terrace .
+
+ex:WallBetweenUnits a building:BuiltEntity ;
+    ies:isPartOf ex:Terrace .
+
+ex:SharedWallSection a building:Wall ;
+    ies:isPartOf ex:Terrace, ex:Terrace_Unit1, ex:Terrace_Unit2 .
+
