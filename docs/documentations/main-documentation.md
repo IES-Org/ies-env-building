@@ -143,21 +143,29 @@ Given this definition, the extent of .
 
 The concept of a flow also makes it easy to model electricity: while constructing a general ontology of electricity is very problematic, it is much easier to define electricity flows specifically. An electricity flow will simply consist of electrons that travel , and such elegantly fits the pre-existing definition of a flow.
 
+For saying that a heating system can operate with a given source, we propose to introduce a dedicated relation `building:isOperableWith`. It is worth stressing that this relation does not specify the energy source on which a heating system is actually operating at any given time, but only one of the sources on which it can operate. Since the concept of a operability has a broad scope, we propose to identify its domain with `building:TechnicalSyste`, rather than `building:HeatingSystem` in particular; its range will be `building:ClassOfEnergyCarrierFlow`.
+
+In our data, it is often detailed which among multiple energy sources is the main one. With this in mind, it is good to add two specialised sub-relations of `building:isMainlyOperableWith`, namely `building:isOperablyMainlyWith` and `building:isSecondarilyOperableWith`: the former will be used to say that a certain source is the main one, the latter for saying that a certain source is a secondary one.
+
+### 2.5 Heating Operations and Emissions
+
+As we have seen in the previous section, one of the main reasons for positing countable units of fuels is that it facilitates the modelling of the events that we are interested in, namely heating operations. With this in mind, I propose to add a dedicated class `building:HeatingSystemOperation`:
+
+```
+building:HeatingSystemOperation rdfs:comment "" .
+```
+
+Since its definition presupposes a more general concept of an operation, I propose to add the super-class `building:TechnicalSystemOperation` as well:
+
+```
+building:TechnicalSystemOperation rdfs:comment "An event that " .
+```
+Once we have an ontological model of technical system operations, we can easily accommodate emissions among the participants in an operation. Since they also consist of matter travelling in - out from a technical system, into the atmosphere - emissions can also be viewed as flows: therefore, I propose to treat `building:Emission` as a subclass of `ies:Flow`.
+
+Among emissions, we are particularly interested in carbon emissions, since those are the ones with the most negative impact on the environment. With this in mind, I propose to add a class `building:CarbonEmission`, which will be a subclass of `buiding:Emission`. Finally, I propose to add specific subclasses for the two most concerning types of carbon emissions: `building:CO2Emission` and `building:MethaneEmission`.
 
 
 ### 2.6 Virtues of the Portion-based Approach
-
-The main advantages of this approach over the classification-based approach are the following: 
-
-1. Whenever a heating system is operable with multiple fuels, we can simply link it to multiple fuel types, using the relation `building:isOperableWith`. The same applies if we agree that a built element is made – some intuitive sense – of more than one material. 
-
-2. It is a requirement to specify whether a heating system operates with a renewable or non-renewable energy source. However, some system operates with multiple energy sources, of which some are renewable while others are not. With the portion pattern, we can simply link those to multiple fuels and then specify which of those are renewable or not using dedicated classes like `building:RenewableEnergySource` and `buildin:NonRenewableEnergySource`. 
-
-3. If we a system can operate on multiple fuels and we want to specify the main one, we can simply introduce specialised sub-relations of `building:isOperableWith`, like `building:isOperableMainlyWith` and `building:isOperableSecondarilyWith`. Similar solutions can be adopted if we need to specify to which extent a material makes up a built element: for example, we might decide to have sub-relations like `building:isMadePrimarilyOf` or `building:isMadeMostlyOf`. 
-
-4.This pattern is future-proof, since it can be easily scaled up adding other classes and more specialised relations. 
-
-On the other hand, we have already seen that the greater granularity comes with non-trivial conceptual problems: the relation `building:isMadeOf` is difficult to analyse rigorously, and electricity does not fit easily the model using for fuels. Overall, this approach is significantly more powerful than the classification-based one, but it also brings more conceptual and structural complexity. 
 
 
 In the case of heating systems and their fuelling, we have decided to model countable units of energy sources because . By contrast, in the case of construction materials there is currently no type of event that we need to model. Consequently, a classification-based approach is still preferable because of its simplicity: for specifying the material constitution of walls and roofs, we will simply define classes like `building:BrickWall`, `building:ConcreteWall`, `building:TimberFrameWall`, `building:ClayRoof`, and `building:ConcreteRoof`. These classes group walls and roof according to their material, so they are instances of the meta-classes `building:WallByMaterial` and `building:RoofByMaterial` respectively. For representing the fact that a wall has a certain material composition, we will simply use instantiation statements:
@@ -170,14 +178,14 @@ ex:roof_1 a building:ClayRoof ;
     ies:isPartOf ex:building_1 .
 ```
 
-It is important to keep in mind that walls often consists of multiple layers made of different materials. Until now, we have seen classes that group walls depending on the material used for their core substratum, like `building:BrickWall` and `building:TimberFrameWall`. That being said, it is also good to have classes that groups roofs according to the material used for their exterior cladding, like `building:TimberCladdedWall` and `building:BrickCladdedWall`; these will also be instances of the meta-class `building:RoofByMaterial`. These classes are not mutually exclusive, so if we need to specify, for example, that a wall consists of a steel frame cladded with timber, we can just use multiple instantiation statements:
+It is important to keep in mind that walls often consists of multiple layers made of different materials. Until now, we have seen classes that group walls depending on the material used for their core substratum, like `building:BrickWall` and `building:TimberFrameWall`. That being said, it is also good to have classes that groups roofs according to the material used for their exterior cladding, like `building:TimberCladdedWall` and `building:BrickCladdedWall`; these will also be instances of the meta-class `building:RoofByMaterial`. These classes are not mutually dijoint, so if we need to specify, for example, that a wall consists of a steel frame cladded with timber, we can just use multiple instantiation statements:
 
 ```
 ex:wall_1 a building:SteelFrameWall, building:TimberCladdedWall .
 ```
-In principle one could define specialised meta-classes like `building:RoofByCoreMaterial` and `building:RoofByCladdingMaterial`, which would both be subclasses of `building:RoofByMaterial`. However, it seems that for our current use case we don't need such a level of granularity. 
+In principle we could add specialised meta-classes like `building:RoofByCoreMaterial` and `building:RoofByCladdingMaterial`, which would both be subclasses of `building:RoofByMaterial`. However, it seems that for our current use case we don't need such a level of granularity. 
 
-Together with specific classes like the ones that we have seen until now, it is also useful to have disjunctive classes like `building:BrickOrConcreteOrStoneWall` and `building:ClayOrStoneRoof`, which are intended to map values that are recurrent in our data. More generally, these will be useful whenever the information that needs to be modelled is under-specified.
+Together with specific classes like the ones that we have seen until now, it is also useful to have disjunctive classes like `building:BrickOrConcreteOrStoneWall` and `building:ClayOrStoneRoof`, which are intended to map values that are recurrent in our data. More generally, such classes will be useful whenever the information that needs to be modelled is under-specified.
 
 
 ## References 
