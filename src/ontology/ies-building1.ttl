@@ -25,13 +25,6 @@ building: a owl:Ontology ;
    vann:preferredNamespaceUri "http://informationexchangestandard.org/ont/ies-building#" ;
    dcterms:license <https://spdx.org/licenses/MIT.html> .
 
-building:hasQuantity a owl:ObjectProperty ;
-    rdfs:domain ies:Measure ;
-    rdfs:range qudt:Quantity ;
-    rdfs:label "has Quantity"@en-gb ;
-    rdfs:comment "A relationship between an `ies:Measure` and a `qudt:Quantity` that acts as a bridge to the `qudt` ontology." ;
-    skos:note "This bridge was intended for IES 4.3.x but was postponed" .
-
 building:AccreditedEnergyAssessor a rdfs:Class ;
     rdfs:label "Accredited Energy Assessor"@en-gb ;
     rdfs:comment "An `ies:ResponsibleActorState` of a professional who has been trained and certified to evaluate the energy performance of  buildings and to produce an authorised result setting out the findings. In the UK, they must be a member of a government-approved accreditation scheme, which ensures that they meet specific competency standards and adhere to a code of conduct. Accreditation schemes also provide quality assurance for the work undertaken by their members, and they ensure that energy assessors maintain their skills and knowledge up to date through continuing professional development." ;
@@ -217,11 +210,6 @@ building:ClassOfClassOfBuiltEntityState a rdfs:Class ;
 building:ClassOfEntityState a rdfs:Class ;
     rdfs:subClassOf ies:ClassOfState ;
     skos:note "Missing for ies 4.3.3 " .
-
-# building:ClassOfEnergyPerformanceAssessmentResultState a rdfs:Class ;
-#     rdfs:label "Class Of Energy Performance Assessment Result State"@en-gb ;
-#     rdfs:comment "A `building:ClassOfIndividualDocumentState` that is a classifier on `building:EnergyPerformanceAssessmentResultState`.  Instances of this class are `rdfs:subClass(es)Of` `building:EnergyPerformanceAssessmentResultState`." ;
-#     rdfs:subClassOf building:ClassOfIndividualDocumentState .
 
 building:ClassOfEnergyPerformanceCertificate a rdfs:Class ;
     rdfs:label "Class Of Energy Performance Certificate"@en-gb ;
@@ -535,12 +523,6 @@ building:EnergyPerformanceAssessmentResult a rdfs:Class ;
     rdfs:comment "An `ies:EventParticipant` that is the result of an `building:EnergyPerformanceAssessment`.";
     rdfs:subClassOf ies:EventParticipant .
 
-# building:EnergyPerformanceAssessmentResultState a rdfs:Class ;
-#     rdfs:label "Energy Performance Assessment Result State"@en-gb ;
-#     ies:powertype building:ClassOfEnergyPerformanceCertificateState ;
-#     rdfs:comment "A temporal state of a `building:EnergyPerformanceAssessmentResult`." ;
-#     rdfs:subClassOf building:IndividualDocumentState .
-
 building:EnergyPerformanceCertificate a rdfs:Class ;
     rdfs:label "Energy Performance Certificate"@en-gb ;
     rdfs:comment "A `ies:IndividualDocument` that is a certificate issued in the UK to provide evidence of a `building:EPCAssessment`." ;
@@ -644,12 +626,6 @@ building:FloorInsulation a rdfs:Class ;
     rdfs:label "Floor By Insulation"@en ;
     rdfs:comment "A `building:ClassOfFloor` that is classifier of `building:Floor` by the type of insulation.  Instances of this class are `rdfs:subClass(es)Of` `building:Floor`." ;
     rdfs:subClassOf building:ClassOfFloor .
-
-# building:FloorOfAStructureUnit a rdfs:Class ;
-#     rdfs:label "The floor of a structure unit"@en-gb ;
-#     building:eachIsPartOf building:StructureUnitState ;
-#     rdfs:comment "A `building:ClassOfFloor` whose elements are the parts of the `building:Floor`s which bound all the `building:PhysicallyBoundedSpaces`s of a `building:StructureUnit`." ;
-#     rdfs:subClassOf building:ClassOfFloor .
 
 building:FloorState a rdfs:Class ;
     rdfs:label "Floor State"@en ;
@@ -805,14 +781,10 @@ building:Storey a rdfs:Class ;
     rdfs:subClassOf building:StoreyState,
         ies:Entity .
 
-building:Basement a rdfs:Class ;
-    rdfs:label "Basement" ;
-    rdfs:comment "A `building:Storey` that is part of a `building:Structure` and below ground level." ;
-    rdfs:subClassOf building:Storey, building:BasementState .
-
 building:BasementState a rdfs:Class ;
+    rdfs:label "Basement State"@en ;
+    ies:powertype building:ClassOfBasementState ;
     rdfs:comment "A `building:StoreyState` that is the temporal state of a `building:Basement`" ;
-    rdfs:label "Basement State" ;
     rdfs:subClassOf building:StoreyState .
 
 building:StoreyState a rdfs:Class ;
@@ -1448,8 +1420,6 @@ building:assumedEachMemberOf a owl:ObjectProperty ;
     rdfs:domain ies:Assessment ;
     rdfs:range ies:ClassOfElement .
 
-# building:assessedAs
-
 building:hasQuantity a owl:ObjectProperty ;
     rdfs:label "hasQuantity"@en ;
     rdfs:comment """
@@ -1459,8 +1429,8 @@ building:hasQuantity a owl:ObjectProperty ;
       units of measure, quantity kind, dimensions and data types.'
       """@en ;
     rdfs:domain ies:Measure ;
-    rdfs:range <http://qudt.org/schema/qudt/Quantity> ;
-    skos:note "Expected in IES 4.4" .
+    rdfs:range qudt:Quantity ;
+    skos:note "This bridge was intended for IES 4.3.x but was postponed that is now expected in IES 4.4" .
 
 building:hasParentUPRN a owl:ObjectProperty ;
     rdfs:label "has Parent UPRN"@en-gb ;
@@ -1558,85 +1528,6 @@ building:EnergySource a rdfs:Class ;
     rdfs:comment "A stuff - ies:Stuff - that can be used for releasing energy for various usages" ;
     rdfs:subClassOf ies:Stuff .
 
-# building:Fuel a rdfs:Class ;
-#     rdfs:label "Fuel" ;
-#     rdfs:comment "An energy source that can be used for releasing thermal energy by making it undergo certain chemical reactions" ;
-#     rdfs:subClassOf building:EnergySource .
-
-# building:FossilFuel a rdfs:Class ;
-#     rdfs:label "Fossil Fuel" ;
-#     rdfs:comment "A `building:Fuel` that is formed from the remains of ancient organisms, typically consisting of hydrocarbons." ;
-#     rdfs:subClassOf building:Fuel .
-
-# building:SolidFossilFuel a rdfs:Class ;
-#     rdfs:label "Solid Fossil Fuel" ;
-#     rdfs:comment "A `building:FossilFuel` that is a solid fuel formed from the remains of ancient organisms." ;
-#     rdfs:subClassOf building:FossilFuel .
-
-# building:LiquidFossilFuel a rdfs:Class ;
-#     rdfs:label "Liquid Fossil Fuel" ;
-#     rdfs:comment "A `building:FossilFuel` that is liquid fuel formed from the remains of ancient organisms." ;
-#     rdfs:subClassOf building:FossilFuel .
-
-# building:GaseousFossilFuel a rdfs:Class ;
-#     rdfs:label "Gaseous Fossil Fuel" ;
-#     rdfs:comment "A `building:FossilFuel` that is a gaseous fuel formed from the remains of ancient organisms." ;
-#     rdfs:subClassOf building:FossilFuel .
-
-# building:Biofuel a building:Fuel, building:RenewableEnergySource ;
-#         rdfs:comment "The fuel that consists of materials coming from animal waste or from the tissues of plants or algae" ;
-#         rdfs:label "Biofuel" ;
-#         rdfs:subClassOf building:Fuel .
-
-# building:SolidBiofuel a rdfs:Class ;
-#     rdfs:label "Solid Biofuel" ;
-#     rdfs:comment "A solid fuel derived from organic matter." ;
-#     rdfs:subClassOf building:Biofuel .
-
-# building:LiquidBiofuel a rdfs:Class ;
-#     rdfs:label "Liquid Biofuel" ;
-#     rdfs:comment "A liquid fuel derived from organic matter." ;
-#     rdfs:subClassOf building:Biofuel .
-
-# building:GaseousBiofuel a rdfs:Class ;
-#     rdfs:label "Gaseous Biofuel" ;
-#     rdfs:comment "A gaseous fuel derived from organic matter." ;
-#     rdfs:subClassOf building:Biofuel .
-
-# building:Biogas a building:GaseousBiofuel, building:RenewableEnergySource ;
-#         rdfs:comment "The part of building:Biofuel that under normal temperature and pressure occurs in gas state - as such, it is also a part of building:FuelGas; the heating value of biogas derives from its methane content; portions of biogas typically result from the decomposition of portions of biomass" ;
-#         rdfs:label "Biogas" ;
-#         ies:isPartOf building:Biofuel, building:FuelGas .
-
-# building:RawBiogas a building:GaseousBiofuel, building:RenewableEnergySource ;
-#     rdfs:label "Raw Biogas" ;
-#         rdfs:comment "The part of building:Biogas that has a percentage of methane between 50 percent and 75 percent; it results from waste management processes, and has not been further refined to increase its methane content" ;
-#         ies:isPartOf building:Biogas .
-
-# building:Biomethane a building:GaseousBiofuel, building:RenewableEnergySource ;
-#     rdfs:label "Biomethane" ;
-#         rdfs:comment "The part of building:Biogas that has a percentage of methane above 75 percent; it is first produced by means of waste management processes and is then refined to increase its methane content" ;
-#         ies:isPartOf building:Biogas .
-
-# building:LiquidBiofuel a building:Fuel, building:RenewableEnergySource ;
-#     rdfs:label "Liquid BioFuel" ;
-#         rdfs:comment "The part of building:Biofuel that under normal temperature and pressure occurs in liquid state" ;
-#         ies:isPartOf building:Biofuel .
-
-# building:Biodiesel a building:LiquidBiofuel, building:RenewableEnergySource ;
-#     rdfs:label "Biodiesel" ;
-#         rdfs:comment "The part of building:LiquidBiofuel that (i) consists mostly of FAME (fatty acid methyl esters) and glycerin, and (ii) is produced through a process (transesterification) in which vegetables oils and/or animal fats are reacted with ethanol or methanol" ;
-#         ies:isPartOf building:Biofuel .
-
-# building:BioOil a building:LiquidBiofuel, building:RenewableEnergySource ;
-#     rdfs:label "BioOil" ;
-#         rdfs:comment "The part of building:LiquidBiofuel that is produced from biomasses through their thermal degradation in an inert atmosphere free from oxygen (pyrolysis)" ;
-#         ies:isPartOf building:Biofuel .
-
-# building:Kerosene a building:LiquidFossilFuel, building:EnergySource ;
-#     rdfs:label "Kerosene" ;
-#         rdfs:comment "The fuel that consists of a mixture of hydrocarbons of which the main constituents are saturated straight-chain and branched-chain paraffins; under normal pressure and temperature it occurs in liquid state; it is typically produced from petroleum through a process of fractional distillation" .
-
 building:FurnaceHeatProductionSystem a rdfs:Class ;
     rdfs:label "Furnace Heat Production System"@en-gb ;
     rdfs:comment "A heat production system that operates by boiling an amount of water" ;
@@ -1666,11 +1557,6 @@ building:ClassOfTechnicalSystem a rdfs:Class ;
     rdfs:label "Class Of Technical System"@en-gb ;
     rdfs:comment "An `ies:ClassOfEntity` that is the various classes of building:TechnicalSystem`." ;
     rdfs:subClassOf ies:ClassOfEntity .
-
-building:ClassOfTechnicalSystemState a rdfs:Class ;
-    rdfs:label "Class Of Technical System"@en-gb ;
-    rdfs:comment "An `ies:ClassOfEntityState` that is the various classes of building:TechnicalSystemState`." ;
-    rdfs:subClassOf building:ClassOfEntityState .
 
 building:HeatPump a rdfs:Class ;
     rdfs:label "Heat Pump"@en-gb ;
@@ -1754,19 +1640,6 @@ building:RadiatorSteamHeatDistributionSystem a rdfs:Class ;
     rdfs:comment "A steam heat distribution system that operates by circulating hot water steam through a network of pipes and radiators" ;
     rdfs:subClassOf building:SteamHeatDistributionSystem .
 
-# building:RenewableEnergySource a rdfs:Class ;
-#     rdfs:label "Renewable Energy Source" ;
-#     rdfs:comment "An energy source that can be replenished at a higher rate than it is consumed" ;
-#     rdfs:subClassOf building:EnergySource .
-
-# building:Sunlight a building:RenewableEnergySource ;
-#     rdfs:label "Sunlight" ;
-#     rdfs:comment "The energy source that consists of electromagnetic radiation given off by the Sun." .
-
-# building:Wind a building:RenewableEnergySource ;
-#     rdfs:label "Wind" ;
-#     rdfs:comment "The energy source that consists of the bulk movement of air." .
-
 building:ServicedWithHeating a rdfs:Class ;
     rdfs:label "Serviced With Heating"@en-gb ;
     rdfs:comment "The characteristic of states of structure units or spaces that consists in having some heating system in place for heating it" ;
@@ -1832,63 +1705,6 @@ building:CommunityHeatPump a rdfs:Class ;
     rdfs:comment "A heat pump that is designed for heating a group of structure units" ;
     rdfs:subClassOf building:HeatPump .
 
-# building:Anthracite a building:SolidFossilFuel ;
-#     rdfs:label "Anthracite" ;
-#     ies:isPartOf building:Coal ;
-#     rdfs:comment "The part of building:Coal that has 86 percent or more of fixed carbon" .
-
-# building:Biomass a building:Fuel ,
-#         building:RenewableEnergySource ;
-#     rdfs:label "Biomass" ;
-#     rdfs:comment "The fuel that consists of materials coming from animal waste or from the tissues of plants or algae" ;
-#     ies:isPartOf building:Biofuel .
-
-# building:Electricity a building:EnergySource ;
-#     rdfs:label "Electricity" ;
-#     rdfs:comment "The energy source - building:EnergySource - that consists of all the elements that are electrically charged" .
-
-# building:LPG a building:GaseousFossilFuel ;
-#     rdfs:label "Liquid Petroleum Gas" ;
-#     ies:isPartOf building:FuelGas ;
-#     rdfs:comment "The part of building:FuelGas that is mostly composed of a mixture of propene, propane, butene, and butane, with common additions of ethane, ethylene, and mercaptan; it is stored in liquid form by means of pressurisation, and it quickly evaporates under normal temperature and pressure" .
-
-# building:NaturalFuelGas a building:GaseousFossilFuel ;
-#     rdfs:label "Natural Fuel Gas" ;
-#     ies:isPartOf building:FuelGas ;
-#     rdfs:comment "The part of building:FuelGas that has natural origin and is composed of a mixture of gaseous hydrocarbons - mostly methane" .
-
-# building:Oil a building:Fuel ;
-#     rdfs:label "Oil" ;
-#     rdfs:comment "The fuel that consists of a complex mixture of hydrocarbons that comes from geological formations and occurs in liquid state" .
-
-# building:SmokelessCoal a building:SolidFossilFuel ;
-#     rdfs:label "Smokeless Coal" ;
-#     ies:isPartOf building:Coal ;
-#     rdfs:comment "The part of building:Coal that has the tendency to emit no visible smoke or minimal amounts of smoke during combustion" .
-
-# building:BituminousCoal a building:SolidFossilFuel ;
-#     rdfs:label "Bituminous Coal" ;
-#     ies:isPartOf building:Coal ;
-#     rdfs:comment "The part of `building:Coal` containing a high percentage of volatile matter, which produces smoke when burned." .
-
-# building:WoodChips a building:Fuel,
-#         building:RenewableEnergySource ;
-#     rdfs:label "Wood Chips" ;
-#     ies:isPartOf building:Wood ;
-#     rdfs:comment "The part of building:Wood that consists of small bits resulted from the cutting of larger chunks of wood" .
-
-# building:WoodLogs a building:Fuel,
-#         building:RenewableEnergySource ;
-#     rdfs:label "Wood Logs" ;
-#     ies:isPartOf building:Wood ;
-#     rdfs:comment "The part of building:Wood that consists of mid-sized portable chunks" .
-
-# building:WoodPellets a building:Fuel,
-#         building:RenewableEnergySource ;
-#     rdfs:label "Wood Pellets" ;
-#     ies:isPartOf building:Wood ;
-#     rdfs:comment "The part of building:Wood that consists of small cylindrical units produced by compressing wood fibres" .
-
 building:isEquipmentOf a owl:ObjectProperty ;
     rdfs:label "is Equipment Of"@en-gb ;
     rdfs:comment "The relation that obtains between an element e and a technical system t if and only if (i) e is not part of t, and (ii) e enhances or completes t's capabilities" ;
@@ -1941,20 +1757,6 @@ building:isServicedBy a owl:ObjectProperty ;
     rdfs:comment "The relation that obtains between a state of a structure unit or space s and a technical system t if and only if t is put in place for enhancing the capabilities of s or benefiting the occupiers of s; examples of technical systems that service structure units or space include heating systems, power supply systems, and plumbing systems" ;
     rdfs:domain building:StructureUnitOrSpaceState ;
     rdfs:range building:TechnicalSystem .
-
-# building:Coal a building:SolidFossilFuel ;
-#     rdfs:label "Coal" ;
-#     rdfs:comment "The fuel that consists of a solid carbon-rich material with more than 50 percent by mass - or 70 percent by volume - of carbonaceous matter" .
-
-# building:FuelGas a building:Fuel ;
-#     rdfs:label "Fuel Gas" ;
-#     rdfs:comment "The fuel that under normal temperature and pressure occurs in gas state" .
-
-# building:Wood a building:Fuel,
-#         building:RenewableEnergySource ;
-#     rdfs:label "Wood" ;
-#     rdfs:comment "The stuff - ies:Stuff - that consists of all the matter that is part of or originates from the nutrient-conducting tissues of trees, shrubs, or lianas; it is a fuel, since it can be used for releasing thermal energy by making it undergo combustion" .
-
 
 ##################### Nature of supply ###############
 building:EnergySupply a rdfs:Class ;
@@ -2492,11 +2294,6 @@ building:RRN a rdfs:Class ;
     rdfs:seeAlso <https://www.scottishepcregister.org.uk/> ;
     rdfs:subClassOf ies:Identifier .
 
-# building:ExistingVentilationProvided a rdfs:Class ;
-#     rdfs:label "Existing Ventilation Provided"@en-gb ;
-#     rdfs:comment "A `building:StructureUnitState` asserting whether the ventilation provided in a building is acceptable or not." ;
-#     rdfs:subClassOf building:StructureUnitState .
-
 building:CentralisedMechanicalExtractVentilation a rdfs:Class ;
     rdfs:label "Centralised Mechanical Extract Ventilation"@en-gb ;
     skos:altLabel "Centralised MEV"@en-gb ;
@@ -2716,12 +2513,6 @@ building:NuclearEnergyPortion a rdfs:Class, building:ClassOfEnergySourcePortion 
     rdfs:label "Nuclear Energy Portion" ;
     rdfs:comment "A quantity of energy released from atomic nuclei, via fission or fusion." ;
     rdfs:subClassOf building:NonRenewableEnergySourcePortion .
-
-building:WoodPortion a rdfs:Class, building:ClassOfFuelPortion ;
-    rdfs:label "Wood Portion" ;
-    rdfs:comment "A portion of solid biofuel derived from trees." ;
-    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
-    rdfs:subClassOf building:SolidBiofuelPortion .
 
 building:WoodChipsPortion a rdfs:Class, building:ClassOfFuelPortion ;
     rdfs:label "Wood Chips Portion" ;
@@ -3047,12 +2838,6 @@ building:Basement a rdfs:Class ;
     rdfs:comment "A `building:Storey` that is wholly or partly below the ground level of a `building:Structure`, typically used for storage, parking, or mechanical equipment."@en ;
     rdfs:subClassOf building:BasementState,
         building:Storey .
-
-building:BasementState a rdfs:Class ;
-    rdfs:label "Basement State"@en ;
-    ies:powertype building:ClassOfBasementState ;
-    rdfs:comment "An `ies:State` that is the temporal State of a Basement."@en ;
-    rdfs:subClassOf building:StoreyState .
 
 #########  Prepare for built environment ######################
 
@@ -3544,10 +3329,16 @@ building:wood a ies:Stuff ;
     building:isSumOf building:WoodPortion ;
     rdfs:comment "An instance of `ies:Stuff` consisting of timber/wood used as structural members, cladding, or other components." .
 
-building:WoodPortion a rdfs:Class, building:ClassOfStuffPortion ;
+building:LumberPortion a rdfs:Class, building:ClassOfStuffPortion ;
     rdfs:label "Wood Portion" ;
-    rdfs:comment "An `ies:Entity` that is a portion of `building:wood`." ;
+    rdfs:comment "An `ies:Entity` that is a portion of `building:wood` that has been processed into beams and planks, a stage beyond raw timber." ;
     rdfs:subClassOf building:StuffPortion, building:BuildingMaterial .
+
+building:WoodPortion a rdfs:Class, building:ClassOfFuelPortion ;
+    rdfs:label "Wood Portion" ;
+    rdfs:comment "A portion of solid biofuel derived from trees." ;
+    ies:eachMemberIsPartOfSomeMemberOf ies:Stuff ;
+    rdfs:subClassOf building:SolidBiofuelPortion .
 
 ### Metal
 building:metal a ies:Stuff ;
@@ -3605,18 +3396,6 @@ building:slate a ies:Stuff ;
 building:SlatePortion a rdfs:Class, building:ClassOfStuffPortion ;
     rdfs:label "Slate Portion" ;
     rdfs:comment "An `ies:Entity` that is a portion of `building:slate`." ;
-    rdfs:subClassOf building:StuffPortion, building:BuildingMaterial .
-
-
-### Metal
-building:metal a ies:Stuff ;
-    rdfs:label "metal" ;
-    building:isSumOf building:MetalPortion ;
-    rdfs:comment "An instance of `ies:Stuff` consisting of metal used as a construction material. Includes materials such as steel, aluminium, copper, or zinc sheets and components." .
-
-building:MetalPortion a rdfs:Class, building:ClassOfStuffPortion ;
-    rdfs:label "Metal Portion" ;
-    rdfs:comment "An `ies:Entity` that is a portion of `building:metal`." ;
     rdfs:subClassOf building:StuffPortion, building:BuildingMaterial .
 
 ### Plants
@@ -3734,11 +3513,6 @@ building:hasCombinedSurfaceArea a owl:ObjectProperty ;
     rdfs:domain ies:ClassOfEntity ;
     rdfs:range building:SurfaceArea ;
     rdfs:subPropertyOf ies:relationship .
-
-building:ClassOfClassOfRoofSection a rdfs:Class ;
-    rdfs:label "Class of Class of Roof Section" ;
-    rdfs:comment "A class that represents a category of `building:ClassOfRoofSection` based on shared characteristics." ;
-    rdfs:subClassOf building:ClassOfRoofSection .
 
 building:ClassOfClassOfRoofSection a rdfs:Class ;
     rdfs:label "Class of Class of Roof Section" ;
