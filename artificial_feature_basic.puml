@@ -1,157 +1,57 @@
 @startuml
 skinparam linetype ortho
 left to right direction 
-package building {
-class "Arch" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "LychGate" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "Archway" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "BuildingWithPathOnRoof" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "BuildingWithMadeSurface" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "WaterPumpingChamber" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "MotorVehicleWeighbridge" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "Well" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "BuildingUnderConstruction" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "Bridge" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "RoofedOutfall" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "CableBridge" << (C,#ccccff) building:Bridge >> #f5c720;text:000000
-class "MartelloTower" << (C,#ccccff) building:Tower >> #f5c720;text:000000
-class "Tower" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "Shelter" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "FloatingStructure" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "BuildingWithCarParkOnRoof" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "Windmill" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "RoofedShaft" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "WheelHouse" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "Lighthouse" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "BellTower" << (C,#ccccff) building:Tower >> #f5c720;text:000000
-class "RoofedLeat" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "PoliceCallBox" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "WindPump" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "Sepulchre" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "FogHorn" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "RoofedWell" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "Gantry" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "Hide" << (C,#ccccff) building:Shelter >> #f5c720;text:000000
-class "RoofedBandstand" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "Terraces" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "ClockTower" << (C,#ccccff) building:Tower >> #f5c720;text:000000
-class "Building" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "VehicleDip" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "Stand" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "Crypt" << (C,#ccccff) building:Sepulchre >> #f5c720;text:000000
-class "BuildingWithDovecot" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "SignalBox" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "RoofedTower" << (C,#ccccff) building:Tower >> #f5c720;text:000000
-class "Waterwheel" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "Tomb" << (C,#ccccff) building:Sepulchre >> #f5c720;text:000000
-class "VentilationShaft" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "SupportedRoofedConveyor" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "BuildingWithLight" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "Castle" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "Pagoda" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "RoofedChimney" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "Weir" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "Pergola" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "TravellingCrane" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "MultistoreyCarPark" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "AirTrafficControlTower" << (C,#ccccff) building:Tower >> #f5c720;text:000000
-class "RoofedClockTower" << (C,#ccccff) building:Tower >> #f5c720;text:000000
-class "WaterTower" << (C,#ccccff) building:Tower >> #f5c720;text:000000
-class "RuinedBuilding" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "Columbarium" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "Kiln" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "Roof" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "BoreHole" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
-class "RailVehicleWeighbridge" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
+package classification {
 class "BoatHouse" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "TelecommunicationsMast" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
+class "Kiln" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "Columbarium" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "Pagoda" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "Windmill" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "SignalBox" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "RoofedBandstand" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "Lighthouse" << (C,#ccccff) building:Building >> #f5c720;text:000000
+}
+package building {
+class "Castle" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "RuinedBuilding" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "BuildingWithDovecot" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "WheelHouse" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "PoliceCallBox" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "BuildingUnderConstruction" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "BuildingWithPathOnRoof" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "BuildingWithCarParkOnRoof" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "MultistoreyCarPark" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "Building" << (C,#ccccff) ies-extension:ArtificialFeature >> #f5c720;text:000000
+class "BuildingWithMadeSurface" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "BuildingWithLight" << (C,#ccccff) building:Building >> #f5c720;text:000000
 }
 package ies-common {
 class "LocationState" << (I,#ccccff) >> #f5c720;text:000000
+}
+package ies-extension {
 class "ArtificialFeature" << (C,#ccccff) ies-common:LocationState >> #f5c720;text:000000
 }
-package http {
-class "SouthFacingRoof" << (2,#ccccff) building:Roof >> #f5c720;text:000000
-class "NorthWestFacingRoof" << (2,#ccccff) building:Roof >> #f5c720;text:000000
-class "EastFacingRoof" << (2,#ccccff) building:Roof >> #f5c720;text:000000
-class "NorthEastFacingRoof" << (2,#ccccff) building:Roof >> #f5c720;text:000000
-class "WestFacingRoof" << (2,#ccccff) building:Roof >> #f5c720;text:000000
-class "SouthEastFacingRoof" << (2,#ccccff) building:Roof >> #f5c720;text:000000
-class "NorthFacingRoof" << (2,#ccccff) building:Roof >> #f5c720;text:000000
-class "SouthWestFacingRoof" << (2,#ccccff) building:Roof >> #f5c720;text:000000
-}
-"PoliceCallBox" -[#blue]up-|> "Building"
-"BuildingWithCarParkOnRoof" -[#blue]up-|> "Building"
-"ClockTower" -[#blue]up-|> "Tower"
-"Well" -[#blue]up-|> "ArtificialFeature"
-"NorthEastFacingRoof" -[#blue]up-|> "Roof"
-"WaterPumpingChamber" -[#blue]up-|> "ArtificialFeature"
-"Windmill" -[#blue]up-|> "Building"
-"SouthWestFacingRoof" -[#blue]up-|> "Roof"
-"EastFacingRoof" -[#blue]up-|> "Roof"
-"Terraces" -[#blue]up-|> "ArtificialFeature"
-"Castle" -[#blue]up-|> "Building"
-"BuildingWithDovecot" -[#blue]up-|> "Building"
-"RoofedWell" -[#blue]up-|> "ArtificialFeature"
-"TravellingCrane" -[#blue]up-|> "ArtificialFeature"
-"RuinedBuilding" -[#blue]up-|> "Building"
-"RoofedLeat" -[#blue]up-|> "ArtificialFeature"
 "SignalBox" -[#blue]up-|> "Building"
-"RoofedChimney" -[#blue]up-|> "ArtificialFeature"
-"RoofedClockTower" -[#blue]up-|> "Tower"
-"NorthFacingRoof" -[#blue]up-|> "Roof"
-"RailVehicleWeighbridge" -[#blue]up-|> "ArtificialFeature"
-"WheelHouse" -[#blue]up-|> "Building"
-"Pergola" -[#blue]up-|> "ArtificialFeature"
-"RoofedTower" -[#blue]up-|> "Tower"
-"NorthWestFacingRoof" -[#blue]up-|> "Roof"
-"Pagoda" -[#blue]up-|> "Building"
-"Crypt" -[#blue]up-|> "Sepulchre"
-"VentilationShaft" -[#blue]up-|> "ArtificialFeature"
 "RoofedBandstand" -[#blue]up-|> "Building"
-"RoofedShaft" -[#blue]up-|> "ArtificialFeature"
-"WindPump" -[#blue]up-|> "ArtificialFeature"
-"Sepulchre" -[#blue]up-|> "ArtificialFeature"
-"BellTower" -[#blue]up-|> "Tower"
-"Kiln" -[#blue]up-|> "Building"
-"RoofedOutfall" -[#blue]up-|> "ArtificialFeature"
-"FloatingStructure" -[#blue]up-|> "ArtificialFeature"
-"WaterTower" -[#blue]up-|> "Tower"
-"Archway" -[#blue]up-|> "ArtificialFeature"
-"BuildingWithPathOnRoof" -[#blue]up-|> "Building"
-"Arch" -[#blue]up-|> "ArtificialFeature"
-"LychGate" -[#blue]up-|> "ArtificialFeature"
-"VehicleDip" -[#blue]up-|> "ArtificialFeature"
-"SupportedRoofedConveyor" -[#blue]up-|> "ArtificialFeature"
-"Stand" -[#blue]up-|> "ArtificialFeature"
-"BoreHole" -[#blue]up-|> "ArtificialFeature"
-"Waterwheel" -[#blue]up-|> "ArtificialFeature"
-"Bridge" -[#blue]up-|> "ArtificialFeature"
-"CableBridge" -[#blue]up-|> "Bridge"
-"Shelter" -[#blue]up-|> "ArtificialFeature"
-"BuildingWithLight" -[#blue]up-|> "Building"
-"SouthEastFacingRoof" -[#blue]up-|> "Roof"
-"Lighthouse" -[#blue]up-|> "Building"
 "ArtificialFeature" -[#blue]up-|> "LocationState"
-"Tower" -[#blue]up-|> "ArtificialFeature"
-"BuildingWithMadeSurface" -[#blue]up-|> "Building"
-"SouthFacingRoof" -[#blue]up-|> "Roof"
-"BuildingUnderConstruction" -[#blue]up-|> "Building"
-"Hide" -[#blue]up-|> "Shelter"
-"Tomb" -[#blue]up-|> "Sepulchre"
-"Columbarium" -[#blue]up-|> "Building"
-"MultistoreyCarPark" -[#blue]up-|> "Building"
-"BoatHouse" -[#blue]up-|> "Building"
-"Roof" -[#blue]up-|> "ArtificialFeature"
+"PoliceCallBox" -[#blue]up-|> "Building"
+"RuinedBuilding" -[#blue]up-|> "Building"
+"Pagoda" -[#blue]up-|> "Building"
 "Building" -[#blue]up-|> "ArtificialFeature"
-"Weir" -[#blue]up-|> "ArtificialFeature"
-"FogHorn" -[#blue]up-|> "ArtificialFeature"
-"WestFacingRoof" -[#blue]up-|> "Roof"
-"Gantry" -[#blue]up-|> "ArtificialFeature"
-"MartelloTower" -[#blue]up-|> "Tower"
-"TelecommunicationsMast" -[#blue]up-|> "ArtificialFeature"
-"AirTrafficControlTower" -[#blue]up-|> "Tower"
-"MotorVehicleWeighbridge" -[#blue]up-|> "ArtificialFeature"
+"BuildingWithMadeSurface" -[#blue]up-|> "Building"
+"Windmill" -[#blue]up-|> "Building"
+"BuildingWithDovecot" -[#blue]up-|> "Building"
+"MultistoreyCarPark" -[#blue]up-|> "Building"
+"BuildingWithCarParkOnRoof" -[#blue]up-|> "Building"
+"BuildingWithLight" -[#blue]up-|> "Building"
+"Lighthouse" -[#blue]up-|> "Building"
+"Castle" -[#blue]up-|> "Building"
+"Kiln" -[#blue]up-|> "Building"
+"BoatHouse" -[#blue]up-|> "Building"
+"BuildingUnderConstruction" -[#blue]up-|> "Building"
+"Columbarium" -[#blue]up-|> "Building"
+"BuildingWithPathOnRoof" -[#blue]up-|> "Building"
+"WheelHouse" -[#blue]up-|> "Building"
 
 hide members
 @enduml
