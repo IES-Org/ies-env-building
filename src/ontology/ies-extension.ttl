@@ -1,0 +1,92 @@
+@prefix : <http://informationexchangestandard.org/ont/building/1.0.0-rc1#> .
+@prefix building: <http://informationexchangestandard.org/ont/ies-building#> .
+@prefix ies-ext: <http://informationexchangestandard.org/ont/ies-extension#> .
+@prefix clayer: <http://informationexchangestandard.org/ont/ies-building-classification#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies#> .
+@prefix iso8601: <http://iso8601.iso.org/> .
+@prefix my: <http://www.mobile.com/model/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+building: a owl:Ontology ;
+   owl:versionInfo "1.0.0-rc2" ;
+   owl:versionIRI <http://informationexchangestandard.org/ont/building/1.0.0-rc2> ;
+   dcterms:title "IES Domain Ontology - Buildling Ontology part of Built Environment"@en-gb ;
+   dcterms:modified "2026-01-09"^^xsd:date ;
+   vann:preferredNamespacePrefix "building" ;
+   vann:preferredNamespaceUri "http://informationexchangestandard.org/ont/ies-building#" ;
+   dcterms:license <https://spdx.org/licenses/MIT.html> .
+
+########################## Classes to be added to ies-common ##########################
+######################### qudt adjustments ###########################
+ies-ext:Quantity a rdfs:Class ;
+    rdfs:label "Quantity" ;
+    rdfs:comment "An `ies:Characteristic` which is measurable on a scale" ;
+    skos:note "A replacement for ies:Measure to align with qudt terminology." ;
+    ies:powertype ies:ClassOfQuantity ;
+    rdfs:subClassOf ies:Characteristic .
+
+ies-ext:ClassOfQuantity a rdfs:Class ;
+  rdfs:label "Class Of Quantity" ;
+  rdfs:comment "A `ies:ClassOfCharacteristic` that classifies `ies:Quantity`." ;
+  rdfs:subClassOf ies-ext:ClassOfCharacteristic .
+
+ies-ext:ClassOfCharacteristic a rdfs:Class ;
+  rdfs:label "Class Of Characteristic" ;
+  rdfs:comment "A `ies:ClassOfClassOfElement` that classifies `ies:Characteristic`." ;
+  rdfs:subClassOf ies:ClassOfClassOfElement .
+
+ies-ext:ClassOfLocationState a rdfs:Class ;
+  rdfs:label "Class Of Location State" ;
+  rdfs:comment "A `ies:ClassOfClassOfElement` that classifies `ies:LocationState`." ;
+  rdfs:subClassOf ies:ClassOfState .
+
+ies:Characteristic ies:powertype ies-ext:ClassOfCharacteristic .
+
+qudt:QuantityKind rdfs:subClassOf ies-ext:ClassOfQuantity .
+
+################### qudt ends #############################
+
+quantitykind:Area a qudt:QuantityKind ;
+    rdfs:subClassOf ies-ext:Quantity .
+
+quantitykind:Weight a qudt:QuantityKind ;
+    rdfs:subClassOf ies-ext:Quantity .
+
+ies-ext:Site a rdfs:Class ;
+  rdfs:label "Site" ;
+  rdfs:comment "An `ies:LocationState`that is the total extent of a defined property, parcel, or facility." ;
+  rdfs:subClassOf ies:LocationState .
+
+ies-ext:Space a rdfs:Class ;
+    rdfs:label "Space"@en-gb ;
+    rdfs:comment "An `ies:LocationState` that is ..." ;
+    rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> ;
+    rdfs:subClassOf ies:LocationState .
+
+ies-ext:ArtificialFeature a rdfs:Class ;
+    rdfs:label "Artificial Feature"@en-gb ;
+    rdfs:comment "An `ies:LocationState` that is human-made and is substantially at rest with respect to some frame of reference, usually the earth." ;
+    ies:powertype ies-ext:ClassOfArtificialFeature ;
+    rdfs:subClassOf ies:LocationState .      
+
+ies-ext:ClassOfArtificialFeature a rdfs:Class ;
+    rdfs:label "Class Of Artificial Feature"@en-gb ;
+    rdfs:comment "A `ies:ClassOClassOfLocationState` that classifies `ies-ext:ArtificialFeature`." ;
+    rdfs:subClassOf ies-ext:ClassOfLocationState .
+
+ies-ext:Structure a rdfs:Class ;
+    rdfs:label "Structure"@en-gb ;
+    rdfs:comment "An `ies:Entity` that maintains coherent form and exhibits structural integrity." ;
+    skos:note "Definition adapted from ISO 13824:2020 Bases for design of structures — General principles on risk assessment of systems involving structures." ;
+    rdfs:subClassOf ies:Entity .  # Possibly ies:State?

@@ -1,66 +1,66 @@
 @startuml
 skinparam linetype ortho
 left to right direction 
-package building {
-class "BuildingWithLight" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "BuildingUnderConstruction" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "Building" << (C,#ccccff) ies-extension:ArtificialFeature >> #f5c720;text:000000
-class "ClassOfBuilding" << (C,#ccccff) ies-extension:ClassOfArtificialFeature >> #34a5eb;text:000000
-class "BuildingWithCarParkOnRoof" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "BuildingWithDovecot" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "RuinedBuilding" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "BuildingWithMadeSurface" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "BuildingWithPathOnRoof" << (C,#ccccff) building:Building >> #f5c720;text:000000
+package classification {
+class "SignalBox" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "Windmill" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "PoliceCallBox" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "WheelHouse" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "Pagoda" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "Columbarium" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "Castle" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "Lighthouse" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "BoatHouse" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "MultistoreyCarPark" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "Kiln" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "RoofedBandstand" << (C,#ccccff) building:Building >> #f5c720;text:000000
 }
 package ies-extension {
-class "ClassOfLocationState" << (C,#ccccff) ies-common:ClassOfState >> #34a5eb;text:000000
 class "ClassOfArtificialFeature" << (C,#ccccff) ies-extension:ClassOfLocationState >> #34a5eb;text:000000
+class "ClassOfLocationState" << (C,#ccccff) ies-common:ClassOfState >> #34a5eb;text:000000
 class "ArtificialFeature" << (C,#ccccff) ies-common:LocationState >> #f5c720;text:000000
 }
+package building {
+class "BuildingWithMadeSurface" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "BuildingWithLight" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "RuinedBuilding" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "BuildingWithDovecot" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "BuildingUnderConstruction" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "BuildingWithCarParkOnRoof" << (C,#ccccff) building:Building >> #f5c720;text:000000
+class "Building" << (C,#ccccff) ies-extension:ArtificialFeature >> #f5c720;text:000000
+class "ClassOfBuilding" << (C,#ccccff) ies-extension:ClassOfArtificialFeature >> #34a5eb;text:000000
+class "BuildingWithPathOnRoof" << (C,#ccccff) building:Building >> #f5c720;text:000000
+}
 package ies-common {
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
 class "LocationState" << (I,#ccccff) >> #f5c720;text:000000
+class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
 }
-package classification {
-class "Windmill" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "Kiln" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "MultistoreyCarPark" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "Lighthouse" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "Pagoda" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "BoatHouse" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "PoliceCallBox" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "Castle" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "SignalBox" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "Columbarium" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "RoofedBandstand" << (C,#ccccff) building:Building >> #f5c720;text:000000
-class "WheelHouse" << (C,#ccccff) building:Building >> #f5c720;text:000000
-}
-"BuildingWithMadeSurface" -[#blue]up-|> "Building"
-"ClassOfBuilding" -[#blue]up-|> "ClassOfArtificialFeature"
+"BoatHouse" -[#blue]up-|> "Building"
+"RoofedBandstand" -[#blue]up-|> "Building"
+"Castle" -[#blue]up-|> "Building"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocationState"
+"WheelHouse" -[#blue]up-|> "Building"
+"BuildingUnderConstruction" -[#blue]up-|> "Building"
+"MultistoreyCarPark" -[#blue]up-|> "Building"
 "Building" -[#blue]up-|> "ArtificialFeature"
+"BuildingWithLight" -[#blue]up-|> "Building"
+"Columbarium" -[#blue]up-|> "Building"
+"BuildingWithMadeSurface" -[#blue]up-|> "Building"
+"Building" -[#red,thickness=2]up-> "ClassOfBuilding"
+"ArtificialFeature" -[#red,thickness=2]up-> "ClassOfArtificialFeature"
+"Lighthouse" -[#blue]up-|> "Building"
+"ClassOfLocationState" -[#blue]up-|> "ClassOfState"
+"BuildingWithDovecot" -[#blue]up-|> "Building"
 "BuildingWithCarParkOnRoof" -[#blue]up-|> "Building"
 "Pagoda" -[#blue]up-|> "Building"
-"ArtificialFeature" -[#blue]up-|> "LocationState"
 "BuildingWithPathOnRoof" -[#blue]up-|> "Building"
-"Windmill" -[#blue]up-|> "Building"
-"Castle" -[#blue]up-|> "Building"
+"ArtificialFeature" -[#blue]up-|> "LocationState"
+"ClassOfBuilding" -[#blue]up-|> "ClassOfArtificialFeature"
 "Kiln" -[#blue]up-|> "Building"
-"WheelHouse" -[#blue]up-|> "Building"
-"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocationState"
 "RuinedBuilding" -[#blue]up-|> "Building"
-"RoofedBandstand" -[#blue]up-|> "Building"
-"SignalBox" -[#blue]up-|> "Building"
-"BuildingWithDovecot" -[#blue]up-|> "Building"
-"BoatHouse" -[#blue]up-|> "Building"
-"Columbarium" -[#blue]up-|> "Building"
-"BuildingWithLight" -[#blue]up-|> "Building"
+"Windmill" -[#blue]up-|> "Building"
 "PoliceCallBox" -[#blue]up-|> "Building"
-"MultistoreyCarPark" -[#blue]up-|> "Building"
-"Lighthouse" -[#blue]up-|> "Building"
-"Building" -[#red,thickness=2]up-> "ClassOfBuilding"
-"ClassOfLocationState" -[#blue]up-|> "ClassOfState"
-"BuildingUnderConstruction" -[#blue]up-|> "Building"
-"ArtificialFeature" -[#red,thickness=2]up-> "ClassOfArtificialFeature"
+"SignalBox" -[#blue]up-|> "Building"
 
 hide members
 @enduml
