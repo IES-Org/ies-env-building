@@ -134,7 +134,7 @@ Since in the ontology we normally use classes and taxonomy for organising concep
 
 ### 2.4 From Portions in General to Flows
 
-. However, for meeting the current requirements there is no need for a general portion pattern. Instead, we can only focus on the countable units that we have to deal with for our use case. Since we are concerned with the operations of heating systems, the portions or countable units of fuels that we are concerned with are *flows*. The concept of a flow has already been regimented with the class `ies:Flow`, which has been target of dedicated ontology work in the past. With this in mind, a model of fuels revolving around the concept of a flow is already on solid foundations. Flows has been defined in the following way:
+We have seen that positing countable units of fuels has various advantages over just introducing classes that group heating systems according to their fuelling. That being said, for meeting our current requirements there is no need for modelling portions or amounts of fuels in general. Instead, we only need to focus on the countable units that are involved in the operations of heating systems; with this in mind, the countable units of fuels that we are concerned with can be viewed as *flows*. The concept of a flow has already been regimented with the class `ies:Flow`, which has been target of dedicated ontology work in the past. With this in mind, a model of fuels revolving around the concept of a flow is already on solid foundations. Flows has been defined in the following way:
 
 ```
 ies:Flow rdfs:comment "A state that is the matter, energy or signal that crosses a surface or passes along a path" .
