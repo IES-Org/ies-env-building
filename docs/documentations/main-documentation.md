@@ -143,9 +143,9 @@ Given this definition, the amount of, say, coal or natural gas that is fed into 
 
 For saying that a heating system can operate with a given source, we propose to introduce a dedicated relation `building:isOperableWith`. It is worth stressing that this relation does not specify the energy source on which a heating system is actually operating at any given time, but only one of the sources on which it can operate. Since the concept of a operability has a broad scope, we propose to identify its domain with `building:TechnicalSystem`, rather than `building:HeatingSystem` in particular; its range will be the meta-class `building:ClassOfEnergyCarrierFlow`, since a heating system is not operable with any individual flow, but rather with a certain type of flows.
 
-Overall, we propose to construct a taxonomy of energy carrier flows. Some obvious classes in the taxonomy will be `building:NaturalGasFlow`, `building:CoalFlow`, and `building:ElectricityFlow`. 
+Overall, we propose to construct a taxonomy of energy carrier flows. Some obvious classes in the taxonomy will be `building:NaturalGasFlow`, `building:CoalFlow`, `building:BiofuelFlow`, and `building:ElectricityFlow`, as well as more specific subclasses like `building:AnthraciteFlow` and `building:Biodiesel`. Besides these classes, it is also useful to have the broad, overarching class `building:MineralFuelFlow`, which is needed when the information that we have to model is under-specified.
 
-Sources like solar energy and wind energy are to be handle differently, since they are not directly involved in heating systems operations. Instead, they are primary energy sources that are used in the generation of electricity - which is then used for powering heating systems. With this in mind, we propose to define subclasses of `building:ElectricityFlow`, which differ depending on the primary source that is used for the generation of the electricity flow: as a result, we will have classes like `building:SolarElectricityFlow` and `building:HydroElectricityFlow`. 
+Sources like solar energy and wind energy are to be handle differently, since they are not directly involved in heating systems operations. Instead, they are primary energy sources that are used for generating electricity - which is then used for powering heating systems. With this in mind, we propose to define subclasses of `building:ElectricityFlow`, which will differ depending on the primary source that is used for the generation of the electricity flow: as a result, we will have classes like `building:SolarElectricityFlow` and `building:HydroElectricityFlow`. 
 
 In our data, it is often detailed which among multiple energy sources is the main one, and which are secondary or supplementary. With this in mind, it is useful to have two specialised sub-relations of `building:isMainlyOperableWith`, namely `building:isOperablyMainlyWith` and `building:isSecondarilyOperableWith`: the former will be used to say that a certain source is the main one, whereas the latter will be used for saying that a certain source is a secondary one.
 
@@ -158,7 +158,7 @@ ex:heating_system_1 a building:HeatingSystem ;
 ```
 ### 2.5 Energy Carrier Flows and Renewables
 
-A renewable energy source or carrier is commonly defined as one that can be replenished at a faster rather than it is consumed. It is important to notice that renewability is not a property of an individual flow, but rather of a type of flows: once an individual flow of wood has been consumed, it has gone; instead, . Therefore, renewability seems to be a property of wood as a type, rather than a property of individual wood flows. With this in mind, we propose to regiment renewability using the meta-classes `building:RenewableClassOfEnergyCarrier` and `building:NonRenewableClassOfEnergyCarrier`. Both will be instances of `building:ClassOfEnergyCarrierFlow`, which is the powertype of `building:EnergyCarrierFlow`.
+A renewable energy source or carrier is commonly defined as one that can be replenished at a faster rather than it is consumed. It is important to notice that renewability is not a property of an individual flow, but rather of a type of flows: once an individual flow of wood has been consumed, it has gone; instead, . Therefore, renewability seems to be a property of wood as a type, rather than a property of individual wood flows. With this in mind, we propose to regiment renewability using the meta-classes `building:RenewableClassOfEnergyCarrier` and `building:NonRenewableClassOfEnergyCarrier`. Both will be subclasses of `building:ClassOfEnergyCarrierFlow`, which is the powertype of `building:EnergyCarrierFlow`.
 
 As a result, a source being renewable or not will be represented in terms of higher level instantiation, with axioms like the following:
 
@@ -167,7 +167,7 @@ building:NaturalGasFlow a building:NonRenewableClassOfEnergyCarrierFlow .
 
 building:BiodieselFlow a building:RenewableClassOfEnergyCarrierFlow .
 ```
-In the case of electricity, things are more nuanced: electricity per se is neither renewable or non-renewable, but it can be renewable or not depending on the primary source that used for its generation. With this in mind, we won't have any axiom saying that `building:ElectricityFlow` is renewable or non-renewable, but we will have axioms about of its specific subclasses:
+In the case of electricity, things are more nuanced: electricity per se is neither renewable or non-renewable, but it can be renewable or not depending on the primary source that is used for its generation. With this in mind, we won't have any axiom saying that `building:ElectricityFlow` is renewable or non-renewable, but we will have axioms about of its specific subclasses:
 
 ```
 building:SolarElectricityFlow a building:RenewableClassOfEnergyCarrierFlow .
