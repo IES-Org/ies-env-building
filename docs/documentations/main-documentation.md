@@ -137,38 +137,55 @@ Since in the ontology we normally use classes and taxonomy for organising concep
 . However, for meeting the current requirements there is no need for a general portion pattern. Instead, we can only focus on the countable units that we have to deal with for our use case. Since we are concerned with the operations of heating systems, the portions or countable units of fuels that we are concerned with are *flows*. The concept of a flow has already been regimented with the class `ies:Flow`, which has been target of dedicated ontology work in the past. With this in mind, a model of fuels revolving around the concept of a flow is already on solid foundations. Flows has been defined in the following way:
 
 ```
-ies:Flow rdfs:comment "" .
+ies:Flow rdfs:comment "A state that is the matter, energy or signal that crosses a surface or passes along a path" .
 ```
-Given this definition, the extent of .
+Given this definition, the amount of, say, coal or natural gas that is fed into a heating system also qualifies as a flow, since it travels along a certain path. With this in mind, we can introduce the class `building:EnergyCarrierFlow`, which will be a subclass of `ies:Flow`. The concept of a flow also makes it easy to model electricity: while constructing a general ontology of electricity is very problematic, it is much easier to define electricity flows in particular. An electricity flow will simply consist of electrons that travel along a certain path, and thus it fits the pre-existing definition of a flow.
 
-The concept of a flow also makes it easy to model electricity: while constructing a general ontology of electricity is very problematic, it is much easier to define electricity flows specifically. An electricity flow will simply consist of electrons that travel , and such elegantly fits the pre-existing definition of a flow.
+For saying that a heating system can operate with a given source, we propose to introduce a dedicated relation `building:isOperableWith`. It is worth stressing that this relation does not specify the energy source on which a heating system is actually operating at any given time, but only one of the sources on which it can operate. Since the concept of a operability has a broad scope, we propose to identify its domain with `building:TechnicalSystem`, rather than `building:HeatingSystem` in particular; its range will be the meta-class `building:ClassOfEnergyCarrierFlow`, since a heating system is not operable with any individual flow, but rather with a certain type of flows.
 
-For saying that a heating system can operate with a given source, we propose to introduce a dedicated relation `building:isOperableWith`. It is worth stressing that this relation does not specify the energy source on which a heating system is actually operating at any given time, but only one of the sources on which it can operate. Since the concept of a operability has a broad scope, we propose to identify its domain with `building:TechnicalSyste`, rather than `building:HeatingSystem` in particular; its range will be `building:ClassOfEnergyCarrierFlow`.
+In our data, it is often detailed which among multiple energy sources is the main one, and which are secondary or supplementary. With this in mind, it is useful to have two specialised sub-relations of `building:isMainlyOperableWith`, namely `building:isOperablyMainlyWith` and `building:isSecondarilyOperableWith`: the former will be used to say that a certain source is the main one, whereas the latter will be used for saying that a certain source is a secondary one.
 
-In our data, it is often detailed which among multiple energy sources is the main one. With this in mind, it is good to add two specialised sub-relations of `building:isMainlyOperableWith`, namely `building:isOperablyMainlyWith` and `building:isSecondarilyOperableWith`: the former will be used to say that a certain source is the main one, the latter for saying that a certain source is a secondary one.
+Suppose that we want to say that a heating runs mainly on natural gas while being supplemented by electricity:
+
+```
+ex:heating_system_1 a building:HeatingSystem ;
+    building:isMainlyOperableWith building:NaturalGasFlow ;
+    building:isSecondarilyOperableWith building:ElectricityFlow .
+```
 
 ### 2.5 Heating Operations and Emissions
 
-As we have seen in the previous section, one of the main reasons for positing countable units of fuels is that it facilitates the modelling of the events that we are interested in, namely heating operations. With this in mind, I propose to add a dedicated class `building:HeatingSystemOperation`:
-
-```
-building:HeatingSystemOperation rdfs:comment "An event that consists in a heating system functioning" .
-```
+As we have seen in the previous section, one of the main reasons for positing countable units of fuels is that it facilitates the modelling of the events that we are interested in, namely heating operations. With this in mind, I propose to add a dedicated class `building:HeatingSystemOperation`: a heating system operation is an event that consists in a heating system functioning.
 
 Since its definition presupposes a more general concept of an operation, I propose to add the super-class `building:TechnicalSystemOperation` as well:
 
 ```
 building:TechnicalSystemOperation rdfs:comment "An event that consists in a technical system state functioning" .
 ```
-Once we have an ontological model of technical system operations, we can easily accommodate emissions among the participants in an operation. Since they also consist of matter travelling in - out from a technical system, into the atmosphere - emissions can also be viewed as flows: therefore, I propose to treat `building:Emission` as a subclass of `ies:Flow`.
+`building:TechnicalSystemOperation` will be a direct subclass of `ies:Event`; `building:HeatingSystemOperation` will be a subclass of `building:TechnicalSystemOperation`.
 
-Among emissions, we are particularly interested in carbon emissions, since those are the ones with the most negative impact on the environment. With this in mind, I propose to add a class `building:CarbonEmission`, which will be a subclass of `buiding:Emission`. Finally, I propose to add specific subclasses for the two most concerning types of carbon emissions: `building:CO2Emission` and `building:MethaneEmission`.
+Once we have an ontological model of technical system operations, we can easily accommodate emissions among the participants in an operation. Since they also consist of matter travelling in given direction - out of a technical system, into the atmosphere - emissions can also be viewed as flows: therefore, I propose to treat `building:Emission` as a subclass of `ies:Flow`.
+
+Among emissions, we are particularly interested in carbon emissions, since those are the ones with the most negative impact on the environment, and climate change in particular. With this in mind, I propose to add a class `building:CarbonEmission`, which will be a subclass of `buiding:Emission`. Finally, I propose to add specific subclasses for the two most concerning types of carbon emissions: `building:CO2Emission` and `building:MethaneEmission`.
+
+Suppose that we need to say that a heating operation has emitted 6,000 kilograms of CO2 over 2024: we will say that (i) there is a heating operation that occurs over 2024, (ii) there is a CO2 emission that is a participant in that operation, and (iii) that emission has a mass of 6,000 kilograms. More formally:
+
+```
+ex:heating_system_1 a building:HeatingSystem ;
+    ies:isParticipantIn ex:heating_operation_1 .
+
+ex:heating_operation_1 a building:HeatingOperation ;
+    ies:inPeriod ex:year_2024 .
+
+ex:emission_1 a building:CO2Emission ;
+    ies:isParticipantIn ex:heating_system_1 .
+```
 
 
 ### 2.6 Construction Materials by Classification
 
 
-In the case of heating systems and their fuelling, we have decided to model countable units of energy sources because . By contrast, in the case of construction materials there is currently no type of event that we need to model. Consequently, a classification-based approach is still preferable because of its simplicity: for specifying the material constitution of walls and roofs, we will simply define classes like `building:BrickWall`, `building:ConcreteWall`, `building:TimberFrameWall`, `building:ClayRoof`, and `building:ConcreteRoof`. These classes group walls and roof according to their material, so they are instances of the meta-classes `building:WallByMaterial` and `building:RoofByMaterial` respectively. For representing the fact that a wall has a certain material composition, we will simply use instantiation statements:
+In the case of heating systems and their fuelling, we have decided to model countable units of energy sources because it facilitates the modelling of events like operations and emissions. By contrast, in the case of construction materials there is currently no type of event that we need to model. Consequently, a classification-based approach is still preferable because of its simplicity: for specifying the material constitution of walls and roofs, we will simply define classes like `building:BrickWall`, `building:ConcreteWall`, `building:TimberFrameWall`, `building:ClayRoof`, and `building:ConcreteRoof`. These classes group walls and roof according to their material, so they are instances of the meta-classes `building:WallByMaterial` and `building:RoofByMaterial` respectively. For representing the fact that a wall has a certain material composition, we will simply use instantiation statements:
 
 ```
 ex:wall_1 a building:BrickWall ;
