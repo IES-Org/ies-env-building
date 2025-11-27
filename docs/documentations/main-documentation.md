@@ -152,20 +152,20 @@ In our data, it is often detailed which among multiple energy sources is the mai
 As we have seen in the previous section, one of the main reasons for positing countable units of fuels is that it facilitates the modelling of the events that we are interested in, namely heating operations. With this in mind, I propose to add a dedicated class `building:HeatingSystemOperation`:
 
 ```
-building:HeatingSystemOperation rdfs:comment "" .
+building:HeatingSystemOperation rdfs:comment "An event that consists in a heating system functioning" .
 ```
 
 Since its definition presupposes a more general concept of an operation, I propose to add the super-class `building:TechnicalSystemOperation` as well:
 
 ```
-building:TechnicalSystemOperation rdfs:comment "An event that " .
+building:TechnicalSystemOperation rdfs:comment "An event that consists in a technical system state functioning" .
 ```
 Once we have an ontological model of technical system operations, we can easily accommodate emissions among the participants in an operation. Since they also consist of matter travelling in - out from a technical system, into the atmosphere - emissions can also be viewed as flows: therefore, I propose to treat `building:Emission` as a subclass of `ies:Flow`.
 
 Among emissions, we are particularly interested in carbon emissions, since those are the ones with the most negative impact on the environment. With this in mind, I propose to add a class `building:CarbonEmission`, which will be a subclass of `buiding:Emission`. Finally, I propose to add specific subclasses for the two most concerning types of carbon emissions: `building:CO2Emission` and `building:MethaneEmission`.
 
 
-### 2.6 Virtues of the Portion-based Approach
+### 2.6 Construction Materials by Classification
 
 
 In the case of heating systems and their fuelling, we have decided to model countable units of energy sources because . By contrast, in the case of construction materials there is currently no type of event that we need to model. Consequently, a classification-based approach is still preferable because of its simplicity: for specifying the material constitution of walls and roofs, we will simply define classes like `building:BrickWall`, `building:ConcreteWall`, `building:TimberFrameWall`, `building:ClayRoof`, and `building:ConcreteRoof`. These classes group walls and roof according to their material, so they are instances of the meta-classes `building:WallByMaterial` and `building:RoofByMaterial` respectively. For representing the fact that a wall has a certain material composition, we will simply use instantiation statements:

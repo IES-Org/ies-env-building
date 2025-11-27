@@ -15,9 +15,10 @@ ex:12_Napoleons_Landing a building:Dwelling ;
     ies:inLocation ex:Sandown ;
     building:isHeatedBy ex:heating_system_1 .
 
+ex:heating_system_1 building:isMainlyOperableWith building:NaturalGasFlow .
+
 ex:heat_production_system_1 a building:BoilerHeatProductionSystem ;
-    ies:isPartOf ex:heating_system_1 ;
-    building:isMainlyOperableWith building:NaturalGasFlow .
+    ies:isPartOf ex:heating_system_1 .
 
 ex:heat_distribution_system_1 a building:RadiatorHeatDistributionSystem ;
     ies:isPartOf ex:heating_system_1 .
@@ -57,8 +58,8 @@ ex:walling_1 a building:TimberFrameWalling ;
 ex:heating_system_2 a building:AirSourceHeatPump, building:CentralHeatingSystem ;
     building:isOperableWith building:ElectricityFlow .
 
-ex:heat_production_system_3 a building:ElectricRadiantHeatingSystem ;
-    building:isOperableWith building:ElectricityFlow .
+ex:heating_system_3 a building:ElectricRadiantHeatingSystem ;
+    building:isOperableWith buildiing:ElectricityFlow.
 
 ex:portable_heater_1 a building:PortableHeater ;
     building:isOperableWith building:ElectricityFlow .
@@ -112,9 +113,10 @@ ex:6_Rosemount_Terrace a building:Dwelling ;
 ex:walling_1 a building:GraniteWalling ;
     ies:isPartOf ex:6_Rosemount_Terrace .
 
+ex:heating_system_4 buildiing:isOperableWith buildiing:NaturalGasFlow .
+
 ex:heat_production_system_4 a building:BoilerHeatProductionSystem ;
-    ies:isPartOf ex:heating_system_3 ;
-    building:isOperableWith building:NaturalGasFlow .
+    ies:isPartOf ex:heating_system_3 .
 
 ex:portable_heater_2 a building:PortableHeater ;
     building:isOperableWith building:ElectricityFlow ;
