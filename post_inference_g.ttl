@@ -13,6 +13,18 @@
 @prefix vann: <http://purl.org/vocab/vann/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+_:na8d8f6bb7bb94c2098e6b0e6b9bf3a6cb1 a ies:ClassOfElement,
+        ies:ClassOfEntity,
+        ies:GeoRepresentation,
+        ies:Representation,
+        ies:Thing,
+        geo:Geometry,
+        rdfs:Class,
+        rdfs:Resource ;
+    geo:asWKT "<http://www.opengis.net/def/crs/OGC/0/CRS84> POLYGON((-0.14585516953221855 51.50239802582426,-0.13993285202733574 51.502130884799094,-0.140125971076408 51.50036771475792,-0.1426579763864666 51.49957960911972,-0.14585516953221855 51.50239802582426))"^^geo:wktLiteral ;
+    rdfs:subClassOf ies:Element,
+        ies:Entity .
+
 ex:SW11AA a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoIdentity,
@@ -4512,15 +4524,7 @@ ex:Loc_SW11AA a ies:Element,
         geo:Feature,
         rdfs:Resource ;
     ies:isIdentifiedBy ex:SW11AA ;
-    geo:hasGeometry [ a ies:Element,
-                ies:Entity,
-                ies:Location,
-                ies:LocationState,
-                ies:State,
-                ies:Thing,
-                geo:Feature,
-                rdfs:Resource ;
-            geo:asWKT "<http://www.opengis.net/def/crs/OGC/0/CRS84> POLYGON((-0.14585516953221855 51.50239802582426,-0.13993285202733574 51.502130884799094,-0.140125971076408 51.50036771475792,-0.1426579763864666 51.49957960911972,-0.14585516953221855 51.50239802582426))"^^geo:wktLiteral ] .
+    geo:hasGeometry _:na8d8f6bb7bb94c2098e6b0e6b9bf3a6cb1 .
 
 ies: a owl:Ontology ;
     dcterms:audience "Domain experts and data modellers"@en-GB ;

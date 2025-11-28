@@ -30,37 +30,24 @@ WHERE {
 }
 """
 
-validation_query = """
-SELECT ?s ?p ?o ?domain ?range WHERE {
-    ?s ?p ?o .
-
-     # Ignore these restrictions they all have the feature of mapping to the highest level of ies
-    FILTER(?p NOT IN (
-        ies:eachMemberHasPartSomeMemberOf,
-        ies:eachMemberHasStateSomeMemberOf,
-        # ies:eachMemberIsPartOf,
-        ies:eachMemberIsPartOfSomeMemberOf,
-        ies:eachMemberIsStateOf,
-        ies:eachMemberIsStateOfSomeMemberOf
-    ))
-
-
-    OPTIONAL { ?p rdfs:domain ?domain . }
-    OPTIONAL { ?p rdfs:range ?range . }
-
-    FILTER (
-      (BOUND(?domain) && NOT EXISTS {
-        ?s a ?stype .
-        ?stype rdfs:subClassOf* ?domain .
-      })
-      ||
-      (isIRI(?o) && BOUND(?range) && NOT EXISTS {
-        ?o a ?otype .
-        ?otype rdfs:subClassOf* ?range .
-      })
-    )
-}
-"""
+def validate_domain_range(g):
+    invalid_count = 0
+    for s, p, o in g:
+        # Test domains of p
+        for domain in g.objects(p, rdflib.RDFS.domain):
+            if domain not in g.objects(s, rdflib.RDF.type):
+                print(f"Domain violation: subject {s} not in domain {domain} of property {p}")
+                invalid_count += 1
+                for o in g.objects(s, rdflib.RDF.type):
+                    print(f"  Subject {s} has type {o}")
+        # Test ranges of p
+        for range in g.objects(p, rdflib.RDFS.range):
+            if range not in g.objects(o, rdflib.RDF.type):
+                print(f"Range violation: object {o} not in range {range} of property {p}") 
+                invalid_count += 1
+                for o_type in g.objects(o, rdflib.RDF.type):
+                    print(f"  Object {o} has type {o_type}")
+    return invalid_count
 
 def main():
     # Set up argument parser
@@ -103,25 +90,9 @@ def main():
     print(f"Final graph size after all inference: {len(g)} triples")
     g.serialize("post_inference_g.ttl", format="turtle")
     # 3. Run Validation Query
-    print("\nRunning validation query to find violations...")
-    results = g.query(validation_query)
-
-    # 4. Report Violations
-    print(f"Found {len(results)} validation violations:")
-    print("-" * 20)
-    if not results:
-        print("No violations found.")
-    else:
-        for row in results:
-            print(f"Violation:")
-            print(f"  - Subject:   {row.s}")
-            print(f"  - Predicate: {row.p}")
-            print(f"  - Object:    {row.o}")
-            if row.domain:
-                print(f"  - Expected Subject Type (Domain): {row.domain}")
-            if row.range:
-                print(f"  - Expected Object Type (Range):  {row.range}")
-            print("-" * 20)
+    print("\nValidating domain and range...")
+    invalid_count = validate_domain_range(g)
+    print(f"\nValidation complete. Found {invalid_count} domain/range violations.")
 
 if __name__ == "__main__":
     main()
