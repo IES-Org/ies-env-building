@@ -1,14 +1,14 @@
-@prefix ies: <http://informationexchangestandard.org/ont/ies#> .
-@prefix ex: <http://example.com/> .
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix ex: <http://example.com/> .
+@prefix geo:     <http://www.opengis.net/ont/geosparql#> .
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
 
 ex:SW11AA a ies:PostalCode ;
     ies:representationValue "SW1 1AA" .
 
 ex:Loc_SW11AA a ies:Location ;
     ies:isIdentifiedBy ex:SW11AA ;
-    ies:isRepresentedAs [ 
-        a ies:ISO19125-WKT ;
-        ies:representationValue "POLYGON((-0.14585516953221855 51.50239802582426,-0.13993285202733574 51.502130884799094,-0.140125971076408 51.50036771475792,-0.1426579763864666 51.49957960911972,-0.14585516953221855 51.50239802582426))" ;
-        building:hasCoordinateReferenceOf building:epsg_4326 ;
+    geo:hasGeometry [ 
+        a ies:Location ;
+        geo:asWKT "<http://www.opengis.net/def/crs/OGC/0/CRS84> POLYGON((-0.14585516953221855 51.50239802582426,-0.13993285202733574 51.502130884799094,-0.140125971076408 51.50036771475792,-0.1426579763864666 51.49957960911972,-0.14585516953221855 51.50239802582426))"^^geo:wktLiteral ;
     ] .

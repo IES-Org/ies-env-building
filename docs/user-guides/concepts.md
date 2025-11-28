@@ -8,23 +8,14 @@ Where it makes sense, some of the sample data can be directly expressed in `ies-
 
 IES is a four dimensional (4D) extensional ontology; meaning that the primary identity of a thing is its extent in spacetime; if two named things occupy the same physical space at the same time, then they are the same thing. (Introduction to IES - pg 18).  Detailed examples of 4D modelling can be found in the Introduction document above.
 
-In `ies-building` we follow IES patterns.  This means that most thing we come across will be an element that exists in space and time, or a classification of an element. Entities are the tangible things that you can count - fireplaces, doors, windows.  Stuff are the things that you can't count, only measure **some** of them - coal, concrete, gold.
-
-Both entities and stuff exist in spacetime; the difference is how we draw their boundaries.
-An entity has a defined functional or designed boundary (you can point to that door), while stuff can be subdivided endlessly and remains the same kind of thing throughout (any bit of concrete is still concrete).
-
-Typically, IFC and other CAD/BIM systems, and Ordnance Survey NGD tend to prioritise entities — the countable elements over stuff-like considerations.
+In `ies-building` we follow IES patterns.  This means that most thing we come across will be an element that exists in space and time, or a classification of an element. 
 
 ## Location
 
-While everything in the IES necessarily has a 4D extent in spacetime, it is sometimes convenient to instantiate particular places and to say Things are in those places. To do this, `ies-common` defines a location as "An Entity that is a geographic place which specifies a point or an area on the Earth's surface or elsewhere." It goes on to set up a number of sub-classes to accommodate certain additional concepts: for example, "map grid area: A Location whose area is specified by a grid on a map", and "point on earth surface: A Location that is a point on the surface of the WGS84 [^1] spheroid".
-
-[^1]: WGS84 (World Geodetic System 1984) is the global reference coordinate system used for GPS and mapping, defining Earth’s shape, orientation, and a standard latitude-longitude-altitude framework.
-
-To place an `ies:Element` in a particular `ies:Location` we can use the specialisation of `ies:isPartOf`, `ies:inLocation`.  For example:
+Most of the things of concern in this extension are based on Location; which IES defines as "An Entity that is a geographic place which specifies a point or an area on the Earth's surface or elsewhere.".  Consider the turtle snippet below:
 
 ```turtle
-@prefix ies: <http://informationexchangestandard.org/ont/ies#> .
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
 @prefix ex: <http://example.com/> .
 
 ex:MyCar a ies:Vehicle .
@@ -36,6 +27,10 @@ ex:MyCarInLondon a ies:State ;
     ies:inLocation ex:London .
 ```
 
+Here we are asserting that `ex:London` is an `ies:Location` and that there is an `ies:State` of `ex:MyCar` when it is `ies:inLocation ex:London`.[^1]
+
+[^1]: As an `rdfs:subPropertyOf ies:isPartOf`, we are in fact asserting for the duration of that State, we can consider `ex:MyVehicle ies:isPartOf ex:London`.
+
 The IES recommended pattern is to consistently refer to the location and then recognising individuals (entities) at that location.
 
 ## Representation and Identity
@@ -44,21 +39,15 @@ The IES recommended pattern is to consistently refer to the location and then re
 
 Significant, for our purposes, are those representations that are used as identifiers "a representation that is used to refer to something (its name) that is unique in some context".  Obvious identifiers in `ies-common` that we care about are those that are geo identities (A unique Identifier attributed to the respective Location) like postal code, ordnance survey grid reference, and address. 
 
-These geo identities are often used loosely, "The postal code of my house is SW1A 1AA".  That is a shorthand for "my house is a building in the location identified by the postal code SW1A 1AA".  
-
 ## Geo Representation
 
-While we can never know, with infinite precision and accuracy, the real-world position of a Thing in spacetime, it is convenient and useful to have approximations in geospatial terms using some Coordinate Reference System (CRS). To do this, `ies-common` sets out a special category of representation for locations: geo representation.  These provide interoperability with geographic information systems (GIS).  The three most common are GeoJSON (a JSON-based format for encoding a variety of geographic data structures), GML (Geography Markup Language, an XML grammar for expressing geographical features), and ISO19125-WKT (Well-Known Text, a text markup language for representing vector geometry objects).
+While we can never know, with infinite precision and accuracy, the real-world position of a Thing in spacetime, it is convenient and useful to have approximations in geospatial terms using some Coordinate Reference System (CRS). To do this, from v4.4 onwards, `ies-common` has been adapted to be fully compatible with [geoSparql](https://www.ogc.org/standards/geosparql/).  This adaptation facilitates interoperability with geographic information systems (GIS).  The three most common geo representations are GeoJSON (a JSON-based format for encoding a variety of geographic data structures), GML (Geography Markup Language, an XML grammar for expressing geographical features), and ISO19125-WKT (Well-Known Text, a text markup language for representing vector geometry objects).
 
 We recommend WKT as many GIS extensions of modern data bases and rdf triple stores have built in processing for WKT. This support is grounded in the OGC Simple Features standard, which defines a common geometry model along with standardised text and binary encodings (WKT and WKB). Just as importantly, it specifies a set of spatial predicates—such as ST_Intersects, ST_Within, ST_Contains, and ST_Touches—for evaluating topological relationships, and spatial functions—such as ST_Buffer, ST_Union, ST_Distance, and ST_Centroid—for geometric computation and analysis. Because most spatially-enabled data stores implement this standard, WKT can be imported and then used directly in queries that combine storage, retrieval, and advanced spatial reasoning.
 
 There are also GeoSPARQL-enabled RDF triple stores (e.g., GraphDB, Stardog, Apache Jena) that can evaluate spatial predicates like geof:sfWithin, geof:sfIntersects, and geof:distance on WKT literals, making spatial reasoning possible in semantic queries.
 
-## Coordinate Reference Systems
-
-There is a need to be able to state where something is at some point in time.  In the building data, this is usually with reference to some coordinate reference system, which we introduce here as "A defined coordinate system with an associated reference frame for interpreting coordinates".  Notable examples, are latitude and longitude *together with its reference system*; the ordnance survey grid of eastings and northings; or more mundanely, the single glazed window is the one that is two metres from the top and 4 meters from the left of that wall.  
-
-`ies-common` uses 19125-WKT which defines a standard syntax for representing geometric objects such as points, lines, and polygons. In this form, the coordinate reference system (CRS) is not embedded in the WKT string itself; instead, it must be associated separately.  We use `building:hasCoordinateReference` for this purpose.
+Readers should review the relevant sections of IES V4.4 documentation for the details.  Here we illustrate using WKT strings in our setting.
 
 ### Illustration 1
 

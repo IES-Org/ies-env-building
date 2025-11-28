@@ -7,7 +7,7 @@ CONSTRUCT {
     ?x rdfs:subClassOf ?a .
 }
 WHERE {
-    ?a <http://informationexchangestandard.org/ont/ies#powertype> ?b .
+    ?a <http://ies.data.gov.uk/ontology/ies4#powertype> ?b .
     ?x a ?bb .
     ?bb rdfs:subClassOf* ?b .
 }

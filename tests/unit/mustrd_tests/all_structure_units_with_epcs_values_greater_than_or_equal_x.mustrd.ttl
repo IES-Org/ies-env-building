@@ -3,7 +3,7 @@
 @prefix test-data: <https://ttp://ies.data.gov.uk/ontology/test/> . 
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . 
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> . 
-@prefix ies: <http://informationexchangestandard.org/ont/ies#> . 
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> . 
 @prefix ex: <http://example.com> . 
 
 test-data:all_structure_units_with_epcs_values_greater_than_or_equal_x
@@ -28,7 +28,7 @@ prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 
 prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
-prefix ies: <http://informationexchangestandard.org/ont/ies#>
+prefix ies: <http://ies.data.gov.uk/ontology/ies4#>
 prefix ex: <http://example.com>
 select ?subj ?epcLetter {
     ?type rdfs:subClassOf* building:StructureUnit .

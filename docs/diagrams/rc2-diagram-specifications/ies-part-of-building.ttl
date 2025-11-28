@@ -1,12 +1,14 @@
 @prefix : <http://ies.data.gov.uk/diagram-specification/> .
 @prefix building: <http://informationexchangestandard.org/ont/ies-building#> .
 @prefix clayer: <http://informationexchangestandard.org/ont/ies-classification#> .
-@prefix ies: <http://informationexchangestandard.org/ont/ies#> .
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix ies-ext: <http://informationexchangestandard.org/ont/ies-extension#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sparx: <http://data.sparxsystems.com#> .
 
 [] a :DiagramSpecification ;
     :traverseTopLevelOntology "true"^^xsd:boolean ;
@@ -14,17 +16,40 @@
     :diagramDirection "TB" ;
     :outputTo "ies-part-of-building" .
 
+:common_exclusions a :EdgeExclusionList ;
+    :consistsOf skos:note,
+            rdfs:comment,
+            rdfs:label,
+            rdfs:seeAlso ,
+            sparx:guid ,
+            ies:inPeriod .
+
 :ies_container a :DiagramContainer ;
     :basedOnNamespace ies: ;
     rdfs:label "ies-common" ;
     :containerColour "#eeffff" .
 
+:ies_extention_container a :DiagramContainer ;
+    :basedOnNamespace ies-ext: ;
+    rdfs:label "ies-extension" ;
+    :containerColour "#eeffff" .
+
+:ies_building a :DiagramContainer ;
+    :basedOnNamespace building: ;
+    rdfs:label "building" ;
+    :containerColour "#eeffff" .
+
+:clayer a :DiagramContainer ;
+    :basedOnNamespace clayer: ;
+    rdfs:label "classification" ;
+    :containerColour "#eeffff" .
+
 [] a :HierarchySpecification ;
-    :focusNode ies:Site ;
+    :focusNode ies-ext:Site ;
     :direction "up" .
 
 [] a :HierarchySpecification ;
-    :focusNode ies:Space ;
+    :focusNode ies-ext:Space ;
     :direction "up" .
 
 []  a :HierarchySpecification ;
@@ -32,10 +57,18 @@
     :direction "up" .
 
 []  a :HierarchySpecification ;
-    :focusNode ies:ArtificialFeature ;
+    :focusNode ies-ext:ArtificialFeature ;
     :direction "up" .
 
 [] a :HierarchySpecification ;
-    :focusNode ies:Structure ;
+    :focusNode ies-ext:Structure ;
     :direction "up" .
-    
+
+[] a :HierarchySpecification ;
+    :focusNode building:Building ;
+    :direction "up" .
+
+[] a :HierarchySpecification ;
+    :focusNode building:BuildingUnit ;
+    :direction "up" .
+
