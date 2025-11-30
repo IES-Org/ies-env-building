@@ -104,29 +104,29 @@ ies:Temperature a ies-ext:KindOfQuantity ;
 
 ies-ext:ClassOfLocationState a rdfs:Class ;
    rdfs:label "Class Of Location State" ;
-   rdfs:comment "A `ies:ClassOfClassOfElement` that classifies `ies:LocationState`." ;
+   rdfs:comment "A `ies:ClassOfClassOfElement` that classifies `ies:Location`." ;
    rdfs:subClassOf ies:ClassOfState .
 
 ies-ext:Site a rdfs:Class ;
    rdfs:label "Site" ;
-   rdfs:comment "An `ies:LocationState`that is the total extent of a defined property, parcel, or facility." ;
-   rdfs:subClassOf ies:LocationState .
+   rdfs:comment "An `ies:Location`that is the total extent of a defined property, parcel, or facility." ;
+   rdfs:subClassOf ies:Location .
 
 ies-ext:Space a rdfs:Class ;
    rdfs:label "Space"@en-gb ;
-   rdfs:comment """An `ies:LocationState` that is region of space-time providing functions within, or associated with, a `Building` or `Site`.
+   rdfs:comment """An `ies:Location` that is region of space-time providing functions within, or associated with, a `Building` or `Site`.
 
 Note  A `Space` can be enclosed by a `Building` or `BuildingUnit`, but the `Space` is not part of the `Building` or `BuildingUnit`.  Furniture within a `Space` is part of the `Space` but not part of the enclosing `Building` or `BuildingUnit`.
 
 IFC definition: A space represents an area or volume bounded actually or theoretically. Spaces are areas or volumes that provide for certain functions within a building.""" ;
    rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> ;
-   rdfs:subClassOf ies:LocationState .
+   rdfs:subClassOf ies:Location .
 
 ies-ext:ArtificialFeature a rdfs:Class ;
    rdfs:label "Artificial Feature"@en-gb ;
-   rdfs:comment "An `ies:LocationState` that is human-made and is substantially at rest with respect to some frame of reference, usually the earth." ;
+   rdfs:comment "An `ies:Location` that is human-made and is substantially at rest with respect to some frame of reference, usually the earth." ;
    ies:powertype ies-ext:ClassOfArtificialFeature ;
-   rdfs:subClassOf ies:LocationState .      
+   rdfs:subClassOf ies:Location .      
 
 ies-ext:ClassOfArtificialFeature a rdfs:Class ;
    rdfs:label "Class Of Artificial Feature"@en-gb ;
