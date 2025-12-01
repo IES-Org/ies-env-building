@@ -61,21 +61,25 @@ We show this in rdf turtle below:
 {% include-markdown "../examples/illustration1.ttl" %}
 ```
 
-You can see the boundary of the postal code (and other features) in the diagram below.
+You can see the boundary of the postal code (and other features) in the diagram of illustration 2 below.
 
-Notice how we use `building:epsg_4326`. EPSG is the European Petroleum Survey Group registry that assigns unique numeric identifiers to coordinate reference systems (CRSs), datums, projections, etc. In this case 4326 refers to WGS-84 which is the system describing latitude and longitude.
+Notice how we include in the WKT string the reference to the appropriate coordinate reference system that is to be used to interpret the coordinates that follow.
 
-In `ies-building` we extend the concept of location in a few specific ways.
+## Extending `ies:Location`
+
+In `ies-building` we extend the concept of location in a few specific ways.  These are introduced in the diagram below:
+
+![artificial features basic](assets/artificial_feature_basic.png)
+
+We add a few classes using the `ies-ext` namespace as we expect these to be suggested for inclusion into `ies-common`.  First, we add `ies-ext:ArtificialFeature` as a complement to `ies:GeographicFeature`, the distinction being that `ies:GeographicFeature` consists of naturally occurring features, while `ies-ext:ArtificialFeature` consists of human-made features. We define it as: "An `ies:Location` that is human-made and is substantially at rest with respect to some frame of reference, usually the earth."  To this we add `ies-ext:Site` and `ies-ext:Space` as sibling classes.
 
 ## Sites
 
-We introduce `building:Site` as "a location that serves as the physical context for one or more buildings, structures, or related infrastructure.".  This is necessary in order to accommodate areas that contain multiple structures of interest.  
-
-Being a subclass of `ies:Location` we can replace the more general `ies:Location` with `building:Site`. 
+We introduce `ies-ext:Site` as "An `ies:Location`that is the total extent of a defined property, parcel, or facility".
 
 ### Illustration 2
 
-In illustration 2 below we have an assumed Buckingham Palace Site [^3] which as you can see from the diagram does not include the whole of the location that is identified by the postal code SW1 1AA; this precludes asserting that the location identified by the postal code SW1 1AA is `ies:isPartOf` the location of the Buckingham Palace Site.
+In illustration 2 below we show an approximate Buckingham Palace Site [^3] which as you can see from the diagram does not include the whole of the location that is identified by the postal code SW1 1AA; this precludes asserting that the location identified by the postal code SW1 1AA is `ies:isPartOf` the location of the Buckingham Palace Site.
 
 [^3]:We are assuming the site consists of the gardens, the palace complex, and the Royal Mews.
 
@@ -85,41 +89,51 @@ In illustration 2 below we have an assumed Buckingham Palace Site [^3] which as 
 {% include-markdown "../examples/illustration2.ttl" %}
 ```
 
-## Structures
+## Space
+
+An `ies-ext:Space` is defined as "An `ies:Location` that is region of space-time providing functions within, or associated with, a `Building` or `Site`.  In illustration 2a we highlight how we would assert that the Buckingham Palace Garden is part of the Buckingham Palace Site.
+
+### Illustration 2a
+
+```
+{% include-markdown "../examples/illustration2a.ttl" %}
+```
+
+## ArtificialFeatures
 
 ![The real world is messy](assets/real-world.jpeg)
 
 The real-world is messy and doesn't always fit into neat boxes.  In `ies-building` we provide classes and properties that when mixed and matched appropriately will provide sufficient semantic flexibility to meet most needs.
 
-After we have a site, which is an `ies:Location`, we need to recognise structures at that site.  We define a structure as "An `ies:Entity` that is human-made, has a defined shape and stability and is meant to protect a region of space from atmospheric agents; a structure can exist in different states over time."
+`ies-ext:ArtificialFeature` introduced earlier is the main class for expressing these ideas.  Here we mainly concern ourselves with buildings, building units, and the envelopes that enclose them.  This basic arrangement is shown in the diagram below.
 
-`ies-common` is a 4D ontology meaning that when we consider an individual we have to think about the various states that are part of it as well.  What can we say about the spatial nature of the structure?  We recommend that structures that are built in place and somewhat permanent (like a large building)[^4] be established as a structure in its location, while those are more temporally oriented (like a site office or mobile home) have the location established as a structure state.
+![Building Basic](assets/building_basic.png)
 
-[^4]:There are fringe cases of entire buildings being uprooted and placed as is in a new location.  One of the most famous is the original London Bridge, which was moved in 1968 to Lake Havasu City, Arizona, USA, where it was reconstructed and still stands today. It is a point of philosophical debate about whether that is the same bridge or a new bridge with the same name.  There are other examples of buildings being moved as a single building to a new location.  Pragmatism suggests we should ignore these marginal cases. 
+There are many other sub classes of `ies-ext:ArtificialFeature` that are not show here and discussed in later sections.
+
+## Buildings
+
+We define an `building:Building` as "An `ies:ArtificialFeature` that is a permanent or semi-permanent constructed structure with walls and a roof, intended for human occupation, use, or shelter".
 
 ### Illustration 3
 
-We extend Illustration 2 with the Palace as follows:
+We extend Illustration 2 with the palace as follows:
 
 ```
 {% include-markdown "../examples/illustration3.ttl" %}
 ```
 
-Notice that we have to place it in both locations as we did not highlight the overlap between the two locations.
+Notice that we have to place it in both locations[^3a] as we did not explicitly identify the overlap between the two locations.
 
-Let's now suppose, that they are a bit short of space at the palace and need a temporary park home to house some visitors.  Illustration 4 show how this would be expressed.
+[^3a]: While `ies` has a specialised property `ies:inLocation`, we recommend using the more general super property `ies:isPartOf`.
 
-```
-{% include-markdown "../examples/illustration4.ttl" %}
-```
+## Building Footprints
 
-## Structure Footprints
-
-The footprint the a structure 'casts' is very important. A structure, such as a building, has a footprint in two-dimensional space because its base occupies a defined area on the ground. This footprint represents the horizontal projection of the building’s outline — essentially the shape you would see if you looked straight down from above. It includes the boundaries of walls, columns, and other structural elements that meet the ground. In architectural and geographical terms, this 2D footprint is used to measure how much land the structure covers, helping in site planning, mapping, and understanding spatial relationships between built and open areas.
+The footprint the a building 'casts' is very important. A building has a footprint in two-dimensional space because its base occupies a defined area on the ground. This footprint represents the horizontal projection of the building’s outline — essentially the shape you would see if you looked straight down from above. It includes the boundaries of walls, columns, and other structural elements that meet the ground. In architectural and geographical terms, this 2D footprint is used to measure how much land the structure covers, helping in site planning, mapping, and understanding spatial relationships between built and open areas.
 
 From our perspective, the footprint is a temporal aspect (state); a building can have alterations and additions that can change the shape on the ground. Say a building has an annex added to it. There are two states: before the annex is added, and afterwards.  Each instance (of the state) has its own "footprint".
 
-### Illustration 5
+### Illustration 4
 
 The figure below shows the footprint of the palace in purple as at the time of writing.
 
@@ -128,26 +142,32 @@ The figure below shows the footprint of the palace in purple as at the time of w
 This is shown in turtle below:
 
 ```
+{% include-markdown "../examples/illustration4.ttl" %}
+```
+
+Notice that were this data in a rdf triple-store with a `geosparql` engine, we could deduce that the footprint shape is within both the postal code SW1 1AA and Buckingham Palace Site.  
+
+## Architectural Space
+
+The definition of `ies-ext:Space` was introduced earlier and illustrated through the example of Buckingham Palace Gardens.  In architecture, construction, and decorating, a space is a defined volume enclosed or framed by physical boundaries such as walls, floors, ceilings, and openings, shaped through form, function, light, and material to influence how people experience and interact within it.  IFC (International Foundation Classes) defines space as "A space represents an area or volume bounded actually or theoretically. Spaces are areas or volumes that provide for certain functions within a building."
+
+We simply use `ies-ext:Space` for this.
+
+### Illustration 5
+
+In illustration 5 we represent the King's Gallery which is part of the palace.
+
+```
 {% include-markdown "../examples/illustration5.ttl" %}
 ```
 
-Notice that were this data in a rdf triple-store with a `geosparql` engine, we could deduce that the footprint shape is within both the postal code SW1 1AA and Buckingham Palace Site.  This is a shortcut as we should have defined the location.  We recommend in the case of structures we use this shortcut of saying "the structure is currently (ie has a state) represented by the footprint"; rather than the more wordy "the structure has a current state that is in a location represented by the footprint coordinates".  
+## Building Units
 
-## Space
-
-In architecture, construction, and decorating, a space is a defined volume enclosed or framed by physical boundaries such as walls, floors, ceilings, and openings, shaped through form, function, light, and material to influence how people experience and interact within it.  In `ies-building` we use this definition "An `ies:Entity` that is a defined volume enclosed or framed by physical or theoretical boundaries; shaped through form, function, light, and material to influence how people experience and interact within it." [^4a]
-
-[^4a]: Ifc defines space as "A space represents an area or volume bounded actually or theoretically. Spaces are areas or volumes that provide for certain functions within a building."
-
-This gives us a construct with which to create logical units that are part of a structure and divide it up in some ways.
-
-## Structure Units
-
-Many buildings (structures) are sub-divided into smaller units.  In residential each unit typically houses a single household, in commercial each unit typically houses a single company.  The term we use in `ies-building` for this is structure unit: "the composite whole of one or more spaces".  A unit typically may have shared or auxiliary spaces that support the primary function of the unit.
+Many buildings are sub-divided into smaller units.  In residential, each unit typically houses a single household, in commercial each unit typically houses a single company.  The term we use in `ies-building` for this is `building:BuildingUnit`: "An `ies:ArtificialFeature` that is a discrete, functionally independent subdivision of a `building:Building` capable of separate occupation or use".
 
 The simplest way to understand this is that it is the unit that is rented or sold in real estate transactions.  This gives us a mechanism to split and recombine different units typical of the flexibility required for the changing needs within a single structure.  For example, a large house that is converted into four residential units and then subsequently two of them are recombined. [^5]
 
-[^5]: When these units recombine they become new units and are state changes for the structure.
+[^5]: When these units recombine they become new units and are state changes for the building.
 
 ### Illustration 6
 

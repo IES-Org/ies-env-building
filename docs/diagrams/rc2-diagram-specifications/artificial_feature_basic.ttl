@@ -11,7 +11,8 @@
 
 [] a :DiagramSpecification ;
     rdfs:label "Artificial Feature Basic" ;
-    :diagramDirection "LR" ;
+    :traverseTopLevelOntology "true"^^xsd:boolean ;
+    :diagramDirection "TB" ;
     :outputTo "artificial_feature_basic" .
 
 :ies_container a :DiagramContainer ;
@@ -35,5 +36,25 @@
     :containerColour "#eeffff" .
 
 [] a :HierarchySpecification ;
-    :focusNode ies-ext:ArtificialFeature ;
-    :direction "both" .
+    :focusNode ies:GeographicFeature ;
+    :direction "up" .
+
+[] a :HierarchySpecification ;
+    :focusNode building:Building ;
+    :direction "up" .
+
+[] a :HierarchySpecification ;
+    :focusNode building:BuildingUnit ;
+    :direction "up" .
+
+[] a :HierarchySpecification ;
+    :focusNode ies-ext:Site ;
+    :direction "up" .
+
+[] a :HierarchySpecification ;
+    :focusNode ies-ext:Space ;
+    :direction "up" .
+
+[] a :HierarchySpecification ;
+    :focusNode building:Envelope ;
+    :direction "up" .
