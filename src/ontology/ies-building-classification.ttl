@@ -158,39 +158,6 @@ clayer:RoofWithUnknownShape a building:RoofByShape ;
   rdfs:label "Unknown" ;
   rdfs:comment "The shape could not be determined (e.g., obscured imagery or roof furniture); also used when the section was captured after imagery/height data and shape has not yet been derived (OS NGD Roof Shape: Unknown)." .
 
-############## Classifying Envelopes #############################
-
-# ['Pitched', nan, 'RoofRooms', 'AnotherDwellingAbove', 'OtherPremisesAbove', 'Thatched', 'Flat']
-
-clayer:PitchedRoof a rdfs:Class, building:ClassOfEnvelopeByTopBoundaryConstruction ;
-    rdfs:label "Pitched Roof" ;
-    rdfs:comment "An `building:Envelope` whose top boundary is constructed as a pitched roof." ;
-    rdfs:subClassOf building:Envelope .
-
-clayer:FlatRoof a rdfs:Class, building:ClassOfEnvelopeByTopBoundaryConstruction ;
-    rdfs:label "Flat Roof" ;
-    rdfs:comment "An `building:Envelope` whose top boundary is constructed as a flat roof." ;
-    rdfs:subClassOf building:Envelope .
-
-clayer:ThatchedRoof a rdfs:Class, building:ClassOfEnvelopeByTopBoundaryConstruction ;
-    rdfs:label "Thatched Roof" ;
-    rdfs:comment "An `building:Envelope` whose top boundary is constructed as a thatched roof." ;
-    rdfs:subClassOf building:Envelope . 
-
-clayer:RoofRooms a rdfs:Class, building:ClassOfEnvelopeByTopBoundaryConstruction ;
-    rdfs:label "Roof Rooms" ;
-    rdfs:comment "An `building:Envelope` whose top boundary contains habitable rooms within the roof space." ;
-    rdfs:subClassOf building:Envelope .
-
-clayer:AnotherDwellingAbove a rdfs:Class, building:ClassOfEnvelopeByTopBoundaryConstruction ;
-    rdfs:label "Another Dwelling Above" ;
-    rdfs:comment "An `building:Envelope` whose top boundary is another dwelling unit." ;
-    rdfs:subClassOf building:Envelope .
-
-clayer:OtherPremisesAbove a rdfs:Class, building:ClassOfEnvelopeByTopBoundaryConstruction ;
-    rdfs:label "Other Premises Above" ;
-    rdfs:comment "An `building:Envelope` whose top boundary is other non-dwelling premises." ;
-    rdfs:subClassOf building:Envelope . 
 
 clayer:AirTrafficControlTower a rdfs:Class ;
   rdfs:label "Air Traffic Control Tower" ;

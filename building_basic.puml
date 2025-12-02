@@ -2,18 +2,18 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "Building" << (C,#ccccff) ies-extension:ArtificialFeature >> #ebe134;text:000000
 class "Envelope" << (C,#ccccff) ies-extension:ArtificialFeature >> #ebe134;text:000000
 class "BuildingUnit" << (C,#ccccff) ies-extension:ArtificialFeature >> #ebe134;text:000000
-}
-package ies-common {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "Building" << (C,#ccccff) ies-extension:ArtificialFeature >> #ebe134;text:000000
 }
 package ies-extension {
 class "ArtificialFeature" << (C,#ccccff) ies-common:Location >> #ebe134;text:000000
 }
-"Envelope" -[#blue]up-|> "ArtificialFeature"
+package ies-common {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
 "BuildingUnit" -[#blue]up-|> "ArtificialFeature"
+"Envelope" -[#blue]up-|> "ArtificialFeature"
 "Building" -[#blue]up-|> "ArtificialFeature"
 "ArtificialFeature" -[#blue]up-|> "Location"
 

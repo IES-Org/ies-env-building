@@ -13,7 +13,7 @@
 @prefix vann: <http://purl.org/vocab/vann/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-_:n021953d7515b479bb900466306cb93d3b1 a ies:ClassOfElement,
+_:n3a2df2df143748d0b58b6988e2ed81b2b1 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoRepresentation,
         ies:Representation,
@@ -25,7 +25,7 @@ _:n021953d7515b479bb900466306cb93d3b1 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n3592e013687e45a48a524088ca7023a5b1 a ies:ClassOfElement,
+_:n3a2df2df143748d0b58b6988e2ed81b2b2 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoRepresentation,
         ies:Representation,
@@ -37,7 +37,7 @@ _:n3592e013687e45a48a524088ca7023a5b1 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n4fdae9ebf50e4e5595c8772eb35776f1b1 a ies:ClassOfElement,
+_:n43de146bf13e4b7399783802f8f70545b1 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoRepresentation,
         ies:Representation,
@@ -49,7 +49,7 @@ _:n4fdae9ebf50e4e5595c8772eb35776f1b1 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n4fdae9ebf50e4e5595c8772eb35776f1b2 a ies:ClassOfElement,
+_:n43de146bf13e4b7399783802f8f70545b2 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoRepresentation,
         ies:Representation,
@@ -61,7 +61,7 @@ _:n4fdae9ebf50e4e5595c8772eb35776f1b2 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n9aa26e03f7ec4bd18e410227178b60d1b1 a ies:ClassOfElement,
+_:n9c7e6f30df984641a64d3d658e5e5024b1 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoRepresentation,
         ies:Representation,
@@ -73,19 +73,7 @@ _:n9aa26e03f7ec4bd18e410227178b60d1b1 a ies:ClassOfElement,
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
-_:n9aa26e03f7ec4bd18e410227178b60d1b2 a ies:ClassOfElement,
-        ies:ClassOfEntity,
-        ies:GeoRepresentation,
-        ies:Representation,
-        ies:Thing,
-        geo:Geometry,
-        rdfs:Class,
-        rdfs:Resource ;
-    geo:asWKT "<http://www.opengis.net/def/crs/OGC/0/CRS84> POLYGON ((-0.139933 51.502131, -0.1498061 51.5024751, -0.1513939 51.5018741,-0.105034 51.5011327, -0.1490765 51.5002445, -0.1480573 51.4994363,-0.1469093 51.4982408, -0.1449244 51.4982475, -0.1438945 51.4981139,-0.1429611 51.4994163, -0.1407831 51.5002845, -0.139933 51.502131))" ;
-    rdfs:subClassOf ies:Element,
-        ies:Entity .
-
-_:nc428776a0ebf47ec935f43e2196f323eb1 a ies:ClassOfElement,
+_:nadd7d84b0cd549b1a83e23993a76582fb1 a ies:ClassOfElement,
         ies:ClassOfEntity,
         ies:GeoRepresentation,
         ies:Representation,
@@ -135,6 +123,32 @@ _:nc428776a0ebf47ec935f43e2196f323eb1 a ies:ClassOfElement,
                     -0.1436681 51.5013077, 
                     -0.143994 51.5011792))
     """ ;
+    rdfs:subClassOf ies:Element,
+        ies:Entity .
+
+_:nb78f7a201bf245d385eefe34864bf186b1 a ies:ClassOfElement,
+        ies:ClassOfEntity,
+        ies:GeoRepresentation,
+        ies:Representation,
+        ies:Thing,
+        geo:Geometry,
+        rdfs:Class,
+        rdfs:Resource ;
+    geo:asWKT "<http://www.opengis.net/def/crs/OGC/0/CRS84> POLYGON ((-0.139933 51.502131, -0.1498061 51.5024751, -0.1513939 51.5018741,-0.105034 51.5011327, -0.1490765 51.5002445, -0.1480573 51.4994363,-0.1469093 51.4982408, -0.1449244 51.4982475, -0.1438945 51.4981139,-0.1429611 51.4994163, -0.1407831 51.5002845, -0.139933 51.502131))" ;
+    rdfs:subClassOf ies:Element,
+        ies:Entity .
+
+ex:EN55PU a ies:ClassOfElement,
+        ies:ClassOfEntity,
+        ies:GeoIdentity,
+        ies:Identifier,
+        ies:Name,
+        ies:PostalCode,
+        ies:Representation,
+        ies:Thing,
+        rdfs:Class,
+        rdfs:Resource ;
+    ies:representationValue "EN5 5PU" ;
     rdfs:subClassOf ies:Element,
         ies:Entity .
 
@@ -3964,7 +3978,7 @@ building:DoorWork a rdfs:Class ;
     Examples include: the external doors of a dwelling (front, back, side entrances); fire doors on a commercial floor
     plate providing compartmentalisation; internal doors throughout a residential unit separating rooms.
     """@en-gb ;
-    rdfs:subClassOf building:ArtificialFeature .
+    rdfs:subClassOf ies-ext:ArtificialFeature .
 
 building:EnclosedSpace a rdfs:Class ;
     rdfs:label "Enclosed Space"@en-gb ;
@@ -3994,7 +4008,7 @@ building:Flooring a rdfs:Class ;
     Examples include: solid concrete flooring laid directly on the ground; suspended timber flooring over a ventilated
     crawl space; insulated flooring above an unheated garage or cellar.
     """@en-gb ;
-    rdfs:subClassOf building:ArtificialFeature .
+    rdfs:subClassOf ies-ext:ArtificialFeature .
 
 building:Flooring-CeilingWork a rdfs:Class ;
     rdfs:label "Flooring-Ceiling Work"@en-gb ;
@@ -4010,7 +4024,7 @@ building:Flooring-CeilingWork a rdfs:Class ;
     floor/ceiling between stacked flats in a converted house; acoustic-rated flooring-ceiling assembly separating
     vertically adjacent apartments.
     """@en-gb ;
-    rdfs:subClassOf building:ArtificialFeature .
+    rdfs:subClassOf ies-ext:ArtificialFeature .
 
 building:FogHorn a rdfs:Class ;
     rdfs:label "Fog Horn" ;
@@ -4039,7 +4053,7 @@ building:Glazing a rdfs:Class ;
     Examples include: double-glazed windows throughout a residential dwelling; a glazed curtain wall façade on an
     office building; roof lights and skylights in a warehouse.
     """@en-gb ;
-    rdfs:subClassOf building:ArtificialFeature .
+    rdfs:subClassOf ies-ext:ArtificialFeature .
 
 building:LychGate a rdfs:Class ;
     rdfs:label "Lych Gate" ;
@@ -4129,7 +4143,7 @@ building:Roofing a rdfs:Class ;
     Examples include: the pitched, tiled roofing of a detached house; flat roofing with waterproof membrane on a
     commercial building; thatched roofing of a traditional cottage.
     """@en-gb ;
-    rdfs:subClassOf building:ArtificialFeature .
+    rdfs:subClassOf ies-ext:ArtificialFeature .
 
 building:RuinedBuilding a rdfs:Class ;
     rdfs:label "Ruined Building" ;
@@ -4214,7 +4228,7 @@ building:Walling a rdfs:Class ;
     Examples include: the exterior brick walling of a Victorian terrace; party walling shared between semi-detached
     houses; internal partition walling dividing office spaces.
     """@en-gb ;
-    rdfs:subClassOf building:ArtificialFeature .
+    rdfs:subClassOf ies-ext:ArtificialFeature .
 
 building:WaterPumpingChamber a rdfs:Class ;
     rdfs:label "Water Pumping Chamber" ;
@@ -4250,23 +4264,6 @@ clayer:AirTrafficControlTower a rdfs:Class ;
     rdfs:label "Air Traffic Control Tower" ;
     rdfs:comment "A tower from which aircraft movements are monitored and directed." ;
     rdfs:subClassOf building:Tower .
-
-clayer:AnotherDwellingAbove a ies:ClassOfElement,
-        ies:ClassOfState,
-        ies:Thing,
-        building:ClassOfEnvelope,
-        building:ClassOfEnvelopeByTopBoundary,
-        building:ClassOfEnvelopeByTopBoundaryConstruction,
-        ies-ext:ClassOfArtificialFeature,
-        ies-ext:ClassOfLocationState,
-        rdfs:Class,
-        rdfs:Resource ;
-    rdfs:label "Another Dwelling Above" ;
-    rdfs:comment "An `building:Envelope` whose top boundary is another dwelling unit." ;
-    rdfs:subClassOf ies:Element,
-        ies:State,
-        building:Envelope,
-        ies-ext:ArtificialFeature .
 
 clayer:BellTower a rdfs:Class ;
     rdfs:label "Bell Tower" ;
@@ -4309,28 +4306,6 @@ clayer:EastFacingRoof a building:ClassOfRoof,
     rdfs:label "East Facing Roof" ;
     rdfs:comment "A `building:Roof` that faces east." ;
     rdfs:subClassOf building:Roof .
-
-clayer:FlatRoof a ies:ClassOfElement,
-        ies:ClassOfState,
-        ies:Thing,
-        building:ClassOfEnvelope,
-        building:ClassOfEnvelopeByTopBoundary,
-        building:ClassOfEnvelopeByTopBoundaryConstruction,
-        building:ClassOfRoof,
-        building:RoofByShape,
-        ies-ext:ClassOfArtificialFeature,
-        ies-ext:ClassOfLocationState,
-        rdfs:Class,
-        rdfs:Resource ;
-    rdfs:label "Flat",
-        "Flat Roof" ;
-    rdfs:comment "An `building:Envelope` whose top boundary is constructed as a flat roof.",
-        "The roof is predominantly comprised of faces with a pitch value of ≤ 15° (OS NGD Roof Shape: Flat)." ;
-    rdfs:subClassOf ies:Element,
-        ies:State,
-        building:Envelope,
-        building:Roof,
-        ies-ext:ArtificialFeature .
 
 clayer:Hide a rdfs:Class ;
     rdfs:label "Hide" ;
@@ -4378,71 +4353,15 @@ clayer:NorthWestFacingRoof a building:ClassOfRoof,
     rdfs:comment "A `building:Roof` that faces northwest." ;
     rdfs:subClassOf building:Roof .
 
-clayer:OtherPremisesAbove a ies:ClassOfElement,
-        ies:ClassOfState,
-        ies:Thing,
-        building:ClassOfEnvelope,
-        building:ClassOfEnvelopeByTopBoundary,
-        building:ClassOfEnvelopeByTopBoundaryConstruction,
-        ies-ext:ClassOfArtificialFeature,
-        ies-ext:ClassOfLocationState,
-        rdfs:Class,
-        rdfs:Resource ;
-    rdfs:label "Other Premises Above" ;
-    rdfs:comment "An `building:Envelope` whose top boundary is other non-dwelling premises." ;
-    rdfs:subClassOf ies:Element,
-        ies:State,
-        building:Envelope,
-        ies-ext:ArtificialFeature .
-
 clayer:Pagoda a rdfs:Class ;
     rdfs:label "Pagoda" ;
     rdfs:comment "A Building that is a multi‑storey structure with ornamental roofs at each level, stylistically derived from from East and South East Asia temple forms." ;
     rdfs:subClassOf building:Building .
 
-clayer:PitchedRoof a ies:ClassOfElement,
-        ies:ClassOfState,
-        ies:Thing,
-        building:ClassOfEnvelope,
-        building:ClassOfEnvelopeByTopBoundary,
-        building:ClassOfEnvelopeByTopBoundaryConstruction,
-        building:ClassOfRoof,
-        building:RoofByShape,
-        ies-ext:ClassOfArtificialFeature,
-        ies-ext:ClassOfLocationState,
-        rdfs:Class,
-        rdfs:Resource ;
-    rdfs:label "Pitched",
-        "Pitched Roof" ;
-    rdfs:comment "An `building:Envelope` whose top boundary is constructed as a pitched roof.",
-        "The roof is predominantly comprised of faces with a pitch value of > 15° (OS NGD Roof Shape: Pitched)." ;
-    rdfs:subClassOf ies:Element,
-        ies:State,
-        building:Envelope,
-        building:Roof,
-        ies-ext:ArtificialFeature .
-
 clayer:PoliceCallBox a rdfs:Class ;
     rdfs:label "Police Call Box" ;
     rdfs:comment "A Building that is a small kiosk designed to house a telephone for contacting the police." ;
     rdfs:subClassOf building:Building .
-
-clayer:RoofRooms a ies:ClassOfElement,
-        ies:ClassOfState,
-        ies:Thing,
-        building:ClassOfEnvelope,
-        building:ClassOfEnvelopeByTopBoundary,
-        building:ClassOfEnvelopeByTopBoundaryConstruction,
-        ies-ext:ClassOfArtificialFeature,
-        ies-ext:ClassOfLocationState,
-        rdfs:Class,
-        rdfs:Resource ;
-    rdfs:label "Roof Rooms" ;
-    rdfs:comment "An `building:Envelope` whose top boundary contains habitable rooms within the roof space." ;
-    rdfs:subClassOf ies:Element,
-        ies:State,
-        building:Envelope,
-        ies-ext:ArtificialFeature .
 
 clayer:RoofedBandstand a rdfs:Class ;
     rdfs:label "Roofed Bandstand" ;
@@ -4484,23 +4403,6 @@ clayer:SouthWestFacingRoof a building:ClassOfRoof,
     rdfs:label "Southwest Facing Roof" ;
     rdfs:comment "A `building:Roof` that faces southwest." ;
     rdfs:subClassOf building:Roof .
-
-clayer:ThatchedRoof a ies:ClassOfElement,
-        ies:ClassOfState,
-        ies:Thing,
-        building:ClassOfEnvelope,
-        building:ClassOfEnvelopeByTopBoundary,
-        building:ClassOfEnvelopeByTopBoundaryConstruction,
-        ies-ext:ClassOfArtificialFeature,
-        ies-ext:ClassOfLocationState,
-        rdfs:Class,
-        rdfs:Resource ;
-    rdfs:label "Thatched Roof" ;
-    rdfs:comment "An `building:Envelope` whose top boundary is constructed as a thatched roof." ;
-    rdfs:subClassOf ies:Element,
-        ies:State,
-        building:Envelope,
-        ies-ext:ArtificialFeature .
 
 clayer:Tomb a rdfs:Class ;
     rdfs:label "Tomb" ;
@@ -4629,18 +4531,13 @@ geo:Geometry a rdfs:Class ;
         """ .
 
 ex:BPalace_Now a ies:Element,
-        ies:Entity,
-        ies:Location,
         ies:LocationState,
         ies:State,
         ies:Thing,
-        building:Building,
-        ies-ext:ArtificialFeature,
-        geo:Feature,
         rdfs:Resource ;
     rdfs:label "The footprint of the palace as it is now" ;
     ies:isStateOf ex:BPalace ;
-    geo:hasGeometry _:nc428776a0ebf47ec935f43e2196f323eb1 .
+    geo:hasGeometry _:nadd7d84b0cd549b1a83e23993a76582fb1 .
 
 ex:BuckinghamGarden a ies:Element,
         ies:Entity,
@@ -4654,6 +4551,30 @@ ex:BuckinghamGarden a ies:Element,
     rdfs:label "The Buckingham Palace Garden" ;
     ies:isPartOf ex:Loc_BuckinghamSite .
 
+ex:DuryBuildingEnvelope a ies:Element,
+        ies:Entity,
+        ies:Location,
+        ies:LocationState,
+        ies:State,
+        ies:Thing,
+        building:Envelope,
+        ies-ext:ArtificialFeature,
+        geo:Feature,
+        rdfs:Resource ;
+    ies:isPartOf ex:DuryResidential .
+
+ex:Flat1Envelope a ies:Element,
+        ies:Entity,
+        ies:Location,
+        ies:LocationState,
+        ies:State,
+        ies:Thing,
+        building:Envelope,
+        ies-ext:ArtificialFeature,
+        geo:Feature,
+        rdfs:Resource ;
+    ies:isPartOf ex:NewFlat1 .
+
 ex:KingsGallery a ies:Element,
         ies:Entity,
         ies:Location,
@@ -4665,6 +4586,68 @@ ex:KingsGallery a ies:Element,
         rdfs:Resource ;
     rdfs:label "The King's Gallery in Buckingham Palace" ;
     ies:isPartOf ex:BPalace .
+
+ex:NewFlat2 a ies:Element,
+        ies:Entity,
+        ies:Location,
+        ies:LocationState,
+        ies:State,
+        ies:Thing,
+        building:BuildingUnit,
+        ies-ext:ArtificialFeature,
+        geo:Feature,
+        rdfs:Resource ;
+    ies:isPartOf ex:DuryResidential .
+
+ex:NewFlat3 a ies:Element,
+        ies:Entity,
+        ies:Location,
+        ies:LocationState,
+        ies:State,
+        ies:Thing,
+        building:BuildingUnit,
+        ies-ext:ArtificialFeature,
+        geo:Feature,
+        rdfs:Resource ;
+    ies:isPartOf ex:DuryResidential .
+
+ex:NewFlat4 a ies:Element,
+        ies:Entity,
+        ies:Location,
+        ies:LocationState,
+        ies:State,
+        ies:Thing,
+        building:BuildingUnit,
+        ies-ext:ArtificialFeature,
+        geo:Feature,
+        rdfs:Resource ;
+    ies:isPartOf ex:DuryResidential .
+
+ex:SharedWallSection a ies:Element,
+        ies:Entity,
+        ies:Location,
+        ies:LocationState,
+        ies:State,
+        ies:Thing,
+        building:Walling,
+        ies-ext:ArtificialFeature,
+        geo:Feature,
+        rdfs:Resource ;
+    ies:isPartOf ex:Terrace,
+        ex:Terrace_Unit1,
+        ex:Terrace_Unit2 .
+
+ex:WallBetweenUnits a ies:Element,
+        ies:Entity,
+        ies:Location,
+        ies:LocationState,
+        ies:State,
+        ies:Thing,
+        building:Walling,
+        ies-ext:ArtificialFeature,
+        geo:Feature,
+        rdfs:Resource ;
+    ies:isPartOf ex:Terrace .
 
 ies: a owl:Ontology ;
     dcterms:audience "Domain experts and data modellers"@en-GB ;
@@ -6368,10 +6351,22 @@ building:hasProjectedRoofArea a owl:ObjectProperty ;
     rdfs:range quantitykind:Area ;
     rdfs:subPropertyOf ies:relationship .
 
+clayer:FlatRoof a building:ClassOfRoof,
+        building:RoofByShape ;
+    rdfs:label "Flat" ;
+    rdfs:comment "The roof is predominantly comprised of faces with a pitch value of ≤ 15° (OS NGD Roof Shape: Flat)." ;
+    rdfs:subClassOf building:Roof .
+
 clayer:MixedRoof a building:ClassOfRoof,
         building:RoofByShape ;
     rdfs:label "Mixed" ;
     rdfs:comment "The roof is comprised of multiple faces with different pitch and aspect values; there is no one predominant shape due to near-equal areas of flat (≤ 15°) and pitched (> 15°) faces (OS NGD Roof Shape: Mixed)." ;
+    rdfs:subClassOf building:Roof .
+
+clayer:PitchedRoof a building:ClassOfRoof,
+        building:RoofByShape ;
+    rdfs:label "Pitched" ;
+    rdfs:comment "The roof is predominantly comprised of faces with a pitch value of > 15° (OS NGD Roof Shape: Pitched)." ;
     rdfs:subClassOf building:Roof .
 
 clayer:RoofWithUnknownShape a building:ClassOfRoof,
@@ -6462,6 +6457,18 @@ geo:hasSerialization a owl:DatatypeProperty ;
         Examples of Typed Literals used in this way are shown below.
         """ .
 
+ex:DuryCareHome a ies:Element,
+        ies:Entity,
+        ies:Location,
+        ies:LocationState,
+        ies:State,
+        ies:Thing,
+        building:Building,
+        ies-ext:ArtificialFeature,
+        geo:Feature,
+        rdfs:Resource ;
+    ies:isStateOf ex:BuildingAt37Dury .
+
 ex:Loc_SW11AA a ies:Element,
         ies:Entity,
         ies:Location,
@@ -6471,9 +6478,45 @@ ex:Loc_SW11AA a ies:Element,
         geo:Feature,
         rdfs:Resource ;
     ies:isIdentifiedBy ex:SW11AA ;
-    geo:hasGeometry _:n021953d7515b479bb900466306cb93d3b1,
-        _:n4fdae9ebf50e4e5595c8772eb35776f1b1,
-        _:n9aa26e03f7ec4bd18e410227178b60d1b1 .
+    geo:hasGeometry _:n3a2df2df143748d0b58b6988e2ed81b2b1,
+        _:n43de146bf13e4b7399783802f8f70545b1,
+        _:n9c7e6f30df984641a64d3d658e5e5024b1 .
+
+ex:NewFlat1 a ies:Element,
+        ies:Entity,
+        ies:Location,
+        ies:LocationState,
+        ies:State,
+        ies:Thing,
+        building:BuildingUnit,
+        ies-ext:ArtificialFeature,
+        geo:Feature,
+        rdfs:Resource ;
+    ies:isPartOf ex:DuryResidential .
+
+ex:Terrace_Unit1 a ies:Element,
+        ies:Entity,
+        ies:Location,
+        ies:LocationState,
+        ies:State,
+        ies:Thing,
+        building:BuildingUnit,
+        ies-ext:ArtificialFeature,
+        geo:Feature,
+        rdfs:Resource ;
+    ies:isPartOf ex:Terrace .
+
+ex:Terrace_Unit2 a ies:Element,
+        ies:Entity,
+        ies:Location,
+        ies:LocationState,
+        ies:State,
+        ies:Thing,
+        building:BuildingUnit,
+        ies-ext:ArtificialFeature,
+        geo:Feature,
+        rdfs:Resource ;
+    ies:isPartOf ex:Terrace .
 
 ies:after a owl:ObjectProperty ;
     rdfs:label "after"^^xsd:string ;
@@ -6537,6 +6580,18 @@ ex:BPalace a ies:Element,
     ies:isPartOf ex:Loc_BuckinghamSite,
         ex:Loc_SW11AA .
 
+ex:BuildingAt37Dury a ies:Element,
+        ies:Entity,
+        ies:Location,
+        ies:LocationState,
+        ies:State,
+        ies:Thing,
+        building:Building,
+        ies-ext:ArtificialFeature,
+        geo:Feature,
+        rdfs:Resource ;
+    ies:isIdentifiedBy ex:EN55PU .
+
 ex:Loc_BuckinghamSite a ies:Element,
         ies:Entity,
         ies:Location,
@@ -6547,9 +6602,9 @@ ex:Loc_BuckinghamSite a ies:Element,
         geo:Feature,
         rdfs:Resource ;
     rdfs:label "The Buckingham Palace Site" ;
-    geo:hasGeometry _:n3592e013687e45a48a524088ca7023a5b1,
-        _:n4fdae9ebf50e4e5595c8772eb35776f1b2,
-        _:n9aa26e03f7ec4bd18e410227178b60d1b2 .
+    geo:hasGeometry _:n3a2df2df143748d0b58b6988e2ed81b2b2,
+        _:n43de146bf13e4b7399783802f8f70545b2,
+        _:nb78f7a201bf245d385eefe34864bf186b1 .
 
 ies:hasAccessTo a owl:ObjectProperty ;
     rdfs:label "has Access To"^^xsd:string ;
@@ -6565,6 +6620,17 @@ ies:representationValue a owl:DatatypeProperty ;
     rdfs:comment "The exemplar text, number, etc. of a Representation" ;
     rdfs:domain ies:Representation ;
     rdfs:subPropertyOf ies:attribute .
+
+ex:Terrace a ies:Element,
+        ies:Entity,
+        ies:Location,
+        ies:LocationState,
+        ies:State,
+        ies:Thing,
+        building:Building,
+        ies-ext:ArtificialFeature,
+        geo:Feature,
+        rdfs:Resource .
 
 ies:familiallyRelatedTo a owl:ObjectProperty ;
     rdfs:label "familially Related To"^^xsd:string ;
@@ -6590,6 +6656,19 @@ building:RoofByShape a owl:Class ;
     rdfs:label "Roof By Shape" ;
     rdfs:comment "Powertype for classifying roof shapes." ;
     rdfs:subClassOf building:ClassOfRoof .
+
+ex:DuryResidential a ies:Element,
+        ies:Entity,
+        ies:Location,
+        ies:LocationState,
+        ies:State,
+        ies:Thing,
+        building:Building,
+        ies-ext:ArtificialFeature,
+        geo:Feature,
+        rdfs:Resource ;
+    ies:isStateOf ex:BuildingAt37Dury ;
+    ies:successorTo ex:DuryCareHome .
 
 ies:isPartOf a owl:ObjectProperty ;
     rdfs:label "is Part Of"^^xsd:string ;

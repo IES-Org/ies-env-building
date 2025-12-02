@@ -9,23 +9,23 @@ ex:EN55PU a ies:PostalCode ;
     ies:representationValue "EN5 5PU" .
 
 ex:BuildingAt37Dury a building:Building ;
-    ies:isPartOf ex:EN55PU .
+    ies:isIdentifiedBy ex:EN55PU .
 
-ex:DuryVilla a building:Building ;
+ex:DuryCareHome a building:Building ;
     ies:isStateOf ex:BuildingAt37Dury .
 
 ex:DuryResidential a building:Building ;
     ies:isStateOf ex:BuildingAt37Dury ;
-    ies:successorTo ex:DuryVilla .
+    ies:successorTo ex:DuryCareHome .
 
 ex:NewFlat1 a building:BuildingUnit ;
     ies:isPartOf ex:DuryResidential .
 
-ex:NewFlat2 a building:StructureUnit ;
+ex:NewFlat2 a building:BuildingUnit ;
     ies:isPartOf ex:DuryResidential .
 
-ex:NewFlat3 a building:StructureUnit ;
+ex:NewFlat3 a building:BuildingUnit ;
     ies:isPartOf ex:DuryResidential .
 
-ex:NewFlat4 a building:StructureUnit ;
+ex:NewFlat4 a building:BuildingUnit ;
     ies:isPartOf ex:DuryResidential .

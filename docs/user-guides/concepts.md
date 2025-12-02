@@ -173,31 +173,47 @@ The simplest way to understand this is that it is the unit that is rented or sol
 
 ![37 Dury Road, Barnet](assets/Rays%20place%20composite.png)
 
-In illustration 6, we pivot away from the Royal residence to a more likely scenario that we might want to record.  In the images above you see the facade of a structure located at 37 Dury Rd, Barnet EN5 5PU.  This property likely dates back to the late 19th century as a villa.  Sometime before 2008, it was converted into Residential Care Home.  In 2017 the Care Home went into administration.  The structure was then converted into a number of residential apartments.
+In illustration 6, we pivot away from the Royal residence to a more likely scenario that we might want to record.  In the images above you see the facade of a structure located at 37 Dury Rd, Barnet EN5 5PU.  This property likely dates back to the late 19th century as a CareHome.  Sometime before 2008, it was converted into Residential Care Home.  In 2017 the Care Home went into administration.  The structure was then converted into a number of residential apartments.
 
 ```turtle
 {% include-markdown "../examples/illustration6.ttl" %}
 ```
 
-We are asserting, inter alia, that: Stage 1 is a state of the structure that had the structure unit, the Villa, as (the only) part of it, and the villa was used as a residential dwelling; Stage 2 is a state of the structure where the villa was used used for medical or health care; finally, Stage 3 is a state of the structure where it had four flats as part of it.  Of course the flats could subsequently be converted into another use, for example a doctors rooms. [^6] [^6a]
+![Illustration 6](assets/illustration6_diagram.png)
 
-[^6]: We took a shortcut here by not calling out the separate states each flat as `building:ResidentialDwelling`.  The focus of this illustration is not detailed modelled of usage, rather we are illustrating the utility of differentiating between the structure and the structure unit.
+Notice the use of `ies:successorTo` to give the order of the states of the building from Care Home to Residential Units.
 
-[^6a]: While we use some classifications in this illustration, a detailed discussion of them are in a later section.
+In this illustration we do not work with the various purpose of use states like villa, care home, residential.  This analysis is provided later in the section on classification.  This means that in the example above, the triples
 
-## Parts of Structure Units
+```
+@prefix building: <http://informationexchangestandard.org/ont/ies-building#> .
+@prefix ex: <http://example.com/> .
 
-Earlier we saw that structure units were made of spaces that are bounded volumes.  The boundaries of spaces are walls, floors, roofs, windows, etc.  We call these parts of structure units, built entities.
+ex:DuryCareHome a building:Building .
+ex:DuryResidential a building:Building .
+```
 
-### Built Entities
+would be replaced with the appropriate classifications.
 
-Built entities are defined as something primarily intended to be incorporated into a structure, but may have all or part of its existence separate from any structure, like a garden wall.  The full list of sub classes of built entity are set out in the Appendix. [^7]
+## Envelopes
 
-[^7]: The list is based on the analysis of the Ordnance Survey Geographic Data Buildings data product.
+The envelope of a building or building unit refers to the collection of physical elements that separate its interior from the external environment. It typically includes walls, roofs, floors, windows, doors, and other enclosing components that together regulate heat flow, air movement, moisture transfer, and acoustic performance. As a core concept in energy assessment and building physics, the envelope defines the thermal and environmental boundaries within which comfort and efficiency are managed.  The envelope is always in reference to either the building or the building unit.  Consider our earlier example.
 
-In this guide we illustrate the core concepts with built walls, and access points. All the other classes and examples are held over to later chapters.
+```
+{% include-markdown "../examples/illustration6a.ttl" %}
+```
 
-#### Walls and Sections of a Wall
+The envelope of The ground floor flat is different from the envelope of the whole building.  This is show in illustration 6a below:
+
+![Illustration 6a](assets/illustration6a_diagram.png)
+
+In `ies-building` we define `building:Envelope` as "An `ies:ArtificialFeature` that is the physical boundary separating the internal Spaces of a Building or BuildingUnit from the external environment or from adjacent spaces. An Envelope is composed of various built elements including Walling, Roofing, Flooring, Flooring-CeilingWork, Glazing, and DoorWork[^6], which are related to the Envelope using `ies:isPartOf`".
+
+[^6]: We prefer the terms walling, roofing, etc to wall, roof, etc because these classes represent envelope components in aggregate, where the number and arrangement of individual walls, roofs, or floors is unknown. This allows us to describe properties at this aggregate level (e.g., "the walling has cavity insulation") rather than for specific walls.
+
+We focus on `building:Walling` below, but the same approach applies directly to the other classes that are components of a `building:Envelope`
+
+### Walling
 
 The image below shows the google street view from the front of two sample buildings.
 
@@ -207,28 +223,20 @@ In the upper image we see the front of an apartment building.  It could be argue
 
 [^8]: Of course we may not care about that based on the level of detail we are trying to convey.  We are not trying to recreate the engineering artifacts, we merely need as much precision as necessary for our specific use case.  
 
-In the case of the lower panel, the wall between units 51 and 53 also have some nuance.  Is it one wall with each unit sharing a section of it, or do we regard them as separate walls?  Ultimately, is a question of modelling at an appropriate level of grain.
+In the case of the lower panel, the wall between units 51 and 53 also have some nuance.  
 
 #### Illustration 7
 
-In illustration 7, we focus on the case where we have one wall shared between structure units.
+In illustration 7, we focus on the case where we have parts of one wall is shared between building units.
 
 ```turtle
 {% include-markdown "../examples/illustration7.ttl" %}
 ```
 
-### Access Points
+![Illustration 7](assets/illustration7_diagram.png)
 
-We now illustrate how to record the various points of access into a site, structure, or structure unit.  In the image below we see a station parking lot, with two access points: a ramp and a set of stairs.
+Notice that the shared wall is part of both unit's envelope and the large wall which is in turn part of the terrace.
 
-![Access to a Station](assets/station-access.png)
+`ies:isPartOf` is transitive; which means that the shared wall is ultimately part of the overall terrace as well.  We can control the level of granularity by exploiting this property.
 
-#### Illustration 8
-
-```turtle
-{% include-markdown "../examples/illustration8.ttl" %}
-```
-
-Notice how we record the access points as part of the current state of the station, as access points can change over time.
-
-In the balance of the guide we will delve into more details into the extent and usage of the building extension.
+In the next section we will elaborate on the many ways in which we can classify the classes we have discussed so far further enriching our ability to document buildings.
