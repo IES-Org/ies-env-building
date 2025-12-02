@@ -1,10 +1,13 @@
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
 @prefix ex: <http://example.com/> .
 @prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix ies-ext: <> .
 @prefix ndt: <http://nationaldigitaltwin.gov.uk/ontology/ndt#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix unit: <http://qudt.org/schema/qudt/Unit-prefix> .
 
 ########################
 # 12 Napoleons Landing #
@@ -39,9 +42,13 @@ ex:flow_1 a building:NaturalGasFlow ;
 ex:emission_1 a building:CO2Emission ;
     ies:isParticipantIn ex:operation_2024_at_12_Napoleons_Landing .
 
-ex:emission_1 ies:hasCharacteristic ex:mass_1 .
+ex:emission_1 a ex:Mass_1 .
 
-ex:mass_1 a ies:Measure .
+ex:Mass_1 a ies:Mass .
+
+ex:Mass_1 qudt:value "6000" .
+
+ex:Mass_1 qudt:hasUnit unit:KiloGM .
 
 
 ###################
