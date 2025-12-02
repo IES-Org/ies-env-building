@@ -1,14 +1,14 @@
 # Getting rid of Portions
 
-The solutions used until now in the ontology of buildings for modelling heating systems fuelling and construction materials are excessively complex. In particular, the adoption of the stuff pattern (`ies:Stuff`) has led to the co-existence of parallel hierarchies of two types – namely, taxonomies and meronomies – hence significantly complicating the overall structure of the ontology. In this document, we will consider two possible solutions for simplifying the patterns used for modelling heating systems fuelling and construction materials. 
+The solutions that have been used until now in the ontology of buildings for modelling heating systems fuelling and construction materials are excessively complex. In particular, the adoption of the stuff pattern (`ies:Stuff`) has led to the co-existence of parallel hierarchies of two types – namely, taxonomies and meronomies – hence significantly complicating the overall structure of the ontology. In this document, we will propose a solution for simplifying the patterns used for modelling heating systems fuelling and the construction materials of walling and roofing. 
 
 ## 1. Approach by Classification
 
-In this section, we will explore a pattern that simply relies on the classification of heating systems and built elements respectively. In the following two sub-sections, we will discuss it in the context of these two use cases. 
+In this section, we will explore a pattern that simply relies on the classification of heating systems and walling and roofing respectively. In the following two sub-sections, we will discuss it in the context of these two use cases. 
 
 ### 1.1 Heating Systems Classification
 
-The minimal requirement for an ontological model of fuels is enabling IES and its domain extensions – particularly the ontology of buildings – to organise information about the energy sources used by the heating systems that service dwellings across the United Kingdom. For meeting such a requirement, we don’t need to directly model fuels, that is, we don’t need to define things (`ies:Thing`) that directly correspond to fuels and fuel types. Instead, the easiest way of meeting this minimal requirement is to define classes that group heating systems (or maybe heat production systems) according to the energy source with which they operate. 
+The minimal requirement for an ontological model of fuels is enabling IES and its domain extensions – particularly the ontology of buildings – to organise information about the energy sources used by the heating systems that service dwellings across the United Kingdom. For meeting such a requirement, we don’t need to directly model fuels, that is, we don’t need to define things (`ies:Thing`) that are identified with fuels or fuel types. Instead, the easiest way of meeting this minimal requirement is to define classes that group heating systems (or maybe heat producton systems) according to the energy source with which they operate. 
 
 For example, we might have classes like `building:HeatingSystemOperableWithFuel`; this will have subclasses like `building:HeatingSystemOperableWithNaturalGas` and `building:HeatingSystemOperableWithWood`. In addition to classes for specific types fuelling, we can also define broader classes like `building:HeatingSystemOperableWithRenewable`, which will encompass all heating systems that can operate with some renewable energy source.
 
@@ -35,11 +35,11 @@ WHERE {
 
 A query like the one above would return the type of fuelling of all the heating systems used in the dwellings located in Saffron Walden. 
 
-### 1.2 Built Elements Classification
+### 1.2 Walls and Roofs Classification
 
-Similarly, the minimal requirement for an ontology model of construction materials is enabling IES and its domain extension to specify the material of built elements like walls, roofs, and floors. As in the case of heating systems and fuels, for meeting such a requirement we don’t need to define things that directly correspond to construction materials. Instead, we can simply define classes that groups built elements according to their material constitution. For example, we would be adding classes like `building:BrickWall`, `building:ConcreteWall`, `building:TileRoof`, and `building:WoodFloor`. These classes will be subclasses of higher-level classes like `building:Wall`, `building:Roof`, and `building:Floor`. As in the case of heating systems and fuels, the material of an individual built element would be specified by stating that it is an instance of a certain class. 
+Similarly, the minimal requirement for an ontology model of construction materials is enabling IES and its domain extension to specify the material of instances walling and roofing. As in the case of heating systems and fuels, for meeting such a requirement we don’t need to define things that are identified with construction materials *per se*. Instead, we can simply define classes that groups walling or roofing according to material constitution. For example, we would be adding classes like `building:BrickWalling`, `building:ConcreteWalling`, and `building:TileRoofing`. These classes will be subclasses of the higher-level classes `building:Walling` and `building:Roofing`. As in the case of heating systems and fuels, the material of an individual walling of roofing would be specified by stating that it is an instance of a certain class. 
 
-Like, again, in the case of heating systems and fuels, those classes will be instances of meta-classes like `building:WallByMaterial`, which has as instances all of those classes that group walls according to their material. Here again, these meta-classes would be useful for running select queries like the following: 
+Like, again, in the case of heating systems and fuels, those classes will be instances of meta-classes like `building:WallingByMaterial`, which has as instances all of those classes that group instances of walling according to their material. Here again, these meta-classes would be useful for running select queries like the following: 
 
 '''
 prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> 
@@ -53,12 +53,12 @@ WHERE {
     ?wall rdf:type building:Wall . 
     ?wall ies:isPartOf ndt:158_Constable_Avenue . 
     ndt:158_Constable_Avenue rdf:type building:Building . 
-    ?wall rdf:type ?composition_type . 
-    ?composition_type rdf:type building:WallByMaterial . 
+    ?walling rdf:type ?composition_type . 
+    ?composition_type rdf:type building:WallingByMaterial . 
 } 
 '''
 
-The query above returns the material composition of all the walls of the property at 158 Constable Avenue. 
+The query above returns the material composition of the walling(s) of the property at 158 Constable Avenue. 
 
 ### 1.3 Virtues and Downsides of the Classification-based Approach
 
@@ -68,7 +68,7 @@ On a similar note, we risk a combinatorial explosion, since various combinations
 
 Finally, this approach does not enable us to model certain types of events. For example, it is desirable for us to be able to organise information about emissions, fuel consumption, and energy waste. For such purposes, the approach explored in this section would not be sufficient, and thus we would need to develop a more expressive ontology that directly refers to energy sources and fuels. 
 
-These limitations are apparent especially for modelling heating systems and their fuelling, whereas this expressivity might still be sufficient for modelling construction materials. With this in mind, we will now consider an alternative pattern for modelling fuels.
+These limitations are apparent especially for modelling heating systems and their fuelling, whereas this expressivity might still be sufficient for modelling the construction materials of walling and roofing. With this in mind, we will now consider an alternative pattern for modelling fuels.
 
 ## 2. Modelling Fuels: A Countable Units Approach
 
@@ -88,13 +88,15 @@ However, for various purposes we need to be able to refer to circumscribed, coun
 
 Since these are classes, they are related to each other by subclasshood (`rdfs:subClassOf`), and the resulting hierarchy is a regular taxonomy. Consequently, more specific classes can be easily accommodated as subclasses of these portion-classes: for example, `building:WoodLog` and `building:WoodChip` will both be subclasses of `building:Wood`; likewise, `building:CoalLump` will be a subclass of `building:CoalPortion`. In both cases, we are grouping portions – of wood and respectively – that have a certain shape and/or size. 
 
-At this stage, it should be clear that we have two parallel hierarchies: one based on sublasshood and one based on parthood – that is, a taxonomy and a meronomy.  The taxonomy has as nodes classes of portions, whereas the meronomy has as nodes individual elements – though large-scale, comprehensive ones. Even if the taxonomy and the meronomy are two distinct hierarchies, there is an apparent conceptual connection between the two: intuitively, wood portions are parts of `building:wood`, the total aggregate of wood in the universe; likewise, coal portions are parts of `building:coal`, the total aggregate of coal in the universe. More formally, the instances of the class `building:WoodPortion` are parts of the stuff `building:wood` – which is an individual element, rather than a class. To make these connections explicit in the ontology, we need to use our so-called *ersatz* restrictions, which allows us to replicate the logical expressivity of OWL restrictions. The result will be triples like the following: 
+At this stage, it should be clear that we have two parallel hierarchies: one based on subclasshood and one based on parthood – that is, a taxonomy and a meronomy.  The taxonomy has as nodes classes of portions, whereas the meronomy has as nodes individual elements – though large-scale, comprehensive ones. Even if the taxonomy and the meronomy are two distinct hierarchies, there is an apparent conceptual connection between the two: intuitively, wood portions are parts of `building:wood`, the total aggregate of wood in the universe; likewise, coal portions are parts of `building:coal`, the total aggregate of coal in the universe. More formally, the instances of the class `building:WoodPortion` are parts of the stuff `building:wood` – which is an individual element, rather than a class. To make these connections explicit in the ontology, we need to use our so-called *ersatz* restrictions, which allows us to replicate the logical expressivity of OWL restrictions. The result will be triples like the following: 
 
 '''
 building:WoodPortion ies:eachMemberIsPartOf building:Wood . 
 
 building:ConcretePortion ies:eachMemberIsPartOf building:Concrete . 
 '''
+
+In the next few sub-sections, we will see how this apparatus can be simplified.
 
 ### 2.3 Dispensing with Stuff
 
@@ -127,7 +129,7 @@ For saying that a heating system can operate with a given source, we propose to 
 
 Overall, we propose to construct a taxonomy of energy carrier flows. Some obvious classes in the taxonomy will be `building:NaturalGasFlow`, `building:CoalFlow`, `building:BiofuelFlow`, and `building:ElectricityFlow`, as well as more specific subclasses like `building:AnthraciteFlow` and `building:Biodiesel`. Besides these classes, it is also useful to have the broad, overarching class `building:MineralFuelFlow`, which is needed when the information that we have to model is under-specified.
 
-Sources like solar energy and wind energy are to be handle differently, since they are not directly involved in heating systems operations. Instead, they are primary energy sources that are used for generating electricity - which is then used for powering heating systems. With this in mind, we propose to define subclasses of `building:ElectricityFlow`, which will differ depending on the primary source that is used for the generation of the electricity flow: as a result, we will have classes like `building:SolarElectricityFlow` and `building:HydroElectricityFlow`. 
+Sources like solar energy and wind energy are to be handle differently, since they are not directly involved in heating systems operations. Instead, they are primary energy sources that are used for generating electricity - which is then used for powering heating systems. With this in mind, we propose to define various subclasses of `building:ElectricityFlow`, which will differ depending on the primary source that is used for the generation of the electricity flow: as a result, we will have classes like `building:SolarElectricityFlow` and `building:HydroElectricityFlow`. 
 
 In our data, it is often detailed which among multiple energy sources is the main one, and which are secondary or supplementary. With this in mind, it is useful to have two specialised sub-relations of `building:isOperableWith`, namely `building:isMainlyOperableWith` and `building:isSecondarilyOperableWith`: the former will be used to say that a certain source is the main one, whereas the latter will be used for saying that a certain source is a secondary one.
 
@@ -140,7 +142,7 @@ ex:heating_system_1 a building:HeatingSystem ;
 ```
 ### 2.5 Energy Carrier Flows and Renewables
 
-A renewable energy source or carrier is commonly defined as one that can be replenished at a faster rather than it is consumed. It is important to notice that renewability is not a property of an individual flow, but rather of a type of flows: once an individual flow of wood has been consumed, it has gone; instead, the renewal consists in the production of other wood flows. Therefore, renewability seems to be a property of wood as a type, rather than a property of individual wood flows. With this in mind, we propose to regiment renewability using the meta-classes `building:RenewableClassOfEnergyCarrier` and `building:NonRenewableClassOfEnergyCarrier`. Both will be subclasses of `building:ClassOfEnergyCarrierFlow`, which is the powertype of `building:EnergyCarrierFlow`.
+A renewable energy source or carrier is commonly defined as one that can be replenished at a faster rather than it is consumed. It is important to notice that renewability is not a property of an individual flow, but rather of a type of flows: once an individual flow of wood has been consumed, it is gone; instead, the renewal consists in the production of other wood flows. Therefore, renewability seems to be a property of wood as a type, rather than a property of individual wood flows. With this in mind, we propose to regiment renewability using the meta-classes `building:RenewableClassOfEnergyCarrier`, `building:NonRenewableClassOfEnergyCarrier`, and `building:PartlyRenewableClassOfEnergyCarrier`; these three will be subclasses of `building:ClassOfEnergyCarrierFlow`, which is the powertype of `building:EnergyCarrierFlow`.
 
 As a result, a source being renewable or not will be represented in terms of higher level instantiation, with axioms like the following:
 
@@ -159,18 +161,18 @@ building:FossilElectricityFlow a building:NonRenewableClassOfEnergyCarrierFlow .
 
 ### 2.6 Heating Operations and Emissions
 
-As we have seen in the previous section, one of the main reasons for positing countable units of fuels is that it facilitates the modelling of a type of events that we are interested in, namely heating operations. With this in mind, I propose to add a dedicated class `building:HeatingSystemOperation`: a heating system operation is an event that consists in a heating system functioning.
+As we have seen in the previous section, one of the main reasons for positing countable units of fuels is that it facilitates the modelling of a type of events that we are interested in, namely heating operations. With this in mind, we propose to add a dedicated class `building:HeatingSystemOperation`: a heating system operation is an event that consists in a heating system functioning.
 
-Since its definition presupposes a more general concept of an operation, we propose to add the super-class `building:TechnicalSystemOperation` too:
+Since its definition presupposes a more general concept of an operation, we also propose to add the super-class `building:TechnicalSystemOperation`:
 
 ```
 building:TechnicalSystemOperation rdfs:comment "An event that consists in a technical system state functioning" .
 ```
 `building:TechnicalSystemOperation` will be a direct subclass of `ies:Event`; `building:HeatingSystemOperation` will be a subclass of `building:TechnicalSystemOperation`.
 
-Once we have an ontological model of technical system operations, we can easily accommodate emissions among the participants in an operation. Since they also consist of matter travelling in given direction - out of a technical system, into the atmosphere - emissions can also be viewed as flows: therefore, I propose to treat `building:Emission` as a subclass of `ies:Flow`.
+Once we have an ontological model of technical system operations, we can easily accommodate emissions among the participants in an operation. Since they also consist of matter travelling in given direction - out of a technical system, into the atmosphere - emissions can also be viewed as flows: therefore, we propose to treat `building:Emission` as a subclass of `ies:Flow`.
 
-Among emissions, we are particularly interested in carbon emissions, since those are the ones that contribute the most to climate change. With this in mind, I propose to add a class `building:CarbonEmission`, which will be a subclass of `buiding:Emission`. Finally, I propose to add specific subclasses for the two most concerning types of carbon emissions: `building:CO2Emission` and `building:MethaneEmission`.
+Among emissions, we are particularly interested in carbon emissions, since those are the ones that contribute the most to climate change. With this in mind, we propose to add a class `building:CarbonEmission`, which will be a subclass of `buiding:Emission`. Finally, we will have specific subclasses for the two most concerning types of carbon emissions: `building:CO2Emission` and `building:MethaneEmission`.
 
 Suppose that we need to say that a heating operation has emitted 6,000 kilograms of CO2 over 2024: we will say that (i) there is a heating operation that occurs over 2024, (ii) there is a CO2 emission that is a participant in that operation, and (iii) that emission has a mass of 6,000 kilograms; more formally:
 
@@ -188,24 +190,24 @@ ex:emission_1 a building:CO2Emission ;
 
 ## 3. Construction Materials by Classification
 
-In the case of heating systems and their fuelling, we have decided to model countable units of energy sources because it facilitates the modelling of events like operations and emissions. By contrast, in the case of construction materials there is currently no type of events that we need to model. Consequently, a classification-based approach is still preferable because of its simplicity: for specifying the material constitution of walls and roofs, we will simply define classes like `building:BrickWall`, `building:ConcreteWall`, `building:TimberFrameWall`, `building:ClayRoof`, and `building:ConcreteRoof`. These classes group walls and roof according to their material, so they are instances of the meta-classes `building:WallByMaterial` and `building:RoofByMaterial` respectively. For representing the fact that a wall has a certain material composition, we will simply use instantiation statements:
+In the case of heating systems and their fuelling, we have decided to model countable units of energy sources because it facilitates the modelling of events like operations and emissions. By contrast, in the case of construction materials there is currently no type of events that we need to model. Consequently, a classification-based approach is still preferable because of its simplicity: for specifying the material constitution of walling(s) and roofing(s), we will simply define classes like `building:BrickWalling`, `building:ConcreteWalling`, `building:TimberFrameWalling`, `building:ClayRoofing`, and `building:ConcreteRoofing`. These classes group instances of walling and roofing according to their material, so they are instances of the meta-classes `building:WallingByMaterial` and `building:RoofingByMaterial` respectively. For representing the fact that a wall has a certain material composition, we will simply use instantiation statements:
 
 ```
-ex:wall_1 a building:BrickWall ;
+ex:walling_1 a building:BrickWalling ;
     ies:isPartOf ex:building_1 .
 
-ex:roof_1 a building:ClayRoof ;
+ex:roofing_1 a building:ClayRoofing ;
     ies:isPartOf ex:building_1 .
 ```
 
-It is important to keep in mind that walls often consists of multiple layers made of different materials. Until now, we have seen classes that group walls depending on the material used for their core substratum, like `building:BrickWall` and `building:TimberFrameWall`. That being said, it is also good to have classes that groups roofs according to the material used for their exterior cladding, like `building:TimberCladdedWall` and `building:BrickCladdedWall`; these will also be instances of the meta-class `building:RoofByMaterial`. These classes are not mutually dijoint, so if we need to specify, for example, that a wall consists of a steel frame cladded with timber, we can just use multiple instantiation statements:
+It is important to keep in mind that walling often consists of multiple layers made of different materials. Until now, we have seen classes that group instances of walling depending on the material used for their core substratum, like `building:BrickWalling` and `building:TimberFrameWalling`. That being said, it is also good to have classes that group instances of walling according to the material used for their exterior cladding, like `building:TimberCladdedWalling` and `building:BrickCladdedWalling`; these will also be instances of the meta-class `building:WallingByMaterial`. These classes are not mutually dijoint, so if we need to specify, for example, that a walling consists of a steel frame cladded with timber, we can just use multiple instantiation statements:
 
 ```
-ex:wall_1 a building:SteelFrameWall, building:TimberCladdedWall .
+ex:walling_1 a building:SteelFrameWalling, building:TimberCladdedWalling .
 ```
-In principle we could add specialised meta-classes like `building:RoofByCoreMaterial` and `building:RoofByCladdingMaterial`, which would both be subclasses of `building:RoofByMaterial`; However, for our current use case we probably don't need such a level of granularity. 
+In principle we could add specialised meta-classes like `building:WallingByCoreMaterial` and `building:WallingByCladdingMaterial`, which would both be subclasses of `building:WallingByMaterial`; However, for our current use case we probably don't need such a level of granularity. 
 
-Together with specific classes like the ones that we have seen until now, it is also useful to have disjunctive classes like `building:BrickOrConcreteOrStoneWall` and `building:ClayOrStoneRoof`, which are intended to map values that are recurrent in our data. More generally, such classes will be useful whenever the information that needs to be modelled is under-specified.
+Together with specific classes like the ones that we have seen until now, it is also useful to have disjunctive classes like `building:BrickOrConcreteOrStoneWalling` and `building:ClayOrStoneRoofing`, which are intended to map values that are recurrent in our data. More generally, such classes will be useful whenever the information that needs to be modelled is under-specified.
 
 
 ## References 
