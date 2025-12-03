@@ -219,7 +219,7 @@ The image below shows the google street view from the front of two sample buildi
 
 ![Front of 53 Woodbine and Napoleon's Landing](assets/DefiningAWall.png)
 
-In the upper image we see the front of an apartment building.  It could be argued from the image that the front of the building consists of a number of walls as there are clear concrete separators between each storey.  In this sort of construction, the skeleton is cast for the whole building and then the walls are built between them. [^8] It is more difficult to argue that there is a separate wall in front of each flat/apartment on each storey.  We would rather create sections of the wall that are the boundaries of each flat.
+In the upper image we see the front of an apartment building.  It could be argued from the image that the front of the building consists of a number of walls as there are clear concrete separators between each storey.  In this sort of construction, the skeleton is cast for the whole building and then the walls are built between them. [^8] It is more difficult to argue that there is a separate wall in front of each flat/apartment on each storey. 
 
 [^8]: Of course we may not care about that based on the level of detail we are trying to convey.  We are not trying to recreate the engineering artifacts, we merely need as much precision as necessary for our specific use case.  
 
@@ -238,5 +238,7 @@ In illustration 7, we focus on the case where we have parts of one wall is share
 Notice that the shared wall is part of both unit's envelope and the large wall which is in turn part of the terrace.
 
 `ies:isPartOf` is transitive; which means that the shared wall is ultimately part of the overall terrace as well.  We can control the level of granularity by exploiting this property.
+
+## Structure
 
 In the next section we will elaborate on the many ways in which we can classify the classes we have discussed so far further enriching our ability to document buildings.

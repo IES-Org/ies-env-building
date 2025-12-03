@@ -1,5 +1,214 @@
 # Classifications
 
+IES provides `ies:ClassOfElement` and its various subclasses, which together with the property `ies:powertype` provides a powerful mechanism for classification.
+
+Consider the scenario where we have a `building:BuildingUnit` that begins a shop and is subsequently turned into a residential dwelling.  We can think of this as "Classification By Purpose Of Use".  
+
+The definition of `ies:ClassOfElement` is "An rdfs:Class and an `ies:Thing` whose instances are classes of Element".  We deploy this pattern as follows:
+
+Create a subClassOf of this by subClassing the appropriate ClassOf... class.  In our case `building:ClassOfBuildingUnit`.
+
+```
+building:BuildingUnitByPurposeOfUse a rdfs:Class;
+  rdfs:subClassOf building:ClassOfBuildingUnit .
+```
+
+Instances of this class are automatically[^1] subclasses of `building:buildingUnit` via the `ies:powertype` on `building:BuildingUnit`. 
+
+[^1]: As we do not rely on inference based on `ies:powertype`, it is best practice to set up explicit subclasses.  So we can now define:
+
+```
+building:CommercialUnit a building:BuildingUnitByPurposeOfUse ;
+  rdfs:subClassOf building:Building .
+
+building:ResidentialDwelling a building:BuildingUnitByPurposeOfUse ;
+  rdfs:subClassOf building:Building .
+```
+
+And we can use these classifiers in our scenario described above.
+
+```
+ex:MyCommercialUnit a building:CommercialUnit .
+
+ex:MyResidentialUnit a building:ResidentialUnit ;
+    ies:successorTo ex:MyCommercialUnit .
+```
+
+We further, place all of these classification instances into their own file `ies-building-classification.ttl`.  This allows teams to replace the built-in classifiers with their own values.
+
+## Built In Classifiers
+
+We have included a number of useful classifiers.  These classifiers were built from two major sources: Ordnance Survey National Geographic Data (NGD - buildings theme) and the UK Reduced Data SAP for Energy Performance Certificates and extended where appropriate by PAS 2023 which mandates full SAP in retrofit projects.
+
+The NGD classifiers generally applies at the level of `building:Site` and `building:Building` as they are usually sourced from satellite imaging and analysis, while the balance are applicable to `building:BuildingUnit`, `building:Envelope`, or envelope components like `building:Walling`, `building:Roofing`, etc.
+
+## Building Classifiers
+
+The diagram below shows the overarching pattern of powertype and ClassOff... classes that stretches from `ies-building` back into `ies-common`.  Note the repeated pattern of powertypes.  We now explore the various classifiers of `building:Building.
+
+![Building Classifiers](assets/building_powertype.png)
+
+### Building By Function
+
+We introduce the class `building:BuildingByFunction` to create subclasses of `building:Building` differentiated on the basis of their primary function.  The following snippet shows the definition and a single instance.
+
+```
+building:ClassOfBuildingByFunction a rdfs:Class ;
+    rdfs:label "Class Of Building By Function"@en-gb ;
+    rdfs:comment "A `ies:ClassOfBuilding` that classifies `building:Building` by its primary function or use." ;
+    rdfs:subClassOf building:ClassOfBuilding .
+
+clayer:Windmill a rdfs:Class, building:ClassOfBuildingByFunction ;
+  rdfs:label "Windmill" ;
+  rdfs:comment "A Building that is designed to be wind‑driven for milling or pumping and typically comprises an occupiable tower with sails." ;
+  rdfs:subClassOf building:Building .
+```
+
+The complete list of built-in values is set out below:
+
+- BoatHouse 
+- Castle 
+- Columbarium 
+- Kiln 
+- Lighthouse 
+- MultistoreyCarPark 
+- Pagoda 
+- PoliceCallBox 
+- RoofedBandstand 
+- SignalBox 
+- WheelHouse 
+- Windmill 
+
+### Building By Top Level Feature
+
+The OS NGD analysis has categories devoted to visible top-level or additional roof features. The following snippet shows the definition and a single instance.
+
+```
+building:ClassOfBuildingByTopLevelFeature a rdfs:Class ;
+    rdfs:label "Class Of Building By Top Level Feature"@en-gb ;
+    rdfs:comment "A `ies:ClassOfBuilding` that classifies `building:Building` by its most prominent physical or structural feature observable via satellite imaging." ;
+    rdfs:subClassOf building:ClassOfBuilding .
+
+clayer:BuildingWithMadeSurface a rdfs:Class, building:ClassOfBuildingByTopLevelFeature ;
+  rdfs:label "Building And Made Surface" ;
+  rdfs:comment "A BuiltEntity that is a man‑made surface which simultaneously serves as the roof to a Building below." ;
+  rdfs:subClassOf building:Building .
+```
+
+The complete list of built-in values is set out below:
+
+- BuildingWithMadeSurface
+- BuildingWithCarParkOnRoof
+- BuildingWithPathOnRoof
+- BuildingWithDovecot
+- BuildingWithLight
+
+#### Usage example
+
+Consider the case of a multi-storey car park with a dovecot on the roof.  This would simply defined as follows
+
+```
+@prefix clayer: <- > .
+
+ex:MySpecialBuilding a clayer:MultistoreyCarPark, clayer:BuildingWithDovecot .
+```
+
+and of course we know that it is an instance of `building:Building` via the `ies:powertype` and explicit `rdfs:subClassOf` properties.
+
+### Building By Completion Status
+
+The OS NGD analysis has categories devoted to the completion status of a building.  These are modelled in the same way as `building:ClassOfBuildingByCompletionStatus`.  It has just two values:
+
+- BuildingUnderConstruction
+- RuinedBuilding
+
+#### Usage example
+
+Consider a Castle from construction to ruin.  These can easily modelled as follows:
+
+```
+ex:MyBuildingStage1 a clayer:BuildingUnderConstruction .
+
+ex:MyBuildingAsACastle a clayer:Castle ;
+    ies:successorTo ex:MyBuildingStage1 .
+
+ex:MyRuinedCastle a clayer:Castle, clayer:RuinedBuilding ;
+    ies:successorTo ex:MyBuildingStage1 .
+```
+
+For completeness it would be quite acceptable to additionally track these as states of a building as follows:
+
+```
+ex:MyBuilding a building:Building .
+
+ex:MyBuildingStage1 ies:isStateOf ex:MyBuilding .
+
+ex:MyBuildingAsACastle ies:isStateOf ex:MyBuilding .
+
+ex:MyRuinedCastle ies:isStateOf ex:MyBuilding .
+```
+
+Doing so, provides a single uri to refer to the building over all its states - known as the whole-life object.
+
+## BuildingUnit Classifiers
+
+The diagram shows the classifier setup for `building:BuildingUnit`.  The majority of the built-in classifiers have been inspired by the SAP lists for UK Energy Performance.
+
+![Building Unit Classification](assets/buildingunit_powertype.png)
+
+### BuildingUnitByBuiltForm
+
+The following snippet shows the definition and a single instance.
+
+```
+building:ClassOfBuildingUnitByBuiltForm a rdfs:Class ;
+    rdfs:label "Built Form"@en-gb ;
+    rdfs:comment "A `building:ClassOfBuildingUnit` that is a classifier of `building:BuildingUnit` that defines the built form of a Building Unit." ;
+    rdfs:label "Built Form" ;
+    skos:example "Detached", "Semi-Detached", "End of Terrace" ;
+    rdfs:subClassOf building:ClassOfBuildingUnit .
+
+clayer:SemiDetachedBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByBuiltForm ;
+  rdfs:label "Semi-Detached Building Unit" ;
+  rdfs:comment "A Building Unit that is a residence sharing one common wall with another residence." ;
+  rdfs:subClassOf building:BuildingUnit . 
+```
+
+The complete list of built-in values is set out below:
+
+- DetachedBuildingUnit
+- SemiDetachedBuildingUnit
+- EndOfTerraceBuildingUnit
+- MidTerraceBuildingUnit
+- EnclosedEndOfTerrace
+- EnclosedMidTerrace
+
+### Building Unit By Dwelling Type
+
+The following snippet shows the definition and a single value.
+
+```
+building:ClassOfBuildingUnitByDwellingType a rdfs:Class ;
+    rdfs:label "Accomodation Type"@en-gb ;
+    rdfs:comment "A `building:ClassOfBuildingUnit` that is a classifier of `building:BuildingUnit` that defines the dwelling type of a Building Unit." ;
+    rdfs:label "Dwelling Type" ;
+    skos:example "House", "Flat", "Maisonette" ;
+    rdfs:subClassOf building:ClassOfBuildingUnit .
+
+clayer:Bungalow a building:ClassOfBuildingUnitByDwellingType ;
+    rdfs:label "Bungalow"@en-gb ;
+    rdfs:comment "A `building:BuildingUnit` that is a type of low-rise residential building, typically consisting of a single story or a partial second story built into a sloped roof. Bungalows are characterised by their compact layout, often featuring a broad, covered porch, wide eaves, and a low-pitched roof." ;
+    rdfs:subClassOf building:BuildingUnit .
+```
+
+The complete list of built-in values is set out below:
+
+- Bungalow
+- Flat
+- House
+- Maisonette
+- ParkHome
+
 ---
 
 We are asserting, inter alia, that: Stage 1 is a state of the structure that had the structure unit, the Villa, as (the only) part of it, and the villa was used as a residential dwelling; Stage 2 is a state of the structure where the villa was used used for medical or health care; finally, Stage 3 is a state of the structure where it had four flats as part of it. Of course the flats could subsequently be converted into another use, for example a doctors rooms. 6 7

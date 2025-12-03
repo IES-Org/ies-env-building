@@ -102,10 +102,12 @@ ies:Temperature a ies-ext:KindOfQuantity ;
 ##                                                                                          ##
 ##############################################################################################
 
-ies-ext:ClassOfLocationState a rdfs:Class ;
-   rdfs:label "Class Of Location State" ;
+ies:Location ies:powertype ies-ext:ClassOfLocation .
+
+ies-ext:ClassOfLocation a rdfs:Class ;
+   rdfs:label "Class Of Location" ;
    rdfs:comment "A `ies:ClassOfClassOfElement` that classifies `ies:Location`." ;
-   rdfs:subClassOf ies:ClassOfState .
+   rdfs:subClassOf ies:ClassOfState, ies:ClassOfEntity .
 
 ies-ext:Site a rdfs:Class ;
    rdfs:label "Site" ;
@@ -130,8 +132,8 @@ ies-ext:ArtificialFeature a rdfs:Class ;
 
 ies-ext:ClassOfArtificialFeature a rdfs:Class ;
    rdfs:label "Class Of Artificial Feature"@en-gb ;
-   rdfs:comment "A `ies:ClassOClassOfLocationState` that classifies `ies-ext:ArtificialFeature`." ;
-   rdfs:subClassOf ies-ext:ClassOfLocationState .
+   rdfs:comment "A `ies:ClassOClassOfLocation` that classifies `ies-ext:ArtificialFeature`." ;
+   rdfs:subClassOf ies-ext:ClassOfLocation .
 
 ies-ext:Structure a rdfs:Class ;
    rdfs:label "Structure"@en-gb ;

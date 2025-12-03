@@ -69,10 +69,39 @@ building:ClassOfBuilding a rdfs:Class ;
     rdfs:comment "A `ies:ClassOfElement` that classifies `building:Building`." ;
     rdfs:subClassOf ies-ext:ClassOfArtificialFeature .
 
+building:ClassOfBuildingByFunction a rdfs:Class ;
+    rdfs:label "Class Of Building By Function"@en-gb ;
+    rdfs:comment "A `ies:ClassOfBuilding` that classifies `building:Building` by its primary function or use." ;
+    rdfs:subClassOf building:ClassOfBuilding .
+
+building:ClassOfBuildingByTopLevelFeature a rdfs:Class ;
+    rdfs:label "Class Of Building By Top Level Feature"@en-gb ;
+    rdfs:comment "A `ies:ClassOfBuilding` that classifies `building:Building` by its most prominent physical or structural feature observable via satellite imaging." ;
+    rdfs:subClassOf building:ClassOfBuilding .
+
+building:ClassOfBuildingByCompletionStatus a rdfs:Class ;
+    rdfs:label "Class Of Building By Completion Status"@en-gb ;
+    rdfs:comment "A `ies:ClassOfBuilding` that classifies `building:Building` by its stage of construction or completion." ;
+    rdfs:subClassOf building:ClassOfBuilding .
+
 building:ClassOfBuildingUnit a rdfs:Class ;
     rdfs:label "Class Of Building Unit"@en-gb ;
     rdfs:comment "A `ies:ClassOfElement` that classifies `building:BuildingUnit`." ;
     rdfs:subClassOf ies-ext:ClassOfArtificialFeature .
+
+building:ClassOfBuildingUnitByBuiltForm a rdfs:Class ;
+    rdfs:label "Built Form"@en-gb ;
+    rdfs:comment "A `building:ClassOfBuildingUnit` that is a classifier of `building:BuildingUnit` that defines the built form of a Building Unit." ;
+    rdfs:label "Built Form" ;
+    skos:example "Detached", "Semi-Detached", "End of Terrace" ;
+    rdfs:subClassOf building:ClassOfBuildingUnit .
+
+building:ClassOfBuildingUnitByDwellingType a rdfs:Class ;
+    rdfs:label "Accomodation Type"@en-gb ;
+    rdfs:comment "A `building:ClassOfBuildingUnit` that is a classifier of `building:BuildingUnit` that defines the dwelling type of a Building Unit." ;
+    rdfs:label "Dwelling Type" ;
+    skos:example "House", "Flat", "Maisonette" ;
+    rdfs:subClassOf building:ClassOfBuildingUnit .
 
 building:EnclosedSpace a rdfs:Class ;
     rdfs:label "Enclosed Space"@en-gb ;
@@ -258,41 +287,6 @@ building:Waterwheel a rdfs:Class ;
   rdfs:label "Waterwheel" ;
   rdfs:comment "A BuiltEntity that is a large wheel driven by flowing water to transmit mechanical power." ;
   rdfs:subClassOf ies-ext:ArtificialFeature .
-
-building:BuildingWithMadeSurface a rdfs:Class ;
-  rdfs:label "Building And Made Surface" ;
-  rdfs:comment "A BuiltEntity that is a man‑made surface which simultaneously serves as the roof to a Building below." ;
-  rdfs:subClassOf building:Building .
-
-building:BuildingUnderConstruction a rdfs:Class ;
-  rdfs:label "Building Under Construction" ;
-  rdfs:comment "A ArtificialFeature that is the temporal condition of a Building while construction is in progress and completion has not yet occurred." ;
-  rdfs:subClassOf building:Building .
-
-building:RuinedBuilding a rdfs:Class ;
-  rdfs:label "Ruined Building" ;
-  rdfs:comment "A ArtificialFeature that is the temporal condition of a Building when much of its fabric has decayed or collapsed so it is no longer fully functional." ;
-  rdfs:subClassOf building:Building .
-
-building:BuildingWithCarParkOnRoof a rdfs:Class ;
-  rdfs:label "Building With Car Park On Roof" ;
-  rdfs:comment "A ArtificialFeature that is the temporal condition of a Building whose roof is used as a car‑parking surface." ;
-  rdfs:subClassOf building:Building .
-
-building:BuildingWithPathOnRoof a rdfs:Class ;
-  rdfs:label "Building With Path On Roof" ;
-  rdfs:comment "A ArtificialFeature that is the temporal condition of a Building whose roof provides a pedestrian pathway." ;
-  rdfs:subClassOf building:Building .
-
-building:BuildingWithDovecot a rdfs:Class ;
-  rdfs:label "Building And Dovecot" ;
-  rdfs:comment "A ArtificialFeature that is the temporal condition of a Building equipped with internal provision for dovecote roosting." ;
-  rdfs:subClassOf building:Building .
-
-building:BuildingWithLight a rdfs:Class ;
-  rdfs:label "Building And Light" ;
-  rdfs:comment "A ArtificialFeature that is the temporal condition of a Building equipped with a light for illuminating surrounding areas." ;
-  rdfs:subClassOf building:Building .
 
 building:FloatingStructure a rdfs:Class ;
   rdfs:label "Floating Structure" ;
@@ -483,24 +477,4 @@ building:ClassOfEnvelope a rdfs:Class ;
     rdfs:label "Class Of Envelope"@en-gb ;
     rdfs:comment "A `ies:ClassOfElement` that classifies `building:Envelope`." ;
     rdfs:subClassOf ies-ext:ClassOfArtificialFeature .
-
-building:ClassOfEnvelopeByTopBoundary a rdfs:Class ;
-    rdfs:label "Class Of Envelope By Top Boundary"@en-gb ;
-    rdfs:comment "A `building:ClassOfEnvelope` that is a classifier of `building:Envelope` by the nature of its top boundary.  Instances of this class are `rdfs:subClass(es)Of` `building:Envelope`." ;
-    rdfs:subClassOf building:ClassOfEnvelope .
-
-building:ClassOfEnvelopeByBottomBoundary a rdfs:Class ;
-    rdfs:label "Class Of Envelope By Bottom Boundary"@en-gb ;
-    rdfs:comment "A `building:ClassOfEnvelope` that is a classifier of `building:Envelope` by the nature of its bottom boundary.  Instances of this class are `rdfs:subClass(es)Of` `building:Envelope`." ;
-    rdfs:subClassOf building:ClassOfEnvelope .
-
-building:ClassOfEnvelopeBySideBoundary a rdfs:Class ;
-    rdfs:label "Class Of Envelope By Side Boundary"@en-gb ;
-    rdfs:comment "A `building:ClassOfEnvelope` that is a classifier of `building:Envelope` by the nature of its side boundaries.  Instances of this class are `rdfs:subClass(es)Of` `building:Envelope`." ;
-    rdfs:subClassOf building:ClassOfEnvelope .
-
-building:ClassOfEnvelopeByTopBoundaryConstruction a rdfs:Class ;
-    rdfs:label "Class Of Envelope By Top Boundary Construction"@en-gb ;
-    rdfs:comment "A `building:ClassOfEnvelopeByTopBoundary` that is a classifier of `building:Envelope` by the construction methods used for its top boundary. Instances of this class are `rdfs:subClass(es)Of` `building:Envelope`." ;
-    rdfs:subClassOf building:ClassOfEnvelopeByTopBoundary .
 

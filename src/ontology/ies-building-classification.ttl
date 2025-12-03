@@ -27,70 +27,166 @@ building: a owl:Ontology ;
    vann:preferredNamespaceUri "http://informationexchangestandard.org/ont/ies-building-classification#" ;
    dcterms:license <https://spdx.org/licenses/MIT.html> .
 
-clayer:BoatHouse a rdfs:Class ;
+########################### Building By Function ##############################
+
+clayer:BoatHouse a rdfs:Class, building:ClassOfBuildingByFunction ;
   rdfs:label "Boat House" ;
   rdfs:comment "A Building that is positioned by water and designed for the shelter and storage of boats, often with direct water access." ;
   rdfs:subClassOf building:Building .
 
-building:Building a rdfs:Class ;
-  rdfs:label "Building" ;
-  rdfs:comment "A Building that includes a roof and walls forming enclosed space suitable for occupation or use." ;
-  rdfs:subClassOf ies-ext:ArtificialFeature .
-
-clayer:Castle a rdfs:Class ;
+clayer:Castle a rdfs:Class, building:ClassOfBuildingByFunction ;
   rdfs:label "Castle" ;
   rdfs:comment "A building that is a medieval or early-modern fortification or a pseudo-fortified stately house." ;
   rdfs:subClassOf building:Building .
 
-clayer:Columbarium a rdfs:Class ;
+clayer:Columbarium a rdfs:Class, building:ClassOfBuildingByFunction ;
   rdfs:label "Columbarium" ;
   rdfs:comment "A Building that houses niches for urns containing human remains and provides access to those niches." ;
   rdfs:subClassOf building:Building .
 
-clayer:Kiln a rdfs:Class ;
+clayer:Kiln a rdfs:Class, building:ClassOfBuildingByFunction ;
   rdfs:label "Kiln" ;
   rdfs:comment "A Building that contains a furnace or oven for burning, baking, or drying materials." ;
   rdfs:subClassOf building:Building .
 
-clayer:Lighthouse a rdfs:Class ;
+clayer:Lighthouse a rdfs:Class, building:ClassOfBuildingByFunction ;
   rdfs:label "Lighthouse" ;
   rdfs:comment "A Building that is a tower containing a navigational light to aid maritime or aerial traffic." ;
   rdfs:subClassOf building:Building .
 
-clayer:MultistoreyCarPark a rdfs:Class ;
+clayer:MultistoreyCarPark a rdfs:Class, building:ClassOfBuildingByFunction ;
   rdfs:label "Multistorey Car Park" ;
   rdfs:comment "A Building that comprises multiple levels dedicated to the parking or storage of vehicles." ;
   rdfs:subClassOf building:Building .
 
-clayer:Pagoda a rdfs:Class ;
+clayer:Pagoda a rdfs:Class, building:ClassOfBuildingByFunction ;
   rdfs:label "Pagoda" ;
   rdfs:comment "A Building that is a multi‑storey structure with ornamental roofs at each level, stylistically derived from from East and South East Asia temple forms." ;
   rdfs:subClassOf building:Building .
 
-clayer:PoliceCallBox a rdfs:Class ;
+clayer:PoliceCallBox a rdfs:Class, building:ClassOfBuildingByFunction ;
   rdfs:label "Police Call Box" ;
   rdfs:comment "A Building that is a small kiosk designed to house a telephone for contacting the police." ;
   rdfs:subClassOf building:Building .
 
-clayer:RoofedBandstand a rdfs:Class ;
+clayer:RoofedBandstand a rdfs:Class, building:ClassOfBuildingByFunction ;
   rdfs:label "Roofed Bandstand" ;
   rdfs:comment "A Building that is a roofed performance platform, typically open at the sides, for public musical events." ;
   rdfs:subClassOf building:Building .
 
-clayer:SignalBox a rdfs:Class ;
+clayer:SignalBox a rdfs:Class, building:ClassOfBuildingByFunction ;
   rdfs:label "Signal Box" ;
   rdfs:comment "A Building that is a distinctive railway‑side structure historically housing the mechanisms for points and signals." ;
   rdfs:subClassOf building:Building .
 
-clayer:WheelHouse a rdfs:Class ;
+clayer:WheelHouse a rdfs:Class, building:ClassOfBuildingByFunction ;
   rdfs:label "Wheel House" ;
   rdfs:comment "A Building that houses the lifting gear associated with mining operations." ;
   rdfs:subClassOf building:Building .
 
-clayer:Windmill a rdfs:Class ;
+clayer:Windmill a rdfs:Class, building:ClassOfBuildingByFunction ;
   rdfs:label "Windmill" ;
   rdfs:comment "A Building that is designed to be wind‑driven for milling or pumping and typically comprises an occupiable tower with sails." ;
   rdfs:subClassOf building:Building .
+
+############################ Building By Top Level Feature ##############################
+
+clayer:BuildingWithMadeSurface a rdfs:Class, building:ClassOfBuildingByTopLevelFeature ;
+  rdfs:label "Building And Made Surface" ;
+  rdfs:comment "A BuiltEntity that is a man‑made surface which simultaneously serves as the roof to a Building below." ;
+  rdfs:subClassOf building:Building .
+
+clayer:BuildingWithCarParkOnRoof a rdfs:Class, building:ClassOfBuildingByTopLevelFeature ;
+  rdfs:label "Building With Car Park On Roof" ;
+  rdfs:comment "A ArtificialFeature that is the temporal condition of a Building whose roof is used as a car‑parking surface." ;
+  rdfs:subClassOf building:Building .
+
+clayer:BuildingWithPathOnRoof a rdfs:Class, building:ClassOfBuildingByTopLevelFeature ;
+  rdfs:label "Building With Path On Roof" ;
+  rdfs:comment "A ArtificialFeature that is the temporal condition of a Building whose roof provides a pedestrian pathway." ;
+  rdfs:subClassOf building:Building .
+
+clayer:BuildingWithDovecot a rdfs:Class, building:ClassOfBuildingByTopLevelFeature ;
+  rdfs:label "Building And Dovecot" ;
+  rdfs:comment "A ArtificialFeature that is the temporal condition of a Building equipped with internal provision for dovecote roosting." ;
+  rdfs:subClassOf building:Building .
+
+clayer:BuildingWithLight a rdfs:Class, building:ClassOfBuildingByTopLevelFeature ;
+  rdfs:label "Building And Light" ;
+  rdfs:comment "A ArtificialFeature that is the temporal condition of a Building equipped with a light for illuminating surrounding areas." ;
+  rdfs:subClassOf building:Building .
+
+########################## Building By Completion Status ##############################
+
+clayer:BuildingUnderConstruction a rdfs:Class, building:ClassOfBuildingByCompletionStatus ;
+  rdfs:label "Building Under Construction" ;
+  rdfs:comment "A Building that is the temporal condition of a Building while construction is in progress and completion has not yet occurred." ;
+  rdfs:subClassOf building:Building .
+
+clayer:RuinedBuilding a rdfs:Class, building:ClassOfBuildingByCompletionStatus ;
+  rdfs:label "Ruined Building" ;
+  rdfs:comment "A Building that is the temporal condition of a Building when much of its fabric has decayed or collapsed so it is no longer fully functional." ;
+  rdfs:subClassOf building:Building .
+
+########################## Building Unit By Built Form ##############################
+clayer:DetachedBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByBuiltForm ;
+  rdfs:label "Detached Building Unit" ;
+  rdfs:comment "A Building Unit that is a self-contained residence that does not share any walls with another residence." ;
+  rdfs:subClassOf building:BuildingUnit .
+
+clayer:SemiDetachedBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByBuiltForm ;
+  rdfs:label "Semi-Detached Building Unit" ;
+  rdfs:comment "A Building Unit that is a residence sharing one common wall with another residence." ;
+  rdfs:subClassOf building:BuildingUnit . 
+
+clayer:EndOfTerraceBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByBuiltForm ;
+  rdfs:label "End Of Terrace Building Unit" ;
+  rdfs:comment "A Building Unit that is a residence located at the end of a row of connected residences, sharing one common wall with another residence." ;
+  rdfs:subClassOf building:BuildingUnit .
+
+clayer:MidTerraceBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByBuiltForm ;
+  rdfs:label "Mid Terrace Building Unit" ;
+  rdfs:comment "A Building Unit that is a residence located in the middle of a row of connected residences, sharing common walls with two adjacent residences." ;
+  rdfs:subClassOf building:BuildingUnit .
+
+clayer:EnclosedEndOfTerrace a rdfs:Class, building:ClassOfBuildingUnitByBuiltForm ;
+    rdfs:label "Enclosed End Of Terrace"@en-gb ;
+    rdfs:comment "A Building Unit that is at the end of a row, but has two rather than three external walls.  This could be through some addition like a conservatory." ;
+    rdfs:subClassOf building:BuildingUnit .
+
+clayer:EnclosedMidTerrace a building:ClassOfBuildingUnitByBuiltForm ;
+    rdfs:label "Enclosed Mid Terrace"@en-gb ;
+    rdfs:comment "A Building Unit that is not at the end of a row, but has one rather than two external walls.  This could be through some addition like a conservatory." ;
+    rdfs:subClassOf building:BuildingUnit .
+
+########################### Building Unit By Dwelling Type ##############################
+
+clayer:Bungalow a building:ClassOfBuildingUnitByDwellingType ;
+    rdfs:label "Bungalow"@en-gb ;
+    rdfs:comment "A `building:BuildingUnit` that is a type of low-rise residential building, typically consisting of a single story or a partial second story built into a sloped roof. Bungalows are characterised by their compact layout, often featuring a broad, covered porch, wide eaves, and a low-pitched roof." ;
+    rdfs:subClassOf building:BuildingUnit .
+
+clayer:Flat a building:ClassOfBuildingUnitByDwellingType ;
+    rdfs:label "Flat"@en-gb ;
+    rdfs:comment "A `building:BuildingUnit` that is a unit within a larger building, typically consisting of multiple rooms such as a living area, kitchen, bathroom, and one or more bedrooms. " ;
+    rdfs:subClassOf building:BuildingUnit .
+
+clayer:House a building:ClassOfBuildingUnitByDwellingType ;
+    rdfs:label "House"@en-gb ;
+    rdfs:comment "A `building:BuildingUnit` that is a class of self-contained residential dwelling which designed primarily for living purposes, typically intended to accommodate a single household or family." ;
+    rdfs:subClassOf building:BuildingUnit .
+
+clayer:Maisonette a building:ClassOfBuildingUnitByDwellingType ;
+    rdfs:label "Maisonette"@en-gb ;
+    rdfs:comment "A `building:BuildingUnit` that is a self-contained residential dwelling that occupies part of a larger `building:Building` and typically spans two or more floors. Maisonettes often have their own private entrance from the outside, rather than a shared hallway or lobby. It combines elements of both a house and an apartment, often featuring internal stairs and sometimes a small outdoor space like a balcony or garden." ;
+    rdfs:subClassOf building:BuildingUnit .
+
+clayer:ParkHome a building:ClassOfBuildingUnitByDwellingType ;
+    rdfs:label "Park Home"@en-gb ;
+    rdfs:comment "A `building:BuildingUnit` that is a single-storey, detached residential `building:StructureUnit` situated within private or local authority-run parks." ;
+    rdfs:subClassOf building:BuildingUnit .
+
+########################### Roof By Orientation ##############################
 
 clayer:NorthFacingRoof a rdfs:Class, building:RoofByCompassOrientation ;
     rdfs:label "North Facing Roof" ;
