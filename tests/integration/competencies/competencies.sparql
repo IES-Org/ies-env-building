@@ -55,7 +55,7 @@ WHERE {
       ex:Aberdeen a building:ScottishCouncilArea .
       ?dwelling building:isHeatedBy ?heating_system .
       ?heating_system building:isOperableWith ?renewable_source .
-      ?renewable_source a building:RenewableClassOfEnergyCarrierFlow .
+      ?renewable_source rdfs:subClassOf building:RenewableEnergyCarrierFlow .
 }
 
 # 6. Of what materials and the walls ans the roof of the hospital made of?

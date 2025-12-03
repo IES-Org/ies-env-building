@@ -135,21 +135,21 @@ ex:heating_system_1 a building:HeatingSystem ;
 
 ### 2.5 Renewables
 
-A renewable energy source or carrier is commonly defined as one that can be replenished at a faster rather than it is consumed. It is important to notice that renewability is not a property of an individual flow, but rather of a type of flows: once an individual flow of wood has been consumed, it is gone; instead, the renewal consists in the production of other wood flows. Therefore, renewability seems to be a property of wood as a type, rather than a property of individual wood flows. With this in mind, we propose to regiment renewability using the meta-classes `building:RenewableClassOfEnergyCarrier`, `building:NonRenewableClassOfEnergyCarrier`, and `building:PartlyRenewableClassOfEnergyCarrier`; these three will be subclasses of `building:ClassOfEnergyCarrierFlow`, which is the powertype of `building:EnergyCarrierFlow`.
+A renewable energy source or carrier is commonly defined as one that can be replenished at a faster rather than it is consumed. For representing whether an energy source is renewable or not, we propose to introduce three broad classes `building:RenewableEnergyCarrier` and `building:NonRenewableEnergyCarrier`; in addition to these two, it is also useful to have `building:PartlyRenewableEnergyCarrier`, for those fuels that consists of a mixture of substances of which some are renewable and some non-renewable, like B30K. These three will be direct subclasses of `building:EnergyCarrierFlow`.
 
-As a result, a source being renewable or not will be represented in terms of higher level instantiation, with axioms like the following:
-
-```
-building:NaturalGasFlow a building:NonRenewableClassOfEnergyCarrierFlow .
-
-building:BiodieselFlow a building:RenewableClassOfEnergyCarrierFlow .
-```
-In the case of electricity, things are more nuanced: electricity per se is neither renewable or non-renewable, but it can be renewable or not depending on the primary source that is used for its generation. With this in mind, we won't have any axiom saying that `building:ElectricityFlow` is renewable or non-renewable, but we will have axioms about of its specific subclasses:
+Consequently, a source being renewable or not will be represented in terms of subclasshood, with axioms like the following:
 
 ```
-building:SolarElectricityFlow a building:RenewableClassOfEnergyCarrierFlow .
+building:NaturalGasFlow rdfs:subClassOf building:NonRenewableEnergyCarrierFlow .
 
-building:FossilElectricityFlow a building:NonRenewableClassOfEnergyCarrierFlow .
+building:BiodieselFlow rdfs:subClassOf building:RenewableEnergyCarrierFlow .
+```
+In the case of electricity, things are more nuanced: electricity per se is neither renewable or non-renewable, but it can be renewable or not depending on the primary source that is used for its generation. With this in mind, we won't have any axiom stating that `building:ElectricityFlow` is a subclass of `building:RenewableEnergyCarrier` or `building:NonRenewableEnergyCarrier`; instead, we will have axioms about of its specific subclasses:
+
+```
+building:SolarElectricityFlow rdfs:subClassOf building:RenewableEnergyCarrierFlow .
+
+building:FossilElectricityFlow rdfs:subClassOf building:NonRenewableEnergyCarrierFlow .
 ```
 
 ### 2.6 Heating Operations and Their Emissions

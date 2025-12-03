@@ -1,5 +1,6 @@
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
 @prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix is: <http://purl.org/ontology/is/core#> .
 @prefix ndt: <http://nationaldigitaltwin.gov.uk/ontology/ndt#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -203,155 +204,155 @@ building:ClassOfEnergyCarrierFlow a rdfs:Class, ies:ClassOfClassOfElement ;
    rdfs:comment "A class of energy carrier flows - that is, a subclass of building:EnergyCarrierFlow" ;
    rdfs:subClassOf building:ClassOfElement .
 
-building:RenewableClassOfEnergyCarrierFlow a rdfs:Class, building:ClassOfClassOfElement ;
+building:RenewableEnergyCarrierFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Renewable Energy Carrier Flow" ;
-   rdfs:comment "A type of energy carrier flow (building:ClassOfEnergyCarrierFlow) that can be replenished at a faster rate than it is consumed" ;
-   rdfs:subClassOf building:ClassOfEnergyCarrierFlow .
-
-building:NonRenewableClassOfEnergyCarrierFlow a rdfs:Class, ies:ClassOfClassOfElement ;
-   rdfs:label "Non-Renewable Energy Carrier Flow" ;
-   rdfs:comment "A type of energy carrier flow (building:ClassOfEnergyCarrierFlow) that cannot be replenished at a faster rate than it is consumed" ;
-   rdfs:subClassOf ies:ClassOfEnergyCarrierFlow .
-
-building:PartlyRenewableClassOfEnergyCarrierFlow a rdfs:Class, ies:ClassOfClassOfElement ;
-   rdfs:label "Partly Renewable Energy Carrier Flow" ;
-   rdfs:comment "A type of energy carrier flow (building:ClassOfEnergyCarrierFlow) that consists of a mixture of different sources, of which some are renewable and some non-renewable" ;
-   rdfs:subClassOf ies:ClassOfEnergyCarrierFlow .
-
-building:MineralFuelFlow a rdfs:Class, building:NonRenewableClassOfEnergyCarrierFlow ;
-   rdfs:label "Mineral Fuel Flow" ;
-   rdfs:comment "An energy carrier flown that consists of naturally occurring, energy-rich matter coming from the Earth's crust" ;
+   rdfs:comment "An energy carrier flow consisting of a source that can be replenished at a faster rate than it is consumed" ;
    rdfs:subClassOf building:EnergyCarrierFlow .
 
-building:CoalFlow a rdfs:Class, building:NonRenewableClassOfEnergyCarrierFlow ;
+building:NonRenewableEnergyCarrierFlow a rdfs:Class, ies:ClassOfElement ;
+   rdfs:label "Non-Renewable Energy Carrier Flow" ;
+   rdfs:comment "An energy carrier flow consisting of a source that cannot be replenished at a faster rate than it is consumed" ;
+   rdfs:subClassOf ies:EnergyCarrierFlow .
+
+building:PartlyRenewableEnergyCarrierFlow a rdfs:Class, ies:ClassOfElement ;
+   rdfs:label "Partly Renewable Energy Carrier Flow" ;
+   rdfs:comment "An energy carrier flow consisting of a mixture of different sources, of which some are renewable and some non-renewable" ;
+   rdfs:subClassOf ies:EnergyCarrierFlow .
+
+building:MineralFuelFlow a rdfs:Class, ies:ClassOfElement ;
+   rdfs:label "Mineral Fuel Flow" ;
+   rdfs:comment "An energy carrier flown that consists of naturally occurring, energy-rich matter coming from the Earth's crust" ;
+   rdfs:subClassOf building:NonRenewableEnergyCarrierFlow .
+
+building:CoalFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Coal Flow" ;
    rdfs:comment "A mineral fuel flow that consists of coal, that is, a solid material that has more than 50 percent by mass or 70 percent by volume of carbonaceous matter produced by the compaction and hardening of altered plant remains" ;
    rdfs:subClassOf building:MineralFuelFlow .
 
-building:AnthraciteFlow a rdfs:Class, building:NonRenewableClassOfEnergyCarrierFlow ;
+building:AnthraciteFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Anthracite Flow" ;
    rdfs:comment "A coal flow that consists of anthracite, that is, a type of coal that has at least 87 percent of fixed carbon" ;
    rdfs:subClassOf building:CoalFlow .
 
-building:SmokelessCoalFlow a rdfs:Class, building:NonRenewableClassOfEnergyCarrierFlow ;
+building:SmokelessCoalFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Smokeless Coal Flow" ;
    rdfs:comment "A coal flow that consists of coal that tends to emit little or no smoke during combustion" ;
    rdfs:subClassOf building:CoalFlow .
 
-building:BituminousCoalFlow a rdfs:Class, building:NonRenewableClassOfEnergyCarrierFlow ;
+building:BituminousCoalFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Bituminous Coal Flow" ;
    rdfs:comment "A coal flow that consists of a relatively soft coal containing a tar-like substance like bitumen or asphalt" ;
    rdfs:subClassOf building:CoalFlow .
 
-building:NaturalGasFlow a rdfs:Class, building:NonRenewableClassOfEnergyCarrierFlow ;
+building:NaturalGasFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Natural Gas Flow" ;
    rdfs:comment "A mineral fuel flow that consists of natural gas, that is, a naturally occurring mixture of hydrocarbons, predominantly methane (CH4)" ;
    rdfs:subClassOf building:MineralFuelFlow .
 
-building:LPGFlow a rdfs:Class, building:NonRenewableClassOfEnergyCarrierFlow ;
+building:LPGFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "LPG Flow" ;
    rdfs:comment "A mineral fuel flow that consists of liquid petrolium gas (LPG), which is a mixture of the hydrocarbons propene, propane, butene, and butane; typical commercial mixtures can also contain ethane and ethylene, as well as the odorant mercaptan" ;
    rdfs:subClassOf building:MineralFuelFlow .
 
-building:HeatingOilFlow a rdfs:Class, building:NonRenewableClassOfEnergyCarrierFlow ;
+building:HeatingOilFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Heating Oil Flow" ;
    rdfs:comment "A mineral fuel flow that consists of a petroleum-based oil" ;
    rdfs:subClassOf building:MineralFuelFlow .
 
-building:KeroseneFlow a rdfs:Class, building:NonRenewableClassOfEnergyCarrierFlow ;
+building:KeroseneFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Kerosene Flow" ;
    rdfs:comment "A heating oil flow that consists of kerosene, which is a flammable hydrocarbon liquid distilled from crude oil and consisting mainly of saturated straight-chain and branched-chain paraffins" ;
    rdfs:subClassOf building:HeatingOilFlow .
 
-building:WoodFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
+building:WoodFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Wood Flow" ;
    rdfs:comment "An energy carrier flow that consists of wood, that is, the streghtening and nutrient-conducting tissues of trees, lianas, " ;
-   rdfs:subClassOf building:EnergyCarrierFlow .
+   rdfs:subClassOf building:RenewableEnergyCarrierFlow .
 
-building:WoodLogsFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
+building:WoodLogsFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Wood Logs Flow" ;
    rdfs:comment "A wood flow that comes in medium-sized, hand-portable chunks" ;
    rdfs:subClassOf building:WoodFlow .
 
-building:WoodChipsFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
+building:WoodChipsFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Wood Chips Flow" ;
    rdfs:comment "A wood flow that comes into small bits" ;
    rdfs:subClassOf building:WoodFlow .
 
-building:WoodPelletsFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
+building:WoodPelletsFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Wood Pellets Flow" ;
    rdfs:comment "A wood flow that comes in the form of cylinders of compressed sawdust and other wood waste" ;
    rdfs:subClassOf building:WoodFlow .
 
-building:BiofuelFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
+building:BiofuelFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Biofuel Flow" ;
    rdfs:comment "An energy carrier flow that consists of matter deriving from organic elements, such as wood, crops, or organic waste" ;
-   rdfs:subClassOf building:EnergyCarrierFlow .
+   rdfs:subClassOf building:RenewableEnergyCarrierFlow .
 
-building:BiomassFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
+building:BiomassFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Biomass Flow" ;
    rdfs:comment "A biofuel flow that comes in a solid aggregation state" ;
    rdfs:subClassOf building:BiofuelFlow .
 
-building:BiogasFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
+building:BiogasFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Biogas Flow" ;
    rdfs:comment "A biofuel flow that comes in a gaseous aggregation state" ;
    rdfs:subClassOf building:BiofuelFlow .
 
-building:LiquidBiofuelFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
+building:LiquidBiofuelFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Liquid Biofuel Flow" ;
    rdfs:comment "A biofuel flow that comes in a liquid aggregation state" ;
    rdfs:subClassOf building:BiofuelFlow .
 
-building:BiodieselFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
+building:BiodieselFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Biodiesel Flow" ;
    rdfs:comment "A liquid biofuel flow that derives from oily plants and algae or waste cooking oil" ;
    rdfs:subClassOf building:LiquidBiofuelFlow .
 
-building:FAMEFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
+building:FAMEFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "FAME Flow" ;
    rdfs:comment "A liquid biofuel flow that consists of FAME - namely, fatty acid methyl esters made by reacting vegetable oil or animal fat with methanol in a transesterification process" ;
    rdfs:subClassOf building:LiquidBiofuelFlow .
 
-building:B30KFlow a rdfs:Class, building:PartlyRenewableClassOfEnergyCarrierFlow ;
+building:B30KFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "B30K Flow" ;
    rdfs:comment "An energy carrier flow that consists of a mixture of 30% FAME and 70% kerosene by volume" ;
-   rdfs:subClassOf building:EnergyCarrierFlow .
+   rdfs:subClassOf building:PartlyRenewableEnergyCarrierFlow .
 
-building:ElectricityFlow a rdfs:Class, building:ClassOfEnergyCarrierFlow ;
+building:ElectricityFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Electricity Flow" ;
    rdfs:comment "An energy carrier flow that consists of electricity, that is, electrons that move across a conductor; electricity per se is neither renewable nor non-renewable, but it can be renewable or non-renewable depending on the primary energy source that is used for its generation" ;
    rdfs:subClassOf building:EnergyCarrierFlow .
 
-building:SolarElectricityFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
+building:SolarElectricityFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Solar Electricity Flow" ;
    rdfs:comment "An electricity flow that is generated using the energy derived from sun's radiations" ;
-   rdfs:subClassOf building:ElectricityFlow .
+   rdfs:subClassOf building:ElectricityFlow, building:RenewableEnergyCarrierFlow .
 
-building:GeothermalElectricityFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
+building:GeothermalElectricityFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Geothermal Electricity Flow" ;
    rdfs:comment "An electricity flow that is generated using the energy that is stored as heat under the surface of the solid Earth" ;
-   rdfs:subClassOf building:ElectricityFlow .
+   rdfs:subClassOf building:ElectricityFlow, building:RenewableEnergyCarrierFlow .
 
-building:WindGeneratedElectricityFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
+building:WindGeneratedElectricityFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Wind-Generated Electricity Flow" ;
    rdfs:comment "An electricity flow that is generated using the energy derived from the movement of air" ;
-   rdfs:subClassOf building:ElectricityFlow .
+   rdfs:subClassOf building:ElectricityFlow, building:RenewableEnergyCarrierFlow .
 
-building:HydroElectricityFlow a rdfs:Class, building:RenewableClassOfEnergyCarrierFlow ;
+building:HydroElectricityFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Hydro-Electricity Flow" ;
    rdfs:comment "An electricity flow that is generated using the energy derived from the movement of water" ;
-   rdfs:subClassOf building:ElectricityFlow .
+   rdfs:subClassOf building:ElectricityFlow, building:RenewableEnergyCarrierFlow .
 
-building:NuclearElectricityFlow a rdfs:Class, building:NonRenewableClassOfEnergyCarrierFlow ;
+building:NuclearElectricityFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Nuclear Electricity Flow" ;
    rdfs:comment "An electricity flow that is generated using the energy released by atomic nuclei via fission or fusion" ;
-   rdfs:subClassOf building:ElectricityFlow .
+   rdfs:subClassOf building:ElectricityFlow, building:NonRenewableEnergyCarrierFlow .
 
-building:FossilElectricityFlow a rdfs:Class, building:NonRenewableClassOfEnergyCarrierFlow ;
+building:FossilElectricityFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Fossil Electricity Flow" ;
    rdfs:comment "An electricity flow that is generated through the combustion of fossil fuel, such as coal, oil, or natural gas" ;
-   rdfs:subClassOf building:ElectricityFlow .
+   rdfs:subClassOf building:ElectricityFlow, building:NonRenewableEnergyCarrierFlow .
 
 ##############################################################
 # Relations for modelling heating systems and their fuelling #
