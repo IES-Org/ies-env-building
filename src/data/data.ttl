@@ -28,19 +28,21 @@ ex:heat_distribution_system_1 a building:RadiatorHeatDistributionSystem ;
 
 ex:year_2024 a ies:PeriodOfTime .
 
-ex:operation_2024_at_12_Napoleons_Landing a building:HeatingSystemOperation ;
+ex:2024_operation_at_12_Napoleons_Landing a building:HeatingSystemOperation ;
     ies:inPeriod ex:year_2024 .
 
-ex:12_Napoleons_Landing_state_2024 a ies:State ;
+ex:heating_system_1_in_2024 a ies:State ;
     ies:isStateOf ex:heating_system_1 ;
     ies:inPeriod ex:year_2024 ;
-    ies:isParticipantIn ex:operation_2024_at_12_Napoleons_Landing .
+    ies:isParticipantIn ex:2024_operation_at_12_Napoleons_Landing .
 
 ex:flow_1 a building:NaturalGasFlow ;
-    ies:isParticipantIn ex:operation_2024_at_12_Napoleons_Landing .
+    ies:inPeriod ex:year_2024 ;
+    ies:isParticipantIn ex:2024_operations_at_12_Napoleons_Landing .
 
 ex:emission_1 a building:CO2Emission ;
-    ies:isParticipantIn ex:operation_2024_at_12_Napoleons_Landing .
+    ies:inPeriod ex:year_2024 ;
+    ies:isParticipantIn ex:2024_operations_at_12_Napoleons_Landing .
 
 ex:emission_1 a ex:Mass_6000_kgs .
 
@@ -75,16 +77,17 @@ ex:heating_system_3 a building:ElectricRadiantHeatingSystem ;
 ex:portable_heater_1 a building:PortableHeater ;
     building:isOperableWith building:ElectricityFlow .
 
-ex:operation_2024_at_42_Alltan_Place a building:HeatingSystemOperation ;
+ex:2024_operation_at_42_Alltan_Place a building:HeatingSystemOperation ;
     ies:inPeriod ex:year_2024 .
 
-ex:42_Alltan_Place_state_2024 a ies:State ;
+ex:heating_system_2_in_2024 a ies:State ;
     ies:isStateOf ex:heating_system_2 ;
     ies:inPeriod ex:year_2024 ;
-    ies:isParticipantIn ex:operation_2024_at_42_Alltan_Place .
+    ies:isParticipantIn ex:2024_operation_at_42_Alltan_Place .
 
 ex:flow_2 a building:SolarElectricityFlow ;
-    ies:isParticipantIn ex:operation_2024_at_42_Alltan_Place .
+    ies:inPeriod ex:year_2024 ;
+    ies:isParticipantIn ex:2024_operation_at_42_Alltan_Place .
 
 ######################################
 # Multiple Residential Accommodation #
