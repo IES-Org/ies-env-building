@@ -1,12 +1,12 @@
-# Getting rid of Portions
+# Fuels and Construction Materials: Overcoming the Taxonomy-Meronomy Duality
 
 The solutions that have been used until now in the ontology of buildings for modelling heating systems fuelling and construction materials are excessively complex. In particular, the adoption of the stuff pattern (`ies:Stuff`) has led to the co-existence of parallel hierarchies of two types – namely, taxonomies and meronomies – hence significantly complicating the overall structure of the ontology. In this document, we will propose a solution for simplifying the patterns used for modelling heating systems fuelling and the construction materials of walling and roofing. 
 
-## 1. Approach by Classification
+## 1. Classification-based Approach
 
 In this section, we will explore a pattern that simply relies on the classification of heating systems and walling and roofing respectively. In the following two sub-sections, we will discuss it in the context of these two use cases. 
 
-### 1.1 Heating Systems Classification
+### 1.1 Classifying Heating Systems by Fuelling
 
 The minimal requirement for an ontological model of fuels is enabling IES and its domain extensions – particularly the ontology of buildings – to organise information about the energy sources used by the heating systems that service dwellings across the United Kingdom. For meeting such a requirement, we don’t need to directly model fuels, that is, we don’t need to define things (`ies:Thing`) that are identified with fuels or fuel types. Instead, the easiest way of meeting this minimal requirement is to define classes that group heating systems (or maybe heat producton systems) according to the energy source with which they operate. 
 
@@ -35,7 +35,7 @@ WHERE {
 
 A query like the one above would return the type of fuelling of all the heating systems used in the dwellings located in Saffron Walden. 
 
-### 1.2 Walls and Roofs Classification
+### 1.2 Walling and Roofing Classification
 
 Similarly, the minimal requirement for an ontology model of construction materials is enabling IES and its domain extension to specify the material of instances walling and roofing. As in the case of heating systems and fuels, for meeting such a requirement we don’t need to define things that are identified with construction materials *per se*. Instead, we can simply define classes that groups walling or roofing according to material constitution. For example, we would be adding classes like `building:BrickWalling`, `building:ConcreteWalling`, and `building:TileRoofing`. These classes will be subclasses of the higher-level classes `building:Walling` and `building:Roofing`. As in the case of heating systems and fuels, the material of an individual walling of roofing would be specified by stating that it is an instance of a certain class. 
 
@@ -98,7 +98,7 @@ building:ConcretePortion ies:eachMemberIsPartOf building:Concrete .
 
 In the next few sub-sections, we will see how this apparatus can be simplified.
 
-### 2.3 Dispensing with Stuff
+### 2.3 Getting Rid of Stuff
 
 When it comes to modelling specific information about fuels, one wonders whether there is any added value in having a meronomy of stuff instances too. Overall, it seems that everything that can be said by reference to stuff instances can be said – often in a logically simpler form – by reference to portions and classes of portions. For example, any assertion about a local or circumscribed part of wood (`building:Wood`) can be formalised as an assertion about a certain instance of the class `building:WoodPortion`.  
 
@@ -135,7 +135,7 @@ ex:heating_system_1 a building:HeatingSystem ;
     building:isSecondarilyOperableWith building:ElectricityFlow .
 ```
 
-### 2.5 Energy Carrier Flows and Renewables
+### 2.5 Renewables
 
 A renewable energy source or carrier is commonly defined as one that can be replenished at a faster rather than it is consumed. It is important to notice that renewability is not a property of an individual flow, but rather of a type of flows: once an individual flow of wood has been consumed, it is gone; instead, the renewal consists in the production of other wood flows. Therefore, renewability seems to be a property of wood as a type, rather than a property of individual wood flows. With this in mind, we propose to regiment renewability using the meta-classes `building:RenewableClassOfEnergyCarrier`, `building:NonRenewableClassOfEnergyCarrier`, and `building:PartlyRenewableClassOfEnergyCarrier`; these three will be subclasses of `building:ClassOfEnergyCarrierFlow`, which is the powertype of `building:EnergyCarrierFlow`.
 
@@ -154,7 +154,7 @@ building:SolarElectricityFlow a building:RenewableClassOfEnergyCarrierFlow .
 building:FossilElectricityFlow a building:NonRenewableClassOfEnergyCarrierFlow .
 ```
 
-### 2.6 Heating Operations and Emissions
+### 2.6 Heating Operations and Their Emissions
 
 As we have seen in the previous section, one of the main reasons for positing countable units of fuels is that it facilitates the modelling of a type of events that we are interested in, namely heating operations. With this in mind, we propose to add a dedicated class `building:HeatingSystemOperation`: a heating system operation is an event that consists in a heating system functioning.
 
@@ -182,7 +182,7 @@ ex:emission_1 a building:CO2Emission ;
     ies:isParticipantIn ex:heating_system_1 .
 ```
 
-## 3. Construction Materials by Classification
+## 3. Classifying Walling and Roofing by Material
 
 In the case of heating systems and their fuelling, we have decided to model countable units of energy sources because it facilitates the modelling of events like operations and emissions. By contrast, in the case of construction materials there is currently no type of events that we need to model. Consequently, a classification-based approach is still preferable because of its simplicity: for specifying the material constitution of walling(s) and roofing(s), we will simply define classes like `building:BrickWalling`, `building:ConcreteWalling`, `building:TimberFrameWalling`, `building:ClayRoofing`, and `building:ConcreteRoofing`. These classes group instances of walling and roofing according to their material, so they are instances of the meta-classes `building:WallingByMaterial` and `building:RoofingByMaterial` respectively. For representing the fact that a wall has a certain material composition, we will simply use instantiation statements:
 
