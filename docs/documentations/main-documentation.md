@@ -108,17 +108,11 @@ When it comes to heating systems and fuels, our key requirement is to be able to
 ex:heating_system_1 building:isOperableWith building:NaturalGasPortion . 
 '''
 
-Similarly, a built element being made of a certain type of material can be represented using a dedicated relation building:isMadeOf, which will have building:BuiltElement as domain and the meta-class building:ClassOfConstructionMaterial as range: 
-
-'''
-ex:wall_1 building:isMadeOf building:ConcretePortion . 
-'''
-
 Since in the ontology we normally use classes and taxonomy for organising concepts hierarchically, and since even in this case we can fulfil all our modelling needs with a taxonomy, there is no need to maintain a duality of taxonomy and meronomy. Therefore, a significant simplification of the ontology can be made by just removing the meronomy revolving around the concept of stuff (`ies:Stuff`). A further argument in favour of this simplification is that IES’s stuff pattern is currently ill-defined, and thus we don’t know whether the way in which we have been using it is the one originally intended by the developers of IES Common. 
 
 ### 2.4 From Portions in General to Flows
 
-We have seen that positing circumscribed, countable units of fuels has various advantages over introducing classes that group heating systems according to their fuelling, and we have temporarily called those units "portions". That being said, for meeting our current requirements there is no need for modelling portions or amounts of fuels in general. Instead, we only need to focus on the countable units that are involved in the operations of heating systems: with this in mind, the countable units of fuels that we are concerned with can be viewed as *flows*. The concept of a flow has already been regimented with the class `ies:Flow`, which has been target of dedicated ontology work in the past. With this in mind, a model of fuels revolving around the concept of a flow is already on solid foundations. Flows has been defined in the following way:
+We have seen that positing circumscribed, countable units of fuels has various advantages over introducing classes that group heating systems according to their fuelling, and we have temporarily called those units "portions"; in fact, works on ontology design methodology recommend using countable concepts whenever possible (Arp, Smith & Spear 2015). That being said, for meeting our current requirements there is no need for modelling portions or amounts of fuels in general: instead, we only need to focus on the countable units that are involved in the operations of heating systems. With this in mind, the countable units of fuels that we are concerned with can be viewed as *flows*. The concept of a flow has already been regimented with the class `ies:Flow`, which has been target of dedicated ontology work in the past. With this in mind, a model of fuels revolving around the concept of a flow is already on solid foundations. Flows are currently defined in the following way:
 
 ```
 ies:Flow rdfs:comment "A state that is the matter, energy or signal that crosses a surface or passes along a path" .
@@ -140,6 +134,7 @@ ex:heating_system_1 a building:HeatingSystem ;
     building:isMainlyOperableWith building:NaturalGasFlow ;
     building:isSecondarilyOperableWith building:ElectricityFlow .
 ```
+
 ### 2.5 Energy Carrier Flows and Renewables
 
 A renewable energy source or carrier is commonly defined as one that can be replenished at a faster rather than it is consumed. It is important to notice that renewability is not a property of an individual flow, but rather of a type of flows: once an individual flow of wood has been consumed, it is gone; instead, the renewal consists in the production of other wood flows. Therefore, renewability seems to be a property of wood as a type, rather than a property of individual wood flows. With this in mind, we propose to regiment renewability using the meta-classes `building:RenewableClassOfEnergyCarrier`, `building:NonRenewableClassOfEnergyCarrier`, and `building:PartlyRenewableClassOfEnergyCarrier`; these three will be subclasses of `building:ClassOfEnergyCarrierFlow`, which is the powertype of `building:EnergyCarrierFlow`.
@@ -186,7 +181,6 @@ ex:heating_operation_1 a building:HeatingOperation ;
 ex:emission_1 a building:CO2Emission ;
     ies:isParticipantIn ex:heating_system_1 .
 ```
-
 
 ## 3. Construction Materials by Classification
 
