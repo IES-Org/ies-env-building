@@ -17,12 +17,12 @@ WHERE {
       ?heating_system building:isMainlyOperableWith ?class_of_energy_carrier .
    }
 
-# 2. What is the main energy source of the central heating system of 42 Alltan Place?
+# 2. What is the main energy source of the main heating system of 42 Alltan Place?
 
 SELECT ?class_of_energy_carrier
 WHERE {
-      ex:42_Alltan_Place building:isHeatedBy ?heating_system .
-      ?heating_system a building:CentralHeatingSystem .
+      ex:42_Alltan_Place building:isPrimarilyHeatedBy ?heating_system .
+      ?heating_system a building:HeatingSystem .
       ?heating_system building:isMainlyOperableWith ?class_of_energy_carrier .
    }
 
@@ -42,18 +42,18 @@ WHERE {
       ?dwelling a building::Dwelling .
       ?dwelling ies:inLocation ex:Aberdeen .
       ex:Aberdeen a building:ScottishCouncilArea .
-      ?dwelling building:isHeatedBy ?heating_system .
+      ?dwelling building:isPrimarilyHeatedBy ?heating_system .
       ?heating_system building:isMainlyOperableWith building:NaturalGasFlow .
 }
 
-# 5. What dwellings in the Aberdeen council area are heated by some renewable source - and what is the source?
+# 5. What dwellings in the Aberdeen council area are primarily heated by some renewable source - and what is the source?
 
 SELECT ?renewable_source
 WHERE {
       ?dwelling a building::Dwelling .
       ?dwelling ies:inLocation ex:Aberdeen .
       ex:Aberdeen a building:ScottishCouncilArea .
-      ?dwelling building:isHeatedBy ?heating_system .
+      ?dwelling building:isPrimarilyHeatedBy ?heating_system .
       ?heating_system building:isOperableWith ?renewable_source .
       ?renewable_source rdfs:subClassOf building:RenewableEnergyCarrierFlow .
 }
@@ -74,7 +74,7 @@ WHERE {
 
 SELECT ?value_in_kgs
 WHERE {
-      ex:12_Napoleons_Landing building:isHeatedBy ?heating_system .
+      ex:12_Napoleons_Landing building:isPrimarilyHeatedBy ?heating_system .
       ?heating_system ies:isParticipantIn ?operation .
       ?operation a building::HeatingSystemOperation .
       ?operation ies:inPeriod ex:year_2024 .

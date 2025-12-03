@@ -16,7 +16,7 @@ ex:Sandown a building:CivilParish .
 
 ex:12_Napoleons_Landing a building:Dwelling ;
     ies:inLocation ex:Sandown ;
-    building:isHeatedBy ex:heating_system_1 .
+    building:isPrimarilyHeatedBy ex:heating_system_1 .
 
 ex:heating_system_1 building:isMainlyOperableWith building:NaturalGasFlow .
 
@@ -59,9 +59,9 @@ ex:Inverness a building:ScottishCouncilArea .
 
 ex:42_Alltan_Place a building:Dwelling ;
     ies:inLocation ex:Inverness ;
-    building:isHeatedBy ex:heating_system_2 ;
-    building:isHeatedBy ex:heating_system_3 ;
-    building:isHeatedBy ex:portable_heater_1.
+    building:isPrimarilyHeatedBy ex:heating_system_2 ;
+    building:isSecondarilyHeatedBy ex:heating_system_3 ;
+    building:isSecondarilyHeatedBy ex:portable_heater_1.
 
 ex:walling_1 a building:TimberFrameWalling ;
     ies:isPartOf ex:42_Alltan_Place .
@@ -118,8 +118,8 @@ ex:Aberdeen a building:ScottishCouncilArea .
 
 ex:6_Rosemount_Terrace a building:Dwelling ;
     ies:inLocation ex:Aberdeen ;
-    building:isHeatedBy ex:heating_system_4 ;
-    building:isHeatedBy ex:portable_heater_2 .
+    building:isPrimarilyHeatedBy ex:heating_system_4 ;
+    building:isSecondarilyHeatedBy ex:portable_heater_2 .
 
 ex:walling_1 a building:GraniteWalling ;
     ies:isPartOf ex:6_Rosemount_Terrace .
