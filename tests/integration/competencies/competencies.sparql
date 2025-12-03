@@ -1,11 +1,12 @@
-prefix ies: <http://ies.data.gov.uk/ontology/ies4#>
 prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
-prefix ex: <http://example.com/> 
+prefix ex: <http://example.com/>
+prefix ies: <http://ies.data.gov.uk/ontology/ies4#>
 prefix ndt: <http://nationaldigitaltwin.gov.uk/ontology/ndt#>
+prefix owl: <http://www.w3.org/2002/07/owl#>
+prefix qudt: <http://qudt.org/schema/qudt/>
 prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-prefix owl: <http://www.w3.org/2002/07/owl#> 
-
+prefix unit: <http://qudt.org/schema/qudt/Unit/>
 
 # 1. What is the main energy source of the heating system of 12 Napoleons Landing?
 
@@ -67,4 +68,20 @@ WHERE {
       ?roof ies:isPartOf ex:hospital_1 .
       ?roofing a ?roofing_material .
       ?roofing_material a building:RoofingByMaterial .
+}
+
+# 7. How many kilograms of CO2 were released by the main heating system of 12 Napoleons Landing over 2024?
+
+SELECT ?value
+WHERE {
+      ex:12_Napoleons_Landing building:isHeatedBy ?heating_system .
+      ?heating_system ies:isParticipantIn ?operation .
+      ?operation a building::HeatingSystemOperation .
+      ?operation ies:inPeriod ex:year_2024 .
+      ?emission ies:isParticipantIn ?operation .
+      ?emission a building:CO2Emission .
+      ?emission a ?mass .
+      ?mass a ies:Mass .
+      ?mass qudt:hasUnit unit:KiloGM .
+      ?mass qudt:value ?value . 
 }
