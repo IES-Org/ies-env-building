@@ -46,11 +46,9 @@ ex:emission_1 a building:CO2Emission ;
 
 ex:emission_1 a ex:Mass_6000_kgs .
 
-ex:Mass_6000_kgs a ies:Mass .
-
-ex:Mass_6000_kgs qudt:value "6000"^^xsd:double .
-
-ex:Mass_6000_kgs qudt:hasUnit unit:KiloGM .
+ex:Mass_6000_kgs a ies:Mass ;
+    qudt:hasUnit unit:KiloGM ;
+    qudt:value "6000"^^xsd:double .
 
 
 ###################

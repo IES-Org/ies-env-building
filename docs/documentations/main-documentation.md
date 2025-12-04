@@ -174,9 +174,9 @@ ex:heating_operation_1 a building:HeatingOperation ;
 ex:emission_1 a building:CO2Emission ;
     ies:isParticipantIn ex:heating_system_1 .
 
-ex:Emission a ex:mass_6000_kgs .
+ex:Emission a ex:Mass_6000_kgs .
 
-ex:mass_6000_kgs a ies:Mass ;
+ex:Mass_6000_kgs a ies:Mass ;
     qudt:hasUnit unit:KiloGM ;
     qudt:value "6000"^^xsd:double .
 ```
