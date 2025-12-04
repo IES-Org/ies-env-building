@@ -57,7 +57,7 @@ building:SteelFrameWalling a rdfs:Class, building:WallingByMaterial ;
 
 building:GlassWalling a rdfs:Class, building:WallingByMaterial ;
    rdfs:label "Glass Walling" ;
-   rdfs:comment "A walling that consists of sheets of glass" ;
+   rdfs:comment "A walling that consists of sheets or panels of glass" ;
    rdfs:subClassOf building:Walling .
 
 building:PolycarbonateWalling a rdfs:Class, building:WallingByMaterial ;
@@ -72,7 +72,7 @@ building:BrickCladdedWalling a rdfs:Class, building:WallingByMaterial ;
 
 building:SlateCladdedWalling a rdfs:Class, building:WallingByMaterial ;
    rdfs:label "Slate-Cladded Walling" ;
-   rdfs:comment "A walling that is cladded with sheets of slate, which is a fine-grained, foliated, homogenous, metamorphic rock" ;
+   rdfs:comment "A walling that is cladded with sheets of slate - which is a fine-grained, foliated, homogenous, metamorphic rock" ;
    rdfs:subClassOf building:Walling .
 
 building:TimberCladdedWalling a rdfs:Class, building:WallingByMaterial ;
@@ -87,16 +87,26 @@ building:FibreCementCladdedWalling a rdfs:Class, building:WallingByMaterial ;
 
 building:MetalCladdedWalling a rdfs:Class, building:WallingByMaterial ;
    rdfs:label "Metal-Cladded Walling" ;
-   rdfs:comment "A walling that is cladded with sheets of metal" ;
+   rdfs:comment "A walling that is cladded with sheets or panels of metal" ;
    rdfs:subClassOf building:Walling .
 
 ##############################
 # Class of roofs by material #
 ##############################
 
+building:ClayOrStoneRoofing a rdfs:Class, building:RoofingByMaterial ;
+   rdfs:label "Clay Or Stone Roofing" ;
+   rdfs:comment "A roofing that is made of clay tiles or of sheets or stiles of stone" ;
+   rdfs:subClassOf building:Roofing .
+
 building:ClayRoofing a rdfs:Class, building:RoofingByMaterial ;
    rdfs:label "Clay Roofing" ;
    rdfs:comment "A roofing that is made of clay tiles" ;
+   rdfs:subClassOf building:ClayOrStoneRoofing .
+
+building:StoneRoofing a rdfs:Class, building:RoofingByMaterial ;
+   rdfs:label "Stone Roofing" ;
+   rdfs:comment "A roofing that is made of tiles or sheets of stone" ;
    rdfs:subClassOf building:ClayOrStoneRoofing .
 
 building:ConcreteRoofing a rdfs:Class, building:RoofingByMaterial ;
@@ -107,16 +117,6 @@ building:ConcreteRoofing a rdfs:Class, building:RoofingByMaterial ;
 building:MetalRoofing a rdfs:Class, building:RoofingByMaterial ;
    rdfs:label "Metal Roofing" ;
    rdfs:comment "A roofing that is made of metal panels or sheets" ;
-   rdfs:subClassOf building:Roofing .
-
-building:StoneRoofing a rdfs:Class, building:RoofingByMaterial ;
-   rdfs:label "Stone Roofing" ;
-   rdfs:comment "A roofing that is made of tiles or sheets of stone" ;
-   rdfs:subClassOf building:ClayOrStoneRoofing .
-
-building:ClayOrStoneRoofing a rdfs:Class, building:RoofingByMaterial ;
-   rdfs:label "Clay Or Stone Roofing" ;
-   rdfs:comment "A roofing that is made of clay tiles or of sheets or stiles of stone" ;
    rdfs:subClassOf building:Roofing .
 
 building:SlateRoofing a rdfs:Class, building:RoofingByMaterial ;
@@ -152,7 +152,7 @@ building:AsbestosRoofing a rdfs:Class, building:RoofingByMaterial ;
 building:WaterproofMembraneRoofing a rdfs:Class, building:RoofingByMaterial ;
    rdfs:label "Waterproof Membrane Roofing" ;
    rdfs:comment "A roofing that consists of solid surface covered with a continuous watertight barrier" ;
-   rdfs:subClassOf building:Roofing .
+   rdfs:subClassOf building:ConcreteOrWaterprofMembraneRoofing .
 
 building:BitumenRoofing a rdfs:Class, building:RoofingByMaterial ;
    rdfs:label "Bitumen Roofing" ;
@@ -161,12 +161,12 @@ building:BitumenRoofing a rdfs:Class, building:RoofingByMaterial ;
 
 building:GreenRoofing a rdfs:Class, building:RoofingByMaterial ;
    rdfs:label "Green Roofing" ;
-   rdfs:comment "A roofing that consists of a waterproof membrane that is partly or completely covered with vegetation and a growing medium" ;
+   rdfs:comment "A waterproof membrane roofing whose waterproof membrane that is partly or completely covered with vegetation and a growing medium" ;
    rdfs:subClassOf building:WaterproofMembraneRoofing .
 
 building:ConcreteOrWaterproofMembraneRoofing a rdfs:Class, building:RoofingByMaterial ;
    rdfs:label "Concrete Or Waterproof Membrane Roofing" ;
-   rdfs:comment "A roofing that is either made of concrete or consists of a solid surface covered with continuous a water-tight barrier" ;
+   rdfs:comment "A roofing that is either made of concrete or consists of a solid surface covered with a continuous water-tight barrier" ;
    rdfs:subClassOf building:Roofing .
 
 building:FabricRoofing a rdfs:Class, building:RoofingByMaterial ;
@@ -256,7 +256,7 @@ building:LPGFlow a rdfs:Class, ies:ClassOfElement ;
 
 building:HeatingOilFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Heating Oil Flow" ;
-   rdfs:comment "A mineral fuel flow that consists of a petroleum-based oil" ;
+   rdfs:comment "A mineral fuel flow that consists of some petroleum-based oil that is typically used for fuelling heating systems" ;
    rdfs:subClassOf building:MineralFuelFlow .
 
 building:KeroseneFlow a rdfs:Class, ies:ClassOfElement ;
@@ -266,7 +266,7 @@ building:KeroseneFlow a rdfs:Class, ies:ClassOfElement ;
 
 building:WoodFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Wood Flow" ;
-   rdfs:comment "An energy carrier flow that consists of wood, that is, the streghtening and nutrient-conducting tissues of trees, lianas, " ;
+   rdfs:comment "An energy carrier flow that consists of wood, that is, the streghtening and nutrient-conducting tissues of trees, lianas, and shrubs" ;
    rdfs:subClassOf building:RenewableEnergyCarrierFlow .
 
 building:WoodLogsFlow a rdfs:Class, ies:ClassOfElement ;
@@ -379,19 +379,19 @@ building:isSecondarilyOperableWith a owl:ObjectProperty ;
    rdfs:range building:ClassOfEnergyCarrierFlow ;
    rdfs:subPropertyOf building:isOperableWith .
 
-#####################
-# Device operations #
-#####################
+###############################
+# Technical System Operations #
+###############################
 
 building:TechnicalSystemOperation a owl:ObjectProperty ;
-   rdfs:label "Device Operation" ;
+   rdfs:label "Technical System Operation" ;
    rdfs:comment "An event that consists in a technical system state functioning; one of the core participants of a technical system operation is the technical system itself or a state of it" ;
    rdfs:subClassOf ies:Event .
 
 building:HeatingSystemOperation a owl:ObjectProperty ;
    rdfs:label "Heating System Operation" ;
-   rdfs:comment "A technical system operation that consists in a heating system or a state of a heating system functioning; the core participants of a heating system operation are the heating system (or state) itself and the energy carrier flow powering it" ;
-   rdfs:subClassOf ies:DeviceOperation .
+   rdfs:comment "A technical system operation that consists in a heating system or a state of a heating system functioning; the core participants of a heating system operation are the heating system (or a state of it) itself and the energy carrier flow powering it" ;
+   rdfs:subClassOf building:TechnicalSystemOperation .
 
 #############
 # Emissions #
@@ -405,7 +405,7 @@ building:Emission a rdfs:Class, building:ClassOfElement ;
 building:CarbonEmission a rdfs:Class, building:ClassOfElement ;
    rdfs:label "Carbon Emission" ;
    rdfs:comment "An emission that consists of carbon-based gases; carbon emissions are among the main causes of anthropogenic climate change; among carbon emissions, the most impactful on atmosphere are carbon dioxide emissions and methane emissions" ;
-   rdfs:subClassOf ies:Emission, ies:EventParticipant . 
+   rdfs:subClassOf ies:Emission . 
 
 building:CO2Emission a rdfs:Class, building:ClassOfElement ;
    rdfs:label "CO2 Emission" ;
@@ -417,21 +417,21 @@ building:MethaneEmission a rdfs:Class, building:ClassOfElement ;
    rdfs:comment "A carbon emission that consists of methane (CH4)" ;
    rdfs:subClassOf ies:CarbonEmission .
 
-#############################################
-# Revisions to the heating systems taxonomy #
-#############################################
+################################################
+# Revisions of the taxonomy of heating systems #
+################################################
 
-building:RadiatorHeatDistributionSystem a rdfs:Class ;
+building:RadiatorHeatDistributionSystem a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Radiator Heat Distribution System" ;
    rdfs:comment "A heat distribution system that operates by circulating hot water - either liquid or as steam - through a network of pipes and radiators" ;
    rdfs:subClassOf building:HeatDistributionSystem .
 
-building:RadiatorHydronicHeatDistributionSystem a rdfs:Class ;
+building:RadiatorHydronicHeatDistributionSystem a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Radiator Hydronic Heat Distribution System" ;
    rdfs:comment "A radiator heat distribution system that operates by circulating hot liquid water through a network of pipes and radiators" ;
    rdfs:subClassOf building:HydronicHeatDistributionSystem, building:RadiatorHeatDistributionSystem .
 
-building:RadiatorSteamHeatDistributionSystem a rdfs:Class ;
+building:RadiatorSteamHeatDistributionSystem a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Radiator Steam Heat Distribution System" ;
    rdfs:comment "A radiator heat distribution system that operates by circulating hot water steam through a network of pipes and radiators" ;
    rdfs:subClassOf building:SteamHeatDistributionSystem, building:RadiatorHeatDistributionSystem .
