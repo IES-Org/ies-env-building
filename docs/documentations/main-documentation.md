@@ -121,7 +121,9 @@ For saying that a heating system can operate with a given source, we propose to 
 
 Overall, we propose to construct a taxonomy of energy carrier flows. Some obvious classes in the taxonomy will be `building:NaturalGasFlow`, `building:CoalFlow`, `building:BiofuelFlow`, and `building:ElectricityFlow`, as well as more specific subclasses like `building:AnthraciteFlow` and `building:Biodiesel`. Besides these classes, it is also useful to have the broad, overarching class `building:MineralFuelFlow`, which is needed when the information that we have to model is under-specified. All of these will be direct or indirect subclasses of `building:EnergyCarrierFlow`.
 
-Sources like solar energy and wind energy are to be handle differently, since they are not directly involved in heating systems operations. Instead, they are primary energy sources that are used for generating electricity - which is then used for powering heating systems. With this in mind, we propose to define various subclasses of `building:ElectricityFlow`, which will differ depending on the primary source that is used for the generation of the electricity flow: as a result, we will have classes like `building:SolarElectricityFlow` and `building:HydroElectricityFlow`. 
+Sources like solar energy and wind energy are to be handle differently, since they are not directly involved in heating systems operations. Instead, they are primary energy sources that are used for generating electricity - which is then used for powering heating systems. With this in mind, we propose to define various subclasses of `building:ElectricityFlow`, which will differ depending on the primary source that is used for the generation of the electricity flow: as a result, we will have classes like `building:SolarElectricityFlow`, `building:HydroElectricityFlow`, and `building:FossilElectricityFlow`. 
+
+### 2.5 Main Fuels and Secondary Fuels
 
 In our data, it is often detailed which among multiple energy sources is the main one, and which are secondary or supplementary. With this in mind, it is useful to have two specialised sub-relations of `building:isOperableWith`, namely `building:isMainlyOperableWith` and `building:isSecondarilyOperableWith`: the former will be used to say that a certain source is the main one, whereas the latter will be used for saying that a certain source is a secondary one.
 
@@ -133,7 +135,7 @@ ex:heating_system_1 a building:HeatingSystem ;
     building:isSecondarilyOperableWith building:ElectricityFlow .
 ```
 
-### 2.5 Renewables
+### 2.6 Renewables
 
 A key requirement for our use case is to be able to represent whether an energy source is renewable or not. To meet ths requirement, we propose to introduce the classes `building:RenewableEnergyCarrier` and `building:NonRenewableEnergyCarrier`; in addition to these two, it is also useful to have `building:PartlyRenewableEnergyCarrier`, for those fuels that consists of a mixture of substances of which some are renewable and some non-renewable, like B30K. These three will be direct subclasses of `building:EnergyCarrierFlow`.
 
@@ -152,7 +154,7 @@ building:SolarElectricityFlow rdfs:subClassOf building:RenewableEnergyCarrierFlo
 building:FossilElectricityFlow rdfs:subClassOf building:NonRenewableEnergyCarrierFlow .
 ```
 
-### 2.6 Heating Operations and Their Emissions
+### 2.7 Heating Operations and Their Emissions
 
 As we have seen in the previous section, one of the main reasons for positing countable units of fuels is that it facilitates the modelling of a type of events that we are interested in, namely heating operations. With this in mind, we propose to add a dedicated class `building:HeatingSystemOperation`: a heating system operation is an event that consists in a heating system functioning.
 
