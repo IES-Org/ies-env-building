@@ -186,6 +186,23 @@ clayer:ParkHome a building:ClassOfBuildingUnitByDwellingType ;
     rdfs:comment "A `building:BuildingUnit` that is a single-storey, detached residential `building:StructureUnit` situated within private or local authority-run parks." ;
     rdfs:subClassOf building:BuildingUnit .
 
+########################### Building Unit By Functional Purpose ##############################
+
+clayer:ResidentialBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByFunctionalPurpose ;
+    rdfs:label "Residential Building Unit" ;
+    rdfs:comment "A Building Unit that is designed and used primarily for residential purposes, providing living accommodations for individuals or families." ;
+    rdfs:subClassOf building:BuildingUnit .
+
+clayer:CommercialBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByFunctionalPurpose ;
+    rdfs:label "Commercial Building Unit" ;
+    rdfs:comment "A Building Unit that is designed and used primarily for commercial purposes, such as offices, retail spaces, or service establishments." ;
+    rdfs:subClassOf building:BuildingUnit .
+
+clayer:IndustrialBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByFunctionalPurpose ;
+    rdfs:label "Industrial Building Unit" ;
+    rdfs:comment "A Building Unit that is designed and used primarily for industrial purposes, such as manufacturing, warehousing, or distribution." ;
+    rdfs:subClassOf building:BuildingUnit .
+
 ########################### Roof By Orientation ##############################
 
 clayer:NorthFacingRoof a rdfs:Class, building:RoofByCompassOrientation ;
