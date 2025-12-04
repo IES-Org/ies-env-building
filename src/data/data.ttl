@@ -46,7 +46,7 @@ ex:emission_1 a building:CO2Emission ;
 
 ex:emission_1 a ex:Mass_6000_kgs .
 
-ex:Mass_6000_kgs a ies:ClassOfElement, ies:Mass .
+ex:Mass_6000_kgs a ies:Mass .
 
 ex:Mass_6000_kgs qudt:value "6000"^^xsd:double .
 
@@ -68,7 +68,7 @@ ex:42_Alltan_Place a building:Dwelling ;
 ex:walling_1 a building:TimberFrameWalling ;
     ies:isPartOf ex:42_Alltan_Place .
 
-ex:heating_system_2 a building:AirSourceHeatPump, building:CentralHeatingSystem ;
+ex:heating_system_2 a building:AirSourceHeatPump ;
     building:isOperableWith building:ElectricityFlow .
 
 ex:heating_system_3 a building:ElectricRadiantHeatingSystem ;
