@@ -135,7 +135,7 @@ ex:heating_system_1 a building:HeatingSystem ;
 
 ### 2.5 Renewables
 
-A renewable energy source or carrier is commonly defined as one that can be replenished at a faster rather than it is consumed. For representing whether an energy source is renewable or not, we propose to introduce three broad classes `building:RenewableEnergyCarrier` and `building:NonRenewableEnergyCarrier`; in addition to these two, it is also useful to have `building:PartlyRenewableEnergyCarrier`, for those fuels that consists of a mixture of substances of which some are renewable and some non-renewable, like B30K. These three will be direct subclasses of `building:EnergyCarrierFlow`.
+A key requirement for our use case is to be able to represent whether an energy source is renewable or not. To meet ths requirement, we propose to introduce the classes `building:RenewableEnergyCarrier` and `building:NonRenewableEnergyCarrier`; in addition to these two, it is also useful to have `building:PartlyRenewableEnergyCarrier`, for those fuels that consists of a mixture of substances of which some are renewable and some non-renewable, like B30K. These three will be direct subclasses of `building:EnergyCarrierFlow`.
 
 Consequently, a source being renewable or not will be represented in terms of subclasshood, with axioms like the following:
 
@@ -156,14 +156,9 @@ building:FossilElectricityFlow rdfs:subClassOf building:NonRenewableEnergyCarrie
 
 As we have seen in the previous section, one of the main reasons for positing countable units of fuels is that it facilitates the modelling of a type of events that we are interested in, namely heating operations. With this in mind, we propose to add a dedicated class `building:HeatingSystemOperation`: a heating system operation is an event that consists in a heating system functioning.
 
-Since its definition presupposes a more general concept of an operation, we also propose to add the super-class `building:TechnicalSystemOperation`:
+Since its definition presupposes a more general concept of an operation, we also propose to add the super-class `building:TechnicalSystemOperation`, which will encompass all events that consist in a heating system functioning. `building:TechnicalSystemOperation` will be a direct subclass of `ies:Event`, whereas `building:HeatingSystemOperation` will be a subclass of `building:TechnicalSystemOperation`.
 
-```
-building:TechnicalSystemOperation rdfs:comment "An event that consists in a technical system state functioning" .
-```
-`building:TechnicalSystemOperation` will be a direct subclass of `ies:Event`; `building:HeatingSystemOperation` will be a subclass of `building:TechnicalSystemOperation`.
-
-Once we have an ontological model of technical system operations, we can easily accommodate emissions among the participants in an operation. Since they also consist of matter travelling in given direction - out of a technical system, into the atmosphere - emissions can also be viewed as flows: therefore, we propose to treat `building:Emission` as a subclass of `ies:Flow`.
+Once we have an ontological model of technical system operations, we can easily accommodate emissions among the participants in an operation. Since they consist of matter travelling in given direction - out of a technical system, into the atmosphere - emissions can be viewed as flows: therefore, we propose to treat `building:Emission` as a subclass of `ies:Flow`.
 
 Among emissions, we are particularly interested in carbon emissions, since those are the ones that contribute the most to climate change. With this in mind, we propose to add a class `building:CarbonEmission`, which will be a subclass of `buiding:Emission`. Finally, we will have specific subclasses for the two most concerning types of carbon emissions: `building:CO2Emission` and `building:MethaneEmission`.
 
@@ -178,6 +173,12 @@ ex:heating_operation_1 a building:HeatingOperation ;
 
 ex:emission_1 a building:CO2Emission ;
     ies:isParticipantIn ex:heating_system_1 .
+
+ex:Emission a ex:mass_6000_kgs .
+
+ex:mass_6000_kgs a ies:Mass ;
+    qudt:hasUnit unit:KiloGM ;
+    qudt:value "6000"^^xsd:double .
 ```
 
 ## 3. Classifying Walling and Roofing by Material
