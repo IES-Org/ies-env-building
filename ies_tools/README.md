@@ -9,7 +9,6 @@ These common tools are maintained in the [IES Ontology Template][ont-template] r
 A collection of automation tools for IES projects. Currently, includes:
 - GitHub automation tools for managing issues and workflows
 - Build tools for diagrams, ontology formats, and validation
-- Just script automation for common tasks
 
 ## Directory Structure
 ```ascii
@@ -59,13 +58,6 @@ poetry run gh-tools sync
 ```
 
 Run `poetry run gh-tool --help` or `poetry run ies-build --help` to see all available commands.
-
-### Justfile
-The Justfile provides a set of common tasks for IES projects. To see all available tasks, run:
-
-```bash
-just --list
-```
 
 ## Contributing
   1. Make changes in [IES Ontology Template repository][ont-template]
