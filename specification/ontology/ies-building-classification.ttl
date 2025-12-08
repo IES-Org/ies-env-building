@@ -203,6 +203,25 @@ clayer:IndustrialBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByFuncti
     rdfs:comment "A Building Unit that is designed and used primarily for industrial purposes, such as manufacturing, warehousing, or distribution." ;
     rdfs:subClassOf building:BuildingUnit .
 
+########################### Building Unit By Tenure ##############################
+
+clayer:OwnerOccupiedBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByTenure ;
+    rdfs:label "Owner Occupied Building Unit" ;
+    rdfs:comment "A Building Unit that is occupied by the individual or entity that owns it." ;
+    rdfs:subClassOf building:BuildingUnit .
+
+# private rental sector
+clayer:PrivatelyRentedBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByTenure ;
+    rdfs:label "Privately Rented Building Unit" ;
+    rdfs:comment "A Building Unit that is rented out by a private landlord to tenants." ;
+    rdfs:subClassOf building:BuildingUnit . 
+
+# social housing
+clayer:SocialHousingBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByTenure ;
+    rdfs:label "Social Housing Building Unit" ;
+    rdfs:comment "A Building Unit that is provided by government or non-profit organizations to individuals or families in need of affordable housing." ;
+    rdfs:subClassOf building:BuildingUnit .
+
 ########################### Roof By Orientation ##############################
 
 clayer:NorthFacingRoof a rdfs:Class, building:RoofByCompassOrientation ;

@@ -209,6 +209,28 @@ The complete list of built-in values is set out below:
 - Maisonette
 - ParkHome
 
+### Building Unit By Tenure
+
+The following snippet shows the definition and single value.
+
+```
+building:ClassOfBuildingUnitByTenure a rdfs:Class ;
+    rdfs:label "Class Of Building Unit By Tenure"@en-gb ;
+    rdfs:comment "A `building:ClassOfBuildingUnit` that classifies `building:BuildingUnit` by its tenure or ownership status." ;
+    rdfs:subClassOf building:ClassOfBuildingUnit .  
+
+clayer:OwnerOccupiedBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByTenure ;
+    rdfs:label "Owner Occupied Building Unit" ;
+    rdfs:comment "A Building Unit that is occupied by the individual or entity that owns it." ;
+    rdfs:subClassOf building:BuildingUnit .
+```
+
+The complete list of built-in values is set out below:
+
+- OwnerOccupiedBuildingUnit
+- PrivatelyRentedBuildingUnit
+- SocialHousingBuildingUnit
+
 ---
 
 We are asserting, inter alia, that: Stage 1 is a state of the structure that had the structure unit, the Villa, as (the only) part of it, and the villa was used as a residential dwelling; Stage 2 is a state of the structure where the villa was used used for medical or health care; finally, Stage 3 is a state of the structure where it had four flats as part of it. Of course the flats could subsequently be converted into another use, for example a doctors rooms. 6 7

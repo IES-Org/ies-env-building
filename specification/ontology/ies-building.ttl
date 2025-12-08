@@ -108,6 +108,11 @@ building:ClassOfBuildingUnitByFunctionalPurpose a rdfs:Class ;
     rdfs:comment "A `building:ClassOfBuildingUnit` that classifies `building:BuildingUnit` by its primary functional purpose or use." ;
     rdfs:subClassOf building:ClassOfBuildingUnit .
 
+building:ClassOfBuildingUnitByTenure a rdfs:Class ;
+    rdfs:label "Class Of Building Unit By Tenure"@en-gb ;
+    rdfs:comment "A `building:ClassOfBuildingUnit` that classifies `building:BuildingUnit` by its tenure or ownership status." ;
+    rdfs:subClassOf building:ClassOfBuildingUnit .  
+
 building:EnclosedSpace a rdfs:Class ;
     rdfs:label "Enclosed Space"@en-gb ;
     rdfs:comment "A ies:Space that is substantially bounded by physical elements (for example walls, floors, ceilings, roofs, doors, or windows) such that it is environmentally separated from surrounding spaces or the exterior." ;
