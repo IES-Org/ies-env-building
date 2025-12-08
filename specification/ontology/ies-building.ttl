@@ -84,6 +84,12 @@ building:ClassOfBuildingByCompletionStatus a rdfs:Class ;
     rdfs:comment "A `ies:ClassOfBuilding` that classifies `building:Building` by its stage of construction or completion." ;
     rdfs:subClassOf building:ClassOfBuilding .
 
+# Risk Grade classification of Buildings
+building:ClassOfBuildingByRiskGrade a rdfs:Class ;
+    rdfs:label "Class Of Building By Risk Grade"@en-gb ;  
+    rdfs:comment "A `building:ClassOfBuilding` that classifies `building:Building` by its assessed risk grade, reflecting factors such as high rise, conventional, protected, or system-built construction." ;
+    rdfs:subClassOf building:ClassOfBuilding .
+
 building:ClassOfBuildingUnit a rdfs:Class ;
     rdfs:label "Class Of Building Unit"@en-gb ;
     rdfs:comment "A `ies:ClassOfElement` that classifies `building:BuildingUnit`." ;

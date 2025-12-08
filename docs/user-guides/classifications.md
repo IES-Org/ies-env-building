@@ -150,6 +150,30 @@ ex:MyRuinedCastle ies:isStateOf ex:MyBuilding .
 
 Doing so, provides a single uri to refer to the building over all its states - known as the whole-life object.
 
+### Building By Risk Grade
+
+The following snippet shows the definition and a single instance.
+
+```
+building:ClassOfBuildingByRiskGrade a rdfs:Class ;
+    rdfs:label "Class Of Building By Risk Grade"@en-gb ;  
+    rdfs:comment "A `building:ClassOfBuilding` that classifies `building:Building` by its assessed risk grade, reflecting factors such as high rise, conventional, protected, or system-built construction." ;
+    rdfs:subClassOf building:ClassOfBuilding .
+
+clayer:HighRiseBuilding a rdfs:Class, building:ClassOfBuildingByRiskGrade ;
+  rdfs:label "High Rise Building" ;
+  rdfs:comment "A Building that is classified as high rise in terms of its risk grade, generally defined as a building significantly taller than the surrounding structures, often requiring special safety and evacuation measures." ;
+  rdfs:subClassOf building:Building .
+```
+
+The complete list of built-in values is set out below:
+
+- ConventionalBuilding
+- HighRiseBuilding
+- ProtectedBuilding
+- SystemBuiltBuilding
+- TraditionalBuilding
+
 ## BuildingUnit Classifiers
 
 The diagram shows the classifier setup for `building:BuildingUnit`.  The majority of the built-in classifiers have been inspired by the SAP lists for UK Energy Performance.

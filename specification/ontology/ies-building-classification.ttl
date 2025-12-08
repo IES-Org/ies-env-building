@@ -128,6 +128,38 @@ clayer:RuinedBuilding a rdfs:Class, building:ClassOfBuildingByCompletionStatus ;
   rdfs:comment "A Building that is the temporal condition of a Building when much of its fabric has decayed or collapsed so it is no longer fully functional." ;
   rdfs:subClassOf building:Building .
 
+########################### Building By Risk Grade ##############################
+
+#Conventional
+#HighRise
+#Traditional
+#System-Built
+#Protected
+clayer:ConventionalBuilding a rdfs:Class, building:ClassOfBuildingByRiskGrade ;
+  rdfs:label "Conventional Building" ;
+  rdfs:comment "A Building that is classified as conventional in terms of its risk grade, typically indicating standard construction methods and materials without special risk considerations." ;
+  rdfs:subClassOf building:Building .
+
+clayer:HighRiseBuilding a rdfs:Class, building:ClassOfBuildingByRiskGrade ;
+  rdfs:label "High Rise Building" ;
+  rdfs:comment "A Building that is classified as high rise in terms of its risk grade, generally defined as a building significantly taller than the surrounding structures, often requiring special safety and evacuation measures." ;
+  rdfs:subClassOf building:Building .
+
+clayer:TraditionalBuilding a rdfs:Class, building:ClassOfBuildingByRiskGrade ;
+  rdfs:label "Traditional Building" ;
+  rdfs:comment "A Building that is classified as traditional in terms of its risk grade, typically reflecting historical construction techniques and materials that may present unique preservation and safety challenges." ;
+  rdfs:subClassOf building:Building .
+
+clayer:SystemBuiltBuilding a rdfs:Class, building:ClassOfBuildingByRiskGrade ;
+  rdfs:label "System-Built Building" ;
+  rdfs:comment "A Building that is classified as system-built in terms of its risk grade, indicating construction using prefabricated components or modular systems that may influence structural integrity and safety assessments." ;
+  rdfs:subClassOf building:Building . 
+
+clayer:ProtectedBuilding a rdfs:Class, building:ClassOfBuildingByRiskGrade ;
+  rdfs:label "Protected Building" ;
+  rdfs:comment "A Building that is classified as protected in terms of its risk grade, often denoting structures that are legally safeguarded due to their historical, architectural, or cultural significance, which may impose restrictions on modifications and require specialized maintenance." ;
+  rdfs:subClassOf building:Building .
+
 ########################## Building Unit By Built Form ##############################
 clayer:DetachedBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByBuiltForm ;
   rdfs:label "Detached Building Unit" ;
