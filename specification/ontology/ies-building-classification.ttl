@@ -27,6 +27,184 @@ building: a owl:Ontology ;
    vann:preferredNamespaceUri "http://informationexchangestandard.org/ont/ies-building-classification#" ;
    dcterms:license <https://spdx.org/licenses/MIT.html> .
 
+########################### Structure By Use ##############################
+
+#AgricultureAndAquacultureUse
+#MedicalOrHealthUse
+#MixedUse
+#ConstructionTransitionalUse
+#ConstructionUse
+#ResidentialUse
+#UnknownNaturalUse
+#UtilitiesAndEnvironmentalProtectionUse
+#UnknownArtificialUse
+#SportsAndRecreationUse
+#GovernmentOrPublicAdministrationUse
+#HistoricOrHeritageUse
+#HospitalityAndTemporaryStayUse
+#EducationUse
+#DefenceUse
+#AttractionOrActivity
+
+#CommercialAnimalServicesUse
+#CommercialDistributionOrStorageUse
+#CommercialOtherUse
+#CommercialIndustrialOrManufacturingUse
+#CommercialRetailUse
+#CommunityEmergencyServicesUse
+#CommunityFuneralServicesUse
+#CommunityOtherUse
+#CommunityReligiousUse
+#AirTransportUse
+#WaterTransportUse
+#RoadTrackOrPathTransportUse
+#RailTransportUse
+
+clayer:AgricultureAndAquacultureStructure a rdfs:Class, building:StructureByUse ;
+  rdfs:label "Agriculture And Aquaculture Structure" ;
+  rdfs:comment "A `ies:Structure` that is primarily used for agricultural or aquacultural purposes, such as farming, livestock rearing, or fish cultivation." ;
+  rdfs:subClassOf building:Structure .
+
+clayer:MedicalOrHealthStructure a rdfs:Class, building:StructureByUse ;
+  rdfs:label "Medical Or Health Structure" ;
+  rdfs:comment "A `ies:Structure` that is primarily used for medical or health-related purposes, such as hospitals, clinics, or healthcare facilities." ;
+  rdfs:subClassOf building:Structure .
+
+clayer:MixedUseStructure a rdfs:Class, building:StructureByUse ;  
+  rdfs:label "Mixed Use Structure" ;
+  rdfs:comment "A `ies:Structure` that serves multiple functional purposes, combining different uses such as residential, commercial, and recreational within the same structure." ;
+  rdfs:subClassOf building:Structure .
+
+clayer:ConstructionTransitionalStructure a rdfs:Class, building:StructureByUse ;
+  rdfs:label "Construction Transitional Structure" ;
+  rdfs:comment "A `ies:Structure` that is temporarily used during the construction phase, serving as a transitional facility before the final structure is completed." ;
+  rdfs:subClassOf building:Structure .
+
+clayer:ConstructionStructure a rdfs:Class, building:StructureByUse ;
+  rdfs:label "Construction Structure" ;
+  rdfs:comment "A `ies:Structure` that is actively involved in the construction process, such as scaffolding, cranes, or temporary buildings used on construction sites." ;
+  rdfs:subClassOf building:Structure .
+
+clayer:ResidentialStructure a rdfs:Class, building:StructureByUse ;
+  rdfs:label "Residential Structure" ;
+  rdfs:comment "A `ies:Structure` that is primarily used for residential purposes, providing living accommodations for individuals or families." ;
+  rdfs:subClassOf building:Structure .
+
+clayer:UnknownNaturalStructure a rdfs:Class, building:StructureByUse ;
+  rdfs:label "Unknown Natural Structure" ;
+  rdfs:comment "A `ies:Structure` of natural origin whose specific use or function is unknown." ;
+  rdfs:subClassOf building:Structure .
+
+clayer:UtilitiesAndEnvironmentalProtectionStructure a rdfs:Class, building:StructureByUse ;
+  rdfs:label "Utilities And Environmental Protection Structure" ;
+  rdfs:comment "A `ies:Structure` that is primarily used for utilities or environmental protection purposes, such as water treatment plants, power stations, or waste management facilities." ;
+  rdfs:subClassOf building:Structure .
+
+clayer:UnknownArtificialStructure a rdfs:Class, building:StructureByUse ;
+  rdfs:label "Unknown Artificial Structure" ;
+  rdfs:comment "A `ies:Structure` of human-made origin whose specific use or function is unknown." ;
+  rdfs:subClassOf building:Structure .
+
+clayer:SportsAndRecreationStructure a rdfs:Class, building:StructureByUse ;
+  rdfs:label "Sports And Recreation Structure" ;
+  rdfs:comment "A `ies:Structure` that is primarily used for sports or recreational activities, such as stadiums, gyms, or recreational centers." ;
+  rdfs:subClassOf building:Structure .
+
+clayer:GovernmentOrPublicAdministrationStructure a rdfs:Class, building:StructureByUse ;
+  rdfs:label "Government Or Public Administration Structure" ;
+  rdfs:comment "A `ies:Structure` that is primarily used for government or public administration purposes, such as government offices, courthouses, or municipal buildings." ;
+  rdfs:subClassOf building:Structure .
+
+clayer:HistoricOrHeritageStructure a rdfs:Class, building:StructureByUse ;
+  rdfs:label "Historic Or Heritage Structure" ;
+  rdfs:comment "A `ies:Structure` that holds historical or heritage significance, often preserved for its cultural, architectural, or historical value." ;
+  rdfs:subClassOf building:Structure .
+
+clayer:HospitalityAndTemporaryStayStructure a rdfs:Class, building:StructureByUse ;
+  rdfs:label "Hospitality And Temporary Stay Structure" ;
+  rdfs:comment "A `ies:Structure` that is primarily used for hospitality or temporary accommodation purposes, such as hotels, motels, or guesthouses." ;
+  rdfs:subClassOf building:Structure .  
+
+clayer:EducationStructure a rdfs:Class, building:StructureByUse ;
+  rdfs:label "Education Structure" ;
+  rdfs:comment "A `ies:Structure` that is primarily used for educational purposes, such as schools, colleges, or universities." ;
+  rdfs:subClassOf building:Structure .
+
+clayer:DefenceStructure a rdfs:Class, building:StructureByUse ; 
+  rdfs:label "Defence Structure" ;
+  rdfs:comment "A `ies:Structure` that is primarily used for defence or military purposes, such as forts, bunkers, or military bases." ;
+  rdfs:subClassOf building:Structure .
+
+clayer:AttractionOrActivityStructure a rdfs:Class, building:StructureByUse ;
+  rdfs:label "Attraction Or Activity Structure" ;
+  rdfs:comment "A `ies:Structure` that is primarily used for attractions or activities, such as amusement parks, museums, or entertainment venues." ;
+  rdfs:subClassOf building:Structure .
+
+clayer:CommercialAnimalServicesStructure a rdfs:Class, building:StructureByUse ;
+  rdfs:label "Commercial Animal Services Structure" ;
+  rdfs:comment "A `ies:Structure` that is primarily used for commercial animal services, such as veterinary clinics, pet grooming salons, or animal boarding facilities." ;
+  rdfs:subClassOf building:Structure . 
+
+clayer:CommercialDistributionOrStorageStructure a rdfs:Class, building:StructureByUse ;
+  rdfs:label "Commercial Distribution Or Storage Structure" ;
+  rdfs:comment "A `ies:Structure` that is primarily used for commercial distribution or storage purposes, such as warehouses, distribution centers, or logistics hubs." ;
+  rdfs:subClassOf building:Structure .
+
+clayer:CommercialOtherStructure a rdfs:Class, building:StructureByUse ;
+  rdfs:label "Commercial Other Structure" ;
+  rdfs:comment "A `ies:Structure` that is used for commercial purposes not specifically classified under other categories." ;
+  rdfs:subClassOf building:Structure .
+
+clayer:CommercialIndustrialOrManufacturingStructure a rdfs:Class, building:StructureByUse ; 
+  rdfs:label "Commercial Industrial Or Manufacturing Structure" ;
+  rdfs:comment "A `ies:Structure` that is primarily used for commercial industrial or manufacturing purposes, such as factories, production facilities, or industrial plants." ;
+  rdfs:subClassOf building:Structure .
+
+clayer:CommercialRetailStructure a rdfs:Class, building:StructureByUse ;
+  rdfs:label "Commercial Retail Structure" ;
+  rdfs:comment "A `ies:Structure` that is primarily used for commercial retail purposes, such as shops, malls, or retail outlets." ;
+  rdfs:subClassOf building:Structure .
+
+clayer:CommunityEmergencyServicesStructure a rdfs:Class, building:StructureByUse ;
+  rdfs:label "Community Emergency Services Structure" ;
+  rdfs:comment "A `ies:Structure` that is primarily used for community emergency services, such as fire stations, police stations, or emergency response centers." ;
+  rdfs:subClassOf building:Structure .
+
+clayer:CommunityFuneralServicesStructure a rdfs:Class, building:StructureByUse ;    
+  rdfs:label "Community Funeral Services Structure" ;
+  rdfs:comment "A `ies:Structure` that is primarily used for community funeral services, such as funeral homes, crematoriums, or cemeteries." ;
+  rdfs:subClassOf building:Structure .
+
+clayer:CommunityOtherStructure a rdfs:Class, building:StructureByUse ;
+  rdfs:label "Community Other Structure" ;
+  rdfs:comment "A `ies:Structure` that is used for community purposes not specifically classified under other categories." ;
+  rdfs:subClassOf building:Structure .
+
+clayer:CommunityReligiousStructure a rdfs:Class, building:StructureByUse ;
+  rdfs:label "Community Religious Structure" ;
+  rdfs:comment "A `ies:Structure` that is primarily used for religious purposes, such as churches, mosques, temples, or synagogues." ;
+  rdfs:subClassOf building:Structure .
+
+clayer:AirTransportStructure a rdfs:Class, building:StructureByUse ;
+  rdfs:label "Air Transport Structure" ;
+  rdfs:comment "A `ies:Structure` that is primarily used for air transport purposes, such as airports, hangars, or air traffic control towers." ;
+  rdfs:subClassOf building:Structure .
+
+clayer:WaterTransportStructure a rdfs:Class, building:StructureByUse ;
+  rdfs:label "Water Transport Structure" ;
+  rdfs:comment "A `ies:Structure` that is primarily used for water transport purposes, such as ports, docks, or marinas." ;
+  rdfs:subClassOf building:Structure .
+
+clayer:RoadTrackOrPathTransportStructure a rdfs:Class, building:StructureByUse ;
+  rdfs:label "Road Track Or Path Transport Structure" ;
+  rdfs:comment "A `ies:Structure` that is primarily used for road, track, or path transport purposes, such as roads, bridges, or tunnels." ;
+  rdfs:subClassOf building:Structure .
+
+clayer:RailTransportStructure a rdfs:Class, building:StructureByUse ;
+  rdfs:label "Rail Transport Structure" ;
+  rdfs:comment "A `ies:Structure` that is primarily used for rail transport purposes, such as railway stations, rail yards, or maintenance depots." ;
+  rdfs:subClassOf building:Structure .
+
 ########################### Building By Function ##############################
 
 clayer:BoatHouse a rdfs:Class, building:ClassOfBuildingByFunction ;

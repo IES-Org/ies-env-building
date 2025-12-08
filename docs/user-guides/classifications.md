@@ -42,6 +42,60 @@ We have included a number of useful classifiers.  These classifiers were built f
 
 The NGD classifiers generally applies at the level of `building:Site` and `building:Building` as they are usually sourced from satellite imaging and analysis, while the balance are applicable to `building:BuildingUnit`, `building:Envelope`, or envelope components like `building:Walling`, `building:Roofing`, etc.
 
+## Structure Classifiers
+
+OS NGD data suggests a classifier for both buildings and building unit.  However, an inspection of these reveal that they can be applied to many other structures.  The diagram below set out the position of the classifiers in the overall ontology.
+
+![Structure Classifiers](assets/structure_basic.png)
+
+### Structure By Use
+
+We establish `building:ClassOfStructureByUse` as follows:
+
+The snippet shows the definition of this classifier and a single value.
+
+```
+building:ClassOfStructureByUse a rdfs:Class ;
+    rdfs:label "Class Of Structure By Use"@en-gb ;
+    rdfs:comment "A `ies:ClassOfStructure` that classifies `ies:Structure` by its primary functional use." ;
+    rdfs:subClassOf ies-ext:ClassOfStructure .
+
+```
+
+The full list of built-in values is set out below:
+
+- AgricultureAndAquacultureStructure
+- AirTransportStructure
+- AttractionOrActivityStructure
+- CommercialAnimalServicesStructure
+- CommercialDistributionOrStorageStructure
+- CommercialIndustrialOrManufacturingStructure
+- CommercialOtherStructure
+- CommercialRetailStructure
+- CommunityEmergencyServicesStructure
+- CommunityFuneralServicesStructure
+- CommunityOtherStructure
+- CommunityReligiousStructure
+- ConstructionStructure
+- ConstructionTransitionalStructure
+- DefenceStructure
+- EducationStructure
+- GovernmentOrPublicAdministrationStructure
+- HistoricOrHeritageStructure
+- HospitalityAndTemporaryStayStructure
+- MedicalOrHealthStructure
+- MixedUseStructure
+- RailTransportStructure
+- ResidentialStructure
+- RoadTrackOrPathTransportStructure
+- SportsAndRecreationStructure
+- UnknownArtificialStructure
+- UnknownNaturalStructure
+- UtilitiesAndEnvironmentalProtectionStructure
+- WaterTransportStructure
+
+
+
 ## Building Classifiers
 
 The diagram below shows the overarching pattern of powertype and ClassOff... classes that stretches from `ies-building` back into `ies-common`.  Note the repeated pattern of powertypes.  We now explore the various classifiers of `building:Building.
