@@ -60,6 +60,10 @@ building:ClassOfStructureByUse a rdfs:Class ;
     rdfs:comment "A `ies:ClassOfStructure` that classifies `ies:Structure` by its primary functional use." ;
     rdfs:subClassOf ies-ext:ClassOfStructure .
 
+clayer:ConstructionStructure a rdfs:Class, ies-ext:StructureByUse ;
+  rdfs:label "Construction Structure" ;
+  rdfs:comment "A `ies:Structure` that is actively involved in the construction process, such as scaffolding, cranes, or temporary buildings used on construction sites." ;
+  rdfs:subClassOf ies-ext:Structure .
 ```
 
 The full list of built-in values is set out below:
@@ -94,7 +98,27 @@ The full list of built-in values is set out below:
 - UtilitiesAndEnvironmentalProtectionStructure
 - WaterTransportStructure
 
+### Structure By Physical State
 
+The snippet shows the definition of this classifier and a single value.
+
+```
+building:ClassOfStructureByPhysicalState a rdfs:Class ;
+    rdfs:label "Class Of Structure By Physical State"@en-gb ;
+    rdfs:comment "A `ies:ClassOfStructure` that classifies `ies:Structure` by its physical state." ;
+    rdfs:subClassOf ies-ext:ClassOfStructure .
+
+clayer:DerelictStructure a rdfs:Class, building:ClassOfStructureByPhysicalState ;
+  rdfs:label "Derelict Structure" ;
+  rdfs:comment "A Structure that is in a derelict or severely neglected condition" ;
+  rdfs:subClassOf building:Structure .
+```
+
+The full list of built-in values is set out below:
+
+- CompletedStructure
+- DerelictStructure
+- StructureUnderConstruction
 
 ## Building Classifiers
 
@@ -227,6 +251,22 @@ The complete list of built-in values is set out below:
 - ProtectedBuilding
 - SystemBuiltBuilding
 - TraditionalBuilding
+
+## Building By Connectivity
+
+The following snippet shows the definition and a single instance.
+
+```
+building:ClassOfBuildingByConnectivity a rdfs:Class ;
+    rdfs:label "Class Of Building By Connectivity"@en-gb ;
+    rdfs:comment "A `ies:ClassOfBuilding` that classifies `building:Building` by its connectivity to neighbouring buildings." ;
+    rdfs:subClassOf building:ClassOfBuilding .
+
+clayer:EndConnectedBuilding a rdfs:Class, building:ClassOfBuildingByConnectivity ;
+  rdfs:label "End COnnected Building" ;
+  rdfs:comment "A Building that is connected to one or more of its neighbours at its end" ;
+  rdfs:subClassOf building:Building .
+```
 
 ## BuildingUnit Classifiers
 

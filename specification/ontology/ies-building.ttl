@@ -45,6 +45,11 @@ building:ClassOfStructureByUse a rdfs:Class ;
     rdfs:comment "A `ies:ClassOfStructure` that classifies `ies:Structure` by its primary functional use." ;
     rdfs:subClassOf ies-ext:ClassOfStructure .
 
+building:ClassOfStructureByPhysicalState a rdfs:Class ;
+    rdfs:label "Class Of Structure By Physical State"@en-gb ;
+    rdfs:comment "A `ies:ClassOfStructure` that classifies `ies:Structure` by its physical state." ;
+    rdfs:subClassOf ies-ext:ClassOfStructure .
+
 building:Building a rdfs:Class ;
     rdfs:label "Building"@en-gb ;
     rdfs:comment "An `ies:ArtificialFeature` that is a permanent or semi-permanent constructed structure with walls and a roof, intended for human occupation, use, or shelter. A Building is a coherent physical structure that exists independently, typically identified by a discrete footprint and address. A Building may contain one or more BuildingUnits (such as flats, offices, or retail units) and is bounded by an Envelope that separates its internal Spaces from the external environment. A Building persists through changes to its parts (renovation, extension, partial demolition) as long as continuity of identity is maintained. Examples include: a detached residential house; a Victorian terrace building containing multiple flats; a mixed-use building with retail and residential units." ;
@@ -88,6 +93,13 @@ building:ClassOfBuildingByTopLevelFeature a rdfs:Class ;
 building:ClassOfBuildingByCompletionStatus a rdfs:Class ;
     rdfs:label "Class Of Building By Completion Status"@en-gb ;
     rdfs:comment "A `ies:ClassOfBuilding` that classifies `building:Building` by its stage of construction or completion." ;
+    rdfs:subClassOf building:ClassOfBuilding .
+
+# building by connectivity
+
+building:ClassOfBuildingByConnectivity a rdfs:Class ;
+    rdfs:label "Class Of Building By Connectivity"@en-gb ;
+    rdfs:comment "A `ies:ClassOfBuilding` that classifies `building:Building` by its connectivity to neighbouring buildings." ;
     rdfs:subClassOf building:ClassOfBuilding .
 
 # Risk Grade classification of Buildings
