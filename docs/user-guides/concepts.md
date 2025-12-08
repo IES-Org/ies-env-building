@@ -241,4 +241,10 @@ Notice that the shared wall is part of both unit's envelope and the large wall w
 
 ## Structure
 
+We define `ies-ext:Structure` as "An `ies:Entity` that maintains coherent form and exhibits structural integrity".  There are a number of situation where even an `ies:GeographicFeature` will also be an `ies-ext:Structure`, for example a hillside that we rely on to provide protection from weather conditions.  In particular, various `ies-ext:StructureStates` need the same or similar risk classifications as `ies-ext:ArtificialFeature`s.
+
+The diagram below shows the basic layout of `ies-ext:Structure`.
+
+![Structure](assets/structure_basic.png)
+
 In the next section we will elaborate on the many ways in which we can classify the classes we have discussed so far further enriching our ability to document buildings.

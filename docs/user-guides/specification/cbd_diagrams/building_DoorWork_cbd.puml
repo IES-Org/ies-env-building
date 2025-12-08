@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "DoorWork" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfDoorWork" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
+note bottom of "DoorWork": 'label:\nDoor Work'
+note bottom of "DoorWork": 'comment:\nArtificialFeature that is an arrangement of building\nmaterials, usually discontinuous, whose primary function is\nto provide controlled access (ingress and egress) to and\nfrom enclosed Spaces. DoorWork includes door leaves, frames,\nand associated hardware that allow the access point to be\nopened and closed. This includes external doors (providing\naccess from outside), internal doors (between spaces), and\nfire doors (providing compartmentalisation). Glazed doors\nare classified as DoorWork (not Glazing) because their\nprimary function is access control rather than light\ntransmission, though they may also be classified by glazing\nproperties using the ClassOfDoorWork hierarchy. Examples\ninclude: the external doors of a dwelling (front, back, side\nentrances); fire doors on a commercial floor plate providing\ncompartmentalisation; internal doors throughout a\nresidential unit separating rooms.'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+"DoorWork" -[#blue]up-|> "ArtificialFeature"
+"DoorWork" -[#red,thickness=2]up-> "ClassOfDoorWork"
+"ArtificialFeature" -[#blue]up-|> "Location"
+
+hide members
+@enduml

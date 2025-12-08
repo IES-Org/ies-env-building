@@ -1,0 +1,13 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "RoofByInsulationLocation" << (C,#ccccff) building:ClassOfRoof >> #eeeeee;text:000000
+class "ClassOfRoof" << (I,#ccccff) >> #eeeeee;text:000000
+note bottom of "RoofByInsulationLocation": 'label:\nRoof By Insulation Location'
+note bottom of "RoofByInsulationLocation": 'comment:\nA `building:ClassOfRoof` that is a classifier of\n`building:Roof` by the location of the insulation. Instances\nof this class are `rdfs:subClass(es)Of` `building:Roof`.'
+}
+"RoofByInsulationLocation" -[#blue]up-|> "ClassOfRoof"
+
+hide members
+@enduml

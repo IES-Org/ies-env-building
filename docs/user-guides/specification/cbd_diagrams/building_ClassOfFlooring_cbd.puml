@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "ClassOfFlooring" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
+note bottom of "ClassOfFlooring": 'label:\nClass Of Flooring'
+note bottom of "ClassOfFlooring": 'comment:\nA classifier of building:Flooring. Instances of this class\nprovide orthogonal categorisations of flooring extents, such\nas by construction method, insulation status, or situation.'
+}
+package ies {
+class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
+}
+"ClassOfFlooring" -[#blue]up-|> "ClassOfEntity"
+
+hide members
+@enduml

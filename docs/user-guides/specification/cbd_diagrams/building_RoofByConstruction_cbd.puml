@@ -1,0 +1,13 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "ClassOfRoof" << (I,#ccccff) >> #eeeeee;text:000000
+class "RoofByConstruction" << (C,#ccccff) building:ClassOfRoof >> #eeeeee;text:000000
+note bottom of "RoofByConstruction": 'comment:\nA `building:ClassOfRoof` that is a classifier of\n`building:Roof` by the construction methods used. Instances\nof this class are `rdfs:subClass(es)Of` `building:Roof`.'
+note bottom of "RoofByConstruction": 'label:\nRoof By Construction'
+}
+"RoofByConstruction" -[#blue]up-|> "ClassOfRoof"
+
+hide members
+@enduml

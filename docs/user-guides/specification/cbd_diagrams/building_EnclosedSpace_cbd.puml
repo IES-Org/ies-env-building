@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "EnclosedSpace" << (C,#ccccff) ies:Space >> #eeeeee;text:000000
+note bottom of "EnclosedSpace": 'label:\nEnclosed Space'
+note bottom of "EnclosedSpace": 'comment:\nA ies:Space that is substantially bounded by physical\nelements (for example walls, floors, ceilings, roofs, doors,\nor windows) such that it is environmentally separated from\nsurrounding spaces or the exterior.'
+}
+package ies {
+class "Space" << (I,#ccccff) >> #eeeeee;text:000000
+}
+"EnclosedSpace" -[#blue]up-|> "Space"
+
+hide members
+@enduml

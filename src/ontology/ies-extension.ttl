@@ -138,5 +138,16 @@ ies-ext:ClassOfArtificialFeature a rdfs:Class ;
 ies-ext:Structure a rdfs:Class ;
    rdfs:label "Structure"@en-gb ;
    rdfs:comment "An `ies:Entity` that maintains coherent form and exhibits structural integrity." ;
-   skos:note "Definition adapted from ISO 13824:2020 Bases for design of structures � General principles on risk assessment of systems involving structures." ;
+   ies:powertype ies-ext:ClassOfStructure ;
+   skos:note "Definition adapted from ISO 13824:2020 Bases for design of structures - General principles on risk assessment of systems involving structures." ;
+   rdfs:subClassOf ies-ext:StructureState, ies:Entity .
+
+ies-ext:StructureState a rdfs:Class ;
+   rdfs:label "Structure State"@en-gb ;
+   rdfs:comment "An `ies:State` that describes the condition of a `ies-ext:Structure`." ;
    rdfs:subClassOf ies:State .
+
+ies-ext:ClassOfStructure a rdfs:Class ;
+   rdfs:label "Class Of Structure"@en-gb ;
+   rdfs:comment "A `ies:ClassOfClassOfElement` that classifies `ies-ext:Structure`." ;
+   rdfs:subClassOf ies:ClassOfState, ies:ClassOfEntity .
