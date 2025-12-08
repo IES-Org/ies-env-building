@@ -509,6 +509,125 @@ clayer:SocialHousingBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByTen
     rdfs:comment "A Building Unit that is provided by government or non-profit organizations to individuals or families in need of affordable housing." ;
     rdfs:subClassOf building:BuildingUnit .
 
+########################### Roofing By Insulation Location ##################
+
+clayer:CeilingInsulated a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
+  rdfs:label "Ceiling Insulated" ;
+  rdfs:comment "A Roofing specification in which insulation is located at the ceiling level" ;
+  rdfs:subClassOf building:Roofing .
+
+clayer:Insulated a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
+  rdfs:label "Insulated" ;
+  rdfs:comment "A Roofing specification that includes insulation without specifying its precise location" ;
+  rdfs:subClassOf building:Roofing .
+
+clayer:InsulatedAtRafters a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
+  rdfs:label "Insulated At Rafters" ;
+  rdfs:comment "A Roofing specification in which insulation is located at the rafters" ;
+  rdfs:subClassOf building:Roofing .
+
+clayer:InsulatedWithThatched a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
+  rdfs:label "Insulated With Thatched" ;
+  rdfs:comment "A Roofing specification where thatching material provides insulation" ;
+  rdfs:subClassOf building:Roofing .
+
+clayer:LimitedInsulation a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
+  rdfs:label "Limited Insulation" ;
+  rdfs:comment "A Roofing specification with only limited insulation present" ;
+  rdfs:subClassOf building:Roofing .
+
+clayer:LoftInsulation a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
+  rdfs:label "Loft Insulation" ;
+  rdfs:comment "A Roofing specification in which insulation is located within the loft space" ;
+  rdfs:subClassOf building:Roofing .
+
+clayer:NoInsulationInRoof a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
+  rdfs:label "No Insulation In Roof" ;
+  rdfs:comment "A Roofing specification in which no insulation is present in the roof" ;
+  rdfs:subClassOf building:Roofing .
+
+clayer:ThatchedWithAdditionalInsulation a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
+  rdfs:label "Thatched With Additional Insulation" ;
+  rdfs:comment "A Roofing specification where thatching is supplemented with additional insulation" ;
+  rdfs:subClassOf building:Roofing .
+
+########################### Roofing By Insulation Thickness ##################
+
+clayer:0mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "0mm Roofing Insulation" ;
+  rdfs:comment "A Roofing specification that has 0mm of insulation thickness" ;
+  rdfs:subClassOf building:Roofing .
+
+clayer:100mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "100mm Roofing Insulation" ;
+  rdfs:comment "A Roofing specification that has 100mm of insulation thickness" ;
+  rdfs:subClassOf building:Roofing .
+
+clayer:12mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "12mm Roofing Insulation" ;
+  rdfs:comment "A Roofing specification that has 12mm of insulation thickness" ;
+  rdfs:subClassOf building:Roofing .
+
+clayer:150mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "150mm Roofing Insulation" ;
+  rdfs:comment "A Roofing specification that has 150mm of insulation thickness" ;
+  rdfs:subClassOf building:Roofing .
+
+clayer:200mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "200mm Roofing Insulation" ;
+  rdfs:comment "A Roofing specification that has 200mm of insulation thickness" ;
+  rdfs:subClassOf building:Roofing .
+
+clayer:250mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "250mm Roofing Insulation" ;
+  rdfs:comment "A Roofing specification that has 250mm of insulation thickness" ;
+  rdfs:subClassOf building:Roofing .
+
+clayer:25mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "25mm Roofing Insulation" ;
+  rdfs:comment "A Roofing specification that has 25mm of insulation thickness" ;
+  rdfs:subClassOf building:Roofing .
+
+clayer:270mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "270mm Roofing Insulation" ;
+  rdfs:comment "A Roofing specification that has 270mm of insulation thickness" ;
+  rdfs:subClassOf building:Roofing .
+
+clayer:300mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "300mm Roofing Insulation" ;
+  rdfs:comment "A Roofing specification that has 300mm of insulation thickness" ;
+  rdfs:subClassOf building:Roofing .
+
+clayer:350mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "350mm Roofing Insulation" ;
+  rdfs:comment "A Roofing specification that has 350mm of insulation thickness" ;
+  rdfs:subClassOf building:Roofing .
+
+clayer:400mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "400mm Roofing Insulation" ;
+  rdfs:comment "A Roofing specification that has 400mm of insulation thickness" ;
+  rdfs:subClassOf building:Roofing .
+
+clayer:50mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "50mm Roofing Insulation" ;
+  rdfs:comment "A Roofing specification that has 50mm of insulation thickness" ;
+  rdfs:subClassOf building:Roofing .
+
+clayer:75mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "75mm Roofing Insulation" ;
+  rdfs:comment "A Roofing specification that has 75mm of insulation thickness" ;
+  rdfs:subClassOf building:Roofing .
+
+clayer:MoreThan300mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "More Than 300mm Roofing Insulation" ;
+  rdfs:comment "A Roofing specification that has more than 300mm of insulation thickness" ;
+  rdfs:subClassOf building:Roofing .
+
+clayer:MoreThan400mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "More Than 400mm Roofing Insulation" ;
+  rdfs:comment "A Roofing specification that has more than 400mm of insulation thickness" ;
+  rdfs:subClassOf building:Roofing .
+
 ########################### Roof By Orientation ##############################
 
 clayer:NorthFacingRoof a rdfs:Class, building:RoofByCompassOrientation ;

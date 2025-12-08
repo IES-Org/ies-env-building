@@ -446,11 +446,21 @@ building:ClassOfWalling a rdfs:Class ;
 
 building:ClassOfRoofing a rdfs:Class ;
     rdfs:label "Class Of Roofing"@en-gb ;
-    rdfs:subClassOf ies:ClassOfEntity ;
+    rdfs:subClassOf ies-ext:ClassOfArtificialFeature ;
     rdfs:comment """
     A classifier of building:Roofing. Instances of this class provide orthogonal categorisations of roofing extents,
     such as by construction method, material, pitch, or insulation status.
     """@en-gb .
+
+building:ClassOfRoofingByInsulationThickness a rdfs:Class ;
+  rdfs:label "Class Of Roofing By Insulation Thickness" ;
+  rdfs:comment "A classifier of Roofing By Insulation Thickness" ;
+  rdfs:subClassOf building:ClassOfRoofing .
+
+building:ClassOfRoofingByInsulationLocation a rdfs:Class ;
+  rdfs:label "Class Of Roofing By Insulation Location" ;
+  rdfs:comment "A classifier of Roofing By Insulation Location" ;
+  rdfs:subClassOf building:ClassOfRoofing .
 
 building:ClassOfFlooring a rdfs:Class ;
     rdfs:label "Class Of Flooring"@en-gb ;

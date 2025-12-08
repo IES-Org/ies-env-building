@@ -381,6 +381,74 @@ The complete list of built-in values is set out below:
 - PrivatelyRentedBuildingUnit
 - SocialHousingBuildingUnit
 
+## Roofing Classifiers
+
+The diagram shows the classifier setup for `building:Flooring`.
+
+![Flooring Classifiers](assets/roofing_and_classifier.png)
+
+### Roofing By Insulation Location
+
+The following snippet shows the definition and single value.
+
+```
+building:ClassOfRoofingByInsulationLocation a rdfs:Class ;
+  rdfs:label "Class Of Roofing By Insulation Location" ;
+  rdfs:comment "A classifier of Roofing By Insulation Location" ;
+  rdfs:subClassOf building:ClassOfRoofing .
+
+clayer:InsulatedAtRafters a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
+  rdfs:label "Insulated At Rafters" ;
+  rdfs:comment "A Roofing specification in which insulation is located at the rafters" ;
+  rdfs:subClassOf building:Roofing .
+
+```
+
+The complete list of built-in values is set out below:
+ 
+- CeilingInsulated
+- Insulated
+- InsulatedAtRafters
+- InsulatedWithThatched
+- LimitedInsulation
+- LoftInsulation
+- NoInsulationInRoof
+- ThatchedWithAdditionalInsulation
+
+### Roofing By Insulation Thickness
+
+The following snippet shows the definition and single value.
+
+```
+building:ClassOfRoofingByInsulationThickness a rdfs:Class ;
+  rdfs:label "Class Of Roofing By Insulation Thickness" ;
+  rdfs:comment "A classifier of Roofing By Insulation Thickness" ;
+  rdfs:subClassOf building:ClassOfRoofing .
+
+clayer:100mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "100mm Roofing Insulation" ;
+  rdfs:comment "A Roofing specification that has 100mm of insulation thickness" ;
+  rdfs:subClassOf building:Roofing .
+```
+
+The complete list of built-in values is set out below:
+
+- 0mm_RoofingInsulation
+- 100mm_RoofingInsulation
+- 12mm_RoofingInsulation
+- 150mm_RoofingInsulation
+- 200mm_RoofingInsulation
+- 250mm_RoofingInsulation
+- 25mm_RoofingInsulation
+- 270mm_RoofingInsulation
+- 300mm_RoofingInsulation
+- 350mm_RoofingInsulation
+- 400mm_RoofingInsulation
+- 50mm_RoofingInsulation
+- 75mm_RoofingInsulation
+- MoreThan300mm_RoofingInsulation
+- MoreThan400mm_RoofingInsulation
+
 ---
 
 We are asserting, inter alia, that: Stage 1 is a state of the structure that had the structure unit, the Villa, as (the only) part of it, and the villa was used as a residential dwelling; Stage 2 is a state of the structure where the villa was used used for medical or health care; finally, Stage 3 is a state of the structure where it had four flats as part of it. Of course the flats could subsequently be converted into another use, for example a doctors rooms. 6 7
