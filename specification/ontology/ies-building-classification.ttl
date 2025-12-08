@@ -388,6 +388,33 @@ clayer:SemiConnectedBuilding a rdfs:Class, building:ClassOfBuildingByConnectivit
   rdfs:comment "A Building that is connected to exactly one neighbouring Building" ;
   rdfs:subClassOf building:Building .
 
+########################## Building By Built Status ################################
+
+clayer:BuildingComplete a rdfs:Class, building:ClassOfBuildingByBuiltStatus ;
+  rdfs:label "Building Complete" ;
+  rdfs:comment "A Building whose construction is complete" ;
+  rdfs:subClassOf building:Building .
+
+clayer:UnoccupiedBuilding a rdfs:Class, building:ClassOfBuildingByBuiltStatus ;
+  rdfs:label "Unoccupied Building" ;
+  rdfs:comment "A Building that currently has no occupants" ;
+  rdfs:subClassOf building:Building .
+
+clayer:PrebuiltBuilding a rdfs:Class, building:ClassOfBuildingByBuiltStatus ;
+  rdfs:label "Prebuilt Building" ;
+  rdfs:comment "A Building that is manufactured or assembled off-site prior to installation" ;
+  rdfs:subClassOf building:Building .
+
+clayer:HistoricBuilding a rdfs:Class, building:ClassOfBuildingByBuiltStatus ;
+  rdfs:label "Historic Building" ;
+  rdfs:comment "A Building recognised as historic due to age, heritage, or cultural significance" ;
+  rdfs:subClassOf building:Building .
+
+clayer:OccupiedBuilding a rdfs:Class, building:ClassOfBuildingByBuiltStatus ;
+  rdfs:label "Occupied Building" ;
+  rdfs:comment "A Building that currently has one or more occupants" ;
+  rdfs:subClassOf building:Building .
+
 ########################## Building Unit By Built Form ##############################
 clayer:DetachedBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByBuiltForm ;
   rdfs:label "Detached Building Unit" ;

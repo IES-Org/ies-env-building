@@ -268,6 +268,38 @@ clayer:EndConnectedBuilding a rdfs:Class, building:ClassOfBuildingByConnectivity
   rdfs:subClassOf building:Building .
 ```
 
+The complete list of built-in values is set out below:
+
+- EndConnected
+- MultiConnected
+- Standalone
+- SemiConnected
+
+### Building By Built Status
+
+The following snippet shows the definition and a single instance.
+
+```
+building:ClassOfBuildingByBuiltStatus a rdfs:CLass ;
+  rdfs:label "Class Of Building By Built Status" ;
+    rdfs:comment "A `ies:ClassOfBuilding` that classifies `building:Building` by its built status." ;
+    rdfs:subClassOf building:ClassOfBuilding .
+
+clayer:HistoricBuilding a rdfs:Class, building:ClassOfBuildingByBuiltStatus ;
+  rdfs:label "Historic Building" ;
+  rdfs:comment "A Building recognised as historic due to age, heritage, or cultural significance" ;
+  rdfs:subClassOf building:Building .
+
+```
+
+The complete list of built-in values is set out below:
+
+- BuildingComplete
+- UnoccupiedBuilding
+- PrebuiltBuilding
+- HistoricBuilding
+- OccupiedBuilding
+
 ## BuildingUnit Classifiers
 
 The diagram shows the classifier setup for `building:BuildingUnit`.  The majority of the built-in classifiers have been inspired by the SAP lists for UK Energy Performance.
