@@ -1,28 +1,57 @@
-# NOTE: THIS IS AN EXAMPLE FILE ONLY. IT IS NOT MEANT TO BE USED IN PRODUCTION.
-# YOU SHOULD PROVIDE YOUR OWN VALIDATION QUERIES.
-
-@prefix ies: <http://ies.data.gov.uk/ontology/ies#> .
-@prefix domain: <http://ies.data.gov.uk/ontology/ies-domain#> .
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix ndt: <http://nationaldigitaltwin.gov.uk/ontology/ndt#> .
+@prefix ies-ext: <http://informationexchangestandard.org/ont/ies-extension#> .
+@prefix clayer: <http://informationexchangestandard.org/ont/ies-building-classification#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix void: <http://rdfs.org/ns/void#> .
 
-# Dataset Metadata
-# ToDo - replace [domain] with the actual domain name
-[] a void:Dataset ;
-    dcterms:title "IES [Domain] Data"@en-GB ;
-    dcterms:description "Instance data for the IES [Domain] ontology"@en-GB ;
-    dcterms:created "2024-12-26"^^xsd:date ;
-    dcterms:modified "2024-12-26"^^xsd:date ;
-    dcterms:publisher "UK Department for Business and Trade"@en-GB ;
-    dcterms:rights "Crown Copyright"@en-GB ;
-    dcterms:dateCopyrighted "2024"^^xsd:gYear ;
-    dcterms:language "en-GB" ;
-    dcterms:conformsTo domain: .
+ex:Emma_Smith a ies:Person .
 
-# Example Individuals
-# domain:exampleInstance a domain:ExampleClass ;
-#     rdfs:label "Example Instance"@en-GB ;
-#     domain:hasValue "Some value" ;
-#     domain:hasRelation domain:otherInstance .
+ex:David_Smith a ies:Person .
+
+ex:Jack_Smith a ies:Person .
+
+ex:Jill_Smith a ies:Person .
+
+ex:Jack_and_Jill_Smith a building:MarriedCouple .
+
+ex:married_Jack a ies-ext:Member ;
+    ies:isStateOf ex:Jack_Smith .
+
+ex:married_Jill a ies-ext:Member ;
+    ies:isStateOf ex:Jill_Smith .
+
+ex:married_Jack ies:isPartOf ex:Jack_and_Jill_Smith .
+
+ex:married_Jill ies:isPartOf ex:Jack_and_Jill_Smith .
+
+ex:child_Emma_Smith a building:Child, ies-ext:Member ;
+    ies:isStateOf ex:Emma_Smith .
+
+ex:child_David_Smith a building:Child, ies-ext:Member ;
+    ies:isStateOf ex:David_Smith .
+
+ex:158_Constable_Avenue a building:Dwelling .
+
+ex:158_Constable_Avenue_Household a building:FamilyHousehold .
+
+ex:158_Constable_Avenue_Household ies:residentAt ex:158_Constable_Avenue .
+
+ex:child_Emma_Smith ies:isPartOf ex:158_Constable_Avenue_Household .
+
+ex:child_David_Smith ies:isPartOf ex:158_Constable_Avenue_Household .
+
+ex:married_Jack ies:isPartOf ex:158_Constable_Avenue_Household .
+
+ex:married_Jill ies:isPartOf ex:158_Constable_Avenue_Household .
+
+ex:Jack_and_Jill_Smith ies:isPartOf ex:158_Constable_Avenue_Household .
+
+ex:158_Constable_Avenue a ies:OwnerOccupiedDwelling .
+
+ex:married_Jack ies:ownerOf ex:158_Constable_Avenue .
+
+ex:married_Jill ies:ownerOf ex:158_Constable_Avenue .
