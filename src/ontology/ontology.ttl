@@ -397,25 +397,30 @@ building:HeatingSystemOperation a owl:ObjectProperty ;
 # Emissions #
 #############
 
-building:Emission a rdfs:Class, building:ClassOfElement ;
+building:Emission a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Emission" ;
    rdfs:comment "A flow that consists of matter released into the atmosphere as a by-product of some event - in our domain of interest, primarily of technical system operations" ;
    rdfs:subClassOf ies:Flow, ies:EventParticipant . 
 
-building:CarbonEmission a rdfs:Class, building:ClassOfElement ;
-   rdfs:label "Carbon Emission" ;
-   rdfs:comment "An emission that consists of carbon-based gases; carbon emissions are among the main causes of anthropogenic climate change; among carbon emissions, the most impactful on atmosphere are carbon dioxide emissions and methane emissions" ;
-   rdfs:subClassOf ies:Emission . 
+building:GreenhouseGasEmission a rdfs:Class, ies:ClassOfElement ;
+   rdfs:label "Greenhouse Gas Emission" ;
+   rdfs:comment "An emission that consists of gases that have the tendency to trap heat in the Earth's atmosphere, hence rising its temperature" ;
+   rdfs:subClassOf building:Emission .
 
-building:CO2Emission a rdfs:Class, building:ClassOfElement ;
+building:CarbonEmission a rdfs:Class, ies:ClassOfElement ;
+   rdfs:label "Carbon Emission" ;
+   rdfs:comment "An emission that consists of carbon-based gases; carbon emissions are among the main causes of the greenhouse effect and of anthropogenic climate change more generally, although not all carbon-based gases contribute to that; among carbon emissions, the most impactful on atmosphere are carbon dioxide emissions and methane emissions" ;
+   rdfs:subClassOf building:Emission . 
+
+building:CO2Emission a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "CO2 Emission" ;
    rdfs:comment "A carbon emission that consists of carbon dioxide (CO2)" ;
-   rdfs:subClassOf ies:CarbonEmission .
+   rdfs:subClassOf building:CarbonEmission, building:GreenhouseGasEmission .
 
-building:MethaneEmission a rdfs:Class, building:ClassOfElement ;
+building:MethaneEmission a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "CO2 Emission" ;
    rdfs:comment "A carbon emission that consists of methane (CH4)" ;
-   rdfs:subClassOf ies:CarbonEmission .
+   rdfs:subClassOf building:CarbonEmission, building:GreenhouseGasEmission .
 
 ################################################
 # Revisions of the taxonomy of heating systems #
