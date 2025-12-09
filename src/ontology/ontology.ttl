@@ -212,12 +212,12 @@ building:RenewableEnergyCarrierFlow a rdfs:Class, ies:ClassOfElement ;
 building:NonRenewableEnergyCarrierFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Non-Renewable Energy Carrier Flow" ;
    rdfs:comment "An energy carrier flow consisting of a source that cannot be replenished at a faster rate than it is consumed" ;
-   rdfs:subClassOf ies:EnergyCarrierFlow .
+   rdfs:subClassOf building:EnergyCarrierFlow .
 
 building:PartlyRenewableEnergyCarrierFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Partly Renewable Energy Carrier Flow" ;
    rdfs:comment "An energy carrier flow consisting of a mixture of different sources, of which some are renewable and some non-renewable" ;
-   rdfs:subClassOf ies:EnergyCarrierFlow .
+   rdfs:subClassOf building:EnergyCarrierFlow .
 
 building:MineralFuelFlow a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Mineral Fuel Flow" ;
