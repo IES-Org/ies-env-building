@@ -32,11 +32,14 @@ ex:child_Emma a building:Child, ies-ext:Member ;
 ex:child_David a building:Child, ies-ext:Member ;
     ies:isStateOf ex:David_Smith .
 
-ex:158_Constable_Avenue a building:Dwelling .
+ex:158_Constable_Avenue a building:Building .
+
+ex:158_Constable_Avenue_2020_2024 a building:Dwelling ;
+    ies:isStateOf ex:158_Constable_Avenue .
 
 ex:158_Constable_Avenue_Smith_Household a building:FamilyHousehold .
 
-ex:158_Constable_Avenue_Smith_Household ies:residentAt ex:158_Constable_Avenue .
+ex:158_Constable_Avenue_Smith_Household ies:residentAt ex:158_Constable_Avenue_2020_2024 .
 
 ex:child_Emma ies:isPartOf ex:158_Constable_Avenue_Smith_Household .
 
