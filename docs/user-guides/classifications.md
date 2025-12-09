@@ -581,6 +581,67 @@ The complete list of built-in values is set out below:
 - AnotherDwellingBelow
 - OtherPremisesBelow
 
+## Glazing
+
+The diagram shows the classifier setup for `building:Glazing`.
+
+![Glazing and Classifier](assets/glazing_and_classifier.png)
+
+### Glazing By Pane Count
+
+The following snippet shows the definition and single value.
+
+```
+building:ClassOfGlazingByPaneCount a rdfs:Class ;
+  rdfs:label "ClassOfGlazingByPaneCount" ;
+  rdfs:comment "A classifier of glazing based on the number of panes of glass." ;
+  rdfs:subClassOf building:Glazing .
+
+clayer:SingleGlazed a rdfs:Class, building:ClassOfGlazingByPaneCount ;
+  rdfs:label "Single Glazed" ;
+  rdfs:comment "A Glazing specification that has one pane of glass" ;
+  rdfs:subClassOf building:Glazing .
+```
+
+The complete list of built-in values is set out below:
+
+- DoubleGlazedAfter2002
+- DoubleGlazedBefore2002
+- QuadrupleGlazed
+- SingleGlazed
+- TripleGlazed
+
+## Walling
+
+The diagram shows the classifier setup for `building:Walling`.
+
+![Walling Classifiers](assets/walling_and_classifier.png)
+
+### Walling By Insulation
+
+The following snippet shows the definition and single value.
+
+```
+building:ClassOfWallingByInsulation a rdfs:Class ;
+  rdfs:label "Class Of Walling By Insulation" ;
+  rdfs:comment "A classifier of Walling By Insulation" ;
+  rdfs:subClassOf building:ClassOfWalling .
+
+clayer:ExternalInsulation a rdfs:Class, building:ClassOfWallingByInsulation ;
+  rdfs:label "External Insulation" ;
+  rdfs:comment "A Walling specification in which insulation is applied externally" ;
+  rdfs:subClassOf building:Walling .
+```
+
+The complete list of built-in values is set out below:
+
+- AdditionalWallInsulation
+- ExternalInsulation
+- FilledWallCavityInsulation
+- InsulatedWall
+- InternalInsulation
+- NoInsulationInWall
+- PartialInsulation
 
 ---
 
@@ -591,6 +652,7 @@ We are asserting, inter alia, that: Stage 1 is a state of the structure that had
 
 [^6a]: While we use some classifications in this illustration, a detailed discussion of them are in a later section.
 
+## Classifications ENDS HERE
 
 ### Access Points
 

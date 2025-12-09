@@ -77,7 +77,7 @@ building:Storey a rdfs:Class ;
 
 building:ClassOfBuilding a rdfs:Class ;
     rdfs:label "Class Of Building"@en-gb ;
-    rdfs:comment "A `ies:ClassOfElement` that classifies `building:Building`." ;
+    rdfs:comment "A `ies:ClassOfArtificialFeature` that classifies `building:Building`." ;
     rdfs:subClassOf ies-ext:ClassOfArtificialFeature .
 
 building:ClassOfBuildingByFunction a rdfs:Class ;
@@ -115,7 +115,7 @@ building:ClassOfBuildingByRiskGrade a rdfs:Class ;
 
 building:ClassOfBuildingUnit a rdfs:Class ;
     rdfs:label "Class Of Building Unit"@en-gb ;
-    rdfs:comment "A `ies:ClassOfElement` that classifies `building:BuildingUnit`." ;
+    rdfs:comment "A `ies:ClassOfArtificialFeature` that classifies `building:BuildingUnit`." ;
     rdfs:subClassOf ies-ext:ClassOfArtificialFeature .
 
 building:ClassOfBuildingUnitByBuiltForm a rdfs:Class ;
@@ -444,6 +444,16 @@ building:ClassOfWalling a rdfs:Class ;
     such as by construction method, insulation status, structural function, or orientation.
     """@en-gb .
 
+building:ClassOfWallingByInsulation a rdfs:Class ;
+  rdfs:label "Class Of Walling By Insulation" ;
+  rdfs:comment "A classifier of Walling By Insulation" ;
+  rdfs:subClassOf building:ClassOfWalling .
+
+building:ClassOfWallingByConstruction a rdfs:Class ;
+  rdfs:label "Class Of Walling By Construction" ;
+  rdfs:comment "A classifier of Walling By Construction" ;
+  rdfs:subClassOf building:ClassOfWalling .
+
 building:ClassOfRoofing a rdfs:Class ;
     rdfs:label "Class Of Roofing"@en-gb ;
     rdfs:subClassOf ies-ext:ClassOfArtificialFeature ;
@@ -508,8 +518,13 @@ building:ClassOfGlazing a rdfs:Class ;
     rdfs:subClassOf ies:ClassOfEntity ;
     rdfs:comment """
     A classifier of building:Glazing. Instances of this class provide orthogonal categorisations of glazing extents,
-    such as by glazing type (single, double, triple), frame material, or thermal performance.
+    such as by pane count (single, double, triple), frame material, or thermal performance.
     """@en-gb .
+
+building:ClassOfGlazingByPaneCount a rdfs:Class ;
+  rdfs:label "ClassOfGlazingByPaneCount" ;
+  rdfs:comment "A classifier of glazing based on the number of panes of glass." ;
+  rdfs:subClassOf building:Glazing .
 
 building:ClassOfDoorWork a rdfs:Class ;
     rdfs:label "Class Of Door Work"@en-gb ;
@@ -521,6 +536,6 @@ building:ClassOfDoorWork a rdfs:Class ;
 
 building:ClassOfEnvelope a rdfs:Class ;
     rdfs:label "Class Of Envelope"@en-gb ;
-    rdfs:comment "A `ies:ClassOfElement` that classifies `building:Envelope`." ;
+    rdfs:comment "A `ies:ClassOfArtificialFeature` that classifies `building:Envelope`." ;
     rdfs:subClassOf ies-ext:ClassOfArtificialFeature .
 

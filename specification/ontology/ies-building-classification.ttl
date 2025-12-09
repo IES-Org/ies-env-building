@@ -734,6 +734,70 @@ clayer:OtherPremisesBelow a rdfs:Class, building:ClassOfFlooring-CeilingWorkByVe
   rdfs:comment "A Flooring–Ceiling adjacency condition where non-dwelling premises are located below" ;
   rdfs:subClassOf building:Flooring-CeilingWork .
 
+####################### Glazing By Pane Count ####################
+
+clayer:SingleGlazed a rdfs:Class, building:ClassOfGlazingByPaneCount ;
+  rdfs:label "Single Glazed" ;
+  rdfs:comment "A Glazing specification that has one pane of glass" ;
+  rdfs:subClassOf building:Glazing .
+
+clayer:DoubleGlazedBefore2002 a rdfs:Class, building:ClassOfGlazingByPaneCount ;
+  rdfs:label "Double Glazed" ;
+  rdfs:comment "A Glazing specification that has two panes of glass, but manufactured before 2002" ;
+  rdfs:subClassOf building:Glazing .
+
+clayer:DoubleGlazedAfter2002 a rdfs:Class, building:ClassOfGlazingByPaneCount ;
+  rdfs:label "Double Glazed" ;
+  rdfs:comment "A Glazing specification that has two panes of glass, but manufactured after 2002" ;
+  rdfs:subClassOf building:Glazing .
+
+clayer:TripleGlazed a rdfs:Class, building:ClassOfGlazingByPaneCount ;
+  rdfs:label "Triple Glazed" ;
+  rdfs:comment "A Glazing specification that has three panes of glass" ;
+  rdfs:subClassOf building:Glazing .
+
+clayer:QuadrupleGlazed a rdfs:Class, building:ClassOfGlazingByPaneCount ;
+  rdfs:label "Quadruple Glazed" ;
+  rdfs:comment "A Glazing specification that has four panes of glass" ;
+  rdfs:subClassOf building:Glazing .
+
+#########################  Walling By Insulation ######################
+
+clayer:AdditionalWallInsulation a rdfs:Class, building:ClassOfWallingByInsulation ;
+  rdfs:label "Additional Wall Insulation" ;
+  rdfs:comment "A Walling specification in which additional insulation has been added" ;
+  rdfs:subClassOf building:Walling .
+
+clayer:ExternalInsulation a rdfs:Class, building:ClassOfWallingByInsulation ;
+  rdfs:label "External Insulation" ;
+  rdfs:comment "A Walling specification in which insulation is applied externally" ;
+  rdfs:subClassOf building:Walling .
+
+clayer:FilledWallCavityInsulation a rdfs:Class, building:ClassOfWallingByInsulation ;
+  rdfs:label "Filled Wall Cavity Insulation" ;
+  rdfs:comment "A Walling specification in which the wall cavity has been filled with insulation" ;
+  rdfs:subClassOf building:Walling .
+
+clayer:InsulatedWall a rdfs:Class, building:ClassOfWallingByInsulation ;
+  rdfs:label "Insulated Wall" ;
+  rdfs:comment "A Walling specification in which insulation is present" ;
+  rdfs:subClassOf building:Walling .
+
+clayer:InternalInsulation a rdfs:Class, building:ClassOfWallingByInsulation ;
+  rdfs:label "Internal Insulation" ;
+  rdfs:comment "A Walling specification in which insulation is applied internally" ;
+  rdfs:subClassOf building:Walling .
+
+clayer:NoInsulationInWall a rdfs:Class, building:ClassOfWallingByInsulation ;
+  rdfs:label "No Insulation In Wall" ;
+  rdfs:comment "A Walling specification in which no insulation is present in the wall" ;
+  rdfs:subClassOf building:Walling .
+
+clayer:PartialInsulation a rdfs:Class, building:ClassOfWallingByInsulation ;
+  rdfs:label "Partial Insulation" ;
+  rdfs:comment "A Walling specification in which insulation is present but incomplete or limited" ;
+  rdfs:subClassOf building:Walling .
+
 ######################## 
 
 clayer:AirTrafficControlTower a rdfs:Class ;
