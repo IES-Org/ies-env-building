@@ -195,10 +195,10 @@ ex:roofing_1 a building:ClayRoofing ;
     ies:isPartOf ex:building_1 .
 ```
 
-It is important to keep in mind that walling often consists of multiple layers made of different materials. Until now, we have seen classes that group instances of walling depending on the material used for their core substratum, like `building:BrickWalling` and `building:TimberFrameWalling`. That being said, it is also good to have classes that group instances of walling according to the material used for their exterior cladding, like `building:TimberCladdedWalling` and `building:BrickCladdedWalling`; these will also be instances of the meta-class `building:WallingByMaterial`. These classes are not mutually dijoint, so if we need to specify, for example, that a walling consists of a steel frame cladded with timber, we can just use multiple instantiation statements:
+It is important to keep in mind that walling often consists of multiple layers made of different materials. Until now, we have seen classes that group instances of walling depending on the material used for their core substratum, like `building:BrickWalling` and `building:TimberFrameWalling`. That being said, it is also good to have classes that group instances of walling according to the material used for their exterior cladding, like `building:TimberCladWalling` and `building:BrickCladWalling`; these will also be instances of the meta-class `building:WallingByMaterial`. These classes are not mutually dijoint, so if we need to specify, for example, that a walling consists of a steel frame clad with timber, we can just use multiple instantiation statements:
 
 ```
-ex:walling_1 a building:SteelFrameWalling, building:TimberCladdedWalling .
+ex:walling_1 a building:SteelFrameWalling, building:TimberCladWalling .
 ```
 In principle we could add specialised meta-classes like `building:WallingByCoreMaterial` and `building:WallingByCladdingMaterial`, which would both be subclasses of `building:WallingByMaterial`; However, for our current use case we probably don't need such a level of granularity. 
 
