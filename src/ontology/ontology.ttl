@@ -197,7 +197,7 @@ building:EnergyCarrierFlow a rdfs:Class, building:ClassOfElement ;
    rdfs:label "Energy Carrier Flow" ;
    rdfs:comment "A flow that consists of some energy carrier participating in an event" ;
    ies:powertype building:ClassOfEnergyCarrierFlow ;
-   rdfs:subClassOf ies:Flow, ies:EventParticipant . 
+   rdfs:subClassOf ies:Flow . 
 
 building:ClassOfEnergyCarrierFlow a rdfs:Class, ies:ClassOfClassOfElement ;
    rdfs:label "Class Of Energy Carrier Flow" ;
@@ -400,7 +400,7 @@ building:HeatingSystemOperation a owl:ObjectProperty ;
 building:Emission a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Emission" ;
    rdfs:comment "A flow that consists of matter released into the atmosphere as a by-product of some event - in our domain of interest, primarily of technical system operations" ;
-   rdfs:subClassOf ies:Flow, ies:EventParticipant . 
+   rdfs:subClassOf ies:Flow . 
 
 building:GreenhouseGasEmission a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Greenhouse Gas Emission" ;
