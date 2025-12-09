@@ -387,6 +387,27 @@ The diagram shows the classifier setup for `building:Flooring`.
 
 ![Flooring Classifiers](assets/roofing_and_classifier.png)
 
+### Roofing By Construction
+
+The following snippet shows the definition and single value.
+
+```
+building:ClassOfRoofingByConstruction a rdfs:Class ;
+  rdfs:label "Class Of Roofing By Construction" ;
+  rdfs:comment "A classifier of Roofing By Construction" ;
+  rdfs:subClassOf building:ClassOfRoofing .
+
+clayer:FlatRoof a rdfs:Class, building:ClassOfRoofingByConstruction ;
+  rdfs:label "Flat Roof" ;
+  rdfs:comment "A Roofing construction that is predominantly flat or low-pitched" ;
+  rdfs:subClassOf building:Roofing .
+```
+
+- FlatRoof
+- PitchedRoof
+- RoofRooms
+- ThatchedRoof
+
 ### Roofing By Insulation Location
 
 The following snippet shows the definition and single value.
@@ -413,6 +434,7 @@ The complete list of built-in values is set out below:
 - LimitedInsulation
 - LoftInsulation
 - NoInsulationInRoof
+- AdditionalInsulation
 - ThatchedWithAdditionalInsulation
 
 ### Roofing By Insulation Thickness
@@ -448,6 +470,39 @@ The complete list of built-in values is set out below:
 - 75mm_RoofingInsulation
 - MoreThan300mm_RoofingInsulation
 - MoreThan400mm_RoofingInsulation
+
+### Roofing By Compass Orientation
+
+The following snippet shows the definition and single value.
+
+```
+building:ClassOfRoofingByCompassOrientation a rdfs:Class ;
+  rdfs:label "Class Of Roofing By Compass Orientation" ;
+  rdfs:comment "A classifier of Roofing by the orientation towards a particular compass direction." ;
+  rdfs:subClassOf building:ClassOfRoofing .
+
+clayer:NorthFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
+    rdfs:label "North Facing Roof" ;
+    rdfs:comment "Roofing that faces north." ;
+    rdfs:subClassOf building:Roofing .
+```
+
+The complete list of built-in values is set out below:
+
+- EastFacingRoof
+- NorthEastFacingRoof
+- NorthFacingRoof
+- NorthWestFacingRoof
+- SouthEastFacingRoof
+- SouthFacingRoof
+- SouthWestFacingRoof
+- WestFacingRoof
+
+## Flooring-Ceiling Work
+
+- AnotherDwellingAbove
+- OtherPremisesAbove
+
 
 ---
 

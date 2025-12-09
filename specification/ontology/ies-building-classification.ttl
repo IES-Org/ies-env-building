@@ -509,6 +509,33 @@ clayer:SocialHousingBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByTen
     rdfs:comment "A Building Unit that is provided by government or non-profit organizations to individuals or families in need of affordable housing." ;
     rdfs:subClassOf building:BuildingUnit .
 
+########################### Roofing By Construction #######################
+
+clayer:FlatRoof a rdfs:Class, building:ClassOfRoofingByConstruction ;
+  rdfs:label "Flat Roof" ;
+  rdfs:comment "Roofing that is predominantly comprised of faces with a pitch value of ≤ 15° (OS NGD Roof Shape: Flat)." ;   
+  rdfs:subClassOf building:Roofing .
+
+clayer:PitchedRoof a rdfs:Class, building:ClassOfRoofingByConstruction ;
+  rdfs:label "Pitched Roof" ;
+  rdfs:comment "Roofing that is predominantly comprised of faces with a pitch value of > 15° (OS NGD Roof Shape: Pitched)." ;
+  rdfs:subClassOf building:Roofing .
+
+clayer:MixedRoof a building:RoofByShape ;
+  rdfs:subClassOf building:Roofing ;
+  rdfs:label "Mixed Roof" ;
+  rdfs:comment "Roofing that is comprised of multiple faces with different pitch and aspect values; there is no one predominant shape due to near-equal areas of flat (≤ 15°) and pitched (> 15°) faces (OS NGD Roof Shape: Mixed)." .
+
+clayer:RoofRooms a rdfs:Class, building:ClassOfRoofingByConstruction ;
+  rdfs:label "Roof Rooms" ;
+  rdfs:comment "A Roofing construction that incorporates habitable rooms within the roof structure" ;
+  rdfs:subClassOf building:Roofing .
+
+clayer:ThatchedRoof a rdfs:Class, building:ClassOfRoofingByConstruction ;
+  rdfs:label "Thatched Roof" ;
+  rdfs:comment "A Roofing construction that uses thatch as the primary covering material" ;
+  rdfs:subClassOf building:Roofing .
+
 ########################### Roofing By Insulation Location ##################
 
 clayer:CeilingInsulated a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
@@ -519,6 +546,11 @@ clayer:CeilingInsulated a rdfs:Class, building:ClassOfRoofingByInsulationLocatio
 clayer:Insulated a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
   rdfs:label "Insulated" ;
   rdfs:comment "A Roofing specification that includes insulation without specifying its precise location" ;
+  rdfs:subClassOf building:Roofing .
+
+clayer:AdditionalInsulation a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
+  rdfs:label "Insulated" ;
+  rdfs:comment "A Roofing specification that includes some additional insulation without specifying its precise location" ;
   rdfs:subClassOf building:Roofing .
 
 clayer:InsulatedAtRafters a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
@@ -630,78 +662,52 @@ clayer:MoreThan400mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByIn
 
 ########################### Roof By Orientation ##############################
 
-clayer:NorthFacingRoof a rdfs:Class, building:RoofByCompassOrientation ;
+clayer:NorthFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
     rdfs:label "North Facing Roof" ;
-    rdfs:comment "A `building:Roof` that faces north." ;
-    rdfs:subClassOf building:Roof .
+    rdfs:comment "Roofing that faces north." ;
+    rdfs:subClassOf building:Roofing .
 
-clayer:SouthFacingRoof a rdfs:Class, building:RoofByCompassOrientation ;
+clayer:SouthFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
     rdfs:label "South Facing Roof" ;
-    rdfs:comment "A `building:Roof` that faces south." ;
-    rdfs:subClassOf building:Roof .
+    rdfs:comment "Roofing that faces south." ;
+    rdfs:subClassOf building:Roofing .
 
-clayer:EastFacingRoof a rdfs:Class, building:RoofByCompassOrientation ;
+clayer:EastFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
     rdfs:label "East Facing Roof" ;
-    rdfs:comment "A `building:Roof` that faces east." ;
-    rdfs:subClassOf building:Roof .
+    rdfs:comment "Roofing that faces east." ;
+    rdfs:subClassOf building:Roofing .
 
-clayer:WestFacingRoof a rdfs:Class, building:RoofByCompassOrientation ;
+clayer:WestFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
     rdfs:label "West Facing Roof" ;
-    rdfs:comment "A `building:Roof` that faces west." ;
-    rdfs:subClassOf building:Roof .
+    rdfs:comment "Roofing that faces west." ;
+    rdfs:subClassOf building:Roofing .
 
-clayer:NorthEastFacingRoof a rdfs:Class, building:RoofByCompassOrientation ;
+clayer:NorthEastFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
     rdfs:label "Northeast Facing Roof" ;
-    rdfs:comment "A `building:Roof` that faces northeast." ;
-    rdfs:subClassOf building:Roof .
+    rdfs:comment "Roofing that faces northeast." ;
+    rdfs:subClassOf building:Roofing .
 
-clayer:NorthWestFacingRoof a rdfs:Class, building:RoofByCompassOrientation ;
+clayer:NorthWestFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
     rdfs:label "Northwest Facing Roof" ;
-    rdfs:comment "A `building:Roof` that faces northwest." ;
-    rdfs:subClassOf building:Roof .
+    rdfs:comment "Roofing that faces northwest." ;
+    rdfs:subClassOf building:Roofing .
 
-clayer:SouthEastFacingRoof a rdfs:Class, building:RoofByCompassOrientation ;
+clayer:SouthEastFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
     rdfs:label "Southeast Facing Roof" ;
-    rdfs:comment "A `building:Roof` that faces southeast." ;
-    rdfs:subClassOf building:Roof .
+    rdfs:comment "Roofing that faces southeast." ;
+    rdfs:subClassOf building:Roofing .
 
-clayer:SouthWestFacingRoof a rdfs:Class, building:RoofByCompassOrientation ;
+clayer:SouthWestFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
     rdfs:label "Southwest Facing Roof" ;
-    rdfs:comment "A `building:Roof` that faces southwest." ;
-    rdfs:subClassOf building:Roof .
-
-########################### Roof Shape ##############################
-
-# Flat (pitch <= 15°)
-clayer:FlatRoof a building:RoofByShape ;
-  rdfs:subClassOf building:Roof ;
-  rdfs:label "Flat" ;
-  rdfs:comment "The roof is predominantly comprised of faces with a pitch value of ≤ 15° (OS NGD Roof Shape: Flat)." .
-
-# Pitched (> 15°)
-clayer:PitchedRoof a building:RoofByShape ;
-  rdfs:subClassOf building:Roof ;
-  rdfs:label "Pitched" ;
-  rdfs:comment "The roof is predominantly comprised of faces with a pitch value of > 15° (OS NGD Roof Shape: Pitched)." .
-
-# Mixed (near-equal areas of flat and pitched faces and/or differing aspects)
-clayer:MixedRoof a building:RoofByShape ;
-  rdfs:subClassOf building:Roof ;
-  rdfs:label "Mixed" ;
-  rdfs:comment "The roof is comprised of multiple faces with different pitch and aspect values; there is no one predominant shape due to near-equal areas of flat (≤ 15°) and pitched (> 15°) faces (OS NGD Roof Shape: Mixed)." .
-
-# Unknown
-clayer:RoofWithUnknownShape a building:RoofByShape ;
-  rdfs:subClassOf building:Roof ;
-  rdfs:label "Unknown" ;
-  rdfs:comment "The shape could not be determined (e.g., obscured imagery or roof furniture); also used when the section was captured after imagery/height data and shape has not yet been derived (OS NGD Roof Shape: Unknown)." .
-
+    rdfs:comment "Roofing that faces southwest." ;
+    rdfs:subClassOf building:Roofing .
+  
+######################## 
 
 clayer:AirTrafficControlTower a rdfs:Class ;
   rdfs:label "Air Traffic Control Tower" ;
   rdfs:comment "A tower from which aircraft movements are monitored and directed." ;
   rdfs:subClassOf building:Tower .
-
 clayer:MartelloTower a rdfs:Class ;
   rdfs:label "Martello Tower" ;
   rdfs:comment "A low, round coastal defence tower historically designed to carry artillery." ;
