@@ -1,0 +1,62 @@
+@prefix : <http://ies.data.gov.uk/diagram-specification/> .
+@prefix building: <http://informationexchangestandard.org/ont/ies-building#> .
+@prefix clayer: <http://informationexchangestandard.org/ont/ies-building-classification#> .
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix ies-ext: <http://informationexchangestandard.org/ont/ies-extension#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+[] a :DiagramSpecification ;
+    rdfs:label "Walling Classifier" ;
+    :diagramDirection "TB" ;
+    :outputTo "walling_and_classifier" .
+
+:ies_container a :DiagramContainer ;
+    :basedOnNamespace ies: ;
+    rdfs:label "ies-common" ;
+    :containerColour "#eeffff" .
+
+:ies_extention_container a :DiagramContainer ;
+    :basedOnNamespace ies-ext: ;
+    rdfs:label "ies-extension" ;
+    :containerColour "#eeffff" .
+
+:ies_building a :DiagramContainer ;
+    :basedOnNamespace building: ;
+    rdfs:label "building" ;
+    :containerColour "#eeffff" .
+
+:clayer a :DiagramContainer ;
+    :basedOnNamespace clayer: ;
+    rdfs:label "classification" ;
+    :containerColour "#eeffff" .
+
+:common_exclusions a :EdgeExclusionList ;
+    :consistsOf skos:note,
+            skos:example,
+            skos:scopeNote,
+            rdfs:comment,
+            rdfs:label,
+            rdfs:seeAlso ,
+            dcterms:identifier,
+            ies:inPeriod .
+
+[] a :HierarchySpecification ;
+    :focusNode building:Walling ;
+    :direction "up" .
+
+[] a :NodeDetailSpecification ;
+    :excludes :common_exclusions ;
+    :focusNode building:Walling .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ies-ext:ArtificialFeature ;
+    :excludes :common_exclusions .
+
+[] a :HierarchySpecification ;
+    :focusNode building:ClassOfWalling ;
+    :direction "up" .
