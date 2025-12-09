@@ -252,7 +252,7 @@ The complete list of built-in values is set out below:
 - SystemBuiltBuilding
 - TraditionalBuilding
 
-## Building By Connectivity
+### Building By Connectivity
 
 The following snippet shows the definition and a single instance.
 

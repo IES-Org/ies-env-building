@@ -438,7 +438,7 @@ building:DoorWork a rdfs:Class ;
 
 building:ClassOfWalling a rdfs:Class ;
     rdfs:label "Class Of Walling"@en-gb ;
-    rdfs:subClassOf ies:ClassOfEntity ;
+    rdfs:subClassOf ies-ext:ClassOfArtificialFeature ;
     rdfs:comment """
     A classifier of building:Walling. Instances of this class provide orthogonal categorisations of walling extents,
     such as by construction method, insulation status, structural function, or orientation.
@@ -484,7 +484,7 @@ building:ClassOfRoofingByCompassOrientation a rdfs:Class ;
 
 building:ClassOfFlooring a rdfs:Class ;
     rdfs:label "Class Of Flooring"@en-gb ;
-    rdfs:subClassOf ies:ClassOfEntity ;
+    rdfs:subClassOf ies-ext:ClassOfArtificialFeature ;
     rdfs:comment """
     A classifier of building:Flooring. Instances of this class provide orthogonal categorisations of flooring extents,
     such as by construction method, insulation status, or situation.
@@ -502,7 +502,7 @@ building:ClassOfFlooringByConstruction a rdfs:Class ;
 
 building:ClassOfFlooring-CeilingWork a rdfs:Class ;
     rdfs:label "Class Of Flooring-Ceiling Work"@en-gb ;
-    rdfs:subClassOf ies:ClassOfEntity ;
+    rdfs:subClassOf ies-ext:ClassOfArtificialFeature ;
     rdfs:comment """
     A classifier of building:Flooring-CeilingWork. Instances of this class provide orthogonal categorisations of
     flooring-ceiling work extents, such as by construction method, acoustic rating, or fire resistance.
@@ -515,7 +515,7 @@ building:ClassOfFlooring-CeilingWorkByVerticalAdjacency a rdfs:Class ;
 
 building:ClassOfGlazing a rdfs:Class ;
     rdfs:label "Class Of Glazing"@en-gb ;
-    rdfs:subClassOf ies:ClassOfEntity ;
+    rdfs:subClassOf ies-ext:ClassOfArtificialFeature ;
     rdfs:comment """
     A classifier of building:Glazing. Instances of this class provide orthogonal categorisations of glazing extents,
     such as by pane count (single, double, triple), frame material, or thermal performance.
@@ -528,7 +528,7 @@ building:ClassOfGlazingByPaneCount a rdfs:Class ;
 
 building:ClassOfDoorWork a rdfs:Class ;
     rdfs:label "Class Of Door Work"@en-gb ;
-    rdfs:subClassOf ies:ClassOfEntity ;
+    rdfs:subClassOf ies-ext:ClassOfArtificialFeature ;
     rdfs:comment """
     A classifier of building:DoorWork. Instances of this class provide orthogonal categorisations of door work extents,
     such as by function (external, internal, fire), material, security rating, or glazing properties.
