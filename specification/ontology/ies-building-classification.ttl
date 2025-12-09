@@ -44,41 +44,8 @@ clayer:DerelictStructure a rdfs:Class, building:ClassOfStructureByPhysicalState 
   rdfs:label "Derelict Structure" ;
   rdfs:comment "A Structure that is in a derelict or severely neglected condition" ;
   rdfs:subClassOf ies-ext:Structure .
-  
-
 
 ########################### Structure By Use ##############################
-
-#AgricultureAndAquacultureUse
-#MedicalOrHealthUse
-#MixedUse
-#ConstructionTransitionalUse
-#ConstructionUse
-#ResidentialUse
-#UnknownNaturalUse
-#UtilitiesAndEnvironmentalProtectionUse
-#UnknownArtificialUse
-#SportsAndRecreationUse
-#GovernmentOrPublicAdministrationUse
-#HistoricOrHeritageUse
-#HospitalityAndTemporaryStayUse
-#EducationUse
-#DefenceUse
-#AttractionOrActivity
-
-#CommercialAnimalServicesUse
-#CommercialDistributionOrStorageUse
-#CommercialOtherUse
-#CommercialIndustrialOrManufacturingUse
-#CommercialRetailUse
-#CommunityEmergencyServicesUse
-#CommunityFuneralServicesUse
-#CommunityOtherUse
-#CommunityReligiousUse
-#AirTransportUse
-#WaterTransportUse
-#RoadTrackOrPathTransportUse
-#RailTransportUse
 
 clayer:AgricultureAndAquacultureStructure a rdfs:Class, ies-ext:StructureByUse ;
   rdfs:label "Agriculture And Aquaculture Structure" ;
@@ -702,6 +669,71 @@ clayer:SouthWestFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrienta
     rdfs:comment "Roofing that faces southwest." ;
     rdfs:subClassOf building:Roofing .
   
+########################  Flooring By Insulation  ########################
+
+#InsulatedFloor
+#LimitedFloorInsulation
+#NoInsulationInFloor
+
+clayer:InsulatedFloor a rdfs:Class, building:ClassOfFlooringByInsulation ;
+  rdfs:label "Insulated Floor" ;
+  rdfs:comment "A Flooring specification in which insulation is present" ;
+  rdfs:subClassOf building:Flooring .
+
+clayer:LimitedFloorInsulation a rdfs:Class, building:ClassOfFlooringByInsulation ;
+  rdfs:label "Limited Floor Insulation" ;
+  rdfs:comment "A Flooring specification with only limited insulation present" ;
+  rdfs:subClassOf building:Flooring .
+
+clayer:NoInsulationInFloor a rdfs:Class, building:ClassOfFlooringByInsulation ;
+  rdfs:label "No Insulation In Floor" ;
+  rdfs:comment "A Flooring specification in which no insulation is present in the floor" ;
+  rdfs:subClassOf building:Flooring .
+
+######################## Flooring By Construction #########################
+
+clayer:Solid a rdfs:Class, building:ClassOfFlooringByConstruction ;
+  rdfs:label "Solid" ;
+  rdfs:comment "A Flooring construction that is solid and typically in direct contact with the ground or substrate" ;
+  rdfs:subClassOf building:Flooring .
+
+clayer:Suspended a rdfs:Class, building:ClassOfFlooringByConstruction ;
+  rdfs:label "Suspended" ;
+  rdfs:comment "A Flooring construction that is suspended above the ground or supporting structure" ;
+  rdfs:subClassOf building:Flooring .
+
+clayer:ToExternalAir a rdfs:Class, building:ClassOfFlooringByConstruction ;
+  rdfs:label "To External Air" ;
+  rdfs:comment "A Flooring construction exposed to external air beneath or around the floor" ;
+  rdfs:subClassOf building:Flooring .
+
+clayer:ToUnheatedSpace a rdfs:Class, building:ClassOfFlooringByConstruction ;
+  rdfs:label "To Unheated Space" ;
+  rdfs:comment "A Flooring construction situated above or adjacent to an unheated space" ;
+  rdfs:subClassOf building:Flooring .
+
+####################### Flooring-Ceiling Work By Vertical Adjacency #####################
+
+clayer:AnotherDwellingAbove a rdfs:Class, building:ClassOfFlooring-CeilingWorkByVerticalAdjacency ;
+  rdfs:label "Another Dwelling Above" ;
+  rdfs:comment "A Flooring–Ceiling adjacency condition where another dwelling is located above" ;
+  rdfs:subClassOf building:Flooring-CeilingWork .
+
+clayer:OtherPremisesAbove a rdfs:Class, building:ClassOfFlooring-CeilingWorkByVerticalAdjacency ;
+  rdfs:label "Other Premises Above" ;
+  rdfs:comment "A Flooring–Ceiling adjacency condition where non-dwelling premises are located above" ;
+  rdfs:subClassOf building:Flooring-CeilingWork .
+
+clayer:AnotherDwellingBelow a rdfs:Class, building:ClassOfFlooring-CeilingWorkByVerticalAdjacency ;
+  rdfs:label "Another Dwelling Below" ;
+  rdfs:comment "A Flooring–Ceiling adjacency condition where another dwelling is located below" ;
+  rdfs:subClassOf building:Flooring-CeilingWork .
+
+clayer:OtherPremisesBelow a rdfs:Class, building:ClassOfFlooring-CeilingWorkByVerticalAdjacency ;
+  rdfs:label "Other Premises Below" ;
+  rdfs:comment "A Flooring–Ceiling adjacency condition where non-dwelling premises are located below" ;
+  rdfs:subClassOf building:Flooring-CeilingWork .
+
 ######################## 
 
 clayer:AirTrafficControlTower a rdfs:Class ;

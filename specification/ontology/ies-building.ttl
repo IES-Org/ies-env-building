@@ -383,7 +383,7 @@ building:Flooring a rdfs:Class ;
 building:Flooring-CeilingWork a rdfs:Class ;
     rdfs:label "Flooring-Ceiling Work"@en-gb ;
     rdfs:subClassOf ies-ext:ArtificialFeature ;
-    ies:powertype building:ClassOfFlooringCeilingWork ;
+    ies:powertype building:ClassOfFlooring-CeilingWork ;
     rdfs:comment """
     ArtificialFeature that is an arrangement of building materials, possibly discontinuous, forming a shared physical
     boundary between vertically adjacent Spaces. It provides both a floor surface (for the Space above) and a ceiling
@@ -480,13 +480,28 @@ building:ClassOfFlooring a rdfs:Class ;
     such as by construction method, insulation status, or situation.
     """@en-gb .
 
-building:ClassOfFlooringCeilingWork a rdfs:Class ;
+building:ClassOfFlooringByInsulation a rdfs:Class ;
+  rdfs:label "Class Of Flooring By Insulation" ;
+  rdfs:comment "A classifier of Flooring By Insulation" ;
+  rdfs:subClassOf building:ClassOfFlooring .
+
+building:ClassOfFlooringByConstruction a rdfs:Class ;
+  rdfs:label "Class Of Flooring By Construction" ;
+  rdfs:comment "A classifier of Flooring By Construction" ;
+  rdfs:subClassOf building:ClassOfFlooring .
+
+building:ClassOfFlooring-CeilingWork a rdfs:Class ;
     rdfs:label "Class Of Flooring-Ceiling Work"@en-gb ;
     rdfs:subClassOf ies:ClassOfEntity ;
     rdfs:comment """
     A classifier of building:Flooring-CeilingWork. Instances of this class provide orthogonal categorisations of
     flooring-ceiling work extents, such as by construction method, acoustic rating, or fire resistance.
     """@en-gb .
+
+building:ClassOfFlooring-CeilingWorkByVerticalAdjacency a rdfs:Class ;
+  rdfs:label "Class Of Flooring-Ceiling Work By Vertical Adjacency" ;
+  rdfs:comment "A classifier of the Flooring-CeilingWorks that sets out the type of entity that occupies the space above or below the subject" ;
+  rdfs:subClassOf building:ClassOfFlooring-CeilingWork .
 
 building:ClassOfGlazing a rdfs:Class ;
     rdfs:label "Class Of Glazing"@en-gb ;
@@ -503,34 +518,6 @@ building:ClassOfDoorWork a rdfs:Class ;
     A classifier of building:DoorWork. Instances of this class provide orthogonal categorisations of door work extents,
     such as by function (external, internal, fire), material, security rating, or glazing properties.
     """@en-gb .
-
-building:RoofByConstruction a rdfs:Class ;
-    rdfs:label "Roof By Construction"@en ;
-    rdfs:comment "A `building:ClassOfRoof` that is a classifier of `building:Roof` by the construction methods used.  Instances of this class are `rdfs:subClass(es)Of` `building:Roof`." ;
-    rdfs:subClassOf building:ClassOfRoof .
-
-building:RoofByInsulationLocation a rdfs:Class ;
-    rdfs:label "Roof By Insulation Location"@en-gb ;
-    rdfs:comment "A `building:ClassOfRoof` that is a classifier of `building:Roof` by the location of the insulation. Instances of this class are `rdfs:subClass(es)Of` `building:Roof`." ;
-    rdfs:subClassOf building:ClassOfRoof .
-
-building:RoofByInsulationThickness a rdfs:Class ;
-    rdfs:label "Roof By Insulation Thickness"@en-gb ;
-    rdfs:comment "A `building:ClassOfRoof` that is a classifier of `building:Roof` by the thickness of the insulation used. Instances of this class are `rdfs:subClass(es)Of` `building:Roof`." ;
-    rdfs:subClassOf building:ClassOfRoof .
-
-building:RoofByCompassOrientation a rdfs:Class ;
-    rdfs:label "Roof By Compass Orientation"@en-gb ;
-    rdfs:comment "A `building:ClassOfRoof` that is a classifier of `building:Roof` by compass orientation. Instances of this class are `rdfs:subClass(es)Of` `building:Roof`." ;
-    rdfs:subClassOf building:ClassOfRoof .
-
-### Powertype (metaclass) for roof section shape
-building:RoofByShape a owl:Class ;
-  rdfs:subClassOf building:ClassOfRoof ;
-  rdfs:label "Roof By Shape" ;
-  rdfs:comment "Powertype for classifying roof shapes." .
-
-########################### Roof Orientation ##############################
 
 building:ClassOfEnvelope a rdfs:Class ;
     rdfs:label "Class Of Envelope"@en-gb ;

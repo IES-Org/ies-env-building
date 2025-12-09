@@ -383,7 +383,7 @@ The complete list of built-in values is set out below:
 
 ## Roofing Classifiers
 
-The diagram shows the classifier setup for `building:Flooring`.
+The diagram shows the classifier setup for `building:Roofing`.
 
 ![Flooring Classifiers](assets/roofing_and_classifier.png)
 
@@ -498,10 +498,88 @@ The complete list of built-in values is set out below:
 - SouthWestFacingRoof
 - WestFacingRoof
 
+## Flooring Classifiers
+
+The diagram shows the classifier setup for `building:Flooring`.
+
+![Flooring Classifier](assets/flooring_and_classifier.png)
+
+### Flooring By Construction
+
+The following snippet shows the definition and single value.
+
+```
+building:ClassOfFlooringByConstruction a rdfs:Class ;
+  rdfs:label "Class Of Flooring By Construction" ;
+  rdfs:comment "A classifier of Flooring By Construction" ;
+  rdfs:subClassOf building:ClassOfFlooring .
+
+clayer:Solid a rdfs:Class, building:ClassOfFlooringByConstruction ;
+  rdfs:label "Solid" ;
+  rdfs:comment "A Flooring construction that is solid and typically in direct contact with the ground or substrate" ;
+  rdfs:subClassOf building:Flooring .
+```
+
+The complete list of built-in values is set out below:
+
+- Solid
+- Suspended
+- ToExternalAir
+- ToUnheatedSpace
+
+### Flooring By Insulation
+
+The following snippet shows the definition and single value.
+
+```
+building:ClassOfFlooringByInsulation a rdfs:Class ;
+  rdfs:label "Class Of Flooring By Insulation" ;
+  rdfs:comment "A classifier of Flooring By Insulation" ;
+  rdfs:subClassOf building:ClassOfFlooring .
+
+clayer:InsulatedFloor a rdfs:Class, building:ClassOfFlooringByInsulation ;
+  rdfs:label "Insulated Floor" ;
+  rdfs:comment "A Flooring specification in which insulation is present" ;
+  rdfs:subClassOf building:Flooring .
+```
+
+The complete list of built-in values is set out below:
+
+- InsulatedFloor
+- LimitedFloorInsulation
+- NoInsulationInFloor
+
 ## Flooring-Ceiling Work
+
+The energy performance sample data includes a classifier of the entities above (not the roof) and below (not the floor) a building unit.  We use the term "Flooring-Ceiling Work" to describe that situation.  The diagram below shows the setup of it.
+
+![Flooring-Ceiling Work Classifier](assets/flooring_ceilingwork_and_classifier.png)
+
+### Flooring-Ceiling Work By Vertical Adjacency
+
+The following snippet shows the definition and single value.
+
+```
+building:ClassOfFlooring-CeilingWork a rdfs:Class ;
+    rdfs:label "Class Of Flooring-Ceiling Work"@en-gb ;
+    rdfs:subClassOf ies:ClassOfEntity ;
+    rdfs:comment """
+    A classifier of building:Flooring-CeilingWork. Instances of this class provide orthogonal categorisations of
+    flooring-ceiling work extents, such as by construction method, acoustic rating, or fire resistance.
+    """@en-gb .
+
+clayer:AnotherDwellingBelow a rdfs:Class, building:ClassOfFlooring-CeilingWorkByVerticalAdjacency ;
+  rdfs:label "Another Dwelling Below" ;
+  rdfs:comment "A Flooring–Ceiling adjacency condition where another dwelling is located below" ;
+  rdfs:subClassOf building:Flooring-CeilingWork .
+```
+
+The complete list of built-in values is set out below:
 
 - AnotherDwellingAbove
 - OtherPremisesAbove
+- AnotherDwellingBelow
+- OtherPremisesBelow
 
 
 ---
