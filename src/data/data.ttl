@@ -19,12 +19,12 @@ ex:Jill_Smith a ies:Person .
 ex:Jack_and_Jill_Smith a building:MarriedCouple .
 
 ex:married_Jack a building:Spouse ;
-    ies:isStateOf ex:Jack_Smith ;
-    ies:isPartOf ex:Jack_and_Jill_Smith .
+    ies:isPartOf ex:Jack_and_Jill_Smith ;
+    ies:isStateOf ex:Jack_Smith .
 
 ex:married_Jill a building:Spouse ;
-    ies:isStateOf ex:Jill_Smith ;
-    ies:isPartOf ex:Jack_and_Jill_Smith .
+    ies:isPartOf ex:Jack_and_Jill_Smith ;
+    ies:isStateOf ex:Jill_Smith .
 
 ex:child_Emma a building:Child ;
     ies:isStateOf ex:Emma_Smith .
