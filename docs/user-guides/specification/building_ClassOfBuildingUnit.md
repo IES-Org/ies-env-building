@@ -3,7 +3,7 @@
 **Label(s):** Class Of Building Unit
 
 **Comment(s):**
-- A `ies:ClassOfElement` that classifies `building:BuildingUnit`.
+- A `ies:ClassOfArtificialFeature` that classifies `building:BuildingUnit`.
 
 ## rdf:type
 

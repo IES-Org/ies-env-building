@@ -1,29 +1,29 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "ClassOfBuildingUnit" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
-class "ClassOfBuildingUnitByBuiltForm" << (C,#ccccff) building:ClassOfBuildingUnit >> #34a5eb;text:000000
-note bottom of "ClassOfBuildingUnitByBuiltForm": 'label:\nBuilt Form'
-note bottom of "ClassOfBuildingUnitByBuiltForm": 'example:\nSemi-Detached'
-note bottom of "ClassOfBuildingUnitByBuiltForm": 'label:\nBuilt Form'
-note bottom of "ClassOfBuildingUnitByBuiltForm": 'example:\nDetached'
-note bottom of "ClassOfBuildingUnitByBuiltForm": 'example:\nEnd of Terrace'
-note bottom of "ClassOfBuildingUnitByBuiltForm": 'comment:\nA `building:ClassOfBuildingUnit` that is a classifier of\n`building:BuildingUnit` that defines the built form of a\nBuilding Unit.'
-}
 package ies-ext {
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
+class "ClassOfLocation" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
 class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
 }
-package ies {
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
-class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
+package building {
+class "ClassOfBuildingUnitByBuiltForm" << (C,#ccccff) building:ClassOfBuildingUnit >> #34a5eb;text:000000
+class "ClassOfBuildingUnit" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
+note bottom of "ClassOfBuildingUnitByBuiltForm": 'label:\nBuilt Form'
+note bottom of "ClassOfBuildingUnitByBuiltForm": 'label:\nBuilt Form'
+note bottom of "ClassOfBuildingUnitByBuiltForm": 'example:\nEnd of Terrace'
+note bottom of "ClassOfBuildingUnitByBuiltForm": 'comment:\nA `building:ClassOfBuildingUnit` that is a classifier of\n`building:BuildingUnit` that defines the built form of a\nBuilding Unit.'
+note bottom of "ClassOfBuildingUnitByBuiltForm": 'example:\nSemi-Detached'
+note bottom of "ClassOfBuildingUnitByBuiltForm": 'example:\nDetached'
 }
-"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+package ies {
+class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
+}
 "ClassOfLocation" -[#blue]up-|> "ClassOfState"
 "ClassOfBuildingUnit" -[#blue]up-|> "ClassOfArtificialFeature"
-"ClassOfBuildingUnitByBuiltForm" -[#blue]up-|> "ClassOfBuildingUnit"
 "ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+"ClassOfBuildingUnitByBuiltForm" -[#blue]up-|> "ClassOfBuildingUnit"
 
 hide members
 @enduml

@@ -17,7 +17,7 @@
 
 ## ies:powertype
 
-- building:ClassOfFlooringCeilingWork
+- building:ClassOfFlooring-CeilingWork
 
 ## rdf:type
 

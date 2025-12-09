@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
+}
+package ies-ext {
+class "ClassOfLocation" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
+}
+package building {
+class "ClassOfFlooring" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
+class "ClassOfFlooringByConstruction" << (C,#ccccff) building:ClassOfFlooring >> #34a5eb;text:000000
+note bottom of "ClassOfFlooringByConstruction": 'label:\nClass Of Flooring By Construction'
+note bottom of "ClassOfFlooringByConstruction": 'comment:\nA classifier of Flooring By Construction'
+}
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+"ClassOfFlooring" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"ClassOfFlooringByConstruction" -[#blue]up-|> "ClassOfFlooring"
+
+hide members
+@enduml

@@ -2,20 +2,20 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
 class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
-}
-package ies-ext {
-class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
+class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
 }
 package building {
 class "ClassOfBuildingUnit" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
 note bottom of "ClassOfBuildingUnit": 'label:\nClass Of Building Unit'
-note bottom of "ClassOfBuildingUnit": 'comment:\nA `ies:ClassOfElement` that classifies\n`building:BuildingUnit`.'
+note bottom of "ClassOfBuildingUnit": 'comment:\nA `ies:ClassOfArtificialFeature` that classifies\n`building:BuildingUnit`.'
 }
-"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+package ies-ext {
+class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
+class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
+}
 "ClassOfBuildingUnit" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
 "ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
 "ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
 

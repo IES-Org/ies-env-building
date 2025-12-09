@@ -14,7 +14,7 @@
 
 ## rdfs:subClassOf
 
-- ies:ClassOfEntity
+- ies-ext:ClassOfArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_ClassOfDoorWork_cbd.png)
 

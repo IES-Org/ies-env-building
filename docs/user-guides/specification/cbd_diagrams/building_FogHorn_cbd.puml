@@ -12,8 +12,8 @@ note bottom of "FogHorn": 'label:\nFog Horn'
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
-"FogHorn" -[#blue]up-|> "ArtificialFeature"
 "ArtificialFeature" -[#blue]up-|> "Location"
+"FogHorn" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

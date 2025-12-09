@@ -1,23 +1,23 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
-}
 package ies-ext {
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
+class "ClassOfLocation" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
 class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
 }
 package building {
 class "ClassOfBuilding" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
+note bottom of "ClassOfBuilding": 'comment:\nA `ies:ClassOfArtificialFeature` that classifies\n`building:Building`.'
 note bottom of "ClassOfBuilding": 'label:\nClass Of Building'
-note bottom of "ClassOfBuilding": 'comment:\nA `ies:ClassOfElement` that classifies `building:Building`.'
 }
-"ClassOfLocation" -[#blue]up-|> "ClassOfState"
-"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+package ies {
+class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
+}
 "ClassOfBuilding" -[#blue]up-|> "ClassOfArtificialFeature"
 "ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
 
 hide members
 @enduml

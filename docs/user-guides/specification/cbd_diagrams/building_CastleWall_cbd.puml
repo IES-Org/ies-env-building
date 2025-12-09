@@ -2,10 +2,10 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "Wall" << (I,#ccccff) >> #eeeeee;text:000000
 class "CastleWall" << (C,#ccccff) building:Wall >> #eeeeee;text:000000
-note bottom of "CastleWall": 'label:\nCastle Wall'
+class "Wall" << (I,#ccccff) >> #eeeeee;text:000000
 note bottom of "CastleWall": 'comment:\nA defensive wall forming part of a castle or fortified\ncomplex.'
+note bottom of "CastleWall": 'label:\nCastle Wall'
 }
 "CastleWall" -[#blue]up-|> "Wall"
 

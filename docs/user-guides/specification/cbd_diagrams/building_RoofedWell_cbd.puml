@@ -9,11 +9,11 @@ class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
 package building {
 class "RoofedWell" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "RoofedWell": 'label:\nRoofed Well'
 note bottom of "RoofedWell": 'comment:\nA Structure that is a water‑extraction well provided with a\nprotective roof.'
+note bottom of "RoofedWell": 'label:\nRoofed Well'
 }
-"RoofedWell" -[#blue]up-|> "ArtificialFeature"
 "ArtificialFeature" -[#blue]up-|> "Location"
+"RoofedWell" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

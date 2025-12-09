@@ -3,7 +3,7 @@
 **Label(s):** Class Of Envelope
 
 **Comment(s):**
-- A `ies:ClassOfElement` that classifies `building:Envelope`.
+- A `ies:ClassOfArtificialFeature` that classifies `building:Envelope`.
 
 ## rdf:type
 
