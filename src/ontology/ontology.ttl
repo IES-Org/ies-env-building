@@ -1,64 +1,124 @@
-@prefix ies: <http://ies.data.gov.uk/ontology/ies-core#> .
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix ndt: <http://nationaldigitaltwin.gov.uk/ontology/ndt#> .
+@prefix ies-ext: <http://informationexchangestandard.org/ont/ies-extension#> .
+@prefix clayer: <http://informationexchangestandard.org/ont/ies-building-classification#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix vann: <http://purl.org/vocab/vann/> .
-@prefix domain: <http://ies.data.gov.uk/ontology/ies-domain#> .
 
-# Ontology Definition & Metadata
-# ToDo - replace [domain] with the actual domain name
-domain: a owl:Ontology ;
-   dcterms:title "IES [Domain] Ontology"@en-GB ;
-   dcterms:description "Description of the [domain] ontology"@en-GB ;
-   dcterms:audience "Domain experts and data modelers"@en-GB ;
-   dcterms:coverage "Concepts and relations for the [domain] domain"@en-GB ;
-   dcterms:type "IES Domain Ontology"@en-GB ;
-   dcterms:created "2024-12-26"^^xsd:date ;
-   dcterms:modified "2024-12-26"^^xsd:date ;
-   dcterms:publisher "UK Department for Business and Trade"@en-GB ;
-   dcterms:language "en-GB" ;
-   dcterms:rights "Crown Copyright"@en-GB ;
-   dcterms:dateCopyrighted "2024"^^xsd:gYear ;
-   vann:preferredNamespacePrefix "[domain]" ;
-   vann:preferredNamespaceUri "http://ies.data.gov.uk/ontology/ies-domain#" ;
-   owl:versionInfo "0.1.0" ;
-   owl:imports ies: .
 
-# Class Definitions
-# Example:
-# domain:MyDomainEntity a owl:Class ;
-#     rdfs:label "Example domain Entity class extension"@en ;
-#     rdfs:comment "Description of the specialised Entity class"@en ;
-#     rdfs:subClassOf ies:Entity .
+#################################################
+# Ontology of Households, Couples, and Families #
+#################################################
 
-# Object Properties
-# Example:
-# domain:hasRelation a owl:ObjectProperty ;
-#     rdfs:label "has relation"@en ;
-#     rdfs:comment "Description of the relation"@en ;
-#     rdfs:domain domain:MyDomainEntity ;
-#     rdfs:range domain:MyDomainEntity .
+building:Household a rdfs:Class, ies:ClassOfElement ;
+   rdfs:label "Household" ;
+   rdfs:comment "A responsible actor that consists of all and only the person states - possibly one - who resides at the same dwelling and share the common areas and kitchen facilities" ;
+   rdfs:subClassOf ies:ResponsibleActor .
 
-# Data Properties
-# Example:
-# domain:hasValue a owl:DatatypeProperty ;
-#     rdfs:label "has value"@en ;
-#     rdfs:comment "Description of the value"@en ;
-#     rdfs:domain domain:MyDomainEntity ;
-#     rdfs:range xsd:string .
+building:Couple a rdfs:Class, ies:ClassOfElement ;
+   rdfs:label "Couple" ;
+   rdfs:comment "An organisation whose members are two person states who have a legal or informal commitment in the form of marriage, civil partnership, or co-habitation" ;
+   rdfs:subClassOf ies:Organisation .
 
-# Annotation Properties
-# Example:
-# domain:note a owl:AnnotationProperty ;
-#     rdfs:label "note"@en ;
-#     rdfs:comment "Additional notes about a resource"@en .
+building:MarriedCouple a rdfs:Class, ies:ClassOfElement ;
+   rdfs:label "Married Couple" ;
+   rdfs:comment "A couple whose members are legally married to each other" ;
+   rdfs:subClassOf building:Couple .
 
-# Individuals
-# Note: Individuals should be used sparingly and only when necessary. Typically, "data" individuals should be stored in
-# `./src/data/data.ttl`
-# Example:
-# domain:exampleInstance a domain:ExampleClass ;
-#     rdfs:label "Example Instance"@en ;
-#     domain:hasValue "Some value" .
+building:CivilPartnership a rdfs:Class, ies:ClassOfElement ;
+   rdfs:label "Civil Partnership" ;
+   rdfs:comment "A couple whose members are legally registered together as civil partners" ;
+   rdfs:subClassOf building:Couple .
+
+building:CohabitingCouple a rdfs:Class, ies:ClassOfElement ;
+   rdfs:label "Cohabiting Couple" ;
+   rdfs:comment "A couple whose members are neither married nor in a civil partnership, yet co-habit together for an indefinite, prolonged period of time" ;
+   rdfs:subClassOf building:Couple .
+
+ies:Family a rdfs:Class, ies:ClassOfElement ;
+   rdfs:label "Family" ;
+   rdfs:comment "An organisation of persons or person states who are related to each other by marriage, civil partnership, or blood kinship" ;
+   rdfs:subClassOf ies:Organisation .
+
+building:FamilyUnit a rdfs:Class, ies:ClassOfElement ;
+   rdfs:label "Family Unit" ;
+   rdfs:comment "An organisation whose members belong to the same family and reside at the same dwelling; a family unit can be an entire family or only part of a family" ;
+   rdfs:subClassOf ies:Organisation .
+
+building:FamilyHousehold a rdfs:Class, ies:ClassOfElement ;
+   rdfs:label "Family Household" ;
+   rdfs:comment "An organisation that is both a household and a family unit" ;
+   rdfs:subClassOf building:Household, building:FamilyUnit .
+
+building:NonFamilyHousehold a rdfs:Class, ies:ClassOfElement ;
+   rdfs:label "Non-Family Household" ;
+   rdfs:comment "A household that is not a family unit; despite not being identical to a family unit, a non-family household can have one or more family units as parts; for example, a non-family household can either consist of multiple unrelated members, or of multiple family units, or of one or more family units and some unrelated member; for example, a family unit and a lodger residing at the same dwelling constitute one non-family household" ;
+   rdfs:subClassOf building:Household .
+
+ies:Member a rdfs:Class, ies:ClassOfElement ;
+   rdfs:label "Member" ;
+   rdfs:comment "A person state who is part of an organisation" ;
+   rdfs:subClassOf ies:PersonState .
+
+building:FamilyUnitMember a rdfs:Class, ies:ClassOfElement ;
+   rdfs:label "Family Member" ;
+   rdfs:comment "A member who is part of a family unit" ;
+   rdfs:subClassOf ies:Member .
+
+building:CouplePartner a rdfs:Class, ies:ClassOfElement ;
+   rdfs:label "Couple Partner" ;
+   rdfs:comment "A member who is part of a couple" ;
+   rdfs:subClassOf ies:Member .
+
+building:Spouse a rdfs:Class, ies:ClassOfElement ;
+   rdfs:label "Spouse" ;
+   rdfs:comment "A couple partner who is member of a married couple" ;
+   rdfs:subClassOf building:CouplePartner .
+
+building:CivilPartner a rdfs:Class, ies:ClassOfElement ;
+   rdfs:label "Civil Partner" ;
+   rdfs:comment "A couple partner who is member of a civil partnership" ;
+   rdfs:subClassOf building:CouplePartner .
+
+building:CohabitingPartner a rdfs:Class, ies:ClassOfElement ;
+   rdfs:label "Cohabiting Partner" ;
+   rdfs:comment "A couple partner who is member of a cohabiting couple" ;
+   rdfs:subClassOf building:CouplePartner .
+
+ies:Adult a rdfs:Class, ies:ClassOfElement ;
+   rdfs:label "Adult" ;
+   rdfs:comment "A person state who is at least 18 years old" ;
+   rdfs:subClassOf ies:PersonState .
+
+ies:Child a rdfs:Class, ies:ClassOfElement ;
+   rdfs:label "Child" ;
+   rdfs:comment "A person state who is less than 18 years old" ;
+   rdfs:subClassOf ies:PersonState .
+
+building:Tenant a rdfs:Class, ies:ClassOfElement ;
+    rdfs:label "Tenant" ;
+    rdfs:comment "A person state who resides at a dwelling that they don't own by paying a rent, while none of the owners resides at the dwelling in question; in the United Kingdom, tenancy is regulated by a contract between the tenant and the owner(s) of the dwelling, known as tenancy agreement" ;
+    rdfs:subClassOf ies:PersonState .
+
+building:Lodger a rdfs:Class, ies:ClassOfElement ;
+   rdfs:label "Lodger" ;
+   rdfs:comment "A member of a household who (i) does not own the dwelling, and (ii) resides at the dwelling sharing the common areas and the kitchen facilities with one or more of the owners; in the United Kingdom, lodging is regulated by lodger agreements, which are different from tenancy agreements; lodgers typically enjoy less legal protection compared to tenants" ;
+   rdfs:subClassOf ies:Member .
+
+building:OwnerOccupiedDwelling a rdfs:Class, ies:ClassOfElement ;
+   rdfs:label "Owner-Occupied Dwelling" ;
+   rdfs:comment "A non-vacant dwelling that has among its residents at least one of its owners" ;
+   rdfs:subClassOf building:Dwelling .
+
+building:NonOwnerOccupiedDwelling a rdfs:Class, ies:ClassOfElement ;
+   rdfs:label "Non-Owner-Occupied Dwelling" ;
+   rdfs:comment "A non-vacant dwelling that does not have any of its owners among its residents" ;
+   rdfs:subClassOf building:Dwelling .
+
+building:RentedDwelling a rdfs:Class, ies:ClassOfElement ;
+    rdfs:label "Rented Dwelling" ;
+    rdfs:comment "A non-vacant dwelling that is only occupied by tenants" ;
+    rdfs:subClassOf building:Dwelling .
