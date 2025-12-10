@@ -1,0 +1,19 @@
+# clayer:WaterTransportStructure
+
+**Label(s):** Water Transport Structure
+
+**Comment(s):**
+- A `ies:Structure` that is primarily used for water transport purposes, such as ports, docks, or marinas.
+
+## rdf:type
+
+- ies-ext:StructureByUse
+- rdfs:Class
+
+## rdfs:subClassOf
+
+- ies-ext:Structure
+
+![Generated Diagram](cbd_diagrams/clayer_WaterTransportStructure_cbd.png)
+
+[Return to Index](INDEX.md)

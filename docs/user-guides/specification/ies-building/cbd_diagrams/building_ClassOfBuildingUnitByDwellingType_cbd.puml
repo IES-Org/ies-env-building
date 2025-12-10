@@ -1,0 +1,29 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "ClassOfBuildingUnitByDwellingType" << (C,#ccccff) building:ClassOfBuildingUnit >> #34a5eb;text:000000
+class "ClassOfBuildingUnit" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
+note bottom of "ClassOfBuildingUnitByDwellingType": 'example:\nMaisonette'
+note bottom of "ClassOfBuildingUnitByDwellingType": 'label:\nAccomodation Type'
+note bottom of "ClassOfBuildingUnitByDwellingType": 'example:\nFlat'
+note bottom of "ClassOfBuildingUnitByDwellingType": 'comment:\nA `building:ClassOfBuildingUnit` that is a classifier of\n`building:BuildingUnit` that defines the dwelling type of a\nBuilding Unit.'
+note bottom of "ClassOfBuildingUnitByDwellingType": 'example:\nHouse'
+note bottom of "ClassOfBuildingUnitByDwellingType": 'label:\nDwelling Type'
+}
+package ies {
+class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
+}
+package ies-ext {
+class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
+}
+"ClassOfBuildingUnit" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfBuildingUnitByDwellingType" -[#blue]up-|> "ClassOfBuildingUnit"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+
+hide members
+@enduml

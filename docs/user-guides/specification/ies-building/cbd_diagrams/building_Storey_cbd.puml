@@ -1,0 +1,19 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package https {
+class "IfcBuildingStorey" << (I,#ccccff) >> #eeeeee;text:000000
+}
+package building {
+class "Storey" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+note bottom of "Storey": 'label:\nStorey'
+note bottom of "Storey": 'comment:\nAn `ies:Location` that is a (primarily) horizontal slice of\na `building:building` vertically delimited by structural\nboundaries such as floors and ceilings.'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"Storey" --> "IfcBuildingStorey" : "seeAlso"
+"Storey" -[#blue]up-|> "Location"
+
+hide members
+@enduml

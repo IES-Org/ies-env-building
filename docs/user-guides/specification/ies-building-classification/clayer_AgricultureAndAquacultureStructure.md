@@ -1,0 +1,19 @@
+# clayer:AgricultureAndAquacultureStructure
+
+**Label(s):** Agriculture And Aquaculture Structure
+
+**Comment(s):**
+- A `ies:Structure` that is primarily used for agricultural or aquacultural purposes, such as farming, livestock rearing, or fish cultivation.
+
+## rdf:type
+
+- ies-ext:StructureByUse
+- rdfs:Class
+
+## rdfs:subClassOf
+
+- ies-ext:Structure
+
+![Generated Diagram](cbd_diagrams/clayer_AgricultureAndAquacultureStructure_cbd.png)
+
+[Return to Index](INDEX.md)

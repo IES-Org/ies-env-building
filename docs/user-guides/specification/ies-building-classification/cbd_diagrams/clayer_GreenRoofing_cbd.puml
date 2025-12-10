@@ -1,0 +1,17 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package classification {
+class "GreenRoofing" << (2,#ccccff) building:WaterproofMembraneRoofing >> #eeeeee;text:000000
+note bottom of "GreenRoofing": 'label:\nGreen Roofing'
+note bottom of "GreenRoofing": 'comment:\nA waterproof membrane roofing whose waterproof membrane that\nis partly or completely covered with vegetation and a\ngrowing medium'
+}
+package building {
+class "WaterproofMembraneRoofing" << (I,#ccccff) >> #eeeeee;text:000000
+class "ClassOfRoofingByMaterial" << (I,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+}
+"GreenRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
+"GreenRoofing" -[#blue]up-|> "WaterproofMembraneRoofing"
+
+hide members
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package classification {
+class "MultiConnectedBuilding" << (2,#ccccff) building:Building >> #ebe134;text:000000
+note bottom of "MultiConnectedBuilding": 'comment:\nA Building that is connected to more than one neighbouring\nBuilding'
+note bottom of "MultiConnectedBuilding": 'label:\nMulti Connected Building'
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package building {
+class "ClassOfBuildingByConnectivity" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
+class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"MultiConnectedBuilding" -[#red,dashed]up-> "ClassOfBuildingByConnectivity"
+"Building" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"MultiConnectedBuilding" -[#blue]up-|> "Building"
+
+hide members
+@enduml

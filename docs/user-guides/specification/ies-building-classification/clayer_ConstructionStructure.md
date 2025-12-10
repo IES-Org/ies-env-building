@@ -1,0 +1,19 @@
+# clayer:ConstructionStructure
+
+**Label(s):** Construction Structure
+
+**Comment(s):**
+- A `ies:Structure` that is actively involved in the construction process, such as scaffolding, cranes, or temporary buildings used on construction sites.
+
+## rdf:type
+
+- ies-ext:StructureByUse
+- rdfs:Class
+
+## rdfs:subClassOf
+
+- ies-ext:Structure
+
+![Generated Diagram](cbd_diagrams/clayer_ConstructionStructure_cbd.png)
+
+[Return to Index](INDEX.md)

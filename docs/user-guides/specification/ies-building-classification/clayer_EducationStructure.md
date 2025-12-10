@@ -1,0 +1,19 @@
+# clayer:EducationStructure
+
+**Label(s):** Education Structure
+
+**Comment(s):**
+- A `ies:Structure` that is primarily used for educational purposes, such as schools, colleges, or universities.
+
+## rdf:type
+
+- ies-ext:StructureByUse
+- rdfs:Class
+
+## rdfs:subClassOf
+
+- ies-ext:Structure
+
+![Generated Diagram](cbd_diagrams/clayer_EducationStructure_cbd.png)
+
+[Return to Index](INDEX.md)

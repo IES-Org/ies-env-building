@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-ext {
+class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
+}
+package ies {
+class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
+}
+package building {
+class "ClassOfWallingByInsulation" << (C,#ccccff) building:ClassOfWalling >> #34a5eb;text:000000
+class "ClassOfWalling" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
+note bottom of "ClassOfWallingByInsulation": 'comment:\nA classifier of Walling By Insulation'
+note bottom of "ClassOfWallingByInsulation": 'label:\nClass Of Walling By Insulation'
+}
+"ClassOfWallingByInsulation" -[#blue]up-|> "ClassOfWalling"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"ClassOfWalling" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+
+hide members
+@enduml

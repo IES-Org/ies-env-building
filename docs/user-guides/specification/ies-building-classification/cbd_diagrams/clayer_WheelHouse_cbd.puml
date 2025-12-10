@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package classification {
+class "WheelHouse" << (2,#ccccff) building:Building >> #ebe134;text:000000
+note bottom of "WheelHouse": 'label:\nWheel House'
+note bottom of "WheelHouse": 'comment:\nA Building that houses the lifting gear associated with\nmining operations.'
+}
+package building {
+class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfBuildingByFunction" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"WheelHouse" -[#red,dashed]up-> "ClassOfBuildingByFunction"
+"WheelHouse" -[#blue]up-|> "Building"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Building" -[#blue]up-|> "ArtificialFeature"
+
+hide members
+@enduml

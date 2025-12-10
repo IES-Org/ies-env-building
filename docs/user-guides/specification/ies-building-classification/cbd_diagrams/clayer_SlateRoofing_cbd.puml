@@ -1,0 +1,17 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "StoneRoofing" << (I,#ccccff) >> #eeeeee;text:000000
+class "ClassOfRoofingByMaterial" << (I,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+}
+package classification {
+class "SlateRoofing" << (2,#ccccff) building:StoneRoofing >> #eeeeee;text:000000
+note bottom of "SlateRoofing": 'comment:\nA stone roofing that is made of tiles or sheets of slate,\nwhich is a fine-grained, foliated, homogenous, metamorphic\nrock'
+note bottom of "SlateRoofing": 'label:\nSlate Roofing'
+}
+"SlateRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
+"SlateRoofing" -[#blue]up-|> "StoneRoofing"
+
+hide members
+@enduml

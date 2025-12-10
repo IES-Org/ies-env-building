@@ -1,0 +1,19 @@
+# clayer:BuildingWithMadeSurface
+
+**Label(s):** Building And Made Surface
+
+**Comment(s):**
+- A BuiltEntity that is a man‑made surface which simultaneously serves as the roof to a Building below.
+
+## rdf:type
+
+- building:ClassOfBuildingByTopLevelFeature
+- rdfs:Class
+
+## rdfs:subClassOf
+
+- building:Building
+
+![Generated Diagram](cbd_diagrams/clayer_BuildingWithMadeSurface_cbd.png)
+
+[Return to Index](INDEX.md)

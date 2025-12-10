@@ -1,0 +1,17 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package classification {
+class "PolycarbonateRoofing" << (2,#ccccff) building:GlassOrPolycarbonateRoofing >> #eeeeee;text:000000
+note bottom of "PolycarbonateRoofing": 'label:\nPolycarbonate Roofing'
+note bottom of "PolycarbonateRoofing": 'comment:\nA roofing that is made of sheets of polycarbonate material,\nusually supported by a metal or UPVC frame'
+}
+package building {
+class "ClassOfRoofingByMaterial" << (I,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+class "GlassOrPolycarbonateRoofing" << (I,#ccccff) >> #eeeeee;text:000000
+}
+"PolycarbonateRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
+"PolycarbonateRoofing" -[#blue]up-|> "GlassOrPolycarbonateRoofing"
+
+hide members
+@enduml

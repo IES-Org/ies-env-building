@@ -1,0 +1,19 @@
+# clayer:CommercialRetailStructure
+
+**Label(s):** Commercial Retail Structure
+
+**Comment(s):**
+- A `ies:Structure` that is primarily used for commercial retail purposes, such as shops, malls, or retail outlets.
+
+## rdf:type
+
+- ies-ext:StructureByUse
+- rdfs:Class
+
+## rdfs:subClassOf
+
+- ies-ext:Structure
+
+![Generated Diagram](cbd_diagrams/clayer_CommercialRetailStructure_cbd.png)
+
+[Return to Index](INDEX.md)

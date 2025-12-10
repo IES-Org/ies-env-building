@@ -1,0 +1,19 @@
+# clayer:DoubleGlazedBefore2002
+
+**Label(s):** Double Glazed
+
+**Comment(s):**
+- A Glazing specification that has two panes of glass, but manufactured before 2002
+
+## rdf:type
+
+- building:ClassOfGlazingByPaneCount
+- rdfs:Class
+
+## rdfs:subClassOf
+
+- building:Glazing
+
+![Generated Diagram](cbd_diagrams/clayer_DoubleGlazedBefore2002_cbd.png)
+
+[Return to Index](INDEX.md)

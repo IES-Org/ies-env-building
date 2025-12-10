@@ -252,7 +252,7 @@ The complete list of built-in values is set out below:
 - SystemBuiltBuilding
 - TraditionalBuilding
 
-## Building By Connectivity
+### Building By Connectivity
 
 The following snippet shows the definition and a single instance.
 
@@ -385,7 +385,61 @@ The complete list of built-in values is set out below:
 
 The diagram shows the classifier setup for `building:Roofing`.
 
-![Flooring Classifiers](assets/roofing_and_classifier.png)
+![Roofing Classifiers](assets/roofing_and_classifier.png)
+
+### Roofing By Material
+
+The classification for roofing material has some additional structure as illustrated below:
+
+![Roofing Additional Classifiers](assets/roofing_material.png)
+
+Notice that every instance of StoneRoofing is also an instance of ClayOrStoneRoofing which is an instance of Roofing.   This allows for the uncertainty of satellite collected data where the imagining software produces uncertain results.
+
+The following snippet shows the definition for the diagram above.
+
+```
+building:ClassOfRoofingByMaterial a rdf:Class ;
+  rdfs:label "ClassOfRoofingByMaterial" ;
+  rdfs:comment "A classifier of Roofing by the primary constituent material" ;
+  rdfs:subClassOf building:ClassOfRoofing .
+
+clayer:ClayOrStoneRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Clay Or Stone Roofing" ;
+   rdfs:comment "A roofing that is made of clay tiles or of sheets or stiles of stone" ;
+   rdfs:subClassOf building:Roofing .
+
+clayer:ClayRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Clay Roofing" ;
+   rdfs:comment "A roofing that is made of clay tiles" ;
+   rdfs:subClassOf clayer:ClayOrStoneRoofing .
+
+clayer:StoneRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Stone Roofing" ;
+   rdfs:comment "A roofing that is made of tiles or sheets of stone" ;
+   rdfs:subClassOf clayer:ClayOrStoneRoofing .
+```
+
+The complete list of built-in values is shown below:
+
+- AsbestosRoofing
+- BitumenRoofing
+- ClayOrStoneRoofing
+- ClayRoofing
+- ConcreteOrWaterproofMembraneRoofing
+- ConcreteRoofing
+- FabricRoofing
+- GlassOrPolycarbonateRoofing
+- GlassRoofing
+- GreenRoofing
+- MetalRoofing
+- MixedMaterialRoofing
+- PolycarbonateRoofing
+- SheetRoofing
+- SlateRoofing
+- StoneRoofing
+- ThatchRoofing
+- TileRoofing
+- WaterproofMembraneRoofing
 
 ### Roofing By Construction
 
@@ -616,6 +670,53 @@ The complete list of built-in values is set out below:
 The diagram shows the classifier setup for `building:Walling`.
 
 ![Walling Classifiers](assets/walling_and_classifier.png)
+
+### Walling By Material
+
+The following snippet shows the definition a few values of this classifier.
+
+```
+building:ClassOfBuildingByMaterial a rdfs:Class ;
+  rdfs:label "Class Of Building By Material" ;
+  rdfs:comment "A classifier of Walling by the primary material" ;
+  rdfs:subClassOf building:ClassOfWalling .
+
+clayer:BrickOrConcreteOrStoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Brick Or Concrete Or Stone Walling" ;
+   rdfs:comment "A walling that is made of bricks or stones or concrete blocks or panels glued together with mortar" ;
+   rdfs:subClassOf building:Walling .
+
+clayer:BrickWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Brick Walling" ;
+   rdfs:comment "A walling that is made of bricks glued together with mortar" ;
+   rdfs:subClassOf building:BrickOrConcreteOrStoneWalling .
+
+clayer:ConcreteWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Concrete Walling" ;
+   rdfs:comment "A walling that is made of blocks or panels of concrete" ;
+   rdfs:subClassOf building:BrickOrConcreteOrStoneWalling .
+
+```
+Notice that this classifier also has some additional classes and associated structure to support uncertain analysis of satellite images.
+
+The complete list of built-in values is:
+
+- BrickCladWalling
+- BrickOrConcreteOrStoneWalling
+- BrickWalling
+- ConcreteWalling
+- FibreCementCladWalling
+- GlassWalling
+- GraniteWalling
+- LimestoneWalling
+- MetalCladWalling
+- PolycarbonateWalling
+- SandstoneWalling
+- SlateCladWalling
+- SteelFrameWalling
+- StoneWalling
+- TimberCladWalling
+- TimberFrameWalling
 
 ### Walling By Insulation
 

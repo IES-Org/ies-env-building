@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package classification {
+class "AdditionalInsulation" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
+note bottom of "AdditionalInsulation": 'label:\nInsulated'
+note bottom of "AdditionalInsulation": 'comment:\nA Roofing specification that includes some additional\ninsulation without specifying its precise location'
+}
+package building {
+class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfRoofingByInsulationLocation" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+}
+"AdditionalInsulation" -[#blue]up-|> "Roofing"
+"AdditionalInsulation" -[#red,dashed]up-> "ClassOfRoofingByInsulationLocation"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+
+hide members
+@enduml

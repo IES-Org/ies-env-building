@@ -71,9 +71,9 @@ building:BuildingUnit a rdfs:Class ;
 
 building:Storey a rdfs:Class ;
     rdfs:label "Storey"@en ;
-    rdfs:comment "An `ies:Location` that is a (primarily) horizontal slice of a `building:building` vertically delimited by structural boundaries such as floors and ceilings."@en ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is a (primarily) horizontal slice of a `building:Building` vertically delimited by structural boundaries such as floors and ceilings."@en ;
     rdfs:seeAlso <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuildingStorey> ;
-    rdfs:subClassOf ies:Location .
+    rdfs:subClassOf ies-ext:ArtificialFeature .
 
 building:ClassOfBuilding a rdfs:Class ;
     rdfs:label "Class Of Building"@en-gb ;
@@ -438,7 +438,7 @@ building:DoorWork a rdfs:Class ;
 
 building:ClassOfWalling a rdfs:Class ;
     rdfs:label "Class Of Walling"@en-gb ;
-    rdfs:subClassOf ies:ClassOfEntity ;
+    rdfs:subClassOf ies-ext:ClassOfArtificialFeature ;
     rdfs:comment """
     A classifier of building:Walling. Instances of this class provide orthogonal categorisations of walling extents,
     such as by construction method, insulation status, structural function, or orientation.
@@ -449,9 +449,9 @@ building:ClassOfWallingByInsulation a rdfs:Class ;
   rdfs:comment "A classifier of Walling By Insulation" ;
   rdfs:subClassOf building:ClassOfWalling .
 
-building:ClassOfWallingByConstruction a rdfs:Class ;
-  rdfs:label "Class Of Walling By Construction" ;
-  rdfs:comment "A classifier of Walling By Construction" ;
+building:ClassOfBuildingByMaterial a rdfs:Class ;
+  rdfs:label "Class Of Building By Material" ;
+  rdfs:comment "A classifier of Walling by the primary material" ;
   rdfs:subClassOf building:ClassOfWalling .
 
 building:ClassOfRoofing a rdfs:Class ;
@@ -482,9 +482,14 @@ building:ClassOfRoofingByCompassOrientation a rdfs:Class ;
   rdfs:comment "A classifier of Roofing by the orientation towards a particular compass direction." ;
   rdfs:subClassOf building:ClassOfRoofing .
 
+building:ClassOfRoofingByMaterial a rdf:Class ;
+  rdfs:label "ClassOfRoofingByMaterial" ;
+  rdfs:comment "A classifier of Roofing by the primary constituent material" ;
+  rdfs:subClassOf building:ClassOfRoofing .
+
 building:ClassOfFlooring a rdfs:Class ;
     rdfs:label "Class Of Flooring"@en-gb ;
-    rdfs:subClassOf ies:ClassOfEntity ;
+    rdfs:subClassOf ies-ext:ClassOfArtificialFeature ;
     rdfs:comment """
     A classifier of building:Flooring. Instances of this class provide orthogonal categorisations of flooring extents,
     such as by construction method, insulation status, or situation.
@@ -502,7 +507,7 @@ building:ClassOfFlooringByConstruction a rdfs:Class ;
 
 building:ClassOfFlooring-CeilingWork a rdfs:Class ;
     rdfs:label "Class Of Flooring-Ceiling Work"@en-gb ;
-    rdfs:subClassOf ies:ClassOfEntity ;
+    rdfs:subClassOf ies-ext:ClassOfArtificialFeature ;
     rdfs:comment """
     A classifier of building:Flooring-CeilingWork. Instances of this class provide orthogonal categorisations of
     flooring-ceiling work extents, such as by construction method, acoustic rating, or fire resistance.
@@ -515,7 +520,7 @@ building:ClassOfFlooring-CeilingWorkByVerticalAdjacency a rdfs:Class ;
 
 building:ClassOfGlazing a rdfs:Class ;
     rdfs:label "Class Of Glazing"@en-gb ;
-    rdfs:subClassOf ies:ClassOfEntity ;
+    rdfs:subClassOf ies-ext:ClassOfArtificialFeature ;
     rdfs:comment """
     A classifier of building:Glazing. Instances of this class provide orthogonal categorisations of glazing extents,
     such as by pane count (single, double, triple), frame material, or thermal performance.
@@ -528,7 +533,7 @@ building:ClassOfGlazingByPaneCount a rdfs:Class ;
 
 building:ClassOfDoorWork a rdfs:Class ;
     rdfs:label "Class Of Door Work"@en-gb ;
-    rdfs:subClassOf ies:ClassOfEntity ;
+    rdfs:subClassOf ies-ext:ClassOfArtificialFeature ;
     rdfs:comment """
     A classifier of building:DoorWork. Instances of this class provide orthogonal categorisations of door work extents,
     such as by function (external, internal, fire), material, security rating, or glazing properties.

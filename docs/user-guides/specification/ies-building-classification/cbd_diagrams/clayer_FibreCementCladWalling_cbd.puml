@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package classification {
+class "FibreCementCladWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
+note bottom of "FibreCementCladWalling": 'comment:\nA walling that is cladded with sheets of fibre-cement'
+note bottom of "FibreCementCladWalling": 'label:\nFibre-Cement-Cladded Walling'
+}
+package building {
+class "ClassOfWallingByMaterial" << (I,#ccccff) >> #eeeeee;text:000000
+class "Walling" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"FibreCementCladWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
+"Walling" -[#blue]up-|> "ArtificialFeature"
+"FibreCementCladWalling" -[#blue]up-|> "Walling"
+
+hide members
+@enduml
