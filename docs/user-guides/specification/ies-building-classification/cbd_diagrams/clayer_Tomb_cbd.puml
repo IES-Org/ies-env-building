@@ -1,0 +1,23 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "Sepulchre" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package classification {
+class "Tomb" << (C,#ccccff) building:Sepulchre >> #ebe134;text:000000
+note bottom of "Tomb": 'comment:\nA Sepulchre a roofed edifice used for the interment of human\nremains.'
+note bottom of "Tomb": 'label:\nTomb'
+}
+"Tomb" -[#blue]up-|> "Sepulchre"
+"Sepulchre" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+
+hide members
+@enduml

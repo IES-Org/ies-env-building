@@ -1,0 +1,19 @@
+# clayer:MixedUseStructure
+
+**Label(s):** Mixed Use Structure
+
+**Comment(s):**
+- A `ies:Structure` that serves multiple functional purposes, combining different uses such as residential, commercial, and recreational within the same structure.
+
+## rdf:type
+
+- ies-ext:StructureByUse
+- rdfs:Class
+
+## rdfs:subClassOf
+
+- ies-ext:Structure
+
+![Generated Diagram](cbd_diagrams/clayer_MixedUseStructure_cbd.png)
+
+[Return to Index](INDEX.md)

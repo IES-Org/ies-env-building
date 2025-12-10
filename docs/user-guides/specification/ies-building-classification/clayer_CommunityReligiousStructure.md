@@ -1,0 +1,19 @@
+# clayer:CommunityReligiousStructure
+
+**Label(s):** Community Religious Structure
+
+**Comment(s):**
+- A `ies:Structure` that is primarily used for religious purposes, such as churches, mosques, temples, or synagogues.
+
+## rdf:type
+
+- ies-ext:StructureByUse
+- rdfs:Class
+
+## rdfs:subClassOf
+
+- ies-ext:Structure
+
+![Generated Diagram](cbd_diagrams/clayer_CommunityReligiousStructure_cbd.png)
+
+[Return to Index](INDEX.md)

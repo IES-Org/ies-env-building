@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "ClassOfBuildingByFunction" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
+class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package classification {
+class "SignalBox" << (2,#ccccff) building:Building >> #ebe134;text:000000
+note bottom of "SignalBox": 'label:\nSignal Box'
+note bottom of "SignalBox": 'comment:\nA Building that is a distinctive railway‑side structure\nhistorically housing the mechanisms for points and signals.'
+}
+"Building" -[#blue]up-|> "ArtificialFeature"
+"SignalBox" -[#red,dashed]up-> "ClassOfBuildingByFunction"
+"SignalBox" -[#blue]up-|> "Building"
+"ArtificialFeature" -[#blue]up-|> "Location"
+
+hide members
+@enduml

@@ -1,0 +1,19 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "MotorVehicleWeighbridge" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "MotorVehicleWeighbridge": 'label:\nMotor Vehicle Weighbridge'
+note bottom of "MotorVehicleWeighbridge": 'comment:\nA Structure that houses apparatus for weighing road vehicles\nand their loads.'
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"MotorVehicleWeighbridge" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+
+hide members
+@enduml

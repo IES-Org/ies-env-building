@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
+}
+package building {
+class "ClassOfBuildingByFunction" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
+class "ClassOfBuilding" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
+note bottom of "ClassOfBuildingByFunction": 'label:\nClass Of Building By Function'
+note bottom of "ClassOfBuildingByFunction": 'comment:\nA `ies:ClassOfBuilding` that classifies `building:Building`\nby its primary function or use.'
+}
+package ies-ext {
+class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
+class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
+}
+"ClassOfBuilding" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+"ClassOfBuildingByFunction" -[#blue]up-|> "ClassOfBuilding"
+
+hide members
+@enduml

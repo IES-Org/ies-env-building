@@ -1,0 +1,27 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package classification {
+class "DerelictStructure" << (2,#ccccff) ies-ext:Structure >> #ebe134;text:000000
+note bottom of "DerelictStructure": 'comment:\nA Structure that is in a derelict or severely neglected\ncondition'
+note bottom of "DerelictStructure": 'label:\nDerelict Structure'
+}
+package ies-ext {
+class "Structure" << (C,#ccccff) ies-ext:StructureState >> #ebe134;text:000000
+class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+}
+package ies {
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+}
+package building {
+class "ClassOfStructureByPhysicalState" << (C,#ccccff) ies-ext:ClassOfStructure >> #34a5eb;text:000000
+}
+"DerelictStructure" -[#blue]up-|> "Structure"
+"Structure" -[#blue]up-|> "Entity"
+"Structure" -[#blue]up-|> "StructureState"
+"StructureState" -[#blue]up-|> "State"
+"DerelictStructure" -[#red,dashed]up-> "ClassOfStructureByPhysicalState"
+
+hide members
+@enduml

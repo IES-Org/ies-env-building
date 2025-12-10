@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "ClassOfRoofing" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
+class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "Roofing": 'label:\nRoofing'
+note bottom of "Roofing": 'comment:\nArtificialFeature that is an arrangement of building\nmaterials, possibly discontinuous, that forms the uppermost\nphysical boundary of an Envelope, covering the Spaces below\nand protecting them from the external environment\n(atmospheric agents, precipitation, solar radiation, etc.).\nRoofing is distinguished from Flooring-CeilingWork in that\nit is directly exposed to the external environment above,\nrather than forming a shared boundary with another Building\nor BuildingUnit. Examples include: the pitched, tiled\nroofing of a detached house; flat roofing with waterproof\nmembrane on a commercial building; thatched roofing of a\ntraditional cottage.'
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Roofing" -[#red,thickness=2]up-> "ClassOfRoofing"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+
+hide members
+@enduml

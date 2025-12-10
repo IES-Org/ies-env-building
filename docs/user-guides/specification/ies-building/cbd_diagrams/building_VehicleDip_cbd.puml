@@ -1,0 +1,19 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package building {
+class "VehicleDip" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "VehicleDip": 'label:\nVehicle Dip'
+note bottom of "VehicleDip": 'comment:\nA Structure that contains a sunken basin used for immersing\nvehicles in disinfectant solution.'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"VehicleDip" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+
+hide members
+@enduml

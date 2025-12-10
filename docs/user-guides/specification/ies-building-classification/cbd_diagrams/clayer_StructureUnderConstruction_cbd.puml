@@ -1,0 +1,27 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "ClassOfStructureByPhysicalState" << (C,#ccccff) ies-ext:ClassOfStructure >> #34a5eb;text:000000
+}
+package ies {
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+}
+package classification {
+class "StructureUnderConstruction" << (2,#ccccff) ies-ext:Structure >> #ebe134;text:000000
+note bottom of "StructureUnderConstruction": 'comment:\nA Structure that is currently under construction'
+note bottom of "StructureUnderConstruction": 'label:\nStructure Under Construction'
+}
+package ies-ext {
+class "Structure" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+}
+"StructureUnderConstruction" -[#red,dashed]up-> "ClassOfStructureByPhysicalState"
+"Structure" -[#blue]up-|> "Entity"
+"StructureState" -[#blue]up-|> "State"
+"StructureUnderConstruction" -[#blue]up-|> "Structure"
+"Structure" -[#blue]up-|> "StructureState"
+
+hide members
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfBuildingByConnectivity" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package classification {
+class "StandaloneBuilding" << (2,#ccccff) building:Building >> #ebe134;text:000000
+note bottom of "StandaloneBuilding": 'label:\nStandalone Building'
+note bottom of "StandaloneBuilding": 'comment:\nA Building that is not connected to any neighbouring\nBuildings'
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+"Building" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"StandaloneBuilding" -[#blue]up-|> "Building"
+"StandaloneBuilding" -[#red,dashed]up-> "ClassOfBuildingByConnectivity"
+
+hide members
+@enduml

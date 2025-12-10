@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package classification {
+class "SlateCladWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
+note bottom of "SlateCladWalling": 'label:\nSlate-Cladded Walling'
+note bottom of "SlateCladWalling": 'comment:\nA walling that is cladded with sheets of slate - which is a\nfine-grained, foliated, homogenous, metamorphic rock'
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package building {
+class "ClassOfWallingByMaterial" << (I,#ccccff) >> #eeeeee;text:000000
+class "Walling" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"Walling" -[#blue]up-|> "ArtificialFeature"
+"SlateCladWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"SlateCladWalling" -[#blue]up-|> "Walling"
+
+hide members
+@enduml

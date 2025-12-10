@@ -1,0 +1,23 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "Tower" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package classification {
+class "BellTower" << (C,#ccccff) building:Tower >> #ebe134;text:000000
+note bottom of "BellTower": 'label:\nBell Tower'
+note bottom of "BellTower": 'comment:\nA free-standing tower designed primarily to house and sound\nsuspended bells.'
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+"Tower" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"BellTower" -[#blue]up-|> "Tower"
+
+hide members
+@enduml

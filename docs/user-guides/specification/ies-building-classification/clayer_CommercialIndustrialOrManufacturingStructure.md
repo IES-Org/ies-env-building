@@ -1,0 +1,19 @@
+# clayer:CommercialIndustrialOrManufacturingStructure
+
+**Label(s):** Commercial Industrial Or Manufacturing Structure
+
+**Comment(s):**
+- A `ies:Structure` that is primarily used for commercial industrial or manufacturing purposes, such as factories, production facilities, or industrial plants.
+
+## rdf:type
+
+- ies-ext:StructureByUse
+- rdfs:Class
+
+## rdfs:subClassOf
+
+- ies-ext:Structure
+
+![Generated Diagram](cbd_diagrams/clayer_CommercialIndustrialOrManufacturingStructure_cbd.png)
+
+[Return to Index](INDEX.md)

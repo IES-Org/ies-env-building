@@ -1,0 +1,23 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-ext {
+class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
+class "ClassOfLocation" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
+}
+package ies {
+class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
+}
+package building {
+class "ClassOfDoorWork" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
+note bottom of "ClassOfDoorWork": 'label:\nClass Of Door Work'
+note bottom of "ClassOfDoorWork": 'comment:\nA classifier of building:DoorWork. Instances of this class\nprovide orthogonal categorisations of door work extents,\nsuch as by function (external, internal, fire), material,\nsecurity rating, or glazing properties.'
+}
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+"ClassOfDoorWork" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+
+hide members
+@enduml

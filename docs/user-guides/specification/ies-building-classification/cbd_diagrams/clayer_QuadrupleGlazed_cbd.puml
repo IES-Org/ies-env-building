@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "ClassOfGlazingByPaneCount" << (C,#ccccff) building:Glazing >> #ebe134;text:000000
+class "Glazing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package classification {
+class "QuadrupleGlazed" << (2,#ccccff) building:Glazing >> #ebe134;text:000000
+note bottom of "QuadrupleGlazed": 'comment:\nA Glazing specification that has four panes of glass'
+note bottom of "QuadrupleGlazed": 'label:\nQuadruple Glazed'
+}
+"QuadrupleGlazed" -[#blue]up-|> "Glazing"
+"QuadrupleGlazed" -[#red,dashed]up-> "ClassOfGlazingByPaneCount"
+"Glazing" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+
+hide members
+@enduml

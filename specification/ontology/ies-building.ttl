@@ -71,9 +71,9 @@ building:BuildingUnit a rdfs:Class ;
 
 building:Storey a rdfs:Class ;
     rdfs:label "Storey"@en ;
-    rdfs:comment "An `ies:Location` that is a (primarily) horizontal slice of a `building:building` vertically delimited by structural boundaries such as floors and ceilings."@en ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is a (primarily) horizontal slice of a `building:Building` vertically delimited by structural boundaries such as floors and ceilings."@en ;
     rdfs:seeAlso <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuildingStorey> ;
-    rdfs:subClassOf ies:Location .
+    rdfs:subClassOf ies-ext:ArtificialFeature .
 
 building:ClassOfBuilding a rdfs:Class ;
     rdfs:label "Class Of Building"@en-gb ;

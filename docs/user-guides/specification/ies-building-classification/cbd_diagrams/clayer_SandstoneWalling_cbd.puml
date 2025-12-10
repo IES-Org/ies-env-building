@@ -1,0 +1,17 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "ClassOfWallingByMaterial" << (I,#ccccff) >> #eeeeee;text:000000
+class "StoneWalling" << (I,#ccccff) >> #eeeeee;text:000000
+}
+package classification {
+class "SandstoneWalling" << (2,#ccccff) building:StoneWalling >> #eeeeee;text:000000
+note bottom of "SandstoneWalling": 'label:\nSandstone Walling'
+note bottom of "SandstoneWalling": 'comment:\nA stone walling that is made of blocks of sandstone glued\ntogether with mortar'
+}
+"SandstoneWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
+"SandstoneWalling" -[#blue]up-|> "StoneWalling"
+
+hide members
+@enduml

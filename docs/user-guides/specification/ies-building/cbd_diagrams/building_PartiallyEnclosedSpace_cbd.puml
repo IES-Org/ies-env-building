@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "PartiallyEnclosedSpace" << (C,#ccccff) ies:Space >> #eeeeee;text:000000
+note bottom of "PartiallyEnclosedSpace": 'label:\nPartially Enclosed Space'
+note bottom of "PartiallyEnclosedSpace": 'comment:\nA ies:Space that is bounded or enclosed on some sides by\nphysical elements but remains open on at least one\nsignificant side (for example verandas, carports, or\narcades).'
+}
+package ies {
+class "Space" << (I,#ccccff) >> #eeeeee;text:000000
+}
+"PartiallyEnclosedSpace" -[#blue]up-|> "Space"
+
+hide members
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package building {
+class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfBuildingByFunction" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package classification {
+class "Castle" << (2,#ccccff) building:Building >> #ebe134;text:000000
+note bottom of "Castle": 'comment:\nA building that is a medieval or early-modern fortification\nor a pseudo-fortified stately house.'
+note bottom of "Castle": 'label:\nCastle'
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Castle" -[#blue]up-|> "Building"
+"Building" -[#blue]up-|> "ArtificialFeature"
+"Castle" -[#red,dashed]up-> "ClassOfBuildingByFunction"
+
+hide members
+@enduml

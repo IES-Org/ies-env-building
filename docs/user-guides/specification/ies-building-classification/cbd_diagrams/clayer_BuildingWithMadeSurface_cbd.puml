@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "ClassOfBuildingByTopLevelFeature" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
+class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package classification {
+class "BuildingWithMadeSurface" << (2,#ccccff) building:Building >> #ebe134;text:000000
+note bottom of "BuildingWithMadeSurface": 'comment:\nA BuiltEntity that is a man‑made surface which\nsimultaneously serves as the roof to a Building below.'
+note bottom of "BuildingWithMadeSurface": 'label:\nBuilding And Made Surface'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"BuildingWithMadeSurface" -[#blue]up-|> "Building"
+"BuildingWithMadeSurface" -[#red,dashed]up-> "ClassOfBuildingByTopLevelFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Building" -[#blue]up-|> "ArtificialFeature"
+
+hide members
+@enduml

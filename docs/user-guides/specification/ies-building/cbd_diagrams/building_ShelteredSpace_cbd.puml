@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "ShelteredSpace" << (C,#ccccff) ies:Space >> #eeeeee;text:000000
+note bottom of "ShelteredSpace": 'comment:\nA ies:Space that is primarily defined by overhead cover\nproviding protection from environmental agents (for example\na canopy, undercroft, or covered entrance) while potentially\nremaining open at the sides.'
+note bottom of "ShelteredSpace": 'label:\nSheltered Space'
+}
+package ies {
+class "Space" << (I,#ccccff) >> #eeeeee;text:000000
+}
+"ShelteredSpace" -[#blue]up-|> "Space"
+
+hide members
+@enduml

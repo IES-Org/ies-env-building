@@ -1,0 +1,19 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "WaterPumpingChamber" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "WaterPumpingChamber": 'comment:\nA Structure that contains a void or chamber from which fresh\nwater is pumped to regulate supply.'
+note bottom of "WaterPumpingChamber": 'label:\nWater Pumping Chamber'
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"WaterPumpingChamber" -[#blue]up-|> "ArtificialFeature"
+
+hide members
+@enduml

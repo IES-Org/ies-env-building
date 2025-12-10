@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package building {
+class "ClassOfRoofingByMaterial" << (I,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
+package classification {
+class "GlassOrPolycarbonateRoofing" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
+note bottom of "GlassOrPolycarbonateRoofing": 'comment:\nA roofing that is made of sheets of glass or polycarbonate\nor a combination of both, usually supported by a metal or\nUPVC frame'
+note bottom of "GlassOrPolycarbonateRoofing": 'label:\nGlass Or Polycarbonate Roofing'
+}
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"GlassOrPolycarbonateRoofing" -[#blue]up-|> "Roofing"
+"GlassOrPolycarbonateRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
+
+hide members
+@enduml

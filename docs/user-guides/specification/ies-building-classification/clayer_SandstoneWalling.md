@@ -1,0 +1,19 @@
+# clayer:SandstoneWalling
+
+**Label(s):** Sandstone Walling
+
+**Comment(s):**
+- A stone walling that is made of blocks of sandstone glued together with mortar
+
+## rdf:type
+
+- building:ClassOfWallingByMaterial
+- rdfs:Class
+
+## rdfs:subClassOf
+
+- building:StoneWalling
+
+![Generated Diagram](cbd_diagrams/clayer_SandstoneWalling_cbd.png)
+
+[Return to Index](INDEX.md)

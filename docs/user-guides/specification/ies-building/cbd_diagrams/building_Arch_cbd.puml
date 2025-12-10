@@ -1,0 +1,19 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "Arch" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "Arch": 'label:\nArch'
+note bottom of "Arch": 'comment:\nA BuiltEntity that is a curved structural element spanning\nan opening and bearing load from above.'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Arch" -[#blue]up-|> "ArtificialFeature"
+
+hide members
+@enduml
