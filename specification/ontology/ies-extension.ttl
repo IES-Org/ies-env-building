@@ -151,3 +151,10 @@ ies-ext:ClassOfStructure a rdfs:Class ;
    rdfs:label "Class Of Structure"@en-gb ;
    rdfs:comment "A `ies:ClassOfClassOfElement` that classifies `ies-ext:Structure`." ;
    rdfs:subClassOf ies:ClassOfState, ies:ClassOfEntity .
+
+################################ Classes brought back from ersatz restriction proposals ###############
+ies-ext:eachMemberIsPartOf a owl:ObjectProperty ;
+   rdfs:label "each member is part of" ;
+   rdfs:comment "A relationship that asserts the every instance of the domain is part of an instance of the range" ;
+   rdfs:domain ies:ClassOfElement ;
+   rdfs:range ies:Element .

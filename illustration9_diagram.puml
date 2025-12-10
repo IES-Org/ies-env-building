@@ -1,0 +1,41 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-common {
+class "FiniteClassOfElement" << (I,#ccccff) >> #34a5eb;text:000000
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package building {
+class "Building" << (C,#ccccff) ies-extension:ArtificialFeature >> #ebe134;text:000000
+class "Storey" << (C,#ccccff) ies-extension:ArtificialFeature >> #ebe134;text:000000
+}
+package data {
+class "MyBuilding" << (I,#ccccff) >> #000000;text:ffffff
+class "MyBuildingIn2025" << (I,#ccccff) >> #000000;text:ffffff
+class "StoreysOfMyBuilding2024" << (2,#ccccff) building:Storey >> #000000;text:ffffff
+class "MyBuildingIn2024" << (I,#ccccff) >> #000000;text:ffffff
+class "StoreysOfMyBuilding2025" << (2,#ccccff) building:Storey >> #000000;text:ffffff
+note bottom of "StoreysOfMyBuilding2024": 'finiteMembershipCount:\n5'
+note bottom of "StoreysOfMyBuilding2025": 'finiteMembershipCount:\n6'
+}
+package ies-extension {
+class "ArtificialFeature" << (C,#ccccff) ies-common:Location >> #ebe134;text:000000
+}
+"MyBuildingIn2024" -[#red,dashed]up-> "Building"
+"MyBuildingIn2024" --> "MyBuilding" : "isStateOf"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"StoreysOfMyBuilding2025" --> "MyBuildingIn2025" : "eachMemberIsPartOf"
+"MyBuilding" -[#red,dashed]up-> "Building"
+"StoreysOfMyBuilding2024" -[#red,dashed]up-> "FiniteClassOfElement"
+"MyBuildingIn2025" -[#red,dashed]up-> "Building"
+"Building" -[#blue]up-|> "ArtificialFeature"
+"MyBuildingIn2025" --> "MyBuildingIn2024" : "successorTo"
+"StoreysOfMyBuilding2024" -[#blue]up-|> "Storey"
+"MyBuildingIn2025" --> "MyBuilding" : "isStateOf"
+"StoreysOfMyBuilding2025" -[#red,dashed]up-> "FiniteClassOfElement"
+"StoreysOfMyBuilding2024" --> "MyBuildingIn2024" : "eachMemberIsPartOf"
+"StoreysOfMyBuilding2025" -[#blue]up-|> "Storey"
+"Storey" -[#blue]up-|> "ArtificialFeature"
+
+hide members
+@enduml
