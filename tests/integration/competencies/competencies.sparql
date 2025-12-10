@@ -1,3 +1,7 @@
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
+prefix ex: <http://example.org/ontology#>
+prefix ies: <http://ies.data.gov.uk/ontology/ies4#>
+
 @prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> 
 @prefix ex: <http://example.com/> 
 @prefix ies: <http://ies.data.gov.uk/ontology/ies4#> 
@@ -11,6 +15,22 @@
 
 # 1. What type of household has been residing at 158 Constable Avenue from 2020 to 2024?
 
+SELECT ?household_type
+WHERE {
+   ?household ies:residesAt ?dwelling .
+   ?dwelling ies:isStateOf ex:158_Constable_Avenue .
+   ?dwelling ies:inPeriod ex:2020_2024 .
+   ?household a ?household_type .
+   ?household_type a building:ClassOfHousehold .
+}
+
 # 2. Was 158 Constable Avenue a rented or a owner occupied dwelling from 2020 to 2024?
 
-# 3. Who were the owners of 158 Constable Avenue from 2020 to 2024?
+# 3. Who owned 158 Constable Avenue from 2020 to 2024?
+
+SELECT ?owner
+WHERE {
+   ?owner ies:inPossessionOf ?state .
+   ?state ies:isStateOf ex:158_Constable_Avenue .
+   ?state ies:inPeriod ex:2020_2024 .
+}

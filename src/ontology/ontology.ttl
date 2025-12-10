@@ -16,6 +16,7 @@
 building:Household a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Household" ;
    rdfs:comment "A responsible actor that consists of all and only the person states - possibly one - who resides at the same dwelling and share the common areas and kitchen facilities" ;
+   ies:powertype building:ClassOfHousehold ;
    rdfs:subClassOf ies:ResponsibleActor .
 
 building:Couple a rdfs:Class, ies:ClassOfElement ;
@@ -48,12 +49,12 @@ building:FamilyUnit a rdfs:Class, ies:ClassOfElement ;
    rdfs:comment "An organisation whose members belong to the same family and reside at the same dwelling; a family unit can be an entire family or only part of a family" ;
    rdfs:subClassOf ies:Organisation .
 
-building:FamilyHousehold a rdfs:Class, ies:ClassOfElement ;
+building:FamilyHousehold a rdfs:Class, building:ClassOfHousehold ;
    rdfs:label "Family Household" ;
    rdfs:comment "An organisation that is both a household and a family unit" ;
    rdfs:subClassOf building:Household, building:FamilyUnit .
 
-building:NonFamilyHousehold a rdfs:Class, ies:ClassOfElement ;
+building:NonFamilyHousehold a rdfs:Class, building:ClassOfHousehold ;
    rdfs:label "Non-Family Household" ;
    rdfs:comment "A household that is not a family unit; despite not being identical to a family unit, a non-family household can have one or more family units as parts; for example, a non-family household can either consist of multiple unrelated members, or of multiple family units, or of one or more family units and some unrelated member; for example, a family unit and a lodger residing at the same dwelling constitute one non-family household" ;
    rdfs:subClassOf building:Household .
