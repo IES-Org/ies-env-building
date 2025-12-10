@@ -449,9 +449,9 @@ building:ClassOfWallingByInsulation a rdfs:Class ;
   rdfs:comment "A classifier of Walling By Insulation" ;
   rdfs:subClassOf building:ClassOfWalling .
 
-building:ClassOfWallingByConstruction a rdfs:Class ;
-  rdfs:label "Class Of Walling By Construction" ;
-  rdfs:comment "A classifier of Walling By Construction" ;
+building:ClassOfBuildingByMaterial a rdfs:Class ;
+  rdfs:label "Class Of Building By Material" ;
+  rdfs:comment "A classifier of Walling by the primary material" ;
   rdfs:subClassOf building:ClassOfWalling .
 
 building:ClassOfRoofing a rdfs:Class ;
@@ -480,6 +480,11 @@ building:ClassOfRoofingByConstruction a rdfs:Class ;
 building:ClassOfRoofingByCompassOrientation a rdfs:Class ;
   rdfs:label "Class Of Roofing By Compass Orientation" ;
   rdfs:comment "A classifier of Roofing by the orientation towards a particular compass direction." ;
+  rdfs:subClassOf building:ClassOfRoofing .
+
+building:ClassOfRoofingByMaterial a rdf:Class ;
+  rdfs:label "ClassOfRoofingByMaterial" ;
+  rdfs:comment "A classifier of Roofing by the primary constituent material" ;
   rdfs:subClassOf building:ClassOfRoofing .
 
 building:ClassOfFlooring a rdfs:Class ;

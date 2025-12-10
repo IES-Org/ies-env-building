@@ -668,6 +668,103 @@ clayer:SouthWestFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrienta
     rdfs:label "Southwest Facing Roof" ;
     rdfs:comment "Roofing that faces southwest." ;
     rdfs:subClassOf building:Roofing .
+
+######################## Roofing By Material ############################
+
+clayer:ClayOrStoneRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Clay Or Stone Roofing" ;
+   rdfs:comment "A roofing that is made of clay tiles or of sheets or stiles of stone" ;
+   rdfs:subClassOf building:Roofing .
+
+clayer:ClayRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Clay Roofing" ;
+   rdfs:comment "A roofing that is made of clay tiles" ;
+   rdfs:subClassOf clayer:ClayOrStoneRoofing .
+
+clayer:StoneRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Stone Roofing" ;
+   rdfs:comment "A roofing that is made of tiles or sheets of stone" ;
+   rdfs:subClassOf clayer:ClayOrStoneRoofing .
+
+clayer:ConcreteRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Concrete Roofing" ;
+   rdfs:comment "A roofing that is made of concrete tiles" ;
+   rdfs:subClassOf building:ConcreteOrWaterproofMembraneRoofing .
+
+clayer:MetalRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Metal Roofing" ;
+   rdfs:comment "A roofing that is made of metal panels or sheets" ;
+   rdfs:subClassOf building:Roofing .
+
+clayer:SlateRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Slate Roofing" ;
+   rdfs:comment "A stone roofing that is made of tiles or sheets of slate, which is a fine-grained, foliated, homogenous, metamorphic rock" ;
+   rdfs:subClassOf building:StoneRoofing .
+
+clayer:GlassOrPolycarbonateRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Glass Or Polycarbonate Roofing" ;
+   rdfs:comment "A roofing that is made of sheets of glass or polycarbonate or a combination of both, usually supported by a metal or UPVC frame" ;
+   rdfs:subClassOf building:Roofing .
+
+clayer:GlassRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Glass Roofing" ;
+   rdfs:comment "A roofing that is made of sheets of glass, usually supported by a metal or UPVC frame" ;
+   rdfs:subClassOf building:GlassOrPolycarbonateRoofing .
+
+clayer:PolycarbonateRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Polycarbonate Roofing" ;
+   rdfs:comment "A roofing that is made of sheets of polycarbonate material, usually supported by a metal or UPVC frame" ;
+   rdfs:subClassOf building:GlassOrPolycarbonateRoofing .
+
+clayer:ThatchRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Thatch Roofing" ;
+   rdfs:comment "A roofing that is made of dry plant materials, such as straw, reeds, sedge, rushes, or heathers" ;
+   rdfs:subClassOf building:Roofing .
+
+clayer:AsbestosRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Asbestos Roofing" ;
+   rdfs:comment "A roofing that is made of tiles or sheets of asbestos" ;
+   rdfs:subClassOf building:Roofing .
+
+clayer:WaterproofMembraneRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Waterproof Membrane Roofing" ;
+   rdfs:comment "A roofing that consists of solid surface covered with a continuous watertight barrier" ;
+   rdfs:subClassOf building:ConcreteOrWaterproofMembraneRoofing .
+
+clayer:BitumenRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Bitumen Roofing" ;
+   rdfs:comment "A waterproof membrane roofing that consists of a solid surface coated with bitumen" ;
+   rdfs:subClassOf building:ConcreteOrWaterproofMembraneRoofing .
+
+clayer:GreenRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Green Roofing" ;
+   rdfs:comment "A waterproof membrane roofing whose waterproof membrane that is partly or completely covered with vegetation and a growing medium" ;
+   rdfs:subClassOf building:WaterproofMembraneRoofing .
+
+clayer:ConcreteOrWaterproofMembraneRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Concrete Or Waterproof Membrane Roofing" ;
+   rdfs:comment "A roofing that is either made of concrete or consists of a solid surface covered with a continuous water-tight barrier" ;
+   rdfs:subClassOf building:Roofing .
+
+clayer:FabricRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Fabric Roofing" ;
+   rdfs:comment "A roofing that consists of a fabric - such as PVC or canvas - usually stretched over a steel frame; fabric roofing is commonly used in stadium construction" ;
+   rdfs:subClassOf building:Roofing .
+
+clayer:MixedMaterialRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Mixed Material Roofing" ;
+   rdfs:comment "A roofing that is made of multiple different materials, with none of those materials accounting for more than 60% of the entire roof" ;
+   rdfs:subClassOf building:Roofing .
+
+clayer:TileRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Tile Roofing" ;
+   rdfs:comment "A roofing that is made of tiles - that is, small pieces with a thin, slate-like edge; tiles can be of various materials, such as clay, concrete, or slate" ;
+   rdfs:subClassOf building:Roofing .
+
+clayer:SheetRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Sheet Roofing" ;
+   rdfs:comment "A roofing that is made of sheets - that is, large panels; sheets can be of various materials, such as metal, concrete, or polycarbonate" ;
+   rdfs:subClassOf building:Roofing .
   
 ########################  Flooring By Insulation  ########################
 
@@ -761,7 +858,90 @@ clayer:QuadrupleGlazed a rdfs:Class, building:ClassOfGlazingByPaneCount ;
   rdfs:comment "A Glazing specification that has four panes of glass" ;
   rdfs:subClassOf building:Glazing .
 
-#########################  Walling By Insulation ######################
+######################### Walling By Material #########################
+
+clayer:BrickOrConcreteOrStoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Brick Or Concrete Or Stone Walling" ;
+   rdfs:comment "A walling that is made of bricks or stones or concrete blocks or panels glued together with mortar" ;
+   rdfs:subClassOf building:Walling .
+
+clayer:BrickWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Brick Walling" ;
+   rdfs:comment "A walling that is made of bricks glued together with mortar" ;
+   rdfs:subClassOf building:BrickOrConcreteOrStoneWalling .
+
+clayer:ConcreteWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Concrete Walling" ;
+   rdfs:comment "A walling that is made of blocks or panels of concrete" ;
+   rdfs:subClassOf building:BrickOrConcreteOrStoneWalling .
+
+clayer:StoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Stone Walling" ;
+   rdfs:comment "A walling that is made of blocks of stone glued together with mortar" ;
+   rdfs:subClassOf building:BrickOrConcreteOrStoneWalling .
+
+clayer:LimestoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Limestone Walling" ;
+   rdfs:comment "A stone walling that is made of blocks of limestone glued together with mortar" ;
+   rdfs:subClassOf building:StoneWalling .
+
+clayer:SandstoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Sandstone Walling" ;
+   rdfs:comment "A stone walling that is made of blocks of sandstone glued together with mortar" ;
+   rdfs:subClassOf building:StoneWalling .
+
+clayer:GraniteWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Granite Walling" ;
+   rdfs:comment "A stone walling that is made of blocks of granite glued together with mortar" ;
+   rdfs:subClassOf building:StoneWalling .
+
+clayer:TimberFrameWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Timber Frame Walling" ;
+   rdfs:comment "A walling that consists of a frame of timber studs cladded with various materials" ;
+   rdfs:subClassOf building:Walling .
+
+clayer:SteelFrameWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Steel Frame Walling" ;
+   rdfs:comment "A walling that consists of a frame of steel studs cladded with various materials" ;
+   rdfs:subClassOf building:Walling .
+
+clayer:GlassWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Glass Walling" ;
+   rdfs:comment "A walling that consists of sheets or panels of glass" ;
+   rdfs:subClassOf building:Walling .
+
+clayer:PolycarbonateWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Polycarbonate Walling" ;
+   rdfs:comment "A walling that is made of sheets or panels of polycarbonate material" ;
+   rdfs:subClassOf building:Walling .
+
+clayer:BrickCladWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Brick-Cladded Walling" ;
+   rdfs:comment "A walling that is cladded with bricks" ;
+   rdfs:subClassOf building:Walling .
+
+clayer:SlateCladWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Slate-Cladded Walling" ;
+   rdfs:comment "A walling that is cladded with sheets of slate - which is a fine-grained, foliated, homogenous, metamorphic rock" ;
+   rdfs:subClassOf building:Walling .
+
+clayer:TimberCladWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Timber-Cladded Walling" ;
+   rdfs:comment "A walling that is cladded with sheets or boards of timber" ;
+   rdfs:subClassOf building:Walling .
+
+clayer:FibreCementCladWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Fibre-Cement-Cladded Walling" ;
+   rdfs:comment "A walling that is cladded with sheets of fibre-cement" ;
+   rdfs:subClassOf building:Walling .
+
+clayer:MetalCladWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Metal-Cladded Walling" ;
+   rdfs:comment "A walling that is cladded with sheets or panels of metal" ;
+   rdfs:subClassOf building:Walling .
+
+
+######################### Walling By Insulation ######################
 
 clayer:AdditionalWallInsulation a rdfs:Class, building:ClassOfWallingByInsulation ;
   rdfs:label "Additional Wall Insulation" ;
