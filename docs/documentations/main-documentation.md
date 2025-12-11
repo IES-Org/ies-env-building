@@ -14,4 +14,4 @@
 
 ### 4.1 Households, Couples, and Their Members
 
-## 5. Residence 
+## 5. Residence
