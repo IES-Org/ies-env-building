@@ -5,6 +5,12 @@
 **Comment(s):**
 - A structure that is built to receive and enclose the body of the dead, serving as a place of burial and remembrance.
 
+**Super Class Of:**
+
+- [building:Crypt](../building_Crypt/)
+
+- [building:Tomb](../building_Tomb/)
+
 ## rdf:type
 
 - rdfs:Class

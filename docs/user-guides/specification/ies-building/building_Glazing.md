@@ -18,6 +18,10 @@
     office building; roof lights and skylights in a warehouse.
     
 
+**Super Class Of:**
+
+- [building:ClassOfGlazingByPaneCount](../building_ClassOfGlazingByPaneCount/)
+
 ## ies:powertype
 
 - building:ClassOfGlazing

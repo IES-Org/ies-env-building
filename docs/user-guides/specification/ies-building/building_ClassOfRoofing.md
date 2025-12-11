@@ -8,6 +8,18 @@
     such as by construction method, material, pitch, or insulation status.
     
 
+**Super Class Of:**
+
+- [building:ClassOfRoofingByInsulationThickness](../building_ClassOfRoofingByInsulationThickness/)
+
+- [building:ClassOfRoofingByInsulationLocation](../building_ClassOfRoofingByInsulationLocation/)
+
+- [building:ClassOfRoofingByConstruction](../building_ClassOfRoofingByConstruction/)
+
+- [building:ClassOfRoofingByCompassOrientation](../building_ClassOfRoofingByCompassOrientation/)
+
+- [building:ClassOfRoofingByMaterial](../building_ClassOfRoofingByMaterial/)
+
 ## rdf:type
 
 - rdfs:Class

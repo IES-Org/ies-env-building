@@ -11,7 +11,7 @@
 
 ## rdfs:seeAlso
 
-- ns2:IfcBuildingStorey
+- ns3:IfcBuildingStorey
 
 ## rdfs:subClassOf
 

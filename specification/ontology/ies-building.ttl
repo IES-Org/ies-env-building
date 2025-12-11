@@ -31,12 +31,6 @@ building: a owl:Ontology ;
 
 ######################### Properties ###########################
 
-building:hasProjectedRoofArea a owl:ObjectProperty ;
-    rdfs:label "has Projected Roof Area"@en-gb ;
-    rdfs:comment "Relates a `building:Roof` to a `qudt:Area` that is the area of a roof, calculated via some projection." ;
-    rdfs:domain building:Roof ;
-    rdfs:range quantitykind:Area ;
-    rdfs:subPropertyOf ies:relationship .
 
 ########################## Classes ##########################
 
@@ -431,6 +425,145 @@ building:DoorWork a rdfs:Class ;
     Examples include: the external doors of a dwelling (front, back, side entrances); fire doors on a commercial floor
     plate providing compartmentalisation; internal doors throughout a residential unit separating rooms.
     """@en-gb .
+
+##########################  Additional subClasses #############################
+
+building:AirTrafficControlTower a rdfs:Class ;
+  rdfs:label "Air Traffic Control Tower" ;
+  rdfs:comment "A tower from which aircraft movements are monitored and directed." ;
+  rdfs:subClassOf building:Tower .
+
+building:MartelloTower a rdfs:Class ;
+  rdfs:label "Martello Tower" ;
+  rdfs:comment "A low, round coastal defence tower historically designed to carry artillery." ;
+  rdfs:subClassOf building:Tower .
+
+building:BellTower a rdfs:Class ;
+  rdfs:label "Bell Tower" ;
+  rdfs:comment "A free-standing tower designed primarily to house and sound suspended bells." ;
+  rdfs:subClassOf building:Tower .
+
+building:ClockTower a rdfs:Class ;
+  rdfs:label "Clock Tower" ;
+  rdfs:comment "A tall tower incorporating one or more clock faces positioned near its summit." ;
+  rdfs:subClassOf building:Tower .
+
+building:RoofedClockTower a rdfs:Class ;
+  rdfs:label "Roofed Clock Tower" ;
+  rdfs:comment "A tower incorporating a clock and covered by a roofed superstructure." ;
+  rdfs:subClassOf building:Tower .
+
+building:RoofedTower a rdfs:Class ;
+  rdfs:label "Roofed Tower" ;
+  rdfs:comment "A tall, isolated tower covered by a roof and lacking an explicit functional specification." ;
+  rdfs:subClassOf building:Tower .
+
+building:WaterTower a rdfs:Class ;
+  rdfs:label "Water Tower" ;
+  rdfs:comment "A tall tower supporting a water tank to provide pressure and regulate supply." ;
+  rdfs:subClassOf building:Tower .
+
+building:Crypt a rdfs:Class ;
+  rdfs:label "Crypt" ;
+  rdfs:comment "A Sepulchre that is an underground or partly underground chamber used to inter the dead." ;
+  rdfs:subClassOf building:Sepulchre .
+
+building:Tomb a rdfs:Class ;
+  rdfs:label "Tomb" ;
+  rdfs:comment "A Sepulchre a roofed edifice used for the interment of human remains." ;
+  rdfs:subClassOf building:Sepulchre .
+
+building:Hide a rdfs:Class ;
+  rdfs:label "Hide" ;
+  rdfs:comment "A camouflaged shelter permitting observation of wildlife without disturbance." ;
+  rdfs:subClassOf building:Shelter .
+
+building:CableBridge a rdfs:Class ;
+  rdfs:label "Cable Bridge" ;
+  rdfs:comment "A bridge built to carry cables over an obstacle such as a river or road." ;
+  rdfs:subClassOf building:Bridge .
+
+########################### Building By Function ##############################
+
+building:BoatHouse a rdfs:Class ;
+  rdfs:label "Boat House" ;
+  rdfs:comment "A Building that is positioned by water and designed for the shelter and storage of boats, often with direct water access." ;
+  rdfs:subClassOf building:Building .
+
+building:Castle a rdfs:Class ;
+  rdfs:label "Castle" ;
+  rdfs:comment "A building that is a medieval or early-modern fortification or a pseudo-fortified stately house." ;
+  rdfs:subClassOf building:Building .
+
+building:Columbarium a rdfs:Class ;
+  rdfs:label "Columbarium" ;
+  rdfs:comment "A Building that houses niches for urns containing human remains and provides access to those niches." ;
+  rdfs:subClassOf building:Building .
+
+building:Kiln a rdfs:Class ;
+  rdfs:label "Kiln" ;
+  rdfs:comment "A Building that contains a furnace or oven for burning, baking, or drying materials." ;
+  rdfs:subClassOf building:Building .
+
+building:Lighthouse a rdfs:Class ;
+  rdfs:label "Lighthouse" ;
+  rdfs:comment "A Building that is a tower containing a navigational light to aid maritime or aerial traffic." ;
+  rdfs:subClassOf building:Building .
+
+building:MultistoreyCarPark a rdfs:Class ;
+  rdfs:label "Multistorey Car Park" ;
+  rdfs:comment "A Building that comprises multiple levels dedicated to the parking or storage of vehicles." ;
+  rdfs:subClassOf building:Building .
+
+building:Pagoda a rdfs:Class ;
+  rdfs:label "Pagoda" ;
+  rdfs:comment "A Building that is a multi‑storey structure with ornamental roofs at each level, stylistically derived from from East and South East Asia temple forms." ;
+  rdfs:subClassOf building:Building .
+
+building:PoliceCallBox a rdfs:Class ;
+  rdfs:label "Police Call Box" ;
+  rdfs:comment "A Building that is a small kiosk designed to house a telephone for contacting the police." ;
+  rdfs:subClassOf building:Building .
+
+building:RoofedBandstand a rdfs:Class ;
+  rdfs:label "Roofed Bandstand" ;
+  rdfs:comment "A Building that is a roofed performance platform, typically open at the sides, for public musical events." ;
+  rdfs:subClassOf building:Building .
+
+building:SignalBox a rdfs:Class ;
+  rdfs:label "Signal Box" ;
+  rdfs:comment "A Building that is a distinctive railway‑side structure historically housing the mechanisms for points and signals." ;
+  rdfs:subClassOf building:Building .
+
+building:WheelHouse a rdfs:Class ;
+  rdfs:label "Wheel House" ;
+  rdfs:comment "A Building that houses the lifting gear associated with mining operations." ;
+  rdfs:subClassOf building:Building .
+
+building:Windmill a rdfs:Class ;
+  rdfs:label "Windmill" ;
+  rdfs:comment "A Building that is designed to be wind‑driven for milling or pumping and typically comprises an occupiable tower with sails." ;
+  rdfs:subClassOf building:Building .
+
+######################### Heating System Definition #####################
+
+building:TechnicalSystem a rdfs:Class ;
+    rdfs:label "Technical System"@en-gb ;
+    rdfs:comment "An `ies:Entity` that is a human-made system (consisting of parts interacting with each other according to some rule or pattern) that is intended to serve a certain function." ;
+    ies:powertype building:ClassOfTechnicalSystem ;
+    rdfs:subClassOf building:TechnicalSystemState,
+        ies:Entity .
+
+building:TechnicalSystemState a rdfs:Class ;
+    rdfs:label "Technical System State"@en-gb ;
+    rdfs:comment "An `ies:State` that is a temporal state of `building:TechnicalSystem`." ;
+    rdfs:subClassOf ies:State .
+
+building:ClassOfTechnicalSystem a rdfs:Class ;
+    rdfs:label "Class Of Technical System"@en-gb ;
+    rdfs:comment "An `ies:ClassOfEntity` that is the various classes of building:TechnicalSystem`." ;
+    rdfs:subClassOf ies:ClassOfEntity .
+
 
 #=========================================================================
 # Classification Meta-Classes

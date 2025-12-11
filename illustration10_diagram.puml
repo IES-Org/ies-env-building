@@ -1,0 +1,39 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-common {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "Area" << (I,#ccccff) >> #eeeeee;text:000000
+}
+package http {
+class "M2" << (I,#ccccff) >> #eeeeee;text:000000
+}
+package data {
+class "MyRoof" << (I,#ccccff) >> #000000;text:ffffff
+class "MyBuilding" << (I,#ccccff) >> #000000;text:ffffff
+circle " " as nf4dc018107fc4056a511387afbd0ae8fb1
+note bottom of "nf4dc018107fc4056a511387afbd0ae8fb1": 'numericValue:\n2500'
+}
+package building {
+class "Building" << (C,#ccccff) ies-extension:ArtificialFeature >> #ebe134;text:000000
+class "Roofing" << (C,#ccccff) ies-extension:ArtificialFeature >> #ebe134;text:000000
+}
+package ies-extension {
+class "ArtificialFeature" << (C,#ccccff) ies-common:Location >> #ebe134;text:000000
+}
+package classification {
+class "ThatchedRoof" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
+}
+"Building" -[#blue]up-|> "ArtificialFeature"
+"MyRoof" -[#red,dashed]up-> "ThatchedRoof"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+"nf4dc018107fc4056a511387afbd0ae8fb1" -[#red,dashed]up-> "Area"
+"MyRoof" --> "nf4dc018107fc4056a511387afbd0ae8fb1" : "hasProjectedArea"
+"nf4dc018107fc4056a511387afbd0ae8fb1" --> "M2" : "hasUnit"
+"ThatchedRoof" -[#blue]up-|> "Roofing"
+"MyBuilding" -[#red,dashed]up-> "Building"
+"MyRoof" --> "MyBuilding" : "isPartOf"
+"ArtificialFeature" -[#blue]up-|> "Location"
+
+hide members
+@enduml

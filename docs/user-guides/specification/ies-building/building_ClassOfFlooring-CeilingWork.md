@@ -8,6 +8,10 @@
     flooring-ceiling work extents, such as by construction method, acoustic rating, or fire resistance.
     
 
+**Super Class Of:**
+
+- [building:ClassOfFlooring-CeilingWorkByVerticalAdjacency](../building_ClassOfFlooring-CeilingWorkByVerticalAdjacency/)
+
 ## rdf:type
 
 - rdfs:Class

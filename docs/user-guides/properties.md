@@ -1,6 +1,8 @@
 # Various properties in ies-building
 
-`ies-building` follows the IES pattern of using class instances instead of properties wherever possible.  Instead of saying "Bob hasHairColour 'red'", we prefer: "There is a state of Bob's hair when it is an instance of RedThings".
+`ies-building` follows the IES pattern of using class instances instead of properties for properties that are at the essence of the Element; like Mass or Volume.  Instead of saying "Bob hasHairColour 'red'", we prefer: "There is a state of Bob's hair when it is an instance of RedThings".
+
+In other cases we establish relationships and utilise `qudt` for units and quantities.
 
 ## Counting Things
 
@@ -26,3 +28,14 @@ This arrangement is shown in the diagram below:
 
 ### Number of open fireplaces
 
+## Measuring Things
+
+### Roof Area
+
+Consider a building with a 2500m2 thatch roof.  We would record it as follows:
+
+```
+{% include-markdown "../examples/illustration10.ttl" %}
+```
+
+![Illustration 10](assets/illustration10_diagram.png)

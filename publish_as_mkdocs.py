@@ -4,11 +4,14 @@ import os
 import re
 from pathlib import Path
 
-from rdflib import Graph, RDF, RDFS, OWL, URIRef, BNode, Literal
+from rdflib import Graph, RDF, RDFS, OWL, URIRef, BNode, Literal, Namespace
+
+INFER = Namespace("http://local.inference/")
 
 excludes = {
     RDFS.comment,
     RDFS.label,
+    INFER.superClassOf
 }
 
 def parse_args():
@@ -87,6 +90,9 @@ def main():
 
     g = Graph()
     g.parse(ttl_path, format="turtle")
+    # perform local super class inference
+    for s, o in g.subject_objects(RDFS.subClassOf):
+        g.add((o, INFER.superClassOf, s))
 
     # Collect rdfs:Class and owl:ObjectProperty
     classes = set(g.subjects(RDF.type, RDFS.Class))
@@ -159,7 +165,8 @@ def main():
         # Optional quick summary: any rdfs:label / rdfs:comment directly on the node
         labels = list(g.objects(node, RDFS.label))
         comments = list(g.objects(node, RDFS.comment))
-        if labels or comments:
+        super_classes = list(g.objects(node, INFER.superClassOf))
+        if labels or comments or super_classes:
             if labels:
                 lines.append("**Label(s):** " + ", ".join(str(l) for l in labels))
             if comments:
@@ -167,6 +174,12 @@ def main():
                 lines.append("**Comment(s):**")
                 for c in comments:
                     lines.append(f"- {c}")
+            if super_classes:
+                lines.append("")
+                lines.append("**Super Class Of:**")
+                for s in super_classes:
+                    lines.append("")
+                    lines.append(f"- [{node_to_qname_or_str(g, s)}](../{safe_filename(node_to_qname_or_str(g, s))}/)")
             lines.append("")
 
         # Properties as subheadings
