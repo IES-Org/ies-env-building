@@ -1,8 +1,13 @@
 # Households, Couples, and Residents
 
+
 ## 1. Introduction
 
+In this section, we will outline an ontological analysis of the concept of a household. As we will show, the concept of a household cuts across the IES classes `ies:Person` and `ies:Organisation`, so it is best treated as a direct subclass of `ies:ResponsibleActor`.
+
 ## 2. What is a Household?
+
+In the UK, a household is defined - for legal, demographic, and administrative purposes - as . 
 
 ### 2.1 Types of Households
 
@@ -15,3 +20,27 @@
 ### 4.1 Households, Couples, and Their Members
 
 ## 5. Residence
+
+## Appendix
+
+In this document, we have . Despite being serviceable, the solutions that have been proposed here also arise certain difficulties, which we are going to review in this appendix.
+
+### 1. Organisations and Groups
+
+We have proposed to model couples and households of more than one person as organisations. This has enabled us to easily link the current ontology extension to IES, which already contain a `ies:Organisation` class. However, we will now see that treatings those as organisations stretch the boundaries of both the ordinary concept of organisation and the class `ies:Organisation` as it is currently defined in IES.
+
+It's not obvious that these two prerogatives - having an internal structure or hierarchy and a purpose - are satisfied by households and couples. . Similarly, there is no .
+
+Given these considerations, we propose a . Our proposal is to add a class `ies:Group`, which would be a direct subclass of `ies:Actor`; a group can be defined as an entity consisting of persons or person states that . It follows from this definition that every organisation is a group; on the other hand, not all groups are organisations. Specifically, an organisation is a group ; as a result of these features, an organisation is always a *responsible* actor, so `ies:Organisation` will be a subclass of `ies:Actor`, differently from `ies:Group`.
+
+Once we have the general concept of a group, couples and households of more than one person will both be groups. Since `ies:Group` is not a subclass of `ies:ResponsibleActor`, `building:Household` would be a direct subclass of `ies:Actor`; `building:Couple` will be a direct subclass of `ies:Group`.
+
+### 2. Children as Responsible Actors
+
+In this document, we have identified children with states of persons (`ies:Person`). Currently, `ies:Person` is a subclass of `ies:ResponsibleActor`, and `ies:PersonState` is a subclass of `ies:ResponsibleActorState`; consequently, our ontological analysis of children entails that .
+
+This implication is very problematic. . In the case of children, both responsibility ascriptions are problematic. Legally, underage persons have fewer responsibilities than adults, and those who are less than have no legal responsibilities at all. Philosophically, , and again, one might argue that very little children have no responsibilities at all for their actions.
+
+For solving this issue, we would need to revise IES in such a way that a state of a responsible actor is not a responsible actor themself. In the case of persons, these would enable us to say that a child is not a responsible actor, despite .
+
+Another possibility is to reject the concept of a responsible actor altogether. Instead, we might endorse the view that only a state of an actor can be responsible, whereas the actor themself - as a whole-life entity - is never responsible *per se*.
