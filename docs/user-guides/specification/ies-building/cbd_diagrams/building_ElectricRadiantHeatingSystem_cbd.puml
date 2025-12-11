@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "ElectricRadiantHeatingSystem" << (C,#ccccff) building:RadiantHeatingSystem >> #ebe134;text:000000
+class "HeatingSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "RadiantHeatingSystem" << (C,#ccccff) building:HeatingSystem >> #ebe134;text:000000
+note bottom of "ElectricRadiantHeatingSystem": 'comment:\nA radiant system that produces heat by means of electric\nheating coils or wires'
+note bottom of "ElectricRadiantHeatingSystem": 'label:\nElectric Radiant Heating System'
+}
+package ies {
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+}
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
+"ElectricRadiantHeatingSystem" -[#blue]up-|> "RadiantHeatingSystem"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"RadiantHeatingSystem" -[#blue]up-|> "HeatingSystem"
+
+hide members
+@enduml

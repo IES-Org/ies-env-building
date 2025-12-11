@@ -160,10 +160,3 @@ ies-ext:eachMemberIsPartOf a owl:ObjectProperty ;
    rdfs:range ies:Element .
 
 ########################## Properties ##########################
-
-ies-ext:hasProjectedArea a owl:ObjectProperty ;
-    rdfs:label "has Projected Area"@en-gb ;
-    rdfs:comment "Relates a `ies:Entity` to a `qudt:Area` that is the surface area, calculated via some projection." ;
-    rdfs:domain ies:Entity ;
-    rdfs:range quantitykind:Area ;
-    rdfs:subPropertyOf ies:relationship .

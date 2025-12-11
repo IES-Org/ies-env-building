@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "Hide" << (C,#ccccff) building:Shelter >> #ebe134;text:000000
+class "Shelter" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "Hide": 'label:\nHide'
+note bottom of "Hide": 'comment:\nA camouflaged shelter permitting observation of wildlife\nwithout disturbance.'
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"Shelter" -[#blue]up-|> "ArtificialFeature"
+"Hide" -[#blue]up-|> "Shelter"
+"ArtificialFeature" -[#blue]up-|> "Location"
+
+hide members
+@enduml

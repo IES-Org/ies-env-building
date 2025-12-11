@@ -1,21 +1,21 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package building {
+class "ClassOfGlazing" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
+class "Glazing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "Glazing": 'comment:\nArtificialFeature that is an arrangement of building\nmaterials, usually discontinuous, where transparency or\ntranslucency is the primary functional characteristic.\nGlazing admits natural light into enclosed Spaces while\nproviding protection from the external environment. This\nincludes windows, glazed doors, skylights, and glazed\ncurtain walls. The distinction between Glazing and Walling\nis determined by primary function: where the dominant\npurpose is light transmission, the extent is Glazing; where\nthe dominant purpose is enclosure with incidental glazed\nopenings, the extent is Walling. Glazed doors are classified\nas DoorWork (not Glazing) because their primary function is\naccess control. Examples include: double-glazed windows\nthroughout a residential dwelling; a glazed curtain wall\nfaçade on an office building; roof lights and skylights in a\nwarehouse.'
+note bottom of "Glazing": 'label:\nGlazing'
+}
 package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
-package building {
-class "Glazing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfGlazing" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
-note bottom of "Glazing": 'comment:\nArtificialFeature that is an arrangement of building\nmaterials, usually discontinuous, where transparency or\ntranslucency is the primary functional characteristic.\nGlazing admits natural light into enclosed Spaces while\nproviding protection from the external environment. This\nincludes windows, glazed doors, skylights, and glazed\ncurtain walls. The distinction between Glazing and Walling\nis determined by primary function: where the dominant\npurpose is light transmission, the extent is Glazing; where\nthe dominant purpose is enclosure with incidental glazed\nopenings, the extent is Walling. Glazed doors are classified\nas DoorWork (not Glazing) because their primary function is\naccess control. Examples include: double-glazed windows\nthroughout a residential dwelling; a glazed curtain wall\nfaçade on an office building; roof lights and skylights in a\nwarehouse.'
-note bottom of "Glazing": 'label:\nGlazing'
-}
-"Glazing" -[#red,thickness=2]up-> "ClassOfGlazing"
-"ArtificialFeature" -[#blue]up-|> "Location"
 "Glazing" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Glazing" -[#red,thickness=2]up-> "ClassOfGlazing"
 
 hide members
 @enduml

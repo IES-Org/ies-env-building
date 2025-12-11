@@ -1,25 +1,25 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "ClassOfBuildingUnit" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
-class "ClassOfBuildingUnitByFunctionalPurpose" << (C,#ccccff) building:ClassOfBuildingUnit >> #34a5eb;text:000000
-note bottom of "ClassOfBuildingUnitByFunctionalPurpose": 'comment:\nA `building:ClassOfBuildingUnit` that classifies\n`building:BuildingUnit` by its primary functional purpose or\nuse.'
-note bottom of "ClassOfBuildingUnitByFunctionalPurpose": 'label:\nClass Of Building Unit By Functional Purpose'
+package ies {
+class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
 }
 package ies-ext {
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
+class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
 class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
 }
-package ies {
-class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
+package building {
+class "ClassOfBuildingUnitByFunctionalPurpose" << (C,#ccccff) building:ClassOfBuildingUnit >> #34a5eb;text:000000
+class "ClassOfBuildingUnit" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
+note bottom of "ClassOfBuildingUnitByFunctionalPurpose": 'label:\nClass Of Building Unit By Functional Purpose'
+note bottom of "ClassOfBuildingUnitByFunctionalPurpose": 'comment:\nA `building:ClassOfBuildingUnit` that classifies\n`building:BuildingUnit` by its primary functional purpose or\nuse.'
 }
-"ClassOfLocation" -[#blue]up-|> "ClassOfState"
-"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
-"ClassOfBuildingUnitByFunctionalPurpose" -[#blue]up-|> "ClassOfBuildingUnit"
-"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
 "ClassOfBuildingUnit" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"ClassOfBuildingUnitByFunctionalPurpose" -[#blue]up-|> "ClassOfBuildingUnit"
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
 
 hide members
 @enduml

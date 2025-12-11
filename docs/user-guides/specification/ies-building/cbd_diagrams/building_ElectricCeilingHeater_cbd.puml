@@ -1,0 +1,23 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "ElectricCeilingHeater" << (C,#ccccff) building:HeatingSystem >> #ebe134;text:000000
+class "HeatingSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+note bottom of "ElectricCeilingHeater": 'comment::\nA `building:HeatingSystem` that is mounted on the ceiling\nand uses electricity to generate heat, typically through\nresistance coils or infrared radiation.'
+note bottom of "ElectricCeilingHeater": 'label:\nElectric Ceiling Heater'
+}
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+}
+"TechnicalSystemState" -[#blue]up-|> "State"
+"ElectricCeilingHeater" -[#blue]up-|> "HeatingSystem"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
+
+hide members
+@enduml

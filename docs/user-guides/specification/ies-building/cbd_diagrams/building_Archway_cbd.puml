@@ -1,13 +1,13 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
 package building {
 class "Archway" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 note bottom of "Archway": 'label:\nArchway'
 note bottom of "Archway": 'comment:\nA BuiltEntity that is a roofed passage opening formed within\na Structure allowing vehicular passage.'
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000

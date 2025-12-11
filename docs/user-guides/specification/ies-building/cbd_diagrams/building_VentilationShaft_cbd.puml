@@ -1,16 +1,16 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
 package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
 package building {
 class "VentilationShaft" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "VentilationShaft": 'comment:\nA BuiltEntity that is a vertical passage constructed to\nallow air flow to or from tunnels or underground spaces.'
 note bottom of "VentilationShaft": 'label:\nVentilation Shaft'
+note bottom of "VentilationShaft": 'comment:\nA BuiltEntity that is a vertical passage constructed to\nallow air flow to or from tunnels or underground spaces.'
 }
 "VentilationShaft" -[#blue]up-|> "ArtificialFeature"
 "ArtificialFeature" -[#blue]up-|> "Location"

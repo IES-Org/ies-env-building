@@ -6,14 +6,14 @@ class "Terraces" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 note bottom of "Terraces": 'comment:\nA Structure that comprises banked, wide steps forming\nspectator accommodation with at least one open side.'
 note bottom of "Terraces": 'label:\nTerraces'
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
-"Terraces" -[#blue]up-|> "ArtificialFeature"
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
 "ArtificialFeature" -[#blue]up-|> "Location"
+"Terraces" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml
