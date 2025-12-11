@@ -32,17 +32,17 @@ building: a owl:Ontology ;
 
 clayer:CompletedStructure a rdfs:Class, building:ClassOfStructureByPhysicalState ;
   rdfs:label "Completed Structure" ;
-  rdfs:comment "A Structure whose construction is complete" ;
+  rdfs:comment "An `ies-ext:Structure` whose construction is complete" ;
   rdfs:subClassOf ies-ext:Structure .
 
 clayer:StructureUnderConstruction a rdfs:Class, building:ClassOfStructureByPhysicalState ;
   rdfs:label "Structure Under Construction" ;
-  rdfs:comment "A Structure that is currently under construction" ;
+  rdfs:comment "An `ies-ext:Structure` that is currently under construction" ;
   rdfs:subClassOf ies-ext:Structure .
 
 clayer:DerelictStructure a rdfs:Class, building:ClassOfStructureByPhysicalState ;
   rdfs:label "Derelict Structure" ;
-  rdfs:comment "A Structure that is in a derelict or severely neglected condition" ;
+  rdfs:comment "An `ies-ext:Structure` that is in a derelict or severely neglected condition" ;
   rdfs:subClassOf ies-ext:Structure .
 
 ########################### Structure By Use ##############################
