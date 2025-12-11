@@ -150,3 +150,4 @@
 
 ## Object Properties
 
+- [building:hasRoofingArea](./building_hasRoofingArea.md)

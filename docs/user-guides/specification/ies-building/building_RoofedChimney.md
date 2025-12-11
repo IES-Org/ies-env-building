@@ -3,7 +3,7 @@
 **Label(s):** Roofed Chimney
 
 **Comment(s):**
-- A BuiltEntity that is a flue or chimney provided with a protective roof or capping.
+- An `ies-ext:ArtificialFeature` that is a flue or chimney provided with a protective roof or capping.
 
 ## rdf:type
 

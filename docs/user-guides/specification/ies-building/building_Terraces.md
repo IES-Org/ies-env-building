@@ -3,7 +3,7 @@
 **Label(s):** Terraces
 
 **Comment(s):**
-- A Structure that comprises banked, wide steps forming spectator accommodation with at least one open side.
+- An `ies-ext:ArtificialFeature` that comprises banked, wide steps forming spectator accommodation with at least one open side.
 
 ## rdf:type
 

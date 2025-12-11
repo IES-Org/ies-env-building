@@ -3,7 +3,7 @@
 **Label(s):** Well
 
 **Comment(s):**
-- A Structure that is a constructed shaft or hole for extracting water from the ground.
+- An `ies-ext:ArtificialFeature` that is a constructed shaft or hole for extracting water from the ground.
 
 ## rdf:type
 

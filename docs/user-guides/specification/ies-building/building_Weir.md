@@ -3,7 +3,7 @@
 **Label(s):** Weir
 
 **Comment(s):**
-- A Structure that is a barrier built across a watercourse to control or divert flow.
+- An `ies-ext:ArtificialFeature` that is a barrier built across a watercourse to control or divert flow.
 
 ## rdf:type
 

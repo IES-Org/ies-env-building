@@ -3,7 +3,7 @@
 **Label(s):** Pergola
 
 **Comment(s):**
-- A BuiltEntity that is a colonnaded passage supporting a trellised roof intended for planting.
+- An `ies-ext:ArtificialFeature` that is a colonnaded passage supporting a trellised roof intended for planting.
 
 ## rdf:type
 

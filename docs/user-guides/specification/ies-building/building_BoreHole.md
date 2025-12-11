@@ -3,7 +3,7 @@
 **Label(s):** Bore Hole
 
 **Comment(s):**
-- A Structure that encloses a drilled hole used to extract substances such as water, oil, or gas.
+- An `ies-ext:ArtificialFeature` that encloses a drilled hole used to extract substances such as water, oil, or gas.
 
 ## rdf:type
 
