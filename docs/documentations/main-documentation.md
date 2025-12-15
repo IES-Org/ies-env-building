@@ -15,6 +15,13 @@ However, the peculiarity of the concept of a household is that cuts across the d
 
 ### 2.1 Types of Households
 
+We have already seen that one basic division is that between households that consist of only one person or person state and households that consists of two or more persons or person states. One might be tempted to create a class like `building:OnePersonHousehold`, for those households that consist of only one person. However, on closer inspection such a class would be superfluous; whenever a person or person state lives on their own, we can represent that just by saying that a certain entity is both a person *and* a household:
+
+```
+ex:Bob_Bob_2020_2023 a ies:PersonState, building:Household .
+```
+
+
 ## 3. Households and Couples
 
 ### 3.1 Types of Couples
