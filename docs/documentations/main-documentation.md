@@ -97,6 +97,18 @@ ex:Emma_2020_2024 a ies-ext:Member ;
 
 Once we have modelled the main types of entities that reside at dwelling, we need some relations for stating that a person or group of persons resides at a given dwelling. IES already contains a serviceables relation, namely `ies:residesAt`: its domain is `ies:ResponsibleActor`, and its range is `ies:Location`, so they are both broad enough for our purposes. Since individual person states, households, and couples are all responsible actors, we have flexibility in picking the entity to which we want to apply the relation.
 
+Given this flexibility, there are at least two patterns that we can use for saying that a given group of people reside at a dwelling over a certain period of time. One pattern consists in saying of each person or person state that they reside at the dwelling:
+
+```
+asd
+```
+
+Another pattern consists in first representing the overall composition of the household - using parthood and the concept of a member - and then saying of the whole household that it resides at the dwelling in question:
+
+```
+asd
+```
+
 ## Appendix
 
 In this document, we have devised ontology solutions for modelling households, couples, and individual dwellers. Despite being serviceable, the proposed solutions also raise certain difficulties, which we are going to discuss in this appendix.
