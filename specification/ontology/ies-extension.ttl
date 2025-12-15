@@ -1,11 +1,11 @@
 @prefix : <http://informationexchangestandard.org/ont/building/1.0.0-rc1#> .
 @prefix building: <http://informationexchangestandard.org/ont/ies-building#> .
-@prefix ies-ext: <http://informationexchangestandard.org/ont/ies-extension#> .
 @prefix clayer: <http://informationexchangestandard.org/ont/ies-building-classification#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ex: <http://example.com/> .
 @prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix ies-ext: <http://informationexchangestandard.org/ont/ies-extension#> .
 @prefix iso8601: <http://iso8601.iso.org/> .
 @prefix my: <http://www.mobile.com/model/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -158,5 +158,22 @@ ies-ext:eachMemberIsPartOf a owl:ObjectProperty ;
    rdfs:comment "A relationship that asserts the every instance of the domain is part of an instance of the range" ;
    rdfs:domain ies:ClassOfElement ;
    rdfs:range ies:Element .
+
+################################ Temporarily pending common v5.1
+
+ies-ext:Flow rdf:type rdfs:Class ;
+   rdfs:label "Flow" ;
+   rdfs:subClassOf ies:State ;
+   ies:powertype ies-ext:ClassOfFlow ;
+   rdfs:comment """A State that is the matter, energy or signal that crosses a surface or passes along path.
+
+Note 1: Flows can be connected together to form a Network.
+
+Note 2: A Flow can be called a 'stream'.""" .
+
+ies-ext:ClassOfFlow a rdfs:Class ;
+   rdfs:label "Class of Flow" ;
+   rdfs:comment "A classifier of Flows." ;
+   rdfs:subClassOf ies:ClassOfState .
 
 ########################## Properties ##########################

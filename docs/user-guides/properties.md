@@ -26,8 +26,6 @@ This arrangement is shown in the diagram below:
 
 ![Illustration 9](assets/illustration9_diagram.png)
 
-### Number of open fireplaces
-
 ## Measuring Things
 
 ### Roof Area
@@ -39,3 +37,16 @@ Consider a building with a 2500m2 thatch roof.  We would record it as follows:
 ```
 
 ![Illustration 10](assets/illustration10_diagram.png)
+
+## Object Properties
+
+Other properties follows the standard pattern used in `rdfs` and can be found in the detailed specification.
+
+For example, consider a building unit that has a mains gas boiler.  The rdf snippet below illustrates this:
+
+```
+{% include-markdown "../examples/illustration11.ttl" %}
+```
+
+![Illustration 11](assets/illustration11_diagram.png)
+

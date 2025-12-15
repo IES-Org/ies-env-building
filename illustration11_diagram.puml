@@ -1,0 +1,50 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "HeatProductionSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+class "NaturalGasFlow" << (2,#ccccff) building:MineralFuelFlow >> #f5c720;text:000000
+class "TechnicalSystem" << (C,#ccccff) ies-common:Entity >> #ebe134;text:000000
+class "BuildingUnit" << (C,#ccccff) ies-extension:ArtificialFeature >> #ebe134;text:000000
+class "BoilerHeatProductionSystem" << (C,#ccccff) building:HeatProductionSystem >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) ies-common:State >> #f5c720;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) ies-extension:Flow >> #f5c720;text:000000
+class "NonRenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
+class "MineralFuelFlow" << (2,#ccccff) building:NonRenewableEnergyCarrierFlow >> #f5c720;text:000000
+}
+package ies-common {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-extension {
+class "ArtificialFeature" << (C,#ccccff) ies-common:Location >> #ebe134;text:000000
+class "Flow" << (C,#ccccff) ies-common:State >> #f5c720;text:000000
+}
+package data {
+class "MyMaisonette" << (I,#ccccff) >> #000000;text:ffffff
+class "MyBoiler" << (I,#ccccff) >> #000000;text:ffffff
+}
+package classification {
+class "Maisonette" << (I,#ccccff) building:BuildingUnit >> #ebe134;text:000000
+}
+"NonRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"MyBoiler" --> "MyMaisonette" : "iPartOf"
+"BoilerHeatProductionSystem" -[#blue]up-|> "HeatProductionSystem"
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"HeatProductionSystem" -[#blue]up-|> "TechnicalSystem"
+"Maisonette" -[#blue]up-|> "BuildingUnit"
+"NaturalGasFlow" -[#blue]up-|> "MineralFuelFlow"
+"BuildingUnit" -[#blue]up-|> "ArtificialFeature"
+"MyBoiler" -[#red,dashed]up-> "BoilerHeatProductionSystem"
+"MyMaisonette" -[#red,dashed]up-> "Maisonette"
+"MyBoiler" --> "NaturalGasFlow" : "isOperableWith"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"Flow" -[#blue]up-|> "State"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"MineralFuelFlow" -[#blue]up-|> "NonRenewableEnergyCarrierFlow"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+
+hide members
+@enduml

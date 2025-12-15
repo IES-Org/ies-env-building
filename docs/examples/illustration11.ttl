@@ -1,0 +1,15 @@
+@prefix building: <http://informationexchangestandard.org/ont/ies-building#> .
+@prefix clayer: <http://informationexchangestandard.org/ont/ies-building-classification#> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix ies-ext: <http://informationexchangestandard.org/ont/ies-extension#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:MyMaisonette a clayer:Maisonette .
+
+ex:MyBoiler a building:BoilerHeatProductionSystem ;
+    building:isOperableWith building:NaturalGasFlow ;
+    ies:iPartOf ex:MyMaisonette.
+
