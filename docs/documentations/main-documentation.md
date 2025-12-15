@@ -20,6 +20,11 @@ We have already seen that one basic division is that between households that con
 ```
 ex:Bob_Bob_2020_2023 a ies:PersonState, building:Household .
 ```
+A more interesting division to model is that between households whose members are . However, it is important to stress the distinction between a family proper and a familial household. Consider a household consisting of a married couple and their children: such a household will not costitute the entirety of the family, because the family - both in the ordinary and in the legal sense - will also include the parents of couples, their siblings, cousins, and so on. With this in mind, it is useful to introduce `building:Family` as a separate class, . `building:Family` will be a direct subclass of `ies:Organisation`.
+
+Once we have defined the concept of a family, we can define the related but distinct concept of a *family household*, that is, a household whose members all belong to the same family; `building:FamilyHousehold` will be a direct subclass of `building:Household`. As a complementary class, we propose to define `building:NonFamilyHousehold`, which will encompass all of those households that are not family households.
+
+A further complication of our ontology is needed, because of the case of lodging. In fact, a . For example, consider a household consisting of a married couple, their children, and one lodger who is not member of the same family. In such a household, some but not all the members belong to the same family. To be able to represent this level of granularity, we propose to introduce the concept of a *familty unit*, that is, a group of people who are from the same family and also reside at the same dwelling. In those cases in which there is no external members, the family unit will be the whole household; if there is also some lodger, the family unit will only be a part of a household.
 
 
 ## 3. Households and Couples
