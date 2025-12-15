@@ -7,7 +7,11 @@ In this section, we will outline an ontological analysis of the concept of a hou
 
 ## 2. What is a Household?
 
-In the UK, a household is defined - for legal, demographic, and administrative purposes - as . 
+In the UK, a household is defined - for legal, demographic, and administrative purposes - as one person or a group of persons who live together sharing common areas and kitchen facilities. 
+
+By contrast, a household that consists of two or more persons can be conceptualised, for our purposes, as an organisation - that is, an instance of the IES class `ies:Organisation`. In IES Common, an organisation is defined as . 
+
+However, the peculiarity of the concept of a household is that cuts across the division between individual persons and groups of persons. This needs to be taken into account when categorising households within IES's conceptual framework: in IES Common, `ies:Person` and `ies:Organisation` are distinct, non-overlapping subclasses of `ies:ResponsibleActor`. Since a household can be either a person or a group of persons, we can treat it neither as a subclass of `ies:Person` nor as a subclass of `ies:Organisation`: instead, we have to treat it as a direct subclass of `ies:ResponsibleActor`; indeed, every household will be a responsible actor, irrespective of whether it is a person or a group of persons. 
 
 ### 2.1 Types of Households
 
