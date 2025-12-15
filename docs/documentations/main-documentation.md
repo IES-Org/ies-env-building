@@ -48,9 +48,17 @@ Logically, the main gain brought by the class `building:Member` is to enable us 
 In addition to `ies-ext:Member` and its subclasses, we also propose to introduce the cognate class `building:Tenant`: a tenant will be a person state who resides at a dwelling without owning it and while paying a rent to the owners. Since there are also lonely tenants, who are not member of a many-persons household, `building:Tenant` will not be a subclass of `ies-ext:Member`; instead, it will be a direct subclass of `ies:PersonState`.
 
 
-### 4.1 Households, Couples, and Their Members
+### 4.1 Children and Adults
+
+The criteria for the allocation of ECO4 grants take into account, among the other things, the age of the household's members - in particular, whether there are underage members. In this context, underage household or family members are generally called *children*, in a way that encompasses teenagers as well. With this in mind, we need to model the distinction between children - in the sense of underage people - and adults.
+
+From IES's standpoint, both children and adults are person states: a child is the state of a person that last up to the end of the 18th year from the birth; the adult is the state that is successor to that. Therefore, both `building:Child` and `building:Adult` will both be subclasses of `building:PersonState`.
+
+It is important to keep in mind that often the member of a household will not be, strictly speaking, a child or an adult, but rather a narrower state of a child or adult. For example, let's suppose that David and his family lived at a given dwelling for five years, from the time Davide was 3 to the time he was 8; in such a scenario, the child is a state of David that exists for 18 years, whereas the member of the household is a state of that child that only exists for five years. Similar considerations apply to adults.
 
 ## 5. Residence
+
+Once we have modelled the main types of entities that reside at dwelling, we need some relations for stating that a person or group of persons resides at a given dwelling. IES already contains a serviceables relation, namely `ies:residesAt`: its domain is `ies:ResponsibleActor`, and its range is `ies:Location`, so they are both broad enough for our purposes. Since individual person states, households, and couples are all responsible actors, we have flexibility in picking the entity to which we want to apply the relation.
 
 ## Appendix
 
