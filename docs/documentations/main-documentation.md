@@ -24,14 +24,27 @@ A more interesting division to model is that between households whose members ar
 
 Once we have defined the concept of a family, we can define the related but distinct concept of a *family household*, that is, a household whose members all belong to the same family; `building:FamilyHousehold` will be a direct subclass of `building:Household`. As a complementary class, we propose to define `building:NonFamilyHousehold`, which will encompass all of those households that are not family households.
 
-A further complication of our ontology is needed, because of the case of lodging. In fact, a . For example, consider a household consisting of a married couple, their children, and one lodger who is not member of the same family. In such a household, some but not all the members belong to the same family. To be able to represent this level of granularity, we propose to introduce the concept of a *familty unit*, that is, a group of people who are from the same family and also reside at the same dwelling. In those cases in which there is no external members, the family unit will be the whole household; if there is also some lodger, the family unit will only be a part of a household.
+A further complication of our ontology is needed, because of the case of lodging. In fact, a . For example, consider a household consisting of a married couple, their children, and one lodger who is not member of the same family. In such a household, some but not all the members belong to the same family. To be able to represent this level of granularity, we propose to introduce the concept of a *familty unit*, that is, a group of people who are from the same family and also reside at the same dwelling. In those cases in which there is no external members, the family unit will be the whole household; if there is also some lodger, the family unit will only be a part of a household. `building:FamilyUnit` will be a direct subclass of `ies:Organisation`. Since a family household is thereby a family unit, `building:FamilyHousehold` will also be a subclass of `building:FamilyUnit`.
 
 
 ## 3. Households and Couples
 
+Another crucial concept for the 'qualify the resident' use case is that of a couple. Here, by "couple" we don't mean any group of two people who are in a romantic or sexual relationship; instead, we need more narrowly a couple who lives together indefinitely and who legal status falls, in the UK, under one of three categoris: (i) the married couple, (ii) the civil partnership, and (iii) the co-habiting couple.
+
+Here we are going to find again distinctions and nuances similar to those seen in the previous sections. If a couple resides at a dwelling without any other person, that couple will be identical to a household. By contrast, if a couple lives at a dwelling with their children, it will be part of a family household. If a couple resides at a dwelling with their children as well as a lodger, then the couple will be part of a family unit, which will be part of a non-family household.
+
 ### 3.1 Types of Couples
 
 ## 4. Organisations and Their Members
+
+We have talked about . For referring to the people who are involved in those groups, we have been talking informally of "members"; now we are going to analyse and regiment the concept more rigorously.
+
+Since a person is member of an organisation , we propose to treat `ies-ext:Member` as a direct subclass of `ies:PersonState`. .
+
+In addition to these core concepts, we also propose to define a few subclasses of `ies-ext:Member`, such as `building:CoupleMember`; then, we will have further subclasses, like `building:Spouse`, which will be the class of members of married couples.
+
+Logically, the main gain brought by the class `building:Member` is to enable us to represent the structure of an organisation while eluding the downsides of parthood. In IES, the constitution of compound elements (`ies:Element`) is analysed using the relation `ies:isPartOf`: consequently, an organisation will have persons or person states as parts. Since parthood is transitive, a person being part of an organisation entails that their parts - for example, their bodily organs - are also parts of the organisation. However, even if John Doe is member of an organisation, his liver and his heart are not member of the organisation in question. To regiment this distinction, the class `ies-ext:Member` comes to our aid: .
+
 
 ### 4.1 Households, Couples, and Their Members
 
