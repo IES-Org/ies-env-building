@@ -54,7 +54,18 @@ The criteria for the allocation of ECO4 grants take into account, among the othe
 
 From IES's standpoint, both children and adults are person states: a child is the state of a person that last up to the end of the 18th year from the birth; the adult is the state that is successor to that. Therefore, both `building:Child` and `building:Adult` will both be subclasses of `building:PersonState`.
 
-It is important to keep in mind that often the member of a household will not be, strictly speaking, a child or an adult, but rather a narrower state of a child or adult. For example, let's suppose that David and his family lived at a given dwelling for five years, from the time Davide was 3 to the time he was 8; in such a scenario, the child is a state of David that exists for 18 years, whereas the member of the household is a state of that child that only exists for five years. Similar considerations apply to adults.
+It is important to keep in mind that often the member of a household will not be, strictly speaking, a child or an adult, but rather a narrower state of a child or adult. For example, let's suppose that Emma and his family lived at 158 Constable Avenue for four years, from the time Emma was 3 to the time he was 7; in such a scenario, the child is a state of Emma that exists for 18 years, whereas the member of the household is a state of that child that only exists for four years. Similar considerations apply to adults. 
+
+```
+ex:Emma_Smith a ies:Person .
+
+ex:child_Emma a building:Child ;
+    ies:isStateOf ex:Emma_Smith .
+
+ex:Emma_2020_2024 a ies-ext:Member ;
+    ies:isStateOf ex:child_Emma ;
+    ies:isPartOf ex:158_Constable_Avenue .
+```
 
 ## 5. Residence
 
