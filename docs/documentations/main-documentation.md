@@ -9,18 +9,19 @@ In this section, we will outline an ontological analysis of the concept of a hou
 
 In the UK, a household is defined - for legal, demographic, and administrative purposes - as one person or a group of persons who live together sharing common areas and kitchen facilities. 
 
-By contrast, a household that consists of two or more persons can be conceptualised, for our purposes, as an organisation - that is, an instance of the IES class `ies:Organisation`. In IES Common, an organisation is defined as . 
+In IES, a household consisting of one lonely dweller is best viewed as a person state (`ies:PersonState`). By contrast, a household that consists of two or more persons can be conceptualised, for our purposes, as an organisation - that is, an instance of the IES class `ies:Organisation`. In IES Common, an organisation is defined as . In the case of many-people households, the goal is to .
 
-However, the peculiarity of the concept of a household is that cuts across the division between individual persons and groups of persons. This needs to be taken into account when categorising households within IES's conceptual framework: in IES Common, `ies:Person` and `ies:Organisation` are distinct, non-overlapping subclasses of `ies:ResponsibleActor`. Since a household can be either a person or a group of persons, we can treat it neither as a subclass of `ies:Person` nor as a subclass of `ies:Organisation`: instead, we have to treat it as a direct subclass of `ies:ResponsibleActor`; indeed, every household will be a responsible actor, irrespective of whether it is a person or a group of persons. 
+As we have seen, the peculiarity of the concept of a household is that cuts across IES's top division between individual persons (`ies:Person`) and person states (`ies:PersonState`) on one side and organisations (`ies:Organisation`) and organisation states (`ies:OrganisationState`) on the other. This needs to be taken into account when categorising households within IES's conceptual framework: in IES Common, `ies:Person` and `ies:Organisation` are distinct, non-overlapping subclasses of `ies:ResponsibleActor`. Since a household can be either a person or a group of persons, we can treat it neither as a subclass of `ies:Person` nor as a subclass of `ies:Organisation`: instead, we have to treat it as a direct subclass of `ies:ResponsibleActor`; indeed, every household will be a responsible actor, irrespective of whether it is a person or a group of persons. 
 
 ### 2.1 Types of Households
 
-We have already seen that one basic division is that between households that consist of only one person or person state and households that consists of two or more persons or person states. One might be tempted to create a class like `building:OnePersonHousehold`, for those households that consist of only one person. However, on closer inspection such a class would be superfluous; whenever a person or person state lives on their own, we can represent that just by saying that a certain entity is both a person *and* a household:
+We have already seen that one basic division is that between households that consist of only one person or person state and households that consists of two or more persons or person states. One might be tempted to create a class like `building:OnePersonHousehold` for grouping together those households that consist of only one person. However, on closer inspection such a class would be superfluous; whenever a person or person state lives on their own, we can represent that just by saying that a certain entity is both a person *and* a household:
 
 ```
 ex:Bob_Bob_2020_2023 a ies:PersonState, building:Household .
 ```
-A more interesting division to model is that between households whose members are . However, it is important to stress the distinction between a family proper and a familial household. Consider a household consisting of a married couple and their children: such a household will not costitute the entirety of the family, because the family - both in the ordinary and in the legal sense - will also include the parents of couples, their siblings, cousins, and so on. With this in mind, it is useful to introduce `building:Family` as a separate class, . `building:Family` will be a direct subclass of `ies:Organisation`.
+
+A more interesting type of households to model is that of households whose members all belong to the same family. However, it is important to stress the distinction between a family proper and a familial household. Consider a household consisting of a married couple and their children: such a household will not costitute the entirety of the family, because the family - both in the ordinary and in the legal sense - will also include the parents of couples, their siblings, cousins, and so on. With this in mind, it is useful to introduce `building:Family` as a separate clas: a family is any organisation of person or person states that are related to each other by marriage, civil partnership, or blood kinship, irrespective of whether they co-habit or not. `building:Family` will be a direct subclass of `ies:Organisation`.
 
 Once we have defined the concept of a family, we can define the related but distinct concept of a *family household*, that is, a household whose members all belong to the same family; `building:FamilyHousehold` will be a direct subclass of `building:Household`. As a complementary class, we propose to define `building:NonFamilyHousehold`, which will encompass all of those households that are not family households.
 
@@ -44,17 +45,28 @@ Another crucial concept for the 'qualify the resident' use case is that of a cou
 
 Here we are going to find again distinctions and nuances similar to those seen in the previous sections. If a couple resides at a dwelling without any other person, that couple will be identical to a household. By contrast, if a couple lives at a dwelling with their children, it will be part of a family household. If a couple resides at a dwelling with their children as well as a lodger, then the couple will be part of a family unit, which will be part of a non-family household.
 
-### 3.1 Types of Couples
+Overall, we will have `building:Couple` as the overarching class with three direct subclasses: `building:MarriedCouple`, `building:CivilPartnership`, and `building:CohabitingCouple`.
 
 ## 4. Organisations and Their Members
 
-We have talked about . For referring to the people who are involved in those groups, we have been talking informally of "members"; now we are going to analyse and regiment the concept more rigorously.
+We have talked of groups like households and couples as organisations (`ies:Organisation`). For referring to the people who participate or have some role in those groups, we have been talking informally of "members"; now we are going to analyse and regiment the concept more rigorously.
 
-Since a person is member of an organisation , we propose to treat `ies-ext:Member` as a direct subclass of `ies:PersonState`. .
+Since organisations typically have persons - in IES's terms, person states - as members, one might think of modelling `ies-ext:Member` as a direct subclass of `ies:PersonState`. However, it is worth considering that there are also organisations that have as members other organisations: for example, international organisations - like the United Nations or the European Union - have as members governments of states, which are themselves organisations. Since `ies-ext:Member` is going to be a top-level concept, we propose to stay as broad and future-proof as possible, treating it as a direct subclass of `ies:ResponsibleActor`: this leaves open the possibility that an organisation or organisation state is member of another organisation.
 
-In addition to these core concepts, we also propose to define a few subclasses of `ies-ext:Member`, such as `building:CoupleMember`; then, we will have further subclasses, like `building:Spouse`, `building:CivilPartner`, and `building:CohabitingPartner`.
+In addition to these core concepts, we also propose to define a few subclasses of `ies-ext:Member`, such as `building:CoupleMember`; then, we will have further subclasses, like `building:Spouse`, `building:CivilPartner`, and `building:CohabitingPartner`. Another subclass that we propose is `building:Lodger`, which is going to encompass those person states who reside at a dwelling sharing common areas and kitchen facilities with the owner(s).
 
-Logically, the main gain brought by the class `building:Member` is to enable us to represent the structure of an organisation while eluding the downsides of parthood. In IES, the constitution of compound elements (`ies:Element`) is analysed using the relation `ies:isPartOf`: consequently, an organisation will have persons or person states as parts. Since parthood is transitive, a person being part of an organisation entails that their parts - for example, their bodily organs - are also parts of the organisation. However, even if John Doe is member of an organisation, his liver and his heart are not member of the organisation in question. To regiment this distinction, the class `ies-ext:Member` comes to our aid: John Doe will be an instance of `ies-ext:Member`, but his liver and his heart will not.
+Ontologically, the main gain brought by the class `building:Member` is to enable us to represent the structure of an organisation while eluding the downsides of parthood. In IES, the constitution of compound elements (`ies:Element`) is analysed using the relation `ies:isPartOf`: consequently, an organisation will have persons or person states as parts. Since parthood is transitive, a person being part of an organisation entails that their parts - for example, their bodily organs - are also parts of the organisation. However, even if John Doe is member of an organisation, his liver and his heart are not member of the organisation in question. To regiment this distinction, the class `ies-ext:Member` comes to our aid: John Doe will be an instance of `ies-ext:Member`, but his liver and his heart will not.
+
+```
+ex:Jack_Smith a ies:Person .
+
+ex:year_2020_2024 a ies:PeriodOfTime .
+
+ex:Jack_2020_2024 a ies-ext:Member ;
+    ies:isStateOf ex:Jack_Smith ;
+    ies:inPeriod ex:year_2020_2024 ;
+    ies:isPartOf ex:158_Constable_Avenue_Household .
+```
 
 In addition to `ies-ext:Member` and its subclasses, we also propose to introduce the cognate class `building:Tenant`: a tenant will be a person state who resides at a dwelling without owning it and while paying a rent to the owners. Since there are also lonely tenants, who are not member of a many-persons household, `building:Tenant` will not be a subclass of `ies-ext:Member`; instead, it will be a direct subclass of `ies:PersonState`.
 
@@ -70,12 +82,15 @@ It is important to keep in mind that often the member of a household will not be
 ```
 ex:Emma_Smith a ies:Person .
 
+ex:year_2020_2024 a ies:PeriodOfTime .
+
 ex:child_Emma a building:Child ;
-    ies:isStateOf ex:Emma_Smith .
+    ies:isStateOf ex:Emma_Smith ;
+    ies:inPeriod ex:year_2020_2024 .
 
 ex:Emma_2020_2024 a ies-ext:Member ;
     ies:isStateOf ex:child_Emma ;
-    ies:isPartOf ex:158_Constable_Avenue .
+    ies:isPartOf ex:158_Constable_Avenue_Household .
 ```
 
 ## 5. Residence
@@ -84,7 +99,7 @@ Once we have modelled the main types of entities that reside at dwelling, we nee
 
 ## Appendix
 
-In this document, we have . Despite being serviceable, the solutions that have been proposed here also arise certain difficulties, which we are going to review in this appendix.
+In this document, we have devised ontology solutions for modelling households, couples, and individual dwellers. Despite being serviceable, the proposed solutions also raise certain difficulties, which we are going to discuss in this appendix.
 
 ### 1. Organisations and Groups
 
