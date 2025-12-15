@@ -36,7 +36,7 @@ The answer to these questions is largely a matter of stipulations: since the ord
 
 Given the requirements for our use case, we propose to stipulate that changes of residence mark the end of a household and the coming into existence of a new household, irrespective of the identity of the household's members. That being said, it is important to stress that relocation is not the only .
 
-Overall, our proposal is to rely on a concept of a residency plan that is continuate over time. . .
+Overall, our proposal is to rely on a concept of a residency plan that is continuate over time: a household exists for the time that one continuate plan for living at a dwelling is conducted. All the cases that we have discussed above and the respective solutions can be somewhat reduced to this principle. A group of people moving from one dwelling to another one marks the end of a household and the coming into existence of a new household because the plan for living at the first dwelling is abandoned altogether. People moving into a newly bought or newly rented dwelling consistute a distinct household from the previous occupants because there is no life plan continuity. The birth of a child within a family unit does not mark the beginning of a new household because the child birth is constitutive of a given family plan. By contrast, all the children of a family unit leaving marks the end of a household because it makes the familial co-habitation plan terminate. Finally, a lodger being hosted by a family unit for a given period does not because their presence is integrated into the life plan of the household - typically, as a solution for profiting from the property.
 
 ## 3. Households and Couples
 
