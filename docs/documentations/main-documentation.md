@@ -26,6 +26,17 @@ Once we have defined the concept of a family, we can define the related but dist
 
 A further complication of our ontology is needed, because of the case of lodging. In fact, a . For example, consider a household consisting of a married couple, their children, and one lodger who is not member of the same family. In such a household, some but not all the members belong to the same family. To be able to represent this level of granularity, we propose to introduce the concept of a *familty unit*, that is, a group of people who are from the same family and also reside at the same dwelling. In those cases in which there is no external members, the family unit will be the whole household; if there is also some lodger, the family unit will only be a part of a household. `building:FamilyUnit` will be a direct subclass of `ies:Organisation`. Since a family household is thereby a family unit, `building:FamilyHousehold` will also be a subclass of `building:FamilyUnit`.
 
+### 2.2 Identity and Persistence Conditions of Households
+
+Now that we have located the category of households within IES's ontology of persons and organisations, we need to . In other words, ? When does a given household start and end?
+
+We have seen. Therefore, it seems intuitively plausible that there is a household whenever these conditions are satisfied: whenever , those person states consistute one household. Now we need to assess the persistence conditions of households. For example, let's suppose that a couple of parents and their children live at a given dwelling for four years, then they move and live at another address for six years: is that the same household or a new household altogether - despite having as members states of the same persons? And what if one of the persons in question leaves the household? Does that mark the end of one household and the creation of another one? Or does the household remain in existence, while changing its members over time?
+
+The answer to these questions is largely a matter of stipulations: since the ordinary discourse about households is not precise enough for entailing determined answers, we need to adjust and specify the concept of a household. However, not all stipulations here are going to be the same: rather, the most reasonable stipulation is the one that is best suited for our use purposes. For the 'qualify the resident' use case, we .
+
+Given the requirements for our use case, we propose to stipulate that changes of residence mark the end of a household and the coming into existence of a new household, irrespective of the identity of the household's members. That being said, it is important to stress that relocation is not the only .
+
+Overall, our proposal is to rely on a concept of a residency plan that is continuate over time. . .
 
 ## 3. Households and Couples
 
@@ -41,7 +52,7 @@ We have talked about . For referring to the people who are involved in those gro
 
 Since a person is member of an organisation , we propose to treat `ies-ext:Member` as a direct subclass of `ies:PersonState`. .
 
-In addition to these core concepts, we also propose to define a few subclasses of `ies-ext:Member`, such as `building:CoupleMember`; then, we will have further subclasses, like `building:Spouse`, which will be the class of members of married couples.
+In addition to these core concepts, we also propose to define a few subclasses of `ies-ext:Member`, such as `building:CoupleMember`; then, we will have further subclasses, like `building:Spouse`, `building:CivilPartner`, and `building:CohabitingPartner`.
 
 Logically, the main gain brought by the class `building:Member` is to enable us to represent the structure of an organisation while eluding the downsides of parthood. In IES, the constitution of compound elements (`ies:Element`) is analysed using the relation `ies:isPartOf`: consequently, an organisation will have persons or person states as parts. Since parthood is transitive, a person being part of an organisation entails that their parts - for example, their bodily organs - are also parts of the organisation. However, even if John Doe is member of an organisation, his liver and his heart are not member of the organisation in question. To regiment this distinction, the class `ies-ext:Member` comes to our aid: John Doe will be an instance of `ies-ext:Member`, but his liver and his heart will not.
 
