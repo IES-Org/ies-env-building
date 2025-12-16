@@ -163,6 +163,8 @@ In this document, we have identified children with states of persons (`ies:Perso
 
 This implication is very problematic. . In the case of children, both responsibility ascriptions are problematic. Legally, underage persons have fewer responsibilities than adults, and those who are less than have no legal responsibilities at all. Philosophically, , and again, one might argue that very little children have no responsibilities at all for their actions.
 
-For solving this issue, we would need to revise IES in such a way that a state of a responsible actor is not a responsible actor themself. In the case of persons, these would enable us to say that a child is not a responsible actor, despite .
+For solving this issue, we would need to revise IES in such a way that a state of a responsible actor is not a responsible actor themself. In the case of persons, these would enable us to say that a child is not a responsible actor, despite . Another possibility is to reject the concept of a responsible actor altogether. Instead, we might endorse the view that only a state of an actor can be responsible, whereas the actor themself - as a whole-life entity - is never responsible *per se*.
 
-Another possibility is to reject the concept of a responsible actor altogether. Instead, we might endorse the view that only a state of an actor can be responsible, whereas the actor themself - as a whole-life entity - is never responsible *per se*.
+### Conclusion
+
+Overall, in this appendix we have not proposed a definitive solution. Instead, we have touched upon a few solutions that might be used for improving IES's account of responsible actors. Addressing these issues will be essential for developing a more accurate and systematic ontology of persons and organisations.
