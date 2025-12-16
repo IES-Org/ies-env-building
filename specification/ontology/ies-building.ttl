@@ -1104,6 +1104,397 @@ building:HeatingSystemOperation a rdfs:Class ;
    rdfs:comment "A technical system operation that consists in a heating system or a state of a heating system functioning; the core participants of a heating system operation are the heating system (or a state of it) itself and the energy carrier flow powering it" ;
    rdfs:subClassOf building:TechnicalSystemOperation .
 
+######################### Construction Projects ###############################
+
+building:ConstructionProject a rdfs:Class ;
+    rdfs:label "Construction Project"@en-gb ;
+    rdfs:comment "An `ies:Event`that is the creation, maintenance, or destruction of a `building:Structure` or `building:StructureUnit`." ;
+    rdfs:subClassOf ies:Event .
+
+building:NewBuild a rdfs:Class ;
+    rdfs:label "New Build"@en-gb ;
+    rdfs:comment "A `building:ConstructionProject` that covers the construction of a new `building:structure`s." ;
+    rdfs:subClassOf building:ConstructionProject .
+
+building:Demolition a rdfs:Class ;
+    rdfs:label "Demolition"@en-gb ;
+    rdfs:comment "A `building:ConstructionProject` that covers the destruction of existing `building:structure`s." ;
+    rdfs:subClassOf building:ConstructionProject .
+
+building:RenovationProject a rdfs:Class ;
+    rdfs:label "Renovation Project"@en-gb ;
+    rdfs:comment "A `building:ConstructionProject` covering the modification of existing `building:structure`s." ;
+    rdfs:subClassOf building:ConstructionProject .
+
+building:EnergyEfficiencyProject a building:RdSAPWorkType ;
+    rdfs:label "Energy Efficiency Project"@en-gb ;
+    rdfs:comment "A specific type of `building:RenovationProject` aiming to improve the energy efficiency." ;
+    rdfs:subClassOf building:RenovationProject .
+
+building:RepairMaintenanceImprovement a building:RdSAPWorkType ;
+    rdfs:label "Repair Maintenance and Improvement"@en-gb ;
+    rdfs:comment "A generic type of `building:RenovationProject` aiming to repair, maintain, or improve existing `building:structure`s." ;
+    rdfs:subClassOf building:RenovationProject .
+
+building:OtherProject a building:RdSAPWorkType ;
+    rdfs:label "Other Project"@en-gb ;
+    rdfs:comment "A `building:RenovationProject` that does not fit into the other categories." ;
+    rdfs:subClassOf building:RenovationProject .
+
+############################################  Event replacement for measures ########################
+### Fabric insulation
+
+building:ImproveCavityWallInsulation
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Improve cavity wall insulation"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Cavity Wall Insulation; RdSAP: Cavity wall insulation."@en-gb .
+
+building:ImproveSolidWallInsulationInternal
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Improve solid wall insulation – internal (IWI)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Solid Wall Insulation (internal); RdSAP: Solid wall insulation (internal)."@en-gb .
+
+building:ImproveSolidWallInsulationExternal
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Improve solid wall insulation – external (EWI)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Solid Wall Insulation (external); RdSAP: Solid wall insulation (external)."@en-gb .
+
+building:ImproveLoftInsulation
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Improve loft insulation"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Roof/Loft insulation; RdSAP: Loft insulation."@en-gb .
+
+building:ImproveRoomInRoofInsulation
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Improve room-in-roof insulation"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Room-in-roof; RdSAP: Room-in-roof insulation."@en-gb .
+
+building:ImproveFloorInsulation
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Improve floor insulation"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Floor insulation; RdSAP: Floor insulation."@en-gb .
+
+building:ImproveParkHomeInsulation
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Improve park home insulation"@en-gb ;
+    skos:note "Coverage: TM-primary (RdSAP special). PAS/TM: Park Home Insulation; RdSAP: Modelled per conventions, limited/conditional."@en-gb .
+
+### Glazing & doors
+
+building:UpgradeWindowsDoubleOrTripleGlazing
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Upgrade windows (double/triple glazing)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Windows; RdSAP: Glazing improvements."@en-gb .
+
+building:UpgradeExternalDoors
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Upgrade external doors"@en-gb ;
+    skos:note "Coverage: Both (limited in RdSAP). PAS/TM: Doors; RdSAP: Door improvements variably represented via U-values/assumptions."@en-gb .
+
+### Heating
+
+building:ReplaceBoiler
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Replace boiler"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Boiler; RdSAP: Boiler replacement improvement."@en-gb .
+
+building:InstallAirSourceHeatPump
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Install air source heat pump (ASHP)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Other Heating/Microgeneration; RdSAP 10: Heat pumps supported."@en-gb .
+
+building:InstallGroundSourceHeatPump
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Install ground source heat pump (GSHP)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Other Heating/Microgeneration; RdSAP 10: Heat pumps supported."@en-gb .
+
+building:UpgradeHeatingControls
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Upgrade heating controls (programmer/room stat/TRVs/zoning/compensation)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Controls under building services; RdSAP: Heating control improvements."@en-gb .
+
+building:InstallOrUpgradeElectricStorageHeating
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Install or upgrade electric storage heating (incl. high heat retention)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Electric Storage Heating; RdSAP: Electric storage heating options."@en-gb .
+
+building:ConnectToOrUpgradeDistrictHeatingIncluding
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Connect to or upgrade district heating (incl. HIU)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: District Heating; RdSAP: Community/district heating options."@en-gb .
+
+building:UpgradeSecondaryHeating
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Upgrade secondary heating (e.g. room heater, gas/electric fire, wood stove)"@en-gb ;
+    skos:note "Coverage: RdSAP-primary (TM other heating). PAS/TM: Other Heating; RdSAP: Secondary heating recognised, limited improvement recommendations."@en-gb .
+
+### Hot water
+
+building:InsulateHotWaterCylinder
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Insulate hot water cylinder"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Hot water; RdSAP: Cylinder insulation improvement."@en-gb .
+
+building:UpgradeHotWaterSystemOrControls
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Upgrade hot water system / controls"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Hot water; RdSAP: Efficient water heating / controls where supported."@en-gb .
+
+### Ventilation & airtightness
+
+building:InstallMechanicalExtractVentilation
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Install mechanical extract ventilation (MEV)"@en-gb ;
+    skos:note "Coverage: TM-primary (RdSAP partial). PAS/TM: Ventilation systems; RdSAP 10: Expanded inputs; improvement recommendation may be indirect."@en-gb .
+
+building:InstallMechanicalVentilationWithHeatRecovery
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Install mechanical ventilation with heat recovery (MVHR)"@en-gb ;
+    skos:note "Coverage: TM-primary (RdSAP partial). PAS/TM: Heat recovery/MVHR; RdSAP 10: Partial/indirect handling."@en-gb .
+
+building:EnhanceAirtightness
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Enhance airtightness (fabric sealing)"@en-gb ;
+    skos:note "Coverage: TM-primary (RdSAP input). PAS/TM: Fabric QA; RdSAP 10: Accepts measured air test, but not typically a standalone recommendation."@en-gb .
+
+### Renewables & storage
+
+building:InstallSolarPhotovoltaics
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Install solar photovoltaics (PV)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Micro-Generation; RdSAP: Solar PV improvement."@en-gb .
+
+building:InstallSolarThermalHotWater
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Install solar thermal hot water"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Micro-Generation; RdSAP: Solar hot water improvement."@en-gb .
+
+building:InstallBatteryStorage
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Install battery storage"@en-gb ;
+    skos:note "Coverage: TM-only. PAS/TM: Storage referenced; RdSAP: Generally not directly modelled."@en-gb .
+
+### Lighting
+
+building:UpgradeLightingLowEnergy
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Upgrade lighting (low-energy lamps/fixtures)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Lighting; RdSAP: Low energy lighting improvement."@en-gb .
+
+### Appliances
+
+building:ReplaceOrServiceAppliancesEfficientModels
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Replace or service appliances (efficient models)"@en-gb ;
+    skos:note "Coverage: TM-only. PAS/TM: Appliance intervention area; RdSAP: Appliances not modelled."@en-gb .
+
+
+#################################### end measure replacement #########################
+
+building:RenovationProjectTarget a rdfs:Class ;
+    rdfs:label "Renovation Project Intervention Target" ;
+    rdfs:comment "An `ies:EventParticipant` that is the expected target `ies:Entity` at which the `building:RenovationTarget` is aimed. " ;
+    rdfs:subClassOf ies:EventParticipant .
+
+######################### Assessment Events ###############################
+
+building:AssessConstructionMethod a rdfs:Class ;
+    rdfs:label "AssessConstructionMethod"@en-gb ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` that assesses the method of construction of the `built:Entities` that are part of a `building:BuildingUnit`" ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:AssessFloorConstruction a rdfs:Class ;
+    rdfs:label "Assess Floor Construction"@en-gb ;
+    rdfs:comment "A `building:AssessConstructionMethod` that assesses the method of construction of the `building:Floor` of a `building:BuildingUnit`" ;
+    rdfs:subClassOf building:AssessConstructionMethod .
+
+building:AssessFloorInsulation a rdfs:Class ;
+    rdfs:label "Assess Floor Insulation"@en-gb ;
+    rdfs:comment "A `building:AssessPerformanceOfInsulation` that assesses the nature of floor insulation of a `building:BuildingUnit" ;
+    rdfs:subClassOf building:AssessPerformanceOfInsulation .
+
+building:AssessHeatingSystem a rdfs:Class ;
+    rdfs:label "AssessHeatingSystems"@en-gb ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` which assesses the energy performance of the heating system." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:AssessPerformanceOfInsulation a rdfs:Class ;
+    rdfs:label "Assess Performance Of Insulation"@en-gb ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` that assesses the relative performance of the insulation of a `building:BuildingUnit`" ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:AssessRoofConstruction a rdfs:Class ;
+    rdfs:label "Assess Roof Construction"@en-gb ;
+    rdfs:comment "A `building:AssessConstructionMethod` that assesses the method of construction of the `building:Roof` of a `building:StructureOrBuildingUnit`" ;
+    rdfs:subClassOf building:AssessConstructionMethod .
+
+building:AssessRoofInsulationThickness a rdfs:Class ;
+    rdfs:label "Assess Roof Insulation Thickness"@en-gb ;
+    rdfs:comment "A `building:AssessPerformanceOfInsulation` that assesses the the thickness of roof insulation of a `building:StructureOrBuildingUnit" ;
+    rdfs:subClassOf building:AssessPerformanceOfInsulation .
+
+building:AssessWallConstruction a rdfs:Class ;
+    rdfs:label "Assess Wall Construction"@en-gb ;
+    rdfs:comment "A `building:AssessConstructionMethod` that assesses the method of construction of the `building:Wall` of a `building:BuildingUnit`" ;
+    rdfs:subClassOf building:AssessConstructionMethod .
+
+building:AssessWallInsulation a rdfs:Class ;
+    rdfs:label "Assess Wall Insulation"@en-gb ;
+    rdfs:comment "A `building:AssessPerformanceOfInsulation` that assesses the nature of wall insulation of a `building:BuildingUnit" ;
+    rdfs:subClassOf building:AssessPerformanceOfInsulation .
+
+building:AssessWindowInsulation a rdfs:Class ;
+    rdfs:label "Assess Window Insulation"@en-gb ;
+    rdfs:comment "A `building:AssessPerformanceOfInsulation` that assesses the glazing of a `building:BuildingUnit" ;
+    rdfs:subClassOf building:AssessPerformanceOfInsulation .
+
+building:CO2EmissionEstimate a rdfs:Class ;
+    rdfs:label "CO2 Emission Estimate"@en-gb ;
+    rdfs:comment "An `ies:Assessment` that estimates the release of carbon dioxide (CO2)." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:CombustionVentilationAcceptable a rdfs:Class ;
+    rdfs:label "Combustion Ventilation Acceptable"@en-gb ;
+    rdfs:comment "A `building:AssessHeatingSystem` establishing if the ventilation for combustion processes is acceptable or not." ;
+    rdfs:subClassOf building:AssessHeatingSystem .
+
+building:CostEstimate a rdfs:Class ;
+    rdfs:label "Cost Estimate"@en-gb ;
+    rdfs:comment "An `building:EnergyPerformanceAssessment` that estimates a cost." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:CountNumberOfOpenFireplaces a rdfs:Class ;
+    rdfs:label "Count Number Of Open Fireplaces"@en-gb ;
+    rdfs:comment "A `building:AssessHeatingSystem` that counts the number of open fireplaces." ;
+    rdfs:subClassOf building:AssessHeatingSystem .
+
+building:DescribeHeatingSystem a rdfs:Class ;
+    rdfs:label "Describe Heating System"@en-gb ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` that describes the installed heating system." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:DestructiveTestsConducted a rdfs:Class ;
+    rdfs:label "Destructive Tests Conducted"@en-gb ;
+    rdfs:comment "A `ies:Assessment` using destructive methods to investigate the state of a building." ;
+    rdfs:subClassOf ies:Assessment .
+
+building:DetermineBuiltForm a rdfs:Class ;
+    rdfs:label "Determine Built Form"@en-gb ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` to establish the built form of the `building:BuildingUnit`." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:DetermineConstructionAgeBand a rdfs:Class ;
+    rdfs:label "Determine Construction Age Band"@en-gb ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` to establish the approximate age of the `building:StructureOrBuildingUnit`" ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:DetermineMainPurposeOfUse a rdfs:Class ;
+    rdfs:label "Determine Main Purpose Of Use"@en-gb ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` in which the primary purpose of use of the `building:BuildingUnit`." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:DetermineRoofInsulationLocation a rdfs:Class ;
+    rdfs:label "Determine Roof Insulation Location"@en-gb ;
+    rdfs:comment "A `building:AssessPerformanceOfInsulation` that assesses the the location of roof insulation of a `building:StructureOrBuildingUnit" ;
+    rdfs:subClassOf building:AssessPerformanceOfInsulation .
+
+building:DetermineBuildingUnitType a rdfs:Class ;
+    rdfs:label "Determine Structure Unit Type"@en-gb ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` to establish the type of the `building:BuildingUnit`." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:DetermineTotalFloorArea a rdfs:Class ;
+    rdfs:label "Determine Total Floor Area"@en-gb ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` which measures or estimates the area of flooring of a `building:BuildingUnit`" ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:DetermineTypeOfVentilation a rdfs:Class ;
+    rdfs:label "Determine Type Of Ventilation"@en-gb ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` to establish the type of ventilation of the `building:BuildingUnit`." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:DomesticEnergyRelatedCosts a rdfs:Class ;
+    rdfs:label "Domestic Energy Related Costs"@en-gb ;
+    rdfs:comment "A `building:CostEstimate` that is an estimate of the energy-related costs for a domestic `building:BuildingUnit`." ;
+    rdfs:subClassOf building:CostEstimate .
+
+building:EPCAssessment a rdfs:Class ;
+    rdfs:label "UK Energy Performance Certificate (EPC) Assessment"@en-gb ;
+    rdfs:comment "An `ies:Assessment` that assesses the various states of a building in the UK at the time of the assessment. " ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:EnergyPerformanceAssessment a rdfs:Class ;
+    rdfs:label "Energy Performance Assessment"@en-gb ;
+    rdfs:comment "An `ies:Assessment` that is the assessment of the energy performance of a `building:StructureState` or `building:BuildingUnitState`" ;
+    rdfs:subClassOf ies:Assessment .
+
+building:EnvironmentalImpactRatingCalculation a rdfs:Class ;
+    rdfs:label "Environmental Impact Rating Calculation"@en-gb ;
+    rdfs:comment "An `ies:Assessment` that is the calculation of the environmental impact based on information provided during a `building:EPCAssessment`." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:RdSAP a rdfs:Class ;
+    rdfs:label "Reduced Data Standard Assessment Procedure"@en-gb ;
+    rdfs:comment "The Reduced Data Standard Assessment Procedure (RdSAP) is a simplified version of the SAP used for residential properties." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment ;
+    skos:note "Often abbreviated rdSAP" .
+
+building:SAPRatingCalculation a rdfs:Class ;
+    rdfs:label "SAP Rating Calculation"@en-gb ;
+    rdfs:comment "An `ies:Assessment` that is the calculation of the SAP Rating based on details provide during the `building:EPCAssessment`." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:StandardAssessmentProcedure a rdfs:Class ;
+    rdfs:label "Standard Assessment Procedure"@en-gb ;
+    rdfs:comment "The Standard Assessment Procedure (SAP) is the UK Government's recommended method for measuring the energy rating of residential properties." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:TrustMarkAssessment a rdfs:Class ;
+    rdfs:label "TrustMark Assessment"@en-gb ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` that assesses the state of a building in the UK using the TrustMark quality scheme for home improvements." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:DomesticHeatingCostEstimate a rdfs:Class ;
+    rdfs:label "Domestic Heating Cost Estimate"@en-gb ;
+    rdfs:comment "A `building:CostEstimate` that is an estimate of the cost of heating a domestic `building:BuildingUnit`." ;
+    rdfs:subClassOf building:DomesticEnergyRelatedCosts .
+
+building:DomesticLightingCostEstimate a rdfs:Class ;
+    rdfs:label "Domestic Lighting Cost Estimate"@en-gb ;
+    rdfs:comment "A `building:CostEstimate` that is an estimate of the cost of lighting a domestic `building:BuildingUnit`." ;
+    rdfs:subClassOf building:DomesticEnergyRelatedCosts .
+
+building:DomesticWaterHeatingCostEstimate a rdfs:Class ;
+    rdfs:label "Domestic Water Heating Cost Estimate"@en-gb ;
+    rdfs:comment "A `building:CostEstimate` that is an estimate of the cost of heating the water supply of a domestic `building:BuildingUnit`." ;
+    rdfs:subClassOf building:DomesticEnergyRelatedCosts .
+
 
 ######################### Properties ###########################
 

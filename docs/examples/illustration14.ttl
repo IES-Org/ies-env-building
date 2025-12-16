@@ -1,0 +1,23 @@
+@prefix building: <http://informationexchangestandard.org/ont/ies-building#> .
+@prefix clayer: <http://informationexchangestandard.org/ont/ies-building-classification#> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix ies-ext: <http://informationexchangestandard.org/ont/ies-extension#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Unit53Woodbine a building:BuildingUnit . 
+
+ex:Unit53WoodbineIn2015 a clayer:House,
+                    clayer:MidTerraceBuildingUnit ;
+    ies:isStateOf ex:Unit53Woodbine .
+
+ex:EPCAssessment_53Woodbine_2015 a building:RdSAP ;
+    ies:assessed ex:Unit53WoodbineIn2015 .
+
+ex:Unit53WoodbineRoofingIn2015 a clayer:PitchedRoof ,
+                            clayer:200mm_RoofingInsulation,
+                            clayer:LoftInsulation ;
+    ies:isPartOf ex:Unit53WoodbineIn2015 .
+
