@@ -7,9 +7,9 @@
 @prefix unit: <http://qudt.org/vocab/unit/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-ex:MyMaisonette a clayer:Maisonette .
+ex:MyMaisonette a clayer:Maisonette ;
+    building:isServicedBy ex:MyBoiler .
 
 ex:MyBoiler a building:BoilerHeatProductionSystem ;
-    building:isOperableWith building:NaturalGasFlow ;
-    ies:iPartOf ex:MyMaisonette.
+    building:isOperableWith building:NaturalGasFlow .
 

@@ -688,7 +688,7 @@ building:RadiantHeatingSystem a rdfs:Class ;
 
 building:Fireplace a rdfs:Class ;
   rdfs:label "Fireplace"@en-gb ;
-  rdfs:subClassOf building::RadiantHeatingSystem ;
+  rdfs:subClassOf building:RadiantHeatingSystem ;
   rdfs:comment "A Radiant Heating System that radiates the heat from a fire."@en-gb .
 
 building:OpenFireplace a rdfs:Class ;
@@ -1060,6 +1060,51 @@ building:FossilElectricityFlow a rdfs:Class, building:ClassOfEnergyCarrierFlow ;
    rdfs:comment "An electricity flow that is generated through the combustion of fossil fuel, such as coal, oil, or natural gas" ;
    rdfs:subClassOf building:ElectricityFlow, building:NonRenewableEnergyCarrierFlow .
 
+#############
+# Emissions #
+#############
+
+building:Emission a rdfs:Class ;
+   rdfs:label "Emission" ;
+   rdfs:comment "A flow that consists of matter released into the atmosphere as a by-product of some event - in our domain of interest, primarily of technical system operations" ;
+   rdfs:subClassOf ies-ext:Flow . 
+
+building:GreenhouseGasEmission a rdfs:Class ;
+   rdfs:label "Greenhouse Gas Emission" ;
+   rdfs:comment "An emission that consists of gases that have the tendency to trap heat in the Earth's atmosphere, hence rising its temperature" ;
+   rdfs:subClassOf building:Emission .
+
+building:CarbonEmission a rdfs:Class ;
+   rdfs:label "Carbon Emission" ;
+   rdfs:comment "An emission that consists of carbon-based gases; carbon emissions are among the main causes of the greenhouse effect and of anthropogenic climate change more generally, although not all carbon-based gases contribute to that; among carbon emissions, the most impactful on atmosphere are carbon dioxide emissions and methane emissions" ;
+   rdfs:subClassOf building:Emission . 
+
+building:CO2Emission a rdfs:Class ;
+   rdfs:label "CO2 Emission" ;
+   rdfs:comment "A carbon emission that consists of carbon dioxide (CO2)" ;
+   rdfs:subClassOf building:CarbonEmission, building:GreenhouseGasEmission .
+
+building:MethaneEmission a rdfs:Class ;
+   rdfs:label "Methane Emission" ;
+   rdfs:comment "A carbon emission that consists of methane (CH4)" ;
+   rdfs:subClassOf building:CarbonEmission, building:GreenhouseGasEmission .
+
+######################### Events ###############################
+###############################
+# Technical System Operations #
+###############################
+
+building:TechnicalSystemOperation a rdfs:Class ;
+   rdfs:label "Technical System Operation" ;
+   rdfs:comment "An event that consists in a technical system state functioning; one of the core participants of a technical system operation is the technical system itself or a state of it" ;
+   rdfs:subClassOf ies:Event .
+
+building:HeatingSystemOperation a rdfs:Class ;
+   rdfs:label "Heating System Operation" ;
+   rdfs:comment "A technical system operation that consists in a heating system or a state of a heating system functioning; the core participants of a heating system operation are the heating system (or a state of it) itself and the energy carrier flow powering it" ;
+   rdfs:subClassOf building:TechnicalSystemOperation .
+
+
 ######################### Properties ###########################
 
 building:hasRoofingArea a owl:ObjectProperty ;
@@ -1076,21 +1121,52 @@ building:hasRoofingArea a owl:ObjectProperty ;
 building:isOperableWith a owl:ObjectProperty ;
    rdfs:label "is Operable With" ;
    rdfs:comment "The relation that obtains between a technical system state and a class of energy carrier flows if and only if the former can operate with instances of the latter" ;
-   rdfs:domain building:TechnicalSystemState ;
+   rdfs:domain building:TechnicalSystem ;
    rdfs:range building:ClassOfEnergyCarrierFlow ;
    rdfs:subPropertyOf ies:relationship .
 
 building:isMainlyOperableWith a owl:ObjectProperty ;
    rdfs:label "is Mainly Operable With" ;
    rdfs:comment "The sub-relation of building:isOperableWith that obtains between a technical system state and a class of energy carrier flows if and only if the former has the latter as its main energy source" ;
-   rdfs:domain building:TechnicalSystemState ;
+   rdfs:domain building:TechnicalSystem ;
    rdfs:range building:ClassOfEnergyCarrierFlow ;
    rdfs:subPropertyOf building:isOperableWith .
 
 building:isSecondarilyOperableWith a owl:ObjectProperty ;
    rdfs:label "is Secondarily Operable With" ;
    rdfs:comment "The sub-relation of building:isOperableWith that obtains between a technical system state and a class of energy carrier flows if and only if the former has the latter as a secondary energy source" ;
-   rdfs:domain building:TechnicalSystemState ;
+   rdfs:domain building:TechnicalSystem ;
    rdfs:range building:ClassOfEnergyCarrierFlow ;
    rdfs:subPropertyOf building:isOperableWith .
+
+#################
+
+building:isServicedBy a owl:ObjectProperty ;
+    rdfs:label "is Serviced By"@en-gb ;
+    rdfs:comment "The relation that obtains between a state of a structure unit or space s and a technical system t if and only if t is put in place for enhancing the capabilities of s or benefiting the occupiers of s; examples of technical systems that service structure units or space include heating systems, power supply systems, and plumbing systems" ;
+    skos:note "from RC1 rdfs:domain building:StructureUnitOrSpaceState" ;
+    rdfs:range building:TechnicalSystem ;
+    rdfs:subPropertyOf ies:relationship .
+
+building:isHeatedBy a owl:ObjectProperty ;
+    rdfs:label "is Heated By"@en-gb ;
+    rdfs:comment "The sub-relation of building:isServicedBy that obtains between a state of a structure unit or space and the heating system that is put in place for heating it; a structure unit or space state can be heated even by a heating system that is located far away from it: for example, a flat can be heated by a community heating system whose heat production system is installed in another part of the building; when a heating system heats an entire structure unit, the relation building:isHeatedBy obtains between the entire structure unit state and the heating system, as well as between each individual space and the heating system" ;
+    skos:note "from RC1 rdfs:domain building:StructureUnitOrSpaceState" ;
+    rdfs:range building:HeatingSystem ;
+    rdfs:subPropertyOf building:isServicedBy .
+
+building:isPrimarilyHeatedBy a owl:ObjectProperty ;
+    rdfs:label "is Primarily Heated By" ;
+    rdfs:comment "The sub-relation of building:isHeatedBy that obtains between a state of a structure unit or space and the heating system that is considered the primary source of heating." ;
+    skos:note "from RC1 rdfs:domain building:StructureUnitOrSpaceState" ;
+    rdfs:range building:HeatingSystem ;
+    rdfs:subPropertyOf building:isHeatedBy .
+
+building:isSecondarilyHeatedBy a owl:ObjectProperty ;
+    rdfs:label "is Secondarily Heated By" ;
+    rdfs:comment "The sub-relation of building:isHeatedBy that obtains between a state of a structure unit or space and a heating system that is considered a secondary source of heating." ;
+    skos:note "from RC1 rdfs:domain building:StructureUnitOrSpaceState" ;
+    rdfs:range building:HeatingSystem ;
+    rdfs:subPropertyOf building:isHeatedBy .
+
 

@@ -1,0 +1,111 @@
+@prefix : <http://ies.data.gov.uk/diagram-specification/> .
+@prefix building: <http://informationexchangestandard.org/ont/ies-building#> .
+@prefix clayer: <http://informationexchangestandard.org/ont/ies-building-classification#> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix ies-ext: <http://informationexchangestandard.org/ont/ies-extension#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+[] a :DiagramSpecification ;
+    rdfs:label "Illustration 12" ;
+    :diagramDirection "TB" ;
+    :outputTo "illustration12_diagram" .
+
+:exclusions a :EdgeExclusionList ;
+    :consistsOf skos:note,
+            ies:powertype,
+            rdfs:comment,
+            rdfs:label,
+            rdfs:seeAlso ,
+            ies:inPeriod .
+
+:qudt_container a :DiagramContainer ;
+    :basedOnNamespace unit: ;
+    rdfs:label "qudt" ;
+    :containerColour "#eeffff" .
+
+:ies_container a :DiagramContainer ;
+    :basedOnNamespace ies: ;
+    rdfs:label "ies-common" ;
+    :containerColour "#eeffff" .
+
+:ies_extention_container a :DiagramContainer ;
+    :basedOnNamespace ies-ext: ;
+    rdfs:label "ies-extension" ;
+    :containerColour "#eeffff" .
+
+:ies_building a :DiagramContainer ;
+    :basedOnNamespace building: ;
+    rdfs:label "building" ;
+    :containerColour "#eeffff" .
+
+:clayer a :DiagramContainer ;
+    :basedOnNamespace clayer: ;
+    rdfs:label "classification" ;
+    :containerColour "#eeffff" .
+
+:data a :DiagramContainer ;
+    :basedOnNamespace ex: ;
+    rdfs:label "data" ;
+    :containerColour "#eeffff" .
+
+[] a :HierarchySpecification ;
+    :focusNode building:BuildingUnit ;
+    :direction "up" .
+
+[] a :HierarchySpecification ;
+    :focusNode building:HeatingSystemOperation ;
+    :direction "up" .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:MyMaisonette .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:MyHeatingSystem .
+
+[] a :HierarchySpecification ;
+    :focusNode building:HeatingSystem ;
+    :direction "up" .
+
+[] a :HierarchySpecification ;
+    :focusNode clayer:Maisonette ;
+    :direction "up" .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:MyHeatingSystem_in_2024 .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:MyHeatingSystem .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:2024_operation_at_MyMaisonette .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:MyBoiler .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:NaturalGasUsed_in_2024 .
+
+[] a :HierarchySpecification ;
+    :focusNode building:NaturalGasFlow ;
+    :direction "up" .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:emission_1 .
+
+[] a :HierarchySpecification ;
+    :focusNode building:CO2Emission ;
+    :direction "up" .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:Mass_6000_kgs .
+
+[] a :HierarchySpecification ;
+    :focusNode building:CO2Emission ;
+    :direction "up" .
