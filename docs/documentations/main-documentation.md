@@ -1,5 +1,9 @@
 # Households, Couples, and Residents
 
+The Energy Company Obligation (ECO4) scheme is a UK government initiative aimed at providing grants for energy-efficiency upgrades to dwellings, with the goal of reducing energy bills as well as emissions. ECO4 Flexibility (ECO4 Flex) is a household referral system that enables local authorities, devolved administrations, and energy suppliers to target households who are living in fuel poverty or are especially vulnerable to the effects of living in a cold home, even in those cases in which the household is otherwise unlikely to meet the eligibility standards for the ECO4 scheme. As we have already assessed in a dedicated requirement specification document, number of classes and relations will need to be added to IES and its domain extensions for enabling the modelling of the criteria used for allocating these grants. In particular, this ontology development activity is aimed at modelling the social concepts that pertains to the ECO4 use case.
+
+Besides individual persons, the other social unit of interest when it comes to grants and benefits are households. There are two reasons why we need to regiment the concept of a household: first, some grants and benefits – such as those for upgrading a dwelling’s energy efficiency – are allocated to households, rather than to individual persons. Second, even in those cases in which a benefit is granted to a person, the means and conditions of their entire household are usually tested too. Besides households, a cognate social category that it is desirable to regiment is that of a couple: in fact, ECO4 Flex divides claimants into couples and single claimants, so we will need to address this distinction too. 
+
 
 ## 1. Introduction
 
