@@ -3,7 +3,7 @@
 **Label(s):** Travelling Crane
 
 **Comment(s):**
-- A Structure that houses rail‑mounted lifting machinery capable of moving loads along a track.
+- An `ies-ext:ArtificialFeature` that houses rail‑mounted lifting machinery capable of moving loads along a track.
 
 ## rdf:type
 

@@ -8,6 +8,12 @@
     such as by construction method, insulation status, or situation.
     
 
+**Super Class Of:**
+
+- [building:ClassOfFlooringByInsulation](../building_ClassOfFlooringByInsulation/)
+
+- [building:ClassOfFlooringByConstruction](../building_ClassOfFlooringByConstruction/)
+
 ## rdf:type
 
 - rdfs:Class

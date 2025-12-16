@@ -3,7 +3,7 @@
 **Label(s):** Stand
 
 **Comment(s):**
-- A Structure that provides tiered seating and/or standing accommodation for spectators, with at least one open side.
+- An `ies-ext:ArtificialFeature` that provides tiered seating and/or standing accommodation for spectators, with at least one open side.
 
 ## rdf:type
 

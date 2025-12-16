@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "WaterTower" << (C,#ccccff) building:Tower >> #ebe134;text:000000
+class "Tower" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "WaterTower": 'comment:\nA tall tower supporting a water tank to provide pressure and\nregulate supply.'
+note bottom of "WaterTower": 'label:\nWater Tower'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+"Tower" -[#blue]up-|> "ArtificialFeature"
+"WaterTower" -[#blue]up-|> "Tower"
+"ArtificialFeature" -[#blue]up-|> "Location"
+
+hide members
+@enduml

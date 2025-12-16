@@ -3,7 +3,7 @@
 **Label(s):** Arch
 
 **Comment(s):**
-- A BuiltEntity that is a curved structural element spanning an opening and bearing load from above.
+- An `ies-ext:ArtificialFeature` that is a curved structural element spanning an opening and bearing load from above.
 
 ## rdf:type
 

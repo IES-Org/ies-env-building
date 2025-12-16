@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "ClassOfTechnicalSystem" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
+note bottom of "ClassOfTechnicalSystem": 'comment:\nAn `ies:ClassOfEntity` that is the various classes of\nbuilding:TechnicalSystem`.'
+note bottom of "ClassOfTechnicalSystem": 'label:\nClass Of Technical System'
+}
+package ies {
+class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
+}
+"ClassOfTechnicalSystem" -[#blue]up-|> "ClassOfEntity"
+
+hide members
+@enduml

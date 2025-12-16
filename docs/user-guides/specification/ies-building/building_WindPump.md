@@ -3,7 +3,7 @@
 **Label(s):** Wind Pump
 
 **Comment(s):**
-- A Structure that is a tower or mast supporting wind‑driven blades used to pump water.
+- An `ies-ext:ArtificialFeature` that is a tower or mast supporting wind‑driven blades used to pump water.
 
 ## rdf:type
 

@@ -3,7 +3,7 @@
 **Label(s):** Waterwheel
 
 **Comment(s):**
-- A BuiltEntity that is a large wheel driven by flowing water to transmit mechanical power.
+- An `ies-ext:ArtificialFeature` that is a large wheel driven by flowing water to transmit mechanical power.
 
 ## rdf:type
 

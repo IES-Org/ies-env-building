@@ -3,7 +3,7 @@
 **Label(s):** Rail Vehicle Weighbridge
 
 **Comment(s):**
-- A Structure that houses apparatus for weighing rail vehicles and their loads.
+- An `ies-ext:ArtificialFeature` that houses apparatus for weighing rail vehicles and their loads.
 
 ## rdf:type
 

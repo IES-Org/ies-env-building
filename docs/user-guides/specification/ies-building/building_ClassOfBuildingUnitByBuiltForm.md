@@ -1,6 +1,6 @@
 # building:ClassOfBuildingUnitByBuiltForm
 
-**Label(s):** Built Form, Built Form
+**Label(s):** Built Form
 
 **Comment(s):**
 - A `building:ClassOfBuildingUnit` that is a classifier of `building:BuildingUnit` that defines the built form of a Building Unit.

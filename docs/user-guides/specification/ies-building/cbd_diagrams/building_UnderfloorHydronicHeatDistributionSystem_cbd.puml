@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "UnderfloorHydronicHeatDistributionSystem" << (C,#ccccff) building:HydronicHeatDistributionSystem >> #ebe134;text:000000
+class "HydronicHeatDistributionSystem" << (C,#ccccff) building:HeatDistributionSystem >> #ebe134;text:000000
+class "HeatDistributionSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
+note bottom of "UnderfloorHydronicHeatDistributionSystem": 'comment:\nA hydronic heat distribution system that operates by\ncirculating hot liquid water through a network of pipes that\nare positioned beneath the floor'
+note bottom of "UnderfloorHydronicHeatDistributionSystem": 'label:\nUnderfloor Hydronic Heat Distribution System'
+}
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+}
+"TechnicalSystemState" -[#blue]up-|> "State"
+"HeatDistributionSystem" -[#blue]up-|> "TechnicalSystem"
+"HydronicHeatDistributionSystem" -[#blue]up-|> "HeatDistributionSystem"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"UnderfloorHydronicHeatDistributionSystem" -[#blue]up-|> "HydronicHeatDistributionSystem"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+
+hide members
+@enduml

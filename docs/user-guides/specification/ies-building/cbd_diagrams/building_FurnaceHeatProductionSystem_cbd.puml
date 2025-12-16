@@ -1,0 +1,23 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "FurnaceHeatProductionSystem" << (C,#ccccff) building:HeatProductionSystem >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+class "HeatProductionSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+note bottom of "FurnaceHeatProductionSystem": 'label:\nFurnace Heat Production System'
+note bottom of "FurnaceHeatProductionSystem": 'comment:\nA heat production system that operates by boiling an amount\nof water'
+}
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+}
+"FurnaceHeatProductionSystem" -[#blue]up-|> "HeatProductionSystem"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"HeatProductionSystem" -[#blue]up-|> "TechnicalSystem"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"TechnicalSystemState" -[#blue]up-|> "State"
+
+hide members
+@enduml

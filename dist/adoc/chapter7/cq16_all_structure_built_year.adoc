@@ -1,0 +1,36 @@
+
+
+```
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
+prefix ies: <http://ies.data.gov.uk/ontology/ies4#>
+prefix xsd: <http://www.w3.org/2001/XMLSchema#> 
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?propertyLabel ?periodLabel
+WHERE {
+    VALUES ?date { "1910-01-01"^^xsd:date }
+    ?assessment a building:TrustMarkAssessment ;
+        ies:assessed/ies:isStateOf ?property .
+    ?property a building:StructureUnit ;
+        rdfs:label ?propertyLabel .
+    ?assAge a building:DetermineConstructionAgeBand ;
+        building:assessedStateForEnergyPerformance [
+            a building:ConstructedState ;
+            ies:inPeriod ?period
+        ] ;
+        ies:isPartOf ?assessment .
+    ?period a building:ConstructedInPeriod ;
+        rdfs:label ?periodLabel ;
+        ies:startsIn ?start ;
+        ies:endsIn ?end .
+    FILTER (?start <= ?date && ?end >= ?date)
+}
+```             
+
+When the above query is run against the sample data in the appendix, it will yield the following result:
+
+|===
+|propertyLabel|periodLabel|
+|Dwelling 1.|Age band B in England and Wales.|
+
+|===

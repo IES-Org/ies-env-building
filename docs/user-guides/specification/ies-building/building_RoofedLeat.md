@@ -3,7 +3,7 @@
 **Label(s):** Roofed Leat
 
 **Comment(s):**
-- A BuiltEntity that is a watercourse enclosed by a conventional roof, conveying water for processes.
+- An `ies-ext:ArtificialFeature` that is a watercourse enclosed by a conventional roof, conveying water for processes.
 
 ## rdf:type
 

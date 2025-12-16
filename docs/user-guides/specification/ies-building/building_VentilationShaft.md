@@ -3,7 +3,7 @@
 **Label(s):** Ventilation Shaft
 
 **Comment(s):**
-- A BuiltEntity that is a vertical passage constructed to allow air flow to or from tunnels or underground spaces.
+- An `ies-ext:ArtificialFeature` that is a vertical passage constructed to allow air flow to or from tunnels or underground spaces.
 
 ## rdf:type
 

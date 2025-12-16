@@ -1,25 +1,25 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies-ext {
+class "ClassOfLocation" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
+}
 package ies {
 class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
 class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
 }
 package building {
-class "ClassOfBuildingByTopLevelFeature" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
 class "ClassOfBuilding" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
-note bottom of "ClassOfBuildingByTopLevelFeature": 'comment:\nA `ies:ClassOfBuilding` that classifies `building:Building`\nby its most prominent physical or structural feature\nobservable via satellite imaging.'
+class "ClassOfBuildingByTopLevelFeature" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
 note bottom of "ClassOfBuildingByTopLevelFeature": 'label:\nClass Of Building By Top Level Feature'
+note bottom of "ClassOfBuildingByTopLevelFeature": 'comment:\nA `ies:ClassOfBuilding` that classifies `building:Building`\nby its most prominent physical or structural feature\nobservable via satellite imaging.'
 }
-package ies-ext {
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
-class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
-}
-"ClassOfLocation" -[#blue]up-|> "ClassOfState"
-"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
-"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
 "ClassOfBuildingByTopLevelFeature" -[#blue]up-|> "ClassOfBuilding"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
 "ClassOfBuilding" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
 
 hide members
 @enduml

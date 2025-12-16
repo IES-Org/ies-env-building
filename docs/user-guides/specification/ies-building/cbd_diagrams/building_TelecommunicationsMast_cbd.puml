@@ -1,19 +1,19 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
 package building {
 class "TelecommunicationsMast" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 note bottom of "TelecommunicationsMast": 'label:\nTelecommunications Mast'
 note bottom of "TelecommunicationsMast": 'comment:\nA Structure that is a tall mast supporting equipment for\ntransmitting or receiving electronic signals.'
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-"TelecommunicationsMast" -[#blue]up-|> "ArtificialFeature"
 "ArtificialFeature" -[#blue]up-|> "Location"
+"TelecommunicationsMast" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

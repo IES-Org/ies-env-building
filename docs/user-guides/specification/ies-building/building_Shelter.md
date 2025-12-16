@@ -5,6 +5,10 @@
 **Comment(s):**
 - A structure that provides cover for people against weather or adverse conditions.
 
+**Super Class Of:**
+
+- [building:Hide](../building_Hide/)
+
 ## rdf:type
 
 - rdfs:Class

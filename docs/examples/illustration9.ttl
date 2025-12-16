@@ -1,4 +1,4 @@
-@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix building: <http://informationexchangestandard.org/ont/ies-building#> .
 @prefix ex: <http://example.com/> .
 @prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
 @prefix ies-ext: <http://informationexchangestandard.org/ont/ies-extension#> .
@@ -17,8 +17,10 @@ ex:MyBuildingIn2025 a building:Building ;
 
 ex:StoreysOfMyBuilding2024 a rdfs:Class, ies:FiniteClassOfElement ;
     ies:finiteMembershipCount "5"^^xsd:integer ;
-    ies-ext:eachMemberIsPartOf ex:MyBuildingIn2024 .
+    ies-ext:eachMemberIsPartOf ex:MyBuildingIn2024 ;
+    rdfs:subClassOf building:Storey .
 
-ex:StoreysOfMyBuilding2025 a rdfs:Class, building:FiniteClassOfElement ;
+ex:StoreysOfMyBuilding2025 a rdfs:Class, ies:FiniteClassOfElement ;
     ies:finiteMembershipCount "6"^^xsd:integer ;
-    ies-ext:eachMemberIsPartOf ex:MyBuildingIn2025 .
+    ies-ext:eachMemberIsPartOf ex:MyBuildingIn2025 ;
+    rdfs:subClassOf building:Storey .

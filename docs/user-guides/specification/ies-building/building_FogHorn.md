@@ -3,7 +3,7 @@
 **Label(s):** Fog Horn
 
 **Comment(s):**
-- A Structure that contains apparatus to emit loud warning sounds in conditions of reduced visibility near navigable waters.
+- An `ies-ext:ArtificialFeature` that contains apparatus to emit loud warning sounds in conditions of reduced visibility near navigable waters.
 
 ## rdf:type
 

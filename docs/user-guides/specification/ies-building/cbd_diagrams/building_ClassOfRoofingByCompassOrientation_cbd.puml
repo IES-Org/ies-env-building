@@ -1,25 +1,25 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
+}
+package ies-ext {
+class "ClassOfLocation" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
+}
 package building {
 class "ClassOfRoofingByCompassOrientation" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
 class "ClassOfRoofing" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
-note bottom of "ClassOfRoofingByCompassOrientation": 'label:\nClass Of Roofing By Compass Orientation'
 note bottom of "ClassOfRoofingByCompassOrientation": 'comment:\nA classifier of Roofing by the orientation towards a\nparticular compass direction.'
-}
-package ies {
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
-class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
-}
-package ies-ext {
-class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
+note bottom of "ClassOfRoofingByCompassOrientation": 'label:\nClass Of Roofing By Compass Orientation'
 }
 "ClassOfRoofingByCompassOrientation" -[#blue]up-|> "ClassOfRoofing"
-"ClassOfLocation" -[#blue]up-|> "ClassOfState"
-"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
-"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
 "ClassOfRoofing" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
 
 hide members
 @enduml

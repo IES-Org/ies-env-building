@@ -1,0 +1,39 @@
+
+
+```
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
+prefix ies: <http://ies.data.gov.uk/ontology/ies4#>
+prefix xsd: <http://www.w3.org/2001/XMLSchema#> 
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?propertyLabel ?assLabel
+WHERE {
+    VALUES ?pcode { "BA13 3CD"^^xsd:string }
+    ?property a building:StructureUnit ;
+        rdfs:label ?propertyLabel ;
+        ies:isIdentifiedBy ?postcodeResource .
+    ?postcodeResource a ies:PostalCode ;
+        ies:representationValue ?pcode .
+    ?assessment a building:TrustMarkAssessment ;
+        rdfs:label ?assLabel ;
+        ies:assessed/ies:isStateOf ?property .
+    
+    # Do not show properties if they have at least
+    # one state linked by ies:after to another one.
+    FILTER NOT EXISTS {
+        ?state1 a building:StructureUnitState ;
+            ies:isStateOf ?property .
+        ?state2 a building:StructureUnitState ;
+            ies:isStateOf ?property ;
+            ies:after ?state1 .
+    }
+}
+```             
+
+When the above query is run against the sample data in the appendix, it will yield the following result:
+
+|===
+|propertyLabel|assLabel|
+|Dwelling 2.|A TrustMark assessment entry for dwelling 2.|
+
+|===

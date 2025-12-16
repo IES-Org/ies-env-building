@@ -1,0 +1,85 @@
+{% macro render_molecule(molecule, label) %}
+    <h2>{{ label }}</h2>
+    {% for key, values in molecule.items() %}
+        <div>
+            <strong>{{ key }}:</strong>
+            <ul>
+                {% for value in values %}
+                    {% if value[1] == 'molecule' %}
+                        <li>
+                            {{ render_molecule(value[0]["molecule"], "") }}  <!-- Recursive call -->
+                        </li>
+                    {% elif value[1] == "uri" %}
+                        <li><a href="{{ value[0]}}.html">{{ value[2] }}</a></li>
+                    {% elif value[1] == "exUri" %}
+                        {% if upper_ontology[0] in value[2] %}
+                            <li>
+                                {{ value[2] }} (<a href="{{ upper_ontology[1] }}" target="_blank">external</a>)
+                            </li>
+                        {% else %}
+                           <li><a href="{{ value[0]}}" target="_blank">{{ value[2] }}</a></li>
+                        {% endif %}
+                    {% elif value[1] == "imgUri" %}
+                        <div id="svg-container">
+                            <a href="{{ value[0]}}" target="_blank">{{ value[2] }}</a>
+                            <img src="{{ value[0] }}" alt="{{ value[2] }}">
+                        </div>                    
+                    {% else %}
+                        {% if key == "P3_has_note" %}
+                            <li><textarea id="autoResizeTextarea"  style="width: 75%; overflow-y: hidden;" oninput="autoResize(this)" readonly>{{ value[0] }}</textarea></li>
+                        {% else %}
+                            <li>{{ value[0] }}</li>
+                        {% endif %}
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        </div>
+    {% endfor %}
+{% endmacro %}
+
+<script>
+    function autoResize(textarea) {
+        textarea.style.height = 'auto';
+        textarea.style.height = textarea.scrollHeight + 'px';
+    }
+
+    // Event listener to resize the textarea after the document has fully loaded
+document.addEventListener('DOMContentLoaded', function() {
+    const textarea = document.getElementById('autoResizeTextarea');
+    if (textarea) {
+        autoResize(textarea);
+    }
+});
+</script>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ label }}</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif; /* Sets the default font for the page */
+            width: 80%; /* Adjust this value as needed */
+            margin: auto; /* Centers the div horizontally */
+        }
+
+        #svg-container img {
+            width: 100%; /* or any other percentage */
+            height: auto; /* maintains the aspect ratio */
+            border: 2px solid #000000; /* Adjust the size and color as needed */
+        }
+
+        textarea[readonly] {
+            font-family: 'Arial'; /* Change to your desired font */
+            font-size: 18px;     /* Change to your desired size */
+          }
+    </style>
+</head>
+<body>
+    <div>
+        {{ render_molecule(molecule_data, label) }}
+    </div>
+    <div>
+        <a href="index.html">Index</a>
+    </div>
+</body>

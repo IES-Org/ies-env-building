@@ -3,7 +3,7 @@
 **Label(s):** Supported Roofed Conveyor
 
 **Comment(s):**
-- A BuiltEntity that is an elevated, roofed conveyor installation for transporting materials.
+- An `ies-ext:ArtificialFeature` that is an elevated, roofed conveyor installation for transporting materials.
 
 ## rdf:type
 

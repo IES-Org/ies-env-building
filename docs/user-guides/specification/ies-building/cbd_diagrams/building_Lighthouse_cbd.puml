@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "Lighthouse" << (C,#ccccff) building:Building >> #ebe134;text:000000
+class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "Lighthouse": 'comment:\nA Building that is a tower containing a navigational light\nto aid maritime or aerial traffic.'
+note bottom of "Lighthouse": 'label:\nLighthouse'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Lighthouse" -[#blue]up-|> "Building"
+"Building" -[#blue]up-|> "ArtificialFeature"
+
+hide members
+@enduml

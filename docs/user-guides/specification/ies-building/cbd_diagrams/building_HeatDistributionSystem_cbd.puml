@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "HeatDistributionSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+note bottom of "HeatDistributionSystem": 'comment:\nA technical system that is designed to be the sub-system of\na central heating system that distributes the produced heat\nacross a structure unit or a group of structure units in\norder to heat them up; it operates by circulating a warm\nfluid as a medium for delivering heat'
+note bottom of "HeatDistributionSystem": 'label:\nHeat Distribution System'
+}
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+}
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"HeatDistributionSystem" -[#blue]up-|> "TechnicalSystem"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+
+hide members
+@enduml

@@ -3,7 +3,7 @@
 **Label(s):** Roofed Shaft
 
 **Comment(s):**
-- A Structure that encloses the vertical or near‑vertical entrance to a mine.
+- An `ies-ext:ArtificialFeature` that encloses the vertical or near‑vertical entrance to a mine.
 
 ## rdf:type
 

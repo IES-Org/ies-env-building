@@ -3,14 +3,14 @@ skinparam linetype ortho
 top to bottom direction 
 package building {
 class "Weir" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "Weir": 'comment:\nA Structure that is a barrier built across a watercourse to\ncontrol or divert flow.'
 note bottom of "Weir": 'label:\nWeir'
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+note bottom of "Weir": 'comment:\nA Structure that is a barrier built across a watercourse to\ncontrol or divert flow.'
 }
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
 "ArtificialFeature" -[#blue]up-|> "Location"
 "Weir" -[#blue]up-|> "ArtificialFeature"

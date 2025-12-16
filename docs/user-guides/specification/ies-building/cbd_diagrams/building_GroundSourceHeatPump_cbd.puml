@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+}
+package building {
+class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "GroundSourceHeatPump" << (C,#ccccff) building:HeatPump >> #ebe134;text:000000
+class "HeatPump" << (C,#ccccff) building:HeatProductionSystem >> #ebe134;text:000000
+class "HeatProductionSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+note bottom of "GroundSourceHeatPump": 'comment:\nA heat pump that operates by absorbing heat from the ground'
+note bottom of "GroundSourceHeatPump": 'label:\nGround Source Heat Pump'
+}
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"HeatProductionSystem" -[#blue]up-|> "TechnicalSystem"
+"GroundSourceHeatPump" -[#blue]up-|> "HeatPump"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"HeatPump" -[#blue]up-|> "HeatProductionSystem"
+
+hide members
+@enduml

@@ -1271,22 +1271,6 @@ building:Maisonette a building:StructureUnitType ;
     rdfs:comment "An instance of `building:StructureType` that is the class of `StructureUnit`. A maisonette is a self-contained residential `building:StructureUnit` that occupies part of a larger `building:Building` and typically spans two or more floors. Maisonettes often have their own private entrance from the outside, rather than a shared hallway or lobby. It combines elements of both a house and an apartment, often featuring internal stairs and sometimes a small outdoor space like a balcony or garden." ;
     rdfs:subClassOf building:Flat .
 
-building:VentilationSystem a rdfs:Class ;
-    rdfs:label "Ventilation System" ;
-    rdfs:comment "A `building:TechnicalSystem` that exchanges stale air for fresh air in a `building:Structure` or `building:StructureUnit`." ;
-    rdfs:subClassOf building:TechnicalSystem .
-
-building:MechanicalExtractOnly a rdfs:Class ;
-    rdfs:label "Mechanical Extract Only"@en-gb ;
-    skos:altLabel "MEV"@en-gb ;
-    rdfs:comment "A `building:VentilationSystem` that uses mechanical systems to extract air." ;
-    rdfs:subClassOf building:VentilationSystem .
-
-building:MechanicalSupplyAndExtract a rdfs:Class ;
-    rdfs:label "Mechanical Supply And Extract"@en-gb ;
-    rdfs:comment "A `building:VentilationSystem` that both supplies and extracts air through mechanical systems" ;
-    rdfs:subClassOf building:VentilationSystem .
-
 building:MidTerrace a building:BuiltForm ;
     rdfs:label "Mid Terrace"@en-gb ;
     rdfs:comment "An instance of `building:BuiltForm` that is a `building:TerraceHouse` that is not at the end of a row, and has two external walls." ;
@@ -1471,104 +1455,17 @@ building:TechnicalSystemState a rdfs:Class ;
     rdfs:comment "An `ies:State` that is a temporal state of `building:TechnicalSystem`." ;
     rdfs:subClassOf ies:State .
 
-building:ElectricityGenerationSystem a rdfs:Class ;
-    rdfs:label "Electricity Generation System" ;
-    rdfs:comment "A technical system that is designed to generate electricity." ;
-    rdfs:subClassOf building:TechnicalSystem .
-
-building:SolarPhotovoltaicSystem a rdfs:Class ;
-    rdfs:label "Solar Photovoltaic System" ;
-    rdfs:comment "An electricity generation system that converts sunlight into electricity using photovoltaic panels." ;
-    rdfs:subClassOf building:ElectricityGenerationSystem .
-
-building:WindTurbine a rdfs:Class ;
-    rdfs:label "Wind Turbine" ;
-    rdfs:comment "An electricity generation system that converts wind energy into electricity." ;
-    rdfs:subClassOf building:ElectricityGenerationSystem .
-
 ##################### from prior work on heating systems (edited) ##############################
-
-building:AirSourceHeatPump a rdfs:Class ;
-    rdfs:label "Air Source Heat Pump"@en-gb ;
-    rdfs:comment "A heat pump that operates by absorbing heat from external air" ;
-    rdfs:subClassOf building:HeatPump .
-
-building:BoilerHeatProductionSystem a rdfs:Class ;
-    rdfs:label "Boiler Heat Production System"@en-gb ;
-    rdfs:comment "A heat production system that operates by boiling an amount of water" ;
-    rdfs:subClassOf building:HeatProductionSystem .
-
-building:B30K_Boiler a rdfs:Class ;
-    rdfs:label "B30K Boiler" ;
-    rdfs:comment "A `building:BoilerHeatProductionSystem` that is compatible with B30K fuel, a blend of kerosene and FAME biofuel." ;
-    rdfs:subClassOf building:BoilerHeatProductionSystem .
-
-building:CentralHeatingSystem a rdfs:Class ;
-    rdfs:label "Central Heating System"@en-gb ;
-    rdfs:comment "A heating system that is designed for producing heat and distributing it across a structure unit or a group of structure units in order to heat them up; it has as sub-systems a heat production system and a heat distribution system" ;
-    rdfs:subClassOf building:HeatingSystem .
-
-building:CommunityCentralHeatingSystem a rdfs:Class ;
-    rdfs:label "Community Central Heating System"@en-gb ;
-    rdfs:comment "A central heating system that is designed for heating a group of structure units" ;
-    rdfs:subClassOf building:CentralHeatingSystem .
-
-building:ElectricHeatProductionSystem a rdfs:Class ;
-    rdfs:label "Electric Heat Production System"@en-gb ;
-    rdfs:comment "A heat production system that operates by turning electricity into heat" ;
-    rdfs:subClassOf building:HeatProductionSystem .
-
-building:ElectricRadiantHeatingSystem a rdfs:Class ;
-    rdfs:label "Electric Radiant Heating System"@en-gb ;
-    rdfs:comment "A radiant system that produces heat by means of electric heating coils or wires" ;
-    rdfs:subClassOf building:RadiantHeatingSystem .
-
 building:EnergySource a rdfs:Class ;
     rdfs:label "Energy Source"@en-gb ;
     rdfs:comment "A stuff - ies:Stuff - that can be used for releasing energy for various usages" ;
     rdfs:subClassOf ies:Stuff .
 
-building:FurnaceHeatProductionSystem a rdfs:Class ;
-    rdfs:label "Furnace Heat Production System"@en-gb ;
-    rdfs:comment "A heat production system that operates by boiling an amount of water" ;
-    rdfs:subClassOf building:HeatProductionSystem .
-
-building:GasPortableHeater a rdfs:Class ;
-    rdfs:label "Gas portable Heater" ;
-    rdfs:comment "A portable heater that operates by burning gas" ;
-    rdfs:subClassOf building:PortableHeater .
-
-building:GroundSourceHeatPump a rdfs:Class ;
-    rdfs:label "Ground Source Heat Pump"@en-gb ;
-    rdfs:comment "A heat pump that operates by absorbing heat from the ground" ;
-    rdfs:subClassOf building:HeatPump .
-
-building:HeatDistributionSystem a rdfs:Class ;
-    rdfs:label "Heat Distribution System"@en-gb ;
-    rdfs:comment "A technical system that is designed to be the sub-system of a central heating system that distributes the produced heat across a structure unit or a group of structure units in order to heat them up; it operates by circulating a warm fluid as a medium for delivering heat" ;
-    rdfs:subClassOf building:TechnicalSystem .
-
-building:HeatProductionSystem a rdfs:Class ;
-    rdfs:label "Heat Production System"@en-gb ;
-    rdfs:comment "A technical system that is designed to be the sub-system of a central heating system that produces the heat to heat up a structure unit or a group of structure units" ;
-    rdfs:subClassOf building:TechnicalSystem .
 
 building:ClassOfTechnicalSystem a rdfs:Class ;
     rdfs:label "Class Of Technical System"@en-gb ;
     rdfs:comment "An `ies:ClassOfEntity` that is the various classes of building:TechnicalSystem`." ;
     rdfs:subClassOf ies:ClassOfEntity .
-
-building:HeatPump a rdfs:Class ;
-    rdfs:label "Heat Pump"@en-gb ;
-    rdfs:comment "A heat production system that operates by absorbing heat from the external environment" ;
-    rdfs:subClassOf building:HeatProductionSystem .
-
-building:HeatingControlSystem a rdfs:Class ;
-    rdfs:label "Heating Control System"@en-gb ;
-    skos:altLabel "Building Services Heating Controls"@en-gb, "Heating Control Services"@en-gb ;
-    rdfs:comment "A technical system that is designed to be the sub-system of a heating system that regulates the operations of the whole heating system in order to maintain a desired temperature in the serviced area" ;
-    ies:powertype building:ClassOfHeatingControlSystem ;
-    rdfs:subClassOf building:TechnicalSystem .
 
 building:ClassOfHeatingControlSystem a rdfs:Class ;
     rdfs:subClassOf building:ClassOfTechnicalSystem ;
@@ -1604,106 +1501,15 @@ building:UKCtrl_2106 a building:ClassOfHeatingControlSystem ;
         ies:representationValue "2106" 
     ] .
 
-building:HeatingSystem a rdfs:Class ;
-    rdfs:label "Heating System"@en-gb ;
-    skos:altLabel "Building Services Heating"@en-gb, "Heating Services"@en-gb ;
-    rdfs:comment "A technical system that is designed for heating one structure unit, a group of structure units, or a space" ;
-    rdfs:subClassOf building:TechnicalSystem .
-
-building:HeatStorageSystem a rdfs:Class ;
-    rdfs:label "Heat Storage System" ;
-    rdfs:comment "A heating system that stores thermal energy for later use." ;
-    rdfs:subClassOf building:HeatingSystem .
-
-building:HydronicHeatDistributionSystem a rdfs:Class ;
-    rdfs:label "Hydronic Heat Distribution System"@en-gb ;
-    rdfs:comment "A heat distribution system that operates by circulating hot liquid water through a network of pipes" ;
-    rdfs:subClassOf building:HeatDistributionSystem .
 
 building:NonServicedWithHeating a rdfs:Class ;
     rdfs:label "Non Serviced With Heating"@en-gb ;
     rdfs:comment "The characteristic of states of structure units or spaces that consists in having no heating system in place for heating it" ;
     rdfs:subClassOf building:StructureUnitOrSpaceState .
-
-building:RadiantHeatingSystem a rdfs:Class ;
-    rdfs:label "Radiant Heating System"@en-gb ;
-    rdfs:comment "A heating system that radiates heat directly into one or more spaces of a structure unit to heat them up, without employing a dedicated heat distribution sub-system for circulating a warm fluid" ;
-    rdfs:subClassOf building:HeatingSystem .
-
-building:RadiatorHydronicHeatDistributionSystem a rdfs:Class ;
-    rdfs:label "Radiator Hydronic Heat Distribution System"@en-gb ;
-    rdfs:comment "A hydronic heat distribution system that operates by circulating hot liquid water through a network of pipes and radiators" ;
-    rdfs:subClassOf building:HydronicHeatDistributionSystem .
-
-building:RadiatorSteamHeatDistributionSystem a rdfs:Class ;
-    rdfs:label "Radiator Steam Heat Distribution System"@en-gb ;
-    rdfs:comment "A steam heat distribution system that operates by circulating hot water steam through a network of pipes and radiators" ;
-    rdfs:subClassOf building:SteamHeatDistributionSystem .
-
 building:ServicedWithHeating a rdfs:Class ;
     rdfs:label "Serviced With Heating"@en-gb ;
     rdfs:comment "The characteristic of states of structure units or spaces that consists in having some heating system in place for heating it" ;
     rdfs:subClassOf building:StructureUnitOrSpaceState .
-
-building:SingleUnitCentralHeatingSystem a rdfs:Class ;
-    rdfs:label "Single Unit Central Heating System"@en-gb ;
-    rdfs:comment "A central heating system that is designed for heating one structure unit" ;
-    rdfs:subClassOf building:CentralHeatingSystem .
-
-building:PortableHeater a rdfs:Class ;
-    rdfs:label "Portable Heater" ;
-    rdfs:comment "A heating system that is designed to be easily moved and is typically used for heating a space of a structure unit" ;
-    rdfs:subClassOf building:HeatingSystem .
-
-building:ElectricCeilingHeater a rdfs:Class ;
-    rdfs:label "Electric Ceiling Heater" ;
-    rdfs:comment:"A `building:HeatingSystem` that is mounted on the ceiling and uses electricity to generate heat, typically through resistance coils or infrared radiation." ;
-    rdfs:subClassOf building:HeatingSystem .
-
-building:FanCoilUnit a rdfs:Class ;
-rdfs:label "Fan Coil Unit" ;
-rdfs:comment "A `building:HeatDistributionSystem` that uses a coil and a fan to heat or cool air and distribute it within a space. Fan coil units are typically part of HVAC systems and can be used for both heating and cooling by circulating air over a coil containing hot or cold water." ;
-rdfs:subClassOf building:HeatDistributionSystem .
-
-building:SteamHeatDistributionSystem a rdfs:Class ;
-    rdfs:label "Steam Heat Distribution System"@en-gb ;
-    rdfs:comment "A heat distribution system that operates by circulating hot water steam through a network of pipes" ;
-    rdfs:subClassOf building:HeatDistributionSystem .
-
-building:UnderfloorElectricRadiantSystem a rdfs:Class ;
-    rdfs:label "Underfloor Electric Radiant System"@en-gb ;
-    rdfs:comment "An electric radiant heating system that is installed beneath a floor and radiates heat through the floor surface" ;
-    rdfs:subClassOf building:ElectricRadiantHeatingSystem .
-
-building:UnderfloorHydronicHeatDistributionSystem a rdfs:Class ;
-    rdfs:label "Underfloor Hydronic Heat Distribution System"@en-gb ;
-    rdfs:comment "A hydronic heat distribution system that operates by circulating hot liquid water through a network of pipes that are positioned beneath the floor" ;
-    rdfs:subClassOf building:HydronicHeatDistributionSystem .
-
-building:UnderfloorSteamHeatDistributionSystem a rdfs:Class ;
-    rdfs:label "Underfloor Steam Heat Distribution System"@en-gb ;
-    rdfs:comment "A steam heat distribution system that operates by circulating hot water steam through a network of pipes that are positioned beneath the floor" ;
-    rdfs:subClassOf building:SteamHeatDistributionSystem .
-
-building:WarmAirHeatDistributionSystem a rdfs:Class ;
-    rdfs:label "Warm Air Heat Distribution System"@en-gb ;
-    rdfs:comment "A heat distribution system that operates by circulating warm air through a network of ducts" ;
-    rdfs:subClassOf building:HeatDistributionSystem .
-
-building:WaterSourceHeatPump a rdfs:Class ;
-    rdfs:label "Water Source Heat Pump"@en-gb ;
-    rdfs:comment "A heat pump that operates by absorbing heat from an external body of water" ;
-    rdfs:subClassOf building:HeatPump .
-
-building:ExhaustAirHeatPump a rdfs:Class ;
-    rdfs:label "Exhaust Air Heat Pump" ;
-    rdfs:comment "A heat pump that operates by absorbing heat from the exhaust air from a source." ;
-    rdfs:subClassOf building:HeatPump .
-
-building:CommunityHeatPump a rdfs:Class ;
-    rdfs:label "Community Heat Pump" ;
-    rdfs:comment "A heat pump that is designed for heating a group of structure units" ;
-    rdfs:subClassOf building:HeatPump .
 
 building:isEquipmentOf a owl:ObjectProperty ;
     rdfs:label "is Equipment Of"@en-gb ;
@@ -1912,24 +1718,6 @@ building:RdSAPWorkType a rdfs:Class ;
     rdfs:label "RdSAP Work Type"@en-gb ;
     rdfs:comment "The type of renovation project classified according to the RdSAP. Instances of this class are `rdfs:subClassOf` `building:RenovationProject`." ;
     rdfs:subClassOf building:ClassOfRenovationProject .
-
-building:GasSupplySystem a rdfs:Class ;
-    rdfs:label "Gas Supply System"@en-gb ;
-    skos:altLabel "Gas Services"@en-gb ;
-    rdfs:comment "A technical system for the supply of gas to a building." ;
-    rdfs:subClassOf building:TechnicalSystem .
-
-building:ElectricitySupplySystem a rdfs:Class ;
-    rdfs:label "Building Services Electricity"@en-gb ;
-    skos:altLabel "Electricity Services"@en-gb ;
-    rdfs:comment "A technical system for the supply of electricity to a building." ;
-    rdfs:subClassOf building:TechnicalSystem .
-
-building:HotWaterSupplySystem a rdfs:Class ;
-    rdfs:label "Building Services Hot Water"@en-gb ;
-    skos:altLabel "Hot Water Services"@en-gb ;
-    rdfs:comment "A technical system for the supply of hot water to a building." ;
-    rdfs:subClassOf building:TechnicalSystem .
 
 # propertyType in the data dictionary, as specified in RdSAP Appendix S1.
 building:ParkHome a building:StructureUnitType ;

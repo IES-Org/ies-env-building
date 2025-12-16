@@ -3,7 +3,7 @@
 **Label(s):** Telecommunications Mast
 
 **Comment(s):**
-- A Structure that is a tall mast supporting equipment for transmitting or receiving electronic signals.
+- An `ies-ext:ArtificialFeature` that is a tall mast supporting equipment for transmitting or receiving electronic signals.
 
 ## rdf:type
 

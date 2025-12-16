@@ -1,0 +1,22 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "HotWaterSupplySystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+note bottom of "HotWaterSupplySystem": 'altLabel:\nHot Water Services'
+note bottom of "HotWaterSupplySystem": 'label:\nBuilding Services Hot Water'
+note bottom of "HotWaterSupplySystem": 'comment:\nA technical system for the supply of hot water to a\nbuilding.'
+}
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+}
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"HotWaterSupplySystem" -[#blue]up-|> "TechnicalSystem"
+
+hide members
+@enduml

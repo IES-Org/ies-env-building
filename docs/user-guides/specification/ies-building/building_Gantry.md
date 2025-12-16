@@ -3,7 +3,7 @@
 **Label(s):** Gantry
 
 **Comment(s):**
-- A Structure that is an elevated framework supported on legs designed to carry loads or equipment such as signals, pipes or tackle.
+- An `ies-ext:ArtificialFeature` that is an elevated framework supported on legs designed to carry loads or equipment such as signals, pipes or tackle.
 
 ## rdf:type
 

@@ -1,23 +1,23 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "ClassOfFlooring" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
-class "ClassOfFlooringByInsulation" << (C,#ccccff) building:ClassOfFlooring >> #34a5eb;text:000000
-note bottom of "ClassOfFlooringByInsulation": 'label:\nClass Of Flooring By Insulation'
-note bottom of "ClassOfFlooringByInsulation": 'comment:\nA classifier of Flooring By Insulation'
+package ies-ext {
+class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
+class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
 }
 package ies {
 class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
 class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
 }
-package ies-ext {
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
-class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
+package building {
+class "ClassOfFlooringByInsulation" << (C,#ccccff) building:ClassOfFlooring >> #34a5eb;text:000000
+class "ClassOfFlooring" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
+note bottom of "ClassOfFlooringByInsulation": 'label:\nClass Of Flooring By Insulation'
+note bottom of "ClassOfFlooringByInsulation": 'comment:\nA classifier of Flooring By Insulation'
 }
 "ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
-"ClassOfFlooringByInsulation" -[#blue]up-|> "ClassOfFlooring"
 "ClassOfFlooring" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfFlooringByInsulation" -[#blue]up-|> "ClassOfFlooring"
 "ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
 "ClassOfLocation" -[#blue]up-|> "ClassOfState"
 

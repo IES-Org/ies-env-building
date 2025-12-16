@@ -1,0 +1,35 @@
+
+
+```
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
+prefix ies: <http://ies.data.gov.uk/ontology/ies4#>
+prefix xsd: <http://www.w3.org/2001/XMLSchema#> 
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?propertyLabel ?tenureTypeLabel
+WHERE {
+    VALUES ?pcode { "BA13 3CD"^^xsd:string }
+    ?property a building:StructureUnit ;
+        rdfs:label ?propertyLabel ;
+        ies:isIdentifiedBy ?postcodeResource .
+    ?postcodeResource a ies:PostalCode ;
+        ies:representationValue ?pcode .
+    ?assessment a building:TrustMarkAssessment ;
+        ies:assessed/ies:isStateOf ?property .
+    ?tenure a building:Tenure ;
+        ies:eachMemberIsPartOf ?assessment ;
+        ies:eachMemberIsStateOfSomeMemberOf ?tenureType .
+    ?tenureType a building:Tenure ;
+        rdfs:label ?tenureTypeLabel .
+}
+                    
+```             
+
+When the above query is run against the sample data in the appendix, it will yield the following result:
+
+|===
+|propertyLabel|tenureTypeLabel|
+|Dwelling 1.|Owner Occupied|
+|Dwelling 2.|Private Rental Sector|
+
+|===

@@ -1,0 +1,43 @@
+
+
+```
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
+prefix ies: <http://ies.data.gov.uk/ontology/ies4#>
+prefix xsd: <http://www.w3.org/2001/XMLSchema#> 
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?propertyLabel ?epcRatingValue ?state
+WHERE {
+    VALUES ?pcode { "BA13 3CD"^^xsd:string }
+    ?property a building:StructureUnit ;
+        rdfs:label ?propertyLabel ;
+        ies:isIdentifiedBy ?postcodeResource .
+    ?postcodeResource a ies:PostalCode ;
+        ies:representationValue ?pcode .
+    
+    # Find the most recent state (no other state is after it)
+    ?state a building:StructureUnitState ;
+        ies:isStateOf ?property .
+    FILTER NOT EXISTS {
+        ?nextState a building:StructureUnitState ;
+            ies:after ?state .
+    }
+
+    # Find the EPC rating for the most recent state
+    ?createdEPC a ies:Created ;
+        ies:isParticipationOf ?assessedEPC ;
+        ies:isStateOf ?state .
+    ?assessedEPC a ?epcRating .
+    ?epcRating a building:UKDomesticEPC ;
+        ies:representationValue ?epcRatingValue .
+}           
+```             
+
+When the above query is run against the sample data in the appendix, it will yield the following result:
+
+|===
+|propertyLabel|epcRatingValue|state|
+|Dwelling 1.|C|http://example.com/PROTO_ST_162ade61|
+|Dwelling 2.|E|http://example.com/PROTO_ST_184ba9fc|
+
+|===

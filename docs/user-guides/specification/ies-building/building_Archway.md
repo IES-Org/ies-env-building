@@ -3,7 +3,7 @@
 **Label(s):** Archway
 
 **Comment(s):**
-- A BuiltEntity that is a roofed passage opening formed within a Structure allowing vehicular passage.
+- An `ies-ext:ArtificialFeature` that is a roofed passage opening formed within a Structure allowing vehicular passage.
 
 ## rdf:type
 
