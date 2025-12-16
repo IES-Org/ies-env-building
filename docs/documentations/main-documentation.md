@@ -100,14 +100,32 @@ Once we have modelled the main types of entities that reside at dwelling, we nee
 Given this flexibility, there are at least two patterns that we can use for saying that a given group of people reside at a dwelling over a certain period of time. One pattern consists in saying of each person or person state that they reside at the dwelling:
 
 ```
-asd
+ex:Jack_2020_2024 ies:residesAt ex:158_Constable_Avenue .
+
+ex:Jill_2020_2024 ies:residesAt ex:158_Constable_Avenue .
+
+ex:Emma_2020_2024 ies:residesAt ex:158_Constable_Avenue .
+
+ex:David_2020_2024 ies:residesAt ex:158_Constable_Avenue .
 ```
 
 Another pattern consists in first representing the overall composition of the household - using parthood and the concept of a member - and then saying of the whole household that it resides at the dwelling in question:
 
 ```
-asd
+ex:Jack_2020_2024 ies:isPartOf ex:158_Constable_Avenue_Household .
+
+ex:Jill_2020_2024 ies:isPartOf ex:158_Constable_Avenue_Household .
+
+ex:Emma_2020_2024 ies:isPartOf ex:158_Constable_Avenue_Household .
+
+ex:David_2020_2024 ies:isPartOf ex:158_Constable_Avenue_Household .
+
+ex:158_Constable_Avenue_Household ies:residesAt ex:158_Constable_Avenue_2020_2024 .
 ```
+
+This second pattern also conveys additional information, since it says that Jack, Jill, Emma, and David have been living at 158 Constable Avenue as members of the same household; by contrast, the previous pattern only says that they have been living at the same dwelling over the same period.
+
+As a stipulation, we might even decide to restrict the domain of `ies:residesAt`, or alternatively to introduce a sub-relation with as narrower domain. However, we propose to stay flexible by using `ies:residesAt` with `ies:ResponsibleActor` as domain.
 
 ## Appendix
 
