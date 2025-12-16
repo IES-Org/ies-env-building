@@ -139,7 +139,7 @@ ex:David_2020_2024 ies-ext:Member ;
 ex:158_Constable_Avenue_Household ies:residesAt ex:158_Constable_Avenue_2020_2024 .
 ```
 
-The second pattern is more complex, but also conveys additional information, since it says that Jack, Jill, Emma, and David have been living at 158 Constable Avenue as members of the same household; by contrast, the previous pattern only says that they have been living at the same dwelling over the same period.
+This second pattern is more complex, but also conveys additional information, since it says that Jack, Jill, Emma, and David have been living at 158 Constable Avenue as members of the same household; by contrast, the previous pattern only says that they have been living at the same dwelling over the same period.
 
 As a stipulation, we might even decide to restrict the domain of `ies:residesAt`, or alternatively to introduce a sub-relation with as narrower domain. However, we propose to stay flexible by using `ies:residesAt` with `ies:ResponsibleActor` as domain.
 
