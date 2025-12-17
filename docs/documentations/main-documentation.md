@@ -29,7 +29,7 @@ Once we have defined the concept of a family, we can define the related but dist
 
 A further complication of our ontology is needed to account for lodging: as a consequence of lodging, a household can consist mostly but not entirely of members of a given family. For example, consider a household consisting of a married couple, their children, and one lodger who is not member of the same family. In such a household, some but not all the members belong to the same family. To be able to represent this level of detail, we propose to introduce the concept of a *familty unit*, that is, a group of people who are from the same family and also reside at the same dwelling. In those cases in which there is no external members, the family unit will be the whole household; if there is also some lodger, the family unit will only be a part of a household. `building:FamilyUnit` will be a direct subclass of `ies:Organisation`. Since a family household is thereby a family unit, `building:FamilyHousehold` will also be a subclass of `building:FamilyUnit`.
 
-For facilitating data retrieval, we propose to define a meta-class `building:ClassOfHousehold`, which will be the powertype of `building:Household`; `building:FamilyHousehold` and `building:NonFamilyHousehold` will be instances of `building:ClassOfHousehold`. If we want to retrieve the type of a given household, we will use a query like the following:
+To facilitate data retrieval, we propose to define a meta-class `building:ClassOfHousehold`, which will be the powertype of `building:Household`; `building:FamilyHousehold` and `building:NonFamilyHousehold` will be instances of `building:ClassOfHousehold`. If we want to retrieve the type of a given household, we will use a query like the following:
 
 ```
 SELECT ?household_type
@@ -63,6 +63,20 @@ Overall, the principle of residency plan continuity seems to provide reasonable 
 Another crucial concept for the 'qualify the resident' use case is that of a couple. Here, by "couple" we don't mean any group of two people who are in a romantic or sexual relationship; instead, we need more narrowly a couple of people who live together indefinitely and whose legal status falls, in the UK, under one of the three following categories: (i) married couple, (ii) civil partnership, and (iii) co-habiting couple. As a result, we will have `building:Couple` as the overarching class with three direct subclasses: `building:MarriedCouple`, `building:CivilPartnership`, and `building:CohabitingCouple`.
 
 Here we are going to find again distinctions and nuances similar to those seen in the previous sections. If a couple resides at a dwelling without any other person, that couple will be identical to a household. By contrast, if a couple lives at a dwelling with their children, the couple will be part of a family household. If a couple resides at a dwelling with their children as well as a lodger, then the couple will be part of a family unit, which will be part of a non-family household.
+
+To facilitate data retrieval, we propose to define the meta-class `building:ClassOfCouple`, which will the powertype of `building:Couple`; `building:MarriedCouple`, `building:CivilPartnership`, and `building:CohabitingCouple` will be instances of `building:ClassOfCouple`. If we want to retrieve the type of a given couple, we will use a query like the following:
+
+```
+SELECT ?couple_type
+WHERE {
+   ?spouse_1 ies:isStateOf ex:Jack_Smith .
+   ?spouse_2 ies:isStateOf ex:Jill_Smith .
+   ?spouse_1 ies:isPartOf ?couple .
+   ?spouse_2 ies:isPartOf ?couple .
+   ?couple a ?couple_type .
+   ?couple_type a building:ClassOfCouple .
+}
+```
 
 
 ## 4. Organisations and Their Members
