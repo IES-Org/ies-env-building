@@ -148,7 +148,7 @@ ex:158_Constable_Avenue_Smith_Household ies:residesIn ex:158_Constable_Avenue_20
 
 This second pattern is more complex, but also conveys additional information, since it says that Jack, Jill, Emma, and David have been living at 158 Constable Avenue as members of the same household; by contrast, the previous pattern only says that they have been living at the same dwelling over the same period. As a stipulation, we might even decide to restrict the domain of `ies:residesIn`, or alternatively to introduce a sub-relation with as narrower domain. However, we propose to stay flexible by using `ies:residesIn` with `ies:ResponsibleActorState` as domain.
 
-Until now, we have seen how to model residency. IES also contains a relation for representing ownership, namely `ies:inPossessionOf`, which has `ies:ResponsibleActorState` as domain and `ies:Asset` as range. As it is currently defined, this relation is broad enough to encompass real estate ownership too. For saying that a person or an organisation owns a dwelling, we will first say that the dwelling is an instance of `ies:Asset` and then we will apply the relation `ies:inPossessionOf`:
+Until now, we have only seen how to model residency, but IES also contains a relation for representing ownership, namely `ies:inPossessionOf`, which has `ies:ResponsibleActorState` as domain and `ies:Asset` as range. As it is currently defined, the relation is broad enough for representing real estate ownership too. To say that a person or an organisation owns a dwelling, we will first say that the dwelling is an instance of `ies:Asset` and then we will apply the relation `ies:inPossessionOf`:
 
 ```
 ex:158_Constable_Avenue_2020_2024 a building:Dwelling, ies:Asset .
