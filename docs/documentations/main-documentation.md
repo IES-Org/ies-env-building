@@ -69,8 +69,8 @@ ex:year_2020_2024 a ies:PeriodOfTime .
 
 ex:Jack_2020_2024 a ies-ext:Member ;
     ies:isStateOf ex:Jack_Smith ;
-    ies:inPeriod ex:year_2020_2024 ;
-    ies:isPartOf ex:158_Constable_Avenue_Household .
+    ies:inPeriod ex:2020_2024 ;
+    ies:isPartOf ex:158_Constable_Avenue_Smith_Household .
 ```
 
 In addition to `ies-ext:Member` and its subclasses, we also propose to introduce the cognate class `building:Tenant`: a tenant will be a person state who resides at a dwelling without owning it and while paying a rent to the owners. Since there are also lonely tenants, who are not member of a many-person household, `building:Tenant` will not be a subclass of `ies-ext:Member`; instead, it will be a direct subclass of `ies:PersonState`.
@@ -87,41 +87,41 @@ It is important to keep in mind that often the member of a household will not be
 ```
 ex:Emma_Smith a ies:Person .
 
-ex:year_2020_2024 a ies:PeriodOfTime .
+ex:2020_2024 a ies:PeriodOfTime .
 
 ex:child_Emma a building:Child ;
     ies:isStateOf ex:Emma_Smith ;
-    ies:inPeriod ex:year_2020_2024 .
+    ies:inPeriod ex:2020_2024 .
 
 ex:Emma_2020_2024 a ies-ext:Member ;
     ies:isStateOf ex:child_Emma ;
-    ies:isPartOf ex:158_Constable_Avenue_Household .
+    ies:isPartOf ex:158_Constable_Avenue_Smith_Household .
 ```
 It is important to stress that this solution does not constitute yet a comprehensive pattern for representing people's age, which will be the scope of a future ontology development activity.
 
 
 ## 5. Residence
 
-Once we have modelled the main types of entities that reside at dwelling, we need some relations for stating that a person or group of persons resides at a given dwelling. IES already contains a relation that can serve this function, namely `ies:residesAt`, which has `ies:ResponsibleActor` as domain and `ies:Location`. Since individual person states, households, and couples are all responsible actors, we have flexibility in picking the entities or entity states to which we want to ascribe a residence.
+Once we have modelled the main types of entities that reside at dwelling, we need some relations for stating that a person or group of persons resides at or own a given dwelling. IES already contains a relation for representing residency, namely `ies:residesIn`, which has `ies:ResponsibleActorState` as domain and `ies:Location`. Since individual person states, households, and couples are all responsible actor states, we have flexibility in picking the entities or entity states to which we want to ascribe a residence.
 
 Given this flexibility, there are at least two patterns that we can use for saying that a given group of people reside at a dwelling over a certain period of time. One pattern consists in saying of each person or person state that they reside at the dwelling:
 
 ```
 ex:Jack_2020_2024 a ies:PersonState ;
     ies:isStateOf ex:Jack ;
-    ies:residesAt ex:158_Constable_Avenue .
+    ies:residesIn ex:158_Constable_Avenue_2020_2024 .
 
 ex:Jill_2020_2024 a ies:PersonState ;
     ies:isStateOf ex:Jill ;
-    ies:residesAt ex:158_Constable_Avenue .
+    ies:residesIn ex:158_Constable_Avenue_2020_2024 .
 
 ex:Emma_2020_2024 a ies:PersonState ;
     ies:isStateOf ex:Emma ;
-    ies:residesAt ex:158_Constable_Avenue .
+    ies:residesIn ex:158_Constable_Avenue_2020_2024 .
 
 ex:David_2020_2024 a ies:PersonState ;
     ies:isStateOf ex:David ;
-    ies:residesAt ex:158_Constable_Avenue .
+    ies:residesIn ex:158_Constable_Avenue_20204 .
 ```
 
 Another pattern consists in first representing the overall composition of the household - using parthood and the concept of a member - and then saying of the whole household that it resides at the dwelling in question:
@@ -129,26 +129,37 @@ Another pattern consists in first representing the overall composition of the ho
 ```
 ex:Jack_2020_2024 a ies-ext:Member ;
     ies:isStateOf ex:Jack ;
-    ies:isPartOf ex:158_Constable_Avenue_Household .
+    ies:isPartOf ex:158_Constable_Avenue_Smith_Household .
 
 ex:Jill_2020_2024 a ies-ext:Member ;
     ies:isStateOf ex:Jill ;
-    ies:isPartOf ex:158_Constable_Avenue_Household .
+    ies:isPartOf ex:158_Constable_Avenue_Smith_Household .
 
 ex:Emma_2020_2024 ies-ext:Member ;
     ies:isStateOf ex:Emma ;
-    ies:isPartOf ex:158_Constable_Avenue_Household .
+    ies:isPartOf ex:158_Constable_Avenue_Smith_Household .
 
 ex:David_2020_2024 ies-ext:Member ;
     ies:isStateOf ex:David ;
-    ies:isPartOf ex:158_Constable_Avenue_Household .
+    ies:isPartOf ex:158_Constable_Avenue_Smith_Household .
 
-ex:158_Constable_Avenue_Household ies:residesAt ex:158_Constable_Avenue_2020_2024 .
+ex:158_Constable_Avenue_Smith_Household ies:residesIn ex:158_Constable_Avenue_2020_2024 .
 ```
 
-This second pattern is more complex, but also conveys additional information, since it says that Jack, Jill, Emma, and David have been living at 158 Constable Avenue as members of the same household; by contrast, the previous pattern only says that they have been living at the same dwelling over the same period.
+This second pattern is more complex, but also conveys additional information, since it says that Jack, Jill, Emma, and David have been living at 158 Constable Avenue as members of the same household; by contrast, the previous pattern only says that they have been living at the same dwelling over the same period. As a stipulation, we might even decide to restrict the domain of `ies:residesIn`, or alternatively to introduce a sub-relation with as narrower domain. However, we propose to stay flexible by using `ies:residesIn` with `ies:ResponsibleActorState` as domain.
 
-As a stipulation, we might even decide to restrict the domain of `ies:residesAt`, or alternatively to introduce a sub-relation with as narrower domain. However, we propose to stay flexible by using `ies:residesAt` with `ies:ResponsibleActor` as domain.
+Until now, we have seen how to model residency. IES also contains a relation for representing ownership, namely `ies:inPossessionOf`, which has `ies:ResponsibleActorState` as domain and `ies:Asset` as range. As it is currently defined, this relation is broad enough to encompass real estate ownership too. For saying that a person or an organisation owns a dwelling, we will first say that the dwelling is an instance of `ies:Asset` and then we will apply the relation `ies:inPossessionOf`:
+
+```
+ex:158_Constable_Avenue_2020_2024 a building:Dwelling, ies:Asset .
+
+ex:John_Doe a ies:Person .
+
+ex:John_Doe_2020_2024 a ies:PersonState ;
+    ies:isStateOf ex:John_Doe ;
+    ies:inPeriod ex:2020_2024 ;
+    ies:inPossessionOf ex:158_Constable_Avenue_2020_2024 .
+```
 
 ## Appendix
 
