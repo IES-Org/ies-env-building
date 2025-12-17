@@ -124,9 +124,10 @@ ex:Emma_2020_2024 a ies-ext:Member ;
     ies:isStateOf ex:child_Emma ;
     ies:isPartOf ex:158_Constable_Avenue_Smith_Household .
 ```
-It is important to stress that this solution does not constitute yet a comprehensive pattern for representing people's age, which will be the scope of a future ontology development activity.
 
 To facilitate data retrieval, we propose to define a meta-class `building:AgeCategory`, which will have as instances all the classes that group person states according to their age; in particular, it will have `building:Adult` and `building:Child` as instances. For subsuming `building:AgeCategory` under IES Common, we propose to define a broader meta-class `ies-ext:ClassOfPersonState`, which will be the powertype of `ies:PersonState`; `building:AgeCategories` will be a subclass of `building:ClassOfPersonState`.
+
+It is important to stress that these solutions do not constitute yet a comprehensive pattern for representing people's age, which will be the scope of a future ontology development activity.
 
 
 ## 5. Residence
