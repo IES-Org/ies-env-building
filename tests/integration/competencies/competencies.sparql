@@ -73,7 +73,7 @@ WHERE {
    ?dwelling ies:inPeriod ex:2020_2024 .
 }
 
-# What married couple - if any - has been member of the household living at 158 Constable Avenue from 2020 to 2024?
+# 7. What married couple - if any - has been member of the household living at 158 Constable Avenue from 2020 to 2024?
 
 SELECT ?spouse_1 ?spouse_2
 WHERE {
@@ -87,4 +87,16 @@ WHERE {
    ?dwelling ies:isStateOf ex:158_Constable_Avenue .
    ?spouse_1 ies:isPartOf ?household .
    ?spouse_2 ies:isPartOf ?household .
+}
+
+# 8. What type of couple are Jack and Jill Smith?
+
+SELECT ?couple_type
+WHERE {
+   ?spouse_1 ies:isStateOf ex:Jack_Smith .
+   ?spouse_2 ies:isStateOf ex:Jill_Smith .
+   ?spouse_1 ies:isPartOf ?couple .
+   ?spouse_2 ies:isPartOf ?couple .
+   ?couple a ?couple_type .
+   ?couple_type a building:ClassOfCouple .
 }
