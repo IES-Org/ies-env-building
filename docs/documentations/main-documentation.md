@@ -29,6 +29,19 @@ Once we have defined the concept of a family, we can define the related but dist
 
 A further complication of our ontology is needed to account for lodging: as a consequence of lodging, a household can consist mostly but not entirely of members of a given family. For example, consider a household consisting of a married couple, their children, and one lodger who is not member of the same family. In such a household, some but not all the members belong to the same family. To be able to represent this level of detail, we propose to introduce the concept of a *familty unit*, that is, a group of people who are from the same family and also reside at the same dwelling. In those cases in which there is no external members, the family unit will be the whole household; if there is also some lodger, the family unit will only be a part of a household. `building:FamilyUnit` will be a direct subclass of `ies:Organisation`. Since a family household is thereby a family unit, `building:FamilyHousehold` will also be a subclass of `building:FamilyUnit`.
 
+For facilitating data retrieval, we propose to define a meta-class `building:ClassOfHousehold`, which will be the powertype of `building:Household`; `building:FamilyHousehold` and `building:NonFamilyHousehold` will be instances of `building:ClassOfHousehold`. If we want to retrieve the type of a given household, we will use a query like the following:
+
+```
+SELECT ?household_type
+WHERE {
+   ?household ies:residesAt ?dwelling .
+   ?dwelling ies:isStateOf ex:158_Constable_Avenue .
+   ?dwelling ies:inPeriod ex:2020_2024 .
+   ?household a ?household_type .
+   ?household_type a building:ClassOfHousehold .
+}
+```
+
 ### 2.2 Identity and Persistence Conditions of Households
 
 Now that we have located the category of households within IES's ontology of persons and organisations, we need to analyse their ontology more in-depth, by addressing a number og questions: how do we individuate distinct households? When does a given household start and end? What type of events bring a new household into existence? What type of change can make a household pass away? 
