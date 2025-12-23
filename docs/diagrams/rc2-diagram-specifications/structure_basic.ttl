@@ -1,8 +1,8 @@
 @prefix : <http://ies.data.gov.uk/diagram-specification/> .
-@prefix building: <http://informationexchangestandard.org/ont/ies-building#> .
-@prefix clayer: <http://informationexchangestandard.org/ont/ies-building-classification#> .
-@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
-@prefix ies-ext: <http://informationexchangestandard.org/ont/ies-extension#> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/building-classification/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -32,7 +32,7 @@
     :containerColour "#eeffff" .
 
 :clayer a :DiagramContainer ;
-    :basedOnNamespace clayer: ;
+    :basedOnNamespace blg-class: ;
     rdfs:label "classification" ;
     :containerColour "#eeffff" .
 

@@ -1,0 +1,19 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "AssessConstructionMethod" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
+class "AssessWallConstruction" << (C,#ccccff) building:AssessConstructionMethod >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
+note bottom of "AssessWallConstruction": 'comment:\nA `building:AssessConstructionMethod` that assesses the\nmethod of construction of the `building:Wall` of a\n`building:BuildingUnit`'
+note bottom of "AssessWallConstruction": 'label:\nAssess Wall Construction'
+}
+package ies {
+class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
+}
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"AssessWallConstruction" -[#blue]up-|> "AssessConstructionMethod"
+"AssessConstructionMethod" -[#blue]up-|> "EnergyPerformanceAssessment"
+
+hide members
+@enduml

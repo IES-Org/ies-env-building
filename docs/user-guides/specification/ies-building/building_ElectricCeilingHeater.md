@@ -4,7 +4,7 @@
 
 ## http://www.w3.org/2000/01/rdf-schema#comment:
 
-- "A `building:HeatingSystem` that is mounted on the ceiling and uses electricity to generate heat, typically through resistance coils or infrared radiation."
+- "A `building:HeatingSystem` that is mounted on the ceiling and uses electricity to generate heat, typically through resistance coils or infrared radiation."@en-gb
 
 ## rdf:type
 

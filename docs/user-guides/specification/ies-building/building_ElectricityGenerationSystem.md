@@ -3,7 +3,7 @@
 **Label(s):** Electricity Generation System
 
 **Comment(s):**
-- A technical system that is designed to generate electricity.
+- A `building:TechnicalSystem` that is designed to generate electricity.
 
 **Super Class Of:**
 

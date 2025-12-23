@@ -1,266 +1,252 @@
-@prefix : <http://informationexchangestandard.org/ont/building/1.0.0-rc1#> .
-@prefix building: <http://informationexchangestandard.org/ont/ies-building#> .
-@prefix clayer: <http://informationexchangestandard.org/ont/ies-building-classification#> .
-@prefix dct: <http://purl.org/dc/terms/> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/building-classification/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix ex: <http://example.com/> .
-@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
-@prefix ies-ext: <http://informationexchangestandard.org/ont/ies-extension#> .
-@prefix iso8601: <http://iso8601.iso.org/> .
-@prefix my: <http://www.mobile.com/model/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
-@prefix qudt: <http://qudt.org/schema/qudt/> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix unit: <http://qudt.org/vocab/unit/> .
 @prefix vann: <http://purl.org/vocab/vann/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-building: a owl:Ontology ;
+blg-class: a owl:Ontology ;
    owl:versionInfo "1.0.0-rc2" ;
    owl:versionIRI <http://informationexchangestandard.org/ont/ies-building-classification/1.0.0-rc2> ;
    dcterms:title "IES Domain Ontology - Building Ontology Classification Layer"@en-gb ;
    dcterms:modified "2026-01-09"^^xsd:date ;
-   vann:preferredNamespacePrefix "clayer" ;
-   vann:preferredNamespaceUri "http://informationexchangestandard.org/ont/ies-building-classification#" ;
+   vann:preferredNamespacePrefix "blg-class" ;
+   vann:preferredNamespaceUri "http://informationexchangestandard.org/ont/ies/building-classification/" ;
    dcterms:license <https://spdx.org/licenses/MIT.html> .
 
 
 ########################## Structure By State #############################
 
-clayer:CompletedStructure a rdfs:Class, building:ClassOfStructureByPhysicalState ;
-  rdfs:label "Completed Structure" ;
-  rdfs:comment "An `ies-ext:Structure` whose construction is complete" ;
+blg-class:CompletedStructure a rdfs:Class, building:ClassOfStructureByPhysicalState ;
+  rdfs:label "Completed Structure"@en-gb ;
+  rdfs:comment "An `ies-ext:Structure` whose construction is complete"@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:StructureUnderConstruction a rdfs:Class, building:ClassOfStructureByPhysicalState ;
-  rdfs:label "Structure Under Construction" ;
-  rdfs:comment "An `ies-ext:Structure` that is currently under construction" ;
+blg-class:StructureUnderConstruction a rdfs:Class, building:ClassOfStructureByPhysicalState ;
+  rdfs:label "Structure Under Construction"@en-gb ;
+  rdfs:comment "An `ies-ext:Structure` that is currently under construction"@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:DerelictStructure a rdfs:Class, building:ClassOfStructureByPhysicalState ;
-  rdfs:label "Derelict Structure" ;
-  rdfs:comment "An `ies-ext:Structure` that is in a derelict or severely neglected condition" ;
+blg-class:DerelictStructure a rdfs:Class, building:ClassOfStructureByPhysicalState ;
+  rdfs:label "Derelict Structure"@en-gb ;
+  rdfs:comment "An `ies-ext:Structure` that is in a derelict or severely neglected condition"@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
 ########################### Structure By Use ##############################
 
-clayer:AgricultureAndAquacultureStructure a rdfs:Class, ies-ext:StructureByUse ;
-  rdfs:label "Agriculture And Aquaculture Structure" ;
-  rdfs:comment "A `ies:Structure` that is primarily used for agricultural or aquacultural purposes, such as farming, livestock rearing, or fish cultivation." ;
+blg-class:AgricultureAndAquacultureStructure a rdfs:Class, ies-ext:StructureByUse ;
+  rdfs:label "Agriculture And Aquaculture Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that is primarily used for agricultural or aquacultural purposes, such as farming, livestock rearing, or fish cultivation."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:MedicalOrHealthStructure a rdfs:Class, ies-ext:StructureByUse ;
-  rdfs:label "Medical Or Health Structure" ;
-  rdfs:comment "A `ies:Structure` that is primarily used for medical or health-related purposes, such as hospitals, clinics, or healthcare facilities." ;
+blg-class:MedicalOrHealthStructure a rdfs:Class, ies-ext:StructureByUse ;
+  rdfs:label "Medical Or Health Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that is primarily used for medical or health-related purposes, such as hospitals, clinics, or healthcare facilities."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:MixedUseStructure a rdfs:Class, ies-ext:StructureByUse ;  
-  rdfs:label "Mixed Use Structure" ;
-  rdfs:comment "A `ies:Structure` that serves multiple functional purposes, combining different uses such as residential, commercial, and recreational within the same structure." ;
+blg-class:MixedUseStructure a rdfs:Class, ies-ext:StructureByUse ;  
+  rdfs:label "Mixed Use Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that serves multiple functional purposes, combining different uses such as residential, commercial, and recreational within the same structure."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:ConstructionTransitionalStructure a rdfs:Class, ies-ext:StructureByUse ;
-  rdfs:label "Construction Transitional Structure" ;
-  rdfs:comment "A `ies:Structure` that is temporarily used during the construction phase, serving as a transitional facility before the final structure is completed." ;
+blg-class:ConstructionTransitionalStructure a rdfs:Class, ies-ext:StructureByUse ;
+  rdfs:label "Construction Transitional Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that is temporarily used during the construction phase, serving as a transitional facility before the final structure is completed."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:ConstructionStructure a rdfs:Class, ies-ext:StructureByUse ;
-  rdfs:label "Construction Structure" ;
-  rdfs:comment "A `ies:Structure` that is actively involved in the construction process, such as scaffolding, cranes, or temporary buildings used on construction sites." ;
+blg-class:ConstructionStructure a rdfs:Class, ies-ext:StructureByUse ;
+  rdfs:label "Construction Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that is actively involved in the construction process, such as scaffolding, cranes, or temporary buildings used on construction sites."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:ResidentialStructure a rdfs:Class, ies-ext:StructureByUse ;
-  rdfs:label "Residential Structure" ;
-  rdfs:comment "A `ies:Structure` that is primarily used for residential purposes, providing living accommodations for individuals or families." ;
+blg-class:ResidentialStructure a rdfs:Class, ies-ext:StructureByUse ;
+  rdfs:label "Residential Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that is primarily used for residential purposes, providing living accommodations for individuals or families."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:UnknownNaturalStructure a rdfs:Class, ies-ext:StructureByUse ;
-  rdfs:label "Unknown Natural Structure" ;
-  rdfs:comment "A `ies:Structure` of natural origin whose specific use or function is unknown." ;
+blg-class:UnknownNaturalStructure a rdfs:Class, ies-ext:StructureByUse ;
+  rdfs:label "Unknown Natural Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` of natural origin whose specific use or function is unknown."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:UtilitiesAndEnvironmentalProtectionStructure a rdfs:Class, ies-ext:StructureByUse ;
-  rdfs:label "Utilities And Environmental Protection Structure" ;
-  rdfs:comment "A `ies:Structure` that is primarily used for utilities or environmental protection purposes, such as water treatment plants, power stations, or waste management facilities." ;
+blg-class:UtilitiesAndEnvironmentalProtectionStructure a rdfs:Class, ies-ext:StructureByUse ;
+  rdfs:label "Utilities And Environmental Protection Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that is primarily used for utilities or environmental protection purposes, such as water treatment plants, power stations, or waste management facilities."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:UnknownArtificialStructure a rdfs:Class, ies-ext:StructureByUse ;
-  rdfs:label "Unknown Artificial Structure" ;
-  rdfs:comment "A `ies:Structure` of human-made origin whose specific use or function is unknown." ;
+blg-class:UnknownArtificialStructure a rdfs:Class, ies-ext:StructureByUse ;
+  rdfs:label "Unknown Artificial Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` of human-made origin whose specific use or function is unknown."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:SportsAndRecreationStructure a rdfs:Class, ies-ext:StructureByUse ;
-  rdfs:label "Sports And Recreation Structure" ;
-  rdfs:comment "A `ies:Structure` that is primarily used for sports or recreational activities, such as stadiums, gyms, or recreational centers." ;
+blg-class:SportsAndRecreationStructure a rdfs:Class, ies-ext:StructureByUse ;
+  rdfs:label "Sports And Recreation Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that is primarily used for sports or recreational activities, such as stadiums, gyms, or recreational centers."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:GovernmentOrPublicAdministrationStructure a rdfs:Class, ies-ext:StructureByUse ;
-  rdfs:label "Government Or Public Administration Structure" ;
-  rdfs:comment "A `ies:Structure` that is primarily used for government or public administration purposes, such as government offices, courthouses, or municipal buildings." ;
+blg-class:GovernmentOrPublicAdministrationStructure a rdfs:Class, ies-ext:StructureByUse ;
+  rdfs:label "Government Or Public Administration Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that is primarily used for government or public administration purposes, such as government offices, courthouses, or municipal buildings."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:HistoricOrHeritageStructure a rdfs:Class, ies-ext:StructureByUse ;
-  rdfs:label "Historic Or Heritage Structure" ;
-  rdfs:comment "A `ies:Structure` that holds historical or heritage significance, often preserved for its cultural, architectural, or historical value." ;
+blg-class:HistoricOrHeritageStructure a rdfs:Class, ies-ext:StructureByUse ;
+  rdfs:label "Historic Or Heritage Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that holds historical or heritage significance, often preserved for its cultural, architectural, or historical value."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:HospitalityAndTemporaryStayStructure a rdfs:Class, ies-ext:StructureByUse ;
-  rdfs:label "Hospitality And Temporary Stay Structure" ;
-  rdfs:comment "A `ies:Structure` that is primarily used for hospitality or temporary accommodation purposes, such as hotels, motels, or guesthouses." ;
+blg-class:HospitalityAndTemporaryStayStructure a rdfs:Class, ies-ext:StructureByUse ;
+  rdfs:label "Hospitality And Temporary Stay Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that is primarily used for hospitality or temporary accommodation purposes, such as hotels, motels, or guesthouses."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .  
 
-clayer:EducationStructure a rdfs:Class, ies-ext:StructureByUse ;
-  rdfs:label "Education Structure" ;
-  rdfs:comment "A `ies:Structure` that is primarily used for educational purposes, such as schools, colleges, or universities." ;
+blg-class:EducationStructure a rdfs:Class, ies-ext:StructureByUse ;
+  rdfs:label "Education Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that is primarily used for educational purposes, such as schools, colleges, or universities."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:DefenceStructure a rdfs:Class, ies-ext:StructureByUse ; 
-  rdfs:label "Defence Structure" ;
-  rdfs:comment "A `ies:Structure` that is primarily used for defence or military purposes, such as forts, bunkers, or military bases." ;
+blg-class:DefenceStructure a rdfs:Class, ies-ext:StructureByUse ; 
+  rdfs:label "Defence Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that is primarily used for defence or military purposes, such as forts, bunkers, or military bases."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:AttractionOrActivityStructure a rdfs:Class, ies-ext:StructureByUse ;
-  rdfs:label "Attraction Or Activity Structure" ;
-  rdfs:comment "A `ies:Structure` that is primarily used for attractions or activities, such as amusement parks, museums, or entertainment venues." ;
+blg-class:AttractionOrActivityStructure a rdfs:Class, ies-ext:StructureByUse ;
+  rdfs:label "Attraction Or Activity Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that is primarily used for attractions or activities, such as amusement parks, museums, or entertainment venues."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:CommercialAnimalServicesStructure a rdfs:Class, ies-ext:StructureByUse ;
-  rdfs:label "Commercial Animal Services Structure" ;
-  rdfs:comment "A `ies:Structure` that is primarily used for commercial animal services, such as veterinary clinics, pet grooming salons, or animal boarding facilities." ;
+blg-class:CommercialAnimalServicesStructure a rdfs:Class, ies-ext:StructureByUse ;
+  rdfs:label "Commercial Animal Services Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that is primarily used for commercial animal services, such as veterinary clinics, pet grooming salons, or animal boarding facilities."@en-gb ;
   rdfs:subClassOf ies-ext:Structure . 
 
-clayer:CommercialDistributionOrStorageStructure a rdfs:Class, ies-ext:StructureByUse ;
-  rdfs:label "Commercial Distribution Or Storage Structure" ;
-  rdfs:comment "A `ies:Structure` that is primarily used for commercial distribution or storage purposes, such as warehouses, distribution centers, or logistics hubs." ;
+blg-class:CommercialDistributionOrStorageStructure a rdfs:Class, ies-ext:StructureByUse ;
+  rdfs:label "Commercial Distribution Or Storage Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that is primarily used for commercial distribution or storage purposes, such as warehouses, distribution centers, or logistics hubs."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:CommercialOtherStructure a rdfs:Class, ies-ext:StructureByUse ;
-  rdfs:label "Commercial Other Structure" ;
-  rdfs:comment "A `ies:Structure` that is used for commercial purposes not specifically classified under other categories." ;
+blg-class:CommercialOtherStructure a rdfs:Class, ies-ext:StructureByUse ;
+  rdfs:label "Commercial Other Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that is used for commercial purposes not specifically classified under other categories."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:CommercialIndustrialOrManufacturingStructure a rdfs:Class, ies-ext:StructureByUse ; 
-  rdfs:label "Commercial Industrial Or Manufacturing Structure" ;
-  rdfs:comment "A `ies:Structure` that is primarily used for commercial industrial or manufacturing purposes, such as factories, production facilities, or industrial plants." ;
+blg-class:CommercialIndustrialOrManufacturingStructure a rdfs:Class, ies-ext:StructureByUse ; 
+  rdfs:label "Commercial Industrial Or Manufacturing Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that is primarily used for commercial industrial or manufacturing purposes, such as factories, production facilities, or industrial plants."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:CommercialRetailStructure a rdfs:Class, ies-ext:StructureByUse ;
-  rdfs:label "Commercial Retail Structure" ;
-  rdfs:comment "A `ies:Structure` that is primarily used for commercial retail purposes, such as shops, malls, or retail outlets." ;
+blg-class:CommercialRetailStructure a rdfs:Class, ies-ext:StructureByUse ;
+  rdfs:label "Commercial Retail Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that is primarily used for commercial retail purposes, such as shops, malls, or retail outlets."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:CommunityEmergencyServicesStructure a rdfs:Class, ies-ext:StructureByUse ;
-  rdfs:label "Community Emergency Services Structure" ;
-  rdfs:comment "A `ies:Structure` that is primarily used for community emergency services, such as fire stations, police stations, or emergency response centers." ;
+blg-class:CommunityEmergencyServicesStructure a rdfs:Class, ies-ext:StructureByUse ;
+  rdfs:label "Community Emergency Services Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that is primarily used for community emergency services, such as fire stations, police stations, or emergency response centers."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:CommunityFuneralServicesStructure a rdfs:Class, ies-ext:StructureByUse ;    
-  rdfs:label "Community Funeral Services Structure" ;
-  rdfs:comment "A `ies:Structure` that is primarily used for community funeral services, such as funeral homes, crematoriums, or cemeteries." ;
+blg-class:CommunityFuneralServicesStructure a rdfs:Class, ies-ext:StructureByUse ;    
+  rdfs:label "Community Funeral Services Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that is primarily used for community funeral services, such as funeral homes, crematoriums, or cemeteries."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:CommunityOtherStructure a rdfs:Class, ies-ext:StructureByUse ;
-  rdfs:label "Community Other Structure" ;
-  rdfs:comment "A `ies:Structure` that is used for community purposes not specifically classified under other categories." ;
+blg-class:CommunityOtherStructure a rdfs:Class, ies-ext:StructureByUse ;
+  rdfs:label "Community Other Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that is used for community purposes not specifically classified under other categories."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:CommunityReligiousStructure a rdfs:Class, ies-ext:StructureByUse ;
-  rdfs:label "Community Religious Structure" ;
-  rdfs:comment "A `ies:Structure` that is primarily used for religious purposes, such as churches, mosques, temples, or synagogues." ;
+blg-class:CommunityReligiousStructure a rdfs:Class, ies-ext:StructureByUse ;
+  rdfs:label "Community Religious Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that is primarily used for religious purposes, such as churches, mosques, temples, or synagogues."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:AirTransportStructure a rdfs:Class, ies-ext:StructureByUse ;
-  rdfs:label "Air Transport Structure" ;
-  rdfs:comment "A `ies:Structure` that is primarily used for air transport purposes, such as airports, hangars, or air traffic control towers." ;
+blg-class:AirTransportStructure a rdfs:Class, ies-ext:StructureByUse ;
+  rdfs:label "Air Transport Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that is primarily used for air transport purposes, such as airports, hangars, or air traffic control towers."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:WaterTransportStructure a rdfs:Class, ies-ext:StructureByUse ;
-  rdfs:label "Water Transport Structure" ;
-  rdfs:comment "A `ies:Structure` that is primarily used for water transport purposes, such as ports, docks, or marinas." ;
+blg-class:WaterTransportStructure a rdfs:Class, ies-ext:StructureByUse ;
+  rdfs:label "Water Transport Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that is primarily used for water transport purposes, such as ports, docks, or marinas."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:RoadTrackOrPathTransportStructure a rdfs:Class, ies-ext:StructureByUse ;
-  rdfs:label "Road Track Or Path Transport Structure" ;
-  rdfs:comment "A `ies:Structure` that is primarily used for road, track, or path transport purposes, such as roads, bridges, or tunnels." ;
+blg-class:RoadTrackOrPathTransportStructure a rdfs:Class, ies-ext:StructureByUse ;
+  rdfs:label "Road Track Or Path Transport Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that is primarily used for road, track, or path transport purposes, such as roads, bridges, or tunnels."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
-clayer:RailTransportStructure a rdfs:Class, ies-ext:StructureByUse ;
-  rdfs:label "Rail Transport Structure" ;
-  rdfs:comment "A `ies:Structure` that is primarily used for rail transport purposes, such as railway stations, rail yards, or maintenance depots." ;
+blg-class:RailTransportStructure a rdfs:Class, ies-ext:StructureByUse ;
+  rdfs:label "Rail Transport Structure"@en-gb ;
+  rdfs:comment "A `ies:Structure` that is primarily used for rail transport purposes, such as railway stations, rail yards, or maintenance depots."@en-gb ;
   rdfs:subClassOf ies-ext:Structure .
 
 ############################ Building By Top Level Feature ##############################
 
-clayer:BuildingWithMadeSurface a rdfs:Class, building:ClassOfBuildingByTopLevelFeature ;
-  rdfs:label "Building And Made Surface" ;
-  rdfs:comment "A BuiltEntity that is a man‑made surface which simultaneously serves as the roof to a Building below." ;
+blg-class:BuildingWithMadeSurface a rdfs:Class, building:ClassOfBuildingByTopLevelFeature ;
+  rdfs:label "Building And Made Surface"@en-gb ;
+  rdfs:comment "A `building:Building` that is a man‑made surface which simultaneously serves as the roof to a Building below."@en-gb ;
   rdfs:subClassOf building:Building .
 
-clayer:BuildingWithCarParkOnRoof a rdfs:Class, building:ClassOfBuildingByTopLevelFeature ;
-  rdfs:label "Building With Car Park On Roof" ;
-  rdfs:comment "A ArtificialFeature that is the temporal condition of a Building whose roof is used as a car‑parking surface." ;
+blg-class:BuildingWithCarParkOnRoof a rdfs:Class, building:ClassOfBuildingByTopLevelFeature ;
+  rdfs:label "Building With Car Park On Roof"@en-gb ;
+  rdfs:comment "A `building:Building` that is the temporal condition of a Building whose roof is used as a car‑parking surface."@en-gb ;
   rdfs:subClassOf building:Building .
 
-clayer:BuildingWithPathOnRoof a rdfs:Class, building:ClassOfBuildingByTopLevelFeature ;
-  rdfs:label "Building With Path On Roof" ;
-  rdfs:comment "A ArtificialFeature that is the temporal condition of a Building whose roof provides a pedestrian pathway." ;
+blg-class:BuildingWithPathOnRoof a rdfs:Class, building:ClassOfBuildingByTopLevelFeature ;
+  rdfs:label "Building With Path On Roof"@en-gb ;
+  rdfs:comment "A `building:Building` that is the temporal condition of a Building whose roof provides a pedestrian pathway."@en-gb ;
   rdfs:subClassOf building:Building .
 
-clayer:BuildingWithDovecot a rdfs:Class, building:ClassOfBuildingByTopLevelFeature ;
-  rdfs:label "Building And Dovecot" ;
-  rdfs:comment "A ArtificialFeature that is the temporal condition of a Building equipped with internal provision for dovecote roosting." ;
+blg-class:BuildingWithDovecot a rdfs:Class, building:ClassOfBuildingByTopLevelFeature ;
+  rdfs:label "Building And Dovecot"@en-gb ;
+  rdfs:comment "A `building:Building` that is the temporal condition of a Building equipped with internal provision for dovecote roosting."@en-gb ;
   rdfs:subClassOf building:Building .
 
-clayer:BuildingWithLight a rdfs:Class, building:ClassOfBuildingByTopLevelFeature ;
-  rdfs:label "Building And Light" ;
-  rdfs:comment "A ArtificialFeature that is the temporal condition of a Building equipped with a light for illuminating surrounding areas." ;
+blg-class:BuildingWithLight a rdfs:Class, building:ClassOfBuildingByTopLevelFeature ;
+  rdfs:label "Building And Light"@en-gb ;
+  rdfs:comment "A `building:Building` that is the temporal condition of a Building equipped with a light for illuminating surrounding areas."@en-gb ;
   rdfs:subClassOf building:Building .
 
 ########################## Building By Completion Status ##############################
 
-clayer:BuildingUnderConstruction a rdfs:Class, building:ClassOfBuildingByCompletionStatus ;
-  rdfs:label "Building Under Construction" ;
-  rdfs:comment "A Building that is the temporal condition of a Building while construction is in progress and completion has not yet occurred." ;
+blg-class:BuildingUnderConstruction a rdfs:Class, building:ClassOfBuildingByCompletionStatus ;
+  rdfs:label "Building Under Construction"@en-gb ;
+  rdfs:comment "A Building that is the temporal condition of a Building while construction is in progress and completion has not yet occurred."@en-gb ;
   rdfs:subClassOf building:Building .
 
-clayer:RuinedBuilding a rdfs:Class, building:ClassOfBuildingByCompletionStatus ;
-  rdfs:label "Ruined Building" ;
-  rdfs:comment "A Building that is the temporal condition of a Building when much of its fabric has decayed or collapsed so it is no longer fully functional." ;
+blg-class:RuinedBuilding a rdfs:Class, building:ClassOfBuildingByCompletionStatus ;
+  rdfs:label "Ruined Building"@en-gb ;
+  rdfs:comment "A Building that is the temporal condition of a Building when much of its fabric has decayed or collapsed so it is no longer fully functional."@en-gb ;
   rdfs:subClassOf building:Building .
 
 ########################### Building By Risk Grade ##############################
 
-#Conventional
-#HighRise
-#Traditional
-#System-Built
-#Protected
-clayer:ConventionalBuilding a rdfs:Class, building:ClassOfBuildingByRiskGrade ;
-  rdfs:label "Conventional Building" ;
-  rdfs:comment "A Building that is classified as conventional in terms of its risk grade, typically indicating standard construction methods and materials without special risk considerations." ;
+blg-class:ConventionalBuilding a rdfs:Class, building:ClassOfBuildingByRiskGrade ;
+  rdfs:label "Conventional Building"@en-gb ;
+  rdfs:comment "A Building that is classified as conventional in terms of its risk grade, typically indicating standard construction methods and materials without special risk considerations."@en-gb ;
   rdfs:subClassOf building:Building .
 
-clayer:HighRiseBuilding a rdfs:Class, building:ClassOfBuildingByRiskGrade ;
-  rdfs:label "High Rise Building" ;
-  rdfs:comment "A Building that is classified as high rise in terms of its risk grade, generally defined as a building significantly taller than the surrounding structures, often requiring special safety and evacuation measures." ;
+blg-class:HighRiseBuilding a rdfs:Class, building:ClassOfBuildingByRiskGrade ;
+  rdfs:label "High Rise Building"@en-gb ;
+  rdfs:comment "A Building that is classified as high rise in terms of its risk grade, generally defined as a building significantly taller than the surrounding structures, often requiring special safety and evacuation measures."@en-gb ;
   rdfs:subClassOf building:Building .
 
-clayer:TraditionalBuilding a rdfs:Class, building:ClassOfBuildingByRiskGrade ;
-  rdfs:label "Traditional Building" ;
-  rdfs:comment "A Building that is classified as traditional in terms of its risk grade, typically reflecting historical construction techniques and materials that may present unique preservation and safety challenges." ;
+blg-class:TraditionalBuilding a rdfs:Class, building:ClassOfBuildingByRiskGrade ;
+  rdfs:label "Traditional Building"@en-gb ;
+  rdfs:comment "A Building that is classified as traditional in terms of its risk grade, typically reflecting historical construction techniques and materials that may present unique preservation and safety challenges."@en-gb ;
   rdfs:subClassOf building:Building .
 
-clayer:SystemBuiltBuilding a rdfs:Class, building:ClassOfBuildingByRiskGrade ;
-  rdfs:label "System-Built Building" ;
-  rdfs:comment "A Building that is classified as system-built in terms of its risk grade, indicating construction using prefabricated components or modular systems that may influence structural integrity and safety assessments." ;
+blg-class:SystemBuiltBuilding a rdfs:Class, building:ClassOfBuildingByRiskGrade ;
+  rdfs:label "System-Built Building"@en-gb ;
+  rdfs:comment "A Building that is classified as system-built in terms of its risk grade, indicating construction using prefabricated components or modular systems that may influence structural integrity and safety assessments."@en-gb ;
   rdfs:subClassOf building:Building . 
 
-clayer:ProtectedBuilding a rdfs:Class, building:ClassOfBuildingByRiskGrade ;
-  rdfs:label "Protected Building" ;
-  rdfs:comment "A Building that is classified as protected in terms of its risk grade, often denoting structures that are legally safeguarded due to their historical, architectural, or cultural significance, which may impose restrictions on modifications and require specialized maintenance." ;
+blg-class:ProtectedBuilding a rdfs:Class, building:ClassOfBuildingByRiskGrade ;
+  rdfs:label "Protected Building"@en-gb ;
+  rdfs:comment "A Building that is classified as protected in terms of its risk grade, often denoting structures that are legally safeguarded due to their historical, architectural, or cultural significance, which may impose restrictions on modifications and require specialized maintenance."@en-gb ;
   rdfs:subClassOf building:Building .
 
 ########################## Building By Connectivity #################################
@@ -273,435 +259,452 @@ clayer:ProtectedBuilding a rdfs:Class, building:ClassOfBuildingByRiskGrade ;
 #UnderConstructionState
 #DerelictState
 
-clayer:EndConnectedBuilding a rdfs:Class, building:ClassOfBuildingByConnectivity ;
-  rdfs:label "End Connected Building" ;
-  rdfs:comment "A Building that is connected to one or more of its neighbours at its end" ;
+blg-class:EndConnectedBuilding a rdfs:Class, building:ClassOfBuildingByConnectivity ;
+  rdfs:label "End Connected Building"@en-gb ;
+  rdfs:comment "A Building that is connected to one or more of its neighbours at its end"@en-gb ;
   rdfs:subClassOf building:Building .
 
-clayer:MultiConnectedBuilding a rdfs:Class, building:ClassOfBuildingByConnectivity ;
-  rdfs:label "Multi Connected Building" ;
-  rdfs:comment "A Building that is connected to more than one neighbouring Building" ;
+blg-class:MultiConnectedBuilding a rdfs:Class, building:ClassOfBuildingByConnectivity ;
+  rdfs:label "Multi Connected Building"@en-gb ;
+  rdfs:comment "A Building that is connected to more than one neighbouring Building"@en-gb ;
   rdfs:subClassOf building:Building .
 
-clayer:StandaloneBuilding a rdfs:Class, building:ClassOfBuildingByConnectivity ;
-  rdfs:label "Standalone Building" ;
-  rdfs:comment "A Building that is not connected to any neighbouring Buildings" ;
+blg-class:StandaloneBuilding a rdfs:Class, building:ClassOfBuildingByConnectivity ;
+  rdfs:label "Standalone Building"@en-gb ;
+  rdfs:comment "A Building that is not connected to any neighbouring Buildings"@en-gb ;
   rdfs:subClassOf building:Building .
 
-clayer:SemiConnectedBuilding a rdfs:Class, building:ClassOfBuildingByConnectivity ;
-  rdfs:label "Semi Connected Building" ;
-  rdfs:comment "A Building that is connected to exactly one neighbouring Building" ;
+blg-class:SemiConnectedBuilding a rdfs:Class, building:ClassOfBuildingByConnectivity ;
+  rdfs:label "Semi Connected Building"@en-gb ;
+  rdfs:comment "A Building that is connected to exactly one neighbouring Building"@en-gb ;
   rdfs:subClassOf building:Building .
 
 ########################## Building By Built Status ################################
 
-clayer:BuildingComplete a rdfs:Class, building:ClassOfBuildingByBuiltStatus ;
-  rdfs:label "Building Complete" ;
-  rdfs:comment "A Building whose construction is complete" ;
+blg-class:BuildingComplete a rdfs:Class, building:ClassOfBuildingByBuiltStatus ;
+  rdfs:label "Building Complete"@en-gb ;
+  rdfs:comment "A Building whose construction is complete"@en-gb ;
   rdfs:subClassOf building:Building .
 
-clayer:UnoccupiedBuilding a rdfs:Class, building:ClassOfBuildingByBuiltStatus ;
-  rdfs:label "Unoccupied Building" ;
-  rdfs:comment "A Building that currently has no occupants" ;
+blg-class:UnoccupiedBuilding a rdfs:Class, building:ClassOfBuildingByBuiltStatus ;
+  rdfs:label "Unoccupied Building"@en-gb ;
+  rdfs:comment "A Building that currently has no occupants"@en-gb ;
   rdfs:subClassOf building:Building .
 
-clayer:PrebuiltBuilding a rdfs:Class, building:ClassOfBuildingByBuiltStatus ;
-  rdfs:label "Prebuilt Building" ;
-  rdfs:comment "A Building that is manufactured or assembled off-site prior to installation" ;
+blg-class:Prebuilding a rdfs:Class, building:ClassOfBuildingByBuiltStatus ;
+  rdfs:label "Prebuild"@en-gb ;
+  rdfs:comment "A Building that is is under construction, reconstruction, or redevelopment."@en-gb ;
   rdfs:subClassOf building:Building .
 
-clayer:HistoricBuilding a rdfs:Class, building:ClassOfBuildingByBuiltStatus ;
-  rdfs:label "Historic Building" ;
-  rdfs:comment "A Building recognised as historic due to age, heritage, or cultural significance" ;
+blg-class:HistoricBuilding a rdfs:Class, building:ClassOfBuildingByBuiltStatus ;
+  rdfs:label "Historic Building"@en-gb ;
+  rdfs:comment "A Building recognised as historic due to age, heritage, or cultural significance"@en-gb ;
   rdfs:subClassOf building:Building .
 
-clayer:OccupiedBuilding a rdfs:Class, building:ClassOfBuildingByBuiltStatus ;
-  rdfs:label "Occupied Building" ;
-  rdfs:comment "A Building that currently has one or more occupants" ;
+blg-class:OccupiedBuilding a rdfs:Class, building:ClassOfBuildingByBuiltStatus ;
+  rdfs:label "Occupied Building"@en-gb ;
+  rdfs:comment "A Building that currently has one or more occupants"@en-gb ;
   rdfs:subClassOf building:Building .
 
 ########################## Building Unit By Built Form ##############################
-clayer:DetachedBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByBuiltForm ;
-  rdfs:label "Detached Building Unit" ;
-  rdfs:comment "A Building Unit that is a self-contained residence that does not share any walls with another residence." ;
+blg-class:DetachedBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByBuiltForm ;
+  rdfs:label "Detached Building Unit"@en-gb ;
+  rdfs:comment "A Building Unit that is a self-contained residence that does not share any walls with another residence."@en-gb ;
   rdfs:subClassOf building:BuildingUnit .
 
-clayer:SemiDetachedBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByBuiltForm ;
-  rdfs:label "Semi-Detached Building Unit" ;
-  rdfs:comment "A Building Unit that is a residence sharing one common wall with another residence." ;
+blg-class:SemiDetachedBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByBuiltForm ;
+  rdfs:label "Semi-Detached Building Unit"@en-gb ;
+  rdfs:comment "A Building Unit that is a residence sharing one common wall with another residence."@en-gb ;
   rdfs:subClassOf building:BuildingUnit . 
 
-clayer:EndOfTerraceBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByBuiltForm ;
-  rdfs:label "End Of Terrace Building Unit" ;
-  rdfs:comment "A Building Unit that is a residence located at the end of a row of connected residences, sharing one common wall with another residence." ;
+blg-class:EndOfTerraceBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByBuiltForm ;
+  rdfs:label "End Of Terrace Building Unit"@en-gb ;
+  rdfs:comment "A Building Unit that is a residence located at the end of a row of connected residences, sharing one common wall with another residence."@en-gb ;
   rdfs:subClassOf building:BuildingUnit .
 
-clayer:MidTerraceBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByBuiltForm ;
-  rdfs:label "Mid Terrace Building Unit" ;
-  rdfs:comment "A Building Unit that is a residence located in the middle of a row of connected residences, sharing common walls with two adjacent residences." ;
+blg-class:MidTerraceBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByBuiltForm ;
+  rdfs:label "Mid Terrace Building Unit"@en-gb ;
+  rdfs:comment "A Building Unit that is a residence located in the middle of a row of connected residences, sharing common walls with two adjacent residences."@en-gb ;
   rdfs:subClassOf building:BuildingUnit .
 
-clayer:EnclosedEndOfTerrace a rdfs:Class, building:ClassOfBuildingUnitByBuiltForm ;
+blg-class:EnclosedEndOfTerrace a rdfs:Class, building:ClassOfBuildingUnitByBuiltForm ;
     rdfs:label "Enclosed End Of Terrace"@en-gb ;
-    rdfs:comment "A Building Unit that is at the end of a row, but has two rather than three external walls.  This could be through some addition like a conservatory." ;
+    rdfs:comment "A Building Unit that is at the end of a row, but has two rather than three external walls.  This could be through some addition like a conservatory."@en-gb ;
     rdfs:subClassOf building:BuildingUnit .
 
-clayer:EnclosedMidTerrace a building:ClassOfBuildingUnitByBuiltForm ;
+blg-class:EnclosedMidTerrace a building:ClassOfBuildingUnitByBuiltForm ;
     rdfs:label "Enclosed Mid Terrace"@en-gb ;
-    rdfs:comment "A Building Unit that is not at the end of a row, but has one rather than two external walls.  This could be through some addition like a conservatory." ;
+    rdfs:comment "A Building Unit that is not at the end of a row, but has one rather than two external walls.  This could be through some addition like a conservatory."@en-gb ;
     rdfs:subClassOf building:BuildingUnit .
 
 ########################### Building Unit By Dwelling Type ##############################
 
-clayer:Bungalow a building:ClassOfBuildingUnitByDwellingType ;
+blg-class:Bungalow a building:ClassOfBuildingUnitByDwellingType ;
     rdfs:label "Bungalow"@en-gb ;
-    rdfs:comment "A `building:BuildingUnit` that is a type of low-rise residential building, typically consisting of a single story or a partial second story built into a sloped roof. Bungalows are characterised by their compact layout, often featuring a broad, covered porch, wide eaves, and a low-pitched roof." ;
+    rdfs:comment "A `building:BuildingUnit` that is a type of low-rise residential building, typically consisting of a single story or a partial second story built into a sloped roof. Bungalows are characterised by their compact layout, often featuring a broad, covered porch, wide eaves, and a low-pitched roof."@en-gb ;
     rdfs:subClassOf building:BuildingUnit .
 
-clayer:Flat a building:ClassOfBuildingUnitByDwellingType ;
+blg-class:Flat a building:ClassOfBuildingUnitByDwellingType ;
     rdfs:label "Flat"@en-gb ;
-    rdfs:comment "A `building:BuildingUnit` that is a unit within a larger building, typically consisting of multiple rooms such as a living area, kitchen, bathroom, and one or more bedrooms. " ;
+    rdfs:comment "A `building:BuildingUnit` that is a unit within a larger building, typically consisting of multiple rooms such as a living area, kitchen, bathroom, and one or more bedrooms. "@en-gb ;
     rdfs:subClassOf building:BuildingUnit .
 
-clayer:House a building:ClassOfBuildingUnitByDwellingType ;
+blg-class:House a building:ClassOfBuildingUnitByDwellingType ;
     rdfs:label "House"@en-gb ;
-    rdfs:comment "A `building:BuildingUnit` that is a class of self-contained residential dwelling which designed primarily for living purposes, typically intended to accommodate a single household or family." ;
+    rdfs:comment "A `building:BuildingUnit` that is a class of self-contained residential dwelling which designed primarily for living purposes, typically intended to accommodate a single household or family."@en-gb ;
     rdfs:subClassOf building:BuildingUnit .
 
-clayer:Maisonette a building:ClassOfBuildingUnitByDwellingType ;
+blg-class:Maisonette a building:ClassOfBuildingUnitByDwellingType ;
     rdfs:label "Maisonette"@en-gb ;
-    rdfs:comment "A `building:BuildingUnit` that is a self-contained residential dwelling that occupies part of a larger `building:Building` and typically spans two or more floors. Maisonettes often have their own private entrance from the outside, rather than a shared hallway or lobby. It combines elements of both a house and an apartment, often featuring internal stairs and sometimes a small outdoor space like a balcony or garden." ;
+    rdfs:comment "A `building:BuildingUnit` that is a self-contained residential dwelling that occupies part of a larger `building:Building` and typically spans two or more floors. Maisonettes often have their own private entrance from the outside, rather than a shared hallway or lobby. It combines elements of both a house and an apartment, often featuring internal stairs and sometimes a small outdoor space like a balcony or garden."@en-gb ;
     rdfs:subClassOf building:BuildingUnit .
 
-clayer:ParkHome a building:ClassOfBuildingUnitByDwellingType ;
+blg-class:ParkHome a building:ClassOfBuildingUnitByDwellingType ;
     rdfs:label "Park Home"@en-gb ;
-    rdfs:comment "A `building:BuildingUnit` that is a single-storey, detached residential `ies-ext:StructureUnit` situated within private or local authority-run parks." ;
+    rdfs:comment "A `building:BuildingUnit` that is a single-storey, detached residential `ies-ext:StructureUnit` situated within private or local authority-run parks."@en-gb ;
     rdfs:subClassOf building:BuildingUnit .
 
 ########################### Building Unit By Functional Purpose ##############################
 
-clayer:ResidentialBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByFunctionalPurpose ;
-    rdfs:label "Residential Building Unit" ;
-    rdfs:comment "A Building Unit that is designed and used primarily for residential purposes, providing living accommodations for individuals or families." ;
+blg-class:ResidentialBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByFunctionalPurpose ;
+    rdfs:label "Residential Building Unit"@en-gb ;
+    rdfs:comment "A Building Unit that is designed and used primarily for residential purposes, providing living accommodations for individuals or families."@en-gb ;
     rdfs:subClassOf building:BuildingUnit .
 
-clayer:CommercialBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByFunctionalPurpose ;
-    rdfs:label "Commercial Building Unit" ;
-    rdfs:comment "A Building Unit that is designed and used primarily for commercial purposes, such as offices, retail spaces, or service establishments." ;
+blg-class:CommercialBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByFunctionalPurpose ;
+    rdfs:label "Commercial Building Unit"@en-gb ;
+    rdfs:comment "A Building Unit that is designed and used primarily for commercial purposes, such as offices, retail spaces, or service establishments."@en-gb ;
     rdfs:subClassOf building:BuildingUnit .
 
-clayer:IndustrialBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByFunctionalPurpose ;
-    rdfs:label "Industrial Building Unit" ;
-    rdfs:comment "A Building Unit that is designed and used primarily for industrial purposes, such as manufacturing, warehousing, or distribution." ;
+blg-class:IndustrialBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByFunctionalPurpose ;
+    rdfs:label "Industrial Building Unit"@en-gb ;
+    rdfs:comment "A Building Unit that is designed and used primarily for industrial purposes, such as manufacturing, warehousing, or distribution."@en-gb ;
     rdfs:subClassOf building:BuildingUnit .
 
 ########################### Building Unit By Tenure ##############################
 
-clayer:OwnerOccupiedBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByTenure ;
-    rdfs:label "Owner Occupied Building Unit" ;
-    rdfs:comment "A Building Unit that is occupied by the individual or entity that owns it." ;
+blg-class:OwnerOccupiedBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByTenure ;
+    rdfs:label "Owner Occupied Building Unit"@en-gb ;
+    rdfs:comment "A Building Unit that is occupied by the individual or entity that owns it."@en-gb ;
     rdfs:subClassOf building:BuildingUnit .
 
 # private rental sector
-clayer:PrivatelyRentedBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByTenure ;
-    rdfs:label "Privately Rented Building Unit" ;
-    rdfs:comment "A Building Unit that is rented out by a private landlord to tenants." ;
+blg-class:PrivatelyRentedBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByTenure ;
+    rdfs:label "Privately Rented Building Unit"@en-gb ;
+    rdfs:comment "A Building Unit that is rented out by a private landlord to tenants."@en-gb ;
     rdfs:subClassOf building:BuildingUnit . 
 
 # social housing
-clayer:SocialHousingBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByTenure ;
-    rdfs:label "Social Housing Building Unit" ;
-    rdfs:comment "A Building Unit that is provided by government or non-profit organizations to individuals or families in need of affordable housing." ;
+blg-class:SocialHousingBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByTenure ;
+    rdfs:label "Social Housing Building Unit"@en-gb ;
+    rdfs:comment "A Building Unit that is provided by government or non-profit organizations to individuals or families in need of affordable housing."@en-gb ;
+    rdfs:subClassOf building:BuildingUnit .
+
+########################## Building Unit By Provision Of Heating ##############################
+
+blg-class:BuildingUnitNotServicedWithHeating a rdfs:Class, building:ClassOfBuildingUnitByPresenceOfHeating ;
+    rdfs:label "Building Unit Not Serviced With Heating"@en-gb ;
+    rdfs:comment "A Building Unit that does not have a heating system installed or provided."@en-gb ;
+    rdfs:subClassOf building:BuildingUnit .
+
+blg-class:BuildingUnitServicedWithHeating a rdfs:Class, building:ClassOfBuildingUnitByPresenceOfHeating ;
+    rdfs:label "Building Unit Serviced With Heating"@en-gb ;
+    rdfs:comment "A Building Unit that has a heating system installed or provided."@en-gb ;
     rdfs:subClassOf building:BuildingUnit .
 
 ########################### Roofing By Construction #######################
 
-clayer:FlatRoof a rdfs:Class, building:ClassOfRoofingByConstruction ;
-  rdfs:label "Flat Roof" ;
-  rdfs:comment "Roofing that is predominantly comprised of faces with a pitch value of ≤ 15° (OS NGD Roof Shape: Flat)." ;   
+blg-class:FlatRoof a rdfs:Class, building:ClassOfRoofingByConstruction ;
+  rdfs:label "Flat Roof"@en-gb ;
+  rdfs:comment "Roofing that is predominantly comprised of faces with a pitch value of ≤ 15° (OS NGD Roof Shape: Flat)."@en-gb ;   
   rdfs:subClassOf building:Roofing .
 
-clayer:PitchedRoof a rdfs:Class, building:ClassOfRoofingByConstruction ;
-  rdfs:label "Pitched Roof" ;
-  rdfs:comment "Roofing that is predominantly comprised of faces with a pitch value of > 15° (OS NGD Roof Shape: Pitched)." ;
+blg-class:PitchedRoof a rdfs:Class, building:ClassOfRoofingByConstruction ;
+  rdfs:label "Pitched Roof"@en-gb ;
+  rdfs:comment "Roofing that is predominantly comprised of faces with a pitch value of > 15° (OS NGD Roof Shape: Pitched)."@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-clayer:MixedRoof a building:RoofByShape ;
+blg-class:MixedRoof a building:RoofByShape ;
   rdfs:subClassOf building:Roofing ;
-  rdfs:label "Mixed Roof" ;
-  rdfs:comment "Roofing that is comprised of multiple faces with different pitch and aspect values; there is no one predominant shape due to near-equal areas of flat (≤ 15°) and pitched (> 15°) faces (OS NGD Roof Shape: Mixed)." .
+  rdfs:label "Mixed Roof"@en-gb ;
+  rdfs:comment "Roofing that is comprised of multiple faces with different pitch and aspect values; there is no one predominant shape due to near-equal areas of flat (≤ 15°) and pitched (> 15°) faces (OS NGD Roof Shape: Mixed)."@en-gb .
 
-clayer:RoofRooms a rdfs:Class, building:ClassOfRoofingByConstruction ;
-  rdfs:label "Roof Rooms" ;
-  rdfs:comment "A Roofing construction that incorporates habitable rooms within the roof structure" ;
+blg-class:RoofRooms a rdfs:Class, building:ClassOfRoofingByConstruction ;
+  rdfs:label "Roof Rooms"@en-gb ;
+  rdfs:comment "A Roofing construction that incorporates habitable rooms within the roof structure"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-clayer:ThatchedRoof a rdfs:Class, building:ClassOfRoofingByConstruction ;
-  rdfs:label "Thatched Roof" ;
-  rdfs:comment "A Roofing construction that uses thatch as the primary covering material" ;
+blg-class:ThatchedRoof a rdfs:Class, building:ClassOfRoofingByConstruction ;
+  rdfs:label "Thatched Roof"@en-gb ;
+  rdfs:comment "A Roofing construction that uses thatch as the primary covering material"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
 ########################### Roofing By Insulation Location ##################
 
-clayer:CeilingInsulated a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
-  rdfs:label "Ceiling Insulated" ;
-  rdfs:comment "A Roofing specification in which insulation is located at the ceiling level" ;
+blg-class:CeilingInsulated a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
+  rdfs:label "Ceiling Insulated"@en-gb ;
+  rdfs:comment "A Roofing specification in which insulation is located at the ceiling level"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-clayer:Insulated a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
-  rdfs:label "Insulated" ;
-  rdfs:comment "A Roofing specification that includes insulation without specifying its precise location" ;
+blg-class:Insulated a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
+  rdfs:label "Insulated"@en-gb ;
+  rdfs:comment "A Roofing specification that includes insulation without specifying its precise location"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-clayer:AdditionalInsulation a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
-  rdfs:label "Insulated" ;
-  rdfs:comment "A Roofing specification that includes some additional insulation without specifying its precise location" ;
+blg-class:AdditionalInsulation a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
+  rdfs:label "Insulated"@en-gb ;
+  rdfs:comment "A Roofing specification that includes some additional insulation without specifying its precise location"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-clayer:InsulatedAtRafters a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
-  rdfs:label "Insulated At Rafters" ;
-  rdfs:comment "A Roofing specification in which insulation is located at the rafters" ;
+blg-class:InsulatedAtRafters a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
+  rdfs:label "Insulated At Rafters"@en-gb ;
+  rdfs:comment "A Roofing specification in which insulation is located at the rafters"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-clayer:InsulatedWithThatched a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
-  rdfs:label "Insulated With Thatched" ;
-  rdfs:comment "A Roofing specification where thatching material provides insulation" ;
+blg-class:InsulatedWithThatched a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
+  rdfs:label "Insulated With Thatched"@en-gb ;
+  rdfs:comment "A Roofing specification where thatching material provides insulation"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-clayer:LimitedInsulation a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
-  rdfs:label "Limited Insulation" ;
-  rdfs:comment "A Roofing specification with only limited insulation present" ;
+blg-class:LimitedInsulation a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
+  rdfs:label "Limited Insulation"@en-gb ;
+  rdfs:comment "A Roofing specification with only limited insulation present"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-clayer:LoftInsulation a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
-  rdfs:label "Loft Insulation" ;
-  rdfs:comment "A Roofing specification in which insulation is located within the loft space" ;
+blg-class:LoftInsulation a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
+  rdfs:label "Loft Insulation"@en-gb ;
+  rdfs:comment "A Roofing specification in which insulation is located within the loft space"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-clayer:NoInsulationInRoof a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
-  rdfs:label "No Insulation In Roof" ;
-  rdfs:comment "A Roofing specification in which no insulation is present in the roof" ;
+blg-class:NoInsulationInRoof a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
+  rdfs:label "No Insulation In Roof"@en-gb ;
+  rdfs:comment "A Roofing specification in which no insulation is present in the roof"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-clayer:ThatchedWithAdditionalInsulation a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
-  rdfs:label "Thatched With Additional Insulation" ;
-  rdfs:comment "A Roofing specification where thatching is supplemented with additional insulation" ;
+blg-class:ThatchedWithAdditionalInsulation a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
+  rdfs:label "Thatched With Additional Insulation"@en-gb ;
+  rdfs:comment "A Roofing specification where thatching is supplemented with additional insulation"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
 ########################### Roofing By Insulation Thickness ##################
 
-clayer:0mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
-  rdfs:label "0mm Roofing Insulation" ;
-  rdfs:comment "A Roofing specification that has 0mm of insulation thickness" ;
+blg-class:0mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "0mm Roofing Insulation"@en-gb ;
+  rdfs:comment "A Roofing specification that has 0mm of insulation thickness"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-clayer:100mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
-  rdfs:label "100mm Roofing Insulation" ;
-  rdfs:comment "A Roofing specification that has 100mm of insulation thickness" ;
+blg-class:100mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "100mm Roofing Insulation"@en-gb ;
+  rdfs:comment "A Roofing specification that has 100mm of insulation thickness"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-clayer:12mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
-  rdfs:label "12mm Roofing Insulation" ;
-  rdfs:comment "A Roofing specification that has 12mm of insulation thickness" ;
+blg-class:12mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "12mm Roofing Insulation"@en-gb ;
+  rdfs:comment "A Roofing specification that has 12mm of insulation thickness"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-clayer:150mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
-  rdfs:label "150mm Roofing Insulation" ;
-  rdfs:comment "A Roofing specification that has 150mm of insulation thickness" ;
+blg-class:150mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "150mm Roofing Insulation"@en-gb ;
+  rdfs:comment "A Roofing specification that has 150mm of insulation thickness"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-clayer:200mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
-  rdfs:label "200mm Roofing Insulation" ;
-  rdfs:comment "A Roofing specification that has 200mm of insulation thickness" ;
+blg-class:200mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "200mm Roofing Insulation"@en-gb ;
+  rdfs:comment "A Roofing specification that has 200mm of insulation thickness"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-clayer:250mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
-  rdfs:label "250mm Roofing Insulation" ;
-  rdfs:comment "A Roofing specification that has 250mm of insulation thickness" ;
+blg-class:250mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "250mm Roofing Insulation"@en-gb ;
+  rdfs:comment "A Roofing specification that has 250mm of insulation thickness"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-clayer:25mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
-  rdfs:label "25mm Roofing Insulation" ;
-  rdfs:comment "A Roofing specification that has 25mm of insulation thickness" ;
+blg-class:25mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "25mm Roofing Insulation"@en-gb ;
+  rdfs:comment "A Roofing specification that has 25mm of insulation thickness"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-clayer:270mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
-  rdfs:label "270mm Roofing Insulation" ;
-  rdfs:comment "A Roofing specification that has 270mm of insulation thickness" ;
+blg-class:270mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "270mm Roofing Insulation"@en-gb ;
+  rdfs:comment "A Roofing specification that has 270mm of insulation thickness"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-clayer:300mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
-  rdfs:label "300mm Roofing Insulation" ;
-  rdfs:comment "A Roofing specification that has 300mm of insulation thickness" ;
+blg-class:300mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "300mm Roofing Insulation"@en-gb ;
+  rdfs:comment "A Roofing specification that has 300mm of insulation thickness"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-clayer:350mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
-  rdfs:label "350mm Roofing Insulation" ;
-  rdfs:comment "A Roofing specification that has 350mm of insulation thickness" ;
+blg-class:350mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "350mm Roofing Insulation"@en-gb ;
+  rdfs:comment "A Roofing specification that has 350mm of insulation thickness"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-clayer:400mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
-  rdfs:label "400mm Roofing Insulation" ;
-  rdfs:comment "A Roofing specification that has 400mm of insulation thickness" ;
+blg-class:400mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "400mm Roofing Insulation"@en-gb ;
+  rdfs:comment "A Roofing specification that has 400mm of insulation thickness"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-clayer:50mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
-  rdfs:label "50mm Roofing Insulation" ;
-  rdfs:comment "A Roofing specification that has 50mm of insulation thickness" ;
+blg-class:50mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "50mm Roofing Insulation"@en-gb ;
+  rdfs:comment "A Roofing specification that has 50mm of insulation thickness"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-clayer:75mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
-  rdfs:label "75mm Roofing Insulation" ;
-  rdfs:comment "A Roofing specification that has 75mm of insulation thickness" ;
+blg-class:75mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "75mm Roofing Insulation"@en-gb ;
+  rdfs:comment "A Roofing specification that has 75mm of insulation thickness"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-clayer:MoreThan300mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
-  rdfs:label "More Than 300mm Roofing Insulation" ;
-  rdfs:comment "A Roofing specification that has more than 300mm of insulation thickness" ;
+blg-class:MoreThan300mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "More Than 300mm Roofing Insulation"@en-gb ;
+  rdfs:comment "A Roofing specification that has more than 300mm of insulation thickness"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-clayer:MoreThan400mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
-  rdfs:label "More Than 400mm Roofing Insulation" ;
-  rdfs:comment "A Roofing specification that has more than 400mm of insulation thickness" ;
+blg-class:MoreThan400mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
+  rdfs:label "More Than 400mm Roofing Insulation"@en-gb ;
+  rdfs:comment "A Roofing specification that has more than 400mm of insulation thickness"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
 ########################### Roof By Orientation ##############################
 
-clayer:NorthFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
-    rdfs:label "North Facing Roof" ;
-    rdfs:comment "Roofing that faces north." ;
+blg-class:NorthFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
+    rdfs:label "North Facing Roof"@en-gb ;
+    rdfs:comment "Roofing that faces north."@en-gb ;
     rdfs:subClassOf building:Roofing .
 
-clayer:SouthFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
-    rdfs:label "South Facing Roof" ;
-    rdfs:comment "Roofing that faces south." ;
+blg-class:SouthFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
+    rdfs:label "South Facing Roof"@en-gb ;
+    rdfs:comment "Roofing that faces south."@en-gb ;
     rdfs:subClassOf building:Roofing .
 
-clayer:EastFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
-    rdfs:label "East Facing Roof" ;
-    rdfs:comment "Roofing that faces east." ;
+blg-class:EastFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
+    rdfs:label "East Facing Roof"@en-gb ;
+    rdfs:comment "Roofing that faces east."@en-gb ;
     rdfs:subClassOf building:Roofing .
 
-clayer:WestFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
-    rdfs:label "West Facing Roof" ;
-    rdfs:comment "Roofing that faces west." ;
+blg-class:WestFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
+    rdfs:label "West Facing Roof"@en-gb ;
+    rdfs:comment "Roofing that faces west."@en-gb ;
     rdfs:subClassOf building:Roofing .
 
-clayer:NorthEastFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
-    rdfs:label "Northeast Facing Roof" ;
-    rdfs:comment "Roofing that faces northeast." ;
+blg-class:NorthEastFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
+    rdfs:label "Northeast Facing Roof"@en-gb ;
+    rdfs:comment "Roofing that faces northeast."@en-gb ;
     rdfs:subClassOf building:Roofing .
 
-clayer:NorthWestFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
-    rdfs:label "Northwest Facing Roof" ;
-    rdfs:comment "Roofing that faces northwest." ;
+blg-class:NorthWestFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
+    rdfs:label "Northwest Facing Roof"@en-gb ;
+    rdfs:comment "Roofing that faces northwest."@en-gb ;
     rdfs:subClassOf building:Roofing .
 
-clayer:SouthEastFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
-    rdfs:label "Southeast Facing Roof" ;
-    rdfs:comment "Roofing that faces southeast." ;
+blg-class:SouthEastFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
+    rdfs:label "Southeast Facing Roof"@en-gb ;
+    rdfs:comment "Roofing that faces southeast."@en-gb ;
     rdfs:subClassOf building:Roofing .
 
-clayer:SouthWestFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
-    rdfs:label "Southwest Facing Roof" ;
-    rdfs:comment "Roofing that faces southwest." ;
+blg-class:SouthWestFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
+    rdfs:label "Southwest Facing Roof"@en-gb ;
+    rdfs:comment "Roofing that faces southwest."@en-gb ;
     rdfs:subClassOf building:Roofing .
 
 ######################## Roofing By Material ############################
 
-clayer:ClayOrStoneRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
-   rdfs:label "Clay Or Stone Roofing" ;
-   rdfs:comment "A roofing that is made of clay tiles or of sheets or stiles of stone" ;
+blg-class:TileOrStoneOrSlateRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Tile or Stone or Slate Roofing"@en-gb ;
+   rdfs:comment "A Roofing that is made of either tile, stone, or slate"@en-gb ;
    rdfs:subClassOf building:Roofing .
 
-clayer:ClayRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
-   rdfs:label "Clay Roofing" ;
-   rdfs:comment "A roofing that is made of clay tiles" ;
-   rdfs:subClassOf clayer:ClayOrStoneRoofing .
+blg-class:ClayOrStoneRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Clay Or Stone Roofing"@en-gb ;
+   rdfs:comment "A roofing that is made of clay tiles or of sheets or stiles of stone"@en-gb ;
+   rdfs:subClassOf building:Roofing .
 
-clayer:StoneRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
-   rdfs:label "Stone Roofing" ;
-   rdfs:comment "A roofing that is made of tiles or sheets of stone" ;
-   rdfs:subClassOf clayer:ClayOrStoneRoofing .
+blg-class:ClayRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Clay Roofing"@en-gb ;
+   rdfs:comment "A roofing that is made of clay tiles"@en-gb ;
+   rdfs:subClassOf blg-class:ClayOrStoneRoofing .
 
-clayer:ConcreteRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
-   rdfs:label "Concrete Roofing" ;
-   rdfs:comment "A roofing that is made of concrete tiles" ;
+blg-class:StoneRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Stone Roofing"@en-gb ;
+   rdfs:comment "A roofing that is made of tiles or sheets of stone"@en-gb ;
+   rdfs:subClassOf blg-class:ClayOrStoneRoofing .
+
+blg-class:ConcreteRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Concrete Roofing"@en-gb ;
+   rdfs:comment "A roofing that is made of concrete tiles"@en-gb ;
    rdfs:subClassOf building:ConcreteOrWaterproofMembraneRoofing .
 
-clayer:MetalRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
-   rdfs:label "Metal Roofing" ;
-   rdfs:comment "A roofing that is made of metal panels or sheets" ;
+blg-class:MetalRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Metal Roofing"@en-gb ;
+   rdfs:comment "A roofing that is made of metal panels or sheets"@en-gb ;
    rdfs:subClassOf building:Roofing .
 
-clayer:SlateRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
-   rdfs:label "Slate Roofing" ;
-   rdfs:comment "A stone roofing that is made of tiles or sheets of slate, which is a fine-grained, foliated, homogenous, metamorphic rock" ;
-   rdfs:subClassOf building:StoneRoofing .
-
-clayer:GlassOrPolycarbonateRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
-   rdfs:label "Glass Or Polycarbonate Roofing" ;
-   rdfs:comment "A roofing that is made of sheets of glass or polycarbonate or a combination of both, usually supported by a metal or UPVC frame" ;
+blg-class:SlateRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Slate Roofing"@en-gb ;
+   rdfs:comment "A stone roofing that is made of tiles or sheets of slate, which is a fine-grained, foliated, homogenous, metamorphic rock"@en-gb ;
    rdfs:subClassOf building:Roofing .
 
-clayer:GlassRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
-   rdfs:label "Glass Roofing" ;
-   rdfs:comment "A roofing that is made of sheets of glass, usually supported by a metal or UPVC frame" ;
-   rdfs:subClassOf building:GlassOrPolycarbonateRoofing .
-
-clayer:PolycarbonateRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
-   rdfs:label "Polycarbonate Roofing" ;
-   rdfs:comment "A roofing that is made of sheets of polycarbonate material, usually supported by a metal or UPVC frame" ;
-   rdfs:subClassOf building:GlassOrPolycarbonateRoofing .
-
-clayer:ThatchRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
-   rdfs:label "Thatch Roofing" ;
-   rdfs:comment "A roofing that is made of dry plant materials, such as straw, reeds, sedge, rushes, or heathers" ;
+blg-class:GlassOrPolycarbonateRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Glass Or Polycarbonate Roofing"@en-gb ;
+   rdfs:comment "A roofing that is made of sheets of glass or polycarbonate or a combination of both, usually supported by a metal or UPVC frame"@en-gb ;
    rdfs:subClassOf building:Roofing .
 
-clayer:AsbestosRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
-   rdfs:label "Asbestos Roofing" ;
-   rdfs:comment "A roofing that is made of tiles or sheets of asbestos" ;
+blg-class:GlassRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Glass Roofing"@en-gb ;
+   rdfs:comment "A roofing that is made of sheets of glass, usually supported by a metal or UPVC frame"@en-gb ;
+   rdfs:subClassOf blg-class:GlassOrPolycarbonateRoofing .
+
+blg-class:PolycarbonateRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Polycarbonate Roofing"@en-gb ;
+   rdfs:comment "A roofing that is made of sheets of polycarbonate material, usually supported by a metal or UPVC frame"@en-gb ;
+   rdfs:subClassOf blg-class:GlassOrPolycarbonateRoofing .
+
+blg-class:ThatchRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Thatch Roofing"@en-gb ;
+   rdfs:comment "A roofing that is made of dry plant materials, such as straw, reeds, sedge, rushes, or heathers"@en-gb ;
    rdfs:subClassOf building:Roofing .
 
-clayer:WaterproofMembraneRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
-   rdfs:label "Waterproof Membrane Roofing" ;
-   rdfs:comment "A roofing that consists of solid surface covered with a continuous watertight barrier" ;
+blg-class:AsbestosRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Asbestos Roofing"@en-gb ;
+   rdfs:comment "A roofing that is made of tiles or sheets of asbestos"@en-gb ;
+   rdfs:subClassOf building:Roofing .
+
+blg-class:WaterproofMembraneRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Waterproof Membrane Roofing"@en-gb ;
+   rdfs:comment "A roofing that consists of solid surface covered with a continuous watertight barrier"@en-gb ;
    rdfs:subClassOf building:ConcreteOrWaterproofMembraneRoofing .
 
-clayer:BitumenRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
-   rdfs:label "Bitumen Roofing" ;
-   rdfs:comment "A waterproof membrane roofing that consists of a solid surface coated with bitumen" ;
+blg-class:BitumenRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Bitumen Roofing"@en-gb ;
+   rdfs:comment "A waterproof membrane roofing that consists of a solid surface coated with bitumen"@en-gb ;
    rdfs:subClassOf building:ConcreteOrWaterproofMembraneRoofing .
 
-clayer:GreenRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
-   rdfs:label "Green Roofing" ;
-   rdfs:comment "A waterproof membrane roofing whose waterproof membrane that is partly or completely covered with vegetation and a growing medium" ;
-   rdfs:subClassOf building:WaterproofMembraneRoofing .
+blg-class:GreenRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Green Roofing"@en-gb ;
+   rdfs:comment "A waterproof membrane roofing whose waterproof membrane that is partly or completely covered with vegetation and a growing medium"@en-gb ;
+   rdfs:subClassOf blg-class:WaterproofMembraneRoofing .
 
-clayer:ConcreteOrWaterproofMembraneRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
-   rdfs:label "Concrete Or Waterproof Membrane Roofing" ;
-   rdfs:comment "A roofing that is either made of concrete or consists of a solid surface covered with a continuous water-tight barrier" ;
+blg-class:ConcreteOrWaterproofMembraneRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Concrete Or Waterproof Membrane Roofing"@en-gb ;
+   rdfs:comment "A roofing that is either made of concrete or consists of a solid surface covered with a continuous water-tight barrier"@en-gb ;
    rdfs:subClassOf building:Roofing .
 
-clayer:FabricRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
-   rdfs:label "Fabric Roofing" ;
-   rdfs:comment "A roofing that consists of a fabric - such as PVC or canvas - usually stretched over a steel frame; fabric roofing is commonly used in stadium construction" ;
+blg-class:FabricRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Fabric Roofing"@en-gb ;
+   rdfs:comment "A roofing that consists of a fabric - such as PVC or canvas - usually stretched over a steel frame; fabric roofing is commonly used in stadium construction"@en-gb ;
    rdfs:subClassOf building:Roofing .
 
-clayer:MixedMaterialRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
-   rdfs:label "Mixed Material Roofing" ;
-   rdfs:comment "A roofing that is made of multiple different materials, with none of those materials accounting for more than 60% of the entire roof" ;
+blg-class:MixedMaterialRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Mixed Material Roofing"@en-gb ;
+   rdfs:comment "A roofing that is made of multiple different materials, with none of those materials accounting for more than 60% of the entire roof"@en-gb ;
    rdfs:subClassOf building:Roofing .
 
-clayer:TileRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
-   rdfs:label "Tile Roofing" ;
-   rdfs:comment "A roofing that is made of tiles - that is, small pieces with a thin, slate-like edge; tiles can be of various materials, such as clay, concrete, or slate" ;
+blg-class:TileRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Tile Roofing"@en-gb ;
+   rdfs:comment "A roofing that is made of tiles - that is, small pieces with a thin, slate-like edge; tiles can be of various materials, such as clay, concrete, or slate"@en-gb ;
    rdfs:subClassOf building:Roofing .
 
-clayer:SheetRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
-   rdfs:label "Sheet Roofing" ;
-   rdfs:comment "A roofing that is made of sheets - that is, large panels; sheets can be of various materials, such as metal, concrete, or polycarbonate" ;
+blg-class:SheetRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
+   rdfs:label "Sheet Roofing"@en-gb ;
+   rdfs:comment "A roofing that is made of sheets - that is, large panels; sheets can be of various materials, such as metal, concrete, or polycarbonate"@en-gb ;
    rdfs:subClassOf building:Roofing .
   
 ########################  Flooring By Insulation  ########################
@@ -710,210 +713,321 @@ clayer:SheetRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
 #LimitedFloorInsulation
 #NoInsulationInFloor
 
-clayer:InsulatedFloor a rdfs:Class, building:ClassOfFlooringByInsulation ;
-  rdfs:label "Insulated Floor" ;
-  rdfs:comment "A Flooring specification in which insulation is present" ;
+blg-class:InsulatedFloor a rdfs:Class, building:ClassOfFlooringByInsulation ;
+  rdfs:label "Insulated Floor"@en-gb ;
+  rdfs:comment "A Flooring specification in which insulation is present"@en-gb ;
   rdfs:subClassOf building:Flooring .
 
-clayer:LimitedFloorInsulation a rdfs:Class, building:ClassOfFlooringByInsulation ;
-  rdfs:label "Limited Floor Insulation" ;
-  rdfs:comment "A Flooring specification with only limited insulation present" ;
+blg-class:LimitedFloorInsulation a rdfs:Class, building:ClassOfFlooringByInsulation ;
+  rdfs:label "Limited Floor Insulation"@en-gb ;
+  rdfs:comment "A Flooring specification with only limited insulation present"@en-gb ;
   rdfs:subClassOf building:Flooring .
 
-clayer:NoInsulationInFloor a rdfs:Class, building:ClassOfFlooringByInsulation ;
-  rdfs:label "No Insulation In Floor" ;
-  rdfs:comment "A Flooring specification in which no insulation is present in the floor" ;
+blg-class:NoInsulationInFloor a rdfs:Class, building:ClassOfFlooringByInsulation ;
+  rdfs:label "No Insulation In Floor"@en-gb ;
+  rdfs:comment "A Flooring specification in which no insulation is present in the floor"@en-gb ;
   rdfs:subClassOf building:Flooring .
 
 ######################## Flooring By Construction #########################
 
-clayer:Solid a rdfs:Class, building:ClassOfFlooringByConstruction ;
-  rdfs:label "Solid" ;
-  rdfs:comment "A Flooring construction that is solid and typically in direct contact with the ground or substrate" ;
+blg-class:Solid a rdfs:Class, building:ClassOfFlooringByConstruction ;
+  rdfs:label "Solid"@en-gb ;
+  rdfs:comment "A Flooring construction that is solid and typically in direct contact with the ground or substrate"@en-gb ;
   rdfs:subClassOf building:Flooring .
 
-clayer:Suspended a rdfs:Class, building:ClassOfFlooringByConstruction ;
-  rdfs:label "Suspended" ;
-  rdfs:comment "A Flooring construction that is suspended above the ground or supporting structure" ;
+blg-class:Suspended a rdfs:Class, building:ClassOfFlooringByConstruction ;
+  rdfs:label "Suspended"@en-gb ;
+  rdfs:comment "A Flooring construction that is suspended above the ground or supporting structure"@en-gb ;
   rdfs:subClassOf building:Flooring .
 
-clayer:ToExternalAir a rdfs:Class, building:ClassOfFlooringByConstruction ;
-  rdfs:label "To External Air" ;
-  rdfs:comment "A Flooring construction exposed to external air beneath or around the floor" ;
+blg-class:ToExternalAir a rdfs:Class, building:ClassOfFlooringByConstruction ;
+  rdfs:label "To External Air"@en-gb ;
+  rdfs:comment "A Flooring construction exposed to external air beneath or around the floor"@en-gb ;
   rdfs:subClassOf building:Flooring .
 
-clayer:ToUnheatedSpace a rdfs:Class, building:ClassOfFlooringByConstruction ;
-  rdfs:label "To Unheated Space" ;
-  rdfs:comment "A Flooring construction situated above or adjacent to an unheated space" ;
+blg-class:ToUnheatedSpace a rdfs:Class, building:ClassOfFlooringByConstruction ;
+  rdfs:label "To Unheated Space"@en-gb ;
+  rdfs:comment "A Flooring construction situated above or adjacent to an unheated space"@en-gb ;
   rdfs:subClassOf building:Flooring .
 
 ####################### Flooring-Ceiling Work By Vertical Adjacency #####################
 
-clayer:AnotherDwellingAbove a rdfs:Class, building:ClassOfFlooring-CeilingWorkByVerticalAdjacency ;
-  rdfs:label "Another Dwelling Above" ;
-  rdfs:comment "A Flooring–Ceiling adjacency condition where another dwelling is located above" ;
+blg-class:AnotherDwellingAbove a rdfs:Class, building:ClassOfFlooring-CeilingWorkByVerticalAdjacency ;
+  rdfs:label "Another Dwelling Above"@en-gb ;
+  rdfs:comment "A Flooring–Ceiling adjacency condition where another dwelling is located above"@en-gb ;
   rdfs:subClassOf building:Flooring-CeilingWork .
 
-clayer:OtherPremisesAbove a rdfs:Class, building:ClassOfFlooring-CeilingWorkByVerticalAdjacency ;
-  rdfs:label "Other Premises Above" ;
-  rdfs:comment "A Flooring–Ceiling adjacency condition where non-dwelling premises are located above" ;
+blg-class:OtherPremisesAbove a rdfs:Class, building:ClassOfFlooring-CeilingWorkByVerticalAdjacency ;
+  rdfs:label "Other Premises Above"@en-gb ;
+  rdfs:comment "A Flooring–Ceiling adjacency condition where non-dwelling premises are located above"@en-gb ;
   rdfs:subClassOf building:Flooring-CeilingWork .
 
-clayer:AnotherDwellingBelow a rdfs:Class, building:ClassOfFlooring-CeilingWorkByVerticalAdjacency ;
-  rdfs:label "Another Dwelling Below" ;
-  rdfs:comment "A Flooring–Ceiling adjacency condition where another dwelling is located below" ;
+blg-class:AnotherDwellingBelow a rdfs:Class, building:ClassOfFlooring-CeilingWorkByVerticalAdjacency ;
+  rdfs:label "Another Dwelling Below"@en-gb ;
+  rdfs:comment "A Flooring–Ceiling adjacency condition where another dwelling is located below"@en-gb ;
   rdfs:subClassOf building:Flooring-CeilingWork .
 
-clayer:OtherPremisesBelow a rdfs:Class, building:ClassOfFlooring-CeilingWorkByVerticalAdjacency ;
-  rdfs:label "Other Premises Below" ;
-  rdfs:comment "A Flooring–Ceiling adjacency condition where non-dwelling premises are located below" ;
+blg-class:OtherPremisesBelow a rdfs:Class, building:ClassOfFlooring-CeilingWorkByVerticalAdjacency ;
+  rdfs:label "Other Premises Below"@en-gb ;
+  rdfs:comment "A Flooring–Ceiling adjacency condition where non-dwelling premises are located below"@en-gb ;
   rdfs:subClassOf building:Flooring-CeilingWork .
 
 ####################### Glazing By Pane Count ####################
 
-clayer:SingleGlazed a rdfs:Class, building:ClassOfGlazingByPaneCount ;
-  rdfs:label "Single Glazed" ;
-  rdfs:comment "A Glazing specification that has one pane of glass" ;
+blg-class:SingleGlazed a rdfs:Class, building:ClassOfGlazingByPaneCount ;
+  rdfs:label "Single Glazed"@en-gb ;
+  rdfs:comment "A Glazing specification that has one pane of glass"@en-gb ;
   rdfs:subClassOf building:Glazing .
 
-clayer:DoubleGlazedBefore2002 a rdfs:Class, building:ClassOfGlazingByPaneCount ;
-  rdfs:label "Double Glazed" ;
-  rdfs:comment "A Glazing specification that has two panes of glass, but manufactured before 2002" ;
+blg-class:DoubleGlazedBefore2002 a rdfs:Class, building:ClassOfGlazingByPaneCount ;
+  rdfs:label "Double Glazed"@en-gb ;
+  rdfs:comment "A Glazing specification that has two panes of glass, but manufactured before 2002"@en-gb ;
   rdfs:subClassOf building:Glazing .
 
-clayer:DoubleGlazedAfter2002 a rdfs:Class, building:ClassOfGlazingByPaneCount ;
-  rdfs:label "Double Glazed" ;
-  rdfs:comment "A Glazing specification that has two panes of glass, but manufactured after 2002" ;
+blg-class:DoubleGlazedAfter2002 a rdfs:Class, building:ClassOfGlazingByPaneCount ;
+  rdfs:label "Double Glazed"@en-gb ;
+  rdfs:comment "A Glazing specification that has two panes of glass, but manufactured after 2002"@en-gb ;
   rdfs:subClassOf building:Glazing .
 
-clayer:TripleGlazed a rdfs:Class, building:ClassOfGlazingByPaneCount ;
-  rdfs:label "Triple Glazed" ;
-  rdfs:comment "A Glazing specification that has three panes of glass" ;
+blg-class:TripleGlazed a rdfs:Class, building:ClassOfGlazingByPaneCount ;
+  rdfs:label "Triple Glazed"@en-gb ;
+  rdfs:comment "A Glazing specification that has three panes of glass"@en-gb ;
   rdfs:subClassOf building:Glazing .
 
-clayer:QuadrupleGlazed a rdfs:Class, building:ClassOfGlazingByPaneCount ;
-  rdfs:label "Quadruple Glazed" ;
-  rdfs:comment "A Glazing specification that has four panes of glass" ;
+blg-class:QuadrupleGlazed a rdfs:Class, building:ClassOfGlazingByPaneCount ;
+  rdfs:label "Quadruple Glazed"@en-gb ;
+  rdfs:comment "A Glazing specification that has four panes of glass"@en-gb ;
   rdfs:subClassOf building:Glazing .
 
 ######################### Walling By Material #########################
 
-clayer:BrickOrConcreteOrStoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
-   rdfs:label "Brick Or Concrete Or Stone Walling" ;
-   rdfs:comment "A walling that is made of bricks or stones or concrete blocks or panels glued together with mortar" ;
+blg-class:BrickOrConcreteOrStoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Brick Or Concrete Or Stone Walling"@en-gb ;
+   rdfs:comment "A walling that is made of bricks or stones or concrete blocks or panels glued together with mortar"@en-gb ;
    rdfs:subClassOf building:Walling .
 
-clayer:BrickWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
-   rdfs:label "Brick Walling" ;
-   rdfs:comment "A walling that is made of bricks glued together with mortar" ;
+blg-class:BrickWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Brick Walling"@en-gb ;
+   rdfs:comment "A walling that is made of bricks glued together with mortar"@en-gb ;
    rdfs:subClassOf building:BrickOrConcreteOrStoneWalling .
 
-clayer:ConcreteWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
-   rdfs:label "Concrete Walling" ;
-   rdfs:comment "A walling that is made of blocks or panels of concrete" ;
+blg-class:ConcreteWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Concrete Walling"@en-gb ;
+   rdfs:comment "A walling that is made of blocks or panels of concrete"@en-gb ;
    rdfs:subClassOf building:BrickOrConcreteOrStoneWalling .
 
-clayer:StoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
-   rdfs:label "Stone Walling" ;
-   rdfs:comment "A walling that is made of blocks of stone glued together with mortar" ;
-   rdfs:subClassOf building:BrickOrConcreteOrStoneWalling .
-
-clayer:LimestoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
-   rdfs:label "Limestone Walling" ;
-   rdfs:comment "A stone walling that is made of blocks of limestone glued together with mortar" ;
+blg-class:StoneOrLimestoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Stone or Limestone Walling"@en-gb ;
+   rdfs:comment "A walling that is made of either stone in general or specifically limestone"@en-gb ;
    rdfs:subClassOf building:StoneWalling .
 
-clayer:SandstoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
-   rdfs:label "Sandstone Walling" ;
-   rdfs:comment "A stone walling that is made of blocks of sandstone glued together with mortar" ;
+blg-class:StoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Stone Walling"@en-gb ;
+   rdfs:comment "A walling that is made of blocks of stone glued together with mortar"@en-gb ;
+   rdfs:subClassOf blg-class:BrickOrConcreteOrStoneWalling, blg-class:StoneOrLimestoneWalling .
+
+blg-class:LimestoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Limestone Walling"@en-gb ;
+   rdfs:comment "A stone walling that is made of blocks of limestone glued together with mortar"@en-gb ;
+   rdfs:subClassOf blg-class:StoneOrLimestoneWalling .
+
+blg-class:SandstoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Sandstone Walling"@en-gb ;
+   rdfs:comment "A stone walling that is made of blocks of sandstone glued together with mortar"@en-gb ;
    rdfs:subClassOf building:StoneWalling .
 
-clayer:GraniteWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
-   rdfs:label "Granite Walling" ;
-   rdfs:comment "A stone walling that is made of blocks of granite glued together with mortar" ;
+blg-class:GraniteOrWhinstoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Granite or Whinstone Walling"@en-gb ;
+   rdfs:comment "A stone walling that is made of either granite or whinstone blocks bonded together with mortar"@en-gb ;
    rdfs:subClassOf building:StoneWalling .
 
-clayer:TimberFrameWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
-   rdfs:label "Timber Frame Walling" ;
-   rdfs:comment "A walling that consists of a frame of timber studs cladded with various materials" ;
+blg-class:GraniteWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Granite Walling"@en-gb ;
+   rdfs:comment "A stone walling that is made of blocks of granite glued together with mortar"@en-gb ;
+   rdfs:subClassOf building:GraniteOrWhinstoneWalling .
+
+blg-class:WhinstoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Whinstone Walling"@en-gb ;
+   rdfs:comment "A stone walling that is made of blocks of whinstone bonded together with mortar"@en-gb ;
+   rdfs:subClassOf building:GraniteOrWhinstoneWalling .
+
+blg-class:TimberFrameWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Timber Frame Walling"@en-gb ;
+   rdfs:comment "A walling that consists of a frame of timber studs cladded with various materials"@en-gb ;
    rdfs:subClassOf building:Walling .
 
-clayer:SteelFrameWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
-   rdfs:label "Steel Frame Walling" ;
-   rdfs:comment "A walling that consists of a frame of steel studs cladded with various materials" ;
+blg-class:SteelFrameWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Steel Frame Walling"@en-gb ;
+   rdfs:comment "A walling that consists of a frame of steel studs cladded with various materials"@en-gb ;
    rdfs:subClassOf building:Walling .
 
-clayer:GlassWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
-   rdfs:label "Glass Walling" ;
-   rdfs:comment "A walling that consists of sheets or panels of glass" ;
+blg-class:GlassWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Glass Walling"@en-gb ;
+   rdfs:comment "A walling that consists of sheets or panels of glass"@en-gb ;
    rdfs:subClassOf building:Walling .
 
-clayer:PolycarbonateWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
-   rdfs:label "Polycarbonate Walling" ;
-   rdfs:comment "A walling that is made of sheets or panels of polycarbonate material" ;
+blg-class:PolycarbonateWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Polycarbonate Walling"@en-gb ;
+   rdfs:comment "A walling that is made of sheets or panels of polycarbonate material"@en-gb ;
    rdfs:subClassOf building:Walling .
 
-clayer:BrickCladWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
-   rdfs:label "Brick-Cladded Walling" ;
-   rdfs:comment "A walling that is cladded with bricks" ;
+blg-class:BrickCladWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Brick-Cladded Walling"@en-gb ;
+   rdfs:comment "A walling that is cladded with bricks"@en-gb ;
    rdfs:subClassOf building:Walling .
 
-clayer:SlateCladWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
-   rdfs:label "Slate-Cladded Walling" ;
-   rdfs:comment "A walling that is cladded with sheets of slate - which is a fine-grained, foliated, homogenous, metamorphic rock" ;
+blg-class:SolidBrickWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Solid Brick Walling"@en-gb ;
+   rdfs:comment "A walling that is only bricks and motar"@en-gb ;
    rdfs:subClassOf building:Walling .
 
-clayer:TimberCladWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
-   rdfs:label "Timber-Cladded Walling" ;
-   rdfs:comment "A walling that is cladded with sheets or boards of timber" ;
+blg-class:SlateCladWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Slate-Cladded Walling"@en-gb ;
+   rdfs:comment "A walling that is cladded with sheets of slate - which is a fine-grained, foliated, homogenous, metamorphic rock"@en-gb ;
    rdfs:subClassOf building:Walling .
 
-clayer:FibreCementCladWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
-   rdfs:label "Fibre-Cement-Cladded Walling" ;
-   rdfs:comment "A walling that is cladded with sheets of fibre-cement" ;
+blg-class:TimberCladWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Timber-Cladded Walling"@en-gb ;
+   rdfs:comment "A walling that is cladded with sheets or boards of timber"@en-gb ;
    rdfs:subClassOf building:Walling .
 
-clayer:MetalCladWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
-   rdfs:label "Metal-Cladded Walling" ;
-   rdfs:comment "A walling that is cladded with sheets or panels of metal" ;
+blg-class:FibreCementCladWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Fibre-Cement-Cladded Walling"@en-gb ;
+   rdfs:comment "A walling that is cladded with sheets of fibre-cement"@en-gb ;
+   rdfs:subClassOf building:Walling .
+
+blg-class:MetalCladWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+   rdfs:label "Metal-Cladded Walling"@en-gb ;
+   rdfs:comment "A walling that is cladded with sheets or panels of metal"@en-gb ;
+   rdfs:subClassOf building:Walling .
+
+blg-class:CobWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+    rdfs:label "Cob"@en-gb ;
+    rdfs:comment "Walling that is made from a natural building material composed of subsoil, water, fibrous organic material (typically straw), and sometimes lime. Cob is a traditional building method, particularly common in regions with suitable soil, and is known for its durability, thermal mass, and ability to regulate humidity."@en-gb ;
    rdfs:subClassOf building:Walling .
 
 
 ######################### Walling By Insulation ######################
 
-clayer:AdditionalWallInsulation a rdfs:Class, building:ClassOfWallingByInsulation ;
-  rdfs:label "Additional Wall Insulation" ;
-  rdfs:comment "A Walling specification in which additional insulation has been added" ;
+blg-class:AdditionalWallInsulation a rdfs:Class, building:ClassOfWallingByInsulation ;
+  rdfs:label "Additional Wall Insulation"@en-gb ;
+  rdfs:comment "A Walling specification in which additional insulation has been added"@en-gb ;
   rdfs:subClassOf building:Walling .
 
-clayer:ExternalInsulation a rdfs:Class, building:ClassOfWallingByInsulation ;
-  rdfs:label "External Insulation" ;
-  rdfs:comment "A Walling specification in which insulation is applied externally" ;
+blg-class:ExternalInsulation a rdfs:Class, building:ClassOfWallingByInsulation ;
+  rdfs:label "External Insulation"@en-gb ;
+  rdfs:comment "A Walling specification in which insulation is applied externally"@en-gb ;
   rdfs:subClassOf building:Walling .
 
-clayer:FilledWallCavityInsulation a rdfs:Class, building:ClassOfWallingByInsulation ;
-  rdfs:label "Filled Wall Cavity Insulation" ;
-  rdfs:comment "A Walling specification in which the wall cavity has been filled with insulation" ;
+blg-class:FilledWallCavityInsulation a rdfs:Class, building:ClassOfWallingByInsulation ;
+  rdfs:label "Filled Wall Cavity Insulation"@en-gb ;
+  rdfs:comment "A Walling specification in which the wall cavity has been filled with insulation"@en-gb ;
   rdfs:subClassOf building:Walling .
 
-clayer:InsulatedWall a rdfs:Class, building:ClassOfWallingByInsulation ;
-  rdfs:label "Insulated Wall" ;
-  rdfs:comment "A Walling specification in which insulation is present" ;
+blg-class:InsulatedWall a rdfs:Class, building:ClassOfWallingByInsulation ;
+  rdfs:label "Insulated Wall"@en-gb ;
+  rdfs:comment "A Walling specification in which insulation is present"@en-gb ;
   rdfs:subClassOf building:Walling .
 
-clayer:InternalInsulation a rdfs:Class, building:ClassOfWallingByInsulation ;
-  rdfs:label "Internal Insulation" ;
-  rdfs:comment "A Walling specification in which insulation is applied internally" ;
+blg-class:InternalInsulation a rdfs:Class, building:ClassOfWallingByInsulation ;
+  rdfs:label "Internal Insulation"@en-gb ;
+  rdfs:comment "A Walling specification in which insulation is applied internally"@en-gb ;
   rdfs:subClassOf building:Walling .
 
-clayer:NoInsulationInWall a rdfs:Class, building:ClassOfWallingByInsulation ;
-  rdfs:label "No Insulation In Wall" ;
-  rdfs:comment "A Walling specification in which no insulation is present in the wall" ;
+blg-class:NoInsulationInWall a rdfs:Class, building:ClassOfWallingByInsulation ;
+  rdfs:label "No Insulation In Wall"@en-gb ;
+  rdfs:comment "A Walling specification in which no insulation is present in the wall"@en-gb ;
   rdfs:subClassOf building:Walling .
 
-clayer:PartialInsulation a rdfs:Class, building:ClassOfWallingByInsulation ;
-  rdfs:label "Partial Insulation" ;
-  rdfs:comment "A Walling specification in which insulation is present but incomplete or limited" ;
+blg-class:PartialInsulation a rdfs:Class, building:ClassOfWallingByInsulation ;
+  rdfs:label "Partial Insulation"@en-gb ;
+  rdfs:comment "A Walling specification in which insulation is present but incomplete or limited"@en-gb ;
   rdfs:subClassOf building:Walling .
 
+############################# Access Point By Access Mode #############################
+
+blg-class:AccessPedestrianOnly a rdfs:Class, building:ClassOfAccessPointByAccessMode ;
+    rdfs:label "Access Pedestrian Only"@en-gb ;
+    rdfs:comment "An instance of `building:ClassOfAccessPointByAccessMode` corresponding to OS NGD `accessmodevalue` 'Pedestrian' — an entrance/exit location for pedestrians only."@en-gb ;
+    rdfs:subClassOf building:AccessPoint .
+
+blg-class:AccessVehicularOnly a rdfs:Class, building:ClassOfAccessPointByAccessMode ;
+    rdfs:label "Access Vehicular Only"@en-gb ;
+    rdfs:comment "An instance of `building:ClassOfAccessPointByAccessMode` corresponding to OS NGD `accessmodevalue` 'Vehicular' — an entrance/exit location for vehicles only."@en-gb ;
+    rdfs:subClassOf building:AccessPoint .
+
+blg-class:AccessPedestrianAndVehicular a rdfs:Class, building:ClassOfAccessPointByAccessMode ;
+    rdfs:label "Access Pedestrian And Vehicular"@en-gb ;
+    rdfs:comment "An instance of `building:ClassOfAccessPointByAccessMode` corresponding to OS NGD `accessmodevalue` 'Pedestrian And Vehicular' — an entrance/exit location for both pedestrians and vehicles."@en-gb ;
+    rdfs:subClassOf building:AccessPoint .
+
+############################## Access Point By Access Purpose ##############################
+
+blg-class:EmergencyAccess a rdfs:Class, building:ClassOfAccessPointByAccessPurpose ;
+    rdfs:label "Emergency Access"@en-gb ;
+    rdfs:comment "An instance of `building:ClassOfAccessPointByAccessPurpose` corresponding to OS NGD `accesspurposevalue` 'Emergency' — an entrance/exit location that is solely intended for use in emergencies."@en-gb ;
+    rdfs:subClassOf building:AccessPoint .
+
+blg-class:PrimaryPublicAccess a rdfs:Class, building:ClassOfAccessPointByAccessPurpose ;
+    rdfs:label "Primary Public Access"@en-gb ;
+    rdfs:comment "An instance of `building:ClassOfAccessPointByAccessPurpose` corresponding to OS NGD `accesspurposevalue` 'Primary Public' — a principal entrance/exit location that is intended for public use, usually referred to as the ‘Main Entrance’. A given Site/Building may have more than one primary public access location, especially for larger features."@en-gb ;
+    rdfs:subClassOf building:AccessPoint .
+
+blg-class:PrivateAccess a rdfs:Class, building:ClassOfAccessPointByAccessPurpose ;
+    rdfs:label "Private Access"@en-gb ;
+    rdfs:comment "An instance of `building:ClassOfAccessPointByAccessPurpose` corresponding to OS NGD `accesspurposevalue` 'Private' — an entrance/exit location that is not intended for public use."@en-gb ;
+    rdfs:subClassOf building:AccessPoint .
+
+blg-class:PublicAccess a rdfs:Class, building:ClassOfAccessPointByAccessPurpose ;
+    rdfs:label "Public Access"@en-gb ;
+    rdfs:comment "An instance of `building:ClassOfAccessPointByAccessPurpose` corresponding to OS NGD `accesspurposevalue` 'Public' — an entrance/exit location that is intended for public use."@en-gb ;
+    rdfs:subClassOf building:AccessPoint .
+
+################################ ClassOfAccessPointByObstruction ##############################
+
+blg-class:UnobstructedAccessPoint a rdfs:Class, building:ClassOfAccessPointByObstruction ;
+    rdfs:label "Unobstructed Access Point"@en-gb ;
+    rdfs:comment "An instance of `building:ClassOfAccessPointByObstruction` corresponding to OS NGD `accessobstructionvalue` 'Unobstructed' — an entrance/exit location that is free from any physical obstructions."@en-gb ;
+    rdfs:subClassOf building:AccessPoint .
+
+blg-class:AccessPointObstructedByUnknownObject a rdfs:Class, building:ClassOfAccessPointByObstruction ;
+    rdfs:label "Access Point Obstructed By Unknown Object"@en-gb ;
+    rdfs:comment "An instance of `building:ClassOfAccessPointByObstruction` corresponding to OS NGD `accessobstructionvalue` 'Other Obstruction' — an entrance/exit location that is partially or fully blocked by an unidentified physical obstruction."@en-gb ;
+    rdfs:subClassOf building:AccessPoint .
+
+blg-class:AccessPointObstructedByRamp a rdfs:Class, building:ClassOfAccessPointByObstruction ;
+    rdfs:label "Access Point Obstructed By Ramp"@en-gb ;
+    rdfs:comment "An instance of `building:ClassOfAccessPointByObstruction` corresponding to OS NGD `accessobstructionvalue` 'Ramp' — an entrance/exit location that is partially or fully blocked by a ramp."@en-gb ;
+    rdfs:subClassOf building:AccessPoint .
+
+blg-class:AccessPointObstructedByStairs a rdfs:Class, building:ClassOfAccessPointByObstruction ;
+    rdfs:label "Access Point Obstructed By Stairs"@en-gb ;
+    rdfs:comment "An instance of `building:ClassOfAccessPointByObstruction` corresponding to OS NGD `accessobstructionvalue` 'Stairs' — an entrance/exit location that is partially or fully blocked by stairs."@en-gb ;
+    rdfs:subClassOf building:AccessPoint .  
+
+############################### UK Heating Control Systems ###############################
+
+blg-class:UKCtrl_2204 a building:ClassOfHeatingControlSystem ;
+  rdfs:subClassOf building:HeatingControlSystem ;
+    rdfs:label "UK Heating Control Code 2204"@en-gb ;
+    rdfs:comment "Control code 2204 for `building:HeatingControlSystem` with programmer and room thermostat"@en-gb ;
+    building:heatingControlDescription "Programmer and room thermostat"^^xsd:string ;
+    rdfs:seeAlso <https://files.bregroup.com/SAP/SAP-2012_9-92.pdf> ;
+    skos:note "There are a large number of codes as in the link above page 212 table 4e" ;
+    ies:isIdentifiedBy [
+        a ies:Identifier ;
+        ies:representationValue "2204" 
+    ] .
+
+blg-class:UKCtrl_2106 a building:ClassOfHeatingControlSystem ;
+  rdfs:subClassOf building:HeatingControlSystem ;
+    rdfs:label "UK Heating Control Code 2106"@en-gb ;
+    rdfs:comment "Control code 2106 for `building:StructureUnits` with programmer, room thermostat and TRVs"@en-gb ;
+    building:heatingControlDescription "Programmer, room thermostat and TRVs"^^xsd:string ;
+    rdfs:seeAlso <https://files.bregroup.com/SAP/SAP-2012_9-92.pdf> ;
+    skos:note "There are a large number of codes as in the link above page 212 table 4e" ;
+    ies:isIdentifiedBy [
+        a ies:Identifier ;
+        ies:representationValue "2106" 
+    ] .
 

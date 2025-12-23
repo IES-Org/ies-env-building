@@ -3,7 +3,7 @@
 **Label(s):** Single Unit Central Heating System
 
 **Comment(s):**
-- A central heating system that is designed for heating one structure unit
+- A `building:CentralHeatingSystem` that is designed for heating one structure unit
 
 ## rdf:type
 

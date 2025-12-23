@@ -3,7 +3,7 @@
 **Label(s):** Sepulchre
 
 **Comment(s):**
-- A structure that is built to receive and enclose the body of the dead, serving as a place of burial and remembrance.
+- An `ies-ext:ArtificialFeature` that is built to receive and enclose the body of the dead, serving as a place of burial and remembrance.
 
 **Super Class Of:**
 

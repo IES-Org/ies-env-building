@@ -3,7 +3,7 @@
 **Label(s):** Electric Radiant Heating System
 
 **Comment(s):**
-- A radiant system that produces heat by means of electric heating coils or wires
+- A `building:RadiantHeatingSystem` that produces heat by means of electric heating coils or wires
 
 **Super Class Of:**
 

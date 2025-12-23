@@ -1,0 +1,28 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "ElectricityFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
+class "ClassOfEnergyCarrierFlow" << (2,#ccccff) building:ClassOfElement >> #eeeeee;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
+class "RenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
+class "HydroElectricityFlow" << (2,#ccccff) building:RenewableEnergyCarrierFlow >> #f5c720;text:000000
+note bottom of "HydroElectricityFlow": 'comment:\nA `building:ElectricityFlow` that is generated using the\nenergy derived from the movement of water'
+note bottom of "HydroElectricityFlow": 'label:\nHydro-Electricity Flow'
+}
+package ies {
+class "EventParticipant" << (I,#ccccff) >> #f5c720;text:000000
+}
+package ies-ext {
+class "Flow" << (C,#ccccff) ies:EventParticipant >> #f5c720;text:000000
+}
+"Flow" -[#blue]up-|> "EventParticipant"
+"ElectricityFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"HydroElectricityFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
+"HydroElectricityFlow" -[#blue]up-|> "ElectricityFlow"
+"RenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"HydroElectricityFlow" -[#blue]up-|> "RenewableEnergyCarrierFlow"
+
+hide members
+@enduml

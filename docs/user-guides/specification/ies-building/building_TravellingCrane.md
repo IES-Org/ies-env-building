@@ -3,7 +3,7 @@
 **Label(s):** Travelling Crane
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that houses rail‑mounted lifting machinery capable of moving loads along a track.
+- An `ies-ext:ArtificialFeature` that moves horizontally while lifting and lowering loads. Instead of being fixed in one spot, it travels along a defined path—typically rails, beams, or a runway—so it can serve a wide working area.
 
 ## rdf:type
 

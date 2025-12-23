@@ -3,7 +3,7 @@
 **Label(s):** Class Of Building
 
 **Comment(s):**
-- A `ies:ClassOfArtificialFeature` that classifies `building:Building`.
+- The powertype of `building:Building`.
 
 **Super Class Of:**
 

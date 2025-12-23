@@ -3,7 +3,7 @@
 **Label(s):** Radiator Hydronic Heat Distribution System
 
 **Comment(s):**
-- A hydronic heat distribution system that operates by circulating hot liquid water through a network of pipes and radiators
+- A `building:HydronicHeatDistributionSystem` that operates by circulating hot liquid water through a network of pipes and radiators
 
 ## rdf:type
 

@@ -3,7 +3,7 @@
 **Label(s):** Gas portable Heater
 
 **Comment(s):**
-- A portable heater that operates by burning gas
+- A `building:PortableHeater` that operates by burning gas
 
 ## rdf:type
 

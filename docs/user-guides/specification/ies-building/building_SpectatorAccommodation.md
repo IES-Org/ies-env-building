@@ -1,0 +1,24 @@
+# building:SpectatorAccommodation
+
+**Label(s):** Spectator Accommodation
+
+**Comment(s):**
+- An `ies-ext:ArtificialFeature` that provides seating and/or standing space for spectators at events.
+
+**Super Class Of:**
+
+- [building:Stand](../building_Stand/)
+
+- [building:Terraces](../building_Terraces/)
+
+## rdf:type
+
+- rdfs:Class
+
+## rdfs:subClassOf
+
+- ies-ext:ArtificialFeature
+
+![Generated Diagram](cbd_diagrams/building_SpectatorAccommodation_cbd.png)
+
+[Return to Index](INDEX.md)

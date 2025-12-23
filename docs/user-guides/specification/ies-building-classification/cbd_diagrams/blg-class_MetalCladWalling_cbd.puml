@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package classification {
+class "MetalCladWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
+note bottom of "MetalCladWalling": 'comment:\nA walling that is cladded with sheets or panels of metal'
+note bottom of "MetalCladWalling": 'label:\nMetal-Cladded Walling'
+}
+package building {
+class "ClassOfWallingByMaterial" << (I,#ccccff) >> #eeeeee;text:000000
+class "Walling" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+"MetalCladWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
+"Walling" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"MetalCladWalling" -[#blue]up-|> "Walling"
+
+hide members
+@enduml

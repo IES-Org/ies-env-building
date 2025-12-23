@@ -3,7 +3,7 @@
 **Label(s):** Wind Turbine
 
 **Comment(s):**
-- An electricity generation system that converts wind energy into electricity.
+- A `building:ElectricityGenerationSystem`  that converts wind energy into electricity.
 
 ## rdf:type
 

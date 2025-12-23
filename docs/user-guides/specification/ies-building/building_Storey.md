@@ -5,13 +5,17 @@
 **Comment(s):**
 - An `ies-ext:ArtificialFeature` that is a (primarily) horizontal slice of a `building:Building` vertically delimited by structural boundaries such as floors and ceilings.
 
+**Super Class Of:**
+
+- [building:Basement](../building_Basement/)
+
 ## rdf:type
 
 - rdfs:Class
 
 ## rdfs:seeAlso
 
-- ns3:IfcBuildingStorey
+- ns6:IfcBuildingStorey
 
 ## rdfs:subClassOf
 

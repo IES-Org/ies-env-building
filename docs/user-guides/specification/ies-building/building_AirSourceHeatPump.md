@@ -3,7 +3,7 @@
 **Label(s):** Air Source Heat Pump
 
 **Comment(s):**
-- A heat pump that operates by absorbing heat from external air
+- A `building:HeatPump` that operates by absorbing heat from external air
 
 ## rdf:type
 

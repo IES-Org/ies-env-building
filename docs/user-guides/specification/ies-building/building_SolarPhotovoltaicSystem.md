@@ -3,7 +3,7 @@
 **Label(s):** Solar Photovoltaic System
 
 **Comment(s):**
-- An electricity generation system that converts sunlight into electricity using photovoltaic panels.
+- A `building:ElectricityGenerationSystem` that converts sunlight into electricity using photovoltaic panels.
 
 ## rdf:type
 

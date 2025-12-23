@@ -2,23 +2,23 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
+class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
 class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
 class "SteamHeatDistributionSystem" << (C,#ccccff) building:HeatDistributionSystem >> #ebe134;text:000000
-class "HeatDistributionSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
 class "UnderfloorSteamHeatDistributionSystem" << (C,#ccccff) building:SteamHeatDistributionSystem >> #ebe134;text:000000
-class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
+class "HeatDistributionSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
 note bottom of "UnderfloorSteamHeatDistributionSystem": 'label:\nUnderfloor Steam Heat Distribution System'
-note bottom of "UnderfloorSteamHeatDistributionSystem": 'comment:\nA steam heat distribution system that operates by\ncirculating hot water steam through a network of pipes that\nare positioned beneath the floor'
+note bottom of "UnderfloorSteamHeatDistributionSystem": 'comment:\nA `building:SteamHeatDistributionSystem` that operates by\ncirculating hot water steam through a network of pipes that\nare positioned beneath the floor'
 }
 package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
 class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (I,#ccccff) >> #f5c720;text:000000
 }
 "TechnicalSystemState" -[#blue]up-|> "State"
-"SteamHeatDistributionSystem" -[#blue]up-|> "HeatDistributionSystem"
-"HeatDistributionSystem" -[#blue]up-|> "TechnicalSystem"
-"UnderfloorSteamHeatDistributionSystem" -[#blue]up-|> "SteamHeatDistributionSystem"
 "TechnicalSystem" -[#blue]up-|> "Entity"
+"UnderfloorSteamHeatDistributionSystem" -[#blue]up-|> "SteamHeatDistributionSystem"
+"HeatDistributionSystem" -[#blue]up-|> "TechnicalSystem"
+"SteamHeatDistributionSystem" -[#blue]up-|> "HeatDistributionSystem"
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
 
 hide members

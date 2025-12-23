@@ -3,7 +3,7 @@
 **Label(s):** Electric Heat Production System
 
 **Comment(s):**
-- A heat production system that operates by turning electricity into heat
+- A `building:HeatProductionSystem`that operates by turning electricity into heat
 
 ## rdf:type
 

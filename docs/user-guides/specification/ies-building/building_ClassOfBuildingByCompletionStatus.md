@@ -3,7 +3,7 @@
 **Label(s):** Class Of Building By Completion Status
 
 **Comment(s):**
-- A `ies:ClassOfBuilding` that classifies `building:Building` by its stage of construction or completion.
+- The powertype of `building:Building` by its stage of construction or completion.
 
 ## rdf:type
 

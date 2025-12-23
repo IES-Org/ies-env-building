@@ -3,7 +3,7 @@
 **Label(s):** Cable Bridge
 
 **Comment(s):**
-- A bridge built to carry cables over an obstacle such as a river or road.
+- A `building:Bridge` that is built to carry cables over an obstacle such as a river or road.
 
 ## rdf:type
 

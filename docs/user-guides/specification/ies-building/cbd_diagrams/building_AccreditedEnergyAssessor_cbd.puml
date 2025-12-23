@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "AccreditedEnergyAssessor" << (C,#ccccff) ies:PersonState >> #f5c720;text:000000
+note bottom of "AccreditedEnergyAssessor": 'comment:\nAn `ies:ResponsibleActorState` of a professional who has\nbeen trained and certified to evaluate the energy\nperformance of buildings and to produce an authorised result\nsetting out the findings. In the UK, they must be a member\nof a government-approved accreditation scheme, which ensures\nthat they meet specific competency standards and adhere to a\ncode of conduct. Accreditation schemes also provide quality\nassurance for the work undertaken by their members, and they\nensure that energy assessors maintain their skills and\nknowledge up to date through continuing professional\ndevelopment.'
+note bottom of "AccreditedEnergyAssessor": 'label:\nAccredited Energy Assessor'
+}
+package ies {
+class "PersonState" << (I,#ccccff) >> #f5c720;text:000000
+}
+"AccreditedEnergyAssessor" -[#blue]up-|> "PersonState"
+
+hide members
+@enduml

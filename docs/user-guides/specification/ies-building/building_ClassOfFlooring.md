@@ -4,7 +4,7 @@
 
 **Comment(s):**
 - 
-    A classifier of building:Flooring. Instances of this class provide orthogonal categorisations of flooring extents,
+    The powertype of `building:Flooring`. Instances of this class provide orthogonal categorisations of flooring extents,
     such as by construction method, insulation status, or situation.
     
 

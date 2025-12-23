@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "Waterbody" << (C,#ccccff) ies:GeographicFeature >> #ebe134;text:000000
+note bottom of "Waterbody": 'comment:\nAn `ies:GeographicFeature` geographic feature that is a\nlarge water mass; for example, a sea or a stream - conceived\nas a mass of water, rather than the channel conveying it'
+note bottom of "Waterbody": 'label:\nWaterbody'
+}
+package ies {
+class "GeographicFeature" << (I,#ccccff) >> #ebe134;text:000000
+}
+"Waterbody" -[#blue]up-|> "GeographicFeature"
+
+hide members
+@enduml

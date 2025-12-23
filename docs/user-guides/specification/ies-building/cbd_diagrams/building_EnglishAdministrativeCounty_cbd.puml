@@ -1,0 +1,19 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "EnglishAdministrativeCounty" << (C,#ccccff) building:UpperTierLocalAdministrativeRegion >> #ebe134;text:000000
+class "UpperTierLocalAdministrativeRegion" << (C,#ccccff) building:UKLocalAdministrativeRegion >> #ebe134;text:000000
+class "UKLocalAdministrativeRegion" << (C,#ccccff) ies:RegionOfCountry >> #ebe134;text:000000
+note bottom of "EnglishAdministrativeCounty": 'label:\nEnglish Administrative County'
+note bottom of "EnglishAdministrativeCounty": 'comment:\nA `building:UpperTierLocalAdministrativeRegion` that (i) is\na direct administrative division of England, and (ii) is\nfurther divided into districts; county councils are\nresponsible for strategic, higher cost services like\neducation, social services, and transport, whereas more\nlocalized services are responsibility of district councils'
+}
+package ies {
+class "RegionOfCountry" << (I,#ccccff) >> #ebe134;text:000000
+}
+"UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
+"UpperTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
+"EnglishAdministrativeCounty" -[#blue]up-|> "UpperTierLocalAdministrativeRegion"
+
+hide members
+@enduml

@@ -3,7 +3,7 @@
 **Label(s):** Hide
 
 **Comment(s):**
-- A camouflaged shelter permitting observation of wildlife without disturbance.
+- A `building:Shelter` that is a camouflaged shelter permitting observation of wildlife without disturbance.
 
 ## rdf:type
 

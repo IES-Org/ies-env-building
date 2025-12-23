@@ -4,7 +4,7 @@
 
 **Comment(s):**
 - 
-    A classifier of building:Roofing. Instances of this class provide orthogonal categorisations of roofing extents,
+    The powertype of `building:Roofing`. Instances of this class provide orthogonal categorisations of roofing extents,
     such as by construction method, material, pitch, or insulation status.
     
 

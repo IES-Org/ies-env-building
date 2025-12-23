@@ -3,7 +3,7 @@
 **Label(s):** Roofed Tower
 
 **Comment(s):**
-- A tall, isolated tower covered by a roof and lacking an explicit functional specification.
+- A `building:Tower` that is a tall, isolated tower covered by a roof and lacking an explicit functional specification.
 
 ## rdf:type
 

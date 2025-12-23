@@ -1,0 +1,29 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "MineralFuelFlow" << (2,#ccccff) building:NonRenewableEnergyCarrierFlow >> #f5c720;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
+class "ClassOfEnergyCarrierFlow" << (2,#ccccff) building:ClassOfElement >> #eeeeee;text:000000
+class "CoalFlow" << (2,#ccccff) building:MineralFuelFlow >> #f5c720;text:000000
+class "NonRenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
+class "AnthraciteFlow" << (2,#ccccff) building:CoalFlow >> #f5c720;text:000000
+note bottom of "AnthraciteFlow": 'comment:\nA `building:CoalFlow` that consists of anthracite, that is,\na type of coal that has at least 87 percent of fixed carbon'
+note bottom of "AnthraciteFlow": 'label:\nAnthracite Flow'
+}
+package ies {
+class "EventParticipant" << (I,#ccccff) >> #f5c720;text:000000
+}
+package ies-ext {
+class "Flow" << (C,#ccccff) ies:EventParticipant >> #f5c720;text:000000
+}
+"MineralFuelFlow" -[#blue]up-|> "NonRenewableEnergyCarrierFlow"
+"NonRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"AnthraciteFlow" -[#blue]up-|> "CoalFlow"
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
+"AnthraciteFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
+"Flow" -[#blue]up-|> "EventParticipant"
+"CoalFlow" -[#blue]up-|> "MineralFuelFlow"
+
+hide members
+@enduml

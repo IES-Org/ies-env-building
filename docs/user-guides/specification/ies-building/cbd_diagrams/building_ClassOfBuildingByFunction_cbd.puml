@@ -1,12 +1,6 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "ClassOfBuilding" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
-class "ClassOfBuildingByFunction" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
-note bottom of "ClassOfBuildingByFunction": 'label:\nClass Of Building By Function'
-note bottom of "ClassOfBuildingByFunction": 'comment:\nA `ies:ClassOfBuilding` that classifies `building:Building`\nby its primary function or use.'
-}
 package ies-ext {
 class "ClassOfLocation" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
 class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
@@ -15,11 +9,17 @@ package ies {
 class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
 class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
 }
-"ClassOfLocation" -[#blue]up-|> "ClassOfState"
-"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
-"ClassOfBuilding" -[#blue]up-|> "ClassOfArtificialFeature"
+package building {
+class "ClassOfBuildingByFunction" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
+class "ClassOfBuilding" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
+note bottom of "ClassOfBuildingByFunction": 'label:\nClass Of Building By Function'
+note bottom of "ClassOfBuildingByFunction": 'comment:\nThe powertype of `building:Building` by its primary function\nor use.'
+}
 "ClassOfBuildingByFunction" -[#blue]up-|> "ClassOfBuilding"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
 "ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+"ClassOfBuilding" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
 
 hide members
 @enduml

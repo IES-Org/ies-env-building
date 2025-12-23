@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package classification {
+class "PitchedRoof" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
+note bottom of "PitchedRoof": 'comment:\nRoofing that is predominantly comprised of faces with a\npitch value of > 15° (OS NGD Roof Shape: Pitched).'
+note bottom of "PitchedRoof": 'label:\nPitched Roof'
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package building {
+class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfRoofingByConstruction" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+}
+"PitchedRoof" -[#blue]up-|> "Roofing"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"PitchedRoof" -[#red,dashed]up-> "ClassOfRoofingByConstruction"
+
+hide members
+@enduml

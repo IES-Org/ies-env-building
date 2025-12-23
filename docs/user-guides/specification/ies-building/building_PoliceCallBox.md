@@ -3,7 +3,7 @@
 **Label(s):** Police Call Box
 
 **Comment(s):**
-- A Building that is a small kiosk designed to house a telephone for contacting the police.
+- A `building:Building` that is a small kiosk designed to house a telephone for contacting the police.
 
 ## rdf:type
 

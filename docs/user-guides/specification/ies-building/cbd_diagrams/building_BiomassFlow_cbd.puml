@@ -1,0 +1,27 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "BiomassFlow" << (2,#ccccff) building:BiofuelFlow >> #f5c720;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
+class "RenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
+class "BiofuelFlow" << (2,#ccccff) building:RenewableEnergyCarrierFlow >> #f5c720;text:000000
+class "ClassOfEnergyCarrierFlow" << (2,#ccccff) building:ClassOfElement >> #eeeeee;text:000000
+note bottom of "BiomassFlow": 'comment:\nA `building:BiofuelFlow` that comes in a solid aggregation\nstate'
+note bottom of "BiomassFlow": 'label:\nBiomass Flow'
+}
+package ies {
+class "EventParticipant" << (I,#ccccff) >> #f5c720;text:000000
+}
+package ies-ext {
+class "Flow" << (C,#ccccff) ies:EventParticipant >> #f5c720;text:000000
+}
+"BiofuelFlow" -[#blue]up-|> "RenewableEnergyCarrierFlow"
+"BiomassFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
+"RenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"BiomassFlow" -[#blue]up-|> "BiofuelFlow"
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
+"Flow" -[#blue]up-|> "EventParticipant"
+
+hide members
+@enduml

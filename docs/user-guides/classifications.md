@@ -42,731 +42,948 @@ We have included a number of useful classifiers.  These classifiers were built f
 
 The NGD classifiers generally applies at the level of `building:Site` and `building:Building` as they are usually sourced from satellite imaging and analysis, while the balance are applicable to `building:BuildingUnit`, `building:Envelope`, or envelope components like `building:Walling`, `building:Roofing`, etc.
 
-## Structure Classifiers
-
-OS NGD data suggests a classifier for both buildings and building unit.  However, an inspection of these reveal that they can be applied to many other structures.  The diagram below set out the position of the classifiers in the overall ontology.
-
-![Structure Classifiers](assets/structure_basic.png)
-
-### Structure By Use
-
-We establish `building:ClassOfStructureByUse` as follows:
-
-The snippet shows the definition of this classifier and a single value.
-
-```
-building:ClassOfStructureByUse a rdfs:Class ;
-    rdfs:label "Class Of Structure By Use"@en-gb ;
-    rdfs:comment "A `ies:ClassOfStructure` that classifies `ies:Structure` by its primary functional use." ;
-    rdfs:subClassOf ies-ext:ClassOfStructure .
-
-clayer:ConstructionStructure a rdfs:Class, ies-ext:StructureByUse ;
-  rdfs:label "Construction Structure" ;
-  rdfs:comment "A `ies:Structure` that is actively involved in the construction process, such as scaffolding, cranes, or temporary buildings used on construction sites." ;
-  rdfs:subClassOf ies-ext:Structure .
-```
-
-The full list of built-in values is set out below:
-
-- AgricultureAndAquacultureStructure
-- AirTransportStructure
-- AttractionOrActivityStructure
-- CommercialAnimalServicesStructure
-- CommercialDistributionOrStorageStructure
-- CommercialIndustrialOrManufacturingStructure
-- CommercialOtherStructure
-- CommercialRetailStructure
-- CommunityEmergencyServicesStructure
-- CommunityFuneralServicesStructure
-- CommunityOtherStructure
-- CommunityReligiousStructure
-- ConstructionStructure
-- ConstructionTransitionalStructure
-- DefenceStructure
-- EducationStructure
-- GovernmentOrPublicAdministrationStructure
-- HistoricOrHeritageStructure
-- HospitalityAndTemporaryStayStructure
-- MedicalOrHealthStructure
-- MixedUseStructure
-- RailTransportStructure
-- ResidentialStructure
-- RoadTrackOrPathTransportStructure
-- SportsAndRecreationStructure
-- UnknownArtificialStructure
-- UnknownNaturalStructure
-- UtilitiesAndEnvironmentalProtectionStructure
-- WaterTransportStructure
-
-### Structure By Physical State
-
-The snippet shows the definition of this classifier and a single value.
-
-```
-building:ClassOfStructureByPhysicalState a rdfs:Class ;
-    rdfs:label "Class Of Structure By Physical State"@en-gb ;
-    rdfs:comment "A `ies:ClassOfStructure` that classifies `ies:Structure` by its physical state." ;
-    rdfs:subClassOf ies-ext:ClassOfStructure .
 
-clayer:DerelictStructure a rdfs:Class, building:ClassOfStructureByPhysicalState ;
-  rdfs:label "Derelict Structure" ;
-  rdfs:comment "A Structure that is in a derelict or severely neglected condition" ;
-  rdfs:subClassOf building:Structure .
-```
+## blg-class:ClayOrStoneRoofing
 
-The full list of built-in values is set out below:
 
-- CompletedStructure
-- DerelictStructure
-- StructureUnderConstruction
 
-## Building Classifiers
+**label:** Clay Or Stone Roofing
 
-The diagram below shows the overarching pattern of powertype and ClassOff... classes that stretches from `ies-building` back into `ies-common`.  Note the repeated pattern of powertypes.  We now explore the various classifiers of `building:Building.
+**comment:** A roofing that is made of clay tiles or of sheets or stiles of stone
 
-![Building Classifiers](assets/building_powertype.png)
 
-### Building By Function
 
-We introduce the class `building:BuildingByFunction` to create subclasses of `building:Building` differentiated on the basis of their primary function.  The following snippet shows the definition and a single instance.
+### building:ClassOfRoofingByMaterial
 
-```
-building:ClassOfBuildingByFunction a rdfs:Class ;
-    rdfs:label "Class Of Building By Function"@en-gb ;
-    rdfs:comment "A `ies:ClassOfBuilding` that classifies `building:Building` by its primary function or use." ;
-    rdfs:subClassOf building:ClassOfBuilding .
 
-clayer:Windmill a rdfs:Class, building:ClassOfBuildingByFunction ;
-  rdfs:label "Windmill" ;
-  rdfs:comment "A Building that is designed to be wind‑driven for milling or pumping and typically comprises an occupiable tower with sails." ;
-  rdfs:subClassOf building:Building .
-```
+**label:** ClassOfRoofingByMaterial
 
-The complete list of built-in values is set out below:
+**comment:** The powertype of `building:Roofing` by the primary constituent material
 
-- BoatHouse 
-- Castle 
-- Columbarium 
-- Kiln 
-- Lighthouse 
-- MultistoreyCarPark 
-- Pagoda 
-- PoliceCallBox 
-- RoofedBandstand 
-- SignalBox 
-- WheelHouse 
-- Windmill 
 
-### Building By Top Level Feature
+We provide the following built-in values:
 
-The OS NGD analysis has categories devoted to visible top-level or additional roof features. The following snippet shows the definition and a single instance.
 
-```
-building:ClassOfBuildingByTopLevelFeature a rdfs:Class ;
-    rdfs:label "Class Of Building By Top Level Feature"@en-gb ;
-    rdfs:comment "A `ies:ClassOfBuilding` that classifies `building:Building` by its most prominent physical or structural feature observable via satellite imaging." ;
-    rdfs:subClassOf building:ClassOfBuilding .
+- blg-class:ClayRoofing
 
-clayer:BuildingWithMadeSurface a rdfs:Class, building:ClassOfBuildingByTopLevelFeature ;
-  rdfs:label "Building And Made Surface" ;
-  rdfs:comment "A BuiltEntity that is a man‑made surface which simultaneously serves as the roof to a Building below." ;
-  rdfs:subClassOf building:Building .
-```
+- blg-class:StoneRoofing
 
-The complete list of built-in values is set out below:
 
-- BuildingWithMadeSurface
-- BuildingWithCarParkOnRoof
-- BuildingWithPathOnRoof
-- BuildingWithDovecot
-- BuildingWithLight
 
-#### Usage example
 
-Consider the case of a multi-storey car park with a dovecot on the roof.  This would simply defined as follows
+## blg-class:GlassOrPolycarbonateRoofing
 
-```
-@prefix clayer: <- > .
 
-ex:MySpecialBuilding a clayer:MultistoreyCarPark, clayer:BuildingWithDovecot .
-```
 
-and of course we know that it is an instance of `building:Building` via the `ies:powertype` and explicit `rdfs:subClassOf` properties.
+**label:** Glass Or Polycarbonate Roofing
 
-### Building By Completion Status
+**comment:** A roofing that is made of sheets of glass or polycarbonate or a combination of both, usually supported by a metal or UPVC frame
 
-The OS NGD analysis has categories devoted to the completion status of a building.  These are modelled in the same way as `building:ClassOfBuildingByCompletionStatus`.  It has just two values:
 
-- BuildingUnderConstruction
-- RuinedBuilding
 
-#### Usage example
+### building:ClassOfRoofingByMaterial
 
-Consider a Castle from construction to ruin.  These can easily modelled as follows:
 
-```
-ex:MyBuildingStage1 a clayer:BuildingUnderConstruction .
+**label:** ClassOfRoofingByMaterial
 
-ex:MyBuildingAsACastle a clayer:Castle ;
-    ies:successorTo ex:MyBuildingStage1 .
+**comment:** The powertype of `building:Roofing` by the primary constituent material
 
-ex:MyRuinedCastle a clayer:Castle, clayer:RuinedBuilding ;
-    ies:successorTo ex:MyBuildingStage1 .
-```
 
-For completeness it would be quite acceptable to additionally track these as states of a building as follows:
+We provide the following built-in values:
 
-```
-ex:MyBuilding a building:Building .
 
-ex:MyBuildingStage1 ies:isStateOf ex:MyBuilding .
+- blg-class:GlassRoofing
 
-ex:MyBuildingAsACastle ies:isStateOf ex:MyBuilding .
+- blg-class:PolycarbonateRoofing
 
-ex:MyRuinedCastle ies:isStateOf ex:MyBuilding .
-```
 
-Doing so, provides a single uri to refer to the building over all its states - known as the whole-life object.
 
-### Building By Risk Grade
 
-The following snippet shows the definition and a single instance.
+## blg-class:WaterproofMembraneRoofing
 
-```
-building:ClassOfBuildingByRiskGrade a rdfs:Class ;
-    rdfs:label "Class Of Building By Risk Grade"@en-gb ;  
-    rdfs:comment "A `building:ClassOfBuilding` that classifies `building:Building` by its assessed risk grade, reflecting factors such as high rise, conventional, protected, or system-built construction." ;
-    rdfs:subClassOf building:ClassOfBuilding .
 
-clayer:HighRiseBuilding a rdfs:Class, building:ClassOfBuildingByRiskGrade ;
-  rdfs:label "High Rise Building" ;
-  rdfs:comment "A Building that is classified as high rise in terms of its risk grade, generally defined as a building significantly taller than the surrounding structures, often requiring special safety and evacuation measures." ;
-  rdfs:subClassOf building:Building .
-```
 
-The complete list of built-in values is set out below:
+**label:** Waterproof Membrane Roofing
 
-- ConventionalBuilding
-- HighRiseBuilding
-- ProtectedBuilding
-- SystemBuiltBuilding
-- TraditionalBuilding
+**comment:** A roofing that consists of solid surface covered with a continuous watertight barrier
 
-### Building By Connectivity
 
-The following snippet shows the definition and a single instance.
 
-```
-building:ClassOfBuildingByConnectivity a rdfs:Class ;
-    rdfs:label "Class Of Building By Connectivity"@en-gb ;
-    rdfs:comment "A `ies:ClassOfBuilding` that classifies `building:Building` by its connectivity to neighbouring buildings." ;
-    rdfs:subClassOf building:ClassOfBuilding .
+### building:ClassOfRoofingByMaterial
 
-clayer:EndConnectedBuilding a rdfs:Class, building:ClassOfBuildingByConnectivity ;
-  rdfs:label "End COnnected Building" ;
-  rdfs:comment "A Building that is connected to one or more of its neighbours at its end" ;
-  rdfs:subClassOf building:Building .
-```
 
-The complete list of built-in values is set out below:
+**label:** ClassOfRoofingByMaterial
 
-- EndConnected
-- MultiConnected
-- Standalone
-- SemiConnected
+**comment:** The powertype of `building:Roofing` by the primary constituent material
 
-### Building By Built Status
 
-The following snippet shows the definition and a single instance.
+We provide the following built-in values:
 
-```
-building:ClassOfBuildingByBuiltStatus a rdfs:CLass ;
-  rdfs:label "Class Of Building By Built Status" ;
-    rdfs:comment "A `ies:ClassOfBuilding` that classifies `building:Building` by its built status." ;
-    rdfs:subClassOf building:ClassOfBuilding .
 
-clayer:HistoricBuilding a rdfs:Class, building:ClassOfBuildingByBuiltStatus ;
-  rdfs:label "Historic Building" ;
-  rdfs:comment "A Building recognised as historic due to age, heritage, or cultural significance" ;
-  rdfs:subClassOf building:Building .
+- blg-class:GreenRoofing
 
-```
 
-The complete list of built-in values is set out below:
 
-- BuildingComplete
-- UnoccupiedBuilding
-- PrebuiltBuilding
-- HistoricBuilding
-- OccupiedBuilding
 
-## BuildingUnit Classifiers
+## building:AccessPoint
 
-The diagram shows the classifier setup for `building:BuildingUnit`.  The majority of the built-in classifiers have been inspired by the SAP lists for UK Energy Performance.
 
-![Building Unit Classification](assets/buildingunit_powertype.png)
 
-### BuildingUnitByBuiltForm
+**label:** Access Point
 
-The following snippet shows the definition and a single instance.
+**comment:** An `ies:Location` that allows pedestrian or vehicular access to or from a site, consistent with Ordnance Survey's 'Site Access Location' concept.
 
-```
-building:ClassOfBuildingUnitByBuiltForm a rdfs:Class ;
-    rdfs:label "Built Form"@en-gb ;
-    rdfs:comment "A `building:ClassOfBuildingUnit` that is a classifier of `building:BuildingUnit` that defines the built form of a Building Unit." ;
-    rdfs:label "Built Form" ;
-    skos:example "Detached", "Semi-Detached", "End of Terrace" ;
-    rdfs:subClassOf building:ClassOfBuildingUnit .
 
-clayer:SemiDetachedBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByBuiltForm ;
-  rdfs:label "Semi-Detached Building Unit" ;
-  rdfs:comment "A Building Unit that is a residence sharing one common wall with another residence." ;
-  rdfs:subClassOf building:BuildingUnit . 
-```
 
-The complete list of built-in values is set out below:
+### building:ClassOfAccessPointByAccessMode
 
-- DetachedBuildingUnit
-- SemiDetachedBuildingUnit
-- EndOfTerraceBuildingUnit
-- MidTerraceBuildingUnit
-- EnclosedEndOfTerrace
-- EnclosedMidTerrace
 
-### Building Unit By Dwelling Type
+**label:** Class of Access Point by Access Mode
 
-The following snippet shows the definition and a single value.
+**comment:** The powertype of `building:AccessPoint` by the mode(s) permitted at the access point (pedestrian, vehicular, or both), aligned to OS NGD accessmodevalue.
 
-```
-building:ClassOfBuildingUnitByDwellingType a rdfs:Class ;
-    rdfs:label "Accomodation Type"@en-gb ;
-    rdfs:comment "A `building:ClassOfBuildingUnit` that is a classifier of `building:BuildingUnit` that defines the dwelling type of a Building Unit." ;
-    rdfs:label "Dwelling Type" ;
-    skos:example "House", "Flat", "Maisonette" ;
-    rdfs:subClassOf building:ClassOfBuildingUnit .
 
-clayer:Bungalow a building:ClassOfBuildingUnitByDwellingType ;
-    rdfs:label "Bungalow"@en-gb ;
-    rdfs:comment "A `building:BuildingUnit` that is a type of low-rise residential building, typically consisting of a single story or a partial second story built into a sloped roof. Bungalows are characterised by their compact layout, often featuring a broad, covered porch, wide eaves, and a low-pitched roof." ;
-    rdfs:subClassOf building:BuildingUnit .
-```
+We provide the following built-in values:
 
-The complete list of built-in values is set out below:
 
-- Bungalow
-- Flat
-- House
-- Maisonette
-- ParkHome
+- blg-class:AccessPedestrianOnly
 
-### Building Unit By Tenure
+- blg-class:AccessVehicularOnly
 
-The following snippet shows the definition and single value.
+- blg-class:AccessPedestrianAndVehicular
 
-```
-building:ClassOfBuildingUnitByTenure a rdfs:Class ;
-    rdfs:label "Class Of Building Unit By Tenure"@en-gb ;
-    rdfs:comment "A `building:ClassOfBuildingUnit` that classifies `building:BuildingUnit` by its tenure or ownership status." ;
-    rdfs:subClassOf building:ClassOfBuildingUnit .  
 
-clayer:OwnerOccupiedBuildingUnit a rdfs:Class, building:ClassOfBuildingUnitByTenure ;
-    rdfs:label "Owner Occupied Building Unit" ;
-    rdfs:comment "A Building Unit that is occupied by the individual or entity that owns it." ;
-    rdfs:subClassOf building:BuildingUnit .
-```
 
-The complete list of built-in values is set out below:
+### building:ClassOfAccessPointByAccessPurpose
 
-- OwnerOccupiedBuildingUnit
-- PrivatelyRentedBuildingUnit
-- SocialHousingBuildingUnit
 
-## Roofing Classifiers
+**label:** Access Point by Access Purpose
 
-The diagram shows the classifier setup for `building:Roofing`.
+**comment:** The powertype of `building:AccessPoint` by the principal function of the access location (Emergency, Primary Public, Private, or Public), aligned to OS NGD `accesspurposevalue`.
 
-![Roofing Classifiers](assets/roofing_and_classifier.png)
 
-### Roofing By Material
+We provide the following built-in values:
 
-The classification for roofing material has some additional structure as illustrated below:
 
-![Roofing Additional Classifiers](assets/roofing_material.png)
+- blg-class:EmergencyAccess
 
-Notice that every instance of StoneRoofing is also an instance of ClayOrStoneRoofing which is an instance of Roofing.   This allows for the uncertainty of satellite collected data where the imagining software produces uncertain results.
+- blg-class:PrimaryPublicAccess
 
-The following snippet shows the definition for the diagram above.
+- blg-class:PrivateAccess
 
-```
-building:ClassOfRoofingByMaterial a rdf:Class ;
-  rdfs:label "ClassOfRoofingByMaterial" ;
-  rdfs:comment "A classifier of Roofing by the primary constituent material" ;
-  rdfs:subClassOf building:ClassOfRoofing .
+- blg-class:PublicAccess
 
-clayer:ClayOrStoneRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
-   rdfs:label "Clay Or Stone Roofing" ;
-   rdfs:comment "A roofing that is made of clay tiles or of sheets or stiles of stone" ;
-   rdfs:subClassOf building:Roofing .
 
-clayer:ClayRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
-   rdfs:label "Clay Roofing" ;
-   rdfs:comment "A roofing that is made of clay tiles" ;
-   rdfs:subClassOf clayer:ClayOrStoneRoofing .
 
-clayer:StoneRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
-   rdfs:label "Stone Roofing" ;
-   rdfs:comment "A roofing that is made of tiles or sheets of stone" ;
-   rdfs:subClassOf clayer:ClayOrStoneRoofing .
-```
+### building:ClassOfAccessPointByObstruction
 
-The complete list of built-in values is shown below:
 
-- AsbestosRoofing
-- BitumenRoofing
-- ClayOrStoneRoofing
-- ClayRoofing
-- ConcreteOrWaterproofMembraneRoofing
-- ConcreteRoofing
-- FabricRoofing
-- GlassOrPolycarbonateRoofing
-- GlassRoofing
-- GreenRoofing
-- MetalRoofing
-- MixedMaterialRoofing
-- PolycarbonateRoofing
-- SheetRoofing
-- SlateRoofing
-- StoneRoofing
-- ThatchRoofing
-- TileRoofing
-- WaterproofMembraneRoofing
+**label:** Access Point by Obstruction
 
-### Roofing By Construction
+**comment:** The powertype of `building:AccessPoint` by obstruction.
 
-The following snippet shows the definition and single value.
 
-```
-building:ClassOfRoofingByConstruction a rdfs:Class ;
-  rdfs:label "Class Of Roofing By Construction" ;
-  rdfs:comment "A classifier of Roofing By Construction" ;
-  rdfs:subClassOf building:ClassOfRoofing .
+We provide the following built-in values:
 
-clayer:FlatRoof a rdfs:Class, building:ClassOfRoofingByConstruction ;
-  rdfs:label "Flat Roof" ;
-  rdfs:comment "A Roofing construction that is predominantly flat or low-pitched" ;
-  rdfs:subClassOf building:Roofing .
-```
 
-- FlatRoof
-- PitchedRoof
-- RoofRooms
-- ThatchedRoof
+- blg-class:UnobstructedAccessPoint
 
-### Roofing By Insulation Location
+- blg-class:AccessPointObstructedByUnknownObject
 
-The following snippet shows the definition and single value.
+- blg-class:AccessPointObstructedByRamp
 
-```
-building:ClassOfRoofingByInsulationLocation a rdfs:Class ;
-  rdfs:label "Class Of Roofing By Insulation Location" ;
-  rdfs:comment "A classifier of Roofing By Insulation Location" ;
-  rdfs:subClassOf building:ClassOfRoofing .
+- blg-class:AccessPointObstructedByStairs
 
-clayer:InsulatedAtRafters a rdfs:Class, building:ClassOfRoofingByInsulationLocation ;
-  rdfs:label "Insulated At Rafters" ;
-  rdfs:comment "A Roofing specification in which insulation is located at the rafters" ;
-  rdfs:subClassOf building:Roofing .
 
-```
 
-The complete list of built-in values is set out below:
- 
-- CeilingInsulated
-- Insulated
-- InsulatedAtRafters
-- InsulatedWithThatched
-- LimitedInsulation
-- LoftInsulation
-- NoInsulationInRoof
-- AdditionalInsulation
-- ThatchedWithAdditionalInsulation
 
-### Roofing By Insulation Thickness
+## building:Building
 
-The following snippet shows the definition and single value.
 
-```
-building:ClassOfRoofingByInsulationThickness a rdfs:Class ;
-  rdfs:label "Class Of Roofing By Insulation Thickness" ;
-  rdfs:comment "A classifier of Roofing By Insulation Thickness" ;
-  rdfs:subClassOf building:ClassOfRoofing .
 
-clayer:100mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingByInsulationThickness ;
-  rdfs:label "100mm Roofing Insulation" ;
-  rdfs:comment "A Roofing specification that has 100mm of insulation thickness" ;
-  rdfs:subClassOf building:Roofing .
-```
+**label:** Building
 
-The complete list of built-in values is set out below:
+**comment:** An `ies-ext:ArtificialFeature` that is a permanent or semi-permanent construction with walls and a roof, intended for human occupation, use, or shelter. A Building is a coherent physical structure that exists independently, typically identified by a discrete footprint and address. A Building may contain one or more BuildingUnits (such as flats, offices, or retail units) and is bounded by an Envelope that separates its internal Spaces from the external environment. A Building persists through changes to its parts (renovation, extension, partial demolition) as long as continuity of identity is maintained. Examples include: a detached residential house; a Victorian terrace building containing multiple flats; a mixed-use building with retail and residential units.
 
-- 0mm_RoofingInsulation
-- 100mm_RoofingInsulation
-- 12mm_RoofingInsulation
-- 150mm_RoofingInsulation
-- 200mm_RoofingInsulation
-- 250mm_RoofingInsulation
-- 25mm_RoofingInsulation
-- 270mm_RoofingInsulation
-- 300mm_RoofingInsulation
-- 350mm_RoofingInsulation
-- 400mm_RoofingInsulation
-- 50mm_RoofingInsulation
-- 75mm_RoofingInsulation
-- MoreThan300mm_RoofingInsulation
-- MoreThan400mm_RoofingInsulation
 
-### Roofing By Compass Orientation
 
-The following snippet shows the definition and single value.
+### building:ClassOfBuildingByBuiltStatus
 
-```
-building:ClassOfRoofingByCompassOrientation a rdfs:Class ;
-  rdfs:label "Class Of Roofing By Compass Orientation" ;
-  rdfs:comment "A classifier of Roofing by the orientation towards a particular compass direction." ;
-  rdfs:subClassOf building:ClassOfRoofing .
 
-clayer:NorthFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
-    rdfs:label "North Facing Roof" ;
-    rdfs:comment "Roofing that faces north." ;
-    rdfs:subClassOf building:Roofing .
-```
+**label:** Class Of Building By Built Status
 
-The complete list of built-in values is set out below:
+**comment:** The powertype of `building:Building` by its built status.
 
-- EastFacingRoof
-- NorthEastFacingRoof
-- NorthFacingRoof
-- NorthWestFacingRoof
-- SouthEastFacingRoof
-- SouthFacingRoof
-- SouthWestFacingRoof
-- WestFacingRoof
 
-## Flooring Classifiers
+We provide the following built-in values:
 
-The diagram shows the classifier setup for `building:Flooring`.
 
-![Flooring Classifier](assets/flooring_and_classifier.png)
+- blg-class:BuildingComplete
 
-### Flooring By Construction
+- blg-class:UnoccupiedBuilding
 
-The following snippet shows the definition and single value.
+- blg-class:Prebuilding
 
-```
-building:ClassOfFlooringByConstruction a rdfs:Class ;
-  rdfs:label "Class Of Flooring By Construction" ;
-  rdfs:comment "A classifier of Flooring By Construction" ;
-  rdfs:subClassOf building:ClassOfFlooring .
+- blg-class:HistoricBuilding
 
-clayer:Solid a rdfs:Class, building:ClassOfFlooringByConstruction ;
-  rdfs:label "Solid" ;
-  rdfs:comment "A Flooring construction that is solid and typically in direct contact with the ground or substrate" ;
-  rdfs:subClassOf building:Flooring .
-```
+- blg-class:OccupiedBuilding
 
-The complete list of built-in values is set out below:
 
-- Solid
-- Suspended
-- ToExternalAir
-- ToUnheatedSpace
 
-### Flooring By Insulation
+### building:ClassOfBuildingByCompletionStatus
 
-The following snippet shows the definition and single value.
 
-```
-building:ClassOfFlooringByInsulation a rdfs:Class ;
-  rdfs:label "Class Of Flooring By Insulation" ;
-  rdfs:comment "A classifier of Flooring By Insulation" ;
-  rdfs:subClassOf building:ClassOfFlooring .
+**label:** Class Of Building By Completion Status
 
-clayer:InsulatedFloor a rdfs:Class, building:ClassOfFlooringByInsulation ;
-  rdfs:label "Insulated Floor" ;
-  rdfs:comment "A Flooring specification in which insulation is present" ;
-  rdfs:subClassOf building:Flooring .
-```
+**comment:** The powertype of `building:Building` by its stage of construction or completion.
 
-The complete list of built-in values is set out below:
 
-- InsulatedFloor
-- LimitedFloorInsulation
-- NoInsulationInFloor
+We provide the following built-in values:
 
-## Flooring-Ceiling Work
 
-The energy performance sample data includes a classifier of the entities above (not the roof) and below (not the floor) a building unit.  We use the term "Flooring-Ceiling Work" to describe that situation.  The diagram below shows the setup of it.
+- blg-class:BuildingUnderConstruction
 
-![Flooring-Ceiling Work Classifier](assets/flooring_ceilingwork_and_classifier.png)
+- blg-class:RuinedBuilding
 
-### Flooring-Ceiling Work By Vertical Adjacency
 
-The following snippet shows the definition and single value.
 
-```
-building:ClassOfFlooring-CeilingWork a rdfs:Class ;
-    rdfs:label "Class Of Flooring-Ceiling Work"@en-gb ;
-    rdfs:subClassOf ies:ClassOfEntity ;
-    rdfs:comment """
-    A classifier of building:Flooring-CeilingWork. Instances of this class provide orthogonal categorisations of
-    flooring-ceiling work extents, such as by construction method, acoustic rating, or fire resistance.
-    """@en-gb .
+### building:ClassOfBuildingByConnectivity
 
-clayer:AnotherDwellingBelow a rdfs:Class, building:ClassOfFlooring-CeilingWorkByVerticalAdjacency ;
-  rdfs:label "Another Dwelling Below" ;
-  rdfs:comment "A Flooring–Ceiling adjacency condition where another dwelling is located below" ;
-  rdfs:subClassOf building:Flooring-CeilingWork .
-```
 
-The complete list of built-in values is set out below:
+**label:** Class Of Building By Connectivity
 
-- AnotherDwellingAbove
-- OtherPremisesAbove
-- AnotherDwellingBelow
-- OtherPremisesBelow
+**comment:** The powertype of `building:Building` by its connectivity to neighbouring buildings.
 
-## Glazing
 
-The diagram shows the classifier setup for `building:Glazing`.
+We provide the following built-in values:
 
-![Glazing and Classifier](assets/glazing_and_classifier.png)
 
-### Glazing By Pane Count
+- blg-class:EndConnectedBuilding
 
-The following snippet shows the definition and single value.
+- blg-class:MultiConnectedBuilding
 
-```
-building:ClassOfGlazingByPaneCount a rdfs:Class ;
-  rdfs:label "ClassOfGlazingByPaneCount" ;
-  rdfs:comment "A classifier of glazing based on the number of panes of glass." ;
-  rdfs:subClassOf building:Glazing .
+- blg-class:StandaloneBuilding
 
-clayer:SingleGlazed a rdfs:Class, building:ClassOfGlazingByPaneCount ;
-  rdfs:label "Single Glazed" ;
-  rdfs:comment "A Glazing specification that has one pane of glass" ;
-  rdfs:subClassOf building:Glazing .
-```
+- blg-class:SemiConnectedBuilding
 
-The complete list of built-in values is set out below:
 
-- DoubleGlazedAfter2002
-- DoubleGlazedBefore2002
-- QuadrupleGlazed
-- SingleGlazed
-- TripleGlazed
 
-## Walling
+### building:ClassOfBuildingByRiskGrade
 
-The diagram shows the classifier setup for `building:Walling`.
 
-![Walling Classifiers](assets/walling_and_classifier.png)
+**label:** Class Of Building By Risk Grade
 
-### Walling By Material
+**comment:** The powertype of `building:Building` by its assessed risk grade, reflecting factors such as high rise, conventional, protected, or system-built construction.
 
-The following snippet shows the definition a few values of this classifier.
 
-```
-building:ClassOfBuildingByMaterial a rdfs:Class ;
-  rdfs:label "Class Of Building By Material" ;
-  rdfs:comment "A classifier of Walling by the primary material" ;
-  rdfs:subClassOf building:ClassOfWalling .
+We provide the following built-in values:
 
-clayer:BrickOrConcreteOrStoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
-   rdfs:label "Brick Or Concrete Or Stone Walling" ;
-   rdfs:comment "A walling that is made of bricks or stones or concrete blocks or panels glued together with mortar" ;
-   rdfs:subClassOf building:Walling .
 
-clayer:BrickWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
-   rdfs:label "Brick Walling" ;
-   rdfs:comment "A walling that is made of bricks glued together with mortar" ;
-   rdfs:subClassOf building:BrickOrConcreteOrStoneWalling .
+- blg-class:ConventionalBuilding
 
-clayer:ConcreteWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
-   rdfs:label "Concrete Walling" ;
-   rdfs:comment "A walling that is made of blocks or panels of concrete" ;
-   rdfs:subClassOf building:BrickOrConcreteOrStoneWalling .
+- blg-class:HighRiseBuilding
 
-```
-Notice that this classifier also has some additional classes and associated structure to support uncertain analysis of satellite images.
+- blg-class:TraditionalBuilding
 
-The complete list of built-in values is:
+- blg-class:SystemBuiltBuilding
 
-- BrickCladWalling
-- BrickOrConcreteOrStoneWalling
-- BrickWalling
-- ConcreteWalling
-- FibreCementCladWalling
-- GlassWalling
-- GraniteWalling
-- LimestoneWalling
-- MetalCladWalling
-- PolycarbonateWalling
-- SandstoneWalling
-- SlateCladWalling
-- SteelFrameWalling
-- StoneWalling
-- TimberCladWalling
-- TimberFrameWalling
+- blg-class:ProtectedBuilding
 
-### Walling By Insulation
 
-The following snippet shows the definition and single value.
 
-```
-building:ClassOfWallingByInsulation a rdfs:Class ;
-  rdfs:label "Class Of Walling By Insulation" ;
-  rdfs:comment "A classifier of Walling By Insulation" ;
-  rdfs:subClassOf building:ClassOfWalling .
+### building:ClassOfBuildingByTopLevelFeature
 
-clayer:ExternalInsulation a rdfs:Class, building:ClassOfWallingByInsulation ;
-  rdfs:label "External Insulation" ;
-  rdfs:comment "A Walling specification in which insulation is applied externally" ;
-  rdfs:subClassOf building:Walling .
-```
 
-The complete list of built-in values is set out below:
+**label:** Class Of Building By Top Level Feature
 
-- AdditionalWallInsulation
-- ExternalInsulation
-- FilledWallCavityInsulation
-- InsulatedWall
-- InternalInsulation
-- NoInsulationInWall
-- PartialInsulation
+**comment:** The powertype of `building:Building` by its most prominent physical or structural feature observable via satellite imaging.
 
----
 
-We are asserting, inter alia, that: Stage 1 is a state of the structure that had the structure unit, the Villa, as (the only) part of it, and the villa was used as a residential dwelling; Stage 2 is a state of the structure where the villa was used used for medical or health care; finally, Stage 3 is a state of the structure where it had four flats as part of it. Of course the flats could subsequently be converted into another use, for example a doctors rooms. 6 7
+We provide the following built-in values:
 
 
-[^6]: We took a shortcut here by not calling out the separate states each flat as `building:ResidentialDwelling`.  The focus of this illustration is not detailed modelled of usage, rather we are illustrating the utility of differentiating between the structure and the structure unit.
+- blg-class:BuildingWithMadeSurface
 
-[^6a]: While we use some classifications in this illustration, a detailed discussion of them are in a later section.
+- blg-class:BuildingWithCarParkOnRoof
 
-## Classifications ENDS HERE
+- blg-class:BuildingWithPathOnRoof
 
-### Access Points
+- blg-class:BuildingWithDovecot
 
-We now illustrate how to record the various points of access into a site, structure, or structure unit.  In the image below we see a station parking lot, with two access points: a ramp and a set of stairs.
+- blg-class:BuildingWithLight
 
-![Access to a Station](assets/station-access.png)
 
-#### Illustration 8
 
-```turtle
-{% include-markdown "../examples/illustration8.ttl" %}
-```
 
-Notice how we record the access points as part of the current state of the station, as access points can change over time.
+## building:BuildingUnit
 
-In the balance of the guide we will delve into more details into the extent and usage of the building extension.
+
+
+**label:** Building Unit
+
+**comment:** An `ies-ext:ArtificialFeature` that is a discrete, functionally independent subdivision of a Building capable of separate occupation or use. A BuildingUnit represents a distinct tenancy, ownership, or functional area within a larger Building structure. Each BuildingUnit has its own Envelope that defines its physical boundaries, which may intersect with the Building's Envelope and with the Envelopes of adjacent BuildingUnits. Common examples include residential flats, individual offices within an office building, retail units within a shopping centre, and hotel rooms. A BuildingUnit is distinguished from a Space by its functional independence - it typically has its own access, services, and can be separately let, sold, or occupied. Examples include: a first-floor flat with self-contained facilities; a ground-floor retail unit with separate street entrance; an office suite leased to a single tenant.
+
+
+
+### building:ClassOfBuildingUnitByBuiltForm
+
+
+**label:** Built Form
+
+**comment:** The powertype of `building:BuildingUnit` that is a classifier of `building:BuildingUnit` that defines the built form of a Building Unit.
+
+
+We provide the following built-in values:
+
+
+- blg-class:DetachedBuildingUnit
+
+- blg-class:SemiDetachedBuildingUnit
+
+- blg-class:EndOfTerraceBuildingUnit
+
+- blg-class:MidTerraceBuildingUnit
+
+- blg-class:EnclosedEndOfTerrace
+
+- blg-class:EnclosedMidTerrace
+
+
+
+### building:ClassOfBuildingUnitByDwellingType
+
+
+**label:** Dwelling Type
+
+**comment:** The powertype of `building:BuildingUnit` that defines the dwelling type of a Building Unit.
+
+
+We provide the following built-in values:
+
+
+- blg-class:Bungalow
+
+- blg-class:Flat
+
+- blg-class:House
+
+- blg-class:Maisonette
+
+- blg-class:ParkHome
+
+
+
+### building:ClassOfBuildingUnitByFunctionalPurpose
+
+
+**label:** Class Of Building Unit By Functional Purpose
+
+**comment:** The powertype of `building:BuildingUnit` by its primary functional purpose or use.
+
+
+We provide the following built-in values:
+
+
+- blg-class:ResidentialBuildingUnit
+
+- blg-class:CommercialBuildingUnit
+
+- blg-class:IndustrialBuildingUnit
+
+
+
+### building:ClassOfBuildingUnitByPresenceOfHeating
+
+
+**label:** Class Of Building Unit By Presence Of Heating
+
+**comment:** The powertype of `building:BuildingUnit` by the presence or absence of heating systems.
+
+
+We provide the following built-in values:
+
+
+- blg-class:BuildingUnitNotServicedWithHeating
+
+- blg-class:BuildingUnitServicedWithHeating
+
+
+
+### building:ClassOfBuildingUnitByTenure
+
+
+**label:** Class Of Building Unit By Tenure
+
+**comment:** The powertype of `building:BuildingUnit` by its tenure or ownership status.
+
+
+We provide the following built-in values:
+
+
+- blg-class:OwnerOccupiedBuildingUnit
+
+- blg-class:PrivatelyRentedBuildingUnit
+
+- blg-class:SocialHousingBuildingUnit
+
+
+
+
+## building:ConcreteOrWaterproofMembraneRoofing
+
+
+
+**label:** None
+
+**comment:** None
+
+
+
+### building:ClassOfRoofingByMaterial
+
+
+**label:** ClassOfRoofingByMaterial
+
+**comment:** The powertype of `building:Roofing` by the primary constituent material
+
+
+We provide the following built-in values:
+
+
+- blg-class:ConcreteRoofing
+
+- blg-class:WaterproofMembraneRoofing
+
+- blg-class:BitumenRoofing
+
+
+
+
+## building:Flooring
+
+
+
+**label:** Flooring
+
+**comment:** 
+    An `ies-ext:ArtificialFeature` that is an arrangement of building materials, possibly discontinuous, that forms the lowermost
+    physical boundary of an Envelope, providing a surface to support loads and walk upon. Flooring separates and
+    protects the Spaces above from the ground, external air, or unoccupied voids below. Flooring is distinguished from
+    Flooring-CeilingWork in that there is no other occupied Building or BuildingUnit below it.
+
+    Examples include: solid concrete flooring laid directly on the ground; suspended timber flooring over a ventilated
+    crawl space; insulated flooring above an unheated garage or cellar.
+    
+
+
+
+### building:ClassOfFlooringByConstruction
+
+
+**label:** Class Of Flooring By Construction
+
+**comment:** The powertype of `building:Roofing` By Construction
+
+
+We provide the following built-in values:
+
+
+- blg-class:Solid
+
+- blg-class:Suspended
+
+- blg-class:ToExternalAir
+
+- blg-class:ToUnheatedSpace
+
+
+
+### building:ClassOfFlooringByInsulation
+
+
+**label:** Class Of Flooring By Insulation
+
+**comment:** The powertype of `building:Roofing` By Insulation
+
+
+We provide the following built-in values:
+
+
+- blg-class:InsulatedFloor
+
+- blg-class:LimitedFloorInsulation
+
+- blg-class:NoInsulationInFloor
+
+
+
+
+## building:Flooring-CeilingWork
+
+
+
+**label:** Flooring-Ceiling Work
+
+**comment:** 
+    An `ies-ext:ArtificialFeature` that is an arrangement of building materials, possibly discontinuous, forming a shared physical
+    boundary between vertically adjacent Spaces. It provides both a floor surface (for the Space above) and a ceiling
+    surface (for the Space below). Unlike Flooring or Roofing, which bound an Envelope against the external
+    environment, Flooring-CeilingWork is simultaneously part of two or more Envelopes - those of the Building or
+    BuildingUnit above and those below.
+
+    Examples include: the reinforced concrete slab between a ground-floor shop and first-floor flat; timber joist
+    floor/ceiling between stacked flats in a converted house; acoustic-rated flooring-ceiling assembly separating
+    vertically adjacent apartments.
+    
+
+
+
+### building:ClassOfFlooring-CeilingWorkByVerticalAdjacency
+
+
+**label:** Class Of Flooring-Ceiling Work By Vertical Adjacency
+
+**comment:** The powertype of `building:Roofing-CeilingWork` that sets out the type of entity that occupies the space above or below the subject
+
+
+We provide the following built-in values:
+
+
+- blg-class:AnotherDwellingAbove
+
+- blg-class:OtherPremisesAbove
+
+- blg-class:AnotherDwellingBelow
+
+- blg-class:OtherPremisesBelow
+
+
+
+
+## building:Glazing
+
+
+
+**label:** Glazing
+
+**comment:** 
+    An `ies-ext:ArtificialFeature` that is an arrangement of building materials, usually discontinuous, where transparency or
+    translucency is the primary functional characteristic. Glazing admits natural light into enclosed Spaces while
+    providing protection from the external environment. This includes windows, glazed doors, skylights, and glazed
+    curtain walls.
+
+    The distinction between Glazing and Walling is determined by primary function: where the dominant purpose is light
+    transmission, the extent is Glazing; where the dominant purpose is enclosure with incidental glazed openings, the
+    extent is Walling. Glazed doors are classified as DoorWork (not Glazing) because their primary function is access
+    control.
+
+    Examples include: double-glazed windows throughout a residential dwelling; a glazed curtain wall façade on an
+    office building; roof lights and skylights in a warehouse.
+    
+
+
+
+### building:ClassOfGlazingByPaneCount
+
+
+**label:** ClassOfGlazingByPaneCount
+
+**comment:** The powertype of `building:Glazing` based on the number of panes of glass.
+
+
+We provide the following built-in values:
+
+
+- blg-class:SingleGlazed
+
+- blg-class:DoubleGlazedBefore2002
+
+- blg-class:DoubleGlazedAfter2002
+
+- blg-class:TripleGlazed
+
+- blg-class:QuadrupleGlazed
+
+
+
+
+## building:HeatingControlSystem
+
+
+
+**label:** Heating Control System
+
+**comment:** A `building:TechnicalSystem` that is designed to be the sub-system of a heating system that regulates the operations of the whole heating system in order to maintain a desired temperature in the serviced area
+
+
+
+### building:ClassOfHeatingControlSystem
+
+
+**label:** Class Of Heating Control System
+
+**comment:** The powertype of `building:HeatingControlSystems
+
+
+We provide the following built-in values:
+
+
+- blg-class:UKCtrl_2204
+
+- blg-class:UKCtrl_2106
+
+
+
+
+## building:RenovationProject
+
+
+
+**label:** Renovation Project
+
+**comment:** A `building:ConstructionProject` covering the modification of existing `building:structure`s.
+
+
+
+### building:RdSAPWorkType
+
+
+**label:** RdSAP Work Type
+
+**comment:** A `building:ClassOfRenovationProject` that meet the conditions for RdSAP.
+
+
+We provide the following built-in values:
+
+
+- building:EnergyEfficiencyProject
+
+- building:RepairMaintenanceImprovement
+
+- building:OtherProject
+
+
+
+
+## building:Roofing
+
+
+
+**label:** Roofing
+
+**comment:** 
+    An `ies-ext:ArtificialFeature` that is an arrangement of building materials, possibly discontinuous, that forms the uppermost
+    physical boundary of an Envelope, covering the Spaces below and protecting them from the external environment
+    (atmospheric agents, precipitation, solar radiation, etc.). Roofing is distinguished from Flooring-CeilingWork in
+    that it is directly exposed to the external environment above, rather than forming a shared boundary with another
+    Building or BuildingUnit.
+
+    Examples include: the pitched, tiled roofing of a detached house; flat roofing with waterproof membrane on a
+    commercial building; thatched roofing of a traditional cottage.
+    
+
+
+
+### building:ClassOfRoofingByCompassOrientation
+
+
+**label:** Class Of Roofing By Compass Orientation
+
+**comment:** The powertype of `building:Roofing` by the orientation towards a particular compass direction.
+
+
+We provide the following built-in values:
+
+
+- blg-class:NorthFacingRoof
+
+- blg-class:SouthFacingRoof
+
+- blg-class:EastFacingRoof
+
+- blg-class:WestFacingRoof
+
+- blg-class:NorthEastFacingRoof
+
+- blg-class:NorthWestFacingRoof
+
+- blg-class:SouthEastFacingRoof
+
+- blg-class:SouthWestFacingRoof
+
+
+
+### building:ClassOfRoofingByConstruction
+
+
+**label:** Class Of Roofing By Construction
+
+**comment:** The powertype of `building:Roofing` By Construction
+
+
+We provide the following built-in values:
+
+
+- blg-class:FlatRoof
+
+- blg-class:PitchedRoof
+
+- blg-class:RoofRooms
+
+- blg-class:ThatchedRoof
+
+
+
+### building:ClassOfRoofingByInsulationLocation
+
+
+**label:** Class Of Roofing By Insulation Location
+
+**comment:** The powertype of `building:Roofing` By Insulation Location
+
+
+We provide the following built-in values:
+
+
+- blg-class:CeilingInsulated
+
+- blg-class:Insulated
+
+- blg-class:AdditionalInsulation
+
+- blg-class:InsulatedAtRafters
+
+- blg-class:InsulatedWithThatched
+
+- blg-class:LimitedInsulation
+
+- blg-class:LoftInsulation
+
+- blg-class:NoInsulationInRoof
+
+- blg-class:ThatchedWithAdditionalInsulation
+
+
+
+### building:ClassOfRoofingByInsulationThickness
+
+
+**label:** Class Of Roofing By Insulation Thickness
+
+**comment:** The powertype of `building:Roofing` By Insulation Thickness
+
+
+We provide the following built-in values:
+
+
+- blg-class:0mm_RoofingInsulation
+
+- blg-class:100mm_RoofingInsulation
+
+- blg-class:12mm_RoofingInsulation
+
+- blg-class:150mm_RoofingInsulation
+
+- blg-class:200mm_RoofingInsulation
+
+- blg-class:250mm_RoofingInsulation
+
+- blg-class:25mm_RoofingInsulation
+
+- blg-class:270mm_RoofingInsulation
+
+- blg-class:300mm_RoofingInsulation
+
+- blg-class:350mm_RoofingInsulation
+
+- blg-class:400mm_RoofingInsulation
+
+- blg-class:50mm_RoofingInsulation
+
+- blg-class:75mm_RoofingInsulation
+
+- blg-class:MoreThan300mm_RoofingInsulation
+
+- blg-class:MoreThan400mm_RoofingInsulation
+
+
+
+### building:ClassOfRoofingByMaterial
+
+
+**label:** ClassOfRoofingByMaterial
+
+**comment:** The powertype of `building:Roofing` by the primary constituent material
+
+
+We provide the following built-in values:
+
+
+- blg-class:TileOrStoneOrSlateRoofing
+
+- blg-class:ClayOrStoneRoofing
+
+- blg-class:MetalRoofing
+
+- blg-class:SlateRoofing
+
+- blg-class:GlassOrPolycarbonateRoofing
+
+- blg-class:ThatchRoofing
+
+- blg-class:AsbestosRoofing
+
+- blg-class:ConcreteOrWaterproofMembraneRoofing
+
+- blg-class:FabricRoofing
+
+- blg-class:MixedMaterialRoofing
+
+- blg-class:TileRoofing
+
+- blg-class:SheetRoofing
+
+
+
+
+## building:UKDomesticEPC
+
+
+
+**label:** UK Domestic Energy Performance Certificate (EPC)
+
+**comment:** An `ies:ClassOfIndividualDocument` that is the Energy Performance Certificate (EPC) for a domestic building in the United Kingdom, which provides information about the energy efficiency of the building and recommendations for improvement.
+
+
+
+### ies:ClassOfIndividualDocument
+
+
+**label:** Class Of Individual Document
+
+**comment:** The powertype of IndividualDocument
+
+
+We provide the following built-in values:
+
+
+- building:UKDomesticEPC_G
+
+- building:UKDomesticEPC_F
+
+- building:UKDomesticEPC_E
+
+- building:UKDomesticEPC_A
+
+- building:UKDomesticEPC_B
+
+- building:UKDomesticEPC_C
+
+- building:UKDomesticEPC_D
+
+
+
+
+## building:Walling
+
+
+
+**label:** Walling
+
+**comment:** 
+    An `ies-ext:ArtificialFeature` that is a vertical or near-vertical arrangement of building materials, possibly discontinuous,
+    that forms the lateral boundaries of enclosed Spaces. Walling serves to enclose, divide, or protect internal spaces
+    from the external environment or from adjacent spaces. Unlike Glazing, walling is primarily opaque, though it may
+    incorporate openings or glazed sections.
+
+    Examples include: the exterior brick walling of a Victorian terrace; party walling shared between semi-detached
+    houses; internal partition walling dividing office spaces.
+    
+
+
+
+### building:ClassOfWallingByInsulation
+
+
+**label:** Class Of Walling By Insulation
+
+**comment:** The powertype of  `building:Walling` By Insulation
+
+
+We provide the following built-in values:
+
+
+- blg-class:AdditionalWallInsulation
+
+- blg-class:ExternalInsulation
+
+- blg-class:FilledWallCavityInsulation
+
+- blg-class:InsulatedWall
+
+- blg-class:InternalInsulation
+
+- blg-class:NoInsulationInWall
+
+- blg-class:PartialInsulation
+
+
+
+
+## ies-ext:Structure
+
+
+
+**label:** Structure
+
+**comment:** An `ies:Entity` that maintains coherent form and exhibits structural integrity.
+
+
+
+### building:ClassOfStructureByPhysicalState
+
+
+**label:** Class Of Structure By Physical State
+
+**comment:** The powertype of `ies:Structure` by its physical state.
+
+
+We provide the following built-in values:
+
+
+- blg-class:CompletedStructure
+
+- blg-class:StructureUnderConstruction
+
+- blg-class:DerelictStructure
+
+
+
+
+## None
+
+
+
+**label:** None
+
+**comment:** None
+
+
+
+### ies:Identifier
+
+
+**label:** Identifier
+
+**comment:** A Name that is unique within the specified context
+
+
+We provide the following built-in values:
+
+
+- _:ne27a9a85392d43aabf37b2b1fa44b6ecb1
+
+- _:ne27a9a85392d43aabf37b2b1fa44b6ecb2
+
+
+

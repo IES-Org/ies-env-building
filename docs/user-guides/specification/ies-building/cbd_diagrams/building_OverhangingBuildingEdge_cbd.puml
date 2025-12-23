@@ -1,0 +1,19 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "OverhangingBuildingEdge" << (C,#ccccff) ies:Crossing >> #ebe134;text:000000
+note bottom of "OverhangingBuildingEdge": 'label:\nOverhanging Building Edge'
+note bottom of "OverhangingBuildingEdge": 'comment:\nAn `ies:Location` that denotes the edge delimiting the limit\nof a building element that overhangs and allows passage\nunderneath.'
+}
+package https {
+class "buildinglinedescriptionvalue" << (I,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "Crossing" << (I,#ccccff) >> #ebe134;text:000000
+}
+"OverhangingBuildingEdge" -[#blue]up-|> "Crossing"
+"OverhangingBuildingEdge" --> "buildinglinedescriptionvalue" : "source"
+
+hide members
+@enduml

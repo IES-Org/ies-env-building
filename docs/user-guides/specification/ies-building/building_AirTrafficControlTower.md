@@ -3,7 +3,7 @@
 **Label(s):** Air Traffic Control Tower
 
 **Comment(s):**
-- A tower from which aircraft movements are monitored and directed.
+- A `building:Tower` from which aircraft movements are monitored and directed.
 
 ## rdf:type
 

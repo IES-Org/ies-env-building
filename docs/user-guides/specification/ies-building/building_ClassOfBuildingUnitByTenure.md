@@ -3,7 +3,7 @@
 **Label(s):** Class Of Building Unit By Tenure
 
 **Comment(s):**
-- A `building:ClassOfBuildingUnit` that classifies `building:BuildingUnit` by its tenure or ownership status.
+- The powertype of `building:BuildingUnit` by its tenure or ownership status.
 
 ## rdf:type
 

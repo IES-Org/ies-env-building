@@ -3,9 +3,13 @@
 **Label(s):** Tower
 
 **Comment(s):**
-- A building that is tall and vertically oriented, typically rising significantly above its surroundings, often serving purposes such as observation, defence, habitation, or communication.
+- An `ies-ext:ArtificialFeature` that is tall and vertically oriented, typically rising significantly above its surroundings, often serving purposes such as observation, defence, habitation, or communication.
 
 **Super Class Of:**
+
+- [building:TelecommunicationsMast](../building_TelecommunicationsMast/)
+
+- [building:WindPump](../building_WindPump/)
 
 - [building:AirTrafficControlTower](../building_AirTrafficControlTower/)
 

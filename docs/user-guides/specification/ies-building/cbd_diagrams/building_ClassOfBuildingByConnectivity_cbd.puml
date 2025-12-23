@@ -1,25 +1,25 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "ClassOfBuildingByConnectivity" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
-class "ClassOfBuilding" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
-note bottom of "ClassOfBuildingByConnectivity": 'label:\nClass Of Building By Connectivity'
-note bottom of "ClassOfBuildingByConnectivity": 'comment:\nA `ies:ClassOfBuilding` that classifies `building:Building`\nby its connectivity to neighbouring buildings.'
+package ies-ext {
+class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
 }
 package ies {
 class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
 class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
 }
-package ies-ext {
-class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
+package building {
+class "ClassOfBuildingByConnectivity" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
+class "ClassOfBuilding" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
+note bottom of "ClassOfBuildingByConnectivity": 'comment:\nThe powertype of `building:Building` by its connectivity to\nneighbouring buildings.'
+note bottom of "ClassOfBuildingByConnectivity": 'label:\nClass Of Building By Connectivity'
 }
 "ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
-"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
-"ClassOfBuildingByConnectivity" -[#blue]up-|> "ClassOfBuilding"
 "ClassOfBuilding" -[#blue]up-|> "ClassOfArtificialFeature"
 "ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+"ClassOfBuildingByConnectivity" -[#blue]up-|> "ClassOfBuilding"
 
 hide members
 @enduml

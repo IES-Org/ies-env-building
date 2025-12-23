@@ -3,7 +3,7 @@
 **Label(s):** Class Of Flooring-Ceiling Work By Vertical Adjacency
 
 **Comment(s):**
-- A classifier of the Flooring-CeilingWorks that sets out the type of entity that occupies the space above or below the subject
+- The powertype of `building:Roofing-CeilingWork` that sets out the type of entity that occupies the space above or below the subject
 
 ## rdf:type
 

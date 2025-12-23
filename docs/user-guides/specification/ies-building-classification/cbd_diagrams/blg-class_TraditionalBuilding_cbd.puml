@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "ClassOfBuildingByRiskGrade" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
+class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
+package classification {
+class "TraditionalBuilding" << (2,#ccccff) building:Building >> #ebe134;text:000000
+note bottom of "TraditionalBuilding": 'comment:\nA Building that is classified as traditional in terms of its\nrisk grade, typically reflecting historical construction\ntechniques and materials that may present unique\npreservation and safety challenges.'
+note bottom of "TraditionalBuilding": 'label:\nTraditional Building'
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"TraditionalBuilding" -[#red,dashed]up-> "ClassOfBuildingByRiskGrade"
+"Building" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"TraditionalBuilding" -[#blue]up-|> "Building"
+
+hide members
+@enduml

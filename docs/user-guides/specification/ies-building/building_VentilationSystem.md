@@ -11,6 +11,20 @@
 
 - [building:MechanicalSupplyAndExtract](../building_MechanicalSupplyAndExtract/)
 
+- [building:NaturalVentilation](../building_NaturalVentilation/)
+
+- [building:CentralisedMechanicalExtractVentilation](../building_CentralisedMechanicalExtractVentilation/)
+
+- [building:ContinuousMechanicalExtractVentilation](../building_ContinuousMechanicalExtractVentilation/)
+
+- [building:IntermittentExtractVentilation](../building_IntermittentExtractVentilation/)
+
+- [building:MechanicalVentilationHeatRecovery](../building_MechanicalVentilationHeatRecovery/)
+
+- [building:PassiveStackVentilation](../building_PassiveStackVentilation/)
+
+- [building:PositiveInputVentilation](../building_PositiveInputVentilation/)
+
 ## rdf:type
 
 - rdfs:Class

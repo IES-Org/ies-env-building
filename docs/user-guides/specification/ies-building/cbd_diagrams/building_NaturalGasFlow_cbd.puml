@@ -1,0 +1,27 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "NaturalGasFlow" << (2,#ccccff) building:MineralFuelFlow >> #f5c720;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
+class "MineralFuelFlow" << (2,#ccccff) building:NonRenewableEnergyCarrierFlow >> #f5c720;text:000000
+class "ClassOfEnergyCarrierFlow" << (2,#ccccff) building:ClassOfElement >> #eeeeee;text:000000
+class "NonRenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
+note bottom of "NaturalGasFlow": 'label:\nNatural Gas Flow'
+note bottom of "NaturalGasFlow": 'comment:\nA `building:MineralFuelFlow` that consists of natural gas,\nthat is, a naturally occurring mixture of hydrocarbons,\npredominantly methane (CH4)'
+}
+package ies-ext {
+class "Flow" << (C,#ccccff) ies:EventParticipant >> #f5c720;text:000000
+}
+package ies {
+class "EventParticipant" << (I,#ccccff) >> #f5c720;text:000000
+}
+"MineralFuelFlow" -[#blue]up-|> "NonRenewableEnergyCarrierFlow"
+"NaturalGasFlow" -[#blue]up-|> "MineralFuelFlow"
+"Flow" -[#blue]up-|> "EventParticipant"
+"NaturalGasFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
+"NonRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
+
+hide members
+@enduml

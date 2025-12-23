@@ -2,8 +2,9 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "Terraces" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "Terraces": 'comment:\nA Structure that comprises banked, wide steps forming\nspectator accommodation with at least one open side.'
+class "Terraces" << (C,#ccccff) building:SpectatorAccommodation >> #ebe134;text:000000
+class "SpectatorAccommodation" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "Terraces": 'comment:\nA `building:SpectatorAccommodation` that comprises banked,\nwide steps forming spectator accommodation with at least one\nopen side. In the UK this historically implied standing\naccommodation, but standing is now regulated as regulated\n“licensed standing”'
 note bottom of "Terraces": 'label:\nTerraces'
 }
 package ies-ext {
@@ -13,7 +14,8 @@ package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
 "ArtificialFeature" -[#blue]up-|> "Location"
-"Terraces" -[#blue]up-|> "ArtificialFeature"
+"SpectatorAccommodation" -[#blue]up-|> "ArtificialFeature"
+"Terraces" -[#blue]up-|> "SpectatorAccommodation"
 
 hide members
 @enduml

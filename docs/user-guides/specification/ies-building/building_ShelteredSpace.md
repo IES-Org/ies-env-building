@@ -3,7 +3,7 @@
 **Label(s):** Sheltered Space
 
 **Comment(s):**
-- A ies:Space that is primarily defined by overhead cover providing protection from environmental agents (for example a canopy, undercroft, or covered entrance) while potentially remaining open at the sides.
+- A `ies:Space` that is primarily defined by overhead cover providing protection from environmental agents (for example a canopy, undercroft, or covered entrance) while potentially remaining open at the sides.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies:Space
+- ies-ext:Space
 
 ![Generated Diagram](cbd_diagrams/building_ShelteredSpace_cbd.png)
 

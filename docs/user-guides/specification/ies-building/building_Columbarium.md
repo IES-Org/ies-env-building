@@ -3,7 +3,7 @@
 **Label(s):** Columbarium
 
 **Comment(s):**
-- A Building that houses niches for urns containing human remains and provides access to those niches.
+- A `building:Building` that houses niches for urns containing human remains and provides access to those niches.
 
 ## rdf:type
 

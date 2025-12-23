@@ -3,7 +3,7 @@
 **Label(s):** Heating System
 
 **Comment(s):**
-- A technical system that is designed for heating one structure unit, a group of structure units, or a space
+- A `building:TechnicalSystem` that is designed for heating one structure unit, a group of structure units, or a space
 
 **Super Class Of:**
 

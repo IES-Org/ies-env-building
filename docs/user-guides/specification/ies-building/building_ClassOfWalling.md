@@ -4,7 +4,7 @@
 
 **Comment(s):**
 - 
-    A classifier of building:Walling. Instances of this class provide orthogonal categorisations of walling extents,
+    The powertype of  `building:Walling`. Instances of this class provide orthogonal categorisations of walling extents,
     such as by construction method, insulation status, structural function, or orientation.
     
 

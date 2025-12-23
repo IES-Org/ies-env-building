@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfBuildingByConnectivity" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package classification {
+class "SemiConnectedBuilding" << (2,#ccccff) building:Building >> #ebe134;text:000000
+note bottom of "SemiConnectedBuilding": 'comment:\nA Building that is connected to exactly one neighbouring\nBuilding'
+note bottom of "SemiConnectedBuilding": 'label:\nSemi Connected Building'
+}
+"SemiConnectedBuilding" -[#red,dashed]up-> "ClassOfBuildingByConnectivity"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Building" -[#blue]up-|> "ArtificialFeature"
+"SemiConnectedBuilding" -[#blue]up-|> "Building"
+
+hide members
+@enduml

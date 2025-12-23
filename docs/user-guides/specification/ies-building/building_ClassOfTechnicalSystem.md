@@ -3,7 +3,11 @@
 **Label(s):** Class Of Technical System
 
 **Comment(s):**
-- An `ies:ClassOfEntity` that is the various classes of building:TechnicalSystem`.
+- The powertype of `building:TechnicalSystem`.
+
+**Super Class Of:**
+
+- [building:ClassOfHeatingControlSystem](../building_ClassOfHeatingControlSystem/)
 
 ## rdf:type
 

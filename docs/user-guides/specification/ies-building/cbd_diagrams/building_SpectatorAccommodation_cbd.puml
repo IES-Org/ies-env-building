@@ -1,0 +1,19 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "SpectatorAccommodation" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "SpectatorAccommodation": 'comment:\nAn `ies-ext:ArtificialFeature` that provides seating and/or\nstanding space for spectators at events.'
+note bottom of "SpectatorAccommodation": 'label:\nSpectator Accommodation'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"SpectatorAccommodation" -[#blue]up-|> "ArtificialFeature"
+
+hide members
+@enduml

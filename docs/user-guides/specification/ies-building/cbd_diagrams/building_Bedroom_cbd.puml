@@ -1,0 +1,23 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "Bedroom" << (C,#ccccff) building:Room >> #ebe134;text:000000
+class "Room" << (C,#ccccff) building:EnclosedSpace >> #ebe134;text:000000
+class "EnclosedSpace" << (C,#ccccff) ies-ext:Space >> #ebe134;text:000000
+note bottom of "Bedroom": 'label:\nBedroom'
+note bottom of "Bedroom": 'comment:\nA `building:Room` that is used primarily for sleeping.'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "Space" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+"Room" -[#blue]up-|> "EnclosedSpace"
+"Space" -[#blue]up-|> "Location"
+"EnclosedSpace" -[#blue]up-|> "Space"
+"Bedroom" -[#blue]up-|> "Room"
+
+hide members
+@enduml

@@ -3,7 +3,7 @@
 **Label(s):** Multistorey Car Park
 
 **Comment(s):**
-- A Building that comprises multiple levels dedicated to the parking or storage of vehicles.
+- A `building:Building` that comprises multiple levels dedicated to the parking or storage of vehicles.
 
 ## rdf:type
 

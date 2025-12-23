@@ -3,7 +3,7 @@
 **Label(s):** Class Of Structure By Physical State
 
 **Comment(s):**
-- A `ies:ClassOfStructure` that classifies `ies:Structure` by its physical state.
+- The powertype of `ies:Structure` by its physical state.
 
 ## rdf:type
 

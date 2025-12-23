@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+}
+package building {
+class "TechnicalSystemOperableWithOneEnergySource" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+note bottom of "TechnicalSystemOperableWithOneEnergySource": 'label:\nTechnical System Operable With One Energy Source'
+note bottom of "TechnicalSystemOperableWithOneEnergySource": 'comment:\nA `building:TechnicalSystem` that can operate on only one\nenergy source - for example, a conventional petrol car, or a\nfurnace heating system that operates on gas only'
+}
+"TechnicalSystemOperableWithOneEnergySource" -[#blue]up-|> "TechnicalSystem"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"TechnicalSystemState" -[#blue]up-|> "State"
+
+hide members
+@enduml

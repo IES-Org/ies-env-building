@@ -3,7 +3,7 @@
 **Label(s):** Windmill
 
 **Comment(s):**
-- A Building that is designed to be wind‑driven for milling or pumping and typically comprises an occupiable tower with sails.
+- A `building:Building` that is designed to be wind‑driven for milling or pumping and typically comprises an occupiable tower with sails.
 
 ## rdf:type
 

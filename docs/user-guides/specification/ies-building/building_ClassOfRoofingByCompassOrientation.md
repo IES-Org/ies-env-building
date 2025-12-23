@@ -3,7 +3,7 @@
 **Label(s):** Class Of Roofing By Compass Orientation
 
 **Comment(s):**
-- A classifier of Roofing by the orientation towards a particular compass direction.
+- The powertype of `building:Roofing` by the orientation towards a particular compass direction.
 
 ## rdf:type
 

@@ -3,7 +3,7 @@
 **Label(s):** Roofed Bandstand
 
 **Comment(s):**
-- A Building that is a roofed performance platform, typically open at the sides, for public musical events.
+- A `building:Building` that is a roofed performance platform, typically open at the sides, for public musical events.
 
 ## rdf:type
 

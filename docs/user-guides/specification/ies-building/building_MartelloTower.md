@@ -3,7 +3,7 @@
 **Label(s):** Martello Tower
 
 **Comment(s):**
-- A low, round coastal defence tower historically designed to carry artillery.
+- A `building:Tower` that is a low, round coastal defence tower historically designed to carry artillery.
 
 ## rdf:type
 

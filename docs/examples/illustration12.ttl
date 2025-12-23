@@ -1,13 +1,12 @@
-@prefix building: <http://informationexchangestandard.org/ont/ies-building#> .
-@prefix clayer: <http://informationexchangestandard.org/ont/ies-building-classification#> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/building-classification/> .
 @prefix ex: <http://example.com/> .
-@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
-@prefix ies-ext: <http://informationexchangestandard.org/ont/ies-extension#> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix unit: <http://qudt.org/vocab/unit/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-ex:MyMaisonette a clayer:Maisonette ;
+ex:MyMaisonette a blg-class:Maisonette ;
     building:isHeatedBy ex:MyHeatingSystem .
 
 ex:MyHeatingSystem a building:HeatingSystem .
@@ -17,7 +16,7 @@ ex:year_2024 a ies:PeriodOfTime .
 ex:2024_operation_at_MyMaisonette a building:HeatingSystemOperation ;
     ies:inPeriod ex:year_2024 .
 
-ex:MyHeatingSystem_in_2024 a ies:State ;
+ex:MyHeatingSystem_in_2024 a ies:EventParticipant ;
     ies:isStateOf ex:MyHeatingSystem ;
     ies:inPeriod ex:year_2024 ;
     ies:isParticipantIn ex:2024_operation_at_MyMaisonette .

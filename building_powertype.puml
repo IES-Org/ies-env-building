@@ -1,0 +1,54 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package geoSparql {
+class "Feature" << (I,#ccccff) >> #eeeeee;text:000000
+}
+package ies-common {
+class "Element" << (C,#ccccff) ies-common:Thing >> #eeeeee;text:000000
+class "State" << (C,#ccccff) ies-common:Element >> #f5c720;text:000000
+class "ClassOfElement" << (C,#ccccff) http://www.w3.org/2000/01/rdf-schema#:Class >> #34a5eb;text:000000
+class "LocationState" << (C,#ccccff) ies-common:State >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) http://www.w3.org/2000/01/rdf-schema#:Resource >> #eeeeee;text:000000
+class "ClassOfState" << (C,#ccccff) ies-common:ClassOfElement >> #34a5eb;text:000000
+class "Entity" << (C,#ccccff) ies-common:Element >> #ebe134;text:000000
+class "Location" << (C,#ccccff) ies-common:LocationState >> #ebe134;text:000000
+class "ClassOfEntity" << (C,#ccccff) ies-common:ClassOfElement >> #34a5eb;text:000000
+}
+package ies-extension {
+class "ArtificialFeature" << (C,#ccccff) ies-common:Location >> #ebe134;text:000000
+class "ClassOfLocation" << (C,#ccccff) ies-common:ClassOfEntity >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) ies-extension:ClassOfLocation >> #34a5eb;text:000000
+}
+package http {
+class "Resource" << (I,#ccccff) >> #eeeeee;text:000000
+}
+package building {
+class "Building" << (C,#ccccff) ies-extension:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfBuilding" << (C,#ccccff) ies-extension:ClassOfArtificialFeature >> #34a5eb;text:000000
+}
+"Building" -[#red,thickness=2]up-> "ClassOfBuilding"
+"ClassOfBuilding" -[#blue]up-|> "ClassOfArtificialFeature"
+"Location" -[#blue]up-|> "Feature"
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfElement" -[#blue]up-|> "Thing"
+"State" -[#red,thickness=2]up-> "ClassOfState"
+"ArtificialFeature" -[#red,thickness=2]up-> "ClassOfArtificialFeature"
+"Entity" -[#red,thickness=2]up-> "ClassOfEntity"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#red,thickness=2]up-> "ClassOfLocation"
+"LocationState" -[#blue]up-|> "State"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"Location" -[#blue]up-|> "LocationState"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"ClassOfState" -[#blue]up-|> "ClassOfElement"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+"Building" -[#blue]up-|> "ArtificialFeature"
+"Element" -[#blue]up-|> "Thing"
+"Entity" -[#blue]up-|> "Element"
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+"State" -[#blue]up-|> "Element"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+
+hide members
+@enduml

@@ -3,7 +3,7 @@
 **Label(s):** Boat House
 
 **Comment(s):**
-- A Building that is positioned by water and designed for the shelter and storage of boats, often with direct water access.
+- A `building:Building` that is positioned by water and designed for the shelter and storage of boats, often with direct water access.
 
 ## rdf:type
 

@@ -3,7 +3,7 @@
 **Label(s):** Underfloor Steam Heat Distribution System
 
 **Comment(s):**
-- A steam heat distribution system that operates by circulating hot water steam through a network of pipes that are positioned beneath the floor
+- A `building:SteamHeatDistributionSystem` that operates by circulating hot water steam through a network of pipes that are positioned beneath the floor
 
 ## rdf:type
 

@@ -3,7 +3,7 @@
 **Label(s):** Pagoda
 
 **Comment(s):**
-- A Building that is a multi‑storey structure with ornamental roofs at each level, stylistically derived from from East and South East Asia temple forms.
+- A `building:Building` that is a multi‑storey structure with ornamental roofs at each level, stylistically derived from from East and South East Asia temple forms.
 
 ## rdf:type
 

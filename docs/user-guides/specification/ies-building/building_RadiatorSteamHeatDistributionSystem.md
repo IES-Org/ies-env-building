@@ -3,7 +3,7 @@
 **Label(s):** Radiator Steam Heat Distribution System
 
 **Comment(s):**
-- A steam heat distribution system that operates by circulating hot water steam through a network of pipes and radiators
+- A `building:SteamHeatDistributionSystem` that operates by circulating hot water steam through a network of pipes and radiators
 
 ## rdf:type
 

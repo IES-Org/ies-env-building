@@ -1,0 +1,28 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-ext {
+class "Flow" << (C,#ccccff) ies:EventParticipant >> #f5c720;text:000000
+}
+package building {
+class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
+class "WindGeneratedElectricityFlow" << (2,#ccccff) building:ElectricityFlow >> #f5c720;text:000000
+class "ElectricityFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
+class "RenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
+class "ClassOfEnergyCarrierFlow" << (2,#ccccff) building:ClassOfElement >> #eeeeee;text:000000
+note bottom of "WindGeneratedElectricityFlow": 'comment:\nA `building:ElectricityFlow` that is generated using the\nenergy derived from the movement of air'
+note bottom of "WindGeneratedElectricityFlow": 'label:\nWind-Generated Electricity Flow'
+}
+package ies {
+class "EventParticipant" << (I,#ccccff) >> #f5c720;text:000000
+}
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
+"ElectricityFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"RenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"WindGeneratedElectricityFlow" -[#blue]up-|> "ElectricityFlow"
+"Flow" -[#blue]up-|> "EventParticipant"
+"WindGeneratedElectricityFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
+"WindGeneratedElectricityFlow" -[#blue]up-|> "RenewableEnergyCarrierFlow"
+
+hide members
+@enduml

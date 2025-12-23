@@ -4,20 +4,20 @@ top to bottom direction
 package building {
 class "ClassOfEnvelope" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
 note bottom of "ClassOfEnvelope": 'label:\nClass Of Envelope'
-note bottom of "ClassOfEnvelope": 'comment:\nA `ies:ClassOfArtificialFeature` that classifies\n`building:Envelope`.'
+note bottom of "ClassOfEnvelope": 'comment:\nThe powertype of `building:Envelope`.'
 }
 package ies-ext {
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
 class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
+class "ClassOfLocation" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
 }
 package ies {
 class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
 class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
 }
+"ClassOfEnvelope" -[#blue]up-|> "ClassOfArtificialFeature"
 "ClassOfLocation" -[#blue]up-|> "ClassOfState"
 "ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
 "ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
-"ClassOfEnvelope" -[#blue]up-|> "ClassOfArtificialFeature"
 
 hide members
 @enduml

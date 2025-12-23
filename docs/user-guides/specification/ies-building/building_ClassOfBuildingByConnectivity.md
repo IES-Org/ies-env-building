@@ -3,7 +3,7 @@
 **Label(s):** Class Of Building By Connectivity
 
 **Comment(s):**
-- A `ies:ClassOfBuilding` that classifies `building:Building` by its connectivity to neighbouring buildings.
+- The powertype of `building:Building` by its connectivity to neighbouring buildings.
 
 ## rdf:type
 

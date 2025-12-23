@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- [building:Well](./building_Well.md)
 
 ![Generated Diagram](cbd_diagrams/building_RoofedWell_cbd.png)
 

@@ -3,7 +3,7 @@
 **Label(s):** Bell Tower
 
 **Comment(s):**
-- A free-standing tower designed primarily to house and sound suspended bells.
+- A `building:Tower` that is a free-standing tower designed primarily to house and sound suspended bells.
 
 ## rdf:type
 

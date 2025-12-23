@@ -2,22 +2,22 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "HeatingControlSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
-class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
 class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-class "ClassOfHeatingControlSystem" << (I,#ccccff) >> #eeeeee;text:000000
-note bottom of "HeatingControlSystem": 'altLabel:\nBuilding Services Heating Controls'
-note bottom of "HeatingControlSystem": 'comment:\nA technical system that is designed to be the sub-system of\na heating system that regulates the operations of the whole\nheating system in order to maintain a desired temperature in\nthe serviced area'
-note bottom of "HeatingControlSystem": 'altLabel:\nHeating Control Services'
+class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+class "ClassOfHeatingControlSystem" << (C,#ccccff) building:ClassOfTechnicalSystem >> #34a5eb;text:000000
+class "HeatingControlSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
 note bottom of "HeatingControlSystem": 'label:\nHeating Control System'
+note bottom of "HeatingControlSystem": 'altLabel:\nBuilding Services Heating Controls'
+note bottom of "HeatingControlSystem": 'comment:\nA `building:TechnicalSystem` that is designed to be the\nsub-system of a heating system that regulates the operations\nof the whole heating system in order to maintain a desired\ntemperature in the serviced area'
+note bottom of "HeatingControlSystem": 'altLabel:\nHeating Control Services'
 }
 package ies {
 class "State" << (I,#ccccff) >> #f5c720;text:000000
 class "Entity" << (I,#ccccff) >> #ebe134;text:000000
 }
+"TechnicalSystem" -[#blue]up-|> "Entity"
 "TechnicalSystemState" -[#blue]up-|> "State"
 "HeatingControlSystem" -[#red,thickness=2]up-> "ClassOfHeatingControlSystem"
-"TechnicalSystem" -[#blue]up-|> "Entity"
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
 "HeatingControlSystem" -[#blue]up-|> "TechnicalSystem"
 

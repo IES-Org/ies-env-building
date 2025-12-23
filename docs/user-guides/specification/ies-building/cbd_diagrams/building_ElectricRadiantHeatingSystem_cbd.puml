@@ -4,22 +4,22 @@ top to bottom direction
 package building {
 class "ElectricRadiantHeatingSystem" << (C,#ccccff) building:RadiantHeatingSystem >> #ebe134;text:000000
 class "HeatingSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
-class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
-class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
 class "RadiantHeatingSystem" << (C,#ccccff) building:HeatingSystem >> #ebe134;text:000000
-note bottom of "ElectricRadiantHeatingSystem": 'comment:\nA radiant system that produces heat by means of electric\nheating coils or wires'
+class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
 note bottom of "ElectricRadiantHeatingSystem": 'label:\nElectric Radiant Heating System'
+note bottom of "ElectricRadiantHeatingSystem": 'comment:\nA `building:RadiantHeatingSystem` that produces heat by\nmeans of electric heating coils or wires'
 }
 package ies {
 class "Entity" << (I,#ccccff) >> #ebe134;text:000000
 class "State" << (I,#ccccff) >> #f5c720;text:000000
 }
-"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
-"TechnicalSystem" -[#blue]up-|> "Entity"
-"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
 "ElectricRadiantHeatingSystem" -[#blue]up-|> "RadiantHeatingSystem"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
 "TechnicalSystemState" -[#blue]up-|> "State"
+"TechnicalSystem" -[#blue]up-|> "Entity"
 "RadiantHeatingSystem" -[#blue]up-|> "HeatingSystem"
+"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
 
 hide members
 @enduml

@@ -3,7 +3,7 @@
 **Label(s):** Accomodation Type, Dwelling Type
 
 **Comment(s):**
-- A `building:ClassOfBuildingUnit` that is a classifier of `building:BuildingUnit` that defines the dwelling type of a Building Unit.
+- The powertype of `building:BuildingUnit` that defines the dwelling type of a Building Unit.
 
 ## rdf:type
 

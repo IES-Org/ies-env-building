@@ -3,7 +3,7 @@
 **Label(s):** Gas Supply System
 
 **Comment(s):**
-- A technical system for the supply of gas to a building.
+- A `building:TechnicalSystem` for the supply of gas to a building.
 
 ## rdf:type
 

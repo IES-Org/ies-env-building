@@ -3,7 +3,7 @@
 **Label(s):** Water Source Heat Pump
 
 **Comment(s):**
-- A heat pump that operates by absorbing heat from an external body of water
+- A `building:HeatPump` that operates by absorbing heat from an external body of water
 
 ## rdf:type
 

@@ -4,7 +4,7 @@
 
 **Comment(s):**
 - 
-    ArtificialFeature that is an arrangement of building materials, possibly discontinuous, forming a shared physical
+    An `ies-ext:ArtificialFeature` that is an arrangement of building materials, possibly discontinuous, forming a shared physical
     boundary between vertically adjacent Spaces. It provides both a floor surface (for the Space above) and a ceiling
     surface (for the Space below). Unlike Flooring or Roofing, which bound an Envelope against the external
     environment, Flooring-CeilingWork is simultaneously part of two or more Envelopes - those of the Building or

@@ -3,7 +3,7 @@
 **Label(s):** Lighthouse
 
 **Comment(s):**
-- A Building that is a tower containing a navigational light to aid maritime or aerial traffic.
+- A `building:Building` that is a tower containing a navigational light to aid maritime or aerial traffic.
 
 ## rdf:type
 

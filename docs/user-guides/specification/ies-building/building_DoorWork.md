@@ -4,7 +4,7 @@
 
 **Comment(s):**
 - 
-    ArtificialFeature that is an arrangement of building materials, usually discontinuous, whose primary function is to
+    An `ies-ext:ArtificialFeature` that is an arrangement of building materials, usually discontinuous, whose primary function is to
     provide controlled access (ingress and egress) to and from enclosed Spaces. DoorWork includes door leaves, frames,
     and associated hardware that allow the access point to be opened and closed. This includes external doors
     (providing access from outside), internal doors (between spaces), and fire doors (providing compartmentalisation).

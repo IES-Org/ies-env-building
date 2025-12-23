@@ -2,22 +2,22 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "VentilationSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
 class "MechanicalSupplyAndExtract" << (C,#ccccff) building:VentilationSystem >> #ebe134;text:000000
-class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+class "VentilationSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
 class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-note bottom of "MechanicalSupplyAndExtract": 'comment:\nA `building:VentilationSystem` that both supplies and\nextracts air through mechanical systems'
 note bottom of "MechanicalSupplyAndExtract": 'label:\nMechanical Supply And Extract'
+note bottom of "MechanicalSupplyAndExtract": 'comment:\nA `building:VentilationSystem` that both supplies and\nextracts air through mechanical systems'
 }
 package ies {
 class "Entity" << (I,#ccccff) >> #ebe134;text:000000
 class "State" << (I,#ccccff) >> #f5c720;text:000000
 }
-"MechanicalSupplyAndExtract" -[#blue]up-|> "VentilationSystem"
-"TechnicalSystem" -[#blue]up-|> "Entity"
 "TechnicalSystemState" -[#blue]up-|> "State"
 "VentilationSystem" -[#blue]up-|> "TechnicalSystem"
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"MechanicalSupplyAndExtract" -[#blue]up-|> "VentilationSystem"
 
 hide members
 @enduml

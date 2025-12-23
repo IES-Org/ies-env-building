@@ -1,0 +1,19 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-ext {
+class "QuantityRange" << (C,#ccccff) ies-ext:Quantity >> #34a5eb;text:000000
+class "Quantity" << (C,#ccccff) ies:Characteristic >> #34a5eb;text:000000
+note bottom of "QuantityRange": 'comment:\n`ies-ext:Quantity` that is the a connected range of\nmagnitudes IES definition: An `ies:Measure` specified by\nupper and lower bound `ies:Measures`.'
+note bottom of "QuantityRange": 'label:\nQuantity Range'
+}
+package ies {
+class "MeasureRange" << (I,#ccccff) >> #34a5eb;text:000000
+class "Characteristic" << (I,#ccccff) >> #34a5eb;text:000000
+}
+"QuantityRange" -[#blue]up-|> "Quantity"
+"Quantity" -[#blue]up-|> "Characteristic"
+"QuantityRange" --> "MeasureRange" : "sameAs"
+
+hide members
+@enduml

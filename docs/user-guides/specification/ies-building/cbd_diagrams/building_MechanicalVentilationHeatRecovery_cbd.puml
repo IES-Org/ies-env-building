@@ -1,0 +1,24 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+class "VentilationSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "MechanicalVentilationHeatRecovery" << (C,#ccccff) building:VentilationSystem >> #ebe134;text:000000
+note bottom of "MechanicalVentilationHeatRecovery": 'comment:\nA `building:VentilationSystem` that recovers heat from the\nextracted air.'
+note bottom of "MechanicalVentilationHeatRecovery": 'label:\nMechanical Ventilation Heat Recovery'
+note bottom of "MechanicalVentilationHeatRecovery": 'altLabel:\nMVHR'
+}
+package ies {
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+}
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"MechanicalVentilationHeatRecovery" -[#blue]up-|> "VentilationSystem"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"VentilationSystem" -[#blue]up-|> "TechnicalSystem"
+
+hide members
+@enduml

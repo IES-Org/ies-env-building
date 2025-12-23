@@ -3,7 +3,7 @@
 **Label(s):** ClassOfGlazingByPaneCount
 
 **Comment(s):**
-- A classifier of glazing based on the number of panes of glass.
+- The powertype of `building:Glazing` based on the number of panes of glass.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- [building:Glazing](./building_Glazing.md)
+- [building:ClassOfGlazing](./building_ClassOfGlazing.md)
 
 ![Generated Diagram](cbd_diagrams/building_ClassOfGlazingByPaneCount_cbd.png)
 

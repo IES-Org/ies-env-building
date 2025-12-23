@@ -1,0 +1,42 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-common {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package data {
+class "DuryCareHome" << (I,#ccccff) >> #000000;text:ffffff
+class "DuryResidential" << (I,#ccccff) >> #000000;text:ffffff
+class "NewFlat2" << (I,#ccccff) >> #000000;text:ffffff
+class "NewFlat3" << (I,#ccccff) >> #000000;text:ffffff
+class "BuildingAt37Dury" << (I,#ccccff) >> #000000;text:ffffff
+class "NewFlat1" << (I,#ccccff) >> #000000;text:ffffff
+class "NewFlat4" << (I,#ccccff) >> #000000;text:ffffff
+}
+package ies-extension {
+class "ArtificialFeature" << (C,#ccccff) ies-common:Location >> #ebe134;text:000000
+}
+package building {
+class "BuildingUnit" << (C,#ccccff) ies-extension:ArtificialFeature >> #ebe134;text:000000
+class "Building" << (C,#ccccff) ies-extension:ArtificialFeature >> #ebe134;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"NewFlat4" -[#red,dashed]up-> "BuildingUnit"
+"BuildingAt37Dury" -[#red,dashed]up-> "Building"
+"BuildingUnit" -[#blue]up-|> "ArtificialFeature"
+"DuryCareHome" -[#red,dashed]up-> "Building"
+"NewFlat2" -[#red,dashed]up-> "BuildingUnit"
+"DuryResidential" --> "DuryCareHome" : "successorTo"
+"NewFlat2" --> "DuryResidential" : "isPartOf"
+"Building" -[#blue]up-|> "ArtificialFeature"
+"NewFlat3" --> "DuryResidential" : "isPartOf"
+"NewFlat1" -[#red,dashed]up-> "BuildingUnit"
+"DuryResidential" --> "BuildingAt37Dury" : "isStateOf"
+"NewFlat4" --> "DuryResidential" : "isPartOf"
+"DuryResidential" -[#red,dashed]up-> "Building"
+"NewFlat1" --> "DuryResidential" : "isPartOf"
+"DuryCareHome" --> "BuildingAt37Dury" : "isStateOf"
+"NewFlat3" -[#red,dashed]up-> "BuildingUnit"
+
+hide members
+@enduml

@@ -3,7 +3,7 @@
 **Label(s):** Class Of Building Unit By Functional Purpose
 
 **Comment(s):**
-- A `building:ClassOfBuildingUnit` that classifies `building:BuildingUnit` by its primary functional purpose or use.
+- The powertype of `building:BuildingUnit` by its primary functional purpose or use.
 
 ## rdf:type
 

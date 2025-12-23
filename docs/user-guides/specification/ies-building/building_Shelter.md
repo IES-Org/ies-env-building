@@ -3,7 +3,7 @@
 **Label(s):** Shelter
 
 **Comment(s):**
-- A structure that provides cover for people against weather or adverse conditions.
+- An `ies-ext:ArtificialFeature` that provides cover for people against weather or adverse conditions.
 
 **Super Class Of:**
 

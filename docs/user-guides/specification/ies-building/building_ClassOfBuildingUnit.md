@@ -3,7 +3,7 @@
 **Label(s):** Class Of Building Unit
 
 **Comment(s):**
-- A `ies:ClassOfArtificialFeature` that classifies `building:BuildingUnit`.
+- The powertype of `building:BuildingUnit`.
 
 **Super Class Of:**
 
@@ -14,6 +14,8 @@
 - [building:ClassOfBuildingUnitByFunctionalPurpose](../building_ClassOfBuildingUnitByFunctionalPurpose/)
 
 - [building:ClassOfBuildingUnitByTenure](../building_ClassOfBuildingUnitByTenure/)
+
+- [building:ClassOfBuildingUnitByPresenceOfHeating](../building_ClassOfBuildingUnitByPresenceOfHeating/)
 
 ## rdf:type
 

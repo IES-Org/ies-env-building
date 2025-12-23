@@ -3,7 +3,7 @@
 **Label(s):** Wheel House
 
 **Comment(s):**
-- A Building that houses the lifting gear associated with mining operations.
+- A `building:Building` that houses the lifting gear associated with mining operations.
 
 ## rdf:type
 

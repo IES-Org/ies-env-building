@@ -7,7 +7,13 @@
 
 **Super Class Of:**
 
+- [building:TechnicalSystemOperableWithOneEnergySource](../building_TechnicalSystemOperableWithOneEnergySource/)
+
+- [building:TechnicalSystemOperableWithMultipleEnergySources](../building_TechnicalSystemOperableWithMultipleEnergySources/)
+
 - [building:VentilationSystem](../building_VentilationSystem/)
+
+- [building:Elevator](../building_Elevator/)
 
 - [building:ElectricityGenerationSystem](../building_ElectricityGenerationSystem/)
 

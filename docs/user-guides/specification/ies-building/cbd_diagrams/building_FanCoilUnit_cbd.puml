@@ -2,22 +2,22 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
 class "FanCoilUnit" << (C,#ccccff) building:HeatDistributionSystem >> #ebe134;text:000000
 class "HeatDistributionSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
-note bottom of "FanCoilUnit": 'comment:\nA `building:HeatDistributionSystem` that uses a coil and a\nfan to heat or cool air and distribute it within a space.\nFan coil units are typically part of HVAC systems and can be\nused for both heating and cooling by circulating air over a\ncoil containing hot or cold water.'
+class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
 note bottom of "FanCoilUnit": 'label:\nFan Coil Unit'
+note bottom of "FanCoilUnit": 'comment:\nA `building:HeatDistributionSystem` that uses a coil and a\nfan to heat or cool air and distribute it within a space.\nFan coil units are typically part of HVAC systems and can be\nused for both heating and cooling by circulating air over a\ncoil containing hot or cold water.'
 }
 package ies {
 class "State" << (I,#ccccff) >> #f5c720;text:000000
 class "Entity" << (I,#ccccff) >> #ebe134;text:000000
 }
-"FanCoilUnit" -[#blue]up-|> "HeatDistributionSystem"
 "TechnicalSystem" -[#blue]up-|> "Entity"
-"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
 "HeatDistributionSystem" -[#blue]up-|> "TechnicalSystem"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
 "TechnicalSystemState" -[#blue]up-|> "State"
+"FanCoilUnit" -[#blue]up-|> "HeatDistributionSystem"
 
 hide members
 @enduml

@@ -1,0 +1,19 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "AssessPerformanceOfInsulation" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
+class "DetermineRoofInsulationLocation" << (C,#ccccff) building:AssessPerformanceOfInsulation >> #FFC0CB;text:000000
+note bottom of "DetermineRoofInsulationLocation": 'label:\nDetermine Roof Insulation Location'
+note bottom of "DetermineRoofInsulationLocation": 'comment:\nA `building:AssessPerformanceOfInsulation` that assesses the\nthe location of roof insulation of a\n`building:StructureOrBuildingUnit'
+}
+package ies {
+class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
+}
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"AssessPerformanceOfInsulation" -[#blue]up-|> "EnergyPerformanceAssessment"
+"DetermineRoofInsulationLocation" -[#blue]up-|> "AssessPerformanceOfInsulation"
+
+hide members
+@enduml

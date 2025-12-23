@@ -4,17 +4,17 @@ top to bottom direction
 package building {
 class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 class "WheelHouse" << (C,#ccccff) building:Building >> #ebe134;text:000000
-note bottom of "WheelHouse": 'comment:\nA Building that houses the lifting gear associated with\nmining operations.'
 note bottom of "WheelHouse": 'label:\nWheel House'
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+note bottom of "WheelHouse": 'comment:\nA `building:Building` that houses the lifting gear\nassociated with mining operations.'
 }
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
-"WheelHouse" -[#blue]up-|> "Building"
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
 "Building" -[#blue]up-|> "ArtificialFeature"
+"WheelHouse" -[#blue]up-|> "Building"
 "ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members

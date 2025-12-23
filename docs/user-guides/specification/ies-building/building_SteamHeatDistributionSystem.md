@@ -3,7 +3,7 @@
 **Label(s):** Steam Heat Distribution System
 
 **Comment(s):**
-- A heat distribution system that operates by circulating hot water steam through a network of pipes
+- A `building:HeatDistributionSystem`that operates by circulating hot water steam through a network of pipes
 
 **Super Class Of:**
 

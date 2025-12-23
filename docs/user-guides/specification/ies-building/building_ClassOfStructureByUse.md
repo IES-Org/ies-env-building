@@ -3,7 +3,7 @@
 **Label(s):** Class Of Structure By Use
 
 **Comment(s):**
-- A `ies:ClassOfStructure` that classifies `ies:Structure` by its primary functional use.
+- The powertype of `ies:Structure` by its primary functional use.
 
 ## rdf:type
 

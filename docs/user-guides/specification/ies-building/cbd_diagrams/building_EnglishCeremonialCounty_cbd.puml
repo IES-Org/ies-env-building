@@ -1,0 +1,17 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "RegionOfCountry" << (I,#ccccff) >> #ebe134;text:000000
+}
+package building {
+class "CeremonialCounty" << (C,#ccccff) ies:RegionOfCountry >> #ebe134;text:000000
+class "EnglishCeremonialCounty" << (C,#ccccff) building:CeremonialCounty >> #ebe134;text:000000
+note bottom of "EnglishCeremonialCounty": 'label:\nEnglish Ceremonial County'
+note bottom of "EnglishCeremonialCounty": 'comment:\nA `building:CeremonialCounty` that is part of England; each\nEnglish ceremonial county has one Lord Lieutenant and one or\ntwo High Sheriffs'
+}
+"CeremonialCounty" -[#blue]up-|> "RegionOfCountry"
+"EnglishCeremonialCounty" -[#blue]up-|> "CeremonialCounty"
+
+hide members
+@enduml

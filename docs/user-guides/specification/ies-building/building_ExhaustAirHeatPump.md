@@ -3,7 +3,7 @@
 **Label(s):** Exhaust Air Heat Pump
 
 **Comment(s):**
-- A heat pump that operates by absorbing heat from the exhaust air from a source.
+- A `building:HeatPump` that operates by absorbing heat from the exhaust air from a source.
 
 ## rdf:type
 

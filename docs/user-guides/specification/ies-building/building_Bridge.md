@@ -3,7 +3,7 @@
 **Label(s):** Bridge
 
 **Comment(s):**
-- A structure that is built to span a physical obstacle, such as a river, valley, or road, providing a passage for pedestrians, vehicles, or utilities.
+- An `ies-ext:ArtificialFeature` that is built to span a physical obstacle, such as a river, valley, or road, providing a passage for pedestrians, vehicles, or utilities.
 
 **Super Class Of:**
 

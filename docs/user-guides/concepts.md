@@ -2,20 +2,20 @@
 
 `ies-building` extends the main `ies-common` ontology with concepts specific to human-made structures placed on earth.  The initial use case was Energy Performance Certificates (EPC) for private dwellings. This has been extended to cover commercial EPCs and ongoing development will extend the ontology for additional use cases, e.g. Emergency Planning.  Importantly every concept (class or property) is grounded in a higher-level `ies-common` class or property.  This ensures interoperability at the higher levels across *all* domain ontologies.
 
-Where it makes sense, some of the sample data can be directly expressed in `ies-common` classes or properties.  It is therefore essential to have a good working knowledge of `ies-common` itself, before continuing here.  See [Introduction to IES](https://github.com/IES-Org/ont-ies/blob/main/v4.3/Supporting-Documents/20201214-Introduction%20to%20IES%20OFFICIAL.pdf).
+Where it makes sense, some of the sample data can be directly expressed in `ies-common` classes or properties.  It is therefore essential to have a good working knowledge of `ies-common` itself, before continuing here.  See [Introduction to IES](https://github.com/IES-Org/ont-ies/blob/main/docs/user-guides/introduction.md).
 
 ## 4D in a nutshell
 
-IES is a four dimensional (4D) extensional ontology; meaning that the primary identity of a thing is its extent in spacetime; if two named things occupy the same physical space at the same time, then they are the same thing. (Introduction to IES - pg 18).  Detailed examples of 4D modelling can be found in the Introduction document above.
+IES is a four dimensional (4D) extensional ontology; meaning that the primary identity of a thing is its extent in spacetime; if two named things occupy the same physical space at the same time, then they are the same thing. See [Introduction to IES - pg 18](https://github.com/IES-Org/ont-ies/blob/main/docs/user-guides/introduction.md#space--time).  Detailed examples of 4D modelling can be found in the Introduction document above.
 
-In `ies-building` we follow IES patterns.  This means that most thing we come across will be an element that exists in space and time, or a classification of an element. 
+In `ies-building` we follow IES patterns.  This means that most things we come across will be an element that exists in space and time, or a classification of an element. 
 
 ## Location
 
 Most of the things of concern in this extension are based on Location; which IES defines as "An Entity that is a geographic place which specifies a point or an area on the Earth's surface or elsewhere.".  Consider the turtle snippet below:
 
 ```turtle
-@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
 @prefix ex: <http://example.com/> .
 
 ex:MyCar a ies:Vehicle .
@@ -35,19 +35,23 @@ The IES recommended pattern is to consistently refer to the location and then re
 
 ## Representation and Identity
 
-`ies-common` additionally provides for different representations, that is "representations of things in the real world, for example, an identifier used for a Person".  
+`ies-common` additionally provides for different representations, that is representations of things in the real world, for example, an identifier used for a Person.  
 
 Significant, for our purposes, are those representations that are used as identifiers "a representation that is used to refer to something (its name) that is unique in some context".  Obvious identifiers in `ies-common` that we care about are those that are geo identities (A unique Identifier attributed to the respective Location) like postal code, ordnance survey grid reference, and address. 
 
 ## Geo Representation
 
-While we can never know, with infinite precision and accuracy, the real-world position of a Thing in spacetime, it is convenient and useful to have approximations in geospatial terms using some Coordinate Reference System (CRS). To do this, from v4.4 onwards, `ies-common` has been adapted to be fully compatible with [geoSparql](https://www.ogc.org/standards/geosparql/).  This adaptation facilitates interoperability with geographic information systems (GIS).  The three most common geo representations are GeoJSON (a JSON-based format for encoding a variety of geographic data structures), GML (Geography Markup Language, an XML grammar for expressing geographical features), and ISO19125-WKT (Well-Known Text, a text markup language for representing vector geometry objects).
+While we can never know, with infinite precision and accuracy, the real-world position of a Thing in spacetime, it is convenient and useful to have approximations in geospatial terms using some Coordinate Reference System (CRS). To do this, from v4.4 onwards, `ies-common` has been adapted to be fully compatible with [geoSparql](https://www.ogc.org/standards/geosparql/).  This adaptation facilitates interoperability with geographic information systems (GIS).  The three most common geo representations are:
 
-We recommend WKT as many GIS extensions of modern data bases and rdf triple stores have built in processing for WKT. This support is grounded in the OGC Simple Features standard, which defines a common geometry model along with standardised text and binary encodings (WKT and WKB). Just as importantly, it specifies a set of spatial predicates—such as ST_Intersects, ST_Within, ST_Contains, and ST_Touches—for evaluating topological relationships, and spatial functions—such as ST_Buffer, ST_Union, ST_Distance, and ST_Centroid—for geometric computation and analysis. Because most spatially-enabled data stores implement this standard, WKT can be imported and then used directly in queries that combine storage, retrieval, and advanced spatial reasoning.
+- GeoJSON (a JSON-based format for encoding a variety of geographic data structures)
+- GML (Geography Markup Language, an XML grammar for expressing geographical features)
+- ISO19125-WKT (Well-Known Text, a text markup language for representing vector geometry objects).
+
+WKT can be particularly effective as many GIS extensions of modern databases and RDF triple stores have built-in processing for WKT. This support is grounded in the OGC Simple Features standard, which defines a common geometry model along with standardised text and binary encodings (WKT and WKB). Just as importantly, it specifies a set of spatial predicates—such as ST_Intersects, ST_Within, ST_Contains, and ST_Touches—for evaluating topological relationships, and spatial functions—such as ST_Buffer, ST_Union, ST_Distance, and ST_Centroid—for geometric computation and analysis. Because most spatially-enabled data stores implement this standard, WKT can be imported and then used directly in queries that combine storage, retrieval, and advanced spatial reasoning.
 
 There are also GeoSPARQL-enabled RDF triple stores (e.g., GraphDB, Stardog, Apache Jena) that can evaluate spatial predicates like geof:sfWithin, geof:sfIntersects, and geof:distance on WKT literals, making spatial reasoning possible in semantic queries.
 
-Readers should review the relevant sections of IES V4.4 documentation for the details.  Here we illustrate using WKT strings in our setting.
+Readers should review the [relevant sections of IES documentation](https://github.com/IES-Org/ont-ies/blob/main/docs/user-guides/introduction.md#representation) for the details.  Here we illustrate using WKT strings in our setting.
 
 ### Illustration 1
 
@@ -91,7 +95,7 @@ In illustration 2 below we show an approximate Buckingham Palace Site [^3] which
 
 ## Space
 
-An `ies-ext:Space` is defined as "An `ies:Location` that is region of space-time providing functions within, or associated with, a `Building` or `Site`.  In illustration 2a we highlight how we would assert that the Buckingham Palace Garden is part of the Buckingham Palace Site.
+An `ies-ext:Space` is defined as "An `ies:Location` that is a region of space-time providing functions within, or associated with, a `Building` or `Site`.  In illustration 2a we highlight how we would assert that the Buckingham Palace Garden is part of the Buckingham Palace Site.
 
 ### Illustration 2a
 
@@ -109,11 +113,11 @@ The real-world is messy and doesn't always fit into neat boxes.  In `ies-buildin
 
 ![Building Basic](assets/building_basic.png)
 
-There are many other sub classes of `ies-ext:ArtificialFeature` that are not show here and discussed in later sections.
+There are many other sub classes of `ies-ext:ArtificialFeature` that are not shown here and discussed in later sections.
 
 ## Buildings
 
-We define an `building:Building` as "An `ies:ArtificialFeature` that is a permanent or semi-permanent constructed structure with walls and a roof, intended for human occupation, use, or shelter".
+We define a `building:Building` as "An `ies:ArtificialFeature` that is a permanent or semi-permanent construction with walls and a roof, intended for human occupation, use, or shelter".
 
 ### Illustration 3
 
@@ -123,15 +127,13 @@ We extend Illustration 2 with the palace as follows:
 {% include-markdown "../examples/illustration3.ttl" %}
 ```
 
-Notice that we have to place it in both locations[^3a] as we did not explicitly identify the overlap between the two locations.
+Notice that we have to place it in both locations as we did not explicitly identify the overlap between the two locations; we would use `ies:Crossing` for that.
 
-[^3a]: While `ies` has a specialised property `ies:inLocation`, we recommend using the more general super property `ies:isPartOf`.
+## Building 2 Dimensional Representations
 
-## Building Footprints
+The footprint a building 'casts' is very important, as it is a frequently used representation of a building in 2D mapping applications. This footprint represents the shape you would see if you looked straight down from above. It includes the boundaries of walls, columns, and other structural elements that meet the ground. In architectural and geographical terms, this 2D footprint is used to measure how much land the structure covers, helping in site planning, mapping, and understanding spatial relationships between built and open areas.
 
-The footprint the a building 'casts' is very important. A building has a footprint in two-dimensional space because its base occupies a defined area on the ground. This footprint represents the horizontal projection of the building’s outline — essentially the shape you would see if you looked straight down from above. It includes the boundaries of walls, columns, and other structural elements that meet the ground. In architectural and geographical terms, this 2D footprint is used to measure how much land the structure covers, helping in site planning, mapping, and understanding spatial relationships between built and open areas.
-
-From our perspective, the footprint is a temporal aspect (state); a building can have alterations and additions that can change the shape on the ground. Say a building has an annex added to it. There are two states: before the annex is added, and afterwards.  Each instance (of the state) has its own "footprint".
+From our perspective, the footprint is a temporal aspect (states); a building can have alterations and additions that can change the shape on the ground. Say a building has an annex added to it. There are two states: before the annex is added, and afterwards.  Each instance (of the state) has its own "footprint".
 
 ### Illustration 4
 
@@ -147,20 +149,6 @@ This is shown in turtle below:
 
 Notice that were this data in a rdf triple-store with a `geosparql` engine, we could deduce that the footprint shape is within both the postal code SW1 1AA and Buckingham Palace Site.  
 
-## Architectural Space
-
-The definition of `ies-ext:Space` was introduced earlier and illustrated through the example of Buckingham Palace Gardens.  In architecture, construction, and decorating, a space is a defined volume enclosed or framed by physical boundaries such as walls, floors, ceilings, and openings, shaped through form, function, light, and material to influence how people experience and interact within it.  IFC (International Foundation Classes) defines space as "A space represents an area or volume bounded actually or theoretically. Spaces are areas or volumes that provide for certain functions within a building."
-
-We simply use `ies-ext:Space` for this.
-
-### Illustration 5
-
-In illustration 5 we represent the King's Gallery which is part of the palace.
-
-```
-{% include-markdown "../examples/illustration5.ttl" %}
-```
-
 ## Building Units
 
 Many buildings are sub-divided into smaller units.  In residential, each unit typically houses a single household, in commercial each unit typically houses a single company.  The term we use in `ies-building` for this is `building:BuildingUnit`: "An `ies:ArtificialFeature` that is a discrete, functionally independent subdivision of a `building:Building` capable of separate occupation or use".
@@ -173,7 +161,7 @@ The simplest way to understand this is that it is the unit that is rented or sol
 
 ![37 Dury Road, Barnet](assets/Rays%20place%20composite.png)
 
-In illustration 6, we pivot away from the Royal residence to a more likely scenario that we might want to record.  In the images above you see the facade of a structure located at 37 Dury Rd, Barnet EN5 5PU.  This property likely dates back to the late 19th century as a CareHome.  Sometime before 2008, it was converted into Residential Care Home.  In 2017 the Care Home went into administration.  The structure was then converted into a number of residential apartments.
+In illustration 6, we pivot away from the Royal residence to a more likely scenario that we might want to record.  In the images above you see the facade of a structure located at 37 Dury Rd, Barnet EN5 5PU.  In 2008, it was operating as a Residential Care Home.  In 2020 it was under construction for a conversion programme.  By 2024 the structure consisted of four residential apartments.
 
 ```turtle
 {% include-markdown "../examples/illustration6.ttl" %}
@@ -183,10 +171,10 @@ In illustration 6, we pivot away from the Royal residence to a more likely scena
 
 Notice the use of `ies:successorTo` to give the order of the states of the building from Care Home to Residential Units.
 
-In this illustration we do not work with the various purpose of use states like villa, care home, residential.  This analysis is provided later in the section on classification.  This means that in the example above, the triples
+In this illustration we do not work with classes like "care home" or "residential dwelling".  These details are provided later in the section on classification.  This means that in the example above, the triples
 
 ```
-@prefix building: <http://informationexchangestandard.org/ont/ies-building#> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
 @prefix ex: <http://example.com/> .
 
 ex:DuryCareHome a building:Building .
@@ -203,7 +191,7 @@ The envelope of a building or building unit refers to the collection of physical
 {% include-markdown "../examples/illustration6a.ttl" %}
 ```
 
-The envelope of The ground floor flat is different from the envelope of the whole building.  This is show in illustration 6a below:
+The envelope of The ground floor flat is different from the envelope of the whole building.  This is shown in illustration 6a below:
 
 ![Illustration 6a](assets/illustration6a_diagram.png)
 
@@ -227,7 +215,7 @@ In the case of the lower panel, the wall between units 51 and 53 also have some 
 
 #### Illustration 7
 
-In illustration 7, we focus on the case where we have parts of one wall is shared between building units.
+In illustration 7, we focus on the case where we have parts of one wall that are shared between building units.
 
 ```turtle
 {% include-markdown "../examples/illustration7.ttl" %}
@@ -235,13 +223,13 @@ In illustration 7, we focus on the case where we have parts of one wall is share
 
 ![Illustration 7](assets/illustration7_diagram.png)
 
-Notice that the shared wall is part of both unit's envelope and the large wall which is in turn part of the terrace.
+Notice that the shared wall is part of each unit's envelope and the larger wall which is in turn part of the terrace.
 
-`ies:isPartOf` is transitive; which means that the shared wall is ultimately part of the overall terrace as well.  We can control the level of granularity by exploiting this property.
+`ies:isPartOf` is transitive; which means that the shared wall is ultimately part of the overall terrace as well.  We can control the level of granularity by leveraging transitivity.
 
 ## Structure
 
-We define `ies-ext:Structure` as "An `ies:Entity` that maintains coherent form and exhibits structural integrity".  There are a number of situation where even an `ies:GeographicFeature` will also be an `ies-ext:Structure`, for example a hillside that we rely on to provide protection from weather conditions.  In particular, various `ies-ext:StructureStates` need the same or similar risk classifications as `ies-ext:ArtificialFeature`s.
+We define `ies-ext:Structure` as "An `ies:Entity` that maintains coherent form and exhibits structural integrity".  There are a number of situations where even an `ies:GeographicFeature` will also be an `ies-ext:Structure`, for example a hillside that we rely on to provide protection from weather conditions.  In particular, various `ies-ext:StructureStates` need the same or similar risk classifications as `ies-ext:ArtificialFeature`s.
 
 The diagram below shows the basic layout of `ies-ext:Structure`.
 

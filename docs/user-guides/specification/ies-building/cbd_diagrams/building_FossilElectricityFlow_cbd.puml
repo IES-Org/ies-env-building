@@ -1,0 +1,28 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "EventParticipant" << (I,#ccccff) >> #f5c720;text:000000
+}
+package building {
+class "NonRenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
+class "ElectricityFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
+class "ClassOfEnergyCarrierFlow" << (2,#ccccff) building:ClassOfElement >> #eeeeee;text:000000
+class "FossilElectricityFlow" << (2,#ccccff) building:ElectricityFlow >> #f5c720;text:000000
+note bottom of "FossilElectricityFlow": 'comment:\nA `building:ElectricityFlow` that is generated through the\ncombustion of fossil fuel, such as coal, oil, or natural gas'
+note bottom of "FossilElectricityFlow": 'label:\nFossil Electricity Flow'
+}
+package ies-ext {
+class "Flow" << (C,#ccccff) ies:EventParticipant >> #f5c720;text:000000
+}
+"FossilElectricityFlow" -[#blue]up-|> "ElectricityFlow"
+"FossilElectricityFlow" -[#blue]up-|> "NonRenewableEnergyCarrierFlow"
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
+"NonRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"FossilElectricityFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
+"ElectricityFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"Flow" -[#blue]up-|> "EventParticipant"
+
+hide members
+@enduml

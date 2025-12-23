@@ -3,7 +3,7 @@ skinparam linetype ortho
 top to bottom direction 
 package building {
 class "ClassOfDoorWork" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
-note bottom of "ClassOfDoorWork": 'comment:\nA classifier of building:DoorWork. Instances of this class\nprovide orthogonal categorisations of door work extents,\nsuch as by function (external, internal, fire), material,\nsecurity rating, or glazing properties.'
+note bottom of "ClassOfDoorWork": 'comment:\nThe powertype of `building:DoowWork`. Instances of this\nclass provide orthogonal categorisations of door work\nextents, such as by function (external, internal, fire),\nmaterial, security rating, or glazing properties.'
 note bottom of "ClassOfDoorWork": 'label:\nClass Of Door Work'
 }
 package ies-ext {
@@ -11,12 +11,12 @@ class "ClassOfLocation" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
 class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
 }
 package ies {
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
 class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
 }
-"ClassOfLocation" -[#blue]up-|> "ClassOfState"
 "ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
 "ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
 "ClassOfDoorWork" -[#blue]up-|> "ClassOfArtificialFeature"
 
 hide members

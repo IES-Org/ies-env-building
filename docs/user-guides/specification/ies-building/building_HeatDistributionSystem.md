@@ -3,7 +3,7 @@
 **Label(s):** Heat Distribution System
 
 **Comment(s):**
-- A technical system that is designed to be the sub-system of a central heating system that distributes the produced heat across a structure unit or a group of structure units in order to heat them up; it operates by circulating a warm fluid as a medium for delivering heat
+- A `building:TechnicalSystem` that is designed to be the sub-system of a central heating system that distributes the produced heat across a structure unit or a group of structure units in order to heat them up; it operates by circulating a warm fluid as a medium for delivering heat
 
 **Super Class Of:**
 

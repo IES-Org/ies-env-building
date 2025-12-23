@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "LevelInStructure" << (C,#ccccff) ies:GeoIdentity >> #34a5eb;text:000000
+note bottom of "LevelInStructure": 'comment:\nAn `ies:GeoIdentity` used to identify the level of a\n`building:Storey` in a `building:Structure`.'
+note bottom of "LevelInStructure": 'label:\nLevel In Structure'
+}
+package ies {
+class "GeoIdentity" << (I,#ccccff) >> #34a5eb;text:000000
+}
+"LevelInStructure" -[#blue]up-|> "GeoIdentity"
+
+hide members
+@enduml

@@ -1,23 +1,23 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
-class "State" << (I,#ccccff) >> #f5c720;text:000000
-}
 package building {
-class "HeatStorageSystem" << (C,#ccccff) building:HeatingSystem >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
 class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
 class "HeatingSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
-class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
+class "HeatStorageSystem" << (C,#ccccff) building:HeatingSystem >> #ebe134;text:000000
 note bottom of "HeatStorageSystem": 'label:\nHeat Storage System'
-note bottom of "HeatStorageSystem": 'comment:\nA heating system that stores thermal energy for later use.'
+note bottom of "HeatStorageSystem": 'comment:\nA `building:HeatingSystem`that stores thermal energy for\nlater use.'
 }
-"TechnicalSystemState" -[#blue]up-|> "State"
-"TechnicalSystem" -[#blue]up-|> "Entity"
-"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+}
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"TechnicalSystem" -[#blue]up-|> "Entity"
 "HeatStorageSystem" -[#blue]up-|> "HeatingSystem"
+"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
+"TechnicalSystemState" -[#blue]up-|> "State"
 
 hide members
 @enduml

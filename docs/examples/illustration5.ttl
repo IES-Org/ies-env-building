@@ -1,13 +1,11 @@
-@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
 @prefix ex: <http://example.com/> .
-@prefix ies-ext: <http://informationexchangestandard.org/ont/ies-extension#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix geo:     <http://www.opengis.net/ont/geosparql#> .
-@prefix building: <http://informationexchangestandard.org/ont/ies-building#> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
 
 ex:BPalace a building:Building ;
     rdfs:label "The primary home of the ruling monarch of the United Kingdom" .
 
-ex:KingsGallery a ies-ext:Space ;   
+ex:KingsGallery a building:EnclosedSpace ;   
     rdfs:label "The King's Gallery in Buckingham Palace" ;
     ies:isPartOf ex:BPalace .

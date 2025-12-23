@@ -1,0 +1,26 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-ext {
+class "Flow" << (C,#ccccff) ies:EventParticipant >> #f5c720;text:000000
+}
+package building {
+class "Emission" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
+class "GreenhouseGasEmission" << (C,#ccccff) building:Emission >> #f5c720;text:000000
+class "CO2Emission" << (C,#ccccff) building:CarbonEmission >> #f5c720;text:000000
+class "CarbonEmission" << (C,#ccccff) building:Emission >> #f5c720;text:000000
+note bottom of "CO2Emission": 'label:\nCO2 Emission'
+note bottom of "CO2Emission": 'comment:\nA `building:CarbonEmission` that consists of carbon dioxide\n(CO2)'
+}
+package ies {
+class "EventParticipant" << (I,#ccccff) >> #f5c720;text:000000
+}
+"CO2Emission" -[#blue]up-|> "CarbonEmission"
+"Emission" -[#blue]up-|> "Flow"
+"CarbonEmission" -[#blue]up-|> "Emission"
+"GreenhouseGasEmission" -[#blue]up-|> "Emission"
+"Flow" -[#blue]up-|> "EventParticipant"
+"CO2Emission" -[#blue]up-|> "GreenhouseGasEmission"
+
+hide members
+@enduml

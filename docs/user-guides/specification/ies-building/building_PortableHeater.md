@@ -3,7 +3,7 @@
 **Label(s):** Portable Heater
 
 **Comment(s):**
-- A heating system that is designed to be easily moved and is typically used for heating a space of a structure unit
+- A `building:HeatingSystem`that is designed to be easily moved and is typically used for heating a space of a structure unit
 
 **Super Class Of:**
 

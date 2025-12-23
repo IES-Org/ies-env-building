@@ -3,7 +3,7 @@
 **Label(s):** Water Tower
 
 **Comment(s):**
-- A tall tower supporting a water tank to provide pressure and regulate supply.
+- A `building:Tower` that is a tall tower supporting a water tank to provide pressure and regulate supply.
 
 ## rdf:type
 

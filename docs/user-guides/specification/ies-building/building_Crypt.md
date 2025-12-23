@@ -3,7 +3,7 @@
 **Label(s):** Crypt
 
 **Comment(s):**
-- A Sepulchre that is an underground or partly underground chamber used to inter the dead.
+- A `building:Sepulchre` that is an underground or partly underground chamber used to inter the dead.
 
 ## rdf:type
 

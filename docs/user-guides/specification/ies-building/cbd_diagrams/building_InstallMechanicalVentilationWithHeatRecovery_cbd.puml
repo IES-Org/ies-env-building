@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
+class "InstallMechanicalVentilationWithHeatRecovery" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
+class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
+class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
+note bottom of "InstallMechanicalVentilationWithHeatRecovery": 'note:\nCoverage: TM-primary (RdSAP partial). PAS/TM: Heat\nrecovery/MVHR; RdSAP 10: Partial/indirect handling.'
+note bottom of "InstallMechanicalVentilationWithHeatRecovery": 'label:\nInstall mechanical ventilation with heat recovery (MVHR)'
+}
+package ies {
+class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
+}
+"RenovationProject" -[#blue]up-|> "ConstructionProject"
+"ConstructionProject" -[#blue]up-|> "Event"
+"InstallMechanicalVentilationWithHeatRecovery" -[#blue]up-|> "EnergyEfficiencyProject"
+"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
+
+hide members
+@enduml

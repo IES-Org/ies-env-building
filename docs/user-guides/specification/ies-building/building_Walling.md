@@ -4,7 +4,7 @@
 
 **Comment(s):**
 - 
-    ArtificialFeature that is a vertical or near-vertical arrangement of building materials, possibly discontinuous,
+    An `ies-ext:ArtificialFeature` that is a vertical or near-vertical arrangement of building materials, possibly discontinuous,
     that forms the lateral boundaries of enclosed Spaces. Walling serves to enclose, divide, or protect internal spaces
     from the external environment or from adjacent spaces. Unlike Glazing, walling is primarily opaque, though it may
     incorporate openings or glazed sections.
@@ -12,6 +12,10 @@
     Examples include: the exterior brick walling of a Victorian terrace; party walling shared between semi-detached
     houses; internal partition walling dividing office spaces.
     
+
+**Super Class Of:**
+
+- [building:CastleWalling](../building_CastleWalling/)
 
 ## ies:powertype
 

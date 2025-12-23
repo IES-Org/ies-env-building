@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package building {
+class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfRoofingByMaterial" << (I,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+}
+package classification {
+class "MetalRoofing" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
+note bottom of "MetalRoofing": 'comment:\nA roofing that is made of metal panels or sheets'
+note bottom of "MetalRoofing": 'label:\nMetal Roofing'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"MetalRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
+"MetalRoofing" -[#blue]up-|> "Roofing"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+
+hide members
+@enduml

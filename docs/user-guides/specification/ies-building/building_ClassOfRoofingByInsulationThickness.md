@@ -3,7 +3,7 @@
 **Label(s):** Class Of Roofing By Insulation Thickness
 
 **Comment(s):**
-- A classifier of Roofing By Insulation Thickness
+- The powertype of `building:Roofing` By Insulation Thickness
 
 ## rdf:type
 

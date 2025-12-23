@@ -3,7 +3,7 @@
 **Label(s):** Signal Box
 
 **Comment(s):**
-- A Building that is a distinctive railway‑side structure historically housing the mechanisms for points and signals.
+- A `building:Building` that is a distinctive railway‑side structure historically housing the mechanisms for points and signals.
 
 ## rdf:type
 

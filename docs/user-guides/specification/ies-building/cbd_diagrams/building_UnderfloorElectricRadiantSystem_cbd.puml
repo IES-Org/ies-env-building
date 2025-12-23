@@ -1,27 +1,27 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
-}
 package building {
-class "ElectricRadiantHeatingSystem" << (C,#ccccff) building:RadiantHeatingSystem >> #ebe134;text:000000
-class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
-class "HeatingSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
 class "RadiantHeatingSystem" << (C,#ccccff) building:HeatingSystem >> #ebe134;text:000000
 class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "HeatingSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
 class "UnderfloorElectricRadiantSystem" << (C,#ccccff) building:ElectricRadiantHeatingSystem >> #ebe134;text:000000
-note bottom of "UnderfloorElectricRadiantSystem": 'comment:\nAn electric radiant heating system that is installed beneath\na floor and radiates heat through the floor surface'
+class "ElectricRadiantHeatingSystem" << (C,#ccccff) building:RadiantHeatingSystem >> #ebe134;text:000000
+note bottom of "UnderfloorElectricRadiantSystem": 'comment:\nA `building:ElectricRadiantHeatingSystem` that is installed\nbeneath a floor and radiates heat through the floor surface'
 note bottom of "UnderfloorElectricRadiantSystem": 'label:\nUnderfloor Electric Radiant System'
 }
-"TechnicalSystem" -[#blue]up-|> "Entity"
-"UnderfloorElectricRadiantSystem" -[#blue]up-|> "ElectricRadiantHeatingSystem"
-"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
-"TechnicalSystemState" -[#blue]up-|> "State"
-"RadiantHeatingSystem" -[#blue]up-|> "HeatingSystem"
+package ies {
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+}
 "HeatingSystem" -[#blue]up-|> "TechnicalSystem"
+"UnderfloorElectricRadiantSystem" -[#blue]up-|> "ElectricRadiantHeatingSystem"
+"RadiantHeatingSystem" -[#blue]up-|> "HeatingSystem"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"TechnicalSystem" -[#blue]up-|> "Entity"
 "ElectricRadiantHeatingSystem" -[#blue]up-|> "RadiantHeatingSystem"
+"TechnicalSystemState" -[#blue]up-|> "State"
 
 hide members
 @enduml

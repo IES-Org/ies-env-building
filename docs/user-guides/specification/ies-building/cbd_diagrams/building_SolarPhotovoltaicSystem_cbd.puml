@@ -2,22 +2,22 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "ElectricityGenerationSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
 class "SolarPhotovoltaicSystem" << (C,#ccccff) building:ElectricityGenerationSystem >> #ebe134;text:000000
 class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
-class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-note bottom of "SolarPhotovoltaicSystem": 'comment:\nAn electricity generation system that converts sunlight into\nelectricity using photovoltaic panels.'
+class "ElectricityGenerationSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
 note bottom of "SolarPhotovoltaicSystem": 'label:\nSolar Photovoltaic System'
+note bottom of "SolarPhotovoltaicSystem": 'comment:\nA `building:ElectricityGenerationSystem` that converts\nsunlight into electricity using photovoltaic panels.'
 }
 package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
 class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (I,#ccccff) >> #f5c720;text:000000
 }
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"SolarPhotovoltaicSystem" -[#blue]up-|> "ElectricityGenerationSystem"
 "TechnicalSystem" -[#blue]up-|> "Entity"
 "ElectricityGenerationSystem" -[#blue]up-|> "TechnicalSystem"
-"SolarPhotovoltaicSystem" -[#blue]up-|> "ElectricityGenerationSystem"
-"TechnicalSystemState" -[#blue]up-|> "State"
 
 hide members
 @enduml

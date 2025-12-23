@@ -3,7 +3,7 @@
 **Label(s):** Heat Pump
 
 **Comment(s):**
-- A heat production system that operates by absorbing heat from the external environment
+- A `building:HeatProductionSystem`that operates by absorbing heat from the external environment
 
 **Super Class Of:**
 

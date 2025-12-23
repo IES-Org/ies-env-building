@@ -3,7 +3,7 @@
 **Label(s):** Stand
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that provides tiered seating and/or standing accommodation for spectators, with at least one open side.
+- A `building:SpectatorAccommodation` that provides tiered seating and/or standing accommodation for spectators, with at least one open side.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- [building:SpectatorAccommodation](./building_SpectatorAccommodation.md)
 
 ![Generated Diagram](cbd_diagrams/building_Stand_cbd.png)
 

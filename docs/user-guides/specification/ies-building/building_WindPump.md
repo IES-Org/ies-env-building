@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- [building:Tower](./building_Tower.md)
 
 ![Generated Diagram](cbd_diagrams/building_WindPump_cbd.png)
 

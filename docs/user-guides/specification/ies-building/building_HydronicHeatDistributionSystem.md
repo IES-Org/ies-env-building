@@ -3,7 +3,7 @@
 **Label(s):** Hydronic Heat Distribution System
 
 **Comment(s):**
-- A heat distribution system that operates by circulating hot liquid water through a network of pipes
+- A `building:HeatDistributionSystem`that operates by circulating hot liquid water through a network of pipes
 
 **Super Class Of:**
 

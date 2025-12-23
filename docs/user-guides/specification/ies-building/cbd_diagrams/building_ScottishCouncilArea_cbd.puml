@@ -1,0 +1,22 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "UKLocalAdministrativeRegion" << (C,#ccccff) ies:RegionOfCountry >> #ebe134;text:000000
+class "ScottishCouncilArea" << (C,#ccccff) building:UnitaryAuthorityRegion >> #ebe134;text:000000
+class "UpperTierLocalAdministrativeRegion" << (C,#ccccff) building:UKLocalAdministrativeRegion >> #ebe134;text:000000
+class "UnitaryAuthorityRegion" << (C,#ccccff) building:UpperTierLocalAdministrativeRegion >> #ebe134;text:000000
+note bottom of "ScottishCouncilArea": 'comment:\nA `building:UpperTierLocalAdministrativeRegion` that is a\ndirect administrative division of Scotland; all Scottish\ncouncil areas are unitary authority regions'
+note bottom of "ScottishCouncilArea": 'label:\nScottish Council Area'
+}
+package ies {
+class "RegionOfCountry" << (I,#ccccff) >> #ebe134;text:000000
+}
+"UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
+"UpperTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
+"ScottishCouncilArea" -[#blue]up-|> "UnitaryAuthorityRegion"
+"ScottishCouncilArea" -[#blue]up-|> "UpperTierLocalAdministrativeRegion"
+"UnitaryAuthorityRegion" -[#blue]up-|> "UpperTierLocalAdministrativeRegion"
+
+hide members
+@enduml

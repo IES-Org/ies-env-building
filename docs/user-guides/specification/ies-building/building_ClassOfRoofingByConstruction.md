@@ -3,7 +3,7 @@
 **Label(s):** Class Of Roofing By Construction
 
 **Comment(s):**
-- A classifier of Roofing By Construction
+- The powertype of `building:Roofing` By Construction
 
 ## rdf:type
 

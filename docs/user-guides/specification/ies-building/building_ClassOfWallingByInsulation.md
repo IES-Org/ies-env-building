@@ -3,7 +3,7 @@
 **Label(s):** Class Of Walling By Insulation
 
 **Comment(s):**
-- A classifier of Walling By Insulation
+- The powertype of  `building:Walling` By Insulation
 
 ## rdf:type
 

@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package classification {
+class "RoofRooms" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
+note bottom of "RoofRooms": 'label:\nRoof Rooms'
+note bottom of "RoofRooms": 'comment:\nA Roofing construction that incorporates habitable rooms\nwithin the roof structure'
+}
+package building {
+class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfRoofingByConstruction" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+"RoofRooms" -[#red,dashed]up-> "ClassOfRoofingByConstruction"
+"RoofRooms" -[#blue]up-|> "Roofing"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+
+hide members
+@enduml

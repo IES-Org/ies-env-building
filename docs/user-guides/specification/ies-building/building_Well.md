@@ -5,6 +5,10 @@
 **Comment(s):**
 - An `ies-ext:ArtificialFeature` that is a constructed shaft or hole for extracting water from the ground.
 
+**Super Class Of:**
+
+- [building:RoofedWell](../building_RoofedWell/)
+
 ## rdf:type
 
 - rdfs:Class

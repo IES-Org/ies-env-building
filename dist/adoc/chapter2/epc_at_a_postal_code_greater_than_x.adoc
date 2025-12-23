@@ -1,0 +1,41 @@
+
+
+```
+
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
+prefix ies: <http://informationexchangestandard.org/ont/ies/common/>
+prefix ex: <http://example.com>
+select ?subj ?location ?epcLetter {
+    bind("PO30 1AE" as ?postal_code_repr) .
+    ?postal_code a ies:PostalCode .
+    ?postal_code ies:representationValue ?postal_code_repr .
+    ?location a ies:Location .
+    ?location ies:isIdentifiedBy ?postal_code .
+    ?location a ?loc_type .
+    ?loc_type rdfs:subClassOf* ies:Location .
+    ?subj ies:inLocation ?location .
+    ?subj a ?type .
+    ?type rdfs:subClassOf* building:StructureUnit .
+    ?subjState ies:isStateOf ?subj .
+    ?assessment ies:assessed ?subjState .
+    ?assessment a building:EPCAssessment .  # assessment event
+    ?result a building:EnergyPerformanceAssessmentResult .
+    ?result ies:isParticipantIn ?assessment .  # assessment result
+    ?epcCreation a ies:Created .
+    ?epcCreation ies:isPartOf ?result . # creation of epc
+    ?epcCreation ies:isStateOf ?epc .
+    ?epc a ?epcType .   # the epc 
+    ?epcType ies:representationValue ?epcLetter .
+    filter(?epcLetter >= "C") 
+    }
+
+
+```             
+
+When the above query is run against the sample data in the appendix, it will yield the following result:
+
+|===
+|subj|location|epcLetter|
+|http://example.com/PROTO_da6be1e8|http://example.com/LOC_1e9467|C|
+
+|===

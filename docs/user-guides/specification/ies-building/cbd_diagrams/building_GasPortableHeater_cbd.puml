@@ -2,24 +2,24 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "PortableHeater" << (C,#ccccff) building:HeatingSystem >> #ebe134;text:000000
+class "HeatingSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
 class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
 class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
 class "GasPortableHeater" << (C,#ccccff) building:PortableHeater >> #ebe134;text:000000
-class "HeatingSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+class "PortableHeater" << (C,#ccccff) building:HeatingSystem >> #ebe134;text:000000
+note bottom of "GasPortableHeater": 'comment:\nA `building:PortableHeater` that operates by burning gas'
 note bottom of "GasPortableHeater": 'label:\nGas portable Heater'
-note bottom of "GasPortableHeater": 'comment:\nA portable heater that operates by burning gas'
 }
 package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
 class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (I,#ccccff) >> #f5c720;text:000000
 }
-"TechnicalSystemState" -[#blue]up-|> "State"
-"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
-"PortableHeater" -[#blue]up-|> "HeatingSystem"
-"TechnicalSystem" -[#blue]up-|> "Entity"
-"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
 "GasPortableHeater" -[#blue]up-|> "PortableHeater"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"PortableHeater" -[#blue]up-|> "HeatingSystem"
 
 hide members
 @enduml

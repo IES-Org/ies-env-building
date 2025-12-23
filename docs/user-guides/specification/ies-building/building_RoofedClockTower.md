@@ -3,7 +3,7 @@
 **Label(s):** Roofed Clock Tower
 
 **Comment(s):**
-- A tower incorporating a clock and covered by a roofed superstructure.
+- A `building:Tower` that is a tower incorporating a clock and covered by a roofed superstructure.
 
 ## rdf:type
 

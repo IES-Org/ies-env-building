@@ -4,7 +4,7 @@
 
 **Comment(s):**
 - 
-    A classifier of building:DoorWork. Instances of this class provide orthogonal categorisations of door work extents,
+    The powertype of `building:DoowWork`. Instances of this class provide orthogonal categorisations of door work extents,
     such as by function (external, internal, fire), material, security rating, or glazing properties.
     
 

@@ -1,17 +1,17 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
 package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
 package building {
-class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 class "SignalBox" << (C,#ccccff) building:Building >> #ebe134;text:000000
+class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 note bottom of "SignalBox": 'label:\nSignal Box'
-note bottom of "SignalBox": 'comment:\nA Building that is a distinctive railway‑side structure\nhistorically housing the mechanisms for points and signals.'
-}
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+note bottom of "SignalBox": 'comment:\nA `building:Building` that is a distinctive railway‑side\nstructure historically housing the mechanisms for points and\nsignals.'
 }
 "Building" -[#blue]up-|> "ArtificialFeature"
 "ArtificialFeature" -[#blue]up-|> "Location"

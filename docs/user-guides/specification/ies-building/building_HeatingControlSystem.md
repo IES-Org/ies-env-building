@@ -3,7 +3,7 @@
 **Label(s):** Heating Control System
 
 **Comment(s):**
-- A technical system that is designed to be the sub-system of a heating system that regulates the operations of the whole heating system in order to maintain a desired temperature in the serviced area
+- A `building:TechnicalSystem` that is designed to be the sub-system of a heating system that regulates the operations of the whole heating system in order to maintain a desired temperature in the serviced area
 
 ## ies:powertype
 

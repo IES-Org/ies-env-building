@@ -1,15 +1,19 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "OpenSpace" << (C,#ccccff) ies:Space >> #eeeeee;text:000000
-note bottom of "OpenSpace": 'comment:\nA ies:Space that is not substantially enclosed by physical\nelements and is predominantly exposed to the exterior\nenvironment (for example courtyards, external terraces, or\nopen decks).'
-note bottom of "OpenSpace": 'label:\nOpen Space'
+package ies-ext {
+class "Space" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
 package ies {
-class "Space" << (I,#ccccff) >> #eeeeee;text:000000
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package building {
+class "OpenSpace" << (C,#ccccff) ies-ext:Space >> #ebe134;text:000000
+note bottom of "OpenSpace": 'label:\nOpen Space'
+note bottom of "OpenSpace": 'comment:\nA `ies:Space` that is openly exposed to the environment (for\nexample courtyards, external terraces, or open decks).'
 }
 "OpenSpace" -[#blue]up-|> "Space"
+"Space" -[#blue]up-|> "Location"
 
 hide members
 @enduml

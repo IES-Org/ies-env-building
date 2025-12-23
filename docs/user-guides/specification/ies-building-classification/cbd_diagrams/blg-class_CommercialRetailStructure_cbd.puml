@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package classification {
+class "CommercialRetailStructure" << (2,#ccccff) ies-ext:Structure >> #ebe134;text:000000
+note bottom of "CommercialRetailStructure": 'comment:\nA `ies:Structure` that is primarily used for commercial\nretail purposes, such as shops, malls, or retail outlets.'
+note bottom of "CommercialRetailStructure": 'label:\nCommercial Retail Structure'
+}
+package ies-ext {
+class "StructureByUse" << (I,#ccccff) >> #eeeeee;text:000000
+class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "Structure" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+}
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+}
+"Structure" -[#blue]up-|> "Entity"
+"Structure" -[#blue]up-|> "StructureState"
+"CommercialRetailStructure" -[#red,dashed]up-> "StructureByUse"
+"StructureState" -[#blue]up-|> "State"
+"CommercialRetailStructure" -[#blue]up-|> "Structure"
+
+hide members
+@enduml

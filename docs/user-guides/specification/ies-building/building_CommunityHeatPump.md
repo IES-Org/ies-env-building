@@ -3,7 +3,7 @@
 **Label(s):** Community Heat Pump
 
 **Comment(s):**
-- A heat pump that is designed for heating a group of structure units
+- A `building:HeatPump` that is designed for heating a group of structure units
 
 ## rdf:type
 

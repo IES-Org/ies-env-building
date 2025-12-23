@@ -1,0 +1,24 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "IndividualDocument" << (I,#ccccff) >> #ebe134;text:000000
+class "ClassOfIndividualDocument" << (I,#ccccff) >> #34a5eb;text:000000
+}
+package building {
+class "EnergyPerformanceCertificate" << (C,#ccccff) ies:IndividualDocument >> #ebe134;text:000000
+class "UKDomesticEPC" << (C,#ccccff) building:UKEnergyPerformanceCertificate >> #ebe134;text:000000
+class "UKEnergyPerformanceCertificate" << (C,#ccccff) building:EnergyPerformanceCertificate >> #ebe134;text:000000
+class "UKDomesticEPC_D" << (2,#ccccff) building:UKDomesticEPC >> #ebe134;text:000000
+note bottom of "UKDomesticEPC_D": 'comment:\nA `building:UKDomesticEPC` that is the result of a\n`building:EPCAssessment` assessed as grade D, corresponding\nto a `building:SAPRating` of between 55 and 68.'
+note bottom of "UKDomesticEPC_D": 'label:\nUK Domestic EPC D'
+note bottom of "UKDomesticEPC_D": 'representationValue:\nD'
+}
+"EnergyPerformanceCertificate" -[#blue]up-|> "IndividualDocument"
+"UKDomesticEPC_D" -[#blue]up-|> "UKDomesticEPC"
+"UKDomesticEPC_D" -[#red,dashed]up-> "ClassOfIndividualDocument"
+"UKEnergyPerformanceCertificate" -[#blue]up-|> "EnergyPerformanceCertificate"
+"UKDomesticEPC" -[#blue]up-|> "UKEnergyPerformanceCertificate"
+
+hide members
+@enduml

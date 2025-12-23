@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-ext {
+class "StructureByUse" << (I,#ccccff) >> #eeeeee;text:000000
+class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "Structure" << (C,#ccccff) ies-ext:StructureState >> #ebe134;text:000000
+}
+package classification {
+class "CommercialOtherStructure" << (2,#ccccff) ies-ext:Structure >> #ebe134;text:000000
+note bottom of "CommercialOtherStructure": 'comment:\nA `ies:Structure` that is used for commercial purposes not\nspecifically classified under other categories.'
+note bottom of "CommercialOtherStructure": 'label:\nCommercial Other Structure'
+}
+package ies {
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+}
+"CommercialOtherStructure" -[#blue]up-|> "Structure"
+"Structure" -[#blue]up-|> "Entity"
+"CommercialOtherStructure" -[#red,dashed]up-> "StructureByUse"
+"StructureState" -[#blue]up-|> "State"
+"Structure" -[#blue]up-|> "StructureState"
+
+hide members
+@enduml

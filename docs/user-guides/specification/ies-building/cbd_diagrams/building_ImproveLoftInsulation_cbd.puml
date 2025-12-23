@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
+class "ImproveLoftInsulation" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
+class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
+class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
+note bottom of "ImproveLoftInsulation": 'note:\nCoverage: Both. PAS/TM: Roof/Loft insulation; RdSAP: Loft\ninsulation.'
+note bottom of "ImproveLoftInsulation": 'label:\nImprove loft insulation'
+}
+package ies {
+class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
+}
+"ImproveLoftInsulation" -[#blue]up-|> "EnergyEfficiencyProject"
+"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
+"ConstructionProject" -[#blue]up-|> "Event"
+"RenovationProject" -[#blue]up-|> "ConstructionProject"
+
+hide members
+@enduml

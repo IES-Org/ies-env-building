@@ -3,7 +3,7 @@
 ```
 
 prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
-prefix ies: <http://ies.data.gov.uk/ontology/ies4#>
+prefix ies: <http://informationexchangestandard.org/ont/ies/common/>
 prefix ex: <http://example.com>
 select ?subj ?assessment_details ?heating_system ?fuel_dependent ?heating_fuel{
     ?type rdfs:subClassOf* building:StructureUnit .

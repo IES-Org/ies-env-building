@@ -3,7 +3,7 @@
 **Label(s):** Heat Production System
 
 **Comment(s):**
-- A technical system that is designed to be the sub-system of a central heating system that produces the heat to heat up a structure unit or a group of structure units
+- A `building:TechnicalSystem` that is designed to be the sub-system of a central heating system that produces the heat to heat up a structure unit or a group of structure units
 
 **Super Class Of:**
 

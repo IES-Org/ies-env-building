@@ -3,7 +3,7 @@
 **Label(s):** Heat Storage System
 
 **Comment(s):**
-- A heating system that stores thermal energy for later use.
+- A `building:HeatingSystem`that stores thermal energy for later use.
 
 ## rdf:type
 

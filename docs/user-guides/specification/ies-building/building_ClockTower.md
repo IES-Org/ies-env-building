@@ -3,7 +3,7 @@
 **Label(s):** Clock Tower
 
 **Comment(s):**
-- A tall tower incorporating one or more clock faces positioned near its summit.
+- A `building:Tower` that is a tall tower incorporating one or more clock faces positioned near its summit.
 
 ## rdf:type
 

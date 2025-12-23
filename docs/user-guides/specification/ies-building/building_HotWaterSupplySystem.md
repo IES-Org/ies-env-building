@@ -1,9 +1,9 @@
 # building:HotWaterSupplySystem
 
-**Label(s):** Building Services Hot Water
+**Label(s):** Hot Water Supply System
 
 **Comment(s):**
-- A technical system for the supply of hot water to a building.
+- A `building:TechnicalSystem` for the supply of hot water to a building.
 
 ## rdf:type
 
@@ -12,10 +12,6 @@
 ## rdfs:subClassOf
 
 - [building:TechnicalSystem](./building_TechnicalSystem.md)
-
-## skos:altLabel
-
-- "Hot Water Services"@en-gb
 
 ![Generated Diagram](cbd_diagrams/building_HotWaterSupplySystem_cbd.png)
 

@@ -3,7 +3,7 @@
 **Label(s):** Kiln
 
 **Comment(s):**
-- A Building that contains a furnace or oven for burning, baking, or drying materials.
+- A `building:Building` that contains a furnace or oven for burning, baking, or drying materials.
 
 ## rdf:type
 

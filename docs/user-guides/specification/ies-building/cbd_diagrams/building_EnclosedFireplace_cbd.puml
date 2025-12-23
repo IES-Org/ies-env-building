@@ -1,0 +1,27 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "HeatingSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+class "EnclosedFireplace" << (C,#ccccff) building:Fireplace >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "Fireplace" << (C,#ccccff) building:RadiantHeatingSystem >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+class "RadiantHeatingSystem" << (C,#ccccff) building:HeatingSystem >> #ebe134;text:000000
+note bottom of "EnclosedFireplace": 'comment:\nA `building:Fireplace` where the combustible material is\nenclosed in some sort of chamber or container.'
+note bottom of "EnclosedFireplace": 'label:\nEnclosed Fireplaces'
+}
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+}
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"Fireplace" -[#blue]up-|> "RadiantHeatingSystem"
+"RadiantHeatingSystem" -[#blue]up-|> "HeatingSystem"
+"EnclosedFireplace" -[#blue]up-|> "Fireplace"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
+
+hide members
+@enduml

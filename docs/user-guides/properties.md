@@ -1,6 +1,6 @@
 # Various properties in ies-building
 
-`ies-building` follows the IES pattern of using class instances instead of properties for properties that are at the essence of the Element; like Mass or Volume.  Instead of saying "Bob hasHairColour 'red'", we prefer: "There is a state of Bob's hair when it is an instance of RedThings".
+`ies-building` follows the IES pattern of using class instances instead of properties for properties that are at the intrinsic of the Element; like Mass or Volume.  Instead of saying "Bob hasHairColour 'red'", we prefer: "There is a state of Bob's hair when it is an instance of RedThings".
 
 In other cases we establish relationships and utilise `qudt` for units and quantities.
 

@@ -1,0 +1,71 @@
+# Classifications
+
+IES provides `ies:ClassOfElement` and its various subclasses, which together with the property `ies:powertype` provides a powerful mechanism for classification.
+
+Consider the scenario where we have a `building:BuildingUnit` that begins a shop and is subsequently turned into a residential dwelling.  We can think of this as "Classification By Purpose Of Use".  
+
+The definition of `ies:ClassOfElement` is "An rdfs:Class and an `ies:Thing` whose instances are classes of Element".  We deploy this pattern as follows:
+
+Create a subClassOf of this by subClassing the appropriate ClassOf... class.  In our case `building:ClassOfBuildingUnit`.
+
+```
+building:BuildingUnitByPurposeOfUse a rdfs:Class;
+  rdfs:subClassOf building:ClassOfBuildingUnit .
+```
+
+Instances of this class are automatically[^1] subclasses of `building:buildingUnit` via the `ies:powertype` on `building:BuildingUnit`. 
+
+[^1]: As we do not rely on inference based on `ies:powertype`, it is best practice to set up explicit subclasses.  So we can now define:
+
+```
+building:CommercialUnit a building:BuildingUnitByPurposeOfUse ;
+  rdfs:subClassOf building:Building .
+
+building:ResidentialDwelling a building:BuildingUnitByPurposeOfUse ;
+  rdfs:subClassOf building:Building .
+```
+
+And we can use these classifiers in our scenario described above.
+
+```
+ex:MyCommercialUnit a building:CommercialUnit .
+
+ex:MyResidentialUnit a building:ResidentialUnit ;
+    ies:successorTo ex:MyCommercialUnit .
+```
+
+We further, place all of these classification instances into their own file `ies-building-classification.ttl`.  This allows teams to replace the built-in classifiers with their own values.
+
+## Built In Classifiers
+
+We have included a number of useful classifiers.  These classifiers were built from two major sources: Ordnance Survey National Geographic Data (NGD - buildings theme) and the UK Reduced Data SAP for Energy Performance Certificates and extended where appropriate by PAS 2023 which mandates full SAP in retrofit projects.
+
+The NGD classifiers generally applies at the level of `building:Site` and `building:Building` as they are usually sourced from satellite imaging and analysis, while the balance are applicable to `building:BuildingUnit`, `building:Envelope`, or envelope components like `building:Walling`, `building:Roofing`, etc.
+
+{% for subclass, metas in classifications | dictsort %}
+## {{ subclass }}
+
+{% set subclass_details = details.get(subclass, {}) %}
+{% if subclass_details %}
+**label:** {{ subclass_details.get("label", "") }}
+
+**comment:** {{ subclass_details.get("comment", "") }}
+{% endif %}
+
+{% for meta, instances in metas | dictsort %}
+### {{ meta }}
+{% set subclass_details = details.get(meta, {}) %}
+{% if subclass_details %}
+**label:** {{ subclass_details.get("label", "") }}
+
+**comment:** {{ subclass_details.get("comment", "") }}
+{% endif %}
+
+We provide the following built-in values:
+
+{% for instance in instances %}
+- {{ instance }}
+{% endfor %}
+
+{% endfor %}
+{% endfor %}

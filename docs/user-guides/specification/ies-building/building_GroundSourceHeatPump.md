@@ -3,7 +3,7 @@
 **Label(s):** Ground Source Heat Pump
 
 **Comment(s):**
-- A heat pump that operates by absorbing heat from the ground
+- A `building:HeatPump` that operates by absorbing heat from the ground
 
 ## rdf:type
 

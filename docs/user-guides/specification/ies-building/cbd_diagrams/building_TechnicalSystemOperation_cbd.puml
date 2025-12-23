@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
+}
+package building {
+class "TechnicalSystemOperation" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
+note bottom of "TechnicalSystemOperation": 'label:\nTechnical System Operation'
+note bottom of "TechnicalSystemOperation": 'comment:\nAn `ies:Event` that consists in a technical system state\nfunctioning; one of the core participants of a technical\nsystem operation is the technical system itself or a state\nof it'
+}
+"TechnicalSystemOperation" -[#blue]up-|> "Event"
+
+hide members
+@enduml

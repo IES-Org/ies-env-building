@@ -3,7 +3,7 @@
 **Label(s):** Central Heating System
 
 **Comment(s):**
-- A heating system that is designed for producing heat and distributing it across a structure unit or a group of structure units in order to heat them up; it has as sub-systems a heat production system and a heat distribution system
+- A `building:HeatingSystem`that is designed for producing heat and distributing it across a structure unit or a group of structure units in order to heat them up; it has as sub-systems a heat production system and a heat distribution system
 
 **Super Class Of:**
 

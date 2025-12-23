@@ -3,7 +3,7 @@
 **Label(s):** Boiler Heat Production System
 
 **Comment(s):**
-- A heat production system that operates by boiling an amount of water
+- A `building:HeatProductionSystem`that operates by boiling an amount of water
 
 **Super Class Of:**
 

@@ -1,19 +1,19 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
 package building {
 class "RoofedOutfall" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "RoofedOutfall": 'comment:\nA BuiltEntity that is a roofed channel or structure used to\ndischarge liquids to a receiving water body.'
+note bottom of "RoofedOutfall": 'comment:\nAn `ies-ext:ArtificialFeature` that is a roofed channel or\nstructure used to discharge liquids to a receiving water\nbody.'
 note bottom of "RoofedOutfall": 'label:\nRoofed Outfall'
 }
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-"ArtificialFeature" -[#blue]up-|> "Location"
 "RoofedOutfall" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

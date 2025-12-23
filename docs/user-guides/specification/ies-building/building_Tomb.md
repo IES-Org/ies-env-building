@@ -3,7 +3,7 @@
 **Label(s):** Tomb
 
 **Comment(s):**
-- A Sepulchre a roofed edifice used for the interment of human remains.
+- A `building:Sepulchre` a roofed edifice used for the interment of human remains.
 
 ## rdf:type
 

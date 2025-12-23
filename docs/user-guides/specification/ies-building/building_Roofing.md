@@ -4,7 +4,7 @@
 
 **Comment(s):**
 - 
-    ArtificialFeature that is an arrangement of building materials, possibly discontinuous, that forms the uppermost
+    An `ies-ext:ArtificialFeature` that is an arrangement of building materials, possibly discontinuous, that forms the uppermost
     physical boundary of an Envelope, covering the Spaces below and protecting them from the external environment
     (atmospheric agents, precipitation, solar radiation, etc.). Roofing is distinguished from Flooring-CeilingWork in
     that it is directly exposed to the external environment above, rather than forming a shared boundary with another

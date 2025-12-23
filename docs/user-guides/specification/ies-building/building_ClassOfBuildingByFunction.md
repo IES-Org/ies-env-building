@@ -3,7 +3,7 @@
 **Label(s):** Class Of Building By Function
 
 **Comment(s):**
-- A `ies:ClassOfBuilding` that classifies `building:Building` by its primary function or use.
+- The powertype of `building:Building` by its primary function or use.
 
 ## rdf:type
 

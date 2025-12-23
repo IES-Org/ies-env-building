@@ -3,7 +3,7 @@
 **Label(s):** Class Of Building By Top Level Feature
 
 **Comment(s):**
-- A `ies:ClassOfBuilding` that classifies `building:Building` by its most prominent physical or structural feature observable via satellite imaging.
+- The powertype of `building:Building` by its most prominent physical or structural feature observable via satellite imaging.
 
 ## rdf:type
 

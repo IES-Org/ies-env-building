@@ -3,7 +3,7 @@
 **Label(s):** Warm Air Heat Distribution System
 
 **Comment(s):**
-- A heat distribution system that operates by circulating warm air through a network of ducts
+- A `building:HeatDistributionSystem`that operates by circulating warm air through a network of ducts
 
 ## rdf:type
 

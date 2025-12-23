@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "Flooring" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfFlooringByConstruction" << (C,#ccccff) building:ClassOfFlooring >> #34a5eb;text:000000
+}
+package classification {
+class "Solid" << (2,#ccccff) building:Flooring >> #ebe134;text:000000
+note bottom of "Solid": 'comment:\nA Flooring construction that is solid and typically in\ndirect contact with the ground or substrate'
+note bottom of "Solid": 'label:\nSolid'
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"Flooring" -[#blue]up-|> "ArtificialFeature"
+"Solid" -[#red,dashed]up-> "ClassOfFlooringByConstruction"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Solid" -[#blue]up-|> "Flooring"
+
+hide members
+@enduml

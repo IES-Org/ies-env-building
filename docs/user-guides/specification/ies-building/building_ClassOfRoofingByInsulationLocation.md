@@ -3,7 +3,7 @@
 **Label(s):** Class Of Roofing By Insulation Location
 
 **Comment(s):**
-- A classifier of Roofing By Insulation Location
+- The powertype of `building:Roofing` By Insulation Location
 
 ## rdf:type
 

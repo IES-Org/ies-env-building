@@ -4,9 +4,13 @@
 
 **Comment(s):**
 - 
-    A classifier of building:Glazing. Instances of this class provide orthogonal categorisations of glazing extents,
+    The powertype of `building:Glazing`. Instances of this class provide orthogonal categorisations of glazing extents,
     such as by pane count (single, double, triple), frame material, or thermal performance.
     
+
+**Super Class Of:**
+
+- [building:ClassOfGlazingByPaneCount](../building_ClassOfGlazingByPaneCount/)
 
 ## rdf:type
 

@@ -3,7 +3,7 @@
 **Label(s):** Underfloor Electric Radiant System
 
 **Comment(s):**
-- An electric radiant heating system that is installed beneath a floor and radiates heat through the floor surface
+- A `building:ElectricRadiantHeatingSystem` that is installed beneath a floor and radiates heat through the floor surface
 
 ## rdf:type
 

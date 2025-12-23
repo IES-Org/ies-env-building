@@ -1,12 +1,11 @@
-@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
 @prefix ex: <http://example.com/> .
-@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
 
-ex:Station a building:Structure .
+ex:Station a ies-ext:Structure .
 
-ex:Station_Now a building:StructureState ;
+ex:Station_Now a ies-ext:StructureState ;
     ies:isStateOf ex:Station .
 
 ex:Stair_Access a building:AccessPoint ;

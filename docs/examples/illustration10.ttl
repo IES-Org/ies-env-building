@@ -1,17 +1,17 @@
-@prefix building: <http://informationexchangestandard.org/ont/ies-building#> .
-@prefix clayer: <http://informationexchangestandard.org/ont/ies-building-classification#> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/building-classification/> .
 @prefix ex: <http://example.com/> .
-@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
-@prefix ies-ext: <http://informationexchangestandard.org/ont/ies-extension#> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix unit: <http://qudt.org/vocab/unit/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 ex:MyBuilding a building:Building .
 
-ex:MyRoof a clayer:ThatchedRoof ;
+ex:MyRoof a blg-class:ThatchedRoof ;
     building:hasRoofingArea [
-        a ies:Area ;
+        a ies-ext:Area ;
         qudt:hasUnit unit:M2 ;
         qudt:numericValue "2500"^^xsd:integer 
     ] ;

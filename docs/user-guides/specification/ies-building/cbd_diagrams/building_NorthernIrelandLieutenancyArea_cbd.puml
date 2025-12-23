@@ -1,0 +1,17 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "NorthernIrelandLieutenancyArea" << (C,#ccccff) building:CeremonialCounty >> #ebe134;text:000000
+class "CeremonialCounty" << (C,#ccccff) ies:RegionOfCountry >> #ebe134;text:000000
+note bottom of "NorthernIrelandLieutenancyArea": 'comment:\nA `building:CeremonialCounty` that is part of Northern\nIreland; each Northern Ireland Lieutenancy Area has one Lord\nLieutenant, but no High Sheriff'
+note bottom of "NorthernIrelandLieutenancyArea": 'label:\nNorthern Ireland Lieutenancy Area'
+}
+package ies {
+class "RegionOfCountry" << (I,#ccccff) >> #ebe134;text:000000
+}
+"NorthernIrelandLieutenancyArea" -[#blue]up-|> "CeremonialCounty"
+"CeremonialCounty" -[#blue]up-|> "RegionOfCountry"
+
+hide members
+@enduml

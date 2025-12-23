@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "ClassOfWallingByMaterial" << (I,#ccccff) >> #eeeeee;text:000000
+class "Walling" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
+package classification {
+class "PolycarbonateWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
+note bottom of "PolycarbonateWalling": 'label:\nPolycarbonate Walling'
+note bottom of "PolycarbonateWalling": 'comment:\nA walling that is made of sheets or panels of polycarbonate\nmaterial'
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Walling" -[#blue]up-|> "ArtificialFeature"
+"PolycarbonateWalling" -[#blue]up-|> "Walling"
+"PolycarbonateWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
+
+hide members
+@enduml

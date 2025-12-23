@@ -1,0 +1,176 @@
+@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+building:AssessConstructionMethod a rdfs:Class ;
+    rdfs:label "AssessConstructionMethod"@en-gb ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` that assesses the method of construction of the `built:Entities` that are part of a `building:BuildingUnit`" ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:AssessFloorConstruction a rdfs:Class ;
+    rdfs:label "Assess Floor Construction"@en-gb ;
+    rdfs:comment "A `building:AssessConstructionMethod` that assesses the method of construction of the `building:Floor` of a `building:BuildingUnit`" ;
+    rdfs:subClassOf building:AssessConstructionMethod .
+
+building:AssessFloorInsulation a rdfs:Class ;
+    rdfs:label "Assess Floor Insulation"@en-gb ;
+    rdfs:comment "A `building:AssessPerformanceOfInsulation` that assesses the nature of floor insulation of a `building:BuildingUnit" ;
+    rdfs:subClassOf building:AssessPerformanceOfInsulation .
+
+building:AssessHeatingSystem a rdfs:Class ;
+    rdfs:label "AssessHeatingSystems"@en-gb ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` which assesses the energy performance of the heating system." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:AssessPerformanceOfInsulation a rdfs:Class ;
+    rdfs:label "Assess Performance Of Insulation"@en-gb ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` that assesses the relative performance of the insulation of a `building:BuildingUnit`" ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:AssessRoofConstruction a rdfs:Class ;
+    rdfs:label "Assess Roof Construction"@en-gb ;
+    rdfs:comment "A `building:AssessConstructionMethod` that assesses the method of construction of the `building:Roof` of a `building:StructureOrBuildingUnit`" ;
+    rdfs:subClassOf building:AssessConstructionMethod .
+
+building:AssessRoofInsulationThickness a rdfs:Class ;
+    rdfs:label "Assess Roof Insulation Thickness"@en-gb ;
+    rdfs:comment "A `building:AssessPerformanceOfInsulation` that assesses the the thickness of roof insulation of a `building:StructureOrBuildingUnit" ;
+    rdfs:subClassOf building:AssessPerformanceOfInsulation .
+
+building:AssessWallConstruction a rdfs:Class ;
+    rdfs:label "Assess Wall Construction"@en-gb ;
+    rdfs:comment "A `building:AssessConstructionMethod` that assesses the method of construction of the `building:Wall` of a `building:BuildingUnit`" ;
+    rdfs:subClassOf building:AssessConstructionMethod .
+
+building:AssessWallInsulation a rdfs:Class ;
+    rdfs:label "Assess Wall Insulation"@en-gb ;
+    rdfs:comment "A `building:AssessPerformanceOfInsulation` that assesses the nature of wall insulation of a `building:BuildingUnit" ;
+    rdfs:subClassOf building:AssessPerformanceOfInsulation .
+
+building:AssessWindowInsulation a rdfs:Class ;
+    rdfs:label "Assess Window Insulation"@en-gb ;
+    rdfs:comment "A `building:AssessPerformanceOfInsulation` that assesses the glazing of a `building:BuildingUnit" ;
+    rdfs:subClassOf building:AssessPerformanceOfInsulation .
+
+building:CO2EmissionEstimate a rdfs:Class ;
+    rdfs:label "CO2 Emission Estimate"@en-gb ;
+    rdfs:comment "An `ies:Assessment` that estimates the release of carbon dioxide (CO2)." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:CombustionVentilationAcceptable a rdfs:Class ;
+    rdfs:label "Combustion Ventilation Acceptable"@en-gb ;
+    rdfs:comment "A `building:AssessHeatingSystem` establishing if the ventilation for combustion processes is acceptable or not." ;
+    rdfs:subClassOf building:AssessHeatingSystem .
+
+building:CostEstimate a rdfs:Class ;
+    rdfs:label "Cost Estimate"@en-gb ;
+    rdfs:comment "An `building:EnergyPerformanceAssessment` that estimates a cost." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:CountNumberOfOpenFireplaces a rdfs:Class ;
+    rdfs:label "Count Number Of Open Fireplaces"@en-gb ;
+    rdfs:comment "A `building:AssessHeatingSystem` that counts the number of open fireplaces." ;
+    rdfs:subClassOf building:AssessHeatingSystem .
+
+building:DescribeHeatingSystem a rdfs:Class ;
+    rdfs:label "Describe Heating System"@en-gb ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` that describes the installed heating system." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:DestructiveTestsConducted a rdfs:Class ;
+    rdfs:label "Destructive Tests Conducted"@en-gb ;
+    rdfs:comment "A `ies:Assessment` using destructive methods to investigate the state of a building." ;
+    rdfs:subClassOf ies:Assessment .
+
+building:DetermineBuiltForm a rdfs:Class ;
+    rdfs:label "Determine Built Form"@en-gb ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` to establish the built form of the `building:BuildingUnit`." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:DetermineConstructionAgeBand a rdfs:Class ;
+    rdfs:label "Determine Construction Age Band"@en-gb ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` to establish the approximate age of the `building:StructureOrBuildingUnit`" ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:DetermineMainPurposeOfUse a rdfs:Class ;
+    rdfs:label "Determine Main Purpose Of Use"@en-gb ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` in which the primary purpose of use of the `building:BuildingUnit`." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:DetermineRoofInsulationLocation a rdfs:Class ;
+    rdfs:label "Determine Roof Insulation Location"@en-gb ;
+    rdfs:comment "A `building:AssessPerformanceOfInsulation` that assesses the the location of roof insulation of a `building:StructureOrBuildingUnit" ;
+    rdfs:subClassOf building:AssessPerformanceOfInsulation .
+
+building:DetermineBuildingUnitType a rdfs:Class ;
+    rdfs:label "Determine Structure Unit Type"@en-gb ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` to establish the type of the `building:BuildingUnit`." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:DetermineTotalFloorArea a rdfs:Class ;
+    rdfs:label "Determine Total Floor Area"@en-gb ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` which measures or estimates the area of flooring of a `building:BuildingUnit`" ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:DetermineTypeOfVentilation a rdfs:Class ;
+    rdfs:label "Determine Type Of Ventilation"@en-gb ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` to establish the type of ventilation of the `building:BuildingUnit`." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:DomesticEnergyRelatedCosts a rdfs:Class ;
+    rdfs:label "Domestic Energy Related Costs"@en-gb ;
+    rdfs:comment "A `building:CostEstimate` that is an estimate of the energy-related costs for a domestic `building:BuildingUnit`." ;
+    rdfs:subClassOf building:CostEstimate .
+
+building:EPCAssessment a rdfs:Class ;
+    rdfs:label "UK Energy Performance Certificate (EPC) Assessment"@en-gb ;
+    rdfs:comment "An `ies:Assessment` that assesses the various states of a building in the UK at the time of the assessment. " ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:EnergyPerformanceAssessment a rdfs:Class ;
+    rdfs:label "Energy Performance Assessment"@en-gb ;
+    rdfs:comment "An `ies:Assessment` that is the assessment of the energy performance of a `building:StructureState` or `building:BuildingUnitState`" ;
+    rdfs:subClassOf ies:Assessment .
+
+building:EnvironmentalImpactRatingCalculation a rdfs:Class ;
+    rdfs:label "Environmental Impact Rating Calculation"@en-gb ;
+    rdfs:comment "An `ies:Assessment` that is the calculation of the environmental impact based on information provided during a `building:EPCAssessment`." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:RdSAP a rdfs:Class ;
+    rdfs:label "Reduced Data Standard Assessment Procedure"@en-gb ;
+    rdfs:comment "The Reduced Data Standard Assessment Procedure (RdSAP) is a simplified version of the SAP used for residential properties." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment ;
+    skos:note "Often abbreviated rdSAP" .
+
+building:SAPRatingCalculation a rdfs:Class ;
+    rdfs:label "SAP Rating Calculation"@en-gb ;
+    rdfs:comment "An `ies:Assessment` that is the calculation of the SAP Rating based on details provide during the `building:EPCAssessment`." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:StandardAssessmentProcedure a rdfs:Class ;
+    rdfs:label "Standard Assessment Procedure"@en-gb ;
+    rdfs:comment "The Standard Assessment Procedure (SAP) is the UK Government's recommended method for measuring the energy rating of residential properties." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:TrustMarkAssessment a rdfs:Class ;
+    rdfs:label "TrustMark Assessment"@en-gb ;
+    rdfs:comment "A `building:EnergyPerformanceAssessment` that assesses the state of a building in the UK using the TrustMark quality scheme for home improvements." ;
+    rdfs:subClassOf building:EnergyPerformanceAssessment .
+
+building:DomesticHeatingCostEstimate a building:DomesticEnergyRelatedCosts ;
+    rdfs:label "Domestic Heating Cost Estimate"@en-gb ;
+    rdfs:comment "A `building:CostEstimate` that is an estimate of the cost of heating a domestic `building:BuildingUnit`." ;
+    rdfs:subClassOf building:CostEstimate .
+
+building:DomesticLightingCostEstimate a building:DomesticEnergyRelatedCosts ;
+    rdfs:label "Domestic Lighting Cost Estimate"@en-gb ;
+    rdfs:comment "A `building:CostEstimate` that is an estimate of the cost of lighting a domestic `building:BuildingUnit`." ;
+    rdfs:subClassOf building:CostEstimate .
+
+building:DomesticWaterHeatingCostEstimate a building:DomesticEnergyRelatedCosts ;
+    rdfs:label "Domestic Water Heating Cost Estimate"@en-gb ;
+    rdfs:comment "A `building:CostEstimate` that is an estimate of the cost of heating the water supply of a domestic `building:BuildingUnit`." ;
+    rdfs:subClassOf building:CostEstimate .
+

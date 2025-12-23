@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package classification {
+class "CobWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
+note bottom of "CobWalling": 'label:\nCob'
+note bottom of "CobWalling": 'comment:\nWalling that is made from a natural building material\ncomposed of subsoil, water, fibrous organic material\n(typically straw), and sometimes lime. Cob is a traditional\nbuilding method, particularly common in regions with\nsuitable soil, and is known for its durability, thermal\nmass, and ability to regulate humidity.'
+}
+package building {
+class "Walling" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfWallingByMaterial" << (I,#ccccff) >> #eeeeee;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Walling" -[#blue]up-|> "ArtificialFeature"
+"CobWalling" -[#blue]up-|> "Walling"
+"CobWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
+
+hide members
+@enduml
