@@ -752,33 +752,6 @@ def check_gh_cli() -> bool:
         return False
 
 
-def check_just() -> bool:
-    """Check if just is installed"""
-    try:
-        subprocess.run(["just", "--version"], check=True, capture_output=True)
-        click.echo("✓ just is installed")
-        return True
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        click.echo("❌ just is not installed", err=True)
-
-        # Provide installation instructions based on platform
-        platform_type = get_platform_type()
-        if platform_type == "macos":
-            click.echo("To install on macOS:")
-            click.echo("  brew install just")
-        elif platform_type == "linux":
-            click.echo("To install on Linux:")
-            click.echo("  curl --proto '=https' --tlsv1.2 -sSf https://just.systems/install.sh | bash -s")
-        elif platform_type == "windows":
-            click.echo("To install on Windows:")
-            click.echo("  winget install just")
-            click.echo("  # or")
-            click.echo("  choco install just")
-        else:
-            click.echo("Please visit https://just.systems/man/en/chapter_4.html for installation instructions")
-        return False
-
-
 def validate_branch_safe_title(title: str) -> bool:
     """
     Validate that a title will result in a valid git branch name.
@@ -1091,9 +1064,6 @@ def setup_repo():
 
     # Check for gh CLI installation
     check_gh_cli()
-
-    # Check for just installation
-    check_just()
 
     # Verify GitHub CLI authentication
     try:
