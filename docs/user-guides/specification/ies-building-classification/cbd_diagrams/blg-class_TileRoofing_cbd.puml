@@ -1,25 +1,25 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-package building {
-class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfRoofingByMaterial" << (I,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
-}
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
+package building {
+class "ClassOfRoofingByMaterial" << (I,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
 package classification {
 class "TileRoofing" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
-note bottom of "TileRoofing": 'label:\nTile Roofing'
 note bottom of "TileRoofing": 'comment:\nA roofing that is made of tiles - that is, small pieces with\na thin, slate-like edge; tiles can be of various materials,\nsuch as clay, concrete, or slate'
+note bottom of "TileRoofing": 'label:\nTile Roofing'
 }
-"TileRoofing" -[#blue]up-|> "Roofing"
-"TileRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
-"ArtificialFeature" -[#blue]up-|> "Location"
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
 "Roofing" -[#blue]up-|> "ArtificialFeature"
+"TileRoofing" -[#blue]up-|> "Roofing"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"TileRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
 
 hide members
 @enduml

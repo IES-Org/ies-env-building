@@ -12,14 +12,14 @@ class "Structure" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
 class "StructureByUse" << (I,#ccccff) >> #eeeeee;text:000000
 }
 package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
 class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (I,#ccccff) >> #f5c720;text:000000
 }
-"Structure" -[#blue]up-|> "StructureState"
-"AirTransportStructure" -[#red,dashed]up-> "StructureByUse"
-"StructureState" -[#blue]up-|> "State"
 "AirTransportStructure" -[#blue]up-|> "Structure"
 "Structure" -[#blue]up-|> "Entity"
+"StructureState" -[#blue]up-|> "State"
+"AirTransportStructure" -[#red,dashed]up-> "StructureByUse"
+"Structure" -[#blue]up-|> "StructureState"
 
 hide members
 @enduml

@@ -1,0 +1,16 @@
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
+prefix geo: <http://ies.data.gov.uk/ontology/ies-geospatial1#>
+prefix ies: <http://informationexchangestandard.org/ont/ies/common/>
+prefix ex: <http://example.com/> 
+prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# In what district is the building at 12 Constable Avenue located?
+
+SELECT ?district
+WHERE {
+        ex:12_Constable_Avenue ies:inLocation ?parish .
+        ?parish rdf:type building:CivilParish .
+        ?parish ies:isPartOf ?district .
+        ?district rdf:type building:EnglishDistrict .
+}

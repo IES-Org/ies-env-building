@@ -1,21 +1,21 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-package building {
-class "ClassOfGate" << (I,#ccccff) >> #eeeeee;text:000000
-class "Gate" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "Gate": 'comment:\nAn `ies-ext:ArtificialFeature` that provides a hinged,\nsliding, or otherwise movable closure to control passage\nthrough an opening in a fence, wall, or similar boundary.'
-note bottom of "Gate": 'label:\nGate'
-}
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
-"ArtificialFeature" -[#blue]up-|> "Location"
+package building {
+class "Gate" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfGate" << (I,#ccccff) >> #eeeeee;text:000000
+note bottom of "Gate": 'comment:\nAn `ies-ext:ArtificialFeature` that provides a hinged,\nsliding, or otherwise movable closure to control passage\nthrough an opening in a fence, wall, or similar boundary.'
+note bottom of "Gate": 'label:\nGate'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
 "Gate" -[#blue]up-|> "ArtificialFeature"
 "Gate" -[#red,thickness=2]up-> "ClassOfGate"
+"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

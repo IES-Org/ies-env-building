@@ -1,0 +1,118 @@
+
+@prefix must: <https://mustrd.com/model/> . 
+@prefix test-data: <https://ttp://ies.data.gov.uk/ontology/test/> . 
+
+test-data:renewables
+    a          must:TestSpec ;
+    must:given 
+     
+    [ a must:FileDataset ;
+                    must:fileurl <file://./../../../src/data/data.ttl> ;
+                ] , 
+     
+    [ a must:FileDataset ;
+                    must:fileurl <file://./../../../common/src/ontology/ontology.ttl> ;
+                ] , 
+     
+    [ a must:FileDataset ;
+                    must:fileurl <file://./../../../src/ontology/ies-building1.ttl> ;
+                ]  ; 
+    
+    must:when  [ a must:TextSparqlSource ;
+                    must:queryText """
+PREFIX must:      <https://mustrd.com/model/>
+PREFIX test-data: <http://informationexchangestandard.org/ont/test/>
+PREFIX building:  <http://ies.data.gov.uk/ontology/ies-building1#>
+PREFIX ies:       <http://informationexchangestandard.org/ont/ies/common/>
+PREFIX ex:        <http://example.com/>
+PREFIX rdfs:      <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?subj ?top_equipment ?type ?equipment ?source
+WHERE {
+  {
+    # Branch 1: equipment operable with a renewable energy/fuel source
+    ?equipment (building:isOperableWithEnergySource | building:isOperableWithFuel) ?source .
+    ?source rdfs:subClassOf* building:RenewableEnergySourcePortion .
+    ?equipment a ?type .
+    ?top_equipment building:isEquipmentOfStructureUnitOrSpace/ies:isStateOf ?subj .
+    ?equipment ies:isPartOf* ?top_equipment .
+  }
+  UNION
+  {
+    # Branch 2: equipment that is (a subclass of) HeatPump
+    ?equipment a ?type .
+    ?type rdfs:subClassOf* building:HeatPump .
+    ?top_equipment building:isEquipmentOfStructureUnitOrSpace/ies:isStateOf ?subj .
+    ?equipment ies:isPartOf* ?top_equipment .
+    OPTIONAL {
+      ?equipment (building:isOperableWithEnergySource | building:isOperableWithFuel) ?source .
+    }
+  }
+}
+
+                    """ ;
+                    must:queryType must:SelectSparql ;
+                ];
+    must:then [
+        a must:TableDataset ;
+        must:hasRow [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/42AlltanPlace> ; 
+                ] , 
+        
+                [
+                must:variable "top_equipment" ;
+                must:boundValue  <http://example.com/PV_42AP> ; 
+                ] , 
+        
+                [
+                must:variable "type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#SolarPhotovoltaicSystem> ; 
+                ] , 
+        
+                [
+                must:variable "equipment" ;
+                must:boundValue  <http://example.com/PV_42AP> ; 
+                ] , 
+        
+                [
+                must:variable "source" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#SolarEnergyPortion> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/42AlltanPlace> ; 
+                ] , 
+        
+                [
+                must:variable "top_equipment" ;
+                must:boundValue  <http://example.com/HS_42AP> ; 
+                ] , 
+        
+                [
+                must:variable "type" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#AirSourceHeatPump> ; 
+                ] , 
+        
+                [
+                must:variable "equipment" ;
+                must:boundValue  <http://example.com/HP_42AP_Production> ; 
+                ] , 
+        
+                [
+                must:variable "source" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#ElectricityPortion> ; 
+                
+        
+         ]] 
+        
+    ] . 

@@ -459,6 +459,34 @@ We provide the following built-in values:
 
 
 
+## building:DoubleGlazed
+
+
+
+**label:** None
+
+**comment:** None
+
+
+
+### building:ClassOfGlazingByPaneCount
+
+
+**label:** ClassOfGlazingByPaneCount
+
+**comment:** The powertype of `building:Glazing` based on the number of panes of glass.
+
+
+We provide the following built-in values:
+
+
+- blg-class:DoubleGlazedBefore2002
+
+- blg-class:DoubleGlazedAfter2002
+
+
+
+
 ## building:Flooring
 
 
@@ -488,13 +516,13 @@ We provide the following built-in values:
 We provide the following built-in values:
 
 
-- blg-class:Solid
+- blg-class:SolidFlooring
 
-- blg-class:Suspended
+- blg-class:SuspendedFlooring
 
-- blg-class:ToExternalAir
+- blg-class:FlooringExposedToExternalAir
 
-- blg-class:ToUnheatedSpace
+- blg-class:FlooringExposedToUnheatedSpace
 
 
 
@@ -509,11 +537,11 @@ We provide the following built-in values:
 We provide the following built-in values:
 
 
-- blg-class:InsulatedFloor
+- blg-class:InsulatedFlooring
 
-- blg-class:LimitedFloorInsulation
+- blg-class:LimitedFlooringInsulation
 
-- blg-class:NoInsulationInFloor
+- blg-class:NoInsulationInFlooring
 
 
 
@@ -596,9 +624,7 @@ We provide the following built-in values:
 
 - blg-class:SingleGlazed
 
-- blg-class:DoubleGlazedBefore2002
-
-- blg-class:DoubleGlazedAfter2002
+- blg-class:DoubleGlazed
 
 - blg-class:TripleGlazed
 
@@ -695,21 +721,21 @@ We provide the following built-in values:
 We provide the following built-in values:
 
 
-- blg-class:NorthFacingRoof
+- blg-class:NorthFacingRoofing
 
-- blg-class:SouthFacingRoof
+- blg-class:SouthFacingRoofing
 
-- blg-class:EastFacingRoof
+- blg-class:EastFacingRoofing
 
-- blg-class:WestFacingRoof
+- blg-class:WestFacingRoofing
 
-- blg-class:NorthEastFacingRoof
+- blg-class:NorthEastFacingRoofing
 
-- blg-class:NorthWestFacingRoof
+- blg-class:NorthWestFacingRoofing
 
-- blg-class:SouthEastFacingRoof
+- blg-class:SouthEastFacingRoofing
 
-- blg-class:SouthWestFacingRoof
+- blg-class:SouthWestFacingRoofing
 
 
 
@@ -724,13 +750,13 @@ We provide the following built-in values:
 We provide the following built-in values:
 
 
-- blg-class:FlatRoof
+- blg-class:FlatRoofing
 
-- blg-class:PitchedRoof
+- blg-class:PitchedRoofing
 
 - blg-class:RoofRooms
 
-- blg-class:ThatchedRoof
+- blg-class:ThatchedRoofing
 
 
 
@@ -902,6 +928,24 @@ We provide the following built-in values:
 
 
 
+### building:ClassOfWalling
+
+
+**label:** Class Of Walling
+
+**comment:** 
+    The powertype of  `building:Walling`. Instances of this class provide orthogonal categorisations of walling extents,
+    such as by construction method, insulation status, structural function, or orientation.
+    
+
+
+We provide the following built-in values:
+
+
+- blg-class:SystemBuiltWalling
+
+
+
 ### building:ClassOfWallingByInsulation
 
 
@@ -919,13 +963,13 @@ We provide the following built-in values:
 
 - blg-class:FilledWallCavityInsulation
 
-- blg-class:InsulatedWall
+- blg-class:InsulatedWalling
 
 - blg-class:InternalInsulation
 
-- blg-class:NoInsulationInWall
+- blg-class:NoInsulationInWalling
 
-- blg-class:PartialInsulation
+- blg-class:PartiallyInsulatedWalling
 
 
 
@@ -981,9 +1025,9 @@ We provide the following built-in values:
 We provide the following built-in values:
 
 
-- _:ne27a9a85392d43aabf37b2b1fa44b6ecb1
+- _:n6c807707f7fa4f6ba050ec8b29988f2fb1
 
-- _:ne27a9a85392d43aabf37b2b1fa44b6ecb2
+- _:n6c807707f7fa4f6ba050ec8b29988f2fb2
 
 
 

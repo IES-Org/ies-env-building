@@ -1,0 +1,18 @@
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
+prefix ies: <http://informationexchangestandard.org/ont/ies/common/>
+prefix ex: <http://example.com>
+select ?s ?o {
+    ?uprn a building:UPRN .
+    ?uprn ies:representationValue "10023713141" .
+    ?location ies:isIdentifiedBy ?uprn .
+    ?location a ?loc_type .
+    ?loc_type rdfs:subClassOf* ies:Location .
+    ?s ies:inLocation ?location .
+    ?s a ?o .
+    ?o rdfs:subClassOf* building:StructureUnit .
+    }
+
+                    

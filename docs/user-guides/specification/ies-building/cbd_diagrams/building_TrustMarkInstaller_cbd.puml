@@ -2,16 +2,16 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "TrustMarkInstaller" << (C,#ccccff) building:Installer >> #f5c720;text:000000
 class "Installer" << (C,#ccccff) ies:EventParticipant >> #f5c720;text:000000
-note bottom of "TrustMarkInstaller": 'comment:\nA `building:Installer` that has been certified under the\nTrustMark quality scheme.'
+class "TrustMarkInstaller" << (C,#ccccff) building:Installer >> #f5c720;text:000000
 note bottom of "TrustMarkInstaller": 'label:\nTrustMark Installer'
+note bottom of "TrustMarkInstaller": 'comment:\nA `building:Installer` that has been certified under the\nTrustMark quality scheme.'
 }
 package ies {
 class "EventParticipant" << (I,#ccccff) >> #f5c720;text:000000
 }
-"Installer" -[#blue]up-|> "EventParticipant"
 "TrustMarkInstaller" -[#blue]up-|> "Installer"
+"Installer" -[#blue]up-|> "EventParticipant"
 
 hide members
 @enduml

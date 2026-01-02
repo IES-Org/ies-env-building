@@ -13,9 +13,9 @@ class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
-"Glazing" -[#red,thickness=2]up-> "ClassOfGlazing"
-"Glazing" -[#blue]up-|> "ArtificialFeature"
 "ArtificialFeature" -[#blue]up-|> "Location"
+"Glazing" -[#blue]up-|> "ArtificialFeature"
+"Glazing" -[#red,thickness=2]up-> "ClassOfGlazing"
 
 hide members
 @enduml

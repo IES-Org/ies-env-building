@@ -2,8 +2,8 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 class "MultistoreyCarPark" << (C,#ccccff) building:Building >> #ebe134;text:000000
+class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 note bottom of "MultistoreyCarPark": 'comment:\nA `building:Building` that comprises multiple levels\ndedicated to the parking or storage of vehicles.'
 note bottom of "MultistoreyCarPark": 'label:\nMultistorey Car Park'
 }
@@ -13,9 +13,9 @@ class "Location" << (I,#ccccff) >> #ebe134;text:000000
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
-"Building" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
 "MultistoreyCarPark" -[#blue]up-|> "Building"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Building" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

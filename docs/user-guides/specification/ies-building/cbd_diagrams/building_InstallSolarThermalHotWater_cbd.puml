@@ -2,20 +2,20 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "InstallSolarThermalHotWater" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
 class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
 class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
 class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
+class "InstallSolarThermalHotWater" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
 note bottom of "InstallSolarThermalHotWater": 'label:\nInstall solar thermal hot water'
 note bottom of "InstallSolarThermalHotWater": 'note:\nCoverage: Both. PAS/TM: Micro-Generation; RdSAP: Solar hot\nwater improvement.'
 }
 package ies {
 class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
 }
-"ConstructionProject" -[#blue]up-|> "Event"
-"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
 "InstallSolarThermalHotWater" -[#blue]up-|> "EnergyEfficiencyProject"
+"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
 "RenovationProject" -[#blue]up-|> "ConstructionProject"
+"ConstructionProject" -[#blue]up-|> "Event"
 
 hide members
 @enduml

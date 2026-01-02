@@ -2,8 +2,8 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "ClassOfHeatingControlSystem" << (C,#ccccff) building:ClassOfTechnicalSystem >> #34a5eb;text:000000
 class "ClassOfTechnicalSystem" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
+class "ClassOfHeatingControlSystem" << (C,#ccccff) building:ClassOfTechnicalSystem >> #34a5eb;text:000000
 note bottom of "ClassOfHeatingControlSystem": 'comment:\nThe powertype of `building:HeatingControlSystems'
 note bottom of "ClassOfHeatingControlSystem": 'label:\nClass Of Heating Control System'
 }

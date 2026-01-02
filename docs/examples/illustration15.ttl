@@ -20,7 +20,11 @@ ex:Unit53WoodbineRoofingIn2015 a blg-class:PitchedRoof ,
 
 ex:EPC_8835-7022-4639-9107-7906 a building:UKDomesticEPC_C ;
     ies:isIdentifiedBy [ a building:UK_EPC_Identifier ;
-            ies:representationValue "8835-7022-4639-9107-7906" ] ;
+            ies:representationValue "8835-7022-4639-9107-7906" ] .
+
+ex:EPCResult_53Woodbine_2015 a building:EnergyPerformanceAssessmentResult ;
+    ies:isPartOf ex:EPC_8835-7022-4639-9107-7906 ;
+    ies:isParticipantIn ex:EPCAssessment_53Woodbine_2015 ;
     building:hasEnvironmentalImpactRating [
         a building:EnvironmentalImpactRatingValue ;
         ies:representationValue "73.0"^^xsd:float

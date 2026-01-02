@@ -5,18 +5,18 @@ package ies {
 class "Entity" << (I,#ccccff) >> #ebe134;text:000000
 class "State" << (I,#ccccff) >> #f5c720;text:000000
 }
-package classification {
-class "UtilitiesAndEnvironmentalProtectionStructure" << (2,#ccccff) ies-ext:Structure >> #ebe134;text:000000
-note bottom of "UtilitiesAndEnvironmentalProtectionStructure": 'comment:\nA `ies:Structure` that is primarily used for utilities or\nenvironmental protection purposes, such as water treatment\nplants, power stations, or waste management facilities.'
-note bottom of "UtilitiesAndEnvironmentalProtectionStructure": 'label:\nUtilities And Environmental Protection Structure'
-}
 package ies-ext {
-class "StructureByUse" << (I,#ccccff) >> #eeeeee;text:000000
 class "Structure" << (C,#ccccff) ies-ext:StructureState >> #ebe134;text:000000
 class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "StructureByUse" << (I,#ccccff) >> #eeeeee;text:000000
 }
-"Structure" -[#blue]up-|> "Entity"
+package classification {
+class "UtilitiesAndEnvironmentalProtectionStructure" << (2,#ccccff) ies-ext:Structure >> #ebe134;text:000000
+note bottom of "UtilitiesAndEnvironmentalProtectionStructure": 'label:\nUtilities And Environmental Protection Structure'
+note bottom of "UtilitiesAndEnvironmentalProtectionStructure": 'comment:\nA `ies:Structure` that is primarily used for utilities or\nenvironmental protection purposes, such as water treatment\nplants, power stations, or waste management facilities.'
+}
 "UtilitiesAndEnvironmentalProtectionStructure" -[#blue]up-|> "Structure"
+"Structure" -[#blue]up-|> "Entity"
 "Structure" -[#blue]up-|> "StructureState"
 "StructureState" -[#blue]up-|> "State"
 "UtilitiesAndEnvironmentalProtectionStructure" -[#red,dashed]up-> "StructureByUse"

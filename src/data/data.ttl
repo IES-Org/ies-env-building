@@ -1,0 +1,1102 @@
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix iso8601: <http://iso8601.iso.org/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<> dcterms:conformsTo <http://informationexchangestandard.org/ont/ies-building/1.0.0-rc1> .
+
+ex:BST_194635b2 a building:EPCValidity ;
+    rdfs:label "The bounding state of the EPC certificate's assertions." ;
+    building:isValidityPeriodOf ex:EPC_6dcca6c8 ;
+    ies:isEndOf iso8601:2025-02-02 ;
+    ies:isStartOf iso8601:2015-02-03 .
+
+ex:B_002 a building:BoilerHeatProductionSystem ;
+    building:isOperableWithFuel building:MainsGasPortion ;
+    ies:isPartOf ex:HS_3156 .
+
+ex:CTL_40d a building:UKCtrl_2106 ;
+    ies:isPartOf ex:HS_3156 .
+
+ex:EPCAssertions_e5a a building:EPCAssertions ;
+    rdfs:label "A possible world that describes all the facts asserted on the EPC" .
+
+ex:EPC_2fca1963 a ies:Created ;
+    rdfs:label "Creation of the EPC" ;
+    ies:inPeriod iso8601:2015-02-03 ;
+    ies:isPartOf ex:AR_604 ;
+    ies:isParticipantIn ex:EV_4d3a20ce ;
+    ies:isStateOf ex:EPC_6dcca6c8 ;
+    skos:note "ies:Created is both an EventParticipant and BoundingState" .
+
+ex:EPC_Acme_as_EnergyAssessor a building:AccreditedEnergyAssessor ;
+    rdfs:label "Acme's certification as an accredited energy assessor." ;
+    ies:isStateOf ex:EPC_Acme .
+
+ex:EV_049 a building:DetermineBuiltForm ;
+    building:assessedStateForEnergyPerformance ex:ST_2cfc ;
+    ies:isPartOf ex:EV_4d3a20ce .
+
+ex:EV_0875 a building:AssessWallInsulation ;
+    building:assessedEachMemberOf [ a building:AllWallsOfAStructureUnit ;
+            ies:eachMemberIsPartOf ex:PROTO_da6be1e8 ; 
+            rdfs:subClassOf building:InsulatedWall ] ;
+    ies:isPartOf ex:EV_4d3a20ce .
+
+ex:EV_0d6a a building:AssessWindowInsulation ;
+    building:assessedEachMemberOf [ a building:AllWindowsOfAStructureUnit ;
+            ies:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
+            rdfs:subClassOf building:DoubleGlazingAfter2002 ] ;
+    ies:isPartOf ex:EV_4d3a20ce .
+
+ex:EV_1878 a building:AssessFloorConstruction ;
+    building:assessedEachMemberOf [
+        a building:AllFloorsOfAStructureUnit ;
+        ies:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
+        rdfs:subClassOf building:Suspended 
+    ] ;
+    ies:isPartOf ex:EV_4d3a20ce .
+
+ex:EV_1a3 a building:DetermineStructureUnitType ;
+    building:assessedStateForEnergyPerformance ex:ST_ac8c ;
+    ies:isPartOf ex:EV_4d3a20ce .
+
+ex:EV_20f a building:DetermineTypeOfVentilation ;
+    building:assessedStateForEnergyPerformance ex:ST_52c5 ;
+    ies:isPartOf ex:EV_4d3a20ce .
+
+ex:EV_4a4 a building:DetermineMainPurposeOfUse ;
+    building:assessedStateForEnergyPerformance ex:ST_255cc2f0 ;
+    ies:isPartOf ex:EV_4d3a20ce .
+
+ex:EV_59b4 a building:AssessRoofInsulationThickness ;
+    building:assessedEachMemberOf [ a building:AllRoofsOfAStructureUnit ;
+            ies:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
+            rdfs:subClassOf building:Insulation_200mm_Roofs ] ;
+    ies:isPartOf ex:EV_4d3a20ce .
+
+ex:EV_5a3e3f54 a building:CO2EmissionEstimate ;
+    building:assessedStateForEnergyPerformance ex:ST_2ab7 ;
+    ies:isPartOf ex:EV_4d3a20ce .
+
+ex:EV_689ac7e5 a ies:Create ;
+    ies:after ex:EV_4d3a20ce .
+
+ex:EV_6a4f a building:DetermineRoofInsulationLocation ;
+    building:assessedEachMemberOf [ a building:AllRoofsOfAStructureUnit ;
+            ies:eachMemberIsPartOf ex:PROTO_ST_5a5 ;
+            rdfs:subClassOf building:InsulationInLoft ] ;
+    ies:isPartOf ex:EV_4d3a20ce .
+
+ex:EV_7e26 a building:DescribeHeatingSystem ;
+    building:assessedStateForEnergyPerformance [ 
+            a building:StructureUnitState ;
+            building:isHeatedBy ex:HS_3156 ;
+            ies:isPartOf ex:PROTO_ST_5a5
+            ],
+            [ 
+            a building:StructureUnitState ;
+            ies:isPartOf ex:Supply_4cd 
+            ] ;
+    ies:isPartOf ex:EV_4d3a20ce .
+
+ex:EV_9072 a building:AssessWallConstruction ;
+    building:assessedEachMemberOf [ a building:AllWallsOfAStructureUnit ;
+            ies:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
+            rdfs:subClassOf building:TimberFrame ] ;
+    ies:isPartOf ex:EV_4d3a20ce .
+
+ex:EV_92a6 a building:CountNumberOfOpenFireplaces ;
+    building:assessedEachMemberOf [
+        a building:AllOpenFireplacesInAStructureUnit ;
+        ies:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
+        ies:finiteMembershipCount 1 ;
+        rdfs:subClassOf building:OpenFirePlace
+    ] ;
+    ies:isPartOf ex:EV_4d3a20ce .
+
+ex:EV_c5cd a building:AssessRoofConstruction ;
+    building:assessedEachMemberOf [ 
+            a building:AllRoofsOfAStructureUnit ;
+            ies:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
+            rdfs:subClassOf building:PitchedRoof 
+            ] ;
+    ies:isPartOf ex:EV_4d3a20ce .
+
+ex:EV_d8e6 a building:DetermineTotalFloorArea ;
+    building:assessedEachMemberOf [
+            a building:AllFloorsOfAStructureUnit ;
+            ies:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
+            rdfs:subClassOf [ 
+                    a building:FloorArea ;
+                    building:hasQuantity [ a qudt:Quantity ;
+                    qudt:hasQuantityKind quantitykind:Area ;
+                    qudt:unit unit:M2 ;
+                    qudt:value 84 ]
+            ]] ;
+    ies:isPartOf ex:EV_4d3a20ce .
+
+ex:EV_de72 a building:AssessFloorInsulation ;
+    building:assessedEachMemberOf [
+        a building:AllFloorsOfAStructureUnit ;
+        ies:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
+        rdfs:subClassOf building:InsulatedFloor 
+    ] ;
+    ies:isPartOf ex:EV_4d3a20ce .
+
+ex:EV_f493 a building:DetermineConstructionAgeBand ;
+    building:assessedStateForEnergyPerformance [ a building:ConstructedState ;
+            ies:inPeriod ex:P_b12ea97e ] ;
+    ies:isPartOf ex:EV_4d3a20ce .
+
+ex:HeatingCost_b11 a building:DomesticHeatingCostEstimate ;
+    building:assessedStateForEnergyPerformance [ a building:StructureUnitState ;
+            building:estimateOfEnergyCost [ a ies:AmountOfMoney ;
+                    ies:currencyAmount 381.0 ;
+                    ies:currencyDenomination ex:GBP ;
+                    ies:hasCharacteristic ex:TypicalYear ] ;
+            ies:isPartOf ex:PROTO_ST_5a5 ;
+            ies:isStateOf ex:PROTO_da6be1e8 ] ;
+    ies:isPartOf ex:EV_4d3a20ce .
+
+ex:LOC_e851 a ies:Location ;
+    building:locationBoundaryPoint [ a ies:PointOnEarthSurface ;
+            ies:isIdentifiedBy [ a ies:Latitude ;
+                    ies:representationValue "50.6945303" ],
+                [ a ies:Longitude ;
+                    ies:representationValue "-1.2977988" ] ;
+            ies:isRepresentedAs [ a ies:ISO19125-WKT ;
+                    ies:representationValue "POINT ( -1.2977988 50.6945303 )" ] ],
+        [ a ies:PointOnEarthSurface ;
+            ies:isIdentifiedBy [ a ies:Latitude ;
+                    ies:representationValue "50.6929161" ],
+                [ a ies:Longitude ;
+                    ies:representationValue "-1.2971497" ] ;
+            ies:isRepresentedAs [ a ies:ISO19125-WKT ;
+                    ies:representationValue "POINT ( -1.2971497 50.6929161 )" ] ],
+        [ a ies:PointOnEarthSurface ;
+            ies:isIdentifiedBy [ a ies:Latitude ;
+                    ies:representationValue "50.6937759" ],
+                [ a ies:Longitude ;
+                    ies:representationValue "-1.2940062" ] ;
+            ies:isRepresentedAs [ a ies:ISO19125-WKT ;
+                    ies:representationValue "POINT ( -1.2940062 50.6937759 )" ] ] ;
+    ies:isRepresentedAs [ a ies:ISO19125-WKT ;
+            ies:representationValue "POLYGON ((-1.2977988 50.6945303, -1.2971497 50.6929161, -1.2940062 50.6937759, -1.2977988 50.6945303))" ] .
+
+ex:LightingCost_1ee a building:DomesticLightingCostEstimate ;
+    building:assessedStateForEnergyPerformance [ a building:StructureUnitState ;
+            building:estimateOfEnergyCost [ a ies:AmountOfMoney ;
+                    ies:currencyAmount 81.0 ;
+                    ies:currencyDenomination ex:GBP ;
+                    ies:hasCharacteristic ex:TypicalYear ] ;
+            ies:isPartOf ex:PROTO_ST_5a5 ;
+            ies:isStateOf ex:PROTO_da6be1e8 ] ;
+    ies:isPartOf ex:EV_4d3a20ce .
+
+ex:MyBathroomWindow a ex:GL_ST_f05 .
+
+ex:R_6f92 a building:RadiatorHydronicHeatDistributionSystem ;
+    ies:isPartOf ex:HS_3156 .
+
+ex:Vent_0bd7 a building:NaturalVentilation .
+
+ex:Vent_0bd7_Installed a building:TechnicalSystemState ;
+    ies:isPartOf ex:ST_52c5 ;
+    ies:isStateOf ex:Vent_0bd7 .
+
+ex:ST_52c5 a building:StructureUnitState ;
+    rdfs:label "At the time of assessment, 53 Woodbine had natural ventilation." ;
+    ies:isPartOf ex:PROTO_ST_5a5 .
+
+ex:ST_6a894473 a building:ConstructedState ;
+    rdfs:label "A ContructedState relating to completion of the unit known as 53 Woodbine" ;
+    ies:inLocation ex:LOC_1e9467 ;
+    ies:inPeriod ex:P_b12ea97e ;
+    ies:isPartOf ex:ST_ee9d13da ;
+    ies:isStateOf ex:PROTO_da6be1e8 .
+
+ex:ST_8f5545ae a building:SAPRatingCalculation ;
+    building:assessedStateForEnergyPerformance [ a ex:SAPRating74 ;
+            ies:isPartOf ex:PROTO_ST_5a5 ] ;
+    ies:isPartOf ex:EV_4d3a20ce .
+
+ex:ST_9f9e6b33 a ies:Assessor ;
+    rdfs:label "The state of Acme when it performs the EPC assessment." ;
+    ies:isParticipantIn ex:EV_4d3a20ce ;
+    ies:isParticipationOf ex:EPC_Acme .
+
+ex:ST_c5a6f036 a building:EnvironmentalImpactRatingCalculation ;
+    building:assessedStateForEnergyPerformance [ a ex:EnvironmentalImpact73,
+                ies:State ] ;
+    ies:isPartOf ex:EV_4d3a20ce .
+
+ex:Space_53 a building:InteriorOfAStructureUnit ;
+    rdfs:label "A `building:Space` within 53 Woodside" ;
+    building:isBoundedBy ex:Wall_Section_LHS ;
+    ies:isPartOf ex:PROTO_da6be1e8 .
+
+ex:WaterHeatingCost_fd9 a building:DomesticWaterHeatingCostEstimate ;
+    building:assessedStateForEnergyPerformance [ a building:StructureUnitState ;
+            building:estimateOfEnergyCost [ a ies:AmountOfMoney ;
+                    ies:currencyAmount 122.0 ;
+                    ies:currencyDenomination ex:GBP ;
+                    ies:hasCharacteristic ex:TypicalYear ] ;
+            ies:isPartOf ex:PROTO_ST_5a5 ;
+            ies:isStateOf ex:PROTO_da6be1e8 ] ;
+    ies:isPartOf ex:EV_4d3a20ce .
+
+ex:_636 a building:StructureUnit ;
+    rdfs:label "49 Napoleons Landing" ;
+    ies:inLocation ex:LOC_7d44, ex:Loc_566a9b9c ;
+    ies:isPartOf ex:NL3_d59 .
+
+ex:8179 a building:LevelInStructure ;
+    ies:representationValue "3" ;
+    skos:note "Sometimes the terrain or the level naming convention may lead to differences between the physical and logical level of a `building:Storey`" .
+
+ex:AR_604 a building:EnergyPerformanceAssessmentResult ;
+    rdfs:label "The result of the assessment of 53 Woodbine as a participant in the assessment" ;
+    building:lodgementDate iso8601:2015-02-03 ;
+    ies:isParticipantIn ex:EV_4d3a20ce .
+
+ex:CO2Tonnes2Point3 a building:ChemicalCompoundPortion ;
+    ies:hasCharacteristic [ a ies:Measure ;
+            building:hasQuantity ex:Tonnes2Point3 ] ;
+    ies:isPartOf building:CO2 .
+
+ex:EV_41f8 a building:CO2Emission .
+
+ex:EnglandWales a ies:Location ;
+    rdfs:label "England and Wales" .
+
+ex:EnvironmentalImpact73 a building:EnvironmentalImpactRating ;
+    ies:allHaveCharacteristic [ a building:EnvironmentalImpactRatingValue ;
+            ies:hasValue [ a ies:MeasureValue ;
+                    ies:representationValue 73 ] ] .
+
+ex:FE_e53 a building:AllStoreysOfAStructure ;
+    rdfs:label "The collection of storeys making up Napoleons Landing" ;
+    ies:eachMemberIsPartOf ex:NL_a2a ;
+    ies:finiteMembershipCount 9 .
+
+ex:LOC_7d44 a ies:PointOnEarthSurface ;
+    ies:isIdentifiedBy [ a ies:Latitude ;
+            ies:representationValue "50.6516028668554" ],
+        [ a ies:Longitude ;
+            ies:representationValue "-1.15782709203389" ] ;
+    ies:isRepresentedAs [ a ies:ISO19125-WKT ;
+            ies:representationValue "POINT ( -1.15782709203389 50.6516028668554 )" ] .
+
+ex:LOC_a332 a ies:PointOnEarthSurface ;
+    ies:isIdentifiedBy [ a ies:Latitude ;
+            ies:representationValue "50.6939124320759" ],
+        [ a ies:Longitude ;
+            ies:representationValue "-1.29733397421866" ] ;
+    ies:isRepresentedAs [ a ies:ISO19125-WKT ;
+            ies:representationValue "POINT ( -1.29733397421866 50.6939124320759 )" ] .
+
+ex:LOC_f48d60dd a building:AddressableLocation ;
+    rdfs:label "An AddressableLocation corresponding to 53 Woodbine." ;
+    ies:isIdentifiedBy ex:UPRN_10023713141 .
+
+ex:Loc_566a9b9c a ies:Location ;
+    rdfs:label "The area covered by UK postal code PO36 8JS" ;
+    ies:isIdentifiedBy ex:PCODE_PO36_8JS .
+
+ex:NL3_d59 a ex:FE_e53,
+        building:Storey ;
+    rdfs:label "3rd floor Napoleons Landing" ;
+    ies:isIdentifiedBy ex:8179 ;
+    ies:isPartOf ex:NL_a2a .
+
+ex:PCODE_PO36_8JS a ies:PostalCode ;
+    rdfs:label "PO36 8JS" ;
+    ies:representationValue "PO36 8JS" .
+
+ex:SAPRating74 a building:SAPRating ;
+    ies:allHaveCharacteristic [ a building:SAPRatingValue ;
+            ies:hasValue [ a ies:MeasureValue ;
+                    ies:representationValue 74 ] ] .
+
+ex:ST_255cc2f0 a building:ResidentialUse, building:StructureUnitState ;
+    rdfs:label "At the time of  assessment, 53 Woodbine is residential dwelling." ;
+    ies:isPartOf ex:PROTO_ST_5a5 ;
+    ies:isStateOf ex:PROTO_da6be1e8 .
+
+ex:ST_2ab7 a building:CO2Released ;
+    building:emitsChemical ex:CO2Tonnes2Point3 ;
+    ies:hasCharacteristic [ a building:NormalCalendarYear ] ;
+    ies:isPartOf ex:PROTO_ST_5a5 ;
+    ies:isStateOf ex:EV_41f8 .
+
+ex:ST_ac8c a building:House ;
+    rdfs:label "At the time of assessment, 53 Woodbine is a house." ;
+    ies:isPartOf ex:PROTO_ST_5a5 ;
+    ies:isStateOf ex:PROTO_da6be1e8 .
+
+ex:ST_ee9d13da a building:ConstructedState ;
+    rdfs:label "A State of the building in Woodbine Close where it completes construction at the given location." ;
+    ies:inLocation ex:LOC_1e9467 ;
+    ies:inPeriod ex:P_b12ea97e ;
+    ies:isStateOf ex:769214a3 .
+
+ex:Supply_4cd a ies:EventParticipant ;
+    ies:isParticipantIn [ a building:MainsGasSupply ] .
+
+ex:Tonnes2Point3 a qudt:Quantity ;
+    qudt:unit unit:TONNE ;
+    qudt:value "2.3"^^xsd:float .
+
+ex:Wall_51_53 a building:Wall ;
+    rdfs:label "The wall between units 51 and 53" ;
+    ies:isPartOf ex:769214a3 .
+
+ex:Wall_Section_LHS a building:WallSection ;
+    rdfs:label "A section of the wall between 51 and 53 woodbine that is shared between them" ;
+    ies:isPartOf ex:Wall_51_53 .
+
+ex:_6c60c62a a ies:FirstLineOfAddress ;
+    rdfs:label "53, Woodbine Close" .
+
+iso8601:2003-01-01 a ies:ParticularPeriod .
+
+iso8601:2006-12-31 a ies:ParticularPeriod .
+
+iso8601:2025-02-02 a ies:ParticularPeriod ;
+    rdfs:label "2025-02-02" .
+
+ex:EPC_6dcca6c8 a building:UK_DOM_EPC_C ;
+    rdfs:label "A specific UK domestic epc certificate identified in the register as 8835-7022-4639-9107-7906" ;
+    ies:inLocation ex:EnglandWales ;
+    ies:isIdentifiedBy [ a building:UK_EPC_Identifier ;
+            ies:representationValue "8835-7022-4639-9107-7906" ] .
+
+ex:EPC_Acme a ies:CommercialOrganisation ;
+    rdfs:label "Acme Ltd - An illustrative commercial firm" .
+
+ex:NL_a2a a building:Building ;
+    rdfs:label "Napoleons Landing" ;
+    ies:inLocation ex:Loc_566a9b9c .
+
+ex:PCODE_PO30_1AE a ies:PostalCode ;
+    rdfs:label "PO30 1AE" ;
+    ies:representationValue "PO30 1AE" .
+
+ex:ST_2cfc a building:MidTerrace ;
+    rdfs:label "At the time of assessment, 53 Woodbine is a mid-terrace." ;
+    ies:isPartOf ex:PROTO_ST_5a5 ;
+    ies:isStateOf ex:PROTO_da6be1e8 .
+
+ex:UPRN_10023713141 a building:UPRN ;
+    rdfs:label "10023713141" ;
+    ies:representationValue "10023713141" .
+
+ex:769214a3 a building:Building ;
+    rdfs:label "A terrace of units in Woodbine Close" ;
+    ies:inLocation ex:LOC_1e9467 .
+
+ex:GBP a ies:Currency .
+
+ex:P_b12ea97e a building:ConstructedInPeriod ;
+    rdfs:label "2003-2006" ;
+    ies:endsIn iso8601:2006-12-31 ;
+    ies:startsIn iso8601:2003-01-01 .
+
+ex:TypicalYear a building:NormalCalendarYear .
+
+iso8601:2015-02-03 a ies:ParticularPeriod ;
+    rdfs:label "2015-02-03" .
+
+ex:HS_3156 a building:CentralHeatingSystem ;
+    building:isEquipmentOfStructureUnitOrSpace [
+        a building:StructureUnitState ;
+        ies:isStateOf ex:PROTO_da6be1e8 
+    ] .
+
+ex:LOC_1e9467 a ies:Location ;
+    rdfs:label "A location within PO30 1AE" ;
+    ies:isIdentifiedBy ex:PCODE_PO30_1AE .
+
+ex:PROTO_da6be1e8 a building:StructureUnit ;
+    rdfs:label "The StructureUnit regarded as 53, Woodbine" ;
+    ies:inLocation ex:LOC_1e9467,
+        ex:LOC_a332,
+        ex:LOC_f48d60dd ;
+    ies:isIdentifiedBy ex:PCODE_PO30_1AE,
+        ex:UPRN_10023713141,
+        ex:_6c60c62a ;
+    ies:isPartOf ex:769214a3 .
+
+ex:PROTO_ST_5a5 a building:StructureUnitState ;
+    rdfs:label "The State of the structure at the time of EPC assesment" ;
+    ies:isStateOf ex:PROTO_da6be1e8 .
+
+ex:EV_4d3a20ce a building:EPCAssessment ;
+    rdfs:label "The energy performance assessment of 53 Woodbine." ;
+    # building:assessedStateForEnergyPerformance ex:PROTO_ST_5a5 .
+    ies:assessed ex:PROTO_da6be1e8 .
+
+#  add in an assessment for Napoleon Landing
+
+ex:Ass_NP a building:EPCAssessment ;
+    rdfs:label "The engery perfomance assessment at Napoleon's Landing" ;
+    ies:assessed ex:_636 .
+
+######  integrate scottish 42 Alltan Place data ######################
+
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix iso8601: <http://iso8601.iso.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<> dcterms:conformsTo <http://informationexchangestandard.org/ont/ies-building/1.0.0-rc1> .
+
+ex:Scotland a ies:Country ;
+    rdfs:label "Scotland" .
+
+ex:IV27TB a ies:PostalCode ;
+    rdfs:label "IV2 7TB" ;
+    ies:representationValue "IV2 7TB" .
+
+ex:Loc_IV27TB a building:AddressableLocation ;  
+    ies:isIdentifiedBy ex:IV27TB .
+
+ex:InvAP42 a ies:FirstLineOfAddress ;
+    rdfs:label "42 Alltan Place, Inverness" ;
+    ies:representationValue "42 Alltan Place, Inverness" .
+
+ex:FortyTwoAlltanPlace a building:Building ;
+    rdfs:label "The structure known as 42 Alltan Place, Inverness" ;
+    ies:inLocation ex:Loc_IV27TB ;
+    ies:isIdentifiedBy ex:InvAP42, ex:IV27TB .
+
+ex:UPRN_130079282 a building:UPRN ;
+    rdfs:label "UPRN 130079282" ;
+    ies:representationValue "130079282" .
+
+ex:42AlltanPlace a building:StructureUnit ;
+    rdfs:label "The bungalow at 42 Alltan Place, Inverness" ;
+    ies:inLocation ex:Loc_IV27TB ;
+    ies:isIdentifiedBy ex:UPRN_130079282, ex:InvAP42, ex:IV27TB ;
+    ies:isPartOf ex:FortyTwoAlltanPlace .
+
+ex:Assessment_0382-1000 a building:EPCAssessment ;
+    rdfs:label "EPC assessment for 42 Alltan Place, Inverness" ;
+    ies:assessed ex:42AlltanPlace .
+
+ex:RES_EPC_0382-1000 a building:EnergyPerformanceAssessmentResult ;
+    rdfs:label "Energy performance assessment result for 42 Alltan Place, Inverness" ;
+    ies:isParticipantIn ex:Assessment_0382-1000 ;
+    building:lodgementDate iso8601:2025-02-16 .
+
+ex:EPC_0382-1000 a building:UK_DOM_EPC_A ;
+    rdfs:label "Energy Performance Certificate for 42 Alltan Place, Inverness" ;
+    ies:inLocation ex:Scotland ;
+    ies:isIdentifiedBy [
+        a building:UK_EPC_Identifier ;
+        rdfs:label "Scot EPC 0382-1000-9201-5364-0204" ;
+        ies:representationValue "0382-1000-9201-5364-0204"
+    ] .
+
+ex:Create_Assessment_0382-1000 a ies:Created ;
+    rdfs:label "Creation of the EPC certificate for 42 Alltan Place, Inverness" ;
+    ies:inPeriod iso8601:2025-02-16-09-49 ;
+    ies:isStateOf ex:EPC_0382-1000 ;
+    ies:isPartOf ex:RES_EPC_0382-1000 ;
+    ies:isParticipantIn ex:Assessment_0382-1000 .
+
+ex:10_YrPeriod_2025-02-16 a building:EPCValidity ;
+    rdfs:label "10 year period from 2025-02-16" ;
+    ies:isStartOf iso8601:2025-02-16 ;
+    ies:isEndOf iso8601:2035-02-15 ;
+    building:isValidityPeriodOf ex:EPC_0382-1000 .
+
+iso8601:2025-02-16 a ies:ParticularPeriod .
+
+iso8601:2025-02-16-09-49 a ies:ParticularPeriod .
+
+ex:HS_42AP a building:CentralHeatingSystem ;
+    building:isEquipmentOfStructureUnitOrSpace [
+        a building:StructureUnitState ;
+        ies:isStateOf ex:42AlltanPlace
+    ] .
+
+ex:HP_42AP_Production a building:AirSourceHeatPump ;
+    building:isOperableWithEnergySource building:ElectricityPortion ;
+    ies:isPartOf ex:HS_42AP .
+
+ex:RH_42AP_Distribution a building:RadiatorHydronicHeatDistributionSystem ;
+    ies:isPartOf ex:HS_42AP .
+
+ex:CTL_42AP_Control a building:UKCtrl_2204 ;
+    ies:isPartOf ex:HS_42AP .
+
+ex:SH_42AP_Secondary a building:PortableHeater ;
+    building:isEquipmentOfStructureUnitOrSpace [
+        a building:StructureUnitState ;
+        ies:isStateOf ex:42AlltanPlace
+    ] ;
+    building:isOperableWithEnergySource building:ElectricityPortion .
+
+ex:PV_42AP a building:SolarPhotovoltaicSystem ;
+    building:isEquipmentOfStructureUnitOrSpace [
+        a building:StructureUnitState ;
+        ies:isStateOf ex:42AlltanPlace
+    ] ;
+    building:isOperableWithEnergySource building:SolarEnergyPortion .
+
+ex:FC_42AP a building:AssessFloorConstruction ;
+    building:assessedEachMemberOf [
+        a building:AllFloorsOfAStructureUnit ;
+        ies:eachMemberIsPartOf ex:PROTO_da6be1e8 ;
+        rdfs:subClassOf building:Suspended, building:AsBuilt
+    ] ;
+    ies:isPartOf ex:Assessment_0382-1000 .
+
+################  Scottish data for 6 Rosemount ################
+
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix iso8601: <http://iso8601.iso.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<> dcterms:conformsTo <http://informationexchangestandard.org/ont/ies-building/1.0.0-rc1> .
+
+ex:Scotland a ies:Country ;
+    rdfs:label "Scotland" .
+
+ex:AB252TG a ies:PostalCode ;  # ies:Identifier
+    rdfs:label "AB25 2TG" ;
+    ies:representationValue "AB25 2TG" .
+
+ex:Loc_AB252TG a building:AddressableLocation ;
+    rdfs:label "The location corresponding to a postal code of AB252TG" ;
+    ies:isIdentifiedBy ex:AB252TG .
+
+ex:AbRosT6 a ies:FirstLineOfAddress  ; # ies:Identifier
+    rdfs:label "6 Rosemount Terrace, Aberdeen" ;
+    ies:representationValue "6 Rosemount Terrace, Aberdeen" .
+
+ex:SixRosemount a building:Building ; 
+    rdfs:label "The structure known as 6 Rosemount Terrace, Aberdeen" ;
+    ies:isIdentifiedBy ex:AbRosT6, ex:AB252TG .
+
+ex:UPRN_9051068082 a building:UPRN ;  # ies:Identifier
+    rdfs:label "UPRN 9051068082" ;
+    ies:representationValue "9051068082" .
+
+ex:6Rosemount a building:StructureUnit ;
+    rdfs:label "The ground floor flat at 6 Rosemount Terrace, Aberdeen" ;
+    ies:inLocation ex:Loc_AB252TG ;
+    ies:isIdentifiedBy ex:UPRN_9051068082, ex:AbRosT6, ex:AB252TG ;
+    ies:isPartOf ex:SixRosemount .
+
+ex:Assessment_0180-2332 a building:EPCAssessment ;  # ies:Event
+    rdfs:label "EPC assessment for 6 Rosemount Terrace, Aberdeen" ;
+    ies:assessed ex:6Rosemount .
+
+ex:RES_EPC_0180-2332 a building:EnergyPerformanceAssessmentResult ;  # ies:EventParticipant
+    rdfs:label "Energy performance assessment result for 6 Rosemount Terrace, Aberdeen" ;
+    ies:isParticipantIn ex:Assessment_0180-2332 ;
+    building:lodgementDate iso8601:2025-02-13 .
+
+ex:EPC_0180-2332 a building:UK_DOM_EPC_D ;
+    rdfs:label "Energy Performance Certificate for 6 Rosemount Terrace, Aberdeen" ;
+    ies:inLocation ex:Scotland ;
+    ies:isIdentifiedBy [
+        a building:UK_EPC_Identifier ;
+        rdfs:label "Scot EPC 0180-2332-4020-2095-1011" ;
+        ies:representationValue "0180-2332-4020-2095-1011"
+    ] .
+
+ex:Create_Assessment_0180-2332 a ies:Created ;
+    rdfs:label "Creation of the EPC certificate for 6 Rosemount Terrace, Aberdeen" ;
+    ies:inPeriod iso8601:2025-02-13-16-44 ;
+    ies:isStateOf ex:EPC_0180-2332 ;
+    ies:isPartOf ex:RES_EPC_0180-2332 ;
+    ies:isParticipantIn ex:Assessment_0180-2332 .    
+
+ex:10_YrPeriod_2025-02-13 a building:EPCValidity ;
+    rdfs:label "10 year period from 2025-02-13" ;
+    ies:isStartOf iso8601:2025-02-13 ;
+    ies:isEndOf iso8601:2035-02-12 ;
+    building:isValidityPeriodOf ex:EPC_0180-2332 .
+
+iso8601:2025-02-13 a ies:ParticularPeriod .
+
+iso8601:2025-02-13-16-44 a ies:ParticularPeriod .
+
+# An experiment with sets of walls of differing characteristics
+
+ex:GraniteWallsAt6Rosemount a ies:FiniteClassOfElement, building:ClassOfWall ;
+    rdfs:label "Granite walls at 6 Rosemount Terrace, Aberdeen" ;
+    ies:eachMemberIsPartOf ex:6Rosemount ;
+    rdfs:subClassOf building:GraniteOrWhinstone, ex:SolidWallsOrGraniteWallsAt6Rosemount .
+    
+ex:SolidWallsAt6Rosemount a ies:FiniteClassOfElement, building:ClassOfWall ;
+    rdfs:label "Solid walls at 6 Rosemount Terrace, Aberdeen" ;
+    ies:eachMemberIsPartOf ex:6Rosemount ;
+    rdfs:subClassOf building:SolidBrick, ex:SolidWallsOrGraniteWallsAt6Rosemount .
+
+ex:SolidWallsOrGraniteWallsAt6Rosemount a ies:FiniteClassOfElement, building:ClassOfWall ;
+    rdfs:label "Solid or granite walls at 6 Rosemount Terrace, Aberdeen" ;
+    skos:note "In the absence of `owl:unionOf`, this is the union of solid walls and granite walls" ;
+    owl:unionOf (ex:GraniteWallsAt6Rosemount ex:SolidWallsAt6Rosemount) ;
+    ies:eachMemberIsPartOf ex:6Rosemount .
+
+ex:UninsulatedWallsAt6Rosemount a ies:FiniteClassOfElement, building:ClassOfWall ;
+    rdfs:label "Uninsulated walls at 6 Rosemount Terrace, Aberdeen" ;
+    ies:eachMemberIsPartOf ex:6Rosemount ;
+    rdfs:subClassOf building:NoInsulationInWall .
+
+ex:EV_WallInsulationAt6Rosemount_At_Assessment_0180-2332 a building:AssessWallInsulation ;
+    rdfs:label "Assessment of wall insulation at 6 Rosemount Terrace, Aberdeen as assumed uninsulated" ;
+    ies:isPartOf ex:Assessment_0180-2332 ;
+    building:assumedEachMemberOf ex:UninsulatedWallsAt6Rosemount .
+
+ex:EV_WallConstructionAt6Rosemount_At_Assessment_0180-2332 a building:AssessWallConstruction ;
+    rdfs:label "Assessment of wall construction at 6 Rosemount Terrace, Aberdeen as assumed solid or granite" ;
+    ies:isPartOf ex:Assessment_0180-2332 ;
+    building:assumedEachMemberOf ex:SolidWallsOrGraniteWallsAt6Rosemount .
+
+ex:GL_6Rose a building:AssessWindowInsulation ;
+    building:assessedEachMemberOf [ a building:AllWindowsOfAStructureUnit ;
+            ies:eachMemberIsPartOf ex:6Rosemount ;
+            rdfs:subClassOf building:SingleGlazing ] ;
+    ies:isPartOf ex:Assessment_0180-2332 .
+
+########################## Fairwinds #############################
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix data: <http://ndtp.co.uk/> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix iso8601: <http://iso8601.iso.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:osid_53236cb8-9402-40ef-942d-f752df3dea11 a building:OSID ;
+    ies:hasRepresentationValue "53236cb8-9402-40ef-942d-f752df3dea11".
+
+ex:Fairwinds a building:Building ;
+    rdfs:label "The multi-home building known as Fairwinds in Franklyn Drive; Exeter" ;
+    # ies:inLocation ex:Loc_Fairwinds ;
+    ies:isIdentifiedBy ex:osid_53236cb8-9402-40ef-942d-f752df3dea11 ;
+    ies:inLocation ex:Loc_Fairwinds .
+
+ex:osid_2901170d a building:OSID ;
+    ies:hasRepresentationValue "2901170d-2243-411d-b1b5-1fb44d777ba7" .
+
+ex:Access_1_Fairwinds a building:AccessPedestrianOnly, building:PublicAccess, building:AtSurfaceLevel ;
+    rdfs:label "Access Point 1 at Fairwinds" ;
+    building:accessibilityImpactedBy [a building:Ramp] ;
+    ies:isIdentifiedBy ex:osid_2901170d ;
+    ies:isStateOf ex:Fairwinds .
+
+ex:Loc_Fairwinds a ies:Location ;
+    rdfs:label "The location which is the area of earth covered by Fairwinds" ;
+    ies:isRepresentedAs [ 
+        a ies:ISO19125-WKT ;
+        ies:representationValue "POLYGON((290692.95 91519.05,290700.043 91523.487,290697.638 91527.335,290702.637 91530.459,290705.042 91526.611,290715.65 91533.2,290717.349 91530.472,290718.845 91531.404,290720.837 91528.206,290719.341 91527.274,290720.85 91524.85,290712.95 91519.9,290711.686 91521.965,290704.934 91517.696,290706.35 91515.45,290707.776 91513.168,290702.62 91509.946,290701.194 91512.227,290700.776 91511.966,290700.338 91511.692,290698.35 91510.45,290692.95 91519.05))" ;
+        building:hasCoordinateReference building:epsg_27700 ;
+    ] .
+
+ex:Fairwinds_Footprint_State a building:BuildingState ;
+    ies:isStateOf ex:Fairwinds ;
+    ies:inLocation ex:Loc_Fairwinds .
+
+######################## Direct OS NGD data ########################
+
+ex:FairwindsPhysicalStateAtOSMeasurement a building:BuiltState ;
+    ies:isStateOf ex:Fairwinds ;
+    rdfs:label "The physical state of Fairwinds at OS measurement" .
+
+ex:Fairwinds_ResidentialUse a building:ResidentialUse, building:BuildingState ;
+    rdfs:label "A state when Fairwinds is a residential use building" ;
+    ies:isStateOf ex:Fairwinds .
+
+ex:Fairwinds_Connectivity a building:BuildingState, building:Standalone ;
+    rdfs:label "A state when Fairwinds is a standalone building" ;
+    ies:isStateOf ex:Fairwinds .
+
+ex:osid_53bbc04f-db04-45a9-8225-5efc2e4fb812 a building:OSID ;
+    ies:hasRepresentationValue "53bbc04f-db04-45a9-8225-5efc2e4fb812" .
+
+ex:Fairwinds_PrimarySite a building:Site ;
+    rdfs:label "The primary site of Fairwinds" ;
+    ies:isIdentifiedBy ex:osid_53bbc04f-db04-45a9-8225-5efc2e4fb812 .
+
+ex:Fairwinds ies:inLocation ex:Fairwinds_PrimarySite .
+    
+ex:FairwindsPrimarySiteState a building:SiteState, building:MedicalOrHealthUse ;
+    rdfs:label "The state of Fairwinds as a primary site" ;
+    ies:isStateOf ex:Fairwinds_PrimarySite .
+
+ex:Fairwinds building:madeOf building:Masonry .
+
+# Instances for all 8 compass orientations using the provided areas (m²)
+
+ex:FairwindsRoof a building:Roof ;
+    rdfs:label "Fairwinds Roof" ;
+    rdfs:comment "An instance of `building:Roof` that represents the roof of Fairwinds." ;
+    ies:isPartOf ex:Fairwinds .
+
+iso8601:20250101 a ies:ParticularPeriod .
+
+ex:FairwindsRoofNow a building:RoofState ;
+    ies:inPeriod iso8601:20250101 ;
+    ies:isStateOf ex:FairwindsRoof .
+
+ex:FairwindsNorthFacingRoofSectionsToday a building:NorthFacingRoofSectionSum ;
+    rdfs:label "All North Facing Roof Sections" ;
+    rdfs:comment "All roof sections facing north on Fairwinds." ;
+    ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
+    building:hasCombinedSurfaceArea [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+            a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 0.0
+        ]
+    ] .
+
+ex:FairwindsNorthEastFacingRoofSectionsToday a building:NorthEastFacingRoofSectionSum ;
+    rdfs:label "All North-East Facing Roof Sections" ;
+    rdfs:comment "All roof sections facing north-east on Fairwinds." ;
+    ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
+    building:hasCombinedSurfaceArea [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+            a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 41.6
+        ]
+    ] .
+
+ex:FairwindsEastFacingRoofSectionsToday a building:EastFacingRoofSectionSum ;
+    rdfs:label "All East Facing Roof Sections" ;
+    rdfs:comment "All roof sections facing east on Fairwinds." ;
+    ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
+    building:hasCombinedSurfaceArea [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+            a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 0.0
+        ]
+    ] .
+
+ex:FairwindsSouthEastFacingRoofSectionsToday a building:SouthEastFacingRoofSectionSum ;
+    rdfs:label "All South-East Facing Roof Sections" ;
+    rdfs:comment "All roof sections facing south-east on Fairwinds." ;
+    ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
+    building:hasCombinedSurfaceArea [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+            a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 129.9
+        ]
+    ] .
+
+ex:FairwindsSouthFacingRoofSectionsToday a building:SouthFacingRoofSectionSum ;
+    rdfs:label "All South Facing Roof Sections" ;
+    rdfs:comment "All roof sections facing south on Fairwinds." ;
+    ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
+    building:hasCombinedSurfaceArea [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+            a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 0.0
+        ]
+    ] .
+
+ex:FairwindsSouthWestFacingRoofSectionsToday a building:SouthWestFacingRoofSectionSum ;
+    rdfs:label "All South-West Facing Roof Sections" ;
+    rdfs:comment "All roof sections facing south-west on Fairwinds." ;
+    ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
+    building:hasCombinedSurfaceArea [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+            a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 15.1
+        ]
+    ] .
+
+ex:FairwindsWestFacingRoofSectionsToday a building:WestFacingRoofSectionSum ;
+    rdfs:label "All West Facing Roof Sections" ;
+    rdfs:comment "All roof sections facing west on Fairwinds." ;
+    ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
+     building:hasCombinedSurfaceArea [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+            a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 12.0
+        ]
+    ] .
+
+ex:FairwindsNorthWestFacingRoofSectionsToday a building:NorthWestFacingRoofSectionSum ;
+    rdfs:label "All North-West Facing Roof Sections" ;
+    rdfs:comment "All roof sections facing north-west on Fairwinds." ;
+    ies:eachMemberIsPartOf ex:FairwindsRoofNow ;
+    building:hasCombinedSurfaceArea [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+            a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 131.0 
+        ]
+    ].
+
+ex:FairwindsRoofNow building:isMadeOf building:TileOrStoneOrSlate .
+
+ex:Fairwinds_Main_Roof_Shape a building:RoofState, building:Pitched ;
+    ies:isStateOf ex:Fairwinds .
+
+#####################################  Age Period #########################
+ex:FairwindsConstructedPeriod a building:ConstructedInPeriod ;
+    rdfs:label "1960-1979" ;
+    ies:startsIn iso8601:1960-01-01 ;
+    ies:endsIn iso8601:1979-12-31 .
+
+[] a building:ConstructedState ;
+    ies:inPeriod ex:FairwindsConstructedPeriod ;
+    building:isStateOf ex:Fairwinds .
+
+############################# RDE Hospital #################################
+
+ex:osid_9ca476de-7c93-4335-b58b-83d9752e8058 a building:OSID ;
+    ies:hasRepresentationValue "9ca476de-7c93-4335-b58b-83d9752e8058" .
+
+ex:RDEHospital_Main a building:Building ;
+    rdfs:label "Royal Devon and Exeter Hospital Main Building" ;
+    ies:isIdentifiedBy ex:osid_9ca476de-7c93-4335-b58b-83d9752e8058 .
+
+ex:osid_d381fe93-c3cb-4a37-89b8-7a9cd6848971 a building:OSID ;
+    ies:hasRepresentationValue "d381fe93-c3cb-4a37-89b8-7a9cd6848971" .
+
+ex:Access_d381fe93 a building:ConstrainedAccessPoint, building:AccessAboveSurfaceLevel ;
+    rdfs:label "An above surface access point" ;
+    ies:isPartOf ex:RDEHospital_Main ;
+    building:accessibilityImpactedBy [a building:Step] ;
+    ies:isIdentifiedBy ex:osid_d381fe93-c3cb-4a37-89b8-7a9cd6848971 .
+
+ex:osid_3cea02f6 a building:OSID ;
+    ies:hasRepresentationValue "3cea02f6-79bf-46ff-8cae-74e3153ab70c" .
+
+ex:Access_3cea02f6 a building:AccessAtSurfaceLevel, building:PublicAccess, building:AccessPedestrianOnly ;
+    rdfs:label "An unconstrained access point at RDE Hospital" ;
+    ies:isPartOf ex:RDEHospital_Main .
+
+#################### Direct OS NGD data ####################
+
+################### Physical State of the Building ###################
+
+ex:RDEHospitalPhysicalStateAtOSMeasurement a building:BuiltState ;
+    ies:isStateOf ex:RDEHospital_Main ;
+    rdfs:label "The physical state of RDE Hospital at OS measurement" .
+
+ex:RDEHospital_MixedUse a building:MixedUse, building:BuildingState ;
+    rdfs:label "A state when RDE Hospital is a health use building" ;
+    ies:isStateOf ex:RDEHospital_Main .
+
+ex:osid_6a22b43f-75b5-48ca-a24e-2a643956b2f7 a building:OSID ;
+    ies:hasRepresentationValue "6a22b43f-75b5-48ca-a24e-2a643956b2f7" .
+
+ex:RDEHospital_PrimarySite a building:Site ;
+    rdfs:label "The primary site of RDE Hospital" ;
+    ies:isIdentifiedBy ex:osid_6a22b43f-75b5-48ca-a24e-2a643956b2f7 .
+
+ex:RDEHospital ies:inLocation ex:RDEHospital_PrimarySite .
+
+ex:RDEHospital_PrimarySite_State a building:SiteState, building:MixedUse ;
+    ies:isStateOf ex:RDEHospital_PrimarySite .
+
+ex:RDEHospital_Main building:madeOf building:Masonry .
+
+ex:RDEHospital_Main_Connectivity a building:BuildingState, building:Standalone ;
+    rdfs:label "A state when Fairwinds is a standalone building" ;
+    ies:isStateOf ex:RDEHospital_Main .
+
+# Instances for all 8 compass orientations using the provided areas (m²)
+
+ex:RDEMainRoof a building:Roof ;
+    rdfs:label "My Roof" ;
+    rdfs:comment "An instance of `building:Roof` that represents the roof of RDE Hospital." ;
+    ies:isPartOf ex:RDEHospital_Main .
+
+iso8601:20250101 a ies:ParticularPeriod .
+
+ex:RDEMainRoofNow a building:RoofState ;
+    ies:inPeriod iso8601:20250101 ;
+    ies:isStateOf ex:RDEMainRoof .
+
+ex:RDEMainNorthFacingRoofSectionsToday a building:NorthFacingRoofSectionSum ;
+    rdfs:label "North Facing Roof Sections Aggregate" ;
+    rdfs:comment "An instance of `building:NorthFacingRoofSectionSum` that represents all roof sections facing north in RDEHospital Main." ;
+    ies:eachMemberIsPartOf ex:RDEMainRoofNow ;
+    building:hasCombinedSurfaceArea [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+            a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 6499.1
+        ]
+    ] .
+
+ex:RDEMainNorthEastFacingRoofSectionsToday a building:NorthEastFacingRoofSectionSum ;
+    rdfs:label "North-East Facing Roof Sections Aggregate" ;
+    rdfs:comment "An instance of `building:NorthEastFacingRoofSectionSum` that represents all roof sections facing north-east in RDEHospital Main." ;
+    ies:eachMemberIsPartOf ex:RDEMainRoofNow ;
+    building:hasCombinedSurfaceArea [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+            a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 93.5
+        ]
+    ] .
+
+ex:RDEMainEastFacingRoofSectionsToday a building:EastFacingRoofSectionSum ;
+    rdfs:label "East Facing Roof Sections Aggregate" ;
+    rdfs:comment "An instance of `building:EastFacingRoofSectionSum` that represents all roof sections facing east in RDEHospital Main." ;
+    ies:eachMemberIsPartOf ex:RDEMainRoofNow ;
+    building:hasCombinedSurfaceArea [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+            a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 8534.2
+        ]
+    ] .
+
+ex:RDEMainSouthEastFacingRoofSectionsToday a building:SouthEastFacingRoofSectionSum ;
+    rdfs:label "South-East Facing Roof Sections Aggregate" ;
+    rdfs:comment "An instance of `building:SouthEastFacingRoofSectionSum` that represents all roof sections facing south-east in RDEHospital Main." ;
+    ies:eachMemberIsPartOf ex:RDEMainRoofNow ;
+    building:hasCombinedSurfaceArea [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+            a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 35.1
+        ]
+    ] .
+
+ex:RDEMainSouthFacingRoofSectionsToday a building:SouthFacingRoofSectionSum ;
+    rdfs:label "South Facing Roof Sections Aggregate" ;
+    rdfs:comment "An instance of `building:SouthFacingRoofSectionSum` that represents all roof sections facing south in RDEHospital Main." ;
+    ies:eachMemberIsPartOf ex:RDEMainRoofNow ;
+    building:hasCombinedSurfaceArea [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+            a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 5970.6
+        ]
+    ] .
+
+ex:RDEMainSouthWestFacingRoofSectionsToday a building:SouthWestFacingRoofSectionSum ;
+    rdfs:label "South-West Facing Roof Sections Aggregate" ;
+    rdfs:comment "An instance of `building:SouthWestFacingRoofSectionSum` that represents all roof sections facing south-west in RDEHospital Main." ;
+    ies:eachMemberIsPartOf ex:RDEMainRoofNow ;
+    building:hasCombinedSurfaceArea [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+            a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 38.3
+        ]
+    ] .
+
+ex:RDEMainWestFacingRoofSectionsToday a building:WestFacingRoofSectionSum ;
+    rdfs:label "West Facing Roof Sections Aggregate" ;
+    rdfs:comment "An instance of `building:WestFacingRoofSectionSum` that represents all roof sections facing west in RDEHospital Main." ;
+    ies:eachMemberIsPartOf ex:RDEMainRoofNow ;
+    building:hasCombinedSurfaceArea [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+            a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 8430.9
+        ]
+    ] .
+
+ex:RDEMainNorthWestFacingRoofSectionsToday a building:NorthWestFacingRoofSectionSum ;
+    rdfs:label "North-West Facing Roof Sections Aggregate" ;
+    rdfs:comment "An instance of `building:NorthWestFacingRoofSectionSum` that represents all roof sections facing north-west in RDEHospital Main." ;
+    ies:eachMemberIsPartOf ex:RDEMainRoofNow ;
+    building:hasCombinedSurfaceArea [
+        a building:SurfaceArea ;
+        building:hasQuantity [
+            a qudt:Quantity ;
+            qudt:hasQuantityKind quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:value 49.3
+        ]
+    ] .
+
+ex:RDEMainRoofNow building:isMadeOf building:TileOrStoneOrSlate, building:Plant .
+
+ex:RDEHospital_Main_Solar a building:BuildingState ;
+    ies:isStateOf ex:RDEHospital_Main .
+
+[] a building:SolarPhotovoltaicSystem ;
+    ies:isPartOf ex:RDEHospital_Main_Solar .
+
+ex:RDEHospital_Main_Roof_Shape a building:RoofState, building:Pitched ;
+    ies:isStateOf ex:RDEHospital_Main .
+
+[] a building:ConstructedState ;
+    ies:isStateOf ex:RDEHospital_Main ;
+    ies:inPeriod [
+        a building:ConstructedInPeriod ;
+        ies:startsIn iso8601:1945-01-01 ;
+        ies:endsIn iso8601:1959-12-31 
+    ] .

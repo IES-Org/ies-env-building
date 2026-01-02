@@ -1,17 +1,17 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "RegionOfCountry" << (I,#ccccff) >> #ebe134;text:000000
-}
 package building {
-class "Ward" << (C,#ccccff) building:ConstituencyRegion >> #ebe134;text:000000
 class "ConstituencyRegion" << (C,#ccccff) ies:RegionOfCountry >> #ebe134;text:000000
+class "Ward" << (C,#ccccff) building:ConstituencyRegion >> #ebe134;text:000000
 note bottom of "Ward": 'label:\nWard'
 note bottom of "Ward": 'comment:\nA `building:ConstituencyRegion` that is instituted for\nelecting one or more representatives in local elections'
 }
-"Ward" -[#blue]up-|> "ConstituencyRegion"
+package ies {
+class "RegionOfCountry" << (I,#ccccff) >> #ebe134;text:000000
+}
 "ConstituencyRegion" -[#blue]up-|> "RegionOfCountry"
+"Ward" -[#blue]up-|> "ConstituencyRegion"
 
 hide members
 @enduml

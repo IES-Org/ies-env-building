@@ -4,8 +4,8 @@ top to bottom direction
 package building {
 class "Castle" << (C,#ccccff) building:Building >> #ebe134;text:000000
 class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "Castle": 'label:\nCastle'
 note bottom of "Castle": 'comment:\nA `building:Building` that is a medieval or early-modern\nfortification or a pseudo-fortified stately house.'
+note bottom of "Castle": 'label:\nCastle'
 }
 package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
@@ -13,8 +13,8 @@ class "Location" << (I,#ccccff) >> #ebe134;text:000000
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
-"Castle" -[#blue]up-|> "Building"
 "Building" -[#blue]up-|> "ArtificialFeature"
+"Castle" -[#blue]up-|> "Building"
 "ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members

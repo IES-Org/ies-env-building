@@ -10,8 +10,8 @@ note bottom of "Demolition": 'label:\nDemolition'
 package ies {
 class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
 }
-"Demolition" -[#blue]up-|> "ConstructionProject"
 "ConstructionProject" -[#blue]up-|> "Event"
+"Demolition" -[#blue]up-|> "ConstructionProject"
 
 hide members
 @enduml

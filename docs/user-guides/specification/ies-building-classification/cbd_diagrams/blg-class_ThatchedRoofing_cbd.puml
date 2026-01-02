@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package classification {
+class "ThatchedRoofing" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
+note bottom of "ThatchedRoofing": 'comment:\nA Roofing construction that uses thatch as the primary\ncovering material'
+note bottom of "ThatchedRoofing": 'label:\nThatched Roofing'
+}
+package building {
+class "ClassOfRoofingByConstruction" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+"ThatchedRoofing" -[#red,dashed]up-> "ClassOfRoofingByConstruction"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"ThatchedRoofing" -[#blue]up-|> "Roofing"
+
+hide members
+@enduml

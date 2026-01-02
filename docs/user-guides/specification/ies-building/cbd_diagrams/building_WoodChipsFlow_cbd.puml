@@ -2,26 +2,26 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "WoodChipsFlow" << (2,#ccccff) building:WoodFlow >> #f5c720;text:000000
 class "WoodFlow" << (2,#ccccff) building:RenewableEnergyCarrierFlow >> #f5c720;text:000000
-class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
 class "RenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
 class "ClassOfEnergyCarrierFlow" << (2,#ccccff) building:ClassOfElement >> #eeeeee;text:000000
+class "WoodChipsFlow" << (2,#ccccff) building:WoodFlow >> #f5c720;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
 note bottom of "WoodChipsFlow": 'label:\nWood Chips Flow'
 note bottom of "WoodChipsFlow": 'comment:\nA `building:WoodFlow` that comes into small bits'
-}
-package ies-ext {
-class "Flow" << (C,#ccccff) ies:EventParticipant >> #f5c720;text:000000
 }
 package ies {
 class "EventParticipant" << (I,#ccccff) >> #f5c720;text:000000
 }
-"WoodChipsFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
-"WoodFlow" -[#blue]up-|> "RenewableEnergyCarrierFlow"
-"RenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+package ies-ext {
+class "Flow" << (C,#ccccff) ies:EventParticipant >> #f5c720;text:000000
+}
 "Flow" -[#blue]up-|> "EventParticipant"
-"EnergyCarrierFlow" -[#blue]up-|> "Flow"
 "WoodChipsFlow" -[#blue]up-|> "WoodFlow"
+"WoodChipsFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
+"RenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"WoodFlow" -[#blue]up-|> "RenewableEnergyCarrierFlow"
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
 
 hide members
 @enduml

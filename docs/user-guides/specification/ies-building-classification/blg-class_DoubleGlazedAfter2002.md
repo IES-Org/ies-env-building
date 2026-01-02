@@ -12,7 +12,7 @@
 
 ## rdfs:subClassOf
 
-- building:Glazing
+- building:DoubleGlazed
 
 ![Generated Diagram](cbd_diagrams/blg-class_DoubleGlazedAfter2002_cbd.png)
 

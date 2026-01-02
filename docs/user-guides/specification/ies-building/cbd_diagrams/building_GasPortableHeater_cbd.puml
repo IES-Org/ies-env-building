@@ -1,25 +1,25 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "HeatingSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
-class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
-class "GasPortableHeater" << (C,#ccccff) building:PortableHeater >> #ebe134;text:000000
-class "PortableHeater" << (C,#ccccff) building:HeatingSystem >> #ebe134;text:000000
-note bottom of "GasPortableHeater": 'comment:\nA `building:PortableHeater` that operates by burning gas'
-note bottom of "GasPortableHeater": 'label:\nGas portable Heater'
-}
 package ies {
 class "Entity" << (I,#ccccff) >> #ebe134;text:000000
 class "State" << (I,#ccccff) >> #f5c720;text:000000
 }
-"GasPortableHeater" -[#blue]up-|> "PortableHeater"
+package building {
+class "HeatingSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "GasPortableHeater" << (C,#ccccff) building:PortableHeater >> #ebe134;text:000000
+class "PortableHeater" << (C,#ccccff) building:HeatingSystem >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+note bottom of "GasPortableHeater": 'label:\nGas portable Heater'
+note bottom of "GasPortableHeater": 'comment:\nA `building:PortableHeater` that operates by burning gas'
+}
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
-"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
-"TechnicalSystem" -[#blue]up-|> "Entity"
-"TechnicalSystemState" -[#blue]up-|> "State"
+"GasPortableHeater" -[#blue]up-|> "PortableHeater"
 "PortableHeater" -[#blue]up-|> "HeatingSystem"
+"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"TechnicalSystem" -[#blue]up-|> "Entity"
 
 hide members
 @enduml

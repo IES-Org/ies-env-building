@@ -1,24 +1,24 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "EventParticipant" << (I,#ccccff) >> #f5c720;text:000000
-}
 package building {
-class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
 class "B30KFlow" << (2,#ccccff) building:PartlyRenewableEnergyCarrierFlow >> #f5c720;text:000000
 class "ClassOfEnergyCarrierFlow" << (2,#ccccff) building:ClassOfElement >> #eeeeee;text:000000
 class "PartlyRenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
-note bottom of "B30KFlow": 'comment:\nA `building:EnergyCarrierFlow` that consists of a mixture of\n30% FAME and 70% kerosene by volume'
+class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
 note bottom of "B30KFlow": 'label:\nB30K Flow'
+note bottom of "B30KFlow": 'comment:\nA `building:EnergyCarrierFlow` that consists of a mixture of\n30% FAME and 70% kerosene by volume'
+}
+package ies {
+class "EventParticipant" << (I,#ccccff) >> #f5c720;text:000000
 }
 package ies-ext {
 class "Flow" << (C,#ccccff) ies:EventParticipant >> #f5c720;text:000000
 }
+"PartlyRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"Flow" -[#blue]up-|> "EventParticipant"
 "B30KFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
 "B30KFlow" -[#blue]up-|> "PartlyRenewableEnergyCarrierFlow"
-"Flow" -[#blue]up-|> "EventParticipant"
-"PartlyRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
 "EnergyCarrierFlow" -[#blue]up-|> "Flow"
 
 hide members

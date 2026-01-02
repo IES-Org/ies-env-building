@@ -2,23 +2,23 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
+class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
 class "VentilationSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
 class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
 class "MechanicalExtractOnly" << (C,#ccccff) building:VentilationSystem >> #ebe134;text:000000
-note bottom of "MechanicalExtractOnly": 'label:\nMechanical Extract Only'
 note bottom of "MechanicalExtractOnly": 'comment:\nA `building:VentilationSystem` that uses mechanical systems\nto extract air.'
+note bottom of "MechanicalExtractOnly": 'label:\nMechanical Extract Only'
 note bottom of "MechanicalExtractOnly": 'altLabel:\nMEV'
 }
 package ies {
 class "State" << (I,#ccccff) >> #f5c720;text:000000
 class "Entity" << (I,#ccccff) >> #ebe134;text:000000
 }
-"MechanicalExtractOnly" -[#blue]up-|> "VentilationSystem"
-"TechnicalSystem" -[#blue]up-|> "Entity"
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"MechanicalExtractOnly" -[#blue]up-|> "VentilationSystem"
 "TechnicalSystemState" -[#blue]up-|> "State"
 "VentilationSystem" -[#blue]up-|> "TechnicalSystem"
+"TechnicalSystem" -[#blue]up-|> "Entity"
 
 hide members
 @enduml

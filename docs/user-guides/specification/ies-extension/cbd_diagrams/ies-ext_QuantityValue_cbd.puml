@@ -10,8 +10,8 @@ note bottom of "QuantityValue": 'label:\nQuantity Value'
 package ies {
 class "Characteristic" << (I,#ccccff) >> #34a5eb;text:000000
 }
-"Quantity" -[#blue]up-|> "Characteristic"
 "QuantityValue" -[#blue]up-|> "Quantity"
+"Quantity" -[#blue]up-|> "Characteristic"
 
 hide members
 @enduml

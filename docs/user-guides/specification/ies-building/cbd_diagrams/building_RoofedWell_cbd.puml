@@ -2,20 +2,20 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "Well" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 class "RoofedWell" << (C,#ccccff) building:Well >> #ebe134;text:000000
-note bottom of "RoofedWell": 'label:\nRoofed Well'
+class "Well" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 note bottom of "RoofedWell": 'comment:\nAn `ies-ext:ArtificialFeature` that is a water‑extraction\nwell provided with a protective roof.'
-}
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+note bottom of "RoofedWell": 'label:\nRoofed Well'
 }
 package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
-"ArtificialFeature" -[#blue]up-|> "Location"
-"Well" -[#blue]up-|> "ArtificialFeature"
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
 "RoofedWell" -[#blue]up-|> "Well"
+"Well" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

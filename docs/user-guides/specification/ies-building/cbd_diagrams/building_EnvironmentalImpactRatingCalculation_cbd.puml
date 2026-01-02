@@ -10,8 +10,8 @@ note bottom of "EnvironmentalImpactRatingCalculation": 'comment:\nA `building:En
 package ies {
 class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
 }
-"EnvironmentalImpactRatingCalculation" -[#blue]up-|> "EnergyPerformanceAssessment"
 "EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"EnvironmentalImpactRatingCalculation" -[#blue]up-|> "EnergyPerformanceAssessment"
 
 hide members
 @enduml

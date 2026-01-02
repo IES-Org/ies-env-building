@@ -1,12 +1,6 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
 package building {
 class "ClassOfFlooring-CeilingWorkByVerticalAdjacency" << (C,#ccccff) building:ClassOfFlooring-CeilingWork >> #34a5eb;text:000000
 class "Flooring-CeilingWork" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
@@ -16,10 +10,16 @@ class "OtherPremisesBelow" << (2,#ccccff) building:Flooring-CeilingWork >> #ebe1
 note bottom of "OtherPremisesBelow": 'label:\nOther Premises Below'
 note bottom of "OtherPremisesBelow": 'comment:\nA Flooring–Ceiling adjacency condition where non-dwelling\npremises are located below'
 }
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"OtherPremisesBelow" -[#blue]up-|> "Flooring-CeilingWork"
 "OtherPremisesBelow" -[#red,dashed]up-> "ClassOfFlooring-CeilingWorkByVerticalAdjacency"
 "Flooring-CeilingWork" -[#blue]up-|> "ArtificialFeature"
-"OtherPremisesBelow" -[#blue]up-|> "Flooring-CeilingWork"
-"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

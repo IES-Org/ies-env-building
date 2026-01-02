@@ -7,19 +7,19 @@ class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 }
 package classification {
 class "BuildingUnderConstruction" << (2,#ccccff) building:Building >> #ebe134;text:000000
-note bottom of "BuildingUnderConstruction": 'label:\nBuilding Under Construction'
 note bottom of "BuildingUnderConstruction": 'comment:\nA Building that is the temporal condition of a Building\nwhile construction is in progress and completion has not yet\noccurred.'
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+note bottom of "BuildingUnderConstruction": 'label:\nBuilding Under Construction'
 }
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
-"ArtificialFeature" -[#blue]up-|> "Location"
-"Building" -[#blue]up-|> "ArtificialFeature"
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
 "BuildingUnderConstruction" -[#blue]up-|> "Building"
 "BuildingUnderConstruction" -[#red,dashed]up-> "ClassOfBuildingByCompletionStatus"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Building" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

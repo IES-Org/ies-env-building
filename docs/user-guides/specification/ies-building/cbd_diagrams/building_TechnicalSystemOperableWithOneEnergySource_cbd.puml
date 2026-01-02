@@ -12,10 +12,10 @@ class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
 note bottom of "TechnicalSystemOperableWithOneEnergySource": 'label:\nTechnical System Operable With One Energy Source'
 note bottom of "TechnicalSystemOperableWithOneEnergySource": 'comment:\nA `building:TechnicalSystem` that can operate on only one\nenergy source - for example, a conventional petrol car, or a\nfurnace heating system that operates on gas only'
 }
-"TechnicalSystemOperableWithOneEnergySource" -[#blue]up-|> "TechnicalSystem"
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
 "TechnicalSystem" -[#blue]up-|> "Entity"
 "TechnicalSystemState" -[#blue]up-|> "State"
+"TechnicalSystemOperableWithOneEnergySource" -[#blue]up-|> "TechnicalSystem"
 
 hide members
 @enduml

@@ -1,0 +1,170 @@
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/building-classification/> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix iso8601: <http://iso8601.iso.org/> .
+
+ex:UPRN_10023713141 a building:UPRN ;
+    ies:representationValue "10023713141" .
+
+ex:PCODE_PO301AE a ies:PostalCode ;
+    ies:representationValue "PO30 1AE" .
+
+ex:LOC_PO301AE a ies:Location ;
+    ies:isIdentifiedBy ex:PCODE_PO301AE .
+
+ex:Woodbine_Line1 a ies:FirstLineOfAddress ;
+    ies:representationValue "53 Woodbine Close" .
+
+ex:Unit53Woodbine a building:BuildingUnit ;
+    ies:isIdentifiedBy ex:UPRN_10023713141, ex:Woodbine_Line1, ex:PCODE_PO301AE ;
+    ies:inLocation ex:LOC_PO301AE . 
+
+ex:Unit53WoodbineConstructed a ies:Created ;
+    ies:inPeriod ex:P_2003-2006 ;
+    ies:isStateOf ex:Unit53Woodbine .
+
+ex:Unit53WoodbineIn2015 a blg-class:House,
+                    blg-class:MidTerraceBuildingUnit ;
+    building:hasTotalFlooringArea [
+        a ies-ext:Area ;
+        qudt:hasNumericValue "84.0"^^xsd:float ;
+        qudt:hasUnit unit:M2 ;
+    ] ;
+    ies:isStateOf ex:Unit53Woodbine .
+
+ex:MainsGasSupply_53Woodbine_2015 a building:MainsGasSupply ;
+    ies:isPartOf ex:Unit53WoodbineIn2015 .
+
+ex:EPCAssessment_53Woodbine_2015 a building:RdSAP ;
+    ies:assessed ex:Unit53WoodbineIn2015,
+                    ex:Unit53WoodbineConstructed . #, ex:Operating_HeatingSystem_53Woodbine_2015 .
+
+ex:Unit53WoodbineRoofingIn2015 a blg-class:PitchedRoof ,
+                            blg-class:200mm_RoofingInsulation,
+                            blg-class:LoftInsulation ;
+    ies:isPartOf ex:Unit53WoodbineIn2015 .
+
+ex:Unit53WoodbineWallingIn2015 a blg-class:TimberFrameWalling ,
+                            blg-class:InsulatedWalling ;
+    ies:isPartOf ex:Unit53WoodbineIn2015 .
+
+ex:Unit53WoodbineFlooringIn2015 a blg-class:SuspendedFlooring ,
+                              blg-class:InsulatedFlooring ;
+    ies:isPartOf ex:Unit53WoodbineIn2015 .
+
+ex:OpenFireplaces_53WoodbineIn2015 a rdfs:Class, ies:FiniteClassOfElement ;
+    ies:finiteMembershipCount "0"^^xsd:integer ;
+    ies-ext:eachMemberIsPartOf ex:Unit53WoodbineIn2015 ;
+    rdfs:subClassOf building:OpenFireplace .
+
+ex:Unit53WoodbineGlazingIn2015 a blg-class:DoubleGlazedAfter2002 ;
+    ies:isPartOf ex:Unit53WoodbineIn2015 .
+
+iso8601:2015-02-03 a ies:ParticularPeriod ;
+    ies:isRepresentedAs [
+        a ies:Representation ;
+        ies:representationValue "2015-02-03"^^xsd:date
+    ] .
+
+iso8601:2025-02-02 a ies:ParticularPeriod ;
+    ies:isRepresentedAs [
+        a ies:Representation ;
+        ies:representationValue "2025-02-02"^^xsd:date
+    ] .
+
+iso8601:2006-12-31 a ies:ParticularPeriod ;
+    ies:isRepresentedAs [
+        a ies:Representation ;
+        ies:representationValue "2006-12-31"^^xsd:date
+    ] .
+
+iso8601:2003-01-01 a ies:ParticularPeriod ;
+    ies:isRepresentedAs [
+        a ies:Representation ;
+        ies:representationValue "2003-01-01"^^xsd:date
+    ] .
+
+ex:P_2003-2006 a ies:ArbitraryPeriod ;
+    rdfs:label "2003-2006" ;
+    ies:endsIn iso8601:2006-12-31 ;
+    ies:startsIn iso8601:2003-01-01 .
+
+ex:EPC_8835-7022-4639-9107-7906 a building:UKDomesticEPC_C ;
+    ies:isIdentifiedBy [ a building:UK_EPC_Identifier ;
+            ies:representationValue "8835-7022-4639-9107-7906" ] ;
+    building:hasLodgementDate iso8601:2015-02-03 ;
+    building:epcValidFromDate iso8601:2015-02-03 ;
+    building:epcValidToDate iso8601:2025-02-02 .
+
+ex:EPCResult_53Woodbine_2015 a building:EnergyPerformanceAssessmentResult ;
+    ies:isPartOf ex:EPC_8835-7022-4639-9107-7906 ;
+    ies:isParticipantIn ex:EPCAssessment_53Woodbine_2015 ;
+    building:hasEnvironmentalImpactRating [
+        a building:EnvironmentalImpactRatingValue ;
+        ies:representationValue "73.0"^^xsd:float
+    ] ;
+    building:hasSAPRating [
+        a building:SAPRatingValue ;
+        ies:representationValue "74.0"^^xsd:float
+    ] ;
+    building:hasEstimatedAnnualHeatingCost [
+        a ies:AmountOfMoney ;
+        ies:currencyAmount "381.0"^^xsd:decimal ;
+        ies:currencyDenomination ex:GBP ;
+        # qudt:hasUnit unit:GBP ;
+    ] ;
+    building:hasEstimatedAnnualWaterHeatingCost [
+        a ies:AmountOfMoney ;
+        ies:currencyAmount "122.0"^^xsd:decimal ;
+        ies:currencyDenomination ex:GBP ;
+        # qudt:hasUnit unit:GBP ;
+    ] ;
+    building:hasEstimatedAnnualLightingCost [
+        a ies:AmountOfMoney ;
+        ies:currencyAmount "81.0"^^xsd:decimal ;
+        ies:currencyDenomination ex:GBP ;
+        # qudt:hasUnit unit:GBP ;
+    ] ;
+    building:hasEstimatedCO2Emissions [
+        a ies:Mass ;
+        qudt:hasUnit unit:TONNE ;
+        qudt:hasNumericValue "2.3"^^xsd:float
+    ] .
+
+ex:EPC_53Woodbine_2015 a ies:EventParticipant ;
+    ies:isStateOf ex:EPC_8835-7022-4639-9107-7906 ;
+    ies:isParticipantIn ex:EPCAssessment_53Woodbine_2015 .
+
+ex:HeatingSystem_53Woodbine_2015 a building:HeatingSystem, ies:EventParticipant ;
+    ies:isPartOf ex:Unit53WoodbineIn2015 .
+
+ex:Boiler_HeatingSystem_53Woodbine_2015 a building:BoilerHeatProductionSystem ;
+    ies:isPartOf ex:HeatingSystem_53Woodbine_2015 ;
+    building:isOperableWith building:NaturalGasFlow .
+
+ex:Raditators_HeatingSystem_53Woodbine_2015 a building:RadiatorHydronicHeatDistributionSystem ;
+    ies:isPartOf ex:HeatingSystem_53Woodbine_2015 .
+
+ex:HeatingControl_53Woodbine_2015 a blg-class:UKCtrl_2106 ;
+    ies:isPartOf ex:HeatingSystem_53Woodbine_2015 .
+
+ex:VentilationSystem_53Woodbine_2015 a building:NaturalVentilation ;
+    ies:isPartOf ex:Unit53WoodbineIn2015 .
+
+ex:GBP a ies:Currency ;
+    owl:sameAs unit:GBP .
+
+# ex:Operating_HeatingSystem_53Woodbine_2015 a building:HeatingSystemOperation ;
+#     building:hasOperationCost [
+#         a ies:AmountOfMoney ;
+#         ies:currencyAmount "381.0"^^xsd:decimal ;
+#         ies:currencyDenomination ex:GBP ;
+#         # qudt:hasUnit unit:GBP ;
+#     ] .

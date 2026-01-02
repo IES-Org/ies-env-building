@@ -1,13 +1,13 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
-}
 package ies-ext {
 class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-note bottom of "StructureState": 'label:\nStructure State'
 note bottom of "StructureState": 'comment:\nAn `ies:State` that describes the condition of a\n`ies-ext:Structure`.'
+note bottom of "StructureState": 'label:\nStructure State'
+}
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
 }
 "StructureState" -[#blue]up-|> "State"
 

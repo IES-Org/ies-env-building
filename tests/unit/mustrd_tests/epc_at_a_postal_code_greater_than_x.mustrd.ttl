@@ -1,0 +1,51 @@
+
+@prefix must: <https://mustrd.com/model/> . 
+@prefix test-data: <http://informationexchangestandard.org/ont/test/> . 
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> . 
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> . 
+@prefix ex: <http://example.com> . 
+
+test-data:epc_at_a_postal_code_greater_than_x
+    a          must:TestSpec ;
+    must:given 
+     
+    [ a must:FileDataset ;
+        must:fileurl <file://./../../../src/data/data.ttl> ;
+                ] , 
+     
+    [ a must:FileDataset ;
+                    must:fileurl <file://./../../../common/src/ontology/ontology.ttl> ;
+                ] , 
+     
+    [ a must:FileDataset ;
+                    must:fileurl <file://./../../../src/ontology/ies-building1.ttl> ;
+                ]  ; 
+    
+    must:when  [ a must:FileSparqlSource  ;
+                 must:file "sparql/epc_at_a_postal_code_greater_than_x.sparql" ;
+                 must:queryType must:SelectSparql ;
+                ];
+    must:then [
+        a must:TableDataset ;
+        must:hasRow [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "location" ;
+                must:boundValue  <http://example.com/LOC_1e9467> ; 
+                ] , 
+        
+                [
+                must:variable "epcLetter" ;
+                must:boundValue  "C" ; 
+                
+        
+         ]] 
+        
+    ] . 

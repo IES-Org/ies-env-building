@@ -1,0 +1,22 @@
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
+prefix ies: <http://informationexchangestandard.org/ont/ies/common/>
+prefix xsd: <http://www.w3.org/2001/XMLSchema#> 
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?propertyLabel ?assLabel ?end
+WHERE {
+    VALUES ?uprn { "100021123456"^^xsd:integer }
+    ?property a building:StructureUnit ;
+        rdfs:label ?propertyLabel ;
+        ies:isIdentifiedBy ?uprnResource .
+    ?uprnResource a building:UPRN ;
+        ies:representationValue ?uprn .
+    ?assessment a building:TrustMarkAssessment ;
+        rdfs:label ?assLabel ;
+        ies:assessed/ies:isStateOf ?property .
+    ?handover a ies:ArbitraryPeriod ;
+        ies:endsIn ?end ;
+        ies:isPartOf ?assessment .
+}
+# ORDER BY DESC(?end)
+# LIMIT 1

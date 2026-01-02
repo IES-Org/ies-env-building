@@ -4,8 +4,8 @@ top to bottom direction
 package building {
 class "Sepulchre" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 class "Tomb" << (C,#ccccff) building:Sepulchre >> #ebe134;text:000000
-note bottom of "Tomb": 'label:\nTomb'
 note bottom of "Tomb": 'comment:\nA `building:Sepulchre` a roofed edifice used for the\ninterment of human remains.'
+note bottom of "Tomb": 'label:\nTomb'
 }
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
@@ -13,8 +13,8 @@ class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
-"Tomb" -[#blue]up-|> "Sepulchre"
 "Sepulchre" -[#blue]up-|> "ArtificialFeature"
+"Tomb" -[#blue]up-|> "Sepulchre"
 "ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members

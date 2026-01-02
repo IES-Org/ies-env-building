@@ -2,24 +2,24 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "MethaneEmission" << (C,#ccccff) building:GreenhouseGasEmission >> #f5c720;text:000000
-class "CarbonEmission" << (C,#ccccff) building:Emission >> #f5c720;text:000000
-class "Emission" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
 class "GreenhouseGasEmission" << (C,#ccccff) building:Emission >> #f5c720;text:000000
-note bottom of "MethaneEmission": 'comment:\nA `building:CarbonEmission` that consists of methane (CH4)'
+class "MethaneEmission" << (C,#ccccff) building:CarbonEmission >> #f5c720;text:000000
+class "Emission" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
+class "CarbonEmission" << (C,#ccccff) building:Emission >> #f5c720;text:000000
 note bottom of "MethaneEmission": 'label:\nMethane Emission'
-}
-package ies {
-class "EventParticipant" << (I,#ccccff) >> #f5c720;text:000000
+note bottom of "MethaneEmission": 'comment:\nA `building:CarbonEmission` that consists of methane (CH4)'
 }
 package ies-ext {
 class "Flow" << (C,#ccccff) ies:EventParticipant >> #f5c720;text:000000
 }
+package ies {
+class "EventParticipant" << (I,#ccccff) >> #f5c720;text:000000
+}
 "MethaneEmission" -[#blue]up-|> "GreenhouseGasEmission"
+"CarbonEmission" -[#blue]up-|> "Emission"
+"Emission" -[#blue]up-|> "Flow"
 "GreenhouseGasEmission" -[#blue]up-|> "Emission"
 "Flow" -[#blue]up-|> "EventParticipant"
-"Emission" -[#blue]up-|> "Flow"
-"CarbonEmission" -[#blue]up-|> "Emission"
 "MethaneEmission" -[#blue]up-|> "CarbonEmission"
 
 hide members

@@ -1,0 +1,109 @@
+@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
+@prefix clayer: <http://informationexchangestandard.org/ont/ies-classification#> .
+@prefix data: <http://ndtp.co.uk/> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix iso8601: <http://iso8601.iso.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Fairwinds a building:Building ;
+    rdfs:label "The multi-home building known as Fairwinds in Franklyn Drive; Exeter" .
+
+iso8601:20250101 a ies:ParticularPeriod .
+
+ex:FairwindsRoof a blg-class:PitchedRoof ;
+    rdfs:label "Fairwinds Roof" ;
+    rdfs:comment "Fairwinds roof is a PitchedRoof." ;
+    ies:inPeriod iso8601:20250101 ;  # state only no whole-life entity
+    building:hasProjectedRoofArea [
+            a quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:numericValue 329.6
+    ] ;
+    ies:isPartOf ex:Fairwinds .
+
+ex:FairwindsNorthFacingRoof a blg-class:NorthFacingRoof ;
+    rdfs:label "Fairwinds North Facing Roof" ;
+    rdfs:comment "North Facing Roof of Fairwinds" ;
+    building:hasProjectedRoofArea [
+            a quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:numericValue 0.0
+    ] ;
+    ies:isPartOf ex:FairwindsRoof .
+
+ex:FairwindsNorthEastFacingRoof a blg-class:NorthEastFacingRoof ;
+    rdfs:label "Fairwinds North East Facing Roof" ;
+    rdfs:comment "North East Facing Roof of Fairwinds." ;
+    building:hasProjectedRoofArea [
+            a quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:numericValue 41.6
+    ] ;
+    ies:isPartOf ex:FairwindsRoof .
+
+ex:FairwindsEastFacingRoof a blg-class:EastFacingRoof ;
+    rdfs:label "Fairwinds East Facing Roof" ;
+    rdfs:comment "East Facing Roof of Fairwinds." ;
+    building:hasProjectedRoofArea [
+            a quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:numericValue 0.0
+    ] ;
+    ies:isPartOf ex:FairwindsRoof .
+
+ex:FairwindsSouthEastFacingRoof a blg-class:SouthEastFacingRoof ;
+    rdfs:label "Fairwinds South East Facing Roof" ;
+    rdfs:comment "South East Facing Roof of Fairwinds." ;
+    building:hasProjectedRoofArea [
+            a quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:numericValue 129.9
+    ] ;
+    ies:isPartOf ex:FairwindsRoof .
+
+ex:FairwindsSouthFacingRoof a blg-class:SouthFacingRoof ;
+    rdfs:label "Fairwinds South Facing Roof" ;
+    rdfs:comment "South Facing Roof of Fairwinds." ;
+    building:hasProjectedRoofArea [
+            a quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:numericValue 0.0
+    ] ;
+    ies:isPartOf ex:FairwindsRoof .
+
+ex:FairwindsSouthWestFacingRoof a blg-class:SouthWestFacingRoof ;
+    rdfs:label "Fairwinds South West Facing Roof" ;
+    rdfs:comment "South West Facing Roof of Fairwinds." ;
+    building:hasProjectedRoofArea [
+            a quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:numericValue 15.1
+    ] ;
+    ies:isPartOf ex:FairwindsRoof .
+
+ex:FairwindsWestFacingRoof a blg-class:WestFacingRoof ;
+    rdfs:label "Fairwinds West Facing Roof" ;
+    rdfs:comment "West Facing Roof of Fairwinds." ;
+    building:hasProjectedRoofArea [
+            a quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:numericValue 12.0
+    ] ;
+    ies:isPartOf ex:FairwindsRoof .
+
+ex:FairwindsNorthWestFacingRoof a blg-class:NorthWestFacingRoof ;
+    rdfs:label "Fairwinds North West Facing Roof" ;
+    rdfs:comment "" ;
+    building:hasProjectedRoofArea [
+            a quantitykind:Area ;
+            qudt:unit unit:M2 ;
+            qudt:numericValue 131.0
+    ] ;
+    ies:isPartOf ex:FairwindsRoof .

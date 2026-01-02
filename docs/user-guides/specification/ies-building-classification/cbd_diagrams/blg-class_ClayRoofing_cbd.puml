@@ -1,13 +1,6 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-package building {
-class "ClassOfRoofingByMaterial" << (I,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
-class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-}
 package classification {
 class "ClayRoofing" << (2,#ccccff) classification:ClayOrStoneRoofing >> #ebe134;text:000000
 class "ClayOrStoneRoofing" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
@@ -17,11 +10,18 @@ note bottom of "ClayRoofing": 'comment:\nA roofing that is made of clay tiles'
 package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
-"ClayOrStoneRoofing" -[#blue]up-|> "Roofing"
-"Roofing" -[#blue]up-|> "ArtificialFeature"
+package building {
+class "ClassOfRoofingByMaterial" << (I,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+"ClayRoofing" -[#blue]up-|> "ClayOrStoneRoofing"
 "ClayRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
 "ArtificialFeature" -[#blue]up-|> "Location"
-"ClayRoofing" -[#blue]up-|> "ClayOrStoneRoofing"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+"ClayOrStoneRoofing" -[#blue]up-|> "Roofing"
 
 hide members
 @enduml

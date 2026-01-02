@@ -2,24 +2,24 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
 class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (I,#ccccff) >> #f5c720;text:000000
 }
 package building {
-class "RadiatorSteamHeatDistributionSystem" << (C,#ccccff) building:SteamHeatDistributionSystem >> #ebe134;text:000000
+class "HeatDistributionSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
 class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
 class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
+class "RadiatorSteamHeatDistributionSystem" << (C,#ccccff) building:SteamHeatDistributionSystem >> #ebe134;text:000000
 class "SteamHeatDistributionSystem" << (C,#ccccff) building:HeatDistributionSystem >> #ebe134;text:000000
-class "HeatDistributionSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
-note bottom of "RadiatorSteamHeatDistributionSystem": 'label:\nRadiator Steam Heat Distribution System'
 note bottom of "RadiatorSteamHeatDistributionSystem": 'comment:\nA `building:SteamHeatDistributionSystem` that operates by\ncirculating hot water steam through a network of pipes and\nradiators'
+note bottom of "RadiatorSteamHeatDistributionSystem": 'label:\nRadiator Steam Heat Distribution System'
 }
-"HeatDistributionSystem" -[#blue]up-|> "TechnicalSystem"
-"RadiatorSteamHeatDistributionSystem" -[#blue]up-|> "SteamHeatDistributionSystem"
-"SteamHeatDistributionSystem" -[#blue]up-|> "HeatDistributionSystem"
 "TechnicalSystemState" -[#blue]up-|> "State"
-"TechnicalSystem" -[#blue]up-|> "Entity"
+"SteamHeatDistributionSystem" -[#blue]up-|> "HeatDistributionSystem"
+"HeatDistributionSystem" -[#blue]up-|> "TechnicalSystem"
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"RadiatorSteamHeatDistributionSystem" -[#blue]up-|> "SteamHeatDistributionSystem"
 
 hide members
 @enduml

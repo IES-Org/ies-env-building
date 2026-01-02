@@ -1,0 +1,28 @@
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
+prefix ies: <http://informationexchangestandard.org/ont/ies/common/>
+prefix xsd: <http://www.w3.org/2001/XMLSchema#> 
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?propertyLabel ?lastDate
+WHERE {
+    VALUES ?pcode { "BA13 3CD"^^xsd:string }
+    {
+        # For every ?property, select the most recent ?lastDate.
+        SELECT ?property ?propertyLabel (MAX(?end) AS ?lastDate)
+        WHERE {
+            ?property a building:StructureUnit ;
+                rdfs:label ?propertyLabel ;
+                ies:isIdentifiedBy ?pcodeResource .
+            ?pcodeResource a ies:PostalCode ;
+                ies:representationValue ?pcode .
+            ?assessment a building:TrustMarkAssessment ;
+                ies:assessed/ies:isStateOf ?property .
+            ?handover a ies:ArbitraryPeriod ;
+                ies:endsIn ?end ;
+                ies:isPartOf ?assessment .
+        }
+        GROUP BY ?property
+    }
+}
+ORDER BY ASC(?lastDate)
+LIMIT 1

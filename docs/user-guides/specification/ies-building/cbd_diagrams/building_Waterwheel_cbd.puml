@@ -1,6 +1,9 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
@@ -9,11 +12,8 @@ class "Waterwheel" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:0000
 note bottom of "Waterwheel": 'label:\nWaterwheel'
 note bottom of "Waterwheel": 'comment:\nAn `ies-ext:ArtificialFeature` that is a large wheel driven\nby flowing water to transmit mechanical power.'
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-"Waterwheel" -[#blue]up-|> "ArtificialFeature"
 "ArtificialFeature" -[#blue]up-|> "Location"
+"Waterwheel" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

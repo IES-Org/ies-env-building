@@ -1,9 +1,6 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
@@ -13,9 +10,12 @@ class "CableBridge" << (C,#ccccff) building:Bridge >> #ebe134;text:000000
 note bottom of "CableBridge": 'comment:\nA `building:Bridge` that is built to carry cables over an\nobstacle such as a river or road.'
 note bottom of "CableBridge": 'label:\nCable Bridge'
 }
-"Bridge" -[#blue]up-|> "ArtificialFeature"
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
 "ArtificialFeature" -[#blue]up-|> "Location"
 "CableBridge" -[#blue]up-|> "Bridge"
+"Bridge" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

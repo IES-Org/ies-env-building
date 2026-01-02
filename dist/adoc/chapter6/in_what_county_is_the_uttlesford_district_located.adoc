@@ -1,0 +1,27 @@
+
+
+```
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
+prefix geo: <http://ies.data.gov.uk/ontology/ies-geospatial1#>
+prefix ies: <http://informationexchangestandard.org/ont/ies/common/>
+prefix ex: <http://example.com/> 
+prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# In what county is the Uttlesford district located?
+
+SELECT ?county
+WHERE {
+        ex:Uttlesford ies:isPartOf ?county .
+        ?county rdf:type building:EnglishAdministrativeCounty .
+}
+
+```             
+
+When the above query is run against the sample data in the appendix, it will yield the following result:
+
+|===
+|county|
+|http://example.com/Essex|
+
+|===

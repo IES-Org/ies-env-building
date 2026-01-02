@@ -2,12 +2,12 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "RenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
-class "FAMEFlow" << (2,#ccccff) building:LiquidBiofuelFlow >> #f5c720;text:000000
-class "LiquidBiofuelFlow" << (2,#ccccff) building:BiofuelFlow >> #f5c720;text:000000
 class "BiofuelFlow" << (2,#ccccff) building:RenewableEnergyCarrierFlow >> #f5c720;text:000000
-class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
+class "FAMEFlow" << (2,#ccccff) building:LiquidBiofuelFlow >> #f5c720;text:000000
 class "ClassOfEnergyCarrierFlow" << (2,#ccccff) building:ClassOfElement >> #eeeeee;text:000000
+class "LiquidBiofuelFlow" << (2,#ccccff) building:BiofuelFlow >> #f5c720;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
+class "RenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
 note bottom of "FAMEFlow": 'label:\nFAME Flow'
 note bottom of "FAMEFlow": 'comment:\nA `building:LiquidBiofuelFlow` that consists of FAME -\nnamely, fatty acid methyl esters made by reacting vegetable\noil or animal fat with methanol in a transesterification\nprocess'
 }
@@ -17,13 +17,13 @@ class "EventParticipant" << (I,#ccccff) >> #f5c720;text:000000
 package ies-ext {
 class "Flow" << (C,#ccccff) ies:EventParticipant >> #f5c720;text:000000
 }
-"RenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"Flow" -[#blue]up-|> "EventParticipant"
 "LiquidBiofuelFlow" -[#blue]up-|> "BiofuelFlow"
 "EnergyCarrierFlow" -[#blue]up-|> "Flow"
-"FAMEFlow" -[#blue]up-|> "LiquidBiofuelFlow"
+"RenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
 "FAMEFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
-"Flow" -[#blue]up-|> "EventParticipant"
 "BiofuelFlow" -[#blue]up-|> "RenewableEnergyCarrierFlow"
+"FAMEFlow" -[#blue]up-|> "LiquidBiofuelFlow"
 
 hide members
 @enduml

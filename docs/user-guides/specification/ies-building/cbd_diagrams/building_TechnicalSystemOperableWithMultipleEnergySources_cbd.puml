@@ -3,14 +3,14 @@ skinparam linetype ortho
 top to bottom direction 
 package building {
 class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
 class "TechnicalSystemOperableWithMultipleEnergySources" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
 note bottom of "TechnicalSystemOperableWithMultipleEnergySources": 'label:\nTechnical System Operable With Multiple Energy Sources'
 note bottom of "TechnicalSystemOperableWithMultipleEnergySources": 'comment:\nA `building:TechnicalSystem` that can operate on two or more\nenergy sources - for example, a hybrid car, or a heating\nsystem that can operate on both electricity and gas'
 }
 package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
 class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (I,#ccccff) >> #f5c720;text:000000
 }
 "TechnicalSystemOperableWithMultipleEnergySources" -[#blue]up-|> "TechnicalSystem"
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"

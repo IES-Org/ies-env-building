@@ -1,6 +1,9 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
 package building {
 class "Tower" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 class "BellTower" << (C,#ccccff) building:Tower >> #ebe134;text:000000
@@ -10,11 +13,8 @@ note bottom of "BellTower": 'label:\nBell Tower'
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-"BellTower" -[#blue]up-|> "Tower"
 "Tower" -[#blue]up-|> "ArtificialFeature"
+"BellTower" -[#blue]up-|> "Tower"
 "ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members

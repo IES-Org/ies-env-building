@@ -2,11 +2,11 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "CivilParishOrCommunityArea" << (C,#ccccff) building:LowerTierLocalAdministrativeRegion >> #ebe134;text:000000
 class "UKLocalAdministrativeRegion" << (C,#ccccff) ies:RegionOfCountry >> #ebe134;text:000000
+class "CivilParishOrCommunityArea" << (C,#ccccff) building:LowerTierLocalAdministrativeRegion >> #ebe134;text:000000
 class "LowerTierLocalAdministrativeRegion" << (C,#ccccff) building:UKLocalAdministrativeRegion >> #ebe134;text:000000
-note bottom of "CivilParishOrCommunityArea": 'comment:\nA `building:LowerTierLocalAdministrativeRegion` that is\neither an English civil parish or a Welsh community area'
 note bottom of "CivilParishOrCommunityArea": 'label:\nCivil Parish Or Community Area'
+note bottom of "CivilParishOrCommunityArea": 'comment:\nA `building:LowerTierLocalAdministrativeRegion` that is\neither an English civil parish or a Welsh community area'
 }
 package ies {
 class "RegionOfCountry" << (I,#ccccff) >> #ebe134;text:000000

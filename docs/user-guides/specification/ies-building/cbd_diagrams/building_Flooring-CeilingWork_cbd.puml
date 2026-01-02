@@ -13,8 +13,8 @@ class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
-"Flooring-CeilingWork" -[#red,thickness=2]up-> "ClassOfFlooring-CeilingWork"
 "Flooring-CeilingWork" -[#blue]up-|> "ArtificialFeature"
+"Flooring-CeilingWork" -[#red,thickness=2]up-> "ClassOfFlooring-CeilingWork"
 "ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members

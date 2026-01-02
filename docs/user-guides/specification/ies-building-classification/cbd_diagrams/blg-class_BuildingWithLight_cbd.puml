@@ -1,25 +1,25 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
 package building {
 class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 class "ClassOfBuildingByTopLevelFeature" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
 }
 package classification {
 class "BuildingWithLight" << (2,#ccccff) building:Building >> #ebe134;text:000000
-note bottom of "BuildingWithLight": 'comment:\nA `building:Building` that is the temporal condition of a\nBuilding equipped with a light for illuminating surrounding\nareas.'
 note bottom of "BuildingWithLight": 'label:\nBuilding And Light'
+note bottom of "BuildingWithLight": 'comment:\nA `building:Building` that is the temporal condition of a\nBuilding equipped with a light for illuminating surrounding\nareas.'
 }
 package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
 "BuildingWithLight" -[#red,dashed]up-> "ClassOfBuildingByTopLevelFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
 "BuildingWithLight" -[#blue]up-|> "Building"
 "Building" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

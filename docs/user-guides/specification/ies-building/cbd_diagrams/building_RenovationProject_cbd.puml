@@ -11,9 +11,9 @@ note bottom of "RenovationProject": 'comment:\nA `building:ConstructionProject` 
 package ies {
 class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
 }
+"RenovationProject" -[#red,thickness=2]up-> "ClassOfRenovationProject"
 "ConstructionProject" -[#blue]up-|> "Event"
 "RenovationProject" -[#blue]up-|> "ConstructionProject"
-"RenovationProject" -[#red,thickness=2]up-> "ClassOfRenovationProject"
 
 hide members
 @enduml

@@ -14,8 +14,8 @@ package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
 "AccessPedestrianAndVehicular" -[#red,dashed]up-> "ClassOfAccessPointByAccessMode"
-"AccessPoint" -[#blue]up-|> "Location"
 "AccessPedestrianAndVehicular" -[#blue]up-|> "AccessPoint"
+"AccessPoint" -[#blue]up-|> "Location"
 
 hide members
 @enduml

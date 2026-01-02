@@ -1,6 +1,9 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package https {
+class "buildinglinedescriptionvalue" << (I,#ccccff) >> #eeeeee;text:000000
+}
 package building {
 class "BuildingOccupierDivision" << (C,#ccccff) ies:Crossing >> #ebe134;text:000000
 note bottom of "BuildingOccupierDivision": 'label:\nBuilding Occupier Division'
@@ -9,11 +12,8 @@ note bottom of "BuildingOccupierDivision": 'comment:\nAn `ies:Location` that den
 package ies {
 class "Crossing" << (I,#ccccff) >> #ebe134;text:000000
 }
-package https {
-class "buildinglinedescriptionvalue" << (I,#ccccff) >> #eeeeee;text:000000
-}
-"BuildingOccupierDivision" -[#blue]up-|> "Crossing"
 "BuildingOccupierDivision" --> "buildinglinedescriptionvalue" : "source"
+"BuildingOccupierDivision" -[#blue]up-|> "Crossing"
 
 hide members
 @enduml

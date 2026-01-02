@@ -1,22 +1,22 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "ClassOfClassOfElement" << (I,#ccccff) >> #34ebd6;text:000000
-}
 package ies-ext {
 class "ClassOfQuantity" << (C,#ccccff) ies-ext:ClassOfCharacteristic >> #34ebd6;text:000000
-class "KindOfQuantity" << (I,#ccccff) ies:ClassOfClassOfElement >> #34ebd6;text:000000
+class "KindOfQuantity" << (I,#ccccff) ies-ext:ClassOfQuantity >> #34ebd6;text:000000
 class "CountableKindOfQuantity" << (C,#ccccff) ies-ext:KindOfQuantity >> #34ebd6;text:000000
 class "ClassOfCharacteristic" << (C,#ccccff) ies:ClassOfClassOfElement >> #34ebd6;text:000000
 note bottom of "CountableKindOfQuantity": 'label:\nCountable Kind Of Quantity'
 note bottom of "CountableKindOfQuantity": 'comment:\n`ies-ext:KindOfQuantity` that has countable magnitudes Note\nMembers of a `Countable Kind Of Quantity` can be identified\nby integers.'
 }
+package ies {
+class "ClassOfClassOfElement" << (I,#ccccff) >> #34ebd6;text:000000
+}
 "KindOfQuantity" -[#blue]up-|> "ClassOfClassOfElement"
-"CountableKindOfQuantity" -[#blue]up-|> "KindOfQuantity"
-"ClassOfQuantity" -[#blue]up-|> "ClassOfCharacteristic"
-"KindOfQuantity" -[#blue]up-|> "ClassOfQuantity"
 "ClassOfCharacteristic" -[#blue]up-|> "ClassOfClassOfElement"
+"KindOfQuantity" -[#blue]up-|> "ClassOfQuantity"
+"ClassOfQuantity" -[#blue]up-|> "ClassOfCharacteristic"
+"CountableKindOfQuantity" -[#blue]up-|> "KindOfQuantity"
 
 hide members
 @enduml

@@ -2,24 +2,24 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies-ext {
+class "StructureByUse" << (I,#ccccff) >> #eeeeee;text:000000
 class "Structure" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
 class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-class "StructureByUse" << (I,#ccccff) >> #eeeeee;text:000000
 }
 package ies {
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
 class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
 }
 package classification {
 class "EducationStructure" << (2,#ccccff) ies-ext:Structure >> #ebe134;text:000000
 note bottom of "EducationStructure": 'label:\nEducation Structure'
 note bottom of "EducationStructure": 'comment:\nA `ies:Structure` that is primarily used for educational\npurposes, such as schools, colleges, or universities.'
 }
-"StructureState" -[#blue]up-|> "State"
-"Structure" -[#blue]up-|> "Entity"
 "Structure" -[#blue]up-|> "StructureState"
 "EducationStructure" -[#blue]up-|> "Structure"
 "EducationStructure" -[#red,dashed]up-> "StructureByUse"
+"StructureState" -[#blue]up-|> "State"
+"Structure" -[#blue]up-|> "Entity"
 
 hide members
 @enduml

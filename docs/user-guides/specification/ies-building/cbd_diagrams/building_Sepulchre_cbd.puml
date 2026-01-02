@@ -1,19 +1,19 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "Sepulchre" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "Sepulchre": 'label:\nSepulchre'
-note bottom of "Sepulchre": 'comment:\nAn `ies-ext:ArtificialFeature` that is built to receive and\nenclose the body of the dead, serving as a place of burial\nand remembrance.'
-}
 package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
-"Sepulchre" -[#blue]up-|> "ArtificialFeature"
+package building {
+class "Sepulchre" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "Sepulchre": 'label:\nSepulchre'
+note bottom of "Sepulchre": 'comment:\nAn `ies-ext:ArtificialFeature` that is built to receive and\nenclose the body of the dead, serving as a place of burial\nand remembrance.'
+}
 "ArtificialFeature" -[#blue]up-|> "Location"
+"Sepulchre" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

@@ -2,24 +2,24 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "HeatProductionSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
-class "AirSourceHeatPump" << (C,#ccccff) building:HeatPump >> #ebe134;text:000000
-class "HeatPump" << (C,#ccccff) building:HeatProductionSystem >> #ebe134;text:000000
 class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "HeatProductionSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+class "HeatPump" << (C,#ccccff) building:HeatProductionSystem >> #ebe134;text:000000
 class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
-note bottom of "AirSourceHeatPump": 'comment:\nA `building:HeatPump` that operates by absorbing heat from\nexternal air'
+class "AirSourceHeatPump" << (C,#ccccff) building:HeatPump >> #ebe134;text:000000
 note bottom of "AirSourceHeatPump": 'label:\nAir Source Heat Pump'
+note bottom of "AirSourceHeatPump": 'comment:\nA `building:HeatPump` that operates by absorbing heat from\nexternal air'
 }
 package ies {
 class "State" << (I,#ccccff) >> #f5c720;text:000000
 class "Entity" << (I,#ccccff) >> #ebe134;text:000000
 }
 "HeatPump" -[#blue]up-|> "HeatProductionSystem"
-"TechnicalSystemState" -[#blue]up-|> "State"
-"TechnicalSystem" -[#blue]up-|> "Entity"
-"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
-"HeatProductionSystem" -[#blue]up-|> "TechnicalSystem"
 "AirSourceHeatPump" -[#blue]up-|> "HeatPump"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"HeatProductionSystem" -[#blue]up-|> "TechnicalSystem"
 
 hide members
 @enduml

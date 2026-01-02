@@ -1,0 +1,46 @@
+
+@prefix must: <https://mustrd.com/model/> . 
+@prefix test-data: <http://informationexchangestandard.org/ont/test/> . 
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> . 
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> . 
+@prefix ex: <http://example.com> . 
+
+test-data:structures_at_a_uprn
+    a          must:TestSpec ;
+    must:given 
+     
+    [ a must:FileDataset ;
+        must:fileurl <file://./../../../src/data/data.ttl> ;
+                ] , 
+     
+    [ a must:FileDataset ;
+                    must:fileurl <file://./../../../common/src/ontology/ontology.ttl> ;
+                ] , 
+     
+    [ a must:FileDataset ;
+                    must:fileurl <file://./../../../src/ontology/ies-building1.ttl> ;
+                ]  ; 
+    
+    must:when  [ a must:FileSparqlSource  ;
+                 must:file "sparql/structures_at_a_uprn.sparql" ;
+                 must:queryType must:SelectSparql ;
+                ];
+    must:then [
+        a must:TableDataset ;
+        must:hasRow [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "s" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "o" ;
+                must:boundValue  <http://ies.data.gov.uk/ontology/ies-building1#StructureUnit> ; 
+                
+        
+         ]] 
+        
+    ] . 

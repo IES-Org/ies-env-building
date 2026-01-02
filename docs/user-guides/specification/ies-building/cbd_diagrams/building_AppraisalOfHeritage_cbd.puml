@@ -1,14 +1,14 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package building {
+class "AppraisalOfHeritage" << (C,#ccccff) building:TrustMarkAssessment >> #FFC0CB;text:000000
+class "TrustMarkAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
+note bottom of "AppraisalOfHeritage": 'label:\nAppraisal of Heritage'
+note bottom of "AppraisalOfHeritage": "comment:\nA `building:TrustMarkAssessment` asserting the appraisal of\nthe dwelling's heritage, architectural features, structure,\nconstruction and condition and the installed building\nservices (ventilation, heating, hot water and lighting) in\nsufficient detail to establish the suitability of the\ndwelling for improvement"
+}
 package ies {
 class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
-}
-package building {
-class "TrustMarkAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
-class "AppraisalOfHeritage" << (C,#ccccff) building:TrustMarkAssessment >> #FFC0CB;text:000000
-note bottom of "AppraisalOfHeritage": "comment:\nA `building:TrustMarkAssessment` asserting the appraisal of\nthe dwelling's heritage, architectural features, structure,\nconstruction and condition and the installed building\nservices (ventilation, heating, hot water and lighting) in\nsufficient detail to establish the suitability of the\ndwelling for improvement"
-note bottom of "AppraisalOfHeritage": 'label:\nAppraisal of Heritage'
 }
 "AppraisalOfHeritage" -[#blue]up-|> "TrustMarkAssessment"
 "TrustMarkAssessment" -[#blue]up-|> "Assessment"

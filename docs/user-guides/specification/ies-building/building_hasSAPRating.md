@@ -3,7 +3,7 @@
 **Label(s):** has SAP Rating
 
 **Comment(s):**
-- An `ies:relationship` that relates a `building:EnergyPerformanceCertificate` to a `building:SAPRating` that indicates the SAP rating assigned to the building.
+- An `ies:relationship` that relates a `building:EnergyPerformanceAssessmentRestult` to a `building:SAPRating` that indicates the SAP rating assigned to the building.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:domain
 
-- building:EnergyPerformanceCertificate
+- building:EnergyPerformanceAssessmentResult
 
 ## rdfs:range
 

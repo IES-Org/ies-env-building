@@ -1,17 +1,17 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package classification {
-class "WhinstoneWalling" << (2,#ccccff) building:GraniteOrWhinstoneWalling >> #eeeeee;text:000000
-note bottom of "WhinstoneWalling": 'comment:\nA stone walling that is made of blocks of whinstone bonded\ntogether with mortar'
-note bottom of "WhinstoneWalling": 'label:\nWhinstone Walling'
-}
 package building {
 class "GraniteOrWhinstoneWalling" << (I,#ccccff) >> #eeeeee;text:000000
 class "ClassOfWallingByMaterial" << (I,#ccccff) >> #eeeeee;text:000000
 }
-"WhinstoneWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
+package classification {
+class "WhinstoneWalling" << (2,#ccccff) building:GraniteOrWhinstoneWalling >> #eeeeee;text:000000
+note bottom of "WhinstoneWalling": 'label:\nWhinstone Walling'
+note bottom of "WhinstoneWalling": 'comment:\nA stone walling that is made of blocks of whinstone bonded\ntogether with mortar'
+}
 "WhinstoneWalling" -[#blue]up-|> "GraniteOrWhinstoneWalling"
+"WhinstoneWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
 
 hide members
 @enduml

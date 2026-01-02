@@ -1,29 +1,29 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "LiquidBiofuelFlow" << (2,#ccccff) building:BiofuelFlow >> #f5c720;text:000000
-class "ClassOfEnergyCarrierFlow" << (2,#ccccff) building:ClassOfElement >> #eeeeee;text:000000
-class "BiofuelFlow" << (2,#ccccff) building:RenewableEnergyCarrierFlow >> #f5c720;text:000000
-class "RenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
-class "BiodieselFlow" << (2,#ccccff) building:LiquidBiofuelFlow >> #f5c720;text:000000
-class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
-note bottom of "BiodieselFlow": 'label:\nBiodiesel Flow'
-note bottom of "BiodieselFlow": 'comment:\nA `building:LiquidBiofuelFlow` that derives from oily plants\nand algae or waste cooking oil'
-}
 package ies-ext {
 class "Flow" << (C,#ccccff) ies:EventParticipant >> #f5c720;text:000000
+}
+package building {
+class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
+class "RenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
+class "LiquidBiofuelFlow" << (2,#ccccff) building:BiofuelFlow >> #f5c720;text:000000
+class "BiofuelFlow" << (2,#ccccff) building:RenewableEnergyCarrierFlow >> #f5c720;text:000000
+class "BiodieselFlow" << (2,#ccccff) building:LiquidBiofuelFlow >> #f5c720;text:000000
+class "ClassOfEnergyCarrierFlow" << (2,#ccccff) building:ClassOfElement >> #eeeeee;text:000000
+note bottom of "BiodieselFlow": 'comment:\nA `building:LiquidBiofuelFlow` that derives from oily plants\nand algae or waste cooking oil'
+note bottom of "BiodieselFlow": 'label:\nBiodiesel Flow'
 }
 package ies {
 class "EventParticipant" << (I,#ccccff) >> #f5c720;text:000000
 }
-"RenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
 "Flow" -[#blue]up-|> "EventParticipant"
-"LiquidBiofuelFlow" -[#blue]up-|> "BiofuelFlow"
-"BiodieselFlow" -[#blue]up-|> "LiquidBiofuelFlow"
 "BiofuelFlow" -[#blue]up-|> "RenewableEnergyCarrierFlow"
 "BiodieselFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
+"RenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
 "EnergyCarrierFlow" -[#blue]up-|> "Flow"
+"LiquidBiofuelFlow" -[#blue]up-|> "BiofuelFlow"
+"BiodieselFlow" -[#blue]up-|> "LiquidBiofuelFlow"
 
 hide members
 @enduml

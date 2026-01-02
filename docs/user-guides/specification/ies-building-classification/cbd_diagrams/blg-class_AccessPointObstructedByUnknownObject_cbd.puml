@@ -1,21 +1,21 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package building {
+class "ClassOfAccessPointByObstruction" << (C,#ccccff) building:ClassOfAccessPoint >> #34a5eb;text:000000
+class "AccessPoint" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
 package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-package building {
-class "AccessPoint" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-class "ClassOfAccessPointByObstruction" << (C,#ccccff) building:ClassOfAccessPoint >> #34a5eb;text:000000
 }
 package classification {
 class "AccessPointObstructedByUnknownObject" << (2,#ccccff) building:AccessPoint >> #ebe134;text:000000
 note bottom of "AccessPointObstructedByUnknownObject": 'label:\nAccess Point Obstructed By Unknown Object'
 note bottom of "AccessPointObstructedByUnknownObject": "comment:\nAn instance of `building:ClassOfAccessPointByObstruction`\ncorresponding to OS NGD `accessobstructionvalue` 'Other\nObstruction' — an entrance/exit location that is partially\nor fully blocked by an unidentified physical obstruction."
 }
-"AccessPoint" -[#blue]up-|> "Location"
 "AccessPointObstructedByUnknownObject" -[#red,dashed]up-> "ClassOfAccessPointByObstruction"
 "AccessPointObstructedByUnknownObject" -[#blue]up-|> "AccessPoint"
+"AccessPoint" -[#blue]up-|> "Location"
 
 hide members
 @enduml

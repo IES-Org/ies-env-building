@@ -5,21 +5,21 @@ package building {
 class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 class "ClassOfBuildingByTopLevelFeature" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
 package classification {
 class "BuildingWithCarParkOnRoof" << (2,#ccccff) building:Building >> #ebe134;text:000000
 note bottom of "BuildingWithCarParkOnRoof": 'label:\nBuilding With Car Park On Roof'
 note bottom of "BuildingWithCarParkOnRoof": 'comment:\nA `building:Building` that is the temporal condition of a\nBuilding whose roof is used as a car‑parking surface.'
 }
-"Building" -[#blue]up-|> "ArtificialFeature"
-"BuildingWithCarParkOnRoof" -[#blue]up-|> "Building"
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
 "BuildingWithCarParkOnRoof" -[#red,dashed]up-> "ClassOfBuildingByTopLevelFeature"
+"BuildingWithCarParkOnRoof" -[#blue]up-|> "Building"
 "ArtificialFeature" -[#blue]up-|> "Location"
+"Building" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

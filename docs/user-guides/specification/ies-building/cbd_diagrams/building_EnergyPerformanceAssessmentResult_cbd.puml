@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "EnergyPerformanceAssessmentResult" << (C,#ccccff) ies:EventParticipant >> #f5c720;text:000000
+note bottom of "EnergyPerformanceAssessmentResult": 'label:\nEnergy Performance Assessment Result'
+note bottom of "EnergyPerformanceAssessmentResult": 'comment:\nAn `ies:EventParticipant` that is the result of an\n`building:EnergyPerformanceAssessment`.'
+}
+package ies {
+class "EventParticipant" << (I,#ccccff) >> #f5c720;text:000000
+}
+"EnergyPerformanceAssessmentResult" -[#blue]up-|> "EventParticipant"
+
+hide members
+@enduml

@@ -2,20 +2,20 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
-class "InstallSolarPhotovoltaics" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
-class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
 class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
-note bottom of "InstallSolarPhotovoltaics": 'note:\nCoverage: Both. PAS/TM: Micro-Generation; RdSAP: Solar PV\nimprovement.'
+class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
+class "InstallSolarPhotovoltaics" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
+class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
 note bottom of "InstallSolarPhotovoltaics": 'label:\nInstall solar photovoltaics (PV)'
+note bottom of "InstallSolarPhotovoltaics": 'note:\nCoverage: Both. PAS/TM: Micro-Generation; RdSAP: Solar PV\nimprovement.'
 }
 package ies {
 class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
 }
+"InstallSolarPhotovoltaics" -[#blue]up-|> "EnergyEfficiencyProject"
 "EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
 "RenovationProject" -[#blue]up-|> "ConstructionProject"
 "ConstructionProject" -[#blue]up-|> "Event"
-"InstallSolarPhotovoltaics" -[#blue]up-|> "EnergyEfficiencyProject"
 
 hide members
 @enduml

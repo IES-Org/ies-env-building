@@ -1,31 +1,31 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package classification {
+class "MasonryWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
+class "StoneOrLimestoneWalling" << (2,#ccccff) building:StoneWalling >> #eeeeee;text:000000
+class "StoneWalling" << (2,#ccccff) classification:StoneOrLimestoneWalling >> #ebe134;text:000000
+note bottom of "StoneWalling": 'comment:\nA walling that is made of blocks of stone glued together\nwith mortar'
+note bottom of "StoneWalling": 'label:\nStone Walling'
+}
+package building {
+class "Walling" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfWallingByMaterial" << (I,#ccccff) >> #eeeeee;text:000000
+class "StoneWalling" << (I,#ccccff) >> #eeeeee;text:000000
+}
 package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
-package building {
-class "Walling" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-class "StoneWalling" << (I,#ccccff) >> #eeeeee;text:000000
-class "ClassOfWallingByMaterial" << (I,#ccccff) >> #eeeeee;text:000000
-}
-package classification {
-class "StoneWalling" << (2,#ccccff) classification:StoneOrLimestoneWalling >> #ebe134;text:000000
-class "StoneOrLimestoneWalling" << (2,#ccccff) building:StoneWalling >> #eeeeee;text:000000
-class "BrickOrConcreteOrStoneWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
-note bottom of "StoneWalling": 'comment:\nA walling that is made of blocks of stone glued together\nwith mortar'
-note bottom of "StoneWalling": 'label:\nStone Walling'
-}
+"StoneWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
+"MasonryWalling" -[#blue]up-|> "Walling"
+"StoneOrLimestoneWalling" -[#blue]up-|> "StoneWalling"
+"StoneWalling" -[#blue]up-|> "MasonryWalling"
 "ArtificialFeature" -[#blue]up-|> "Location"
-"BrickOrConcreteOrStoneWalling" -[#blue]up-|> "Walling"
 "StoneWalling" -[#blue]up-|> "StoneOrLimestoneWalling"
 "Walling" -[#blue]up-|> "ArtificialFeature"
-"StoneWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
-"StoneOrLimestoneWalling" -[#blue]up-|> "StoneWalling"
-"StoneWalling" -[#blue]up-|> "BrickOrConcreteOrStoneWalling"
 
 hide members
 @enduml

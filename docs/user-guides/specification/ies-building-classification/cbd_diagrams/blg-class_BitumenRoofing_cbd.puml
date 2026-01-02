@@ -1,17 +1,17 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package classification {
+class "BitumenRoofing" << (2,#ccccff) building:ConcreteOrWaterproofMembraneRoofing >> #eeeeee;text:000000
+note bottom of "BitumenRoofing": 'comment:\nA waterproof membrane roofing that consists of a solid\nsurface coated with bitumen'
+note bottom of "BitumenRoofing": 'label:\nBitumen Roofing'
+}
 package building {
 class "ConcreteOrWaterproofMembraneRoofing" << (I,#ccccff) >> #eeeeee;text:000000
 class "ClassOfRoofingByMaterial" << (I,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
 }
-package classification {
-class "BitumenRoofing" << (2,#ccccff) building:ConcreteOrWaterproofMembraneRoofing >> #eeeeee;text:000000
-note bottom of "BitumenRoofing": 'label:\nBitumen Roofing'
-note bottom of "BitumenRoofing": 'comment:\nA waterproof membrane roofing that consists of a solid\nsurface coated with bitumen'
-}
-"BitumenRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
 "BitumenRoofing" -[#blue]up-|> "ConcreteOrWaterproofMembraneRoofing"
+"BitumenRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
 
 hide members
 @enduml

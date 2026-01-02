@@ -112,6 +112,11 @@ building:UK_EPC_Identifier a rdfs:Class ;
     rdfs:comment "An `ies:Identifier` that is used to identify a `building:UKEnergyPerformanceCertificate`"@en-gb ;
     rdfs:subClassOf ies:Identifier .
 
+building:EPC_Lodgement_Identifier a rdfs:CLass ;
+    rdfs:label "EPC Lodgement Identifier"@en-gb ;
+    rdfs:comment "A system-assigned unique identifier for an Energy Performance Certificate lodgement in the England and Wales EPC register, used to identify a specific lodged EPC record in official datasets and APIs."@en-gb ;
+    rdfs:subClassOf ies:Identifier .
+
 building:EnvironmentalImpactRatingValue a rdfs:Class ;
     rdfs:label "Environmental Impact Rating"@en-gb ;
     rdfs:comment "An `ies:MeasureValue` that is the rating of the environmental impact assessed by the UK EPC assessment process."@en-gb ;
@@ -1711,8 +1716,8 @@ building:AssessWindowInsulation a rdfs:Class ;
     rdfs:comment "A `building:AssessPerformanceOfInsulation` that assesses the glazing of a `building:BuildingUnit"@en-gb ;
     rdfs:subClassOf building:AssessPerformanceOfInsulation .
 
-building:CO2EmissionEstimate a rdfs:Class ;
-    rdfs:label "CO2 Emission Estimate"@en-gb ;
+building:EstimateCO2Emission a rdfs:Class ;
+    rdfs:label "Estimate CO2 Emission"@en-gb ;
     rdfs:comment "A `building:EnergyPerformanceAssessment` that estimates the release of carbon dioxide (CO2)."@en-gb ;
     rdfs:subClassOf building:EnergyPerformanceAssessment .
 
@@ -1795,6 +1800,11 @@ building:EnergyPerformanceAssessment a rdfs:Class ;
     rdfs:label "Energy Performance Assessment"@en-gb ;
     rdfs:comment "An `ies:Assessment` that is the assessment of the energy performance of a `building:StructureState` or `building:BuildingUnitState`"@en-gb ;
     rdfs:subClassOf ies:Assessment .
+
+building:EnergyPerformanceAssessmentResult a rdfs:Class ;
+    rdfs:label "Energy Performance Assessment Result"@en-gb ;
+    rdfs:comment "An `ies:EventParticipant` that is the result of an `building:EnergyPerformanceAssessment`.";
+    rdfs:subClassOf ies:EventParticipant .
 
 building:EnvironmentalImpactRatingCalculation a rdfs:Class ;
     rdfs:label "Environmental Impact Rating Calculation"@en-gb ;
@@ -2133,8 +2143,15 @@ building:UKDomesticEPC_D a rdfs:Class, ies:ClassOfIndividualDocument  ;
 
 building:hasRoofingArea a owl:ObjectProperty ;
     rdfs:label "has Roofing Area"@en-gb ;
-    rdfs:comment "An `ies:relationship` that relates `building:Roofing` to a `qudt:Area` that is the surface area of the `building:Roofing`."@en-gb ;
+    rdfs:comment "An `ies:relationship` that relates `building:Roofing` to a `ies-ext:Area` that is the surface area of the `building:Roofing`."@en-gb ;
     rdfs:domain building:Roofing ;
+    rdfs:range ies-ext:Area ;
+    rdfs:subPropertyOf ies:relationship .
+
+building:hasTotalFlooringArea a owl:ObjectProperty ;
+    rdfs:label "has Flooring Area"@en-gb ;
+    rdfs:comment "An `ies:relationship` that relates `building:BuidingUnit` to a `qudt:Area` that is the total area of all usuable flloring in a `building:BuildingUnit`."@en-gb ;
+    rdfs:domain building:BuildingUnit ;
     rdfs:range ies-ext:Area ;
     rdfs:subPropertyOf ies:relationship .
 
@@ -2231,15 +2248,15 @@ building:epcValidToDate a owl:ObjectProperty ;
 
 building:hasEnvironmentalImpactRating a owl:ObjectProperty ;
   rdfs:label "has Environmental Impact Rating"@en-gb ;
-  rdfs:comment "An `ies:relationship` that relates a `building:EnergyPerformanceCertificate` to a `building:EnvironmentalImpactRating` that indicates the environmental impact rating assigned to the building."@en-gb ;
-  rdfs:domain building:EnergyPerformanceCertificate ;
+  rdfs:comment "An `ies:relationship` that relates a `building:EnergyPerformanceAssessmentResult` to a `building:EnvironmentalImpactRating` that indicates the environmental impact rating assigned to the building."@en-gb ;
+  rdfs:domain building:EnergyPerformanceAssessmentResult ;
   rdfs:range building:EnvironmentalImpactRatingValue ;
   rdfs:subPropertyOf ies:relationship .
 
 building:hasSAPRating a owl:ObjectProperty ;
   rdfs:label "has SAP Rating"@en-gb ;
-  rdfs:comment "An `ies:relationship` that relates a `building:EnergyPerformanceCertificate` to a `building:SAPRating` that indicates the SAP rating assigned to the building."@en-gb ;
-  rdfs:domain building:EnergyPerformanceCertificate ;
+  rdfs:comment "An `ies:relationship` that relates a `building:EnergyPerformanceAssessmentRestult` to a `building:SAPRating` that indicates the SAP rating assigned to the building."@en-gb ;
+  rdfs:domain building:EnergyPerformanceAssessmentResult ;
   rdfs:range building:SAPRatingValue ;
   rdfs:subPropertyOf ies:relationship .
 
@@ -2291,6 +2308,34 @@ building:hasOperationCost a owl:ObjectProperty ;
     rdfs:comment "An `ies:transferValue` relation connecting a `building:TechnicalSystemOperation` to an `ies:AmountOfMoney` as the cost of its operation."@en-gb ;
     rdfs:range ies:AmountOfMoney ;
     rdfs:subPropertyOf ies:transferValue .
+
+building:hasEstimatedAnnualHeatingCost a owl:ObjectProperty ;
+    rdfs:label "has Estimated Annual Heating Cost"@en-gb ;
+    rdfs:comment "An `ies:relationship` that relates a `building:EnergyPerformanceCertificate` to an `ies:AmountOfMoney` that indicates the estimated annual heating cost for the building unit."@en-gb ;
+    rdfs:domain building:EnergyPerformanceAssessmentResult ;
+    rdfs:range ies:AmountOfMoney ;
+    rdfs:subPropertyOf ies:relationship .
+
+building:hasEstimatedAnnualWaterHeatingCost a owl:ObjectProperty ;
+    rdfs:label "has Estimated Annual Water Heating Cost"@en-gb ;
+    rdfs:comment "An `ies:relationship` that relates a `building:EnergyPerformanceCertificate` to an `ies:AmountOfMoney` that indicates the estimated annual water heating cost for the building unit."@en-gb ;
+    rdfs:domain building:EnergyPerformanceAssessmentResult ;
+    rdfs:range ies:AmountOfMoney ;
+    rdfs:subPropertyOf ies:relationship .
+
+building:hasEstimatedAnnualLightingCost a owl:ObjectProperty ;
+    rdfs:label "has Estimated Annual Lighting Cost"@en-gb ;
+    rdfs:comment "An `ies:relationship` that relates a `building:EnergyPerformanceCertificate` to an `ies:AmountOfMoney` that indicates the estimated annual lighting cost for the building unit."@en-gb ;
+    rdfs:domain building:EnergyPerformanceAssessmentResult ;
+    rdfs:range ies:AmountOfMoney ;
+    rdfs:subPropertyOf ies:relationship .
+
+building:hasEstimatedCO2Emissions a owl:ObjectProperty ;
+    rdfs:label "has Estimated CO2 Emissions"@en-gb ;
+    rdfs:comment "An `ies:relationship` that relates a `building:EnergyPerformanceCertificate` to an `ies:Mass` that indicates the estimated annual CO2 emissions for the building unit."@en-gb ;
+    rdfs:domain building:EnergyPerformanceAssessmentResult ;
+    rdfs:range ies:Mass ;
+    rdfs:subPropertyOf ies:relationship .
 
 building:hasLodgementDate a owl:ObjectProperty ;
     rdfs:label "has Lodgement Date"@en-gb ;

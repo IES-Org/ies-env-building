@@ -1,25 +1,25 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfRoofingByInsulationLocation" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
-}
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
 package classification {
 class "LimitedInsulation" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
 note bottom of "LimitedInsulation": 'label:\nLimited Insulation'
 note bottom of "LimitedInsulation": 'comment:\nA Roofing specification with only limited insulation present'
 }
-"ArtificialFeature" -[#blue]up-|> "Location"
-"LimitedInsulation" -[#blue]up-|> "Roofing"
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package building {
+class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfRoofingByInsulationLocation" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
 "LimitedInsulation" -[#red,dashed]up-> "ClassOfRoofingByInsulationLocation"
+"ArtificialFeature" -[#blue]up-|> "Location"
 "Roofing" -[#blue]up-|> "ArtificialFeature"
+"LimitedInsulation" -[#blue]up-|> "Roofing"
 
 hide members
 @enduml

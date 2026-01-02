@@ -1,25 +1,25 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfRoofingByInsulationLocation" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package building {
+class "ClassOfRoofingByInsulationLocation" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 }
 package classification {
 class "InsulatedWithThatched" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
 note bottom of "InsulatedWithThatched": 'comment:\nA Roofing specification where thatching material provides\ninsulation'
 note bottom of "InsulatedWithThatched": 'label:\nInsulated With Thatched'
 }
-"Roofing" -[#blue]up-|> "ArtificialFeature"
-"InsulatedWithThatched" -[#blue]up-|> "Roofing"
-"InsulatedWithThatched" -[#red,dashed]up-> "ClassOfRoofingByInsulationLocation"
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
 "ArtificialFeature" -[#blue]up-|> "Location"
+"InsulatedWithThatched" -[#red,dashed]up-> "ClassOfRoofingByInsulationLocation"
+"InsulatedWithThatched" -[#blue]up-|> "Roofing"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

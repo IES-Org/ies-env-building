@@ -2,20 +2,20 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
+class "EnglishAdministrativeCounty" << (C,#ccccff) building:UpperTierLocalAdministrativeRegion >> #ebe134;text:000000
+class "MetropolitanCounty" << (C,#ccccff) building:EnglishAdministrativeCounty >> #ebe134;text:000000
 class "UpperTierLocalAdministrativeRegion" << (C,#ccccff) building:UKLocalAdministrativeRegion >> #ebe134;text:000000
 class "UKLocalAdministrativeRegion" << (C,#ccccff) ies:RegionOfCountry >> #ebe134;text:000000
-class "MetropolitanCounty" << (C,#ccccff) building:EnglishAdministrativeCounty >> #ebe134;text:000000
-class "EnglishAdministrativeCounty" << (C,#ccccff) building:UpperTierLocalAdministrativeRegion >> #ebe134;text:000000
 note bottom of "MetropolitanCounty": 'comment:\nA `building:EnglishAdministrativeCounty` county that\napproximately corresponds to one large town or city'
 note bottom of "MetropolitanCounty": 'label:\nMetropolitan County'
 }
 package ies {
 class "RegionOfCountry" << (I,#ccccff) >> #ebe134;text:000000
 }
-"EnglishAdministrativeCounty" -[#blue]up-|> "UpperTierLocalAdministrativeRegion"
 "MetropolitanCounty" -[#blue]up-|> "EnglishAdministrativeCounty"
 "UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
 "UpperTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
+"EnglishAdministrativeCounty" -[#blue]up-|> "UpperTierLocalAdministrativeRegion"
 
 hide members
 @enduml

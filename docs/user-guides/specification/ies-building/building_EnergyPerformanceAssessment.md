@@ -13,7 +13,7 @@
 
 - [building:AssessPerformanceOfInsulation](../building_AssessPerformanceOfInsulation/)
 
-- [building:CO2EmissionEstimate](../building_CO2EmissionEstimate/)
+- [building:EstimateCO2Emission](../building_EstimateCO2Emission/)
 
 - [building:CostEstimate](../building_CostEstimate/)
 

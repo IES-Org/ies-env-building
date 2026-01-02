@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package classification {
+class "MasonryWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
+note bottom of "MasonryWalling": 'label:\nBrick Or Concrete Or Stone Walling'
+note bottom of "MasonryWalling": 'comment:\nA walling that is made of bricks or stones or concrete\nblocks bound together with mortar'
+}
+package building {
+class "ClassOfWallingByMaterial" << (I,#ccccff) >> #eeeeee;text:000000
+class "Walling" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
+"Walling" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"MasonryWalling" -[#blue]up-|> "Walling"
+"MasonryWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
+
+hide members
+@enduml

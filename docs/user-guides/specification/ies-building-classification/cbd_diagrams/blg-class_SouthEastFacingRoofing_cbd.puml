@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package classification {
+class "SouthEastFacingRoofing" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
+note bottom of "SouthEastFacingRoofing": 'label:\nSoutheast Facing Roofing'
+note bottom of "SouthEastFacingRoofing": 'comment:\nRoofing that faces southeast.'
+}
+package building {
+class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfRoofingByCompassOrientation" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"SouthEastFacingRoofing" -[#red,dashed]up-> "ClassOfRoofingByCompassOrientation"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+"SouthEastFacingRoofing" -[#blue]up-|> "Roofing"
+
+hide members
+@enduml

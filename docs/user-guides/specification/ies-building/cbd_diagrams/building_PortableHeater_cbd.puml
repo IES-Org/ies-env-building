@@ -1,21 +1,21 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
-class "HeatingSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
-class "PortableHeater" << (C,#ccccff) building:HeatingSystem >> #ebe134;text:000000
-note bottom of "PortableHeater": 'label:\nPortable Heater'
-note bottom of "PortableHeater": 'comment:\nA `building:HeatingSystem`that is designed to be easily\nmoved and is typically used for heating a space of a\nstructure unit'
-}
 package ies {
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
 class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
 }
-"TechnicalSystemState" -[#blue]up-|> "State"
+package building {
+class "PortableHeater" << (C,#ccccff) building:HeatingSystem >> #ebe134;text:000000
+class "HeatingSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+note bottom of "PortableHeater": 'comment:\nA `building:HeatingSystem`that is designed to be easily\nmoved and is typically used for heating a space of a\nstructure unit'
+note bottom of "PortableHeater": 'label:\nPortable Heater'
+}
 "TechnicalSystem" -[#blue]up-|> "Entity"
 "PortableHeater" -[#blue]up-|> "HeatingSystem"
+"TechnicalSystemState" -[#blue]up-|> "State"
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
 "HeatingSystem" -[#blue]up-|> "TechnicalSystem"
 

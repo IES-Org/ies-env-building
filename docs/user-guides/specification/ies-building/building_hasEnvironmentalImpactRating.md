@@ -3,7 +3,7 @@
 **Label(s):** has Environmental Impact Rating
 
 **Comment(s):**
-- An `ies:relationship` that relates a `building:EnergyPerformanceCertificate` to a `building:EnvironmentalImpactRating` that indicates the environmental impact rating assigned to the building.
+- An `ies:relationship` that relates a `building:EnergyPerformanceAssessmentResult` to a `building:EnvironmentalImpactRating` that indicates the environmental impact rating assigned to the building.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:domain
 
-- building:EnergyPerformanceCertificate
+- building:EnergyPerformanceAssessmentResult
 
 ## rdfs:range
 

@@ -1,6 +1,9 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package https {
+class "IfcBuildingStorey" << (I,#ccccff) >> #eeeeee;text:000000
+}
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
@@ -12,12 +15,9 @@ class "Storey" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 note bottom of "Storey": 'label:\nStorey'
 note bottom of "Storey": 'comment:\nAn `ies-ext:ArtificialFeature` that is a (primarily)\nhorizontal slice of a `building:Building` vertically\ndelimited by structural boundaries such as floors and\nceilings.'
 }
-package https {
-class "IfcBuildingStorey" << (I,#ccccff) >> #eeeeee;text:000000
-}
 "Storey" --> "IfcBuildingStorey" : "seeAlso"
-"Storey" -[#blue]up-|> "ArtificialFeature"
 "ArtificialFeature" -[#blue]up-|> "Location"
+"Storey" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

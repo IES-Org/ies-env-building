@@ -2,28 +2,28 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "CoalFlow" << (2,#ccccff) building:MineralFuelFlow >> #f5c720;text:000000
-class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
-class "BituminousCoalFlow" << (2,#ccccff) building:CoalFlow >> #f5c720;text:000000
 class "NonRenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
 class "MineralFuelFlow" << (2,#ccccff) building:NonRenewableEnergyCarrierFlow >> #f5c720;text:000000
+class "CoalFlow" << (2,#ccccff) building:MineralFuelFlow >> #f5c720;text:000000
 class "ClassOfEnergyCarrierFlow" << (2,#ccccff) building:ClassOfElement >> #eeeeee;text:000000
-note bottom of "BituminousCoalFlow": 'comment:\nA `building:CoalFlow` that consists of a relatively soft\ncoal containing a tar-like substance like bitumen or asphalt'
+class "BituminousCoalFlow" << (2,#ccccff) building:CoalFlow >> #f5c720;text:000000
 note bottom of "BituminousCoalFlow": 'label:\nBituminous Coal Flow'
-}
-package ies {
-class "EventParticipant" << (I,#ccccff) >> #f5c720;text:000000
+note bottom of "BituminousCoalFlow": 'comment:\nA `building:CoalFlow` that consists of a relatively soft\ncoal containing a tar-like substance like bitumen or asphalt'
 }
 package ies-ext {
 class "Flow" << (C,#ccccff) ies:EventParticipant >> #f5c720;text:000000
 }
-"Flow" -[#blue]up-|> "EventParticipant"
-"EnergyCarrierFlow" -[#blue]up-|> "Flow"
-"MineralFuelFlow" -[#blue]up-|> "NonRenewableEnergyCarrierFlow"
+package ies {
+class "EventParticipant" << (I,#ccccff) >> #f5c720;text:000000
+}
+"BituminousCoalFlow" -[#blue]up-|> "CoalFlow"
 "NonRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
 "BituminousCoalFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
 "CoalFlow" -[#blue]up-|> "MineralFuelFlow"
-"BituminousCoalFlow" -[#blue]up-|> "CoalFlow"
+"MineralFuelFlow" -[#blue]up-|> "NonRenewableEnergyCarrierFlow"
+"Flow" -[#blue]up-|> "EventParticipant"
 
 hide members
 @enduml

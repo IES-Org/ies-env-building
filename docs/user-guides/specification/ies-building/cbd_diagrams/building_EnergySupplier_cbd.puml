@@ -1,13 +1,13 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "EnergySupplier" << (C,#ccccff) ies:Supplier >> #f5c720;text:000000
-note bottom of "EnergySupplier": 'label:\nEnergy Supplier'
-note bottom of "EnergySupplier": 'comment:\nAn `ies:Supplier` that is a business supplying energy to a\n`building:Structure`.'
-}
 package ies {
 class "Supplier" << (I,#ccccff) >> #f5c720;text:000000
+}
+package building {
+class "EnergySupplier" << (C,#ccccff) ies:Supplier >> #f5c720;text:000000
+note bottom of "EnergySupplier": 'comment:\nAn `ies:Supplier` that is a business supplying energy to a\n`building:Structure`.'
+note bottom of "EnergySupplier": 'label:\nEnergy Supplier'
 }
 "EnergySupplier" -[#blue]up-|> "Supplier"
 

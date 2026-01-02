@@ -2,16 +2,16 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "HeatingSystemOperation" << (C,#ccccff) building:TechnicalSystemOperation >> #FFC0CB;text:000000
 class "TechnicalSystemOperation" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
+class "HeatingSystemOperation" << (C,#ccccff) building:TechnicalSystemOperation >> #FFC0CB;text:000000
 note bottom of "HeatingSystemOperation": 'comment:\nA `building:TechnicalSystem` operation that consists in a\nheating system or a state of a heating system functioning;\nthe core participants of a heating system operation are the\nheating system (or a state of it) itself and the energy\ncarrier flow powering it'
 note bottom of "HeatingSystemOperation": 'label:\nHeating System Operation'
 }
 package ies {
 class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
 }
-"TechnicalSystemOperation" -[#blue]up-|> "Event"
 "HeatingSystemOperation" -[#blue]up-|> "TechnicalSystemOperation"
+"TechnicalSystemOperation" -[#blue]up-|> "Event"
 
 hide members
 @enduml

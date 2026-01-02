@@ -1,0 +1,94 @@
+@startuml
+skinparam linetype ortho
+left to right direction 
+package data {
+class "FairwindsSouthFacingRoof" << (I,#ccccff) >> #000000;text:ffffff
+class "FairwindsNorthWestFacingRoof" << (I,#ccccff) >> #000000;text:ffffff
+class "Fairwinds" << (I,#ccccff) >> #000000;text:ffffff
+circle " " as n1b416309c8954e49878303d57364177fb1
+class "FairwindsNorthFacingRoof" << (I,#ccccff) >> #000000;text:ffffff
+class "FairwindsSouthWestFacingRoof" << (I,#ccccff) >> #000000;text:ffffff
+class "FairwindsSouthEastFacingRoof" << (I,#ccccff) >> #000000;text:ffffff
+class "FairwindsEastFacingRoof" << (I,#ccccff) >> #000000;text:ffffff
+circle " " as n1b416309c8954e49878303d57364177fb5
+class "FairwindsNorthEastFacingRoof" << (I,#ccccff) >> #000000;text:ffffff
+class "FairwindsRoof" << (I,#ccccff) >> #000000;text:ffffff
+class "FairwindsWestFacingRoof" << (I,#ccccff) >> #000000;text:ffffff
+note bottom of "n1b416309c8954e49878303d57364177fb1": 'numericValue:\n329.6'
+note bottom of "n1b416309c8954e49878303d57364177fb5": 'numericValue:\n129.9'
+}
+package classification {
+class "NorthEastFacingRoof" << (2,#ccccff) building:Roof >> #f5c720;text:000000
+class "SouthEastFacingRoof" << (2,#ccccff) building:Roof >> #f5c720;text:000000
+class "SouthFacingRoof" << (2,#ccccff) building:Roof >> #f5c720;text:000000
+class "WestFacingRoof" << (2,#ccccff) building:Roof >> #f5c720;text:000000
+class "EastFacingRoof" << (2,#ccccff) building:Roof >> #f5c720;text:000000
+class "NorthWestFacingRoof" << (2,#ccccff) building:Roof >> #f5c720;text:000000
+class "NorthFacingRoof" << (2,#ccccff) building:Roof >> #f5c720;text:000000
+class "PitchedRoof" << (I,#ccccff) building:Roof >> #f5c720;text:000000
+class "SouthWestFacingRoof" << (2,#ccccff) building:Roof >> #f5c720;text:000000
+}
+package ies-common {
+class "ArtificialFeature" << (C,#ccccff) ies-common:LocationState >> #f5c720;text:000000
+class "LocationState" << (I,#ccccff) >> #f5c720;text:000000
+}
+package building {
+class "Roof" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
+class "RoofByCompassOrientation" << (C,#ccccff) building:ClassOfRoof >> #34a5eb;text:000000
+class "ClassOfRoof" << (C,#ccccff) ies-common:ClassOfState >> #34a5eb;text:000000
+class "Building" << (C,#ccccff) ies-common:ArtificialFeature >> #f5c720;text:000000
+class "RoofByShape" << (I,#ccccff) building:ClassOfRoof >> #34a5eb;text:000000
+}
+package qudt {
+class "Area" << (I,#ccccff) ies-common:Quantity >> #34a5eb;text:000000
+class "M2" << (I,#ccccff) >> #eeeeee;text:000000
+}
+"NorthEastFacingRoof" -[#red,dashed]up-> "RoofByCompassOrientation"
+"SouthFacingRoof" -[#blue]up-|> "Roof"
+"EastFacingRoof" -[#red,dashed]up-> "RoofByCompassOrientation"
+"NorthWestFacingRoof" -[#red,dashed]up-> "RoofByCompassOrientation"
+"FairwindsSouthFacingRoof" --> "FairwindsRoof" : "isPartOf"
+"SouthFacingRoof" -[#red,dashed]up-> "RoofByCompassOrientation"
+"FairwindsNorthEastFacingRoof" --> "FairwindsRoof" : "isPartOf"
+"FairwindsSouthWestFacingRoof" -[#red,dashed]up-> "SouthWestFacingRoof"
+"Fairwinds" -[#red,dashed]up-> "Building"
+"FairwindsNorthWestFacingRoof" --> "FairwindsRoof" : "isPartOf"
+"NorthEastFacingRoof" -[#blue]up-|> "Roof"
+"EastFacingRoof" -[#blue]up-|> "Roof"
+"NorthWestFacingRoof" -[#blue]up-|> "Roof"
+"FairwindsNorthFacingRoof" -[#red,dashed]up-> "NorthFacingRoof"
+"FairwindsRoof" --> "Fairwinds" : "isPartOf"
+"FairwindsSouthFacingRoof" -[#red,dashed]up-> "SouthFacingRoof"
+"FairwindsEastFacingRoof" -[#red,dashed]up-> "EastFacingRoof"
+"ArtificialFeature" -[#blue]up-|> "LocationState"
+"FairwindsSouthEastFacingRoof" --> "n1b416309c8954e49878303d57364177fb5" : "hasProjectedRoofArea"
+"WestFacingRoof" -[#red,dashed]up-> "RoofByCompassOrientation"
+"FairwindsRoof" --> "n1b416309c8954e49878303d57364177fb1" : "hasProjectedRoofArea"
+"FairwindsWestFacingRoof" -[#red,dashed]up-> "WestFacingRoof"
+"FairwindsWestFacingRoof" --> "FairwindsRoof" : "isPartOf"
+"Roof" -[#red,thickness=2]up-> "ClassOfRoof"
+"n1b416309c8954e49878303d57364177fb5" --> "M2" : "unit"
+"PitchedRoof" -[#blue]up-|> "Roof"
+"n1b416309c8954e49878303d57364177fb5" -[#red,dashed]up-> "Area"
+"WestFacingRoof" -[#blue]up-|> "Roof"
+"n1b416309c8954e49878303d57364177fb1" --> "M2" : "unit"
+"FairwindsSouthEastFacingRoof" --> "FairwindsRoof" : "isPartOf"
+"n1b416309c8954e49878303d57364177fb1" -[#red,dashed]up-> "Area"
+"PitchedRoof" -[#red,dashed]up-> "RoofByShape"
+"FairwindsSouthWestFacingRoof" --> "FairwindsRoof" : "isPartOf"
+"NorthFacingRoof" -[#red,dashed]up-> "RoofByCompassOrientation"
+"SouthEastFacingRoof" -[#red,dashed]up-> "RoofByCompassOrientation"
+"FairwindsSouthEastFacingRoof" -[#red,dashed]up-> "SouthEastFacingRoof"
+"NorthFacingRoof" -[#blue]up-|> "Roof"
+"SouthEastFacingRoof" -[#blue]up-|> "Roof"
+"FairwindsNorthFacingRoof" --> "FairwindsRoof" : "isPartOf"
+"FairwindsNorthEastFacingRoof" -[#red,dashed]up-> "NorthEastFacingRoof"
+"FairwindsEastFacingRoof" --> "FairwindsRoof" : "isPartOf"
+"SouthWestFacingRoof" -[#red,dashed]up-> "RoofByCompassOrientation"
+"Roof" -[#blue]up-|> "ArtificialFeature"
+"FairwindsNorthWestFacingRoof" -[#red,dashed]up-> "NorthWestFacingRoof"
+"FairwindsRoof" -[#red,dashed]up-> "PitchedRoof"
+"SouthWestFacingRoof" -[#blue]up-|> "Roof"
+
+hide members
+@enduml

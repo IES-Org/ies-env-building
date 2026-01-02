@@ -1,24 +1,24 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "UKEnergyPerformanceCertificate" << (C,#ccccff) building:EnergyPerformanceCertificate >> #ebe134;text:000000
-class "EnergyPerformanceCertificate" << (C,#ccccff) ies:IndividualDocument >> #ebe134;text:000000
-class "UKDomesticEPC_F" << (2,#ccccff) building:UKDomesticEPC >> #ebe134;text:000000
-class "UKDomesticEPC" << (C,#ccccff) building:UKEnergyPerformanceCertificate >> #ebe134;text:000000
-note bottom of "UKDomesticEPC_F": 'representationValue:\nF'
-note bottom of "UKDomesticEPC_F": 'comment:\nA `building:UKDomesticEPC` that is the result of a\n`building:EPCAssessment` assessed as grade F, corresponding\nto a `building:SAPRating` of between 21 and 38.'
-note bottom of "UKDomesticEPC_F": 'label:\nUK Domestic EPC F'
-}
 package ies {
 class "IndividualDocument" << (I,#ccccff) >> #ebe134;text:000000
 class "ClassOfIndividualDocument" << (I,#ccccff) >> #34a5eb;text:000000
 }
-"UKDomesticEPC_F" -[#blue]up-|> "UKDomesticEPC"
-"UKEnergyPerformanceCertificate" -[#blue]up-|> "EnergyPerformanceCertificate"
+package building {
+class "UKDomesticEPC" << (C,#ccccff) building:UKEnergyPerformanceCertificate >> #ebe134;text:000000
+class "EnergyPerformanceCertificate" << (C,#ccccff) ies:IndividualDocument >> #ebe134;text:000000
+class "UKEnergyPerformanceCertificate" << (C,#ccccff) building:EnergyPerformanceCertificate >> #ebe134;text:000000
+class "UKDomesticEPC_F" << (2,#ccccff) building:UKDomesticEPC >> #ebe134;text:000000
+note bottom of "UKDomesticEPC_F": 'representationValue:\nF'
+note bottom of "UKDomesticEPC_F": 'label:\nUK Domestic EPC F'
+note bottom of "UKDomesticEPC_F": 'comment:\nA `building:UKDomesticEPC` that is the result of a\n`building:EPCAssessment` assessed as grade F, corresponding\nto a `building:SAPRating` of between 21 and 38.'
+}
 "UKDomesticEPC" -[#blue]up-|> "UKEnergyPerformanceCertificate"
 "UKDomesticEPC_F" -[#red,dashed]up-> "ClassOfIndividualDocument"
 "EnergyPerformanceCertificate" -[#blue]up-|> "IndividualDocument"
+"UKEnergyPerformanceCertificate" -[#blue]up-|> "EnergyPerformanceCertificate"
+"UKDomesticEPC_F" -[#blue]up-|> "UKDomesticEPC"
 
 hide members
 @enduml

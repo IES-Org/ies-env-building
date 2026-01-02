@@ -1,0 +1,31 @@
+
+
+```
+
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
+prefix ies: <http://informationexchangestandard.org/ont/ies/common/>
+prefix ex: <http://example.com>
+select ?subj ?postal_code ?assessment ?rating ?rating_class ?rating_value_repr {
+    ?type rdfs:subClassOf* building:StructureUnit .
+    ?subj a ?type .  # all structure units
+    ?subjState ies:isStateOf ?subj .
+    ?assessment building:assessedStateForEnergyPerformance ?subjState .
+    ?assessment a building:EPCAssessment .  # assessment event 
+    ?rating ies:isPartOf ?assessment .
+    ?rating a building:SAPRatingCalculation . # the calculation event
+    ?rating building:assessedStateForEnergyPerformance ?rating_state .   # the rating state being assessed
+    ?rating_state a ?rating_class .  # the class of the rating
+    ?rating_class ies:allHaveCharacteristic ?rating_characteristic . # the characteristic
+    ?rating_characteristic ies:hasValue ?rating_value .
+    ?rating_value ies:representationValue ?rating_value_repr .
+    }
+
+```             
+
+When the above query is run against the sample data in the appendix, it will yield the following result:
+
+|===
+|subj|postal_code|assessment|rating|rating_class|rating_value_repr|
+|http://example.com/PROTO_da6be1e8||http://example.com/EV_4d3a20ce|http://example.com/ST_8f5545ae|http://example.com/SAPRating74|74|
+
+|===

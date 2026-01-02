@@ -4,16 +4,16 @@ top to bottom direction
 package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
+package building {
+class "Shelter" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "Shelter": 'label:\nShelter'
+note bottom of "Shelter": 'comment:\nAn `ies-ext:ArtificialFeature` that provides cover for\npeople against weather or adverse conditions.'
+}
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
-package building {
-class "Shelter" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "Shelter": 'comment:\nAn `ies-ext:ArtificialFeature` that provides cover for\npeople against weather or adverse conditions.'
-note bottom of "Shelter": 'label:\nShelter'
-}
-"Shelter" -[#blue]up-|> "ArtificialFeature"
 "ArtificialFeature" -[#blue]up-|> "Location"
+"Shelter" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

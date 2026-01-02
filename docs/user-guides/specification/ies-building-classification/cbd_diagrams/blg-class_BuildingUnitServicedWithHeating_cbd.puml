@@ -8,18 +8,18 @@ class "ClassOfBuildingUnitByPresenceOfHeating" << (C,#ccccff) building:ClassOfBu
 package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
+package classification {
+class "BuildingUnitServicedWithHeating" << (2,#ccccff) building:BuildingUnit >> #ebe134;text:000000
+note bottom of "BuildingUnitServicedWithHeating": 'label:\nBuilding Unit Serviced With Heating'
+note bottom of "BuildingUnitServicedWithHeating": 'comment:\nA Building Unit that has a heating system installed or\nprovided.'
+}
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
-package classification {
-class "BuildingUnitServicedWithHeating" << (2,#ccccff) building:BuildingUnit >> #ebe134;text:000000
-note bottom of "BuildingUnitServicedWithHeating": 'comment:\nA Building Unit that has a heating system installed or\nprovided.'
-note bottom of "BuildingUnitServicedWithHeating": 'label:\nBuilding Unit Serviced With Heating'
-}
+"BuildingUnitServicedWithHeating" -[#red,dashed]up-> "ClassOfBuildingUnitByPresenceOfHeating"
 "BuildingUnitServicedWithHeating" -[#blue]up-|> "BuildingUnit"
 "BuildingUnit" -[#blue]up-|> "ArtificialFeature"
 "ArtificialFeature" -[#blue]up-|> "Location"
-"BuildingUnitServicedWithHeating" -[#red,dashed]up-> "ClassOfBuildingUnitByPresenceOfHeating"
 
 hide members
 @enduml

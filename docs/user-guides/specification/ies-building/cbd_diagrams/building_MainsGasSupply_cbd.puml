@@ -2,10 +2,10 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "MainsGasSupply" << (C,#ccccff) building:EnergySupply >> #FFC0CB;text:000000
 class "EnergySupply" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
-note bottom of "MainsGasSupply": 'comment:\nA `building:EnergySupply` which is the direct supply of\n`building:FuelGas` to a `building:StructureUnitOrSpace`.'
+class "MainsGasSupply" << (C,#ccccff) building:EnergySupply >> #FFC0CB;text:000000
 note bottom of "MainsGasSupply": 'label:\nMains Gas Supply'
+note bottom of "MainsGasSupply": 'comment:\nA `building:EnergySupply` which is the direct supply of\n`building:FuelGas` to a `building:StructureUnitOrSpace`.'
 }
 package ies {
 class "Event" << (I,#ccccff) >> #FFC0CB;text:000000

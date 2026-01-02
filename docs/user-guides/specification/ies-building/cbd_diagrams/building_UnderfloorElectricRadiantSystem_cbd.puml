@@ -2,25 +2,25 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
+class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
 class "RadiantHeatingSystem" << (C,#ccccff) building:HeatingSystem >> #ebe134;text:000000
 class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
 class "HeatingSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
-class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
-class "UnderfloorElectricRadiantSystem" << (C,#ccccff) building:ElectricRadiantHeatingSystem >> #ebe134;text:000000
 class "ElectricRadiantHeatingSystem" << (C,#ccccff) building:RadiantHeatingSystem >> #ebe134;text:000000
-note bottom of "UnderfloorElectricRadiantSystem": 'comment:\nA `building:ElectricRadiantHeatingSystem` that is installed\nbeneath a floor and radiates heat through the floor surface'
+class "UnderfloorElectricRadiantSystem" << (C,#ccccff) building:ElectricRadiantHeatingSystem >> #ebe134;text:000000
 note bottom of "UnderfloorElectricRadiantSystem": 'label:\nUnderfloor Electric Radiant System'
+note bottom of "UnderfloorElectricRadiantSystem": 'comment:\nA `building:ElectricRadiantHeatingSystem` that is installed\nbeneath a floor and radiates heat through the floor surface'
 }
 package ies {
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
 class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
 }
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
 "HeatingSystem" -[#blue]up-|> "TechnicalSystem"
+"ElectricRadiantHeatingSystem" -[#blue]up-|> "RadiantHeatingSystem"
 "UnderfloorElectricRadiantSystem" -[#blue]up-|> "ElectricRadiantHeatingSystem"
 "RadiantHeatingSystem" -[#blue]up-|> "HeatingSystem"
-"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
-"TechnicalSystem" -[#blue]up-|> "Entity"
-"ElectricRadiantHeatingSystem" -[#blue]up-|> "RadiantHeatingSystem"
 "TechnicalSystemState" -[#blue]up-|> "State"
 
 hide members

@@ -1,24 +1,24 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "IndividualDocument" << (I,#ccccff) >> #ebe134;text:000000
-class "ClassOfIndividualDocument" << (I,#ccccff) >> #34a5eb;text:000000
-}
 package building {
-class "UKDomesticEPC" << (C,#ccccff) building:UKEnergyPerformanceCertificate >> #ebe134;text:000000
 class "UKDomesticEPC_E" << (2,#ccccff) building:UKDomesticEPC >> #ebe134;text:000000
 class "UKEnergyPerformanceCertificate" << (C,#ccccff) building:EnergyPerformanceCertificate >> #ebe134;text:000000
+class "UKDomesticEPC" << (C,#ccccff) building:UKEnergyPerformanceCertificate >> #ebe134;text:000000
 class "EnergyPerformanceCertificate" << (C,#ccccff) ies:IndividualDocument >> #ebe134;text:000000
 note bottom of "UKDomesticEPC_E": 'representationValue:\nE'
-note bottom of "UKDomesticEPC_E": 'comment:\nA `building:UKDomesticEPC` that is the result of a\n`building:EPCAssessment` assessed as grade E, corresponding\nto a `building:SAPRating` of between 39 and 54.'
 note bottom of "UKDomesticEPC_E": 'label:\nUK Domestic EPC E'
+note bottom of "UKDomesticEPC_E": 'comment:\nA `building:UKDomesticEPC` that is the result of a\n`building:EPCAssessment` assessed as grade E, corresponding\nto a `building:SAPRating` of between 39 and 54.'
 }
-"UKDomesticEPC" -[#blue]up-|> "UKEnergyPerformanceCertificate"
-"UKDomesticEPC_E" -[#red,dashed]up-> "ClassOfIndividualDocument"
+package ies {
+class "ClassOfIndividualDocument" << (I,#ccccff) >> #34a5eb;text:000000
+class "IndividualDocument" << (I,#ccccff) >> #ebe134;text:000000
+}
 "UKDomesticEPC_E" -[#blue]up-|> "UKDomesticEPC"
-"EnergyPerformanceCertificate" -[#blue]up-|> "IndividualDocument"
+"UKDomesticEPC" -[#blue]up-|> "UKEnergyPerformanceCertificate"
 "UKEnergyPerformanceCertificate" -[#blue]up-|> "EnergyPerformanceCertificate"
+"EnergyPerformanceCertificate" -[#blue]up-|> "IndividualDocument"
+"UKDomesticEPC_E" -[#red,dashed]up-> "ClassOfIndividualDocument"
 
 hide members
 @enduml

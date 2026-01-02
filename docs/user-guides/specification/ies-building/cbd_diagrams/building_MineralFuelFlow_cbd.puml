@@ -3,11 +3,11 @@ skinparam linetype ortho
 top to bottom direction 
 package building {
 class "ClassOfEnergyCarrierFlow" << (2,#ccccff) building:ClassOfElement >> #eeeeee;text:000000
+class "NonRenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
 class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
 class "MineralFuelFlow" << (2,#ccccff) building:NonRenewableEnergyCarrierFlow >> #f5c720;text:000000
-class "NonRenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
-note bottom of "MineralFuelFlow": "comment:\nA `building:EnergyCarrierFlow`n that consists of naturally\noccurring, energy-rich matter coming from the Earth's crust"
 note bottom of "MineralFuelFlow": 'label:\nMineral Fuel Flow'
+note bottom of "MineralFuelFlow": "comment:\nA `building:EnergyCarrierFlow`n that consists of naturally\noccurring, energy-rich matter coming from the Earth's crust"
 }
 package ies-ext {
 class "Flow" << (C,#ccccff) ies:EventParticipant >> #f5c720;text:000000
@@ -15,10 +15,10 @@ class "Flow" << (C,#ccccff) ies:EventParticipant >> #f5c720;text:000000
 package ies {
 class "EventParticipant" << (I,#ccccff) >> #f5c720;text:000000
 }
-"MineralFuelFlow" -[#blue]up-|> "NonRenewableEnergyCarrierFlow"
-"NonRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
 "MineralFuelFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
+"MineralFuelFlow" -[#blue]up-|> "NonRenewableEnergyCarrierFlow"
 "Flow" -[#blue]up-|> "EventParticipant"
+"NonRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
 "EnergyCarrierFlow" -[#blue]up-|> "Flow"
 
 hide members

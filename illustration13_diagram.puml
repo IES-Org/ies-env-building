@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "EnergyPerformanceAssessment" << (C,#ccccff) ies-common:Assessment >> #FFC0CB;text:000000
+class "RdSAP" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
+}
+package ies-common {
+class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
+}
+"RdSAP" -[#blue]up-|> "EnergyPerformanceAssessment"
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+
+hide members
+@enduml

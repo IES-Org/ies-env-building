@@ -4,14 +4,14 @@ top to bottom direction
 package building {
 class "ClassOfEnergyCarrierFlow" << (2,#ccccff) building:ClassOfElement >> #eeeeee;text:000000
 class "ClassOfElement" << (I,#ccccff) >> #eeeeee;text:000000
-note bottom of "ClassOfEnergyCarrierFlow": 'comment:\nThe powertype of `building:EnergyCarrierFlow`'
 note bottom of "ClassOfEnergyCarrierFlow": 'label:\nClass Of Energy Carrier Flow'
+note bottom of "ClassOfEnergyCarrierFlow": 'comment:\nThe powertype of `building:EnergyCarrierFlow`'
 }
 package ies {
 class "ClassOfClassOfElement" << (I,#ccccff) >> #34ebd6;text:000000
 }
-"ClassOfEnergyCarrierFlow" -[#blue]up-|> "ClassOfElement"
 "ClassOfEnergyCarrierFlow" -[#red,dashed]up-> "ClassOfClassOfElement"
+"ClassOfEnergyCarrierFlow" -[#blue]up-|> "ClassOfElement"
 
 hide members
 @enduml

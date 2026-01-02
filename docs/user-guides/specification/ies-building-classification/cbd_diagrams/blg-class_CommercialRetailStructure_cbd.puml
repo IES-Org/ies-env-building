@@ -8,18 +8,18 @@ note bottom of "CommercialRetailStructure": 'label:\nCommercial Retail Structure
 }
 package ies-ext {
 class "StructureByUse" << (I,#ccccff) >> #eeeeee;text:000000
+class "Structure" << (C,#ccccff) ies-ext:StructureState >> #ebe134;text:000000
 class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-class "Structure" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
 }
 package ies {
 class "State" << (I,#ccccff) >> #f5c720;text:000000
 class "Entity" << (I,#ccccff) >> #ebe134;text:000000
 }
-"Structure" -[#blue]up-|> "Entity"
-"Structure" -[#blue]up-|> "StructureState"
-"CommercialRetailStructure" -[#red,dashed]up-> "StructureByUse"
 "StructureState" -[#blue]up-|> "State"
+"CommercialRetailStructure" -[#red,dashed]up-> "StructureByUse"
+"Structure" -[#blue]up-|> "Entity"
 "CommercialRetailStructure" -[#blue]up-|> "Structure"
+"Structure" -[#blue]up-|> "StructureState"
 
 hide members
 @enduml

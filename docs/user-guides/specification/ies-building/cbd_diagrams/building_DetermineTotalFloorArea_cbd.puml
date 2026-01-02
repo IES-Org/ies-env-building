@@ -2,8 +2,8 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
 class "DetermineTotalFloorArea" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
 note bottom of "DetermineTotalFloorArea": 'label:\nDetermine Total Floor Area'
 note bottom of "DetermineTotalFloorArea": 'comment:\nA `building:EnergyPerformanceAssessment` which measures or\nestimates the area of flooring of a `building:BuildingUnit`'
 }

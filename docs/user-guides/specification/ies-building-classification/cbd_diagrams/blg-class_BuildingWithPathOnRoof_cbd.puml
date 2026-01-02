@@ -1,9 +1,6 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
 package building {
 class "ClassOfBuildingByTopLevelFeature" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
 class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
@@ -13,12 +10,15 @@ class "BuildingWithPathOnRoof" << (2,#ccccff) building:Building >> #ebe134;text:
 note bottom of "BuildingWithPathOnRoof": 'label:\nBuilding With Path On Roof'
 note bottom of "BuildingWithPathOnRoof": 'comment:\nA `building:Building` that is the temporal condition of a\nBuilding whose roof provides a pedestrian pathway.'
 }
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
-"BuildingWithPathOnRoof" -[#red,dashed]up-> "ClassOfBuildingByTopLevelFeature"
 "BuildingWithPathOnRoof" -[#blue]up-|> "Building"
 "Building" -[#blue]up-|> "ArtificialFeature"
+"BuildingWithPathOnRoof" -[#red,dashed]up-> "ClassOfBuildingByTopLevelFeature"
 "ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members

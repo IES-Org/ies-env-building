@@ -1,6 +1,9 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
 package building {
 class "WaterPumpingChamber" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 note bottom of "WaterPumpingChamber": 'label:\nWater Pumping Chamber'
@@ -9,11 +12,8 @@ note bottom of "WaterPumpingChamber": 'comment:\nAn `ies-ext:ArtificialFeature` 
 package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-"WaterPumpingChamber" -[#blue]up-|> "ArtificialFeature"
 "ArtificialFeature" -[#blue]up-|> "Location"
+"WaterPumpingChamber" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

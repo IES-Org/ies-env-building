@@ -414,19 +414,19 @@ blg-class:BuildingUnitServicedWithHeating a rdfs:Class, building:ClassOfBuilding
 
 ########################### Roofing By Construction #######################
 
-blg-class:FlatRoof a rdfs:Class, building:ClassOfRoofingByConstruction ;
-  rdfs:label "Flat Roof"@en-gb ;
+blg-class:FlatRoofing a rdfs:Class, building:ClassOfRoofingByConstruction ;
+  rdfs:label "Flat Roofing"@en-gb ;
   rdfs:comment "Roofing that is predominantly comprised of faces with a pitch value of ≤ 15° (OS NGD Roof Shape: Flat)."@en-gb ;   
   rdfs:subClassOf building:Roofing .
 
-blg-class:PitchedRoof a rdfs:Class, building:ClassOfRoofingByConstruction ;
-  rdfs:label "Pitched Roof"@en-gb ;
+blg-class:PitchedRoofing a rdfs:Class, building:ClassOfRoofingByConstruction ;
+  rdfs:label "Pitched Roofing"@en-gb ;
   rdfs:comment "Roofing that is predominantly comprised of faces with a pitch value of > 15° (OS NGD Roof Shape: Pitched)."@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-blg-class:MixedRoof a building:RoofByShape ;
+blg-class:MixedRoofing a building:RoofByShape ;
   rdfs:subClassOf building:Roofing ;
-  rdfs:label "Mixed Roof"@en-gb ;
+  rdfs:label "Mixed Roofing"@en-gb ;
   rdfs:comment "Roofing that is comprised of multiple faces with different pitch and aspect values; there is no one predominant shape due to near-equal areas of flat (≤ 15°) and pitched (> 15°) faces (OS NGD Roof Shape: Mixed)."@en-gb .
 
 blg-class:RoofRooms a rdfs:Class, building:ClassOfRoofingByConstruction ;
@@ -434,8 +434,8 @@ blg-class:RoofRooms a rdfs:Class, building:ClassOfRoofingByConstruction ;
   rdfs:comment "A Roofing construction that incorporates habitable rooms within the roof structure"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-blg-class:ThatchedRoof a rdfs:Class, building:ClassOfRoofingByConstruction ;
-  rdfs:label "Thatched Roof"@en-gb ;
+blg-class:ThatchedRoofing a rdfs:Class, building:ClassOfRoofingByConstruction ;
+  rdfs:label "Thatched Roofing"@en-gb ;
   rdfs:comment "A Roofing construction that uses thatch as the primary covering material"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
@@ -563,45 +563,45 @@ blg-class:MoreThan400mm_RoofingInsulation a rdfs:Class, building:ClassOfRoofingB
   rdfs:comment "A Roofing specification that has more than 400mm of insulation thickness"@en-gb ;
   rdfs:subClassOf building:Roofing .
 
-########################### Roof By Orientation ##############################
+########################### Roofing By Orientation ##############################
 
-blg-class:NorthFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
-    rdfs:label "North Facing Roof"@en-gb ;
+blg-class:NorthFacingRoofing a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
+    rdfs:label "North Facing Roofing"@en-gb ;
     rdfs:comment "Roofing that faces north."@en-gb ;
     rdfs:subClassOf building:Roofing .
 
-blg-class:SouthFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
-    rdfs:label "South Facing Roof"@en-gb ;
+blg-class:SouthFacingRoofing a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
+    rdfs:label "South Facing Roofing"@en-gb ;
     rdfs:comment "Roofing that faces south."@en-gb ;
     rdfs:subClassOf building:Roofing .
 
-blg-class:EastFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
-    rdfs:label "East Facing Roof"@en-gb ;
+blg-class:EastFacingRoofing a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
+    rdfs:label "East Facing Roofing"@en-gb ;
     rdfs:comment "Roofing that faces east."@en-gb ;
     rdfs:subClassOf building:Roofing .
 
-blg-class:WestFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
-    rdfs:label "West Facing Roof"@en-gb ;
+blg-class:WestFacingRoofing a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
+    rdfs:label "West Facing Roofing"@en-gb ;
     rdfs:comment "Roofing that faces west."@en-gb ;
     rdfs:subClassOf building:Roofing .
 
-blg-class:NorthEastFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
-    rdfs:label "Northeast Facing Roof"@en-gb ;
+blg-class:NorthEastFacingRoofing a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
+    rdfs:label "Northeast Facing Roofing"@en-gb ;
     rdfs:comment "Roofing that faces northeast."@en-gb ;
     rdfs:subClassOf building:Roofing .
 
-blg-class:NorthWestFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
-    rdfs:label "Northwest Facing Roof"@en-gb ;
+blg-class:NorthWestFacingRoofing a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
+    rdfs:label "Northwest Facing Roofing"@en-gb ;
     rdfs:comment "Roofing that faces northwest."@en-gb ;
     rdfs:subClassOf building:Roofing .
 
-blg-class:SouthEastFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
-    rdfs:label "Southeast Facing Roof"@en-gb ;
+blg-class:SouthEastFacingRoofing a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
+    rdfs:label "Southeast Facing Roofing"@en-gb ;
     rdfs:comment "Roofing that faces southeast."@en-gb ;
     rdfs:subClassOf building:Roofing .
 
-blg-class:SouthWestFacingRoof a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
-    rdfs:label "Southwest Facing Roof"@en-gb ;
+blg-class:SouthWestFacingRoofing a rdfs:Class, building:ClassOfRoofingByCompassOrientation ;
+    rdfs:label "Southwest Facing Roofing"@en-gb ;
     rdfs:comment "Roofing that faces southwest."@en-gb ;
     rdfs:subClassOf building:Roofing .
 
@@ -709,43 +709,39 @@ blg-class:SheetRoofing a rdfs:Class, building:ClassOfRoofingByMaterial ;
   
 ########################  Flooring By Insulation  ########################
 
-#InsulatedFloor
-#LimitedFloorInsulation
-#NoInsulationInFloor
-
-blg-class:InsulatedFloor a rdfs:Class, building:ClassOfFlooringByInsulation ;
-  rdfs:label "Insulated Floor"@en-gb ;
+blg-class:InsulatedFlooring a rdfs:Class, building:ClassOfFlooringByInsulation ;
+  rdfs:label "Insulated Flooring"@en-gb ;
   rdfs:comment "A Flooring specification in which insulation is present"@en-gb ;
   rdfs:subClassOf building:Flooring .
 
-blg-class:LimitedFloorInsulation a rdfs:Class, building:ClassOfFlooringByInsulation ;
-  rdfs:label "Limited Floor Insulation"@en-gb ;
+blg-class:LimitedFlooringInsulation a rdfs:Class, building:ClassOfFlooringByInsulation ;
+  rdfs:label "Limited Flooring Insulation"@en-gb ;
   rdfs:comment "A Flooring specification with only limited insulation present"@en-gb ;
   rdfs:subClassOf building:Flooring .
 
-blg-class:NoInsulationInFloor a rdfs:Class, building:ClassOfFlooringByInsulation ;
-  rdfs:label "No Insulation In Floor"@en-gb ;
+blg-class:NoInsulationInFlooring a rdfs:Class, building:ClassOfFlooringByInsulation ;
+  rdfs:label "No Insulation In Flooring"@en-gb ;
   rdfs:comment "A Flooring specification in which no insulation is present in the floor"@en-gb ;
   rdfs:subClassOf building:Flooring .
 
 ######################## Flooring By Construction #########################
 
-blg-class:Solid a rdfs:Class, building:ClassOfFlooringByConstruction ;
+blg-class:SolidFlooring a rdfs:Class, building:ClassOfFlooringByConstruction ;
   rdfs:label "Solid"@en-gb ;
   rdfs:comment "A Flooring construction that is solid and typically in direct contact with the ground or substrate"@en-gb ;
   rdfs:subClassOf building:Flooring .
 
-blg-class:Suspended a rdfs:Class, building:ClassOfFlooringByConstruction ;
-  rdfs:label "Suspended"@en-gb ;
+blg-class:SuspendedFlooring a rdfs:Class, building:ClassOfFlooringByConstruction ;
+  rdfs:label "Suspended Flooring"@en-gb ;
   rdfs:comment "A Flooring construction that is suspended above the ground or supporting structure"@en-gb ;
   rdfs:subClassOf building:Flooring .
 
-blg-class:ToExternalAir a rdfs:Class, building:ClassOfFlooringByConstruction ;
+blg-class:FlooringExposedToExternalAir a rdfs:Class, building:ClassOfFlooringByConstruction ;
   rdfs:label "To External Air"@en-gb ;
   rdfs:comment "A Flooring construction exposed to external air beneath or around the floor"@en-gb ;
   rdfs:subClassOf building:Flooring .
 
-blg-class:ToUnheatedSpace a rdfs:Class, building:ClassOfFlooringByConstruction ;
+blg-class:FlooringExposedToUnheatedSpace a rdfs:Class, building:ClassOfFlooringByConstruction ;
   rdfs:label "To Unheated Space"@en-gb ;
   rdfs:comment "A Flooring construction situated above or adjacent to an unheated space"@en-gb ;
   rdfs:subClassOf building:Flooring .
@@ -779,15 +775,20 @@ blg-class:SingleGlazed a rdfs:Class, building:ClassOfGlazingByPaneCount ;
   rdfs:comment "A Glazing specification that has one pane of glass"@en-gb ;
   rdfs:subClassOf building:Glazing .
 
+blg-class:DoubleGlazed a rdfs:Class, building:ClassOfGlazingByPaneCount ;
+  rdfs:label "Double Glazed"@en-gb ;
+  rdfs:comment "A Glazing specification that has two panes of glass"@en-gb ;
+  rdfs:subClassOf building:Glazing .
+
 blg-class:DoubleGlazedBefore2002 a rdfs:Class, building:ClassOfGlazingByPaneCount ;
   rdfs:label "Double Glazed"@en-gb ;
   rdfs:comment "A Glazing specification that has two panes of glass, but manufactured before 2002"@en-gb ;
-  rdfs:subClassOf building:Glazing .
+  rdfs:subClassOf building:DoubleGlazed .
 
 blg-class:DoubleGlazedAfter2002 a rdfs:Class, building:ClassOfGlazingByPaneCount ;
   rdfs:label "Double Glazed"@en-gb ;
   rdfs:comment "A Glazing specification that has two panes of glass, but manufactured after 2002"@en-gb ;
-  rdfs:subClassOf building:Glazing .
+  rdfs:subClassOf building:DoubleGlazed .
 
 blg-class:TripleGlazed a rdfs:Class, building:ClassOfGlazingByPaneCount ;
   rdfs:label "Triple Glazed"@en-gb ;
@@ -801,20 +802,20 @@ blg-class:QuadrupleGlazed a rdfs:Class, building:ClassOfGlazingByPaneCount ;
 
 ######################### Walling By Material #########################
 
-blg-class:BrickOrConcreteOrStoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
+blg-class:MasonryWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
    rdfs:label "Brick Or Concrete Or Stone Walling"@en-gb ;
-   rdfs:comment "A walling that is made of bricks or stones or concrete blocks or panels glued together with mortar"@en-gb ;
+   rdfs:comment "A walling that is made of bricks or stones or concrete blocks bound together with mortar"@en-gb ;
    rdfs:subClassOf building:Walling .
 
 blg-class:BrickWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
    rdfs:label "Brick Walling"@en-gb ;
    rdfs:comment "A walling that is made of bricks glued together with mortar"@en-gb ;
-   rdfs:subClassOf building:BrickOrConcreteOrStoneWalling .
+   rdfs:subClassOf building:MasonryWalling .
 
 blg-class:ConcreteWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
    rdfs:label "Concrete Walling"@en-gb ;
    rdfs:comment "A walling that is made of blocks or panels of concrete"@en-gb ;
-   rdfs:subClassOf building:BrickOrConcreteOrStoneWalling .
+   rdfs:subClassOf building:MasonryWalling .
 
 blg-class:StoneOrLimestoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
    rdfs:label "Stone or Limestone Walling"@en-gb ;
@@ -824,7 +825,7 @@ blg-class:StoneOrLimestoneWalling a rdfs:Class, building:ClassOfWallingByMateria
 blg-class:StoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
    rdfs:label "Stone Walling"@en-gb ;
    rdfs:comment "A walling that is made of blocks of stone glued together with mortar"@en-gb ;
-   rdfs:subClassOf blg-class:BrickOrConcreteOrStoneWalling, blg-class:StoneOrLimestoneWalling .
+   rdfs:subClassOf blg-class:MasonryWalling, blg-class:StoneOrLimestoneWalling .
 
 blg-class:LimestoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
    rdfs:label "Limestone Walling"@en-gb ;
@@ -906,6 +907,10 @@ blg-class:CobWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
     rdfs:comment "Walling that is made from a natural building material composed of subsoil, water, fibrous organic material (typically straw), and sometimes lime. Cob is a traditional building method, particularly common in regions with suitable soil, and is known for its durability, thermal mass, and ability to regulate humidity."@en-gb ;
    rdfs:subClassOf building:Walling .
 
+blg-class:SystemBuiltWalling a rdfs:Class, building:ClassOfWalling ;
+  rdfs:label "System Built Walling"@en-gb ;
+  rdfs:comment "Walling that is realised using a standardised, pre-designed construction system, typically involving prefabricated or industrially produced components."@en-gb ;
+  rdfs:subClassOf building:Walling .
 
 ######################### Walling By Insulation ######################
 
@@ -924,8 +929,8 @@ blg-class:FilledWallCavityInsulation a rdfs:Class, building:ClassOfWallingByInsu
   rdfs:comment "A Walling specification in which the wall cavity has been filled with insulation"@en-gb ;
   rdfs:subClassOf building:Walling .
 
-blg-class:InsulatedWall a rdfs:Class, building:ClassOfWallingByInsulation ;
-  rdfs:label "Insulated Wall"@en-gb ;
+blg-class:InsulatedWalling a rdfs:Class, building:ClassOfWallingByInsulation ;
+  rdfs:label "Insulated Walling"@en-gb ;
   rdfs:comment "A Walling specification in which insulation is present"@en-gb ;
   rdfs:subClassOf building:Walling .
 
@@ -934,13 +939,13 @@ blg-class:InternalInsulation a rdfs:Class, building:ClassOfWallingByInsulation ;
   rdfs:comment "A Walling specification in which insulation is applied internally"@en-gb ;
   rdfs:subClassOf building:Walling .
 
-blg-class:NoInsulationInWall a rdfs:Class, building:ClassOfWallingByInsulation ;
-  rdfs:label "No Insulation In Wall"@en-gb ;
+blg-class:NoInsulationInWalling a rdfs:Class, building:ClassOfWallingByInsulation ;
+  rdfs:label "No Insulation In Walling"@en-gb ;
   rdfs:comment "A Walling specification in which no insulation is present in the wall"@en-gb ;
   rdfs:subClassOf building:Walling .
 
-blg-class:PartialInsulation a rdfs:Class, building:ClassOfWallingByInsulation ;
-  rdfs:label "Partial Insulation"@en-gb ;
+blg-class:PartiallyInsulatedWalling a rdfs:Class, building:ClassOfWallingByInsulation ;
+  rdfs:label "Partially Insulated Walling"@en-gb ;
   rdfs:comment "A Walling specification in which insulation is present but incomplete or limited"@en-gb ;
   rdfs:subClassOf building:Walling .
 

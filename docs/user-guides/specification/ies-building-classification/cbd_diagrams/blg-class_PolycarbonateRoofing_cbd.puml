@@ -1,15 +1,15 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "ClassOfRoofingByMaterial" << (I,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
-class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
 package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+package building {
+class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfRoofingByMaterial" << (I,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
 }
 package classification {
 class "PolycarbonateRoofing" << (2,#ccccff) classification:GlassOrPolycarbonateRoofing >> #ebe134;text:000000
@@ -18,10 +18,10 @@ note bottom of "PolycarbonateRoofing": 'comment:\nA roofing that is made of shee
 note bottom of "PolycarbonateRoofing": 'label:\nPolycarbonate Roofing'
 }
 "ArtificialFeature" -[#blue]up-|> "Location"
-"Roofing" -[#blue]up-|> "ArtificialFeature"
-"PolycarbonateRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
-"GlassOrPolycarbonateRoofing" -[#blue]up-|> "Roofing"
 "PolycarbonateRoofing" -[#blue]up-|> "GlassOrPolycarbonateRoofing"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+"GlassOrPolycarbonateRoofing" -[#blue]up-|> "Roofing"
+"PolycarbonateRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
 
 hide members
 @enduml

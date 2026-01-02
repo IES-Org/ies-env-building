@@ -2,21 +2,21 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
-class "ElectricityFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
 class "ClassOfEnergyCarrierFlow" << (2,#ccccff) building:ClassOfElement >> #eeeeee;text:000000
-note bottom of "ElectricityFlow": 'label:\nElectricity Flow'
+class "ElectricityFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
 note bottom of "ElectricityFlow": 'comment:\nA `building:EnergyCarrierFlow` that consists of electricity,\nthat is, electrons that move across a conductor; electricity\nper se is neither renewable nor non-renewable, but it can be\nrenewable or non-renewable depending on the primary energy\nsource that is used for its generation'
-}
-package ies {
-class "EventParticipant" << (I,#ccccff) >> #f5c720;text:000000
+note bottom of "ElectricityFlow": 'label:\nElectricity Flow'
 }
 package ies-ext {
 class "Flow" << (C,#ccccff) ies:EventParticipant >> #f5c720;text:000000
 }
+package ies {
+class "EventParticipant" << (I,#ccccff) >> #f5c720;text:000000
+}
+"ElectricityFlow" -[#blue]up-|> "EnergyCarrierFlow"
 "Flow" -[#blue]up-|> "EventParticipant"
 "EnergyCarrierFlow" -[#blue]up-|> "Flow"
-"ElectricityFlow" -[#blue]up-|> "EnergyCarrierFlow"
 "ElectricityFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
 
 hide members

@@ -1,0 +1,175 @@
+@prefix building: <http://example.org/building#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+
+### Fabric insulation
+
+building:ImproveCavityWallInsulation
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Improve cavity wall insulation"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Cavity Wall Insulation; RdSAP: Cavity wall insulation."@en-gb .
+
+building:ImproveSolidWallInsulationInternal
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Improve solid wall insulation – internal (IWI)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Solid Wall Insulation (internal); RdSAP: Solid wall insulation (internal)."@en-gb .
+
+building:ImproveSolidWallInsulationExternal
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Improve solid wall insulation – external (EWI)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Solid Wall Insulation (external); RdSAP: Solid wall insulation (external)."@en-gb .
+
+building:ImproveLoftInsulation
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Improve loft insulation"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Roof/Loft insulation; RdSAP: Loft insulation."@en-gb .
+
+building:ImproveRoomInRoofInsulation
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Improve room-in-roof insulation"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Room-in-roof; RdSAP: Room-in-roof insulation."@en-gb .
+
+building:ImproveFloorInsulation
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Improve floor insulation"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Floor insulation; RdSAP: Floor insulation."@en-gb .
+
+building:ImproveParkHomeInsulation
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Improve park home insulation"@en-gb ;
+    skos:note "Coverage: TM-primary (RdSAP special). PAS/TM: Park Home Insulation; RdSAP: Modelled per conventions, limited/conditional."@en-gb .
+
+### Glazing & doors
+
+building:UpgradeWindowsDoubleOrTripleGlazing
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Upgrade windows (double/triple glazing)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Windows; RdSAP: Glazing improvements."@en-gb .
+
+building:UpgradeExternalDoors
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Upgrade external doors"@en-gb ;
+    skos:note "Coverage: Both (limited in RdSAP). PAS/TM: Doors; RdSAP: Door improvements variably represented via U-values/assumptions."@en-gb .
+
+### Heating
+
+building:ReplaceBoiler
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Replace boiler"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Boiler; RdSAP: Boiler replacement improvement."@en-gb .
+
+building:InstallAirSourceHeatPump
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Install air source heat pump (ASHP)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Other Heating/Microgeneration; RdSAP 10: Heat pumps supported."@en-gb .
+
+building:InstallGroundSourceHeatPump
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Install ground source heat pump (GSHP)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Other Heating/Microgeneration; RdSAP 10: Heat pumps supported."@en-gb .
+
+building:UpgradeHeatingControls
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Upgrade heating controls (programmer/room stat/TRVs/zoning/compensation)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Controls under building services; RdSAP: Heating control improvements."@en-gb .
+
+building:InstallOrUpgradeElectricStorageHeating
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Install or upgrade electric storage heating (incl. high heat retention)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Electric Storage Heating; RdSAP: Electric storage heating options."@en-gb .
+
+building:ConnectToOrUpgradeDistrictHeatingIncluding
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Connect to or upgrade district heating (incl. HIU)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: District Heating; RdSAP: Community/district heating options."@en-gb .
+
+building:UpgradeSecondaryHeating
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Upgrade secondary heating (e.g. room heater, gas/electric fire, wood stove)"@en-gb ;
+    skos:note "Coverage: RdSAP-primary (TM other heating). PAS/TM: Other Heating; RdSAP: Secondary heating recognised, limited improvement recommendations."@en-gb .
+
+### Hot water
+
+building:InsulateHotWaterCylinder
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Insulate hot water cylinder"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Hot water; RdSAP: Cylinder insulation improvement."@en-gb .
+
+building:UpgradeHotWaterSystemOrControls
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Upgrade hot water system / controls"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Hot water; RdSAP: Efficient water heating / controls where supported."@en-gb .
+
+### Ventilation & airtightness
+
+building:InstallMechanicalExtractVentilation
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Install mechanical extract ventilation (MEV)"@en-gb ;
+    skos:note "Coverage: TM-primary (RdSAP partial). PAS/TM: Ventilation systems; RdSAP 10: Expanded inputs; improvement recommendation may be indirect."@en-gb .
+
+building:InstallMechanicalVentilationWithHeatRecovery
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Install mechanical ventilation with heat recovery (MVHR)"@en-gb ;
+    skos:note "Coverage: TM-primary (RdSAP partial). PAS/TM: Heat recovery/MVHR; RdSAP 10: Partial/indirect handling."@en-gb .
+
+building:EnhanceAirtightness
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Enhance airtightness (fabric sealing)"@en-gb ;
+    skos:note "Coverage: TM-primary (RdSAP input). PAS/TM: Fabric QA; RdSAP 10: Accepts measured air test, but not typically a standalone recommendation."@en-gb .
+
+### Renewables & storage
+
+building:InstallSolarPhotovoltaics
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Install solar photovoltaics (PV)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Micro-Generation; RdSAP: Solar PV improvement."@en-gb .
+
+building:InstallSolarThermalHotWater
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Install solar thermal hot water"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Micro-Generation; RdSAP: Solar hot water improvement."@en-gb .
+
+building:InstallBatteryStorage
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Install battery storage"@en-gb ;
+    skos:note "Coverage: TM-only. PAS/TM: Storage referenced; RdSAP: Generally not directly modelled."@en-gb .
+
+### Lighting
+
+building:UpgradeLightingLowEnergy
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Upgrade lighting (low-energy lamps/fixtures)"@en-gb ;
+    skos:note "Coverage: Both. PAS/TM: Lighting; RdSAP: Low energy lighting improvement."@en-gb .
+
+### Appliances
+
+building:ReplaceOrServiceAppliancesEfficientModels
+    a rdfs:Class ;
+    rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:label "Replace or service appliances (efficient models)"@en-gb ;
+    skos:note "Coverage: TM-only. PAS/TM: Appliance intervention area; RdSAP: Appliances not modelled."@en-gb .

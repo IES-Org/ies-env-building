@@ -3,18 +3,18 @@ skinparam linetype ortho
 top to bottom direction 
 package building {
 class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
-class "ElectricitySupplySystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
 class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-note bottom of "ElectricitySupplySystem": 'comment:\nA `building:TechnicalSystem` for the supply of electricity\nto a building.'
+class "ElectricitySupplySystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
 note bottom of "ElectricitySupplySystem": 'label:\nElectricity Supply System'
+note bottom of "ElectricitySupplySystem": 'comment:\nA `building:TechnicalSystem` for the supply of electricity\nto a building.'
 }
 package ies {
 class "State" << (I,#ccccff) >> #f5c720;text:000000
 class "Entity" << (I,#ccccff) >> #ebe134;text:000000
 }
-"ElectricitySupplySystem" -[#blue]up-|> "TechnicalSystem"
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
 "TechnicalSystem" -[#blue]up-|> "Entity"
+"ElectricitySupplySystem" -[#blue]up-|> "TechnicalSystem"
 "TechnicalSystemState" -[#blue]up-|> "State"
 
 hide members

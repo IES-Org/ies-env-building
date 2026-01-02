@@ -1,0 +1,104 @@
+
+@prefix must: <https://mustrd.com/model/> . 
+@prefix test-data: <https://ttp://ies.data.gov.uk/ontology/test/> . 
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . 
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> . 
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> . 
+@prefix ex: <http://example.com> . 
+
+test-data:retrieve_all_epc_assessments
+    a          must:TestSpec ;
+    must:given 
+     
+    [ a must:FileDataset ;
+                    must:fileurl <file://./../../../src/data/data.ttl> ;
+                ] , 
+     
+    [ a must:FileDataset ;
+                    must:fileurl <file://./../../../common/src/ontology/ontology.ttl> ;
+                ] , 
+     
+    [ a must:FileDataset ;
+                    must:fileurl <file://./../../../src/ontology/ies-building1.ttl> ;
+                ]  ; 
+    
+    must:when  [ a must:TextSparqlSource ;
+                    must:queryText """
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+
+prefix building: <http://ies.data.gov.uk/ontology/ies-building1#>
+prefix ies: <http://informationexchangestandard.org/ont/ies/common/>
+prefix ex: <http://example.com>
+select ?subj ?postal_code ?assessment {
+    ?type rdfs:subClassOf* building:StructureUnit .
+    ?subj a ?type .  # all structure units
+    ?assessment ies:assessed ?subj .
+    ?assessment a building:EPCAssessment .  # assessment event    
+    }
+
+                    
+                    """ ;
+                    must:queryType must:SelectSparql ;
+                ];
+    must:then [
+        a must:TableDataset ;
+        must:hasRow [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/PROTO_da6be1e8> ; 
+                ] , 
+        
+                [
+                must:variable "assessment" ;
+                must:boundValue  <http://example.com/EV_4d3a20ce> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/_636> ; 
+                ] , 
+        
+                [
+                must:variable "assessment" ;
+                must:boundValue  <http://example.com/Ass_NP> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/42AlltanPlace> ; 
+                ] , 
+        
+                [
+                must:variable "assessment" ;
+                must:boundValue  <http://example.com/Assessment_0382-1000> ; 
+                
+        
+         ]], [ 
+        
+            must:hasBinding 
+        
+                [
+                must:variable "subj" ;
+                must:boundValue  <http://example.com/6Rosemount> ; 
+                ] , 
+        
+                [
+                must:variable "assessment" ;
+                must:boundValue  <http://example.com/Assessment_0180-2332> ; 
+                
+        
+         ]] 
+        
+    ] . 

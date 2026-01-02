@@ -12,10 +12,10 @@ note bottom of "NonMetropolitanCounty": 'label:\nNon-Metropolitan County'
 package ies {
 class "RegionOfCountry" << (I,#ccccff) >> #ebe134;text:000000
 }
-"EnglishAdministrativeCounty" -[#blue]up-|> "UpperTierLocalAdministrativeRegion"
 "NonMetropolitanCounty" -[#blue]up-|> "EnglishAdministrativeCounty"
 "UpperTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
 "UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
+"EnglishAdministrativeCounty" -[#blue]up-|> "UpperTierLocalAdministrativeRegion"
 
 hide members
 @enduml

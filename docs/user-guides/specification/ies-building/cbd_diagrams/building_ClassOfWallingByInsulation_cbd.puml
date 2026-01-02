@@ -1,25 +1,25 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
-class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
-}
 package ies-ext {
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
 class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
+class "ClassOfLocation" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
 }
 package building {
-class "ClassOfWallingByInsulation" << (C,#ccccff) building:ClassOfWalling >> #34a5eb;text:000000
 class "ClassOfWalling" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
+class "ClassOfWallingByInsulation" << (C,#ccccff) building:ClassOfWalling >> #34a5eb;text:000000
 note bottom of "ClassOfWallingByInsulation": 'comment:\nThe powertype of `building:Walling` By Insulation'
 note bottom of "ClassOfWallingByInsulation": 'label:\nClass Of Walling By Insulation'
 }
-"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
-"ClassOfWalling" -[#blue]up-|> "ClassOfArtificialFeature"
+package ies {
+class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
+}
 "ClassOfLocation" -[#blue]up-|> "ClassOfState"
-"ClassOfWallingByInsulation" -[#blue]up-|> "ClassOfWalling"
 "ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+"ClassOfWalling" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+"ClassOfWallingByInsulation" -[#blue]up-|> "ClassOfWalling"
 
 hide members
 @enduml
