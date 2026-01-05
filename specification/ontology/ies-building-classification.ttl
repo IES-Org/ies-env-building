@@ -332,34 +332,34 @@ blg-class:EnclosedEndOfTerrace a rdfs:Class, building:ClassOfBuildingUnitByBuilt
     rdfs:comment "A Building Unit that is at the end of a row, but has two rather than three external walls.  This could be through some addition like a conservatory."@en-gb ;
     rdfs:subClassOf building:BuildingUnit .
 
-blg-class:EnclosedMidTerrace a building:ClassOfBuildingUnitByBuiltForm ;
+blg-class:EnclosedMidTerrace a rdfs:Class, building:ClassOfBuildingUnitByBuiltForm ;
     rdfs:label "Enclosed Mid Terrace"@en-gb ;
     rdfs:comment "A Building Unit that is not at the end of a row, but has one rather than two external walls.  This could be through some addition like a conservatory."@en-gb ;
     rdfs:subClassOf building:BuildingUnit .
 
 ########################### Building Unit By Dwelling Type ##############################
 
-blg-class:Bungalow a building:ClassOfBuildingUnitByDwellingType ;
+blg-class:Bungalow a rdfs:Class, building:ClassOfBuildingUnitByDwellingType ;
     rdfs:label "Bungalow"@en-gb ;
     rdfs:comment "A `building:BuildingUnit` that is a type of low-rise residential building, typically consisting of a single story or a partial second story built into a sloped roof. Bungalows are characterised by their compact layout, often featuring a broad, covered porch, wide eaves, and a low-pitched roof."@en-gb ;
     rdfs:subClassOf building:BuildingUnit .
 
-blg-class:Flat a building:ClassOfBuildingUnitByDwellingType ;
+blg-class:Flat a rdfs:Class, building:ClassOfBuildingUnitByDwellingType ;
     rdfs:label "Flat"@en-gb ;
     rdfs:comment "A `building:BuildingUnit` that is a unit within a larger building, typically consisting of multiple rooms such as a living area, kitchen, bathroom, and one or more bedrooms. "@en-gb ;
     rdfs:subClassOf building:BuildingUnit .
 
-blg-class:House a building:ClassOfBuildingUnitByDwellingType ;
+blg-class:House a rdfs:Class, building:ClassOfBuildingUnitByDwellingType ;
     rdfs:label "House"@en-gb ;
     rdfs:comment "A `building:BuildingUnit` that is a class of self-contained residential dwelling which designed primarily for living purposes, typically intended to accommodate a single household or family."@en-gb ;
     rdfs:subClassOf building:BuildingUnit .
 
-blg-class:Maisonette a building:ClassOfBuildingUnitByDwellingType ;
+blg-class:Maisonette a rdfs:Class, building:ClassOfBuildingUnitByDwellingType ;
     rdfs:label "Maisonette"@en-gb ;
     rdfs:comment "A `building:BuildingUnit` that is a self-contained residential dwelling that occupies part of a larger `building:Building` and typically spans two or more floors. Maisonettes often have their own private entrance from the outside, rather than a shared hallway or lobby. It combines elements of both a house and an apartment, often featuring internal stairs and sometimes a small outdoor space like a balcony or garden."@en-gb ;
     rdfs:subClassOf building:BuildingUnit .
 
-blg-class:ParkHome a building:ClassOfBuildingUnitByDwellingType ;
+blg-class:ParkHome a rdfs:Class, building:ClassOfBuildingUnitByDwellingType ;
     rdfs:label "Park Home"@en-gb ;
     rdfs:comment "A `building:BuildingUnit` that is a single-storey, detached residential `ies-ext:StructureUnit` situated within private or local authority-run parks."@en-gb ;
     rdfs:subClassOf building:BuildingUnit .
