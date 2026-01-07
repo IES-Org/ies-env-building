@@ -39,3 +39,9 @@ In order to reproduce the results here you need to get the following files into 
 ```
 
 {{ read_csv('woodbine.csv') }}
+
+## List buildings by their south facing roof areas in descending order 
+
+```
+{% include-markdown "../sparql/query4.rq" %}
+```
