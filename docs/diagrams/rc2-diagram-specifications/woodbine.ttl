@@ -1,0 +1,57 @@
+@prefix : <http://ies.data.gov.uk/diagram-specification/> .
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/building-classification/> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+[] a :DiagramSpecification ;
+    rdfs:label "Woodbine Example EPC" ;
+    :diagramDirection "LR" ;
+    :outputTo "woodbine_example_epc" .
+
+:ies_container a :DiagramContainer ;
+    :basedOnNamespace ies: ;
+    rdfs:label "ies-common" ;
+    :containerColour "#eeffff" .
+
+:ies_extention_container a :DiagramContainer ;
+    :basedOnNamespace ies-ext: ;
+    rdfs:label "ies-extension" ;
+    :containerColour "#eeffff" .
+
+:ies_building a :DiagramContainer ;
+    :basedOnNamespace building: ;
+    rdfs:label "building" ;
+    :containerColour "#eeffff" .
+
+:clayer a :DiagramContainer ;
+    :basedOnNamespace blg-class: ;
+    rdfs:label "classification" ;
+    :containerColour "#eeffff" .
+
+:qudt a :DiagramContainer ;
+    :basedOnNamespace unit: ;
+    rdfs:label "qudt" ;
+    :containerColour "#eeffff" .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:EPCAssessment_53Woodbine_2015 .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:Unit53WoodbineIn2015 .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:Unit53WoodbineConstructed .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:EPCResult_53Woodbine_2015 .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:EPC_8835-7022-4639-9107-7906 .

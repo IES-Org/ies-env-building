@@ -51,6 +51,7 @@ ex:Assessment_0382-1000 a building:EPCAssessment ;
 ex:RES_EPC_0382-1000 a building:EnergyPerformanceAssessmentResult ;
     rdfs:label "Energy performance assessment result for 42 Alltan Place, Inverness" ;
     ies:isParticipantIn ex:Assessment_0382-1000 ;
+    building:assessedInEnergyPerformanceBand building:UKDomesticEPC_A ;
     ies:isPartOf ex:EPC_0382-1000 .
 
 iso8601:2025-02-16 a ies:ParticularPeriod ;
@@ -65,7 +66,7 @@ iso8601:2035-02-15 a ies:ParticularPeriod ;
         ies:representationValue "2035-02-15"^^xsd:date
     ] .
 
-ex:EPC_0382-1000 a building:UKDomesticEPC_A ;
+ex:EPC_0382-1000 a building:EnergyPerformanceCertificate ;
     rdfs:label "Energy Performance Certificate for 42 Alltan Place, Inverness" ;
     building:hasLodgementDate iso8601:2025-02-16 ;
     building:epcValidFromDate iso8601:2025-02-16 ;
