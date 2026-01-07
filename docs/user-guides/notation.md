@@ -22,7 +22,7 @@ x can take on the following values:
 
 [^1]: The top level shown is always I as no further super classes are shown
 
-<< xxx >>, where xxx is the immediate super class. [^2]
+<< xxx >> xxx is the immediate super class. [^2]
 
 [^2]: We do not show the supe class stereotype for data instances.
 
