@@ -48,10 +48,12 @@
     :focusNode ex:Unit53WoodbineIn2015 .
 
 [] a :NodeDetailSpecification ;
-    :focusNode ex:Unit53WoodbineConstructed .
-
-[] a :NodeDetailSpecification ;
     :focusNode ex:EPCResult_53Woodbine_2015 .
 
 [] a :NodeDetailSpecification ;
     :focusNode ex:EPC_8835-7022-4639-9107-7906 .
+
+[] a :HierarchySpecification ;
+    :focusNode building:UKDomesticEPC_C ;
+    :direction "up" ;
+    :basedOn rdf:type .
