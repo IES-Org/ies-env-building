@@ -62,9 +62,10 @@ ex:Assessment_0180-2332 a building:EPCAssessment ;  # ies:Event
 ex:RES_EPC_0180-2332 a building:EnergyPerformanceAssessmentResult ;  # ies:EventParticipant
     rdfs:label "Energy performance assessment result for 6 Rosemount Terrace, Aberdeen" ;
     ies:isPartOf ex:EPC_0180-2332 ;
+    building:assessedInEnergyPerformanceBand building:UKDomesticEPC_D ;
     ies:isParticipantIn ex:Assessment_0180-2332 .
 
-ex:EPC_0180-2332 a building:UKDomesticEPC_D ;
+ex:EPC_0180-2332 a  building:EnergyPerformanceCertificate ;
     rdfs:label "Energy Performance Certificate for 6 Rosemount Terrace, Aberdeen" ;
     ies:inLocation ex:Scotland ;
     building:hasLodgementDate iso8601:2025-02-13 ;
