@@ -872,44 +872,6 @@ We provide the following built-in values:
 
 
 
-## building:UKDomesticEPC
-
-
-
-**label:** UK Domestic Energy Performance Certificate (EPC)
-
-**comment:** An `ies:ClassOfIndividualDocument` that is the Energy Performance Certificate (EPC) for a domestic building in the United Kingdom, which provides information about the energy efficiency of the building and recommendations for improvement.
-
-
-
-### ies:ClassOfIndividualDocument
-
-
-**label:** Class Of Individual Document
-
-**comment:** The powertype of IndividualDocument
-
-
-We provide the following built-in values:
-
-
-- building:UKDomesticEPC_G
-
-- building:UKDomesticEPC_F
-
-- building:UKDomesticEPC_E
-
-- building:UKDomesticEPC_A
-
-- building:UKDomesticEPC_B
-
-- building:UKDomesticEPC_C
-
-- building:UKDomesticEPC_D
-
-
-
-
 ## building:Walling
 
 
@@ -1014,20 +976,30 @@ We provide the following built-in values:
 
 
 
-### ies:Identifier
+### building:UkDomesticEnergyPerformanceBand
 
 
-**label:** Identifier
+**label:** A `building:EnergyPerformanceBand
 
-**comment:** A Name that is unique within the specified context
+**comment:** A `building:EnergyPerforanceBand` according to UK Domestic SAP
 
 
 We provide the following built-in values:
 
 
-- _:n6c807707f7fa4f6ba050ec8b29988f2fb1
+- building:UKDomesticEPC_G
 
-- _:n6c807707f7fa4f6ba050ec8b29988f2fb2
+- building:UKDomesticEPC_F
+
+- building:UKDomesticEPC_E
+
+- building:UKDomesticEPC_A
+
+- building:UKDomesticEPC_B
+
+- building:UKDomesticEPC_C
+
+- building:UKDomesticEPC_D
 
 
 
