@@ -1,0 +1,16 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "MeasureValue" << (I,#ccccff) >> #34a5eb;text:000000
+}
+package building {
+class "SAPRatingValue" << (C,#ccccff) ies:MeasureValue >> #34a5eb;text:000000
+note bottom of "SAPRatingValue": 'label:\nSAP Rating Value'
+note bottom of "SAPRatingValue": 'comment:\nA `ies:MeasureValue` that is the result of the SAP Rating\nCalculation'
+note bottom of "SAPRatingValue": 'altLabel:\nCurrent SAP Score'
+}
+"SAPRatingValue" -[#blue]up-|> "MeasureValue"
+
+hide members
+@enduml

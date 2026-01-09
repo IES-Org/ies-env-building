@@ -1,0 +1,18 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
+class "RdSAP" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
+note bottom of "RdSAP": 'comment:\nA `building:EnergyPerformanceAssessment` that uses the\nReduced Data Standard Assessment Procedure (RdSAP) - a\nsimplified version of the SAP - used for residential\nproperties.'
+note bottom of "RdSAP": 'note:\nOften abbreviated rdSAP'
+note bottom of "RdSAP": 'label:\nReduced Data Standard Assessment Procedure'
+}
+package ies {
+class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
+}
+"RdSAP" -[#blue]up-|> "EnergyPerformanceAssessment"
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+
+hide members
+@enduml

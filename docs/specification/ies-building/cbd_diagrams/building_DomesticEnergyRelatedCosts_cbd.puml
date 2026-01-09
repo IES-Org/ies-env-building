@@ -1,0 +1,19 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "DomesticEnergyRelatedCosts" << (C,#ccccff) building:CostEstimate >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
+class "CostEstimate" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
+note bottom of "DomesticEnergyRelatedCosts": 'label:\nDomestic Energy Related Costs'
+note bottom of "DomesticEnergyRelatedCosts": 'comment:\nA `building:CostEstimate` that is an estimate of the\nenergy-related costs for a domestic `building:BuildingUnit`.'
+}
+package ies {
+class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
+}
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"CostEstimate" -[#blue]up-|> "EnergyPerformanceAssessment"
+"DomesticEnergyRelatedCosts" -[#blue]up-|> "CostEstimate"
+
+hide members
+@enduml

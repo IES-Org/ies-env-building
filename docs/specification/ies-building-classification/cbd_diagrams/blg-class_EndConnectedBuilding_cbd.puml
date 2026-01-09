@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package classification {
+class "EndConnectedBuilding" << (2,#ccccff) building:Building >> #ebe134;text:000000
+note bottom of "EndConnectedBuilding": 'label:\nEnd Connected Building'
+note bottom of "EndConnectedBuilding": 'comment:\nA Building that is connected to one or more of its\nneighbours at its end'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package building {
+class "ClassOfBuildingByConnectivity" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
+class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
+"EndConnectedBuilding" -[#blue]up-|> "Building"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Building" -[#blue]up-|> "ArtificialFeature"
+"EndConnectedBuilding" -[#red,dashed]up-> "ClassOfBuildingByConnectivity"
+
+hide members
+@enduml

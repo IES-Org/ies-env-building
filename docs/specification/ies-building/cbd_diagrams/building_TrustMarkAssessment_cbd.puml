@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "TrustMarkAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
+note bottom of "TrustMarkAssessment": 'label:\nTrustMark Assessment'
+note bottom of "TrustMarkAssessment": 'comment:\nAn `ies:Assessment` that assesses the state of a building in\nthe UK using the TrustMark quality scheme for home\nimprovements.'
+}
+package ies {
+class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
+}
+"TrustMarkAssessment" -[#blue]up-|> "Assessment"
+
+hide members
+@enduml

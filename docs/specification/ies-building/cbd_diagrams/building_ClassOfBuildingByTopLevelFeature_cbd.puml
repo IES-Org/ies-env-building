@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "ClassOfBuilding" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
+class "ClassOfBuildingByTopLevelFeature" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
+note bottom of "ClassOfBuildingByTopLevelFeature": 'comment:\nThe powertype of `building:Building` by its most prominent\nphysical or structural feature observable via satellite\nimaging.'
+note bottom of "ClassOfBuildingByTopLevelFeature": 'label:\nClass Of Building By Top Level Feature'
+}
+package ies {
+class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
+}
+package ies-ext {
+class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
+}
+"ClassOfBuildingByTopLevelFeature" -[#blue]up-|> "ClassOfBuilding"
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+"ClassOfBuilding" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+
+hide members
+@enduml

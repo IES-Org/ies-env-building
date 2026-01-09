@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
+class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
+class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
+class "UpgradeSecondaryHeating" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
+note bottom of "UpgradeSecondaryHeating": 'note:\nCoverage: RdSAP-primary (TM other heating). PAS/TM: Other\nHeating; RdSAP: Secondary heating recognised, limited\nimprovement recommendations.'
+note bottom of "UpgradeSecondaryHeating": 'label:\nUpgrade secondary heating (e.g. room heater, gas/electric\nfire, wood stove)'
+}
+package ies {
+class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
+}
+"UpgradeSecondaryHeating" -[#blue]up-|> "EnergyEfficiencyProject"
+"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
+"RenovationProject" -[#blue]up-|> "ConstructionProject"
+"ConstructionProject" -[#blue]up-|> "Event"
+
+hide members
+@enduml

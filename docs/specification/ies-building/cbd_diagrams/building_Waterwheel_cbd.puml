@@ -1,0 +1,19 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "Waterwheel" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "Waterwheel": 'comment:\nAn `ies-ext:ArtificialFeature` that is a large wheel driven\nby flowing water to transmit mechanical power.'
+note bottom of "Waterwheel": 'label:\nWaterwheel'
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Waterwheel" -[#blue]up-|> "ArtificialFeature"
+
+hide members
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "ClassOfEnergyCarrierFlow" << (2,#ccccff) building:ClassOfElement >> #eeeeee;text:000000
+class "RenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
+class "WoodFlow" << (2,#ccccff) building:RenewableEnergyCarrierFlow >> #f5c720;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
+class "WoodLogsFlow" << (2,#ccccff) building:WoodFlow >> #f5c720;text:000000
+note bottom of "WoodLogsFlow": 'comment:\nA `building:WoodFlow` that comes in medium-sized,\nhand-portable chunks'
+note bottom of "WoodLogsFlow": 'label:\nWood Logs Flow'
+}
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+}
+package ies-ext {
+class "Flow" << (C,#ccccff) ies:State >> #f5c720;text:000000
+}
+"WoodLogsFlow" -[#blue]up-|> "WoodFlow"
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
+"RenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"WoodLogsFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
+"WoodFlow" -[#blue]up-|> "RenewableEnergyCarrierFlow"
+"Flow" -[#blue]up-|> "State"
+
+hide members
+@enduml

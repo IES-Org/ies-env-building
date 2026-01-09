@@ -1,0 +1,23 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
+}
+package ies-ext {
+class "ClassOfLocation" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
+}
+package building {
+class "ClassOfGlazing" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
+note bottom of "ClassOfGlazing": 'comment:\nThe powertype of `building:Glazing`. Instances of this class\nprovide orthogonal categorisations of glazing extents, such\nas by pane count (single, double, triple), frame material,\nor thermal performance.'
+note bottom of "ClassOfGlazing": 'label:\nClass Of Glazing'
+}
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+"ClassOfGlazing" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+
+hide members
+@enduml

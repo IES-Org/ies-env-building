@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "EnglishAdministrativeCounty" << (C,#ccccff) building:UpperTierLocalAdministrativeRegion >> #ebe134;text:000000
+class "UKLocalAdministrativeRegion" << (C,#ccccff) ies:RegionOfCountry >> #ebe134;text:000000
+class "UpperTierLocalAdministrativeRegion" << (C,#ccccff) building:UKLocalAdministrativeRegion >> #ebe134;text:000000
+class "NonMetropolitanCounty" << (C,#ccccff) building:EnglishAdministrativeCounty >> #ebe134;text:000000
+note bottom of "NonMetropolitanCounty": 'comment:\nA `building:EnglishAdministrativeCounty` county that does\nnot correspond to one large town or city, and typically\nencompasses various settlements and rural areas'
+note bottom of "NonMetropolitanCounty": 'label:\nNon-Metropolitan County'
+}
+package ies {
+class "RegionOfCountry" << (I,#ccccff) >> #ebe134;text:000000
+}
+"UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
+"NonMetropolitanCounty" -[#blue]up-|> "EnglishAdministrativeCounty"
+"EnglishAdministrativeCounty" -[#blue]up-|> "UpperTierLocalAdministrativeRegion"
+"UpperTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
+
+hide members
+@enduml

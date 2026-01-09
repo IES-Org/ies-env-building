@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "Windmill" << (C,#ccccff) building:Building >> #ebe134;text:000000
+note bottom of "Windmill": 'label:\nWindmill'
+note bottom of "Windmill": 'comment:\nA `building:Building` that is designed to be wind‑driven for\nmilling or pumping and typically comprises an occupiable\ntower with sails.'
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Building" -[#blue]up-|> "ArtificialFeature"
+"Windmill" -[#blue]up-|> "Building"
+
+hide members
+@enduml

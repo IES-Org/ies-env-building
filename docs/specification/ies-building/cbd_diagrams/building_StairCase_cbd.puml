@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "ClassOfStairCase" << (I,#ccccff) >> #eeeeee;text:000000
+class "StairCase" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "StairCase": 'comment:\nAn `ies-ext:ArtificialFeature` consisting of a flight or\nseries of flights of steps, with or without landings,\ndesigned to allow passage between different elevations\nwithin or between structures.'
+note bottom of "StairCase": 'label:\nStaircase'
+}
+package https {
+class "IfcStair" << (I,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+"StairCase" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"StairCase" -[#red,thickness=2]up-> "ClassOfStairCase"
+"StairCase" --> "IfcStair" : "seeAlso"
+
+hide members
+@enduml

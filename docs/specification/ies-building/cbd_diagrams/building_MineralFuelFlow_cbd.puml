@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+}
+package building {
+class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
+class "MineralFuelFlow" << (2,#ccccff) building:NonRenewableEnergyCarrierFlow >> #f5c720;text:000000
+class "NonRenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
+class "ClassOfEnergyCarrierFlow" << (2,#ccccff) building:ClassOfElement >> #eeeeee;text:000000
+note bottom of "MineralFuelFlow": 'label:\nMineral Fuel Flow'
+note bottom of "MineralFuelFlow": "comment:\nA `building:EnergyCarrierFlow`n that consists of naturally\noccurring, energy-rich matter coming from the Earth's crust"
+}
+package ies-ext {
+class "Flow" << (C,#ccccff) ies:State >> #f5c720;text:000000
+}
+"Flow" -[#blue]up-|> "State"
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
+"MineralFuelFlow" -[#blue]up-|> "NonRenewableEnergyCarrierFlow"
+"NonRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"MineralFuelFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
+
+hide members
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "CommunityCentralHeatingSystem" << (C,#ccccff) building:CentralHeatingSystem >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+class "HeatingSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+class "CentralHeatingSystem" << (C,#ccccff) building:HeatingSystem >> #ebe134;text:000000
+note bottom of "CommunityCentralHeatingSystem": 'comment:\nA central heating system that is designed for heating a\ngroup of structure units'
+note bottom of "CommunityCentralHeatingSystem": 'label:\nCommunity Central Heating System'
+}
+package ies {
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+}
+"CommunityCentralHeatingSystem" -[#blue]up-|> "CentralHeatingSystem"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"CentralHeatingSystem" -[#blue]up-|> "HeatingSystem"
+"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
+
+hide members
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package building {
+class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfRoofingByMaterial" << (I,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+}
+package classification {
+class "AsbestosRoofing" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
+note bottom of "AsbestosRoofing": 'comment:\nA roofing that is made of tiles or sheets of asbestos'
+note bottom of "AsbestosRoofing": 'label:\nAsbestos Roofing'
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+"AsbestosRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
+"AsbestosRoofing" -[#blue]up-|> "Roofing"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+
+hide members
+@enduml

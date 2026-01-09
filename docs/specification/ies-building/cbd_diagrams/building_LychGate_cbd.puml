@@ -1,0 +1,19 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package building {
+class "LychGate" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "LychGate": 'label:\nLych Gate'
+note bottom of "LychGate": 'comment:\nAn `ies-ext:ArtificialFeature` that is a roofed gateway\ntypically at the entrance to a churchyard.'
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"LychGate" -[#blue]up-|> "ArtificialFeature"
+
+hide members
+@enduml

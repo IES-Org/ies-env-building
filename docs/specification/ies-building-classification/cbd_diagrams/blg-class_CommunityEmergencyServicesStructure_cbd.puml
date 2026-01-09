@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-ext {
+class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "StructureByUse" << (I,#ccccff) >> #eeeeee;text:000000
+class "Structure" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+}
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+}
+package classification {
+class "CommunityEmergencyServicesStructure" << (2,#ccccff) ies-ext:Structure >> #ebe134;text:000000
+note bottom of "CommunityEmergencyServicesStructure": 'label:\nCommunity Emergency Services Structure'
+note bottom of "CommunityEmergencyServicesStructure": 'comment:\nA `ies:Structure` that is primarily used for community\nemergency services, such as fire stations, police stations,\nor emergency response centers.'
+}
+"Structure" -[#blue]up-|> "Entity"
+"CommunityEmergencyServicesStructure" -[#red,dashed]up-> "StructureByUse"
+"Structure" -[#blue]up-|> "StructureState"
+"CommunityEmergencyServicesStructure" -[#blue]up-|> "Structure"
+"StructureState" -[#blue]up-|> "State"
+
+hide members
+@enduml

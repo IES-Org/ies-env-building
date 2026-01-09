@@ -1,0 +1,29 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "ClassOfEnergyCarrierFlow" << (2,#ccccff) building:ClassOfElement >> #eeeeee;text:000000
+class "NonRenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
+class "CoalFlow" << (2,#ccccff) building:MineralFuelFlow >> #f5c720;text:000000
+class "SmokelessCoalFlow" << (2,#ccccff) building:CoalFlow >> #f5c720;text:000000
+class "MineralFuelFlow" << (2,#ccccff) building:NonRenewableEnergyCarrierFlow >> #f5c720;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
+note bottom of "SmokelessCoalFlow": 'comment:\nA `building:CoalFlow` that consists of coal that tends to\nemit little or no smoke during combustion'
+note bottom of "SmokelessCoalFlow": 'label:\nSmokeless Coal Flow'
+}
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+}
+package ies-ext {
+class "Flow" << (C,#ccccff) ies:State >> #f5c720;text:000000
+}
+"SmokelessCoalFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
+"SmokelessCoalFlow" -[#blue]up-|> "CoalFlow"
+"NonRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"MineralFuelFlow" -[#blue]up-|> "NonRenewableEnergyCarrierFlow"
+"CoalFlow" -[#blue]up-|> "MineralFuelFlow"
+"Flow" -[#blue]up-|> "State"
+
+hide members
+@enduml

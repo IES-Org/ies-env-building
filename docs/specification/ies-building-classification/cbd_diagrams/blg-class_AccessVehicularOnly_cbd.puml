@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "ClassOfAccessPointByAccessMode" << (C,#ccccff) building:ClassOfAccessPoint >> #34a5eb;text:000000
+class "AccessPoint" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package classification {
+class "AccessVehicularOnly" << (2,#ccccff) building:AccessPoint >> #ebe134;text:000000
+note bottom of "AccessVehicularOnly": "comment:\nAn instance of `building:ClassOfAccessPointByAccessMode`\ncorresponding to OS NGD `accessmodevalue` 'Vehicular' — an\nentrance/exit location for vehicles only."
+note bottom of "AccessVehicularOnly": 'label:\nAccess Vehicular Only'
+}
+"AccessVehicularOnly" -[#blue]up-|> "AccessPoint"
+"AccessPoint" -[#blue]up-|> "Location"
+"AccessVehicularOnly" -[#red,dashed]up-> "ClassOfAccessPointByAccessMode"
+
+hide members
+@enduml

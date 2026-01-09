@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package classification {
+class "Prebuilding" << (2,#ccccff) building:Building >> #ebe134;text:000000
+note bottom of "Prebuilding": 'label:\nPrebuild'
+note bottom of "Prebuilding": 'comment:\nA Building that is is under construction, reconstruction, or\nredevelopment.'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package building {
+class "ClassOfBuildingByBuiltStatus" << (I,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
+class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Prebuilding" -[#red,dashed]up-> "ClassOfBuildingByBuiltStatus"
+"Building" -[#blue]up-|> "ArtificialFeature"
+"Prebuilding" -[#blue]up-|> "Building"
+
+hide members
+@enduml

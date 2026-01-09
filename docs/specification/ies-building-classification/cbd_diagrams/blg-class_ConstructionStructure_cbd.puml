@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+}
+package classification {
+class "ConstructionStructure" << (2,#ccccff) ies-ext:Structure >> #ebe134;text:000000
+note bottom of "ConstructionStructure": 'comment:\nA `ies:Structure` that is actively involved in the\nconstruction process, such as scaffolding, cranes, or\ntemporary buildings used on construction sites.'
+note bottom of "ConstructionStructure": 'label:\nConstruction Structure'
+}
+package ies-ext {
+class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "Structure" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+class "StructureByUse" << (I,#ccccff) >> #eeeeee;text:000000
+}
+"Structure" -[#blue]up-|> "Entity"
+"Structure" -[#blue]up-|> "StructureState"
+"ConstructionStructure" -[#red,dashed]up-> "StructureByUse"
+"StructureState" -[#blue]up-|> "State"
+"ConstructionStructure" -[#blue]up-|> "Structure"
+
+hide members
+@enduml

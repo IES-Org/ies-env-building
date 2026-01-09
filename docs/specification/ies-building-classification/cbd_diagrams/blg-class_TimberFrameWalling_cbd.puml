@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package classification {
+class "TimberFrameWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
+note bottom of "TimberFrameWalling": 'label:\nTimber Frame Walling'
+note bottom of "TimberFrameWalling": 'comment:\nA walling that consists of a frame of timber studs cladded\nwith various materials'
+}
+package building {
+class "Walling" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfWallingByMaterial" << (I,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+"TimberFrameWalling" -[#blue]up-|> "Walling"
+"Walling" -[#blue]up-|> "ArtificialFeature"
+"TimberFrameWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
+"ArtificialFeature" -[#blue]up-|> "Location"
+
+hide members
+@enduml

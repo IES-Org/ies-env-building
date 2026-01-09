@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package building {
+class "BuildingUnit" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfBuildingUnitByBuiltForm" << (C,#ccccff) building:ClassOfBuildingUnit >> #34a5eb;text:000000
+}
+package classification {
+class "EndOfTerraceBuildingUnit" << (2,#ccccff) building:BuildingUnit >> #ebe134;text:000000
+note bottom of "EndOfTerraceBuildingUnit": 'comment:\nA Building Unit that is a residence located at the end of a\nrow of connected residences, sharing one common wall with\nanother residence.'
+note bottom of "EndOfTerraceBuildingUnit": 'label:\nEnd Of Terrace Building Unit'
+}
+"EndOfTerraceBuildingUnit" -[#blue]up-|> "BuildingUnit"
+"BuildingUnit" -[#blue]up-|> "ArtificialFeature"
+"EndOfTerraceBuildingUnit" -[#red,dashed]up-> "ClassOfBuildingUnitByBuiltForm"
+"ArtificialFeature" -[#blue]up-|> "Location"
+
+hide members
+@enduml

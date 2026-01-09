@@ -1,0 +1,17 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "StandardAssessmentProcedure" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
+note bottom of "StandardAssessmentProcedure": 'label:\nStandard Assessment Procedure'
+note bottom of "StandardAssessmentProcedure": "comment:\nA `building:EnergyPerformanceAssessment` that uses the\nStandard Assessment Procedure (SAP) which is the UK\nGovernment's recommended method for measuring the energy\nrating of residential properties."
+}
+package ies {
+class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
+}
+"StandardAssessmentProcedure" -[#blue]up-|> "EnergyPerformanceAssessment"
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+
+hide members
+@enduml
