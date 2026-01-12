@@ -20,17 +20,7 @@ WHERE {
    ?household_type a building:ClassOfHousehold .
 }
 
-# 2. Was 158 Constable Avenue a rented or a owner occupied dwelling from 2020 to 2024?
-
-SELECT ?occupancy_type
-WHERE {
-   ?dwelling ies:isState ex:158_Constable_Avenue .
-   ?dwelling ies:inPeriod ex:2020_2024 .
-   ?dwelling a ?occupancy_type .
-   ?occupancy_type a building:DwellingByOccupancy .
-}
-
-# 3. Who owned 158 Constable Avenue from 2020 to 2024?
+# 2. Who owned 158 Constable Avenue from 2020 to 2024?
 
 SELECT ?owner
 WHERE {
@@ -40,7 +30,7 @@ WHERE {
    ?dwelling ies:inPeriod ex:2020_2024 .
 }
 
-# 4. What persons have been residing at 158 Constable Avenue from 2020 to 2024?
+# 3. What persons have been residing at 158 Constable Avenue from 2020 to 2024?
 
 SELECT ?person
 WHERE {
@@ -64,7 +54,7 @@ WHERE {
    }
 }
 
-# 6. What children - if any - have been member of the household living at 158 Constable Avenue from 2020 to 2024?
+# 4. What children - if any - have been member of the household living at 158 Constable Avenue from 2020 to 2024?
 
 SELECT ?child
 WHERE {
@@ -78,7 +68,7 @@ WHERE {
    ?dwelling ies:inPeriod ex:2020_2024 .
 }
 
-# 7. What married people - if any - have been member of the household living at 158 Constable Avenue from 2020 to 2024?
+# 5. What married people - if any - have been member of the household living at 158 Constable Avenue from 2020 to 2024?
 
 SELECT ?spouse_1 ?spouse_2
 WHERE {
@@ -94,7 +84,7 @@ WHERE {
    ?spouse_2 ies:isPartOf ?household .
 }
 
-# 8. What type of couple are Jack and Jill Smith?
+# 6. What type of couple are Jack and Jill Smith?
 
 SELECT ?couple_type
 WHERE {
@@ -108,7 +98,7 @@ WHERE {
    ?couple_type a building:ClassOfCouple .
 }
 
-# 9. What's the age category of the members of the household occupying 158 Constable Avenue from 2020 to 2024?
+# 7. What's the age category of the members of the household occupying 158 Constable Avenue from 2020 to 2024?
 
 SELECT ?member ?age_category
 WHERE {
@@ -121,4 +111,14 @@ WHERE {
    ?member ies:isStateOf ?person_state .
    ?person_state a ?age_category .
    ?age_category a building:AgeCategory .
+}
+
+# 8. Was 158 Constable Avenue a rented or a owner occupied dwelling from 2020 to 2024?
+
+SELECT ?occupancy_type
+WHERE {
+   ?dwelling ies:isState ex:158_Constable_Avenue .
+   ?dwelling ies:inPeriod ex:2020_2024 .
+   ?dwelling a ?occupancy_type .
+   ?occupancy_type a building:DwellingByOccupancy .
 }
