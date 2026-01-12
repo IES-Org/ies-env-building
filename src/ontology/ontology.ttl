@@ -19,6 +19,11 @@ building:Household a rdfs:Class, ies:ClassOfElement ;
    ies:powertype building:ClassOfHousehold ;
    rdfs:subClassOf ies:ResponsibleActor .
 
+building:ClassOfHousehold a rdfs:Class, ies:ClassOfClassOfElement ;
+   rdfs:label "Class Of Household" ;
+   rdfs:comment "A class of households - that is, a subclass of building:Household" ;
+   rdfs:subClassOf building:ClassOfElement .
+
 building:Couple a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Couple" ;
    rdfs:comment "An organisation whose members are two person states who have a legal or informal commitment in the form of marriage, civil partnership, or cohabitation" ;
