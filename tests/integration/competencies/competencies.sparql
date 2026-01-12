@@ -26,9 +26,10 @@ WHERE {
 
 SELECT ?owner
 WHERE {
-   ?owner ies:inPossessionOf ?state .
-   ?state ies:isStateOf ex:158_Constable_Avenue .
-   ?state ies:inPeriod ex:2020_2024 .
+   ?owner_state ies:inPossessionOf ?dwelling .
+   ?owner_state ies:isStateOf ?owner .
+   ?dwelling ies:isStateOf ex:158_Constable_Avenue .
+   ?dwelling ies:inPeriod ex:2020_2024 .
 }
 
 # 4. What persons have been residing at 158 Constable Avenue from 2020 to 2024?
@@ -69,7 +70,7 @@ WHERE {
    ?dwelling ies:inPeriod ex:2020_2024 .
 }
 
-# 7. What married couple - if any - has been member of the household living at 158 Constable Avenue from 2020 to 2024?
+# 7. What married people - if any - have been member of the household living at 158 Constable Avenue from 2020 to 2024?
 
 SELECT ?spouse_1 ?spouse_2
 WHERE {
@@ -89,7 +90,9 @@ WHERE {
 
 SELECT ?couple_type
 WHERE {
+   ?spouse_1 a building:Spouse .
    ?spouse_1 ies:isStateOf ex:Jack_Smith .
+   ?spouse_2 a building:Spouse .
    ?spouse_2 ies:isStateOf ex:Jill_Smith .
    ?spouse_1 ies:isPartOf ?couple .
    ?spouse_2 ies:isPartOf ?couple .
@@ -107,7 +110,7 @@ WHERE {
    ?household ies:residesIn ?dwelling .
    ?dwelling ies:isStateOf ex:158_Constable_Avenue .
    ?dwelling ies:inPeriod ex:2020_2024 .
-   ?member ies:isStateOf ?child_or_adult .
-   ?child_or_adult a ?age_category .
+   ?member ies:isStateOf ?person_state .
+   ?person_state a ?age_category .
    ?age_category a building:AgeCategory .
 }
