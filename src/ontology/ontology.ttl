@@ -132,17 +132,17 @@ building:Lodger a rdfs:Class, ies:ClassOfElement ;
    rdfs:comment "A member of a household who (i) does not own the dwelling, and (ii) resides at the dwelling sharing the common areas and the kitchen facilities with one or more of the owners; in the United Kingdom, lodging is regulated by lodger agreements, which are different from tenancy agreements; lodgers typically enjoy less legal protection compared to tenants" ;
    rdfs:subClassOf ies:Member .
 
-building:OwnerOccupiedDwelling a rdfs:Class, ies:ClassOfElement ;
+building:OwnerOccupiedDwelling a rdfs:Class, building:DwellingByOccupancy ;
    rdfs:label "Owner-Occupied Dwelling" ;
    rdfs:comment "A non-vacant dwelling that has among its residents at least one of its owners" ;
    rdfs:subClassOf building:Dwelling .
 
-building:NonOwnerOccupiedDwelling a rdfs:Class, ies:ClassOfElement ;
+building:NonOwnerOccupiedDwelling a rdfs:Class, building:DwellingByOccupancy ;
    rdfs:label "Non-Owner-Occupied Dwelling" ;
    rdfs:comment "A non-vacant dwelling that does not have any of its owners among its residents" ;
    rdfs:subClassOf building:Dwelling .
 
-building:RentedDwelling a rdfs:Class, ies:ClassOfElement ;
+building:RentedDwelling a rdfs:Class, building:DwellingByOccupancy ;
    rdfs:label "Rented Dwelling" ;
    rdfs:comment "A non-vacant dwelling that is only occupied by tenants" ;
    rdfs:subClassOf building:Dwelling .
