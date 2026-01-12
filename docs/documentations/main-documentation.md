@@ -82,9 +82,11 @@ WHERE {
 
 In the previous sections, have been talking of groups like households and couples as organisations (`ies:Organisation`). For referring to the people who participate or fill some role in those groups, we have been talking informally of "members". In this section, we are going to analyse and regiment the concept of an organisation's member more rigorously.
 
-We propose to define a specialised class `ies-ext:Member`, which given its generality is best added under the `ies-ext:` namespace. Since organisations typically have persons - in IES's terms, person states - as members, one might think of modelling `ies-ext:Member` as a direct subclass of `ies:PersonState`. However, it is worth considering that there are also organisations that have as members other organisations: for example, international organisations like the United Nations or the European Union have as members governments or states, which are themselves organisations. Since `ies-ext:Member` is going to be a top-level concept, we propose to stay as broad and future-proof as possible, treating it as a direct subclass of `ies:ResponsibleActor`: this leaves open the possibility that an organisation or organisation state is member of another organisation.
+We propose to define a specialised class `ies-ext:Member`, which given its generality is best added under the `ies-ext:` namespace. Since organisations typically have persons - in IES's terms, person states - as members, one might think of modelling `ies-ext:Member` as a direct subclass of `ies:PersonState`. However, it is worth considering that there are also organisations that have as members other organisations: for example, international organisations like the United Nations or the European Union have as members governments or states, which are themselves organisations. Since `ies-ext:Member` is going to be a top-level concept, we propose to stay as broad and future-proof as possible, treating it as a direct subclass of `ies:ResponsibleActor`: this leaves open the possibility that an organisation or organisation state is member of another organisation. 
 
 In addition to these core concepts, we also propose to define a few subclasses of `ies-ext:Member`, like `building:CoupleMember`; this will have further subclasses, such as `building:Spouse`, `building:CivilPartner`, and `building:CohabitingPartner`, which group couple members depending on the type of commitment that they have entered. Another subclass that is useful to add is `building:Lodger`, which is going to encompass those person states who reside at a dwelling sharing common areas and kitchen facilities with the dwelling's owner(s).
+
+### 4.1 Members and Other Parts 
 
 Ontologically, the main gain brought by the addition of the class `building:Member` is that it enables us to represent the structure of an organisation making up the shortcomings of parthood. In IES, the constitution of compound elements (`ies:Element`) is analysed using the relation `ies:isPartOf`: consequently, an organisation will have persons or person states as parts. Since parthood is a transitive relation, if a person is part of an organisation then the parts of that person - for example, their bodily organs - are also parts of the organisation in question. However, even if John Doe is member of an organisation, it does not follow that his liver and his heart are members of that organisation. The class `ies-ext:Member` comes to our aid, preventing us from putting on the same level organisation members and their parts. Suppose that Jack Smith is part of a household: since parthood is transitive, his liver and his heart will also be parts of the household; the difference is that Jack will also be an instance of `ies-ext:Member`, whereas his liver and his heart will not. This formalism allows us to regiment the platitude that persons are members of organisations, but their bodily parts are not.
 
@@ -100,6 +102,26 @@ ex:Jack_2020_2024 a ies-ext:Member ;
 ```
 
 In addition to `ies-ext:Member` and its subclasses, we also propose to introduce the cognate class `building:Tenant`: a tenant will be a person state who resides at a dwelling without owning it and while paying a rent to the owners - without the owner living on-site. Since there are also lonely tenants, who are not member of a many-person household, `building:Tenant` will not be a subclass of `ies-ext:Member`; instead, it will be a direct subclass of `ies:PersonState`.
+
+### 4.2 Changing Members
+
+It is worth stressing that while some organisations - like couples - cannot change their members over the course of their existence, other organisations - like households - can change their members: with this in mind, we have to admit the possibility that a person state is member not of an organisation *per se*, but rather of an organisation state. For example, suppose that Bob Wells joins temporarily a household as a lodger:
+
+```
+ex:Bob_Wells a ies:Person .
+
+ex:134_Russell_Way_Household a building:Household .
+
+ex:2010-2012 a ies:Period .
+
+ex:134_Russell_Way_Household_2010-2012 a ies:OrganisationState ;
+    ies:isPartOf 134_Russell_Way_2010-2012 ;
+    ies:inPeriod ex:2010-2012 .
+
+ex:Bob_Wells_2010-2012 a building:Lodger ;
+    ies:isPartOf 134_Russell_Way_2010-2012 ;
+    ies:inPeriod ex:2010-2012 .
+```
 
 
 ### 4.1 Children and Adults
