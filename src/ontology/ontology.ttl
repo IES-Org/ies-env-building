@@ -146,3 +146,15 @@ building:RentedDwelling a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Rented Dwelling" ;
    rdfs:comment "A non-vacant dwelling that is only occupied by tenants" ;
    rdfs:subClassOf building:Dwelling .
+
+building:Dwelling ies:powertype building:ClassOfDwelling .
+
+building:ClassOfDwelling a rdfs:Class, ies:ClassOfClassOfElement ;
+   rdfs:label "Class Of Dwelling" ;
+   rdfs:comment "A class of dwellings - that is, a subclass of building:Dwelling" ;
+   rdfs:subClassOf ies:ClassOfElement .
+
+building:DwellingByOccupancy a rdfs:Class, ies:ClassOfClassOfElement ;
+   rdfs:label "Dwelling By Occupancy" ;
+   rdfs:comment "A class of dwellings that groups dwellings according to whether and how they are occupied by residents" ;
+   rdfs:subClassOf building:ClassOfDwelling .
