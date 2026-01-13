@@ -132,21 +132,6 @@ building:Lodger a rdfs:Class, ies:ClassOfElement ;
    rdfs:comment "A member of a household who (i) does not own the dwelling, and (ii) resides at the dwelling sharing the common areas and the kitchen facilities with one or more of the owners; in the United Kingdom, lodging is regulated by lodger agreements, which are different from tenancy agreements; lodgers typically enjoy less legal protection compared to tenants" ;
    rdfs:subClassOf ies:Member .
 
-building:OwnerOccupiedDwelling a rdfs:Class, building:DwellingByOccupancy ;
-   rdfs:label "Owner-Occupied Dwelling" ;
-   rdfs:comment "A non-vacant dwelling that has among its residents at least one of its owners" ;
-   rdfs:subClassOf building:Dwelling .
-
-building:NonOwnerOccupiedDwelling a rdfs:Class, building:DwellingByOccupancy ;
-   rdfs:label "Non-Owner-Occupied Dwelling" ;
-   rdfs:comment "A non-vacant dwelling that does not have any of its owners among its residents" ;
-   rdfs:subClassOf building:Dwelling .
-
-building:RentedDwelling a rdfs:Class, building:DwellingByOccupancy ;
-   rdfs:label "Rented Dwelling" ;
-   rdfs:comment "A non-vacant dwelling that is only occupied by tenants" ;
-   rdfs:subClassOf building:Dwelling .
-
 building:Dwelling ies:powertype building:ClassOfDwelling .
 
 building:ClassOfDwelling a rdfs:Class, ies:ClassOfClassOfElement ;
@@ -156,5 +141,25 @@ building:ClassOfDwelling a rdfs:Class, ies:ClassOfClassOfElement ;
 
 building:DwellingByOccupancy a rdfs:Class, ies:ClassOfClassOfElement ;
    rdfs:label "Dwelling By Occupancy" ;
-   rdfs:comment "A class of dwellings that groups dwellings according to whether and how they are occupied by residents" ;
+   rdfs:comment "A class of dwellings that groups dwellings according to whether they are occupied by any resident and what the type of the residents is" ;
    rdfs:subClassOf building:ClassOfDwelling .
+
+building:OccupiedDwelling a rdfs:Class, building:DwellingByOccupancy ;
+   rdfs:label "Occupied Dwelling" ;
+   rdfs:comment "A dwelling that is occupied by one or more residents" ;
+   rdfs:subClassOf building:Dwelling .
+
+building:VacantDwelling a rdfs:Class, building:DwellingByOccupancy ;
+   rdfs:label "Vacant Dwelling" ;
+   rdfs:comment "A dwelling that is not occupied by any resident" ;
+   rdfs:subClassOf building:Dwelling .
+
+building:OwnerOccupiedDwelling a rdfs:Class, building:DwellingByOccupancy ;
+   rdfs:label "Owner-Occupied Dwelling" ;
+   rdfs:comment "An occupied dwelling that has among its residents at least one of its owners" ;
+   rdfs:subClassOf building:OccupiedDwelling .
+
+building:RentedDwelling a rdfs:Class, building:DwellingByOccupancy ;
+   rdfs:label "Rented Dwelling" ;
+   rdfs:comment "An occupied dwelling whose residents are all tenants" ;
+   rdfs:subClassOf building:OccupiedDwelling .
