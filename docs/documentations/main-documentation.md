@@ -205,22 +205,6 @@ This second pattern is more complex, but also conveys additional information, si
 
 As a stipulation, one might even decide to restrict the domain of `ies:residesIn`, or alternatively to introduce a sub-relation with as narrower domain; however, we propose to stay flexible by using `ies:residesIn` with `ies:ResponsibleActorState` as domain. As a result, ontology users will be left free to model residency in the way that they find most convenient, depending on the available data; this flexibility is true to the general tenets of IES.
 
-### 5.2 Dwellings by Occupancy
-
-In the previous section, we have devised patterns for representing the residency of particular persons or person states at a given dwelling. However, for the benefit of knowledge graph users it can be useful to have a more concise and less granular way of representing the *way* in which a dwelling is occupied, irrespective of its individual residents. For example, we might want to say - or to retrieve - whether a dwelling is occupied by its owners, whether it is rented, whether it is occupied at all, and so on. For representing this information, it would be useful to have classes like `building:OwnerOccupiedDwelling` and `building:RentedDwelling`, for specifying whether a dwelling is occupied by its owners or only by tenants; similarly, it would be useful to have classes for saying whether a dwelling is occupied at all, like `building:OccupiedDwelling` and `building:VacantDwelling`; both `building:OwnerOccupiedDwelling` and `building:RentedDwelling` would be subclasses of `building:OccupiedDwelling`.
-
-For the sake of information retrieval, it is useful to have a meta-class that has all of those classes as instances, which will be `building:DwellingByOccupancy`: this class has as instances the classes that group dwellings according to whether and how they are occupied by residents; `building:DwellingByOccupancy` will be a subclass of `building:ClassOfDwelling`, which is the powertype of `building:Dwelling`. For asking about the occupancy condition of a given dwelling, a user will write a query along the following lines:
-
-```
-SELECT ?occupancy_type
-WHERE {
-   ?dwelling ies:isState ex:158_Constable_Avenue .
-   ?dwelling ies:inPeriod ex:2020_2024 .
-   ?dwelling a ?occupancy_type .
-   ?occupancy_type a building:DwellingByOccupancy .
-}
-```
-
 ### 5.3 Property Ownership
 
 IES also contains a relation for representing ownership, namely `ies:inPossessionOf`, which has `ies:ResponsibleActorState` as domain and `ies:Asset` as range. As it is currently defined, the relation is broad enough for representing real estate ownership too. To say that a person or an organisation owns a dwelling, we will first say that the dwelling is an instance of `ies:Asset` and then we will apply the relation `ies:inPossessionOf`:
