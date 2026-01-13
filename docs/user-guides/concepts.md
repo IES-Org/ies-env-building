@@ -73,7 +73,7 @@ Notice how we include in the WKT string the reference to the appropriate coordin
 
 In `ies-building` we extend the concept of location in a few specific ways.  These are introduced in the diagram below:
 
-![artificial features basic](assets/artificial_feature_basic.png)
+![artificial features basic](../assets/images/diagrams/rendered/artificial_feature_basic.png)
 
 We add a few classes using the `ies-ext` namespace as we expect these to be suggested for inclusion into `ies-common`.  First, we add `ies-ext:ArtificialFeature` as a complement to `ies:GeographicFeature`, the distinction being that `ies:GeographicFeature` consists of naturally occurring features, while `ies-ext:ArtificialFeature` consists of human-made features. We define it as: "An `ies:Location` that is human-made and is substantially at rest with respect to some frame of reference, usually the earth."  To this we add `ies-ext:Site` and `ies-ext:Space` as sibling classes.
 
