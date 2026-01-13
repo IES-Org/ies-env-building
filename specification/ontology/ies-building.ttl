@@ -2099,7 +2099,7 @@ building:UKDomesticEPC a rdfs:Class ;
 building:EnergyPerformanceBand a rdfs:Class ;
     rdfs:label "Energy Performance Band"@en-gb ;
     rdfs:comment """An `ies:MeasureValue` that is the assessed energy performance band of a `building:BuildingUnit` """@en-gb ;
-    rdfs:subClassOf ies:MeasureValue .
+    rdfs:subClassOf ies:MeasureValue . # should be ies-ext:QunatityRange
 
 building:UkDomesticEnergyPerformanceBand a rdfs:Class ;
     rdfs:label "A `building:EnergyPerformanceBand"@en-gb ;
