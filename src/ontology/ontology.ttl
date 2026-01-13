@@ -15,7 +15,7 @@
 
 building:Household a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Household" ;
-   rdfs:comment "A responsible actor that consists of all and only the person states - possibly one - who resides at the same dwelling and share the common areas and kitchen facilities; a household that consists of only one person state is identical to that person state, whereas a household that consists of two or more person states is an organisation" ;
+   rdfs:comment "A responsible actor that consists of all and only the person states - possibly one - who resides at the same building or building unit and share the common areas and kitchen facilities; a household that consists of only one person state is identical to that person state, whereas a household that consists of two or more person states is an organisation" ;
    ies:powertype building:ClassOfHousehold ;
    rdfs:subClassOf ies:ResponsibleActor .
 
@@ -47,7 +47,7 @@ building:CivilPartnership a rdfs:Class, ies:ClassOfCouple ;
 
 building:CohabitingCouple a rdfs:Class, ies:ClassOfCouple ;
    rdfs:label "Cohabiting Couple" ;
-   rdfs:comment "A couple whose members are neither married nor in a civil partnership, yet cohabit together for an indefinite, prolonged period of time" ;
+   rdfs:comment "A couple whose members are neither married nor in a civil partnership, yet cohabit for an indefinite, prolonged period of time" ;
    rdfs:subClassOf building:Couple .
 
 ies:Family a rdfs:Class, ies:ClassOfElement ;
@@ -57,7 +57,7 @@ ies:Family a rdfs:Class, ies:ClassOfElement ;
 
 building:FamilyUnit a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Family Unit" ;
-   rdfs:comment "An organisation whose members belong to the same family and reside at the same dwelling; a family unit can be an entire family or only part of a family" ;
+   rdfs:comment "An organisation whose members belong to the same family and reside at the same building or building unit; a family unit can be an entire family or only part of a family" ;
    rdfs:subClassOf ies:Organisation .
 
 building:FamilyHousehold a rdfs:Class, building:ClassOfHousehold ;
@@ -67,7 +67,7 @@ building:FamilyHousehold a rdfs:Class, building:ClassOfHousehold ;
 
 building:NonFamilyHousehold a rdfs:Class, building:ClassOfHousehold ;
    rdfs:label "Non-Family Household" ;
-   rdfs:comment "A household that is not a family unit; despite not being identical to a family unit, a non-family household can have one or more family units as parts; for example, a non-family household can either consist of multiple unrelated members, or of multiple family units, or of one or more family units and some unrelated member; for example, a family unit and a lodger residing at the same dwelling constitute one non-family household" ;
+   rdfs:comment "A household that is not a family unit; despite not being identical to a family unit, a non-family household can have one or more family units as parts; for example, a non-family household can either consist of multiple unrelated members, or of multiple family units, or of one or more family units and some unrelated member; for example, a family unit and a lodger residing at the same building or building unit constitute one non-family household" ;
    rdfs:subClassOf building:Household .
 
 ies-ext:Member a rdfs:Class, ies:ClassOfElement ;
@@ -129,7 +129,7 @@ building:Tenant a rdfs:Class, ies:ClassOfElement ;
 
 building:Lodger a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Lodger" ;
-   rdfs:comment "A member of a household who (i) does not own the dwelling, and (ii) resides at the dwelling sharing the common areas and the kitchen facilities with one or more of the owners; in the United Kingdom, lodging is regulated by lodger agreements, which are different from tenancy agreements; lodgers typically enjoy less legal protection compared to tenants" ;
+   rdfs:comment "A member of a household who (i) does not own the building or building unit, and (ii) resides at the building or building unit sharing the common areas and the kitchen facilities with one or more of the owners; in the United Kingdom, lodging is regulated by lodger agreements, which are different from tenancy agreements; lodgers typically enjoy less legal protection compared to tenants" ;
    rdfs:subClassOf ies:Member .
 
 ies-ext:hasNumberOfMembers a owl:ObjectProperty ;
