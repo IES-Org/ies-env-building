@@ -138,8 +138,32 @@ ies-ext:hasNumberOfMembers a owl:ObjectProperty ;
    rdfs:domain ies:OrganisationState ;
    rdfs:range ies-ext:NumberOfMembers ;
    rdfs:subPropertyOf ies:relationship .
-   
+
 ies-ext:NumberOfMembers a rdfs:Class ;
    rdfs:label "Number Of Members" ;
    rdfs:comment "A measure value (ies:MeasureValue) that is the number of members of an organisation state (ies:OrganisationState)" ;
+   rdfs:subClassOf ies:MeasureValue . 
+
+ies-ext:hasNumberOfAdultMembers a owl:ObjectProperty ;
+   rdfs:label "has Number Of Adult Members" ;
+   rdfs:comment "The relation that obtains between an organisation state (ies:OrganisationState) and the number of its members who are adult (ies-ext:NumberOfAdultMembers)" ;
+   rdfs:domain ies:OrganisationState ;
+   rdfs:range ies-ext:NumberOfMembers ;
+   rdfs:subPropertyOf ies:relationship .
+   
+ies-ext:NumberOfAdultMembers a rdfs:Class ;
+   rdfs:label "Number Of Adult Members" ;
+   rdfs:comment "A measure value (ies:MeasureValue) that is the number of adult members of an organisation state (ies:OrganisationState)" ;
+   rdfs:subClassOf ies:MeasureValue . 
+
+ies-ext:hasNumberOfChildMembers a owl:ObjectProperty ;
+   rdfs:label "has Number Of Child Members" ;
+   rdfs:comment "The relation that obtains between an organisation state (ies:OrganisationState) and the number of its members (ies-ext:NumberOfMembers) who are children" ;
+   rdfs:domain ies:OrganisationState ;
+   rdfs:range ies-ext:NumberOfMembers ;
+   rdfs:subPropertyOf ies:relationship .
+   
+ies-ext:NumberOfChildMembers a rdfs:Class ;
+   rdfs:label "Number Of Child Members" ;
+   rdfs:comment "A measure value (ies:MeasureValue) that is the number of child members of an organisation state (ies:OrganisationState)" ;
    rdfs:subClassOf ies:MeasureValue . 
