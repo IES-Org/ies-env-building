@@ -150,6 +150,28 @@ To facilitate information retrieval, we propose to define a meta-class `building
 
 It is important to stress that these solutions do not constitute yet a comprehensive pattern for representing people's age, which will be the scope of a dedicated ontology development activity.
 
+### 4.3 Counting Members
+
+There are various purposes for which users might need to say how many members an organisation has; furthemore, they might need to say how many members of a certain category an organisation has. A precedent here is offered by a pattern that has been developed in `ies-building` for representing the number of occupants of a building unit; this pattern relies on the class `building:NumberOfOccupants` and the relation `building:hasNumberOfOccupants`:
+
+```
+building:hasNumberOfOccupants a owl:ObjectProperty ;
+    rdfs:label "has number of Occupants"@en-gb ;
+    rdfs:comment "An `ies:relationship` connecting a `building:BuildingUnit` to its `building:NumberOfOccupants`."@en-gb ;
+    rdfs:domain building:BuildingUnit ;
+    rdfs:range building:NumberOfOccupants ;
+    rdfs:subPropertyOf ies:relationship .
+
+building:NumberOfOccupants a rdfs:Class ;
+    rdfs:label "Number of Occupants"@en-gb ;
+    rdfs:comment "An `ies:MeasureValue` that is the number of occupants in a `building:BuildingUnit`."@en-gb ;
+    rdfs:subClassOf ies:MeasureValue .  
+```
+
+Based on this precedent, we propose to define a relation `ies-ext:hasNumberOfMembers`, which will have `ies:OrganisationState` as domain and the specialised class `ies-ext:NumberOfMembers` as range: this will constitute a very general apparatus for saying how many members an organisation state has; we are proposing `ies:OrganisationState` as domain instead of `ies:Organisation` because many types of organisations can change the number of their members over time. For the purpose of the 'qualify the resident' use case, this apparatus will be used for saying how many members a household or a family unit have.
+
+For allocating grants and benefits, it is common to take into account the number of children - that is, underage people - in the household. With this in mind, we also propose the relations `ies-ext:hasNumberOfAdultMembers` and `ies-ext:NumberOfChildMembers`, which will have as range respectively classes `ies-ext:NumberOfAdultMembers` and `ies-ext:NumberOfChildMembers`; both the relations will have `ies:OrganisationState` as domain.
+
 
 ## 5. Residency and Ownership
 
