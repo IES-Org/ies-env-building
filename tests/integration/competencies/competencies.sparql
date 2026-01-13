@@ -112,13 +112,4 @@ WHERE {
    ?person_state a ?age_category .
    ?age_category a building:AgeCategory .
 }
-
-# 8. What was the occupancy condition of 158 Constable Avenue from 2020 to 2024?
-
-SELECT ?occupancy_type
-WHERE {
-   ?dwelling ies:isState ex:158_Constable_Avenue .
-   ?dwelling ies:inPeriod ex:2020_2024 .
-   ?dwelling a ?occupancy_type .
-   ?occupancy_type a building:DwellingByOccupancy .
 }
