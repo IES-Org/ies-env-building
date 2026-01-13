@@ -148,7 +148,7 @@ ies-ext:hasNumberOfAdultMembers a owl:ObjectProperty ;
    rdfs:label "has Number Of Adult Members" ;
    rdfs:comment "The relation that obtains between an organisation state (ies:OrganisationState) and the number of its members who are adult (ies-ext:NumberOfAdultMembers)" ;
    rdfs:domain ies:OrganisationState ;
-   rdfs:range ies-ext:NumberOfMembers ;
+   rdfs:range ies-ext:NumberOfAdultMembers ;
    rdfs:subPropertyOf ies:relationship .
    
 ies-ext:NumberOfAdultMembers a rdfs:Class ;
@@ -160,7 +160,7 @@ ies-ext:hasNumberOfChildMembers a owl:ObjectProperty ;
    rdfs:label "has Number Of Child Members" ;
    rdfs:comment "The relation that obtains between an organisation state (ies:OrganisationState) and the number of its members (ies-ext:NumberOfMembers) who are children" ;
    rdfs:domain ies:OrganisationState ;
-   rdfs:range ies-ext:NumberOfMembers ;
+   rdfs:range ies-ext:NumberOfChildMembers ;
    rdfs:subPropertyOf ies:relationship .
    
 ies-ext:NumberOfChildMembers a rdfs:Class ;
