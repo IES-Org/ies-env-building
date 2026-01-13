@@ -93,7 +93,7 @@ ex:P_2003-2006 a ies:ArbitraryPeriod ;
     ies:endsIn iso8601:2006-12-31 ;
     ies:startsIn iso8601:2003-01-01 .
 
-ex:EPC_12Napoleon_2010 a building:UKDomesticEPC_B ;
+ex:EPC_12Napoleon_2010 a building:EnergyPerformanceCertificate ;
     ies:isIdentifiedBy [ a building:EPC_Lodgement_Identifier ;
             ies:representationValue "416587093612010010509061691000575" ] ;
     building:hasLodgementDate iso8601:2010-01-05 ;
@@ -103,6 +103,7 @@ ex:EPC_12Napoleon_2010 a building:UKDomesticEPC_B ;
 ex:EPCResult_12Napoleon_2010 a building:EnergyPerformanceAssessmentResult ;
     ies:isPartOf ex:EPC_12Napoleon_2010 ;
     ies:isParticipantIn ex:EPCAssessment_12Napoleon_2010 ;
+    building:assessedInEnergyPerformanceBand building:UKDomesticEPC_B ;
     building:hasEnvironmentalImpactRating [
         a building:EnvironmentalImpactRatingValue ;
         ies:representationValue "84.0"^^xsd:float

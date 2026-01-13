@@ -2096,48 +2096,49 @@ building:UKDomesticEPC a rdfs:Class ;
     rdfs:comment "An `ies:ClassOfIndividualDocument` that is the Energy Performance Certificate (EPC) for a domestic building in the United Kingdom, which provides information about the energy efficiency of the building and recommendations for improvement."@en-gb ;
     rdfs:subClassOf building:UKEnergyPerformanceCertificate .
 
-building:UKDomesticEPC_G a rdfs:Class, ies:ClassOfIndividualDocument ;
+building:EnergyPerformanceBand a rdfs:Class ;
+    rdfs:label "Energy Performance Band"@en-gb ;
+    rdfs:comment """An `ies:MeasureValue` that is the assessed energy performance band of a `building:BuildingUnit` """@en-gb ;
+    rdfs:subClassOf ies:MeasureValue .
+
+building:UkDomesticEnergyPerformanceBand a rdfs:Class ;
+    rdfs:label "A `building:EnergyPerformanceBand"@en-gb ;
+    rdfs:comment """A `building:EnergyPerforanceBand` according to UK Domestic SAP"""@en-gb ;
+    rdfs:subClassOf building:EnergyPerformanceBand .
+
+building:UKDomesticEPC_G a building:UkDomesticEnergyPerformanceBand ;
     ies:representationValue "G" ;
     rdfs:label "UK Domestic EPC G"@en-gb ;
-    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade G, corresponding to a `building:SAPRating` of between 1 and 20.  "@en-gb ;
-    rdfs:subClassOf building:UKDomesticEPC .
-
-building:UKDomesticEPC_F a rdfs:Class, ies:ClassOfIndividualDocument  ;
+    rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade G, corresponding to a `building:SAPRating` of between 1 and 20.  "@en-gb .
+building:UKDomesticEPC_F a building:UkDomesticEnergyPerformanceBand  ;
     rdfs:label "UK Domestic EPC F"@en-gb ;
     ies:representationValue "F" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade F, corresponding to a `building:SAPRating` of between 21 and 38.  "@en-gb ;
-    rdfs:subClassOf building:UKDomesticEPC .
+    rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade F, corresponding to a `building:SAPRating` of between 21 and 38.  "@en-gb .
 
-building:UKDomesticEPC_E a rdfs:Class, ies:ClassOfIndividualDocument  ;
+building:UKDomesticEPC_E a building:UkDomesticEnergyPerformanceBand  ;
     rdfs:label "UK Domestic EPC E"@en-gb ;
     ies:representationValue "E" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade E, corresponding to a `building:SAPRating` of between 39 and 54."@en-gb ;
-    rdfs:subClassOf building:UKDomesticEPC .
+    rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade E, corresponding to a `building:SAPRating` of between 39 and 54."@en-gb .
 
-building:UKDomesticEPC_A a rdfs:Class, ies:ClassOfIndividualDocument ;
+building:UKDomesticEPC_A a building:UkDomesticEnergyPerformanceBand ;
     rdfs:label "UK Domestic EPC A"@en-gb ;
     ies:representationValue "A" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade A, corresponding to a `building:SAPRating` of between 92 and 100.  "@en-gb ;
-    rdfs:subClassOf building:UKDomesticEPC .
+    rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade A, corresponding to a `building:SAPRating` of between 92 and 100.  "@en-gb .
 
-building:UKDomesticEPC_B a rdfs:Class, ies:ClassOfIndividualDocument  ;
+building:UKDomesticEPC_B a building:UkDomesticEnergyPerformanceBand  ;
     rdfs:label "UK Domestic EPC B"@en-gb ;
     ies:representationValue "B" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade B, corresponding to a `building:SAPRating` of between 81 and 91.  "@en-gb ;
-    rdfs:subClassOf building:UKDomesticEPC .
+    rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade B, corresponding to a `building:SAPRating` of between 81 and 91.  "@en-gb .
 
-building:UKDomesticEPC_C a rdfs:Class, ies:ClassOfIndividualDocument  ;
+building:UKDomesticEPC_C a building:UkDomesticEnergyPerformanceBand  ;
     rdfs:label "UK Domestic EPC C"@en-gb ;
     ies:representationValue "C" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade C, corresponding to a `building:SAPRating` of between 69 and 80.  "@en-gb ;
-    rdfs:subClassOf building:UKDomesticEPC .
+    rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade C, corresponding to a `building:SAPRating` of between 69 and 80.  "@en-gb .
 
-building:UKDomesticEPC_D a rdfs:Class, ies:ClassOfIndividualDocument  ;
+building:UKDomesticEPC_D a building:UkDomesticEnergyPerformanceBand  ;
     rdfs:label "UK Domestic EPC D"@en-gb ;
     ies:representationValue "D" ;
-    rdfs:comment "A `building:UKDomesticEPC` that is the result of a `building:EPCAssessment` assessed as grade D, corresponding to a `building:SAPRating` of between 55 and 68.  "@en-gb ;
-    rdfs:subClassOf building:UKDomesticEPC .
-
+    rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade D, corresponding to a `building:SAPRating` of between 55 and 68.  "@en-gb .
 
 ######################### Properties ###########################
 
@@ -2342,4 +2343,11 @@ building:hasLodgementDate a owl:ObjectProperty ;
     rdfs:comment "An `ies:relationshp` that realtes an `ies: ParticularPeriod ` to the date on which the `building:EnergyPerformanceResult` was lodged into the Register."@en-gb ;
     rdfs:domain building:EnergyPerformanceCertificate ;
     rdfs:range ies:ParticularPeriod ;
+    rdfs:subPropertyOf ies:relationship .
+
+building:assessedInEnergyPerformanceBand a owl:ObjectProperty ;
+    rdfs:label "assessed In Energy Performance Band"@en-gb ;
+    rdfs:comment """An `ies:relationship` that relates a `building:EnergyPerformanceAssessmentResult` to the `building:EnergyPerformanceBand` which was allocated as during the `building:EnergyPerformanceAssessment` """@en-gb ;
+    rdfs:domain building:EnergyPerformanceAssessmentResult ;
+    rdfs:range building:EnergyPerformanceBand ;
     rdfs:subPropertyOf ies:relationship .
