@@ -131,3 +131,15 @@ building:Lodger a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Lodger" ;
    rdfs:comment "A member of a household who (i) does not own the dwelling, and (ii) resides at the dwelling sharing the common areas and the kitchen facilities with one or more of the owners; in the United Kingdom, lodging is regulated by lodger agreements, which are different from tenancy agreements; lodgers typically enjoy less legal protection compared to tenants" ;
    rdfs:subClassOf ies:Member .
+
+ies-ext:hasNumberOfMembers a owl:ObjectProperty ;
+   rdfs:label "has Number Of Members" ;
+   rdfs:comment "The relation that obtains between an organisation state (ies:OrganisationState) and the number of its members (ies-ext:NumberOfMembers)" ;
+   rdfs:domain ies:OrganisationState ;
+   rdfs:range ies-ext:NumberOfMembers ;
+   rdfs:subPropertyOf ies:relationship .
+   
+ies-ext:NumberOfMembers a rdfs:Class ;
+   rdfs:label "Number Of Members" ;
+   rdfs:comment "A measure value (ies:MeasureValue) that is the number of members of an organisation state (ies:OrganisationState)" ;
+   rdfs:subClassOf ies:MeasureValue . 
