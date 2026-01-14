@@ -134,7 +134,7 @@ building:Lodger a rdfs:Class, ies:ClassOfElement ;
 
 ies-ext:hasNumberOfMembers a owl:ObjectProperty ;
    rdfs:label "has Number Of Members" ;
-   rdfs:comment "The relation that obtains between an organisation state (ies:OrganisationState) and the number of its members (ies-ext:NumberOfMembers)" ;
+   rdfs:comment "The relation that obtains between an organisation state (ies:OrganisationState) and the total number of its members (ies-ext:NumberOfMembers)" ;
    rdfs:domain ies:OrganisationState ;
    rdfs:range ies-ext:NumberOfMembers ;
    rdfs:subPropertyOf ies:relationship .
@@ -146,7 +146,7 @@ ies-ext:NumberOfMembers a rdfs:Class ;
 
 ies-ext:hasNumberOfAdultMembers a owl:ObjectProperty ;
    rdfs:label "has Number Of Adult Members" ;
-   rdfs:comment "The relation that obtains between an organisation state (ies:OrganisationState) and the number of its members who are adult (ies-ext:NumberOfAdultMembers)" ;
+   rdfs:comment "The relation that obtains between an organisation state (ies:OrganisationState) and the number of its members who are adult (ies-ext:NumberOfAdultMembers); despite the conceptual connection, it is not a sub-relation of ies-ext:hasNumberOfMembers, because the fact that an organisation state has n adult members does not entail that it has n members in total" ;
    rdfs:domain ies:OrganisationState ;
    rdfs:range ies-ext:NumberOfAdultMembers ;
    rdfs:subPropertyOf ies:relationship .
@@ -158,7 +158,7 @@ ies-ext:NumberOfAdultMembers a rdfs:Class ;
 
 ies-ext:hasNumberOfChildMembers a owl:ObjectProperty ;
    rdfs:label "has Number Of Child Members" ;
-   rdfs:comment "The relation that obtains between an organisation state (ies:OrganisationState) and the number of its members who are children (ies-ext:NumberOfChildMembers)" ;
+   rdfs:comment "The relation that obtains between an organisation state (ies:OrganisationState) and the number of its members who are children (ies-ext:NumberOfChildMembers); despite the conceptual connection, it is not a sub-relation of ies-ext:hasNumberOfMembers, because the fact that an organisation state has n child members does not entail that it has n members in total" ;
    rdfs:domain ies:OrganisationState ;
    rdfs:range ies-ext:NumberOfChildMembers ;
    rdfs:subPropertyOf ies:relationship .
