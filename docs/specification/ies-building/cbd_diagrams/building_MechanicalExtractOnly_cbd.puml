@@ -1,0 +1,24 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "VentilationSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+class "MechanicalExtractOnly" << (C,#ccccff) building:VentilationSystem >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
+note bottom of "MechanicalExtractOnly": 'label:\nMechanical Extract Only'
+note bottom of "MechanicalExtractOnly": 'altLabel:\nMEV'
+note bottom of "MechanicalExtractOnly": 'comment:\nA `building:VentilationSystem` that uses mechanical systems\nto extract air.'
+}
+package ies {
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+}
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"VentilationSystem" -[#blue]up-|> "TechnicalSystem"
+"MechanicalExtractOnly" -[#blue]up-|> "VentilationSystem"
+
+hide members
+@enduml

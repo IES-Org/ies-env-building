@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package classification {
+class "CommercialIndustrialOrManufacturingStructure" << (2,#ccccff) ies-ext:Structure >> #ebe134;text:000000
+note bottom of "CommercialIndustrialOrManufacturingStructure": 'label:\nCommercial Industrial Or Manufacturing Structure'
+note bottom of "CommercialIndustrialOrManufacturingStructure": 'comment:\nA `ies:Structure` that is primarily used for commercial\nindustrial or manufacturing purposes, such as factories,\nproduction facilities, or industrial plants.'
+}
+package ies-ext {
+class "Structure" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+class "StructureByUse" << (I,#ccccff) >> #eeeeee;text:000000
+class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+}
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+}
+"CommercialIndustrialOrManufacturingStructure" -[#blue]up-|> "Structure"
+"Structure" -[#blue]up-|> "StructureState"
+"CommercialIndustrialOrManufacturingStructure" -[#red,dashed]up-> "StructureByUse"
+"StructureState" -[#blue]up-|> "State"
+"Structure" -[#blue]up-|> "Entity"
+
+hide members
+@enduml

@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "SovereignCountry" << (C,#ccccff) ies:Country >> #ebe134;text:000000
+note bottom of "SovereignCountry": 'comment:\nAn `ies:Country` that is the whole region ruled by a\nsovereign state, and is not An `ies:RegionOfCountry` of\nanother country; a few examples include the United Kingdom,\nItaly, Japan, Kenya, and the USA; England, Scotland, Wales,\nand Northern Ireland are not sovereign countries, but rather\nconstituent countries'
+note bottom of "SovereignCountry": 'label:\nSovereign Country'
+}
+package ies {
+class "Country" << (I,#ccccff) >> #ebe134;text:000000
+}
+"SovereignCountry" -[#blue]up-|> "Country"
+
+hide members
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "ClassOfBuildingByRiskGrade" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
+class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
+package classification {
+class "ProtectedBuilding" << (2,#ccccff) building:Building >> #ebe134;text:000000
+note bottom of "ProtectedBuilding": 'comment:\nA Building that is classified as protected in terms of its\nrisk grade, often denoting structures that are legally\nsafeguarded due to their historical, architectural, or\ncultural significance, which may impose restrictions on\nmodifications and require specialized maintenance.'
+note bottom of "ProtectedBuilding": 'label:\nProtected Building'
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"ProtectedBuilding" -[#blue]up-|> "Building"
+"Building" -[#blue]up-|> "ArtificialFeature"
+"ProtectedBuilding" -[#red,dashed]up-> "ClassOfBuildingByRiskGrade"
+
+hide members
+@enduml

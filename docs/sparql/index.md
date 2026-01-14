@@ -1,4 +1,4 @@
-# Spaql Examples
+# Sparql Examples
 
 We illustrate a number of queries to address various dimensions of the sample data provided.  Each sample .json file has been transcribed to .ttl files in full or in part.  These files form the combined test data for the queries that follow.
 

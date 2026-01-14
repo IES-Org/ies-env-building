@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "AccessPoint" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+class "ClassOfAccessPointByAccessPurpose" << (C,#ccccff) building:ClassOfAccessPoint >> #34a5eb;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package classification {
+class "PrivateAccess" << (2,#ccccff) building:AccessPoint >> #ebe134;text:000000
+note bottom of "PrivateAccess": "comment:\nAn instance of `building:ClassOfAccessPointByAccessPurpose`\ncorresponding to OS NGD `accesspurposevalue` 'Private' — an\nentrance/exit location that is not intended for public use."
+note bottom of "PrivateAccess": 'label:\nPrivate Access'
+}
+"PrivateAccess" -[#blue]up-|> "AccessPoint"
+"AccessPoint" -[#blue]up-|> "Location"
+"PrivateAccess" -[#red,dashed]up-> "ClassOfAccessPointByAccessPurpose"
+
+hide members
+@enduml

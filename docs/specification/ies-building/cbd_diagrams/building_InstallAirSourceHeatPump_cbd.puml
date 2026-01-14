@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "InstallAirSourceHeatPump" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
+class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
+class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
+class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
+note bottom of "InstallAirSourceHeatPump": 'label:\nInstall air source heat pump (ASHP)'
+note bottom of "InstallAirSourceHeatPump": 'note:\nCoverage: Both. PAS/TM: Other Heating/Microgeneration; RdSAP\n10: Heat pumps supported.'
+}
+package ies {
+class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
+}
+"ConstructionProject" -[#blue]up-|> "Event"
+"InstallAirSourceHeatPump" -[#blue]up-|> "EnergyEfficiencyProject"
+"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
+"RenovationProject" -[#blue]up-|> "ConstructionProject"
+
+hide members
+@enduml

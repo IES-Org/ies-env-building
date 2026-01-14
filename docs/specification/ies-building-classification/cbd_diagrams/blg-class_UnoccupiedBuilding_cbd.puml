@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfBuildingByBuiltStatus" << (I,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
+}
+package classification {
+class "UnoccupiedBuilding" << (2,#ccccff) building:Building >> #ebe134;text:000000
+note bottom of "UnoccupiedBuilding": 'label:\nUnoccupied Building'
+note bottom of "UnoccupiedBuilding": 'comment:\nA Building that currently has no occupants'
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"UnoccupiedBuilding" -[#blue]up-|> "Building"
+"Building" -[#blue]up-|> "ArtificialFeature"
+"UnoccupiedBuilding" -[#red,dashed]up-> "ClassOfBuildingByBuiltStatus"
+
+hide members
+@enduml

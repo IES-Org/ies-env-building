@@ -1,0 +1,19 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "FogHorn" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "FogHorn": 'label:\nFog Horn'
+note bottom of "FogHorn": 'comment:\nAn `ies-ext:ArtificialFeature` that contains apparatus to\nemit loud warning sounds in conditions of reduced visibility\nnear navigable waters.'
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"FogHorn" -[#blue]up-|> "ArtificialFeature"
+
+hide members
+@enduml

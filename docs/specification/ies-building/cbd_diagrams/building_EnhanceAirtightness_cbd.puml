@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
+}
+package building {
+class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
+class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
+class "EnhanceAirtightness" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
+class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
+note bottom of "EnhanceAirtightness": 'label:\nEnhance airtightness (fabric sealing)'
+note bottom of "EnhanceAirtightness": 'note:\nCoverage: TM-primary (RdSAP input). PAS/TM: Fabric QA; RdSAP\n10: Accepts measured air test, but not typically a\nstandalone recommendation.'
+}
+"EnhanceAirtightness" -[#blue]up-|> "EnergyEfficiencyProject"
+"ConstructionProject" -[#blue]up-|> "Event"
+"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
+"RenovationProject" -[#blue]up-|> "ConstructionProject"
+
+hide members
+@enduml

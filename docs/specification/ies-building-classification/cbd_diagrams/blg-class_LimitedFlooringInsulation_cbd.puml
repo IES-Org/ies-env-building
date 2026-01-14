@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "Flooring" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfFlooringByInsulation" << (C,#ccccff) building:ClassOfFlooring >> #34a5eb;text:000000
+}
+package classification {
+class "LimitedFlooringInsulation" << (2,#ccccff) building:Flooring >> #ebe134;text:000000
+note bottom of "LimitedFlooringInsulation": 'comment:\nA Flooring specification with only limited insulation\npresent'
+note bottom of "LimitedFlooringInsulation": 'label:\nLimited Flooring Insulation'
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"Flooring" -[#blue]up-|> "ArtificialFeature"
+"LimitedFlooringInsulation" -[#red,dashed]up-> "ClassOfFlooringByInsulation"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"LimitedFlooringInsulation" -[#blue]up-|> "Flooring"
+
+hide members
+@enduml

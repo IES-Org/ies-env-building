@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
+}
+package building {
+class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
+note bottom of "EnergyPerformanceAssessment": 'label:\nEnergy Performance Assessment'
+note bottom of "EnergyPerformanceAssessment": 'comment:\nAn `ies:Assessment` that is the assessment of the energy\nperformance of a `building:StructureState` or\n`building:BuildingUnitState`'
+}
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+
+hide members
+@enduml

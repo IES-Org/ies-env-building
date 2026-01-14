@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package building {
+class "AccessPoint" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+class "ClassOfAccessPointByObstruction" << (C,#ccccff) building:ClassOfAccessPoint >> #34a5eb;text:000000
+}
+package classification {
+class "UnobstructedAccessPoint" << (2,#ccccff) building:AccessPoint >> #ebe134;text:000000
+note bottom of "UnobstructedAccessPoint": 'label:\nUnobstructed Access Point'
+note bottom of "UnobstructedAccessPoint": "comment:\nAn instance of `building:ClassOfAccessPointByObstruction`\ncorresponding to OS NGD `accessobstructionvalue`\n'Unobstructed' — an entrance/exit location that is free from\nany physical obstructions."
+}
+"UnobstructedAccessPoint" -[#red,dashed]up-> "ClassOfAccessPointByObstruction"
+"AccessPoint" -[#blue]up-|> "Location"
+"UnobstructedAccessPoint" -[#blue]up-|> "AccessPoint"
+
+hide members
+@enduml

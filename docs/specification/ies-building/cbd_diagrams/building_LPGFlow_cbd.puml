@@ -1,0 +1,27 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "ClassOfEnergyCarrierFlow" << (2,#ccccff) building:ClassOfElement >> #eeeeee;text:000000
+class "LPGFlow" << (2,#ccccff) building:MineralFuelFlow >> #f5c720;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
+class "NonRenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
+class "MineralFuelFlow" << (2,#ccccff) building:NonRenewableEnergyCarrierFlow >> #f5c720;text:000000
+note bottom of "LPGFlow": 'comment:\nA `building:MineralFuelFlow` that consists of liquid\npetrolium gas (LPG), which is a mixture of the hydrocarbons\npropene, propane, butene, and butane; typical commercial\nmixtures can also contain ethane and ethylene, as well as\nthe odorant mercaptan'
+note bottom of "LPGFlow": 'label:\nLPG Flow'
+}
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+}
+package ies-ext {
+class "Flow" << (C,#ccccff) ies:State >> #f5c720;text:000000
+}
+"LPGFlow" -[#blue]up-|> "MineralFuelFlow"
+"MineralFuelFlow" -[#blue]up-|> "NonRenewableEnergyCarrierFlow"
+"NonRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"Flow" -[#blue]up-|> "State"
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
+"LPGFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
+
+hide members
+@enduml

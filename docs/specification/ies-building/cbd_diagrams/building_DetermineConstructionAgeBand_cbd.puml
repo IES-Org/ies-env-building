@@ -1,0 +1,17 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
+class "DetermineConstructionAgeBand" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
+note bottom of "DetermineConstructionAgeBand": 'comment:\nA `building:EnergyPerformanceAssessment` to establish the\napproximate age of the `building:StructureOrBuildingUnit`'
+note bottom of "DetermineConstructionAgeBand": 'label:\nDetermine Construction Age Band'
+}
+package ies {
+class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
+}
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"DetermineConstructionAgeBand" -[#blue]up-|> "EnergyPerformanceAssessment"
+
+hide members
+@enduml

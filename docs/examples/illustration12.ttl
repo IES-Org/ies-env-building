@@ -21,11 +21,11 @@ ex:MyHeatingSystem_in_2024 a ies:EventParticipant ;
     ies:inPeriod ex:year_2024 ;
     ies:isParticipantIn ex:2024_operation_at_MyMaisonette .
 
-ex:NaturalGasUsed_in_2024 a building:NaturalGasFlow ;
+ex:NaturalGasUsed_in_2024 a building:NaturalGasFlow, ies:EventParticipant ;
     ies:inPeriod ex:year_2024 ;
     ies:isParticipantIn ex:2024_operation_at_MyMaisonette .
 
-ex:emission_1 a building:CO2Emission ;
+ex:emission_1 a building:CO2Emission, ies:EventParticipant ;
     ies:inPeriod ex:year_2024 ;
     ies:isParticipantIn ex:2024_operation_at_MyMaisonette .
 
