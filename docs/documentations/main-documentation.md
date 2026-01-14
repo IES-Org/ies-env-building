@@ -289,6 +289,12 @@ In the case of children, both the ascription of legal responsibility and the asc
 
 For solving this issue, we would need to revise IES in such a way that a state of a responsible actor is not a responsible actor themself. In the case of persons, the revision would enable us to say that a child is not a responsible actor, despite being a temporal state of a responsible actor. Another option is to reject the concept of a responsible actor altogether. Instead, we might endorse the view that only a state of an actor can be responsible, whereas the actor themself - as a whole-life entity - is never responsible *per se*. For example, we won't say that Immanuel Kant *per se* is a responsible actor; instead, we will say that some of his states are responsible, whereas others are not.
 
+### 3. Unstable Counting Patterns
+
+In section 4.3, we have proposed a pattern for representing the number of members of households - and organisations more generally - based on a pre-existent pattern from the ontology of buildings. However, problems with the current IES ontology of measure (`ies:Measure`) and measure values (`ies:MeasureValue`) has been raised, with special regard to their integration with the QUDT standard. As a result, that pattern - which relies on the class `ies:MeasureValue` - is likely to be unstable and might be revised or replaced soon. If it is, the pattern that we have proposed here will need to be revised or replaced accordingly. 
+
+To summarise, the pattern that we have proposed for representing the number of the members of a household is serviceable and aligned with pre-existing IES patterns, but it might have to be changed in case the pre-existing patterns are also changed.
+
 ### Conclusion
 
 Overall, in this appendix we have not proposed any definitive solution to the limitations of the proposed patterns. Instead, we have touched upon a few candidate solutions that might be used for improving IES's overall model of responsible actors. Addressing these issues will be essential for developing a more accurate and comprehensive ontology of persons and organisations.
