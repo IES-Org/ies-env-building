@@ -30,28 +30,13 @@ WHERE {
    ?dwelling ies:inPeriod ex:2020_2024 .
 }
 
-# 3. What persons have been residing at 158 Constable Avenue from 2020 to 2024?
+# 3. Who has been residing at 158 Constable Avenue from 2020 to 2024?
 
-SELECT ?person
+SELECT ?resident
 WHERE {
-   { 
-     ?person a ies:Person . 
-     ?resident ies:isStateOf ?person .
-     ?resident ies:residesIn ?dwelling .
-     ?dwelling ies:isStateOf ex:158_Constable_Avenue .
-     ?dwelling ies:inPeriod ex:2020_2024 .
-   }
-   UNION 
-   {
-     ?person a ies:Person . 
-     ?resident ies:isStateOf ?person .
-     ?resident a ies:Member .
-     ?resident ies:isPartOf ?household .
-     ?household a building:Household .
-     ?household ies:residesIn ?dwelling .
-     ?dwelling ies:isStateOf ex:158_Constable_Avenue .
-     ?dwelling ies:inPeriod ex:2020_2024 .
-   }
+   ?resident ies:residesIn ?dwelling .
+   ?dwelling ies:isStateOf ex:158_Constable_Avenue .
+   ?dwelling ies:inPeriod ex:2020_2024 .
 }
 
 # 4. What children - if any - have been member of the household living at 158 Constable Avenue from 2020 to 2024?
@@ -113,7 +98,7 @@ WHERE {
    ?age_category a building:AgeCategory .
 }
 
-# 8. How many children were there in the household who resided at 158 Constable Avenue from 2020 to 2024?
+# 8. How many children were in the household who resided at 158 Constable Avenue from 2020 to 2024?
 
 SELECT ?number_of_children
 WHERE {
