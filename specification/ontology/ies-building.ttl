@@ -1,9 +1,10 @@
 @prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
-@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -40,8 +41,8 @@ building:EnergyReportReferenceNumber a rdfs:Class ;
 
 building:AirTightnessTestValue a rdfs:Class ;
     rdfs:label "Air Tightness Test Value"@en-gb ;
-    rdfs:comment "An `ies:MeasureValue` that is the result of an air tightness test of a `building:Envelope`."@en-gb ;
-    rdfs:subClassOf ies:MeasureValue . 
+    rdfs:comment "An `ies-ext:QuantityValue` that is the result of an air tightness test of a `building:Envelope`."@en-gb ;
+    rdfs:subClassOf ies-ext:QuantityValue . 
 
 building:PreRetrofitPulseAirTightnessTestRatingValue a rdfs:Class ;
     rdfs:label "Pre-Retrofit Pulse Air Tightness Test Rating Value"@en-gb ;
@@ -65,8 +66,8 @@ building:Obstruction a rdfs:Class ;
 
   building:NumberOfOccupants a rdfs:Class ;
     rdfs:label "Number of Occupants"@en-gb ;
-    rdfs:comment "An `ies:MeasureValue` that is the number of occupants in a `building:BuildingUnit`."@en-gb ;
-    rdfs:subClassOf ies:MeasureValue .  # ??? ies:Measure
+    rdfs:comment "An `ies-ext:QuantityValue` that is the number of occupants in a `building:BuildingUnit`."@en-gb ;
+    rdfs:subClassOf ies-ext:QuantityValue .  # ??? ies:Measure
 
 building:LevelInStructure a rdfs:Class ;
     rdfs:label "Level In Structure"@en-gb ;
@@ -119,14 +120,14 @@ building:EPC_Lodgement_Identifier a rdfs:CLass ;
 
 building:EnvironmentalImpactRatingValue a rdfs:Class ;
     rdfs:label "Environmental Impact Rating"@en-gb ;
-    rdfs:comment "An `ies:MeasureValue` that is the rating of the environmental impact assessed by the UK EPC assessment process."@en-gb ;
-    rdfs:subClassOf ies:MeasureValue .
+    rdfs:comment "An `ies-ext:QuantityValue` that is the rating of the environmental impact assessed by the UK EPC assessment process."@en-gb ;
+    rdfs:subClassOf ies-ext:QuantityValue .
 
 building:SAPRatingValue a rdfs:Class ;
     rdfs:label "SAP Rating Value"@en-gb ;
-    rdfs:comment "A `ies:MeasureValue` that is the result of the SAP Rating Calculation"@en-gb ;
+    rdfs:comment "A `ies-ext:QuantityValue` that is the result of the SAP Rating Calculation"@en-gb ;
     skos:altLabel "Current SAP Score"@en-gb ;
-    rdfs:subClassOf ies:MeasureValue .
+    rdfs:subClassOf ies-ext:QuantityValue .
 
 ### Building Internal Division
 building:BuildingInternalDivision a rdfs:Class ;
@@ -2098,46 +2099,123 @@ building:UKDomesticEPC a rdfs:Class ;
 
 building:EnergyPerformanceBand a rdfs:Class ;
     rdfs:label "Energy Performance Band"@en-gb ;
-    rdfs:comment """An `ies:MeasureValue` that is the assessed energy performance band of a `building:BuildingUnit` """@en-gb ;
-    rdfs:subClassOf ies:MeasureValue . # should be ies-ext:QunatityRange
+    rdfs:comment """An `ies-ext:QuantityValue` that is the assessed energy performance band of a `building:BuildingUnit` """@en-gb ;
+    rdfs:subClassOf ies-ext:QuantityRange . #ies:MeasureValue . # should be ies-ext:QunatityRange
 
 building:UkDomesticEnergyPerformanceBand a rdfs:Class ;
     rdfs:label "A `building:EnergyPerformanceBand"@en-gb ;
-    rdfs:comment """A `building:EnergyPerforanceBand` according to UK Domestic SAP"""@en-gb ;
+    rdfs:comment """A `building:EnergyPerforanceBand` according to UK Domestic SAP.  Note that values tested are rounded before being tested against the band."""@en-gb ;
     rdfs:subClassOf building:EnergyPerformanceBand .
 
 building:UKDomesticEPC_G a building:UkDomesticEnergyPerformanceBand ;
-    ies:representationValue "G" ;
+    ies:isIdentifiedBy [
+        a ies:Identifier ;
+        ies:representationValue "G" ;
+    ] ;
+    ies:upperBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "20"^^xsd:float ;
+    ] ;
+    ies:lowerBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "1"^^xsd:float ;
+    ] ;
     rdfs:label "UK Domestic EPC G"@en-gb ;
     rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade G, corresponding to a `building:SAPRating` of between 1 and 20.  "@en-gb .
 building:UKDomesticEPC_F a building:UkDomesticEnergyPerformanceBand  ;
     rdfs:label "UK Domestic EPC F"@en-gb ;
-    ies:representationValue "F" ;
+    ies:isIdentifiedBy [
+        a ies:Identifier ;
+        ies:representationValue "F" ;
+    ] ;
+    ies:upperBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "38"^^xsd:float ;
+    ] ;
+    ies:lowerBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "21"^^xsd:float ;
+    ] ;
     rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade F, corresponding to a `building:SAPRating` of between 21 and 38.  "@en-gb .
 
 building:UKDomesticEPC_E a building:UkDomesticEnergyPerformanceBand  ;
     rdfs:label "UK Domestic EPC E"@en-gb ;
-    ies:representationValue "E" ;
+    ies:isIdentifiedBy [
+        a ies:Identifier ;
+        ies:representationValue "E" ;
+    ] ;
+    ies:upperBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "54"^^xsd:float ;
+    ] ;
+    ies:lowerBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "39"^^xsd:float ;
+    ] ;
     rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade E, corresponding to a `building:SAPRating` of between 39 and 54."@en-gb .
 
 building:UKDomesticEPC_A a building:UkDomesticEnergyPerformanceBand ;
     rdfs:label "UK Domestic EPC A"@en-gb ;
-    ies:representationValue "A" ;
+    ies:isIdentifiedBy [
+        a ies:Identifier ;
+        ies:representationValue "A" ;
+    ] ;
+    ies:upperBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "100"^^xsd:float ;
+    ] ;
+    ies:lowerBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "92"^^xsd:float ;
+    ] ;
     rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade A, corresponding to a `building:SAPRating` of between 92 and 100.  "@en-gb .
 
 building:UKDomesticEPC_B a building:UkDomesticEnergyPerformanceBand  ;
     rdfs:label "UK Domestic EPC B"@en-gb ;
-    ies:representationValue "B" ;
+    ies:isIdentifiedBy [
+        a ies:Identifier ;
+        ies:representationValue "E" ;
+    ] ;
+    ies:upperBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "91"^^xsd:float ;
+    ] ;
+    ies:lowerBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "81"^^xsd:float ;
+    ] ;
     rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade B, corresponding to a `building:SAPRating` of between 81 and 91.  "@en-gb .
 
 building:UKDomesticEPC_C a building:UkDomesticEnergyPerformanceBand  ;
     rdfs:label "UK Domestic EPC C"@en-gb ;
-    ies:representationValue "C" ;
-    rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade C, corresponding to a `building:SAPRating` of between 69 and 80.  "@en-gb .
+    ies:isIdentifiedBy [
+        a ies:Identifier ;
+        ies:representationValue "C" ;
+    ] ;
+    ies:upperBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "80"^^xsd:float ;
+    ] ;
+    ies:lowerBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "69"^^xsd:float ;
+    ] ;
+    rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade C, corresponding to a `building:SAPRating` of between 69 and 80. "@en-gb .
 
 building:UKDomesticEPC_D a building:UkDomesticEnergyPerformanceBand  ;
     rdfs:label "UK Domestic EPC D"@en-gb ;
-    ies:representationValue "D" ;
+    ies:isIdentifiedBy [
+        a ies:Identifier ;
+        ies:representationValue "D" ;
+    ] ;
+    ies:upperBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "68"^^xsd:float ;
+    ] ;
+    ies:lowerBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "55"^^xsd:float ;
+    ] ;
     rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade D, corresponding to a `building:SAPRating` of between 55 and 68.  "@en-gb .
 
 ######################### Properties ###########################
