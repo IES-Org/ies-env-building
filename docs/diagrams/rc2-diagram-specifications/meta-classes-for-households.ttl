@@ -11,9 +11,9 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 [] a :DiagramSpecification ;
-    rdfs:label "Taxonomy of Households And Other Organisations" ;
+    rdfs:label "The meta-classes used in the ontology of households" ;
     :diagramDirection "TB" ;
-    :outputTo "households_et_similia" .
+    :outputTo "meta-classes-for-households" .
 
 :ies_container a :DiagramContainer ;
     :basedOnNamespace ies: ;
@@ -42,16 +42,30 @@
             rdfs:comment,
             rdfs:label,
             rdfs:seeAlso ,
-            dcterms:identifier .
+            dcterms:identifier,
+            rdfs:domain,
+            rdfs:range .
 
-[] a :HierarchySpecification ;
-    :focusNode building:Household ;
-    :direction "up" .
+[] a :NodeDetailSpecification ;
+    :focusNode ies-ext:ClassOfPersonState ;
+    :excludes :common_exclusions .
 
-[] a :HierarchySpecification ;
-    :focusNode building:Household ;
-    :direction "down" .
+[] a :NodeDetailSpecification ;
+    :focusNode building:AgeCategory ;
+    :excludes :common_exclusions .
 
-[] a :HierarchySpecification ;
+[] a :NodeDetailSpecification ;
     :focusNode building:ClassOfHousehold ;
-    :direction "up" .
+    :excludes :common_exclusions .
+
+[] a :NodeDetailSpecification ;
+    :focusNode building:Household ;
+    :excludes :common_exclusions .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ies:Person ;
+    :excludes :common_exclusions .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ies:PersonState ;
+    :excludes :common_exclusions .

@@ -11,9 +11,9 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 [] a :DiagramSpecification ;
-    rdfs:label "Taxonomy of Households And Other Organisations" ;
+    rdfs:label "Household with its subclasses and superclasses" ;
     :diagramDirection "TB" ;
-    :outputTo "households_et_similia" .
+    :outputTo "households_in_its_hierachy" .
 
 :ies_container a :DiagramContainer ;
     :basedOnNamespace ies: ;
@@ -46,12 +46,8 @@
 
 [] a :HierarchySpecification ;
     :focusNode building:Household ;
-    :direction "up" .
-
-[] a :HierarchySpecification ;
-    :focusNode building:Household ;
     :direction "down" .
 
 [] a :HierarchySpecification ;
-    :focusNode building:ClassOfHousehold ;
+    :focusNode building:Household ;
     :direction "up" .
