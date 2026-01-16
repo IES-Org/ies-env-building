@@ -1,6 +1,6 @@
 # NDTP InnerSource License
 
-**Repository:** `IES Built Environment Domain Ontology`   
+**Repository:** `IES Building Ontology Module`   
 **Description:** `Defines the licensing terms for the code and documentation in this repository.`  
 
 ---

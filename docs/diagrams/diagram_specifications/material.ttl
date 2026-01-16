@@ -1,0 +1,101 @@
+@prefix : <http://ies.data.gov.uk/diagram-specification/> .
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+[] a :DiagramSpecification ;
+    rdfs:label "Material Classifiers" ;
+    :diagramDirection "LR" ;
+    :outputTo "MaterialClassifiers" .
+
+:ies_container a :DiagramContainer ;
+    :basedOnNamespace ies: ;
+    rdfs:label "ies" ;
+    :containerColour "#eeffff" .
+
+:building_container a :DiagramContainer ;
+    :basedOnNamespace building: ;
+    rdfs:label "building" ;
+    :containerColour "#eeffff" .
+
+:exclusions a :EdgeExclusionList ;
+    :consistsOf rdfs:comment,
+                rdfs:label .
+
+[] a :NodeDetailSpecification ;
+    # :excludes :exclusions ;
+    :focusNode ies:Stuff .
+
+[] a :NodeDetailSpecification ;
+    :excludes :exclusions ;
+    :focusNode building:StuffPortion .
+
+[] a :NodeDetailSpecification ;
+    :excludes :exclusions ;
+    :focusNode building:Brick .
+
+[] a :NodeDetailSpecification ;
+    :excludes :exclusions ;
+    :focusNode building:Block .
+
+[] a :NodeDetailSpecification ;
+    :excludes :exclusions ;
+    :focusNode building:ConcretePortion .
+
+[] a :NodeDetailSpecification ;
+    :excludes :exclusions ;
+    :focusNode building:StonePortion .
+
+[] a :NodeDetailSpecification ;
+    :excludes :exclusions ;
+    :focusNode building:WoodPortion .
+
+[] a :NodeDetailSpecification ;
+    :excludes :exclusions ;
+    :focusNode building:MetalPortion .
+
+[] a :NodeDetailSpecification ;
+    :excludes :exclusions ;
+    :focusNode building:RenderPlasterPortion .
+
+[] a :NodeDetailSpecification ;
+    :excludes :exclusions ;
+    :focusNode building:ArtificialMaterialPortion .
+
+[] a :NodeDetailSpecification ;
+    :excludes :exclusions ;
+    :focusNode building:Masonry .
+
+[] a :NodeDetailSpecification ;
+    :excludes :exclusions ;
+    :focusNode building:concrete .  
+
+[] a :NodeDetailSpecification ;
+    :excludes :exclusions ;
+    :focusNode building:stone . 
+
+[] a :NodeDetailSpecification ;
+    :excludes :exclusions ;
+    :focusNode building:wood .
+
+[] a :NodeDetailSpecification ;
+    :excludes :exclusions ;
+    :focusNode building:metal .
+
+[] a :NodeDetailSpecification ;
+    :excludes :exclusions ;
+    :focusNode building:renderPlaster .
+
+[] a :NodeDetailSpecification ;
+    :excludes :exclusions ;
+    :focusNode building:artificialMaterial .
+# building:concrete
+# building:stone
+# building:wood
+# building:metal
+# building:renderPlaster
+# building:artificialMaterial

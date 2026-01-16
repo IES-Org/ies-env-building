@@ -1,0 +1,41 @@
+@prefix : <http://ies.data.gov.uk/diagram-specification/> .
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sparx: <http://data.sparxsystems.com#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:common_exclusions a :EdgeExclusionList ;
+    :consistsOf skos:note,
+            rdfs:comment,
+            rdfs:label,
+            rdfs:seeAlso ,
+            sparx:guid .
+
+[] a :DiagramSpecification ;
+    :traverseTopLevelOntology "true"^^xsd:boolean ;
+    rdfs:label "Energy Performance Assessment Result" ;
+    :diagramDirection "TB" ;
+    :outputTo "EnergyPerformanceAssessmentResult" .
+
+:ies_container a :DiagramContainer ;
+    :basedOnNamespace ies: ;
+    rdfs:label "ies" ;
+    :containerColour "#eeffff" .
+
+:building_container a :DiagramContainer ;
+    :basedOnNamespace building: ;
+    rdfs:label "ies-building" ;
+    :containerColour "#eeffff" .
+
+[] a :HierarchySpecification ;
+    :focusNode building:UK_DOM_EPC_A ;
+    :direction "up" .
+
+[] a :NodeDetailSpecification ;
+    :focusNode building:UK_DOM_EPC_A ;
+    :excludes :common_exclusions .
+

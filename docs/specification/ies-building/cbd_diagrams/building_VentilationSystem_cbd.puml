@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+}
+package building {
+class "VentilationSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
+note bottom of "VentilationSystem": 'comment:\nA `building:TechnicalSystem` that exchanges stale air for\nfresh air in a `building:Structure` or\n`building:StructureUnit`.'
+note bottom of "VentilationSystem": 'label:\nVentilation System'
+}
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"VentilationSystem" -[#blue]up-|> "TechnicalSystem"
+"TechnicalSystemState" -[#blue]up-|> "State"
+
+hide members
+@enduml

@@ -1,0 +1,17 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "WelshPreservedCounty" << (C,#ccccff) building:CeremonialCounty >> #ebe134;text:000000
+class "CeremonialCounty" << (C,#ccccff) ies:RegionOfCountry >> #ebe134;text:000000
+note bottom of "WelshPreservedCounty": 'label:\nWelsh Preserved County'
+note bottom of "WelshPreservedCounty": 'comment:\nA `building:CeremonialCounty` that is part of Wales; each\nWelsh Preserved County has one Lord Lieutenant and one High\nSheriff'
+}
+package ies {
+class "RegionOfCountry" << (I,#ccccff) >> #ebe134;text:000000
+}
+"WelshPreservedCounty" -[#blue]up-|> "CeremonialCounty"
+"CeremonialCounty" -[#blue]up-|> "RegionOfCountry"
+
+hide members
+@enduml

@@ -1,0 +1,22 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "RegionOfCountry" << (I,#ccccff) >> #ebe134;text:000000
+}
+package building {
+class "WelshCommunityArea" << (C,#ccccff) building:CivilParishOrCommunityArea >> #ebe134;text:000000
+class "UKLocalAdministrativeRegion" << (C,#ccccff) ies:RegionOfCountry >> #ebe134;text:000000
+class "CivilParishOrCommunityArea" << (C,#ccccff) building:LowerTierLocalAdministrativeRegion >> #ebe134;text:000000
+class "LowerTierLocalAdministrativeRegion" << (C,#ccccff) building:UKLocalAdministrativeRegion >> #ebe134;text:000000
+note bottom of "WelshCommunityArea": 'label:\nWelsh Community Area'
+note bottom of "WelshCommunityArea": 'comment:\nA `building:LowerTierLocalAdministrativeRegion` that is a\ndirect administrative division of a Welsh principal area;\ncommunity areas can be viewed as the Welsh analog of English\ncivil parishes and have similarly localized responsibilities'
+}
+"WelshCommunityArea" -[#blue]up-|> "CivilParishOrCommunityArea"
+"LowerTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
+"UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
+"WelshCommunityArea" -[#blue]up-|> "LowerTierLocalAdministrativeRegion"
+"CivilParishOrCommunityArea" -[#blue]up-|> "LowerTierLocalAdministrativeRegion"
+
+hide members
+@enduml

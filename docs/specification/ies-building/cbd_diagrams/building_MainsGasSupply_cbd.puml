@@ -1,0 +1,17 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "MainsGasSupply" << (C,#ccccff) building:EnergySupply >> #FFC0CB;text:000000
+class "EnergySupply" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
+note bottom of "MainsGasSupply": 'comment:\nA `building:EnergySupply` which is the direct supply of\n`building:FuelGas` to a `building:StructureUnitOrSpace`.'
+note bottom of "MainsGasSupply": 'label:\nMains Gas Supply'
+}
+package ies {
+class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
+}
+"MainsGasSupply" -[#blue]up-|> "EnergySupply"
+"EnergySupply" -[#blue]up-|> "Event"
+
+hide members
+@enduml

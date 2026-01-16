@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package building {
+class "MartelloTower" << (C,#ccccff) building:Tower >> #ebe134;text:000000
+class "Tower" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "MartelloTower": 'comment:\nA `building:Tower` that is a low, round coastal defence\ntower historically designed to carry artillery.'
+note bottom of "MartelloTower": 'label:\nMartello Tower'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Tower" -[#blue]up-|> "ArtificialFeature"
+"MartelloTower" -[#blue]up-|> "Tower"
+
+hide members
+@enduml

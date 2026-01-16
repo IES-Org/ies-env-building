@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "AtSurfaceLevel" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+note bottom of "AtSurfaceLevel": 'label:\nAccess at Surface Level'
+note bottom of "AtSurfaceLevel": 'comment:\nAn `ies:Location` that is situated at the natural surface\nlevel, such as a standard building entrance or ground-level\ndoorway.'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"AtSurfaceLevel" -[#blue]up-|> "Location"
+
+hide members
+@enduml

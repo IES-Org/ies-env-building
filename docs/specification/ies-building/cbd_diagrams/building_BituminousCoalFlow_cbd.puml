@@ -1,0 +1,29 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+}
+package building {
+class "NonRenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
+class "ClassOfEnergyCarrierFlow" << (2,#ccccff) building:ClassOfElement >> #eeeeee;text:000000
+class "CoalFlow" << (2,#ccccff) building:MineralFuelFlow >> #f5c720;text:000000
+class "BituminousCoalFlow" << (2,#ccccff) building:CoalFlow >> #f5c720;text:000000
+class "MineralFuelFlow" << (2,#ccccff) building:NonRenewableEnergyCarrierFlow >> #f5c720;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
+note bottom of "BituminousCoalFlow": 'comment:\nA `building:CoalFlow` that consists of a relatively soft\ncoal containing a tar-like substance like bitumen or asphalt'
+note bottom of "BituminousCoalFlow": 'label:\nBituminous Coal Flow'
+}
+package ies-ext {
+class "Flow" << (C,#ccccff) ies:State >> #f5c720;text:000000
+}
+"NonRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"Flow" -[#blue]up-|> "State"
+"CoalFlow" -[#blue]up-|> "MineralFuelFlow"
+"BituminousCoalFlow" -[#blue]up-|> "CoalFlow"
+"BituminousCoalFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
+"MineralFuelFlow" -[#blue]up-|> "NonRenewableEnergyCarrierFlow"
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
+
+hide members
+@enduml

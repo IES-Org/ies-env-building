@@ -1,0 +1,105 @@
+@prefix : <http://ies.data.gov.uk/diagram-specification/> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/building-classification/> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a :DiagramSpecification ;
+    rdfs:label "Illustration 6" ;
+    :diagramDirection "TB" ;
+    :outputTo "illustration6_diagram" .
+
+:exclusions a :EdgeExclusionList ;
+    :consistsOf skos:note,
+            rdfs:comment,
+            rdfs:label,
+            rdfs:seeAlso ,
+            ies:inPeriod .
+
+:ies_container a :DiagramContainer ;
+    :basedOnNamespace ies: ;
+    rdfs:label "ies-common" ;
+    :containerColour "#eeffff" .
+
+:ies_extention_container a :DiagramContainer ;
+    :basedOnNamespace ies-ext: ;
+    rdfs:label "ies-extension" ;
+    :containerColour "#eeffff" .
+
+:ies_building a :DiagramContainer ;
+    :basedOnNamespace building: ;
+    rdfs:label "building" ;
+    :containerColour "#eeffff" .
+
+:clayer a :DiagramContainer ;
+    :basedOnNamespace blg-class: ;
+    rdfs:label "classification" ;
+    :containerColour "#eeffff" .
+
+:data a :DiagramContainer ;
+    :basedOnNamespace ex: ;
+    rdfs:label "data" ;
+    :containerColour "#eeffff" .
+
+[] a :HierarchySpecification ;
+    :focusNode building:Building ;
+    :direction "up" .
+
+[] a :HierarchySpecification ;
+    :focusNode building:BuildingUnit ;
+    :direction "up" .
+
+# [] a :HierarchySpecification ;
+#     :focusNode building:Envelope ;
+#     :direction "up" .
+
+[] a :HierarchySpecification ;
+    :focusNode ex:BuildingAt37Dury ;
+    :basedOn rdf:type ;
+    :direction "both" .
+
+[] a :HierarchySpecification ;
+    :focusNode ex:BuildingAt37Dury ;
+    :basedOn ies:isStateOf ;
+    :direction "both" .
+
+[] a :HierarchySpecification ;
+    :focusNode ex:DuryCareHome ;
+    :basedOn rdf:type ;
+    :direction "both" .
+
+[] a :HierarchySpecification ;
+    :focusNode ex:DuryResidential ;
+    :basedOn rdf:type ;
+    :direction "both" .
+
+[] a :HierarchySpecification ;
+    :focusNode ex:DuryResidential ;
+    :basedOn ies:isPartOf ;
+    :direction "both" .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:NewFlat1 ;
+    :excludes :exclusions .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:NewFlat2 ;
+    :excludes :exclusions .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:NewFlat3 ;
+    :excludes :exclusions .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:NewFlat4 ;
+    :excludes :exclusions .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:DuryResidential ;
+    :excludes :exclusions .

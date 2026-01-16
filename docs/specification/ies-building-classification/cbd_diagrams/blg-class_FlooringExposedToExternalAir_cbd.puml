@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package building {
+class "ClassOfFlooringByConstruction" << (C,#ccccff) building:ClassOfFlooring >> #34a5eb;text:000000
+class "Flooring" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package classification {
+class "FlooringExposedToExternalAir" << (2,#ccccff) building:Flooring >> #ebe134;text:000000
+note bottom of "FlooringExposedToExternalAir": 'comment:\nA Flooring construction exposed to external air beneath or\naround the floor'
+note bottom of "FlooringExposedToExternalAir": 'label:\nTo External Air'
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"FlooringExposedToExternalAir" -[#red,dashed]up-> "ClassOfFlooringByConstruction"
+"Flooring" -[#blue]up-|> "ArtificialFeature"
+"FlooringExposedToExternalAir" -[#blue]up-|> "Flooring"
+
+hide members
+@enduml

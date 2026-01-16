@@ -1,0 +1,17 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "NewBuild" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
+class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
+note bottom of "NewBuild": 'label:\nNew Build'
+note bottom of "NewBuild": 'comment:\nA `building:ConstructionProject` that covers the\nconstruction of a new `building:structure`s.'
+}
+package ies {
+class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
+}
+"NewBuild" -[#blue]up-|> "ConstructionProject"
+"ConstructionProject" -[#blue]up-|> "Event"
+
+hide members
+@enduml

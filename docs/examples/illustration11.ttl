@@ -1,0 +1,10 @@
+@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/building-classification/> .
+@prefix ex: <http://example.com/> .
+
+ex:MyMaisonette a blg-class:Maisonette ;
+    building:isServicedBy ex:MyBoiler .
+
+ex:MyBoiler a building:BoilerHeatProductionSystem ;
+    building:isOperableWith building:NaturalGasFlow .
+

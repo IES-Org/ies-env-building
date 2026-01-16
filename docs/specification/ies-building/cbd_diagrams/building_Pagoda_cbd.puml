@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "Pagoda" << (C,#ccccff) building:Building >> #ebe134;text:000000
+class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "Pagoda": 'label:\nPagoda'
+note bottom of "Pagoda": 'comment:\nA `building:Building` that is a multi‑storey structure with\nornamental roofs at each level, stylistically derived from\nfrom East and South East Asia temple forms.'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+"Building" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Pagoda" -[#blue]up-|> "Building"
+
+hide members
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "RenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
+class "ClassOfEnergyCarrierFlow" << (2,#ccccff) building:ClassOfElement >> #eeeeee;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
+class "SolarElectricityFlow" << (2,#ccccff) building:RenewableEnergyCarrierFlow >> #f5c720;text:000000
+class "ElectricityFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
+note bottom of "SolarElectricityFlow": "comment:\nA `building:ElectricityFlow` that is generated using the\nenergy derived from sun's radiations"
+note bottom of "SolarElectricityFlow": 'label:\nSolar Electricity Flow'
+}
+package ies-ext {
+class "Flow" << (C,#ccccff) ies:State >> #f5c720;text:000000
+}
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+}
+"SolarElectricityFlow" -[#blue]up-|> "RenewableEnergyCarrierFlow"
+"Flow" -[#blue]up-|> "State"
+"RenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"ElectricityFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"SolarElectricityFlow" -[#blue]up-|> "ElectricityFlow"
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
+"SolarElectricityFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
+
+hide members
+@enduml

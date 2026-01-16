@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "CastleWalling" << (C,#ccccff) building:Walling >> #ebe134;text:000000
+class "Walling" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "CastleWalling": 'comment:\nA `building:Walling` that forms part of a castle or\nfortified complex.'
+note bottom of "CastleWalling": 'label:\nCastle Wall'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Walling" -[#blue]up-|> "ArtificialFeature"
+"CastleWalling" -[#blue]up-|> "Walling"
+
+hide members
+@enduml

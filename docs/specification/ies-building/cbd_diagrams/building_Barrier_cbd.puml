@@ -1,0 +1,19 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package building {
+class "Barrier" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "Barrier": 'label:\nBarrier'
+note bottom of "Barrier": 'comment:\nAn `ies-ext:ArtificialFeature` that obstructs, directs, or\ncontrols movement of people, vehicles, or animals.'
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Barrier" -[#blue]up-|> "ArtificialFeature"
+
+hide members
+@enduml

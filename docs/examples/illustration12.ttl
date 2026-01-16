@@ -1,0 +1,38 @@
+@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/building-classification/> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:MyMaisonette a blg-class:Maisonette ;
+    building:isHeatedBy ex:MyHeatingSystem .
+
+ex:MyHeatingSystem a building:HeatingSystem .
+
+ex:year_2024 a ies:PeriodOfTime .
+
+ex:2024_operation_at_MyMaisonette a building:HeatingSystemOperation ;
+    ies:inPeriod ex:year_2024 .
+
+ex:MyHeatingSystem_in_2024 a ies:EventParticipant ;
+    ies:isStateOf ex:MyHeatingSystem ;
+    ies:inPeriod ex:year_2024 ;
+    ies:isParticipantIn ex:2024_operation_at_MyMaisonette .
+
+ex:NaturalGasUsed_in_2024 a building:NaturalGasFlow, ies:EventParticipant ;
+    ies:inPeriod ex:year_2024 ;
+    ies:isParticipantIn ex:2024_operation_at_MyMaisonette .
+
+ex:emission_1 a building:CO2Emission, ies:EventParticipant ;
+    ies:inPeriod ex:year_2024 ;
+    ies:isParticipantIn ex:2024_operation_at_MyMaisonette .
+
+ex:emission_1 a ex:Mass_6000_kgs .
+
+ex:Mass_6000_kgs a ies:Mass ;
+    qudt:hasUnit unit:KiloGM ;
+    qudt:value "6000"^^xsd:double .
+
+

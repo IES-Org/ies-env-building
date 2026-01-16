@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "Basement" << (C,#ccccff) building:Storey >> #ebe134;text:000000
+class "Storey" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "Basement": 'comment:\nA `building:Storey` that is wholly or partly below the\nground level of a `building:Building`, typically used for\nstorage, parking, or mechanical equipment.'
+note bottom of "Basement": 'label:\nBasement'
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"Basement" -[#blue]up-|> "Storey"
+"Storey" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+
+hide members
+@enduml

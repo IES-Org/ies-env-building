@@ -1,0 +1,17 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-ext {
+class "ClassOfCharacteristic" << (C,#ccccff) ies:ClassOfClassOfElement >> #34ebd6;text:000000
+class "ClassOfQuantity" << (C,#ccccff) ies-ext:ClassOfCharacteristic >> #34ebd6;text:000000
+note bottom of "ClassOfQuantity": 'comment:\nThe set of all subclasses of `Quantity`.'
+note bottom of "ClassOfQuantity": 'label:\nClass Of Quantity'
+}
+package ies {
+class "ClassOfClassOfElement" << (I,#ccccff) >> #34ebd6;text:000000
+}
+"ClassOfCharacteristic" -[#blue]up-|> "ClassOfClassOfElement"
+"ClassOfQuantity" -[#blue]up-|> "ClassOfCharacteristic"
+
+hide members
+@enduml
