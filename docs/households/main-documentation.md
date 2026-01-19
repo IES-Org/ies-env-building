@@ -41,6 +41,8 @@ WHERE {
    ?household_type a building:ClassOfHousehold .
 }
 ```
+The diagram below illustrates the position of `building:Household`, `ies-ext:Family`, `building:FamilyUnit`, and their respective powertypes within IES's hierarchy:
+
 ![alt text](household_and_its_cognates.png)
 
 ### 2.2 Identity and Persistence Conditions of Households
@@ -78,6 +80,8 @@ WHERE {
    ?couple_type a building:ClassOfCouple .
 }
 ```
+The diagram below illustrates our taxonomies of couples and couple partners:
+
 ![alt text](couple_in_its_hierarchy.png)
 
 ## 4. Organisations and Their Members
@@ -104,6 +108,8 @@ ex:Jack_2020_2024 a ies-ext:Member ;
 ```
 
 In addition to `ies-ext:Member` and its subclasses, we also propose to introduce the cognate class `building:Tenant`: a tenant will be a person state who resides at a dwelling without owning it and while paying a rent to the owners - without the owner living on-site. Since there are also lonely tenants, who are not member of a many-person household, `building:Tenant` will not be a subclass of `ies-ext:Member`; instead, it will be a direct subclass of `ies:PersonState`.
+
+The diagram below illustrates the position of different types of members within IES's hierarchy:
 
 ![alt text](types_of_members.png)
 
@@ -152,6 +158,8 @@ ex:Emma_2020_2024 a ies-ext:Member ;
 
 To facilitate information retrieval, we propose to define a meta-class `building:AgeCategory`, which will have as instances all the classes that group person states according to their age; in particular, it will have `ies-ext:Adult` and `ies-ext:Child` as instances. For subsuming `building:AgeCategory` under IES Common, we propose to define a broader meta-class `ies-ext:ClassOfPersonState`, which will be the powertype of `ies:PersonState`; therefore, `building:AgeCategory` will be a subclass of `ies-ext:ClassOfPersonState`.
 
+The diagram below illustrates the relationships between `ies-ext:Adult`, `ies-ext:Child`, and the relevant meta-classes:
+
 ![alt text](age_category.png)
 
 It is important to stress that these solutions do not constitute yet a comprehensive pattern for representing people's age, which will be the scope of a dedicated ontology development activity.
@@ -197,6 +205,8 @@ building:NumberOfOccupants a rdfs:Class ;
 Based on this antecedent, we propose to define a relation `ies-ext:hasNumberOfMembers`, which will have `ies:OrganisationState` as domain and the specialised class `ies-ext:NumberOfMembers` as range: this will constitute a very general apparatus for saying how many members an organisation state has; we are picking `ies:OrganisationState` as domain instead of `ies:Organisation` because many types of organisations can change the number of their members over time. In the context of the 'qualify the resident' use case, this pattern will be used for saying how many members a household or a family unit have.
 
 For allocating grants and benefits to households, it is common to take into account the number of children - that is, underage people. With this in mind, we also propose the relations `ies-ext:hasNumberOfAdultMembers` and `ies-ext:NumberOfChildMembers`, which will have as range respectively the class `ies-ext:NumberOfAdultMembers` and the class `ies-ext:NumberOfChildMembers`; both the relations will have `ies:OrganisationState` as domain. It is important to stress that, despite the conceptual connection, these will *not* be sub-relations of `ies-ext:hasNumberOfMembers`: for example, the fact that a household has 3 as number of children members does not entail that it also has 3 has total number of members.
+
+The diagram below illustrates the relationships between `ies-ext:hasNumberOfMembers`, `ies-ext:hasNumberOfAdultMembers`, `ies-ext:hasNumberOfChildMembers`, and their domains and ranges:
 
 ![alt text](number_of_members.png)
 
