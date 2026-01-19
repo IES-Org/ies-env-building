@@ -128,7 +128,7 @@ ex:Bob_Wells_2010-2012 a building:Lodger ;
 
 The criteria for the allocation of ECO4 grants take into account, among the other things, the age of the household's members - in particular, whether there are underage members. In this context, underage household or family members are generally called *children*, encompassing teenagers as well. With this in mind, we need to model the distinction between children - in this broad sense - and adults.
 
-From IES's standpoint, both children and adults are person states: a child is the state of a person that last up to the end of the 18th year from the birth; the adult is the state that is successor to that (`ies:successorTo`). Therefore, both `building:Child` and `building:Adult` will both be subclasses of `building:PersonState`.
+From IES's standpoint, both children and adults are person states: a child is the state of a person that last up to the end of the 18th year from the birth; the adult is the state that is successor to that (`ies:successorTo`). Therefore, both `ies-ext:Child` and `ies-ext:Adult` will both be subclasses of `ies:PersonState`.
 
 It is important to keep in mind that often the member of a household will not be, strictly speaking, a child or an adult, but rather a narrower state of a child or adult. For example, let's suppose that Emma and his family lived at 158 Constable Avenue for four years, from the time Emma was 3 to the time he was 7; in such a scenario, the child is a state of Emma that exists for 18 years, whereas the member of the household is a state of that child that only exists for four years. Similar considerations apply to adults. 
 
@@ -146,7 +146,7 @@ ex:Emma_2020_2024 a ies-ext:Member ;
     ies:isPartOf ex:158_Constable_Avenue_Smith_Household .
 ```
 
-To facilitate information retrieval, we propose to define a meta-class `building:AgeCategory`, which will have as instances all the classes that group person states according to their age; in particular, it will have `building:Adult` and `building:Child` as instances. For subsuming `building:AgeCategory` under IES Common, we propose to define a broader meta-class `ies-ext:ClassOfPersonState`, which will be the powertype of `ies:PersonState`; therefore, `building:AgeCategories` will be a subclass of `building:ClassOfPersonState`.
+To facilitate information retrieval, we propose to define a meta-class `building:AgeCategory`, which will have as instances all the classes that group person states according to their age; in particular, it will have `ies-ext:Adult` and `ies-ext:Child` as instances. For subsuming `building:AgeCategory` under IES Common, we propose to define a broader meta-class `ies-ext:ClassOfPersonState`, which will be the powertype of `ies:PersonState`; therefore, `building:AgeCategory` will be a subclass of `ies-ext:ClassOfPersonState`.
 
 It is important to stress that these solutions do not constitute yet a comprehensive pattern for representing people's age, which will be the scope of a dedicated ontology development activity.
 

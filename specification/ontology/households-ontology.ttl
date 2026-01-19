@@ -114,12 +114,12 @@ building:AgeCategory a rdfs:Class, ies:ClassOfClassOfElement ;
    rdfs:comment "A class of person states that groups person states according to their age" ;
    rdfs:subClassOf ies-ext:ClassOfPersonState .
 
-ies:Adult a rdfs:Class, building:AgeCategory ;
+ies-ext:Adult a rdfs:Class, building:AgeCategory ;
    rdfs:label "Adult" ;
    rdfs:comment "A person state who is at least 18 years old" ;
    rdfs:subClassOf ies:PersonState .
 
-ies:Child a rdfs:Class, building:AgeCategory ;
+ies-ext:Child a rdfs:Class, building:AgeCategory ;
    rdfs:label "Child" ;
    rdfs:comment "A person state who is less than 18 years old" ;
    rdfs:subClassOf ies:PersonState .
