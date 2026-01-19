@@ -51,3 +51,11 @@
 [] a :HierarchySpecification ;
     :focusNode building:Household ;
     :direction "up" .
+
+[] a :NodeDetailSpecification ;
+    :focusNode building:Household ;
+    :excludes :common_exclusions .
+
+[] a :NodeDetailSpecification ;
+    :focusNode building:ClassOfHousehold ;
+    :excludes :common_exclusions .
