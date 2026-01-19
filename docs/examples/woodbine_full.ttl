@@ -109,11 +109,11 @@ ex:EPCResult_53Woodbine_2015 a building:EnergyPerformanceAssessmentResult ;
     building:assessedInEnergyPerformanceBand building:UKDomesticEPC_C ; 
     building:hasEnvironmentalImpactRating [
         a building:EnvironmentalImpactRatingValue ;
-        ies:representationValue "73.0"^^xsd:float
+        qudt:numericValue "73.0"^^xsd:float
     ] ;
-    building:hasSAPRating [
+    building:assessedSAPRating [
         a building:SAPRatingValue ;
-        ies:representationValue "74.0"^^xsd:float
+        qudt:numericValue "74.0"^^xsd:float
     ] ;
     building:hasEstimatedAnnualHeatingCost [
         a ies:AmountOfMoney ;
