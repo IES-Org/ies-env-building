@@ -128,7 +128,7 @@ ex:Bob_Wells_2010-2012 a building:Lodger ;
 
 The criteria for the allocation of ECO4 grants take into account, among the other things, the age of the household's members - in particular, whether there are underage members. In this context, underage household or family members are generally called *children*, encompassing teenagers as well. With this in mind, we need to model the distinction between children - in this broad sense - and adults.
 
-From IES's standpoint, both children and adults are person states: a child is the state of a person that last up to the end of the 18th year from the birth; the adult is the state that is successor to that (`ies:successorTo`). Therefore, both `ies-ext:Child` and `ies-ext:Adult` will both be subclasses of `ies:PersonState`.
+From IES's standpoint, both children and adults are person states: a child is the state of a person that last up to the end of the 18th year from the birth; the adult is the state that is successor to that (`ies:successorTo`). Therefore, both `ies-ext:Child` and `ies-ext:Adult` will both be subclasses of `ies:PersonState`; given their generality, we propose to add them under the `ies-ext` namespace.
 
 It is important to keep in mind that often the member of a household will not be, strictly speaking, a child or an adult, but rather a narrower state of a child or adult. For example, let's suppose that Emma and his family lived at 158 Constable Avenue for four years, from the time Emma was 3 to the time he was 7; in such a scenario, the child is a state of Emma that exists for 18 years, whereas the member of the household is a state of that child that only exists for four years. Similar considerations apply to adults. 
 
