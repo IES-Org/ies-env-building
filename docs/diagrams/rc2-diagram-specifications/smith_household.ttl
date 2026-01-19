@@ -1,0 +1,82 @@
+@prefix : <http://ies.data.gov.uk/diagram-specification/> .
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/building-classification/> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a :DiagramSpecification ;
+    rdfs:label "The Smith Household" ;
+    :diagramDirection "TB" ;
+    :outputTo "smith_household" .
+
+:ies_container a :DiagramContainer ;
+    :basedOnNamespace ies: ;
+    rdfs:label "ies-common" ;
+    :containerColour "#eeffff" .
+
+:ies_extention_container a :DiagramContainer ;
+    :basedOnNamespace ies-ext: ;
+    rdfs:label "ies-extension" ;
+    :containerColour "#eeffff" .
+
+:ies_building a :DiagramContainer ;
+    :basedOnNamespace building: ;
+    rdfs:label "building" ;
+    :containerColour "#eeffff" .
+
+:clayer a :DiagramContainer ;
+    :basedOnNamespace blg-class: ;
+    rdfs:label "classification" ;
+    :containerColour "#eeffff" .
+
+:common_exclusions a :EdgeExclusionList ;
+    :consistsOf skos:note,
+            skos:example,
+            skos:scopeNote,
+            rdfs:comment,
+            rdfs:label,
+            rdfs:seeAlso ,
+            dcterms:identifier .
+
+[] a :NodeDetailSpecification ;
+    :excludes :common_exclusions ;
+    :focusNode ex:158_Constable_Avenue_Smith_Household .
+
+[] a :NodeDetailSpecification ;
+    :excludes :common_exclusions ;
+    :focusNode ex:Emma_2020_2024 .
+
+[] a :NodeDetailSpecification ;
+    :excludes :common_exclusions ;
+    :focusNode ex:David_2020_2024 .
+
+[] a :NodeDetailSpecification ;
+    :excludes :common_exclusions ;
+    :focusNode ex:Jack_2020_2024 .
+
+[] a :NodeDetailSpecification ;
+    :excludes :common_exclusions ;
+    :focusNode ex:Jill_2020_2024 .
+
+[] a :NodeDetailSpecification ;
+    :excludes :common_exclusions ;
+    :focusNode ex:child_Emma .
+
+[] a :NodeDetailSpecification ;
+    :excludes :common_exclusions ;
+    :focusNode ex:child_David .
+
+[] a :NodeDetailSpecification ;
+    :excludes :common_exclusions ;
+    :focusNode ex:married_Jack .
+
+[] a :NodeDetailSpecification ;
+    :excludes :common_exclusions ;
+    :focusNode ex:married_Jill .
