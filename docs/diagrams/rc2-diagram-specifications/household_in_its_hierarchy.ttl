@@ -52,6 +52,14 @@
     :focusNode building:Household ;
     :direction "up" .
 
+[] a :HierarchySpecification ;
+    :focusNode ies-ext:Family ;
+    :direction "up" .
+
+[] a :HierarchySpecification ;
+    :focusNode building:FamilyUnit ;
+    :direction "up" .
+
 [] a :NodeDetailSpecification ;
     :focusNode building:Household ;
     :excludes :common_exclusions .
