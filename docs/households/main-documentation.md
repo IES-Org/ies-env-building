@@ -267,7 +267,7 @@ As a stipulation, one might even decide to restrict the domain of `ies:residesIn
 
 ### 5.3 Property Ownership
 
-IES also contains a relation for representing ownership, namely `ies:inPossessionOf`, which has `ies:ResponsibleActorState` as domain and `ies:Asset` as range. As it is currently defined, the relation is broad enough for representing real estate ownership too. To say that a person or an organisation owns a dwelling, we will first say that the dwelling is an instance of `ies:Asset` and then we will apply the relation `ies:inPossessionOf`:
+IES also contains a relation for representing ownership, namely `ies:owns`, which has `ies:ResponsibleActorState` as domain and `ies:Asset` as range. To say that a person or an organisation owns a dwelling, we will first say that the dwelling is an instance of `ies:Asset` and then we will apply the relation `ies:owns`:
 
 ```
 ex:158_Constable_Avenue_2020_2024 a building:Dwelling, ies:Asset .
@@ -277,7 +277,7 @@ ex:John_Doe a ies:Person .
 ex:John_Doe_2020_2024 a ies:PersonState ;
     ies:isStateOf ex:John_Doe ;
     ies:inPeriod ex:2020_2024 ;
-    ies:inPossessionOf ex:158_Constable_Avenue_2020_2024 .
+    ies:owns ex:158_Constable_Avenue_2020_2024 .
 ```
 
 ## Appendix

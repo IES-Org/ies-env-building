@@ -28,7 +28,7 @@ WHERE {
 
 SELECT ?owner
 WHERE {
-   ?owner_state ies:inPossessionOf ?dwelling .
+   ?owner_state ies:owns ?dwelling .
    ?owner_state ies:isStateOf ?owner .
    ?dwelling ies:isStateOf ex:158_Constable_Avenue .
    ?dwelling ies:inPeriod ex:2020_2024 .
