@@ -84,12 +84,12 @@ Note: a member of an organisation can be either a person state or another organi
 building:FamilyUnitMember a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Family Unit Member" ;
    rdfs:comment "A member who is part of a family unit" ;
-   rdfs:subClassOf ies:Member .
+   rdfs:subClassOf ies-ext:Member .
 
 building:CouplePartner a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Couple Partner" ;
    rdfs:comment "A member who is part of a couple" ;
-   rdfs:subClassOf ies:Member .
+   rdfs:subClassOf ies-ext:Member .
 
 building:Spouse a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Spouse" ;
@@ -140,7 +140,7 @@ building:Lodger a rdfs:Class, ies:ClassOfElement ;
    rdfs:comment """A member of a household who (i) does not own the building or building unit, and (ii) resides at the building or building unit sharing the common areas and the kitchen facilities with one or more of the owners
    
 Note: in the United Kingdom, lodging is regulated by lodger agreements, which are different from tenancy agreements; lodgers typically enjoy less legal protection compared to tenants""" ;
-   rdfs:subClassOf ies:Member .
+   rdfs:subClassOf ies-ext:Member .
 
 ies-ext:hasNumberOfMembers a owl:ObjectProperty ;
    rdfs:label "has Number Of Members" ;
