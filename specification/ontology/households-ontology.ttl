@@ -106,17 +106,10 @@ building:CohabitingPartner a rdfs:Class, ies:ClassOfElement ;
    rdfs:comment "A couple partner who is part of a cohabiting couple" ;
    rdfs:subClassOf building:CouplePartner .
 
-ies:PersonState ies:powertype ies-ext:ClassOfPersonState .
-
-ies-ext:ClassOfPersonState a rdfs:Class, ies:ClassOfClassOfElement ;
-   rdfs:label "Class Of Person State" ;
-   rdfs:comment "A class of person states - that is, a subclass of ies:PersonState" ;
-   rdfs:subClassOf ies:ClassOfElement .
-
 building:AgeCategory a rdfs:Class, ies:ClassOfClassOfElement ;
    rdfs:label "Age Category" ;
    rdfs:comment "A class of person states that groups person states according to their age" ;
-   rdfs:subClassOf ies-ext:ClassOfPersonState .
+   rdfs:subClassOf ies:ClassOfPersonState .
 
 ies-ext:Adult a rdfs:Class, building:AgeCategory ;
    rdfs:label "Adult" ;
