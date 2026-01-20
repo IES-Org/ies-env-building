@@ -1,15 +1,15 @@
+@prefix : <workspace:/specification/ontology/households-ontology.ttl#> .
 @prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
-@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix vann: <http://purl.org/vocab/vann/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-
 
 #################################################
 # Ontology of Households, Couples, and Families #
@@ -69,12 +69,16 @@ building:FamilyHousehold a rdfs:Class, building:ClassOfHousehold ;
 
 building:NonFamilyHousehold a rdfs:Class, building:ClassOfHousehold ;
    rdfs:label "Non-Family Household" ;
-   rdfs:comment "A household that is not a family unit; despite not being identical to a family unit, a non-family household can have one or more family units as parts; for example, a non-family household can either consist of multiple unrelated members, or of multiple family units, or of one or more family units and some unrelated member; for example, a family unit and a lodger residing at the same building or building unit constitute one non-family household" ;
+   rdfs:comment """A household that is not a family unit
+   
+Note: despite not being identical to a family unit, a non-family household can have one or more family units as parts; for example, a non-family household can either consist of multiple unrelated members, or of multiple family units, or of one or more family units and some unrelated member; for example, a family unit and a lodger residing at the same building or building unit constitute one non-family household""" ;
    rdfs:subClassOf building:Household .
 
 ies-ext:Member a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Member" ;
-   rdfs:comment "A responsible actor state who is part of an organisation or an organisation state and contributes to the operations and activities of the organisation or organisation state in question; a member of an organisation can be either a person state or another organisation state: for example, the members of international organisations are states or governments, which are organisations themselves" ;
+   rdfs:comment """A responsible actor state who is part of an organisation or an organisation state and contributes to the operations and activities of the organisation or organisation state in question
+   
+Note: a member of an organisation can be either a person state or another organisation state: for example, the members of international organisations are states or governments, which are organisations themselves""" ;
    rdfs:subClassOf ies:ResponsibleActorState .
 
 building:FamilyUnitMember a rdfs:Class, ies:ClassOfElement ;
@@ -126,12 +130,16 @@ ies-ext:Child a rdfs:Class, building:AgeCategory ;
 
 building:Tenant a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Tenant" ;
-   rdfs:comment "A person state who resides at a dwelling that they don't own by paying a rent, while none of the owners resides at the dwelling in question; in the United Kingdom, tenancy is regulated by a contract between the tenant and the owner(s) of the dwelling, known as tenancy agreement" ;
+   rdfs:comment """A person state who resides at a dwelling that they don't own by paying a rent, while none of the owners resides at the dwelling in question
+   
+Note: in the United Kingdom, tenancy is regulated by a contract between the tenant and the owner(s) of the dwelling, known as tenancy agreement""" ;
    rdfs:subClassOf ies:PersonState .
 
 building:Lodger a rdfs:Class, ies:ClassOfElement ;
    rdfs:label "Lodger" ;
-   rdfs:comment "A member of a household who (i) does not own the building or building unit, and (ii) resides at the building or building unit sharing the common areas and the kitchen facilities with one or more of the owners; in the United Kingdom, lodging is regulated by lodger agreements, which are different from tenancy agreements; lodgers typically enjoy less legal protection compared to tenants" ;
+   rdfs:comment """A member of a household who (i) does not own the building or building unit, and (ii) resides at the building or building unit sharing the common areas and the kitchen facilities with one or more of the owners
+   
+Note: in the United Kingdom, lodging is regulated by lodger agreements, which are different from tenancy agreements; lodgers typically enjoy less legal protection compared to tenants""" ;
    rdfs:subClassOf ies:Member .
 
 ies-ext:hasNumberOfMembers a owl:ObjectProperty ;
@@ -148,7 +156,9 @@ ies-ext:NumberOfMembers a rdfs:Class ;
 
 ies-ext:hasNumberOfAdultMembers a owl:ObjectProperty ;
    rdfs:label "has Number Of Adult Members" ;
-   rdfs:comment "The relation that obtains between an organisation state (ies:OrganisationState) and the number of its members who are adult (ies-ext:NumberOfAdultMembers); despite the conceptual connection, it is not a sub-relation of ies-ext:hasNumberOfMembers, because the fact that an organisation state has n adult members does not entail that it has n members in total" ;
+   rdfs:comment """The relation that obtains between an organisation state (ies:OrganisationState) and the number of its members who are adult (ies-ext:NumberOfAdultMembers)
+   
+Note: despite the conceptual connection, ies-ext:hasNumberOfAdultMembers is not a sub-relation of ies-ext:hasNumberOfMembers, because the fact that an organisation state has n adult members does not entail that it has n members in total""" ;
    rdfs:domain ies:OrganisationState ;
    rdfs:range ies-ext:NumberOfAdultMembers ;
    rdfs:subPropertyOf ies:relationship .
@@ -160,7 +170,9 @@ ies-ext:NumberOfAdultMembers a rdfs:Class ;
 
 ies-ext:hasNumberOfChildMembers a owl:ObjectProperty ;
    rdfs:label "has Number Of Child Members" ;
-   rdfs:comment "The relation that obtains between an organisation state (ies:OrganisationState) and the number of its members who are children (ies-ext:NumberOfChildMembers); despite the conceptual connection, it is not a sub-relation of ies-ext:hasNumberOfMembers, because the fact that an organisation state has n child members does not entail that it has n members in total" ;
+   rdfs:comment """The relation that obtains between an organisation state (ies:OrganisationState) and the number of its members who are children (ies-ext:NumberOfChildMembers)
+   
+Note: despite the conceptual connection, ies-ext:hasNumberOfChildMembers is not a sub-relation of ies-ext:hasNumberOfMembers, because the fact that an organisation state has n child members does not entail that it has n members in total""" ;
    rdfs:domain ies:OrganisationState ;
    rdfs:range ies-ext:NumberOfChildMembers ;
    rdfs:subPropertyOf ies:relationship .
