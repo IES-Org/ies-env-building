@@ -208,7 +208,7 @@ For allocating grants and benefits to households, it is common to take into acco
 
 The diagram below illustrates the relationships between `ies-ext:hasNumberOfMembers`, `ies-ext:hasNumberOfAdultMembers`, `ies-ext:hasNumberOfChildMembers`, and their domains and ranges:
 
-![alt text](number_of_members.png)
+![alt text](types_of_members.png)
 
 
 ## 5. Residency and Ownership
