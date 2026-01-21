@@ -15,7 +15,7 @@
 # Ontology of Households, Couples, and Families #
 #################################################
 
-building:Household a rdfs:Class, ies:ClassOfElement ;
+building:Household a rdfs:Class, ies:ClassOfResponsibleActor ;
    rdfs:label "Household" ;
    rdfs:comment "A responsible actor that consists of all and only the person states - possibly one - who resides at the same building or building unit and share the common areas and kitchen facilities; a household that consists of only one person state is identical to that person state, whereas a household that consists of two or more person states is an organisation" ;
    ies:powertype building:ClassOfHousehold ;
@@ -26,7 +26,7 @@ building:ClassOfHousehold a rdfs:Class, ies:ClassOfClassOfElement ;
    rdfs:comment "A class of households - that is, a subclass of building:Household" ;
    rdfs:subClassOf building:ClassOfElement .
 
-building:Couple a rdfs:Class, ies:ClassOfElement ;
+building:Couple a rdfs:Class, ies:ClassOfOrganisation ;
    rdfs:label "Couple" ;
    rdfs:comment "An organisation whose members are two person states who have a legal or informal commitment in the form of marriage, civil partnership, or cohabitation" ;
    ies:powertype building:ClassOfCouple ;
@@ -35,7 +35,7 @@ building:Couple a rdfs:Class, ies:ClassOfElement ;
 building:ClassOfCouple a rdfs:Class, ies:ClassOfClassOfElement ;
    rdfs:label "Class Of Couple" ;
    rdfs:comment "A class of couples - that is, a subclass of building:Couple" ;
-   rdfs:subClassOf building:ClassOfElement .
+   rdfs:subClassOf building:ClassOfOrganisation .
 
 building:MarriedCouple a rdfs:Class, ies:ClassOfCouple ;
    rdfs:label "Married Couple" ;
@@ -52,12 +52,12 @@ building:CohabitingCouple a rdfs:Class, ies:ClassOfCouple ;
    rdfs:comment "A couple whose members are neither married nor in a civil partnership, yet cohabit for an indefinite, prolonged period of time" ;
    rdfs:subClassOf building:Couple .
 
-ies-ext:Family a rdfs:Class, ies:ClassOfElement ;
+ies-ext:Family a rdfs:Class, ies:ClassOfOrganisation ;
    rdfs:label "Family" ;
    rdfs:comment "An organisation of persons or person states who are related to each other by marriage, civil partnership, or blood kinship" ;
    rdfs:subClassOf ies:Organisation .
 
-building:FamilyUnit a rdfs:Class, ies:ClassOfElement ;
+building:FamilyUnit a rdfs:Class, ies:ClassOfOrganisation ;
    rdfs:label "Family Unit" ;
    rdfs:comment "An organisation whose members belong to the same family and reside at the same building or building unit; a family unit can be an entire family or only part of a family" ;
    rdfs:subClassOf ies:Organisation .
@@ -74,34 +74,34 @@ building:NonFamilyHousehold a rdfs:Class, building:ClassOfHousehold ;
 Note: despite not being identical to a family unit, a non-family household can have one or more family units as parts; for example, a non-family household can either consist of multiple unrelated members, or of multiple family units, or of one or more family units and some unrelated member; for example, a family unit and a lodger residing at the same building or building unit constitute one non-family household""" ;
    rdfs:subClassOf building:Household .
 
-ies-ext:Member a rdfs:Class, ies:ClassOfElement ;
+ies-ext:Member a rdfs:Class, ies:ClassOfResponsibleActorState ;
    rdfs:label "Member" ;
    rdfs:comment """A responsible actor state who is part of an organisation or an organisation state and contributes to the operations and activities of the organisation or organisation state in question
    
 Note: a member of an organisation can be either a person state or another organisation state: for example, the members of international organisations are states or governments, which are organisations themselves""" ;
    rdfs:subClassOf ies:ResponsibleActorState .
 
-building:FamilyUnitMember a rdfs:Class, ies:ClassOfElement ;
+building:FamilyUnitMember a rdfs:Class, ies:ClassOfResponsibleActorState ;
    rdfs:label "Family Unit Member" ;
    rdfs:comment "A member who is part of a family unit" ;
    rdfs:subClassOf ies-ext:Member .
 
-building:CouplePartner a rdfs:Class, ies:ClassOfElement ;
+building:CouplePartner a rdfs:Class, ies:ClassOfResponsibleActorState ;
    rdfs:label "Couple Partner" ;
    rdfs:comment "A member who is part of a couple" ;
    rdfs:subClassOf ies-ext:Member .
 
-building:Spouse a rdfs:Class, ies:ClassOfElement ;
+building:Spouse a rdfs:Class, ies:ClassOfResponsibleActorState ;
    rdfs:label "Spouse" ;
    rdfs:comment "A couple partner who is part of a married couple" ;
    rdfs:subClassOf building:CouplePartner .
 
-building:CivilPartner a rdfs:Class, ies:ClassOfElement ;
+building:CivilPartner a rdfs:Class, ies:ClassOfResponsibleActorState ;
    rdfs:label "Civil Partner" ;
    rdfs:comment "A couple partner who is part of a civil partnership" ;
    rdfs:subClassOf building:CouplePartner .
 
-building:CohabitingPartner a rdfs:Class, ies:ClassOfElement ;
+building:CohabitingPartner a rdfs:Class, ies:ClassOfResponsibleActorState ;
    rdfs:label "Cohabiting Partner" ;
    rdfs:comment "A couple partner who is part of a cohabiting couple" ;
    rdfs:subClassOf building:CouplePartner .
@@ -121,14 +121,14 @@ ies-ext:Child a rdfs:Class, building:AgeCategory ;
    rdfs:comment "A person state who is less than 18 years old" ;
    rdfs:subClassOf ies:PersonState .
 
-building:Tenant a rdfs:Class, ies:ClassOfElement ;
+building:Tenant a rdfs:Class, ies:ClassOfPersonState ;
    rdfs:label "Tenant" ;
    rdfs:comment """A person state who resides at a dwelling that they don't own by paying a rent, while none of the owners resides at the dwelling in question
    
 Note: in the United Kingdom, tenancy is regulated by a contract between the tenant and the owner(s) of the dwelling, known as tenancy agreement""" ;
    rdfs:subClassOf ies:PersonState .
 
-building:Lodger a rdfs:Class, ies:ClassOfElement ;
+building:Lodger a rdfs:Class, ies:ClassOfPersonState ;
    rdfs:label "Lodger" ;
    rdfs:comment """A member of a household who (i) does not own the building or building unit, and (ii) resides at the building or building unit sharing the common areas and the kitchen facilities with one or more of the owners
    
