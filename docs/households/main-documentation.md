@@ -67,7 +67,7 @@ Another crucial concept for the ECO4 use case is that of a couple. Here, by "cou
 
 Here we are going to find again distinctions and nuances similar to those seen in the previous sections. If a couple resides at a dwelling without any other person, that couple will be household as well. By contrast, if a couple lives at a dwelling with their children, the couple will be part of a family household. If a couple resides at a dwelling with their children as well as a lodger, then the couple will be part of a family unit, which will be part of a non-family household.
 
-To facilitate information retrieval, we propose to define the meta-class `building:ClassOfCouple`, which will the powertype of `building:Couple`; `building:MarriedCouple`, `building:CivilPartnership`, and `building:CohabitingCouple` will be instances of `building:ClassOfCouple`. If we want to retrieve the type of a given couple, we will use a query like the following:
+To facilitate information retrieval, we propose to define the meta-class `building:ClassOfCouple`, which will the powertype of `building:Couple` and a subclass of `ies:ClassOfOrganisation`; `building:MarriedCouple`, `building:CivilPartnership`, and `building:CohabitingCouple` will be instances of `building:ClassOfCouple`. If we want to retrieve the type of a given couple, we will use a query like the following:
 
 ```
 SELECT ?couple_type
@@ -156,7 +156,7 @@ ex:Emma_2020_2024 a ies-ext:Member ;
     ies:isPartOf ex:158_Constable_Avenue_Smith_Household .
 ```
 
-To facilitate information retrieval, we propose to define a meta-class `building:AgeCategory`, which will have as instances all the classes that group person states according to their age; in particular, it will have `ies-ext:Adult` and `ies-ext:Child` as instances. For subsuming `building:AgeCategory` under IES Common, we propose to define a broader meta-class `ies-ext:ClassOfPersonState`, which will be the powertype of `ies:PersonState`; therefore, `building:AgeCategory` will be a subclass of `ies-ext:ClassOfPersonState`.
+To facilitate information retrieval, we propose to define a meta-class `building:AgeCategory`, which will have as instances all the classes that group person states according to their age; in particular, it will have `ies-ext:Adult` and `ies-ext:Child` as instances. For subsuming `building:AgeCategory` under IES Common, we propose to define a broader meta-class `ies:ClassOfPersonState`, which will be the powertype of `ies:PersonState`; therefore, `building:AgeCategory` will be a subclass of `ies:ClassOfPersonState`.
 
 The diagram below illustrates the relationships between `ies-ext:Adult`, `ies-ext:Child`, and the relevant meta-classes:
 
