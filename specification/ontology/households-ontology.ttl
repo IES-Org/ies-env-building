@@ -81,30 +81,30 @@ ies-ext:Member a rdfs:Class, ies:ClassOfResponsibleActorState ;
 Note: a member of an organisation can be either a person state or another organisation state: for example, the members of international organisations are states or governments, which are organisations themselves""" ;
    rdfs:subClassOf ies:ResponsibleActorState .
 
-building:FamilyUnitMember a rdfs:Class, ies:ClassOfResponsibleActorState ;
+building:FamilyUnitMember a rdfs:Class, ies:ClassOfPersonState ;
    rdfs:label "Family Unit Member" ;
    rdfs:comment "A member who is part of a family unit" ;
-   rdfs:subClassOf ies-ext:Member .
+   rdfs:subClassOf ies-ext:Member, ies:PersonState .
 
-building:CouplePartner a rdfs:Class, ies:ClassOfResponsibleActorState ;
+building:CouplePartner a rdfs:Class, ies:ClassOfPersonState ;
    rdfs:label "Couple Partner" ;
    rdfs:comment "A member who is part of a couple" ;
-   rdfs:subClassOf ies-ext:Member .
+   rdfs:subClassOf ies-ext:Member, ies:PersonState .
 
-building:Spouse a rdfs:Class, ies:ClassOfResponsibleActorState ;
+building:Spouse a rdfs:Class, ies:ClassOfPersonState ;
    rdfs:label "Spouse" ;
    rdfs:comment "A couple partner who is part of a married couple" ;
-   rdfs:subClassOf building:CouplePartner .
+   rdfs:subClassOf building:CouplePartner, ies:PersonState .
 
-building:CivilPartner a rdfs:Class, ies:ClassOfResponsibleActorState ;
+building:CivilPartner a rdfs:Class, ies:ClassOfPersonState ;
    rdfs:label "Civil Partner" ;
    rdfs:comment "A couple partner who is part of a civil partnership" ;
-   rdfs:subClassOf building:CouplePartner .
+   rdfs:subClassOf building:CouplePartner, ies:PersonState .
 
-building:CohabitingPartner a rdfs:Class, ies:ClassOfResponsibleActorState ;
+building:CohabitingPartner a rdfs:Class, ies:ClassOfPersonState ;
    rdfs:label "Cohabiting Partner" ;
    rdfs:comment "A couple partner who is part of a cohabiting couple" ;
-   rdfs:subClassOf building:CouplePartner .
+   rdfs:subClassOf building:CouplePartner, ies:PersonState .
 
 building:AgeCategory a rdfs:Class, ies:ClassOfClassOfElement ;
    rdfs:label "Age Category" ;
@@ -133,7 +133,7 @@ building:Lodger a rdfs:Class, ies:ClassOfPersonState ;
    rdfs:comment """A member of a household who (i) does not own the building or building unit, and (ii) resides at the building or building unit sharing the common areas and the kitchen facilities with one or more of the owners
    
 Note: in the United Kingdom, lodging is regulated by lodger agreements, which are different from tenancy agreements; lodgers typically enjoy less legal protection compared to tenants""" ;
-   rdfs:subClassOf ies-ext:Member .
+   rdfs:subClassOf ies-ext:Member, ies:PersonState .
 
 ies-ext:hasNumberOfMembers a owl:ObjectProperty ;
    rdfs:label "has Number Of Members" ;
