@@ -83,27 +83,27 @@ Note: a member of an organisation can be either a person state or another organi
 
 building:FamilyUnitMember a rdfs:Class, ies:ClassOfPersonState ;
    rdfs:label "Family Unit Member" ;
-   rdfs:comment "A member who is part of a family unit" ;
+   rdfs:comment "A person state who is member of a family unit" ;
    rdfs:subClassOf ies-ext:Member, ies:PersonState .
 
 building:CouplePartner a rdfs:Class, ies:ClassOfPersonState ;
    rdfs:label "Couple Partner" ;
-   rdfs:comment "A member who is part of a couple" ;
+   rdfs:comment "A person state who is member of a couple" ;
    rdfs:subClassOf ies-ext:Member, ies:PersonState .
 
 building:Spouse a rdfs:Class, ies:ClassOfPersonState ;
    rdfs:label "Spouse" ;
-   rdfs:comment "A couple partner who is part of a married couple" ;
+   rdfs:comment "A couple partner who is member of a married couple" ;
    rdfs:subClassOf building:CouplePartner .
 
 building:CivilPartner a rdfs:Class, ies:ClassOfPersonState ;
    rdfs:label "Civil Partner" ;
-   rdfs:comment "A couple partner who is part of a civil partnership" ;
+   rdfs:comment "A couple partner who is member of a civil partnership" ;
    rdfs:subClassOf building:CouplePartner .
 
 building:CohabitingPartner a rdfs:Class, ies:ClassOfPersonState ;
    rdfs:label "Cohabiting Partner" ;
-   rdfs:comment "A couple partner who is part of a cohabiting couple" ;
+   rdfs:comment "A couple partner who is member of a cohabiting couple" ;
    rdfs:subClassOf building:CouplePartner .
 
 building:AgeCategory a rdfs:Class, ies:ClassOfClassOfElement ;
