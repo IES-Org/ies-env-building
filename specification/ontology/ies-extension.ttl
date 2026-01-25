@@ -9,14 +9,12 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 ies-ext: a owl:Ontology ;
-   owl:imports <http://ies.data.gov.uk/ontology/ies-4.3.3> ;
    owl:versionInfo "1.0.0-rc2" ;
-   owl:versionIRI <http://informationexchangestandard.org/ont/ies/extension/1.0.0-rc2> ;
+   owl:versionIRI <http://informationexchangestandard.org/ont/ies-extension/1.0.0-rc2> ;
    dcterms:title "IES Domain Ontology - extensions to IES common to support building and other NDT domains"@en-gb ;
-   dcterms:modified "2026-01-09"^^xsd:date ;
+   dcterms:modified "2026-01-23"^^xsd:date ;
    vann:preferredNamespacePrefix "ies-ext" ;
-   vann:preferredNamespaceUri "http://informationexchangestandard.org/ont/ies-ext#" ;
-   dcterms:license <https://spdx.org/licenses/MIT.html> .
+   vann:preferredNamespaceUri "http://informationexchangestandard.org/ont/ies/extension/" ;
 
 ##############################################################################################
 ##                                                                                          ##
@@ -141,7 +139,18 @@ ies-ext:ClassOfLocation a rdfs:Class ;
 ies-ext:Site a rdfs:Class ;
    rdfs:label "Site"@en-gb ;
    rdfs:comment "An `ies:Location`that is the total extent of a defined property, parcel, or facility."@en-gb ;
+   ies:powertype ies-ext:ClassOfSite ;
    rdfs:subClassOf ies:Location .
+
+ies-ext:ClassOfSite a rdfs:Class ;
+   rdfs:label "Class Of Site"@en-gb ;
+   rdfs:comment "A `ies-ext:ClassOfLocation` that classifies `ies-ext:Site`. Instances of ClassOfSite represent categories or types of sites, such as utility sites, recreational sites, or commercial sites."@en-gb ;
+   rdfs:subClassOf ies-ext:ClassOfLocation .
+
+ies-ext:ClassOfSiteByFunction a rdfs:Class ;
+   rdfs:label "Class Of Site By Function"@en-gb ;
+   rdfs:comment "A `ies-ext:ClassOfSite` that classifies `ies-ext:Site` by its primary functional purpose or use."@en-gb ;
+   rdfs:subClassOf ies-ext:ClassOfSite .
 
 ies-ext:Space a rdfs:Class ;
    rdfs:label "Space"@en-gb ;
@@ -157,7 +166,7 @@ ies-ext:ArtificialFeature a rdfs:Class ;
    rdfs:label "Artificial Feature"@en-gb ;
    rdfs:comment "An `ies:Location` that is human-made and is substantially at rest with respect to some frame of reference, usually the earth."@en-gb ;
    ies:powertype ies-ext:ClassOfArtificialFeature ;
-   rdfs:subClassOf ies:Location .      
+   rdfs:subClassOf ies:Location .
 
 ies-ext:ClassOfArtificialFeature a rdfs:Class ;
    rdfs:label "Class Of Artificial Feature"@en-gb ;
@@ -212,7 +221,7 @@ ies-ext:Flow rdf:type rdfs:Class ;
 
 Note 1: Flows can be connected together to form a Network.
 
-Note 2: A Flow can be called a 'stream'.""" .
+Note 2: A Flow can be called a 'stream'."""@en-gb .
 
 ies-ext:ClassOfFlow a rdfs:Class ;
    rdfs:label "Class of Flow"@en-gb ;
