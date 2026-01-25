@@ -1,0 +1,43 @@
+@prefix building:  <http://informationexchangestandard.org/ont/ies/building/> .
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/building/classification/> .
+@prefix ies:       <http://informationexchangestandard.org/ont/ies/> .
+@prefix ies-ext:   <http://informationexchangestandard.org/ont/ies/extension/> .
+@prefix geo:       <http://www.opengis.net/ont/geosparql#> .
+@prefix sf:        <http://www.opengis.net/ont/sf#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:       <http://www.w3.org/2001/XMLSchema#> .
+@prefix data:      <http://example.org/vista/> .
+
+# =============================================================================
+# OS NGD Phase 1A Example: Electricity Substation (Utility Infrastructure)
+# =============================================================================
+#
+# This example demonstrates the ElectricitySubStation classification, which is
+# part of the Utility Infrastructure category in Phase 1A.
+#
+# PATTERN: Site with Utility Classification
+# =========================================
+# 1. Typed as ies-ext:Site (the physical facility)
+# 2. Classified as blg-class:ElectricitySubStation
+#
+# ElectricitySubStation is defined as:
+#   "A facility where electrical voltage is transformed and electricity is
+#    distributed to consumers or other parts of the network."
+#
+# Note: This is a SITE classification for the facility as a whole.
+# Individual physical structures like pylons use the primary type pattern
+# (see ex-osngd-pylon.ttl).
+#
+# Source: VISTA asset data - Minor substation (Shanklin area)
+# Asset Type: Minor substation
+# =============================================================================
+
+data:6e5d77d4a7e2
+    a ies-ext:Site , blg-class:ElectricitySubStation ;
+    rdfs:label "Shanklin Minor Substation" ;
+    rdfs:comment "An electricity distribution substation on the Isle of Wight." ;
+    geo:hasGeometry data:6e5d77d4a7e2_geom .
+
+data:6e5d77d4a7e2_geom
+    a geo:Geometry , sf:Polygon ;
+    geo:asWKT "<http://www.opengis.net/def/crs/OGC/0/CRS84> MULTIPOLYGON(((-1.1833189 50.639086,-1.1833193 50.6390815,-1.1833166 50.6390814,-1.1832825 50.6390804,-1.1832821 50.6391047,-1.1833081 50.6391074,-1.1833172 50.6391085,-1.1833189 50.639086)))"^^geo:wktLiteral .

@@ -1,10 +1,9 @@
 @prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
+@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
-@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -15,7 +14,7 @@ building: a owl:Ontology ;
    owl:versionInfo "1.0.0-rc2" ;
    owl:versionIRI <http://informationexchangestandard.org/ont/building/1.0.0-rc2> ;
    dcterms:title "IES Domain Ontology - Buildling Ontology part of Built Environment"@en-gb ;
-   dcterms:modified "2026-01-09"^^xsd:date ;
+   dcterms:modified "2026-01-16"^^xsd:date ;
    vann:preferredNamespacePrefix "building" ;
    vann:preferredNamespaceUri "http://informationexchangestandard.org/ont/ies/building/" ;
    dcterms:license <https://spdx.org/licenses/MIT.html> .
@@ -41,8 +40,8 @@ building:EnergyReportReferenceNumber a rdfs:Class ;
 
 building:AirTightnessTestValue a rdfs:Class ;
     rdfs:label "Air Tightness Test Value"@en-gb ;
-    rdfs:comment "An `ies-ext:QuantityValue` that is the result of an air tightness test of a `building:Envelope`."@en-gb ;
-    rdfs:subClassOf ies-ext:QuantityValue . 
+    rdfs:comment "An `ies:MeasureValue` that is the result of an air tightness test of a `building:Envelope`."@en-gb ;
+    rdfs:subClassOf ies:MeasureValue .
 
 building:PreRetrofitPulseAirTightnessTestRatingValue a rdfs:Class ;
     rdfs:label "Pre-Retrofit Pulse Air Tightness Test Rating Value"@en-gb ;
@@ -66,8 +65,8 @@ building:Obstruction a rdfs:Class ;
 
   building:NumberOfOccupants a rdfs:Class ;
     rdfs:label "Number of Occupants"@en-gb ;
-    rdfs:comment "An `ies-ext:QuantityValue` that is the number of occupants in a `building:BuildingUnit`."@en-gb ;
-    rdfs:subClassOf ies-ext:QuantityValue .  # ??? ies:Measure
+    rdfs:comment "An `ies:MeasureValue` that is the number of occupants in a `building:BuildingUnit`."@en-gb ;
+    rdfs:subClassOf ies:MeasureValue .
 
 building:LevelInStructure a rdfs:Class ;
     rdfs:label "Level In Structure"@en-gb ;
@@ -120,14 +119,14 @@ building:EPC_Lodgement_Identifier a rdfs:CLass ;
 
 building:EnvironmentalImpactRatingValue a rdfs:Class ;
     rdfs:label "Environmental Impact Rating"@en-gb ;
-    rdfs:comment "An `ies-ext:QuantityValue` that is the rating of the environmental impact assessed by the UK EPC assessment process."@en-gb ;
-    rdfs:subClassOf ies-ext:QuantityValue .
+    rdfs:comment "An `ies:MeasureValue` that is the rating of the environmental impact assessed by the UK EPC assessment process."@en-gb ;
+    rdfs:subClassOf ies:MeasureValue .
 
 building:SAPRatingValue a rdfs:Class ;
     rdfs:label "SAP Rating Value"@en-gb ;
-    rdfs:comment "A `ies-ext:QuantityValue` that is the result of the SAP Rating Calculation"@en-gb ;
+    rdfs:comment "A `ies:MeasureValue` that is the result of the SAP Rating Calculation"@en-gb ;
     skos:altLabel "Current SAP Score"@en-gb ;
-    rdfs:subClassOf ies-ext:QuantityValue .
+    rdfs:subClassOf ies:MeasureValue .
 
 ### Building Internal Division
 building:BuildingInternalDivision a rdfs:Class ;
@@ -212,8 +211,8 @@ building:UPRN a rdfs:Class ;
     rdfs:label "UPRN"@en-gb ;
     rdfs:comment "An `ies: GeoIdentity` that is a unique numeric identifier for every addressable location in Great Britain. The UPRN is the persistent identifier providing consistency across the AddressBase product range. Each address record has a UPRN, assigned by Local Authorities in England, Wales and Scotland or Ordnance Survey depending on the type of address. This is the primary key of the AddressBase product. Throughout its lifecycle, information on the address of a property can change. This may be due to a change of name, change of use, or the eventual demolition of the property. Independent of any changes being made the UPRN associated to an address is never changed, meaning the unique identifier remains persistent and reliable"@en-gb ;
     rdfs:subClassOf ies:GeoIdentity ;
-    skos:note """UPRN can regarded an identifier of a whole-life Entity.  
-    'UPRNs provide every property or object with a unique identifier 
+    skos:note """UPRN can regarded an identifier of a whole-life Entity.
+    'UPRNs provide every property or object with a unique identifier
     throughout its lifecycle, from planning through to demolition.'"""@en-gb ;
     skos:seeAlso <https://www.geoplace.co.uk/blog/2020/so-what-are-these-uprns-and-usrns-that-everyone-is-talking-about> .
 
@@ -221,13 +220,13 @@ building:OSID a rdfs:Class ;
     rdfs:label "OSID"@en-gb ;
     rdfs:comment "An `ies:GeoIdentity` that is the persistent unique identifier assigned by Ordnance Survey UK to a real-world geographic feature within its authoritative datasets, such as the OS MasterMap Topography Layer. An OSID enables the consistent referencing of a feature over time, even if its geometry or attributes change. It is assigned when the feature is first captured in the dataset and remains in place until the feature is removed."@en-gb ;
     rdfs:subClassOf ies:GeoIdentity ;
-    skos:note """OSIDs are used internally within Ordnance Survey products and APIs to ensure consistency across dataset updates. 
+    skos:note """OSIDs are used internally within Ordnance Survey products and APIs to ensure consistency across dataset updates.
     While some OSIDs appear in open datasets (such as certain linked data resources), many originate from licensed datasets like OS MasterMap and are not directly searchable in public web maps."""@en-gb ;
     skos:seeAlso <https://www.ordnancesurvey.co.uk/products/mastermap-topography> .
 
 building:UDPRN a rdfs:Class ;
     rdfs:label "UDPRN"@en-gb ;
-    rdfs:comment "An `ies:GeoIdentity` that is the UK Royal Mail’s Unique Delivery Point Reference Number (UDPRN)."@en-gb ;
+    rdfs:comment "An `ies:GeoIdentity` that is the UK Royal Mail's Unique Delivery Point Reference Number (UDPRN)."@en-gb ;
     rdfs:subClassOf ies:GeoIdentity .
 
 building:ClassOfStructureByUse a rdfs:Class ;
@@ -305,7 +304,7 @@ building:ClassOfBuildingByConnectivity a rdfs:Class ;
 
 # Risk Grade classification of Buildings
 building:ClassOfBuildingByRiskGrade a rdfs:Class ;
-    rdfs:label "Class Of Building By Risk Grade"@en-gb ;  
+    rdfs:label "Class Of Building By Risk Grade"@en-gb ;
     rdfs:comment "The powertype of `building:Building` by its assessed risk grade, reflecting factors such as high rise, conventional, protected, or system-built construction."@en-gb ;
     rdfs:subClassOf building:ClassOfBuilding .
 
@@ -336,7 +335,7 @@ building:ClassOfBuildingUnitByFunctionalPurpose a rdfs:Class ;
 building:ClassOfBuildingUnitByTenure a rdfs:Class ;
     rdfs:label "Class Of Building Unit By Tenure"@en-gb ;
     rdfs:comment "The powertype of `building:BuildingUnit` by its tenure or ownership status."@en-gb ;
-    rdfs:subClassOf building:ClassOfBuildingUnit .  
+    rdfs:subClassOf building:ClassOfBuildingUnit .
 
 building:ClassOfBuildingUnitByPresenceOfHeating a rdfs:Class ;
     rdfs:label "Class Of Building Unit By Presence Of Heating"@en-gb ;
@@ -392,8 +391,8 @@ building:Shelter a rdfs:Class ;
 building:MobileHome a rdfs:Class ;
     rdfs:label "Mobile Home"@en-gb ;
     rdfs:comment """
-An `ies-ext:ArtificialFeature` that, in UK law, is a prefabricated structure that is capable of being 
-moved and is used as a residence. To be legally classed as a mobile home, it must meet specific 
+An `ies-ext:ArtificialFeature` that, in UK law, is a prefabricated structure that is capable of being
+moved and is used as a residence. To be legally classed as a mobile home, it must meet specific
 requirements under the Caravan Sites and Control of Development Act 1960 and the Mobile Homes Act 1983.
 """@en-gb ;
     skos:altLabel "Static Caravan"@en-gb, "Park Home"@en-gb ;
@@ -408,7 +407,13 @@ building:BoreHole a rdfs:Class ;
 building:Bridge a rdfs:Class ;
     rdfs:label "Bridge"@en-gb ;
     rdfs:comment "An `ies-ext:ArtificialFeature` that is built to span a physical obstacle, such as a river, valley, or road, providing a passage for pedestrians, vehicles, or utilities."@en-gb ;
+    ies:powertype building:ClassOfBridge ;
     rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:ClassOfBridge a rdfs:Class ;
+    rdfs:label "Class Of Bridge"@en-gb ;
+    rdfs:comment "The powertype of `building:Bridge`."@en-gb ;
+    rdfs:subClassOf ies-ext:ClassOfArtificialFeature .
 
 building:CastleWalling a rdfs:Class ;
   rdfs:label "Castle Wall"@en-gb ;
@@ -482,7 +487,7 @@ building:Stand a rdfs:Class ;
 
 building:Terraces a rdfs:Class ;
   rdfs:label "Terraces"@en-gb ;
-  rdfs:comment "A `building:SpectatorAccommodation` that comprises banked, wide steps forming spectator accommodation with at least one open side.  In the UK this historically implied standing accommodation, but standing is now regulated as regulated “licensed standing”"@en-gb ;
+  rdfs:comment "A `building:SpectatorAccommodation` that comprises banked, wide steps forming spectator accommodation with at least one open side.  In the UK this historically implied standing accommodation, but standing is now regulated as regulated "licensed standing""@en-gb ;
   rdfs:subClassOf building:SpectatorAccommodation .
 
 building:TelecommunicationsMast a rdfs:Class ;
@@ -574,6 +579,115 @@ building:Barrier a rdfs:Class ;
     rdfs:label "Barrier"@en-gb ;
     rdfs:comment "An `ies-ext:ArtificialFeature` that obstructs, directs, or controls movement of people, vehicles, or animals."@en-gb ;
   rdfs:subClassOf ies-ext:ArtificialFeature .
+
+########################## Utility Infrastructure ##############################
+# Structures supporting electrical transmission and distribution networks
+
+building:Pylon a rdfs:Class ;
+    rdfs:label "Pylon"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is a tall lattice tower used to support overhead electricity transmission lines. Part of the electricity transmission network infrastructure. Corresponds to OS NGD 'Electricity Pylon' classification in the str-fts-structure-3 collection."@en-gb ;
+    ies:powertype building:ClassOfPylon ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:ClassOfPylon a rdfs:Class ;
+    rdfs:label "Class Of Pylon"@en-gb ;
+    rdfs:comment "The powertype of `building:Pylon`."@en-gb ;
+    rdfs:subClassOf ies-ext:ClassOfArtificialFeature .
+
+building:ElectricitySupportPole a rdfs:Class ;
+    rdfs:label "Electricity Support Pole"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is a pole used to support overhead electricity distribution lines, typically at lower voltages than pylons. Corresponds to OS NGD 'Electricity Support Pole' and 'Electricity Support Poles' classifications in the str-fts-structurepoint-1 collection."@en-gb ;
+    skos:altLabel "Electricity Pole"@en-gb ;
+    ies:powertype building:ClassOfElectricitySupportPole ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:ClassOfElectricitySupportPole a rdfs:Class ;
+    rdfs:label "Class Of Electricity Support Pole"@en-gb ;
+    rdfs:comment "The powertype of `building:ElectricitySupportPole`."@en-gb ;
+    rdfs:subClassOf ies-ext:ClassOfArtificialFeature .
+
+building:ElectricityTransmissionLine a rdfs:Class ;
+    rdfs:label "Electricity Transmission Line"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` comprising conductors and supporting infrastructure used for the bulk transmission of electrical power at high voltages over long distances. Corresponds to OS NGD 'Electricity Transmission Lines' classification in the str-fts-structureline-1 collection."@en-gb ;
+    ies:powertype building:ClassOfElectricityTransmissionLine ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:ClassOfElectricityTransmissionLine a rdfs:Class ;
+    rdfs:label "Class Of Electricity Transmission Line"@en-gb ;
+    rdfs:comment "The powertype of `building:ElectricityTransmissionLine`."@en-gb ;
+    rdfs:subClassOf ies-ext:ClassOfArtificialFeature .
+
+building:MinorSubstation a rdfs:Class ;
+    rdfs:label "Minor Substation"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is a small electrical substation for local power distribution, often pole-mounted or in a small enclosure."@en-gb ;
+    ies:powertype building:ClassOfMinorSubstation ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:ClassOfMinorSubstation a rdfs:Class ;
+    rdfs:label "Class Of Minor Substation"@en-gb ;
+    rdfs:comment "The powertype of `building:MinorSubstation`."@en-gb ;
+    rdfs:subClassOf ies-ext:ClassOfArtificialFeature .
+
+########################## Storage Structures ##############################
+
+building:RoofedStorageTank a rdfs:Class ;
+    rdfs:label "Roofed Storage Tank"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is a tank with a roof or cover used for storing liquids or other materials. Corresponds to OS NGD 'Roofed Storage Tank' classification in the str-fts-structure-3 collection."@en-gb ;
+    ies:powertype building:ClassOfRoofedStorageTank ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:ClassOfRoofedStorageTank a rdfs:Class ;
+    rdfs:label "Class Of Roofed Storage Tank"@en-gb ;
+    rdfs:comment "The powertype of `building:RoofedStorageTank`."@en-gb ;
+    rdfs:subClassOf ies-ext:ClassOfArtificialFeature .
+
+########################## Transport Infrastructure ##############################
+
+building:Underpass a rdfs:Class ;
+    rdfs:label "Underpass"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that provides a passage underneath a road, railway, or other obstacle. Corresponds to OS NGD 'Underpass' classification in the str-fts-compoundstructure-2 collection."@en-gb ;
+    ies:powertype building:ClassOfUnderpass ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:ClassOfUnderpass a rdfs:Class ;
+    rdfs:label "Class Of Underpass"@en-gb ;
+    rdfs:comment "The powertype of `building:Underpass`."@en-gb ;
+    rdfs:subClassOf ies-ext:ClassOfArtificialFeature .
+
+########################## Maritime and Transport Structures ##############################
+
+building:Pier a rdfs:Class ;
+    rdfs:label "Pier"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is a raised platform structure extending from the shore over water, used for mooring boats, fishing, or as a promenade. Corresponds to OS NGD 'Pier' classification in the str-fts-compoundstructure-2 collection."@en-gb ;
+    ies:powertype building:ClassOfPier ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:ClassOfPier a rdfs:Class ;
+    rdfs:label "Class Of Pier"@en-gb ;
+    rdfs:comment "The powertype of `building:Pier`."@en-gb ;
+    rdfs:subClassOf ies-ext:ClassOfArtificialFeature .
+
+building:Tunnel a rdfs:Class ;
+    rdfs:label "Tunnel"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is an underground or underwater passage excavated or constructed through ground or rock, used for transportation or utility conduits. Corresponds to OS NGD roadstructure value 'In Tunnel' and railway structure types."@en-gb ;
+    ies:powertype building:ClassOfTunnel ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:ClassOfTunnel a rdfs:Class ;
+    rdfs:label "Class Of Tunnel"@en-gb ;
+    rdfs:comment "The powertype of `building:Tunnel`."@en-gb ;
+    rdfs:subClassOf ies-ext:ClassOfArtificialFeature .
+
+building:Slipway a rdfs:Class ;
+    rdfs:label "Slipway"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is a sloping surface leading down to water, used for launching and retrieving boats or ships. Corresponds to OS NGD 'Slipway' classification in the lnd-fts-land-3 collection."@en-gb ;
+    ies:powertype building:ClassOfSlipway ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:ClassOfSlipway a rdfs:Class ;
+    rdfs:label "Class Of Slipway"@en-gb ;
+    rdfs:comment "The powertype of `building:Slipway`."@en-gb ;
+    rdfs:subClassOf ies-ext:ClassOfArtificialFeature .
 
 ############################## Smaller Artificial Features ####################################
 
@@ -873,7 +987,7 @@ building:ContinuousMechanicalExtractVentilation a rdfs:Class ;
     skos:altLabel "CMEV"@en-gb ;
     rdfs:comment "A `building:VentilationSystem` where the mechanical systems that extract air operate continuously."@en-gb ;
     rdfs:subClassOf building:VentilationSystem .
-    
+
 building:IntermittentExtractVentilation a rdfs:Class ;
     rdfs:label "Intermittent Extract Ventilation"@en-gb ;
     skos:altLabel "IEV"@en-gb ;
@@ -1243,7 +1357,7 @@ building:EnergyCarrierFlow a rdfs:Class ;
    rdfs:label "Energy Carrier Flow"@en-gb ;
    rdfs:comment "An `ies-ext:Flow` that consists of some energy carrier participating in an event"@en-gb ;
    ies:powertype building:ClassOfEnergyCarrierFlow ;
-   rdfs:subClassOf ies-ext:Flow . 
+   rdfs:subClassOf ies-ext:Flow .
 
 building:ClassOfEnergyCarrierFlow a rdfs:Class, ies:ClassOfClassOfElement ;
    rdfs:label "Class Of Energy Carrier Flow"@en-gb ;
@@ -1409,7 +1523,7 @@ building:FossilElectricityFlow a rdfs:Class, building:ClassOfEnergyCarrierFlow ;
 building:Emission a rdfs:Class ;
    rdfs:label "Emission"@en-gb ;
    rdfs:comment "An `ies-ext:Flow` that consists of matter released into the atmosphere as a by-product of some event - in our domain of interest, primarily of technical system operations"@en-gb ;
-   rdfs:subClassOf ies-ext:Flow . 
+   rdfs:subClassOf ies-ext:Flow .
 
 building:GreenhouseGasEmission a rdfs:Class ;
    rdfs:label "Greenhouse Gas Emission"@en-gb ;
@@ -1419,7 +1533,7 @@ building:GreenhouseGasEmission a rdfs:Class ;
 building:CarbonEmission a rdfs:Class ;
    rdfs:label "Carbon Emission"@en-gb ;
    rdfs:comment "A `building:Emission` that consists of carbon-based gases; carbon emissions are among the main causes of the greenhouse effect and of anthropogenic climate change more generally, although not all carbon-based gases contribute to that; among carbon emissions, the most impactful on atmosphere are carbon dioxide emissions and methane emissions"@en-gb ;
-   rdfs:subClassOf building:Emission . 
+   rdfs:subClassOf building:Emission .
 
 building:CO2Emission a rdfs:Class ;
    rdfs:label "CO2 Emission"@en-gb ;
@@ -1791,7 +1905,7 @@ building:AppraisalOfHeritage a rdfs:Class ;
     rdfs:label "Appraisal of Heritage"@en-gb ;
     rdfs:comment "A `building:TrustMarkAssessment` asserting the appraisal of the dwelling's heritage, architectural features, structure, construction and condition and the installed building services (ventilation, heating, hot water and lighting) in sufficient detail to establish the suitability of the dwelling for improvement"@en-gb ;
     rdfs:subClassOf building:TrustMarkAssessment .
- 
+
 building:EPCAssessment a rdfs:Class ;
     rdfs:label "UK Energy Performance Certificate (EPC) Assessment"@en-gb ;
     rdfs:comment "A `building:EnergyPerformanceAssessment` that assesses the various states of a building in the UK at the time of the assessment. "@en-gb ;
@@ -2099,124 +2213,98 @@ building:UKDomesticEPC a rdfs:Class ;
 
 building:EnergyPerformanceBand a rdfs:Class ;
     rdfs:label "Energy Performance Band"@en-gb ;
-    rdfs:comment """An `ies-ext:QuantityRange` that is the assessed energy performance band of a `building:BuildingUnit` """@en-gb ;
-    rdfs:subClassOf ies-ext:QuantityRange . #ies:MeasureValue . # should be ies-ext:QunatityRange
+    rdfs:comment """An `ies:MeasureValue` that is the assessed energy performance band of a `building:BuildingUnit` """@en-gb ;
+    rdfs:subClassOf ies:MeasureValue .
 
 building:UkDomesticEnergyPerformanceBand a rdfs:Class ;
     rdfs:label "A `building:EnergyPerformanceBand"@en-gb ;
-    rdfs:comment """A `building:EnergyPerforanceBand` according to UK Domestic SAP.  Note that values tested are rounded before being tested against the band."""@en-gb ;
+    rdfs:comment """A `building:EnergyPerforanceBand` according to UK Domestic SAP"""@en-gb ;
     rdfs:subClassOf building:EnergyPerformanceBand .
 
 building:UKDomesticEPC_G a building:UkDomesticEnergyPerformanceBand ;
-    ies:isIdentifiedBy [
-        a ies:Identifier ;
-        ies:representationValue "G" ;
-    ] ;
-    ies:upperBound [
-        a building:SAPRatingValue ;  # ultimately a ies:Measure
-        qudt:numericValue "20"^^xsd:float ;
-    ] ;
-    ies:lowerBound [
-        a building:SAPRatingValue ;  # ultimately a ies:Measure
-        qudt:numericValue "1"^^xsd:float ;
-    ] ;
+    ies:representationValue "G" ;
     rdfs:label "UK Domestic EPC G"@en-gb ;
     rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade G, corresponding to a `building:SAPRating` of between 1 and 20.  "@en-gb .
 building:UKDomesticEPC_F a building:UkDomesticEnergyPerformanceBand  ;
     rdfs:label "UK Domestic EPC F"@en-gb ;
-    ies:isIdentifiedBy [
-        a ies:Identifier ;
-        ies:representationValue "F" ;
-    ] ;
-    ies:upperBound [
-        a building:SAPRatingValue ;  # ultimately a ies:Measure
-        qudt:numericValue "38"^^xsd:float ;
-    ] ;
-    ies:lowerBound [
-        a building:SAPRatingValue ;  # ultimately a ies:Measure
-        qudt:numericValue "21"^^xsd:float ;
-    ] ;
+    ies:representationValue "F" ;
     rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade F, corresponding to a `building:SAPRating` of between 21 and 38.  "@en-gb .
 
 building:UKDomesticEPC_E a building:UkDomesticEnergyPerformanceBand  ;
     rdfs:label "UK Domestic EPC E"@en-gb ;
-    ies:isIdentifiedBy [
-        a ies:Identifier ;
-        ies:representationValue "E" ;
-    ] ;
-    ies:upperBound [
-        a building:SAPRatingValue ;  # ultimately a ies:Measure
-        qudt:numericValue "54"^^xsd:float ;
-    ] ;
-    ies:lowerBound [
-        a building:SAPRatingValue ;  # ultimately a ies:Measure
-        qudt:numericValue "39"^^xsd:float ;
-    ] ;
+    ies:representationValue "E" ;
     rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade E, corresponding to a `building:SAPRating` of between 39 and 54."@en-gb .
 
 building:UKDomesticEPC_A a building:UkDomesticEnergyPerformanceBand ;
     rdfs:label "UK Domestic EPC A"@en-gb ;
-    ies:isIdentifiedBy [
-        a ies:Identifier ;
-        ies:representationValue "A" ;
-    ] ;
-    ies:upperBound [
-        a building:SAPRatingValue ;  # ultimately a ies:Measure
-        qudt:numericValue "100"^^xsd:float ;
-    ] ;
-    ies:lowerBound [
-        a building:SAPRatingValue ;  # ultimately a ies:Measure
-        qudt:numericValue "92"^^xsd:float ;
-    ] ;
+    ies:representationValue "A" ;
     rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade A, corresponding to a `building:SAPRating` of between 92 and 100.  "@en-gb .
 
 building:UKDomesticEPC_B a building:UkDomesticEnergyPerformanceBand  ;
     rdfs:label "UK Domestic EPC B"@en-gb ;
-    ies:isIdentifiedBy [
-        a ies:Identifier ;
-        ies:representationValue "E" ;
-    ] ;
-    ies:upperBound [
-        a building:SAPRatingValue ;  # ultimately a ies:Measure
-        qudt:numericValue "91"^^xsd:float ;
-    ] ;
-    ies:lowerBound [
-        a building:SAPRatingValue ;  # ultimately a ies:Measure
-        qudt:numericValue "81"^^xsd:float ;
-    ] ;
+    ies:representationValue "B" ;
     rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade B, corresponding to a `building:SAPRating` of between 81 and 91.  "@en-gb .
 
 building:UKDomesticEPC_C a building:UkDomesticEnergyPerformanceBand  ;
     rdfs:label "UK Domestic EPC C"@en-gb ;
-    ies:isIdentifiedBy [
-        a ies:Identifier ;
-        ies:representationValue "C" ;
-    ] ;
-    ies:upperBound [
-        a building:SAPRatingValue ;  # ultimately a ies:Measure
-        qudt:numericValue "80"^^xsd:float ;
-    ] ;
-    ies:lowerBound [
-        a building:SAPRatingValue ;  # ultimately a ies:Measure
-        qudt:numericValue "69"^^xsd:float ;
-    ] ;
-    rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade C, corresponding to a `building:SAPRating` of between 69 and 80. "@en-gb .
+    ies:representationValue "C" ;
+    rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade C, corresponding to a `building:SAPRating` of between 69 and 80.  "@en-gb .
 
 building:UKDomesticEPC_D a building:UkDomesticEnergyPerformanceBand  ;
     rdfs:label "UK Domestic EPC D"@en-gb ;
-    ies:isIdentifiedBy [
-        a ies:Identifier ;
-        ies:representationValue "D" ;
-    ] ;
-    ies:upperBound [
-        a building:SAPRatingValue ;  # ultimately a ies:Measure
-        qudt:numericValue "68"^^xsd:float ;
-    ] ;
-    ies:lowerBound [
-        a building:SAPRatingValue ;  # ultimately a ies:Measure
-        qudt:numericValue "55"^^xsd:float ;
-    ] ;
+    ies:representationValue "D" ;
     rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade D, corresponding to a `building:SAPRating` of between 55 and 68.  "@en-gb .
+
+########################## Natural Geographic Features ##############################
+#                                                                                   #
+# Natural geographic features as subclasses of ies:GeographicFeature               #
+# Added to support VISTA asset types for natural landscape elements                 #
+#                                                                                   #
+#####################################################################################
+
+building:Woodland a rdfs:Class ;
+    rdfs:label "Woodland"@en-gb ;
+    rdfs:comment "An `ies:GeographicFeature` that is an area of land covered predominantly with trees and undergrowth. Includes forests, copses, and other wooded areas."@en-gb ;
+    ies:powertype building:ClassOfWoodland ;
+    rdfs:subClassOf ies:GeographicFeature .
+
+building:ClassOfWoodland a rdfs:Class ;
+    rdfs:label "Class Of Woodland"@en-gb ;
+    rdfs:comment "The powertype of `building:Woodland`."@en-gb ;
+    rdfs:subClassOf ies:ClassOfElement .
+
+building:OpenGrassland a rdfs:Class ;
+    rdfs:label "Open Grassland"@en-gb ;
+    rdfs:comment "An `ies:GeographicFeature` that is an area of land covered predominantly with grasses and herbaceous plants, with few or no trees. Includes meadows, pastures, and natural grassland areas."@en-gb ;
+    ies:powertype building:ClassOfOpenGrassland ;
+    rdfs:subClassOf ies:GeographicFeature .
+
+building:ClassOfOpenGrassland a rdfs:Class ;
+    rdfs:label "Class Of Open Grassland"@en-gb ;
+    rdfs:comment "The powertype of `building:OpenGrassland`."@en-gb ;
+    rdfs:subClassOf ies:ClassOfElement .
+
+building:Hill a rdfs:Class ;
+    rdfs:label "Hill"@en-gb ;
+    rdfs:comment "An `ies:GeographicFeature` that is a naturally raised area of land, smaller than a mountain but elevated above the surrounding terrain."@en-gb ;
+    ies:powertype building:ClassOfHill ;
+    rdfs:subClassOf ies:GeographicFeature .
+
+building:ClassOfHill a rdfs:Class ;
+    rdfs:label "Class Of Hill"@en-gb ;
+    rdfs:comment "The powertype of `building:Hill`."@en-gb ;
+    rdfs:subClassOf ies:ClassOfElement .
+
+building:Lake a rdfs:Class ;
+    rdfs:label "Lake"@en-gb ;
+    rdfs:comment "An `ies:GeographicFeature` that is a body of fresh or salt water of considerable size, surrounded by land. A Lake is a type of waterbody distinguished by its enclosed nature."@en-gb ;
+    ies:powertype building:ClassOfLake ;
+    rdfs:subClassOf ies:GeographicFeature, building:Waterbody .
+
+building:ClassOfLake a rdfs:Class ;
+    rdfs:label "Class Of Lake"@en-gb ;
+    rdfs:comment "The powertype of `building:Lake`."@en-gb ;
+    rdfs:subClassOf ies:ClassOfElement .
 
 ######################### Properties ###########################
 
@@ -2264,7 +2352,7 @@ building:isSecondarilyOperableWith a owl:ObjectProperty ;
 building:hasTMLicence a owl:ObjectProperty ;
     rdfs:label "has TrustMark Licence"@en-gb ;
     rdfs:domain building:TrustMarkInstaller ;
-    rdfs:range building:TrustMarkLicence ; 
+    rdfs:range building:TrustMarkLicence ;
     rdfs:comment "An `ies:inPossesionOf` relationship that relates between a `building:TMInstaller` and an asset (TrustMark licence) in their possession."@en-gb ;
     rdfs:subPropertyOf ies:inPossessionOf .
 
@@ -2332,7 +2420,7 @@ building:hasEnvironmentalImpactRating a owl:ObjectProperty ;
   rdfs:range building:EnvironmentalImpactRatingValue ;
   rdfs:subPropertyOf ies:relationship .
 
-building:assessedSAPRating a owl:ObjectProperty ;
+building:hasSAPRating a owl:ObjectProperty ;
   rdfs:label "has SAP Rating"@en-gb ;
   rdfs:comment "An `ies:relationship` that relates a `building:EnergyPerformanceAssessmentRestult` to a `building:SAPRating` that indicates the SAP rating assigned to the building."@en-gb ;
   rdfs:domain building:EnergyPerformanceAssessmentResult ;
@@ -2377,7 +2465,7 @@ building:hasDomicileIn a owl:ObjectProperty ;
 building:residesIn a owl:ObjectProperty ;
     rdfs:label "Resides In"@en-gb ;
     rdfs:domain ies:PersonState ;
-    rdfs:range ies:Location ; 
+    rdfs:range ies:Location ;
     rdfs:comment "A `building:hasDomicileIn` connecting a `ies:PersonState` to an `ies:Location` in which they live."@en-gb ;
     rdfs:subPropertyOf building:hasDomicileIn .
 
