@@ -430,13 +430,11 @@ building:Gantry a rdfs:Class ;
 
 building:Gate a rdfs:Class ;
     rdfs:label "Gate"@en-gb ;
-    ies:powertype building:ClassOfGate ;
     rdfs:comment "An `ies-ext:ArtificialFeature` that provides a hinged, sliding, or otherwise movable closure to control passage through an opening in a fence, wall, or similar boundary."@en-gb ;
     rdfs:subClassOf ies-ext:ArtificialFeature .
 
 building:Turnstile a rdfs:Class ;
     rdfs:label "Turnstile"@en-gb ;
-    ies:powertype building:ClassOfTurnstile ;
     rdfs:comment "An `ies-ext:ArtificialFeature` that permits controlled, usually one-way, passage of individuals, typically for access control or fare collection."@en-gb ;
     rdfs:subClassOf ies-ext:ArtificialFeature .
 
@@ -578,21 +576,18 @@ building:Barrier a rdfs:Class ;
 
 building:Ramp a rdfs:Class ;
     rdfs:label "Ramp"@en-gb ;
-    ies:powertype building:ClassOfRamp ;
     rdfs:comment "An `ies-ext:ArtificialFeature` that provides an inclined surface for pedestrian or vehicular movement between different elevations, facilitating accessibility or transport."@en-gb ;
     rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcRamp> ;
   rdfs:subClassOf ies-ext:ArtificialFeature .
 
 building:Step a rdfs:Class ;
     rdfs:label "Step"@en-gb ;
-    ies:powertype building:ClassOfStep ;
     rdfs:comment "An `ies-ext:ArtificialFeature` that forms part of a stair or other structure, intended for ascending or descending between different elevations."@en-gb ;
     rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcStairFlight> ;
   rdfs:subClassOf ies-ext:ArtificialFeature .
 
 building:StairCase a rdfs:Class ;
     rdfs:label "Staircase"@en-gb ;
-    ies:powertype building:ClassOfStairCase ;
     rdfs:comment "An `ies-ext:ArtificialFeature` consisting of a flight or series of flights of steps, with or without landings, designed to allow passage between different elevations within or between structures."@en-gb ;
     rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcStair> ;
   rdfs:subClassOf ies-ext:ArtificialFeature .
@@ -899,7 +894,6 @@ building:PositiveInputVentilation a rdfs:Class ;
 
 building:Elevator a rdfs:Class ;
     rdfs:label "Elevator"@en-gb ;
-    ies:powertype building:ClassOfElevator ;
     rdfs:comment "A `building:TechnicalSystem` that vertically transports people or goods between different levels within a structure."@en-gb ;
     rdfs:subClassOf building:TechnicalSystem .
 
