@@ -1054,7 +1054,7 @@ building:PortableHeater a rdfs:Class ;
 
 building:ElectricCeilingHeater a rdfs:Class ;
     rdfs:label "Electric Ceiling Heater"@en-gb ;
-    rdfs:comment:"A `building:HeatingSystem` that is mounted on the ceiling and uses electricity to generate heat, typically through resistance coils or infrared radiation."@en-gb ;
+    rdfs:comment "A `building:HeatingSystem` that is mounted on the ceiling and uses electricity to generate heat, typically through resistance coils or infrared radiation."@en-gb ;
     rdfs:subClassOf building:HeatingSystem .
 
 building:FanCoilUnit a rdfs:Class ;
@@ -1241,7 +1241,7 @@ building:EnergyCarrierFlow a rdfs:Class ;
 building:ClassOfEnergyCarrierFlow a rdfs:Class, ies:ClassOfClassOfElement ;
    rdfs:label "Class Of Energy Carrier Flow"@en-gb ;
    rdfs:comment "The powertype of `building:EnergyCarrierFlow`"@en-gb ;
-   rdfs:subClassOf building:ClassOfElement .
+   rdfs:subClassOf ies:ClassOfElement .
 
 ############# Primary Energy Carrier Flow Taxonomy #########################
 
@@ -1484,35 +1484,41 @@ building:ImproveCavityWallInsulation
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Improve cavity wall insulation"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to enhance the thermal insulation of cavity walls in a building."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Cavity Wall Insulation; RdSAP: Cavity wall insulation."@en-gb .
 
 building:ImproveSolidWallInsulationInternal
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Improve solid wall insulation – internal (IWI)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to enhance the thermal insulation of solid walls in a building by adding insulation to the internal surface."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Solid Wall Insulation (internal); RdSAP: Solid wall insulation (internal)."@en-gb .
 
 building:ImproveSolidWallInsulationExternal
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Improve solid wall insulation – external (EWI)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to enhance the thermal insulation of solid walls in a building by adding insulation to the external surface."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Solid Wall Insulation (external); RdSAP: Solid wall insulation (external)."@en-gb .
 
 building:ImproveLoftInsulation
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Improve loft insulation"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to enhance the thermal insulation of lofts/roof spaces in a building."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Roof/Loft insulation; RdSAP: Loft insulation."@en-gb .
 
 building:ImproveRoomInRoofInsulation
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Improve room-in-roof insulation"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to enhance the thermal insulation of rooms located within the roof space of a building."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Room-in-roof; RdSAP: Room-in-roof insulation."@en-gb .
 
 building:ImproveFloorInsulation
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to enhance the thermal insulation of floors in a building."@en-gb ;
     rdfs:label "Improve floor insulation"@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Floor insulation; RdSAP: Floor insulation."@en-gb .
 
@@ -1520,6 +1526,7 @@ building:ImproveParkHomeInsulation
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Improve park home insulation"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to enhance the thermal insulation of park homes."@en-gb ;
     skos:note "Coverage: TM-primary (RdSAP special). PAS/TM: Park Home Insulation; RdSAP: Modelled per conventions, limited/conditional."@en-gb .
 
 ### Glazing & doors
@@ -1528,12 +1535,14 @@ building:UpgradeWindowsDoubleOrTripleGlazing
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Upgrade windows (double/triple glazing)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to improve the thermal performance of windows in a building by installing double or triple glazing."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Windows; RdSAP: Glazing improvements."@en-gb .
 
 building:UpgradeExternalDoors
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Upgrade external doors"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to improve the thermal performance of external doors in a building."@en-gb ;
     skos:note "Coverage: Both (limited in RdSAP). PAS/TM: Doors; RdSAP: Door improvements variably represented via U-values/assumptions."@en-gb .
 
 ### Heating
@@ -1542,42 +1551,49 @@ building:ReplaceBoiler
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Replace boiler"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to replace an existing boiler in a building with a more efficient model."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Boiler; RdSAP: Boiler replacement improvement."@en-gb .
 
 building:InstallAirSourceHeatPump
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Install air source heat pump (ASHP)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to install an air source heat pump (ASHP) in a building."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Other Heating/Microgeneration; RdSAP 10: Heat pumps supported."@en-gb .
 
 building:InstallGroundSourceHeatPump
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Install ground source heat pump (GSHP)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to install a ground source heat pump (GSHP) in a building."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Other Heating/Microgeneration; RdSAP 10: Heat pumps supported."@en-gb .
 
 building:UpgradeHeatingControls
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Upgrade heating controls (programmer/room stat/TRVs/zoning/compensation)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to improve the heating controls in a building, such as by installing a programmer, room thermostat, thermostatic radiator valves (TRVs), zoning controls, or weather compensation controls."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Controls under building services; RdSAP: Heating control improvements."@en-gb .
 
 building:InstallOrUpgradeElectricStorageHeating
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Install or upgrade electric storage heating (incl. high heat retention)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to install or upgrade electric storage heating systems in a building, including high heat retention models."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Electric Storage Heating; RdSAP: Electric storage heating options."@en-gb .
 
 building:ConnectToOrUpgradeDistrictHeatingIncluding
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Connect to or upgrade district heating (incl. HIU)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to connect a building to a district heating system or to upgrade an existing connection, including the installation or upgrade of a heat interface unit (HIU)."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: District Heating; RdSAP: Community/district heating options."@en-gb .
 
 building:UpgradeSecondaryHeating
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Upgrade secondary heating (e.g. room heater, gas/electric fire, wood stove)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to upgrade secondary heating systems in a building, such as room heaters, gas or electric fires, or wood stoves."@en-gb ;
     skos:note "Coverage: RdSAP-primary (TM other heating). PAS/TM: Other Heating; RdSAP: Secondary heating recognised, limited improvement recommendations."@en-gb .
 
 ### Hot water
@@ -1586,12 +1602,14 @@ building:InsulateHotWaterCylinder
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Insulate hot water cylinder"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to improve the thermal insulation of hot water cylinders in a building."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Hot water; RdSAP: Cylinder insulation improvement."@en-gb .
 
 building:UpgradeHotWaterSystemOrControls
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Upgrade hot water system / controls"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to upgrade the hot water system or its controls in a building."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Hot water; RdSAP: Efficient water heating / controls where supported."@en-gb .
 
 ### Ventilation & airtightness
@@ -1600,18 +1618,21 @@ building:InstallMechanicalExtractVentilation
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Install mechanical extract ventilation (MEV)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to install mechanical extract ventilation (MEV) systems in a building."@en-gb ;
     skos:note "Coverage: TM-primary (RdSAP partial). PAS/TM: Ventilation systems; RdSAP 10: Expanded inputs; improvement recommendation may be indirect."@en-gb .
 
 building:InstallMechanicalVentilationWithHeatRecovery
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Install mechanical ventilation with heat recovery (MVHR)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to install mechanical ventilation with heat recovery (MVHR) systems in a building."@en-gb ;
     skos:note "Coverage: TM-primary (RdSAP partial). PAS/TM: Heat recovery/MVHR; RdSAP 10: Partial/indirect handling."@en-gb .
 
 building:EnhanceAirtightness
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Enhance airtightness (fabric sealing)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to improve the airtightness of a building by sealing gaps and cracks in the building fabric."@en-gb ;
     skos:note "Coverage: TM-primary (RdSAP input). PAS/TM: Fabric QA; RdSAP 10: Accepts measured air test, but not typically a standalone recommendation."@en-gb .
 
 ### Renewables & storage
@@ -1620,18 +1641,21 @@ building:InstallSolarPhotovoltaics
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Install solar photovoltaics (PV)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to install solar photovoltaic (PV) panels in a building."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Micro-Generation; RdSAP: Solar PV improvement."@en-gb .
 
 building:InstallSolarThermalHotWater
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Install solar thermal hot water"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to install solar thermal panels for hot water generation in a building."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Micro-Generation; RdSAP: Solar hot water improvement."@en-gb .
 
 building:InstallBatteryStorage
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Install battery storage"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to install battery storage systems in a building."@en-gb ;
     skos:note "Coverage: TM-only. PAS/TM: Storage referenced; RdSAP: Generally not directly modelled."@en-gb .
 
 ### Lighting
@@ -1640,6 +1664,7 @@ building:UpgradeLightingLowEnergy
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Upgrade lighting (low-energy lamps/fixtures)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to upgrade the lighting in a building by installing low-energy lamps and fixtures."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Lighting; RdSAP: Low energy lighting improvement."@en-gb .
 
 ### Appliances
@@ -1648,6 +1673,7 @@ building:ReplaceOrServiceAppliancesEfficientModels
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Replace or service appliances (efficient models)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to replace or service appliances in a building with more efficient models."@en-gb ;
     skos:note "Coverage: TM-only. PAS/TM: Appliance intervention area; RdSAP: Appliances not modelled."@en-gb .
 
 
@@ -1894,17 +1920,17 @@ building:NonMetropolitanCounty a rdfs:Class ;
 building:ScottishCouncilArea a rdfs:Class ;
    rdfs:label "Scottish Council Area"@en-gb ;
    rdfs:comment "A `building:UpperTierLocalAdministrativeRegion` that is a direct administrative division of Scotland; all Scottish council areas are unitary authority regions"@en-gb ;
-   rdfs:subClassOf building:UpperTierLocalAdministrativeRegion, building:UnitaryAuthorityRegion .
+   rdfs:subClassOf building:UnitaryAuthorityRegion .
 
 building:WelshPrincipalArea a rdfs:Class ;
    rdfs:label "Welsh Principal Area"@en-gb ;
    rdfs:comment "A `building:UpperTierLocalAdministrativeRegion` that is a direct administrative division of Wales; all Welsh principal areas are unitary authority regions"@en-gb ;
-   rdfs:subClassOf building:UpperTierLocalAdministrativeRegion, building:UnitaryAuthorityRegion .
+   rdfs:subClassOf building:UnitaryAuthorityRegion .
 
 building:NorthernIrelandDistrict a rdfs:Class ;
    rdfs:label "Northern Ireland District"@en-gb ;
    rdfs:comment "A `building:UpperTierLocalAdministrativeRegion` that is a direct administrative division of Northern Ireland; all Northern Ireland Districts are unitary authority regions"@en-gb ;
-   rdfs:subClassOf building:UpperTierLocalAdministrativeRegion, building:UnitaryAuthorityRegion .
+   rdfs:subClassOf building:UnitaryAuthorityRegion .
 
 building:EnglishDistrict a rdfs:Class ;
    rdfs:label "English District"@en-gb ;
@@ -1914,12 +1940,12 @@ building:EnglishDistrict a rdfs:Class ;
 building:CivilParish a rdfs:Class ;
    rdfs:label "Civil Parish"@en-gb ;
    rdfs:comment "A `building:LowerTierLocalAdministrativeRegion` that is a direct administrative division of either a unitary authority or an English district; civil parishes are the lowest-level administrative divisions of England, since they have no smaller administrative divisions; civil parishes are typically - but not exclusively - found in rural areas"@en-gb ;
-   rdfs:subClassOf building:LowerTierLocalAdministrativeRegion, building:CivilParishOrCommunityArea .
+   rdfs:subClassOf building:CivilParishOrCommunityArea .
 
 building:WelshCommunityArea a rdfs:Class ;
    rdfs:label "Welsh Community Area"@en-gb ;
    rdfs:comment "A `building:LowerTierLocalAdministrativeRegion` that is a direct administrative division of a Welsh principal area; community areas can be viewed as the Welsh analog of English civil parishes and have similarly localized responsibilities"@en-gb ;
-   rdfs:subClassOf building:LowerTierLocalAdministrativeRegion, building:CivilParishOrCommunityArea .
+   rdfs:subClassOf building:CivilParishOrCommunityArea .
 
 building:CivilParishOrCommunityArea a rdfs:Class ;
    rdfs:label "Civil Parish Or Community Area"@en-gb ;
