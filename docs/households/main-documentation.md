@@ -199,7 +199,7 @@ building:hasNumberOfOccupants a owl:ObjectProperty ;
 building:NumberOfOccupants a rdfs:Class ;
     rdfs:label "Number of Occupants"@en-gb ;
     rdfs:comment "An `ies:MeasureValue` that is the number of occupants in a `building:BuildingUnit`."@en-gb ;
-    rdfs:subClassOf ies:MeasureValue .  
+    rdfs:subClassOf ies-ext:QuantityValue .  
 ```
 
 Based on this antecedent, we propose to define a relation `ies-ext:hasNumberOfMembers`, which will have `ies:OrganisationState` as domain and the specialised class `ies-ext:NumberOfMembers` as range: this will constitute a very general apparatus for saying how many members an organisation state has; we are picking `ies:OrganisationState` as domain instead of `ies:Organisation` because many types of organisations can change the number of their members over time. In the context of the 'qualify the resident' use case, this pattern will be used for saying how many members a household or a family unit have.
