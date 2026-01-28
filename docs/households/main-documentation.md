@@ -188,7 +188,7 @@ It is important to stress that the relation `ies-ext:eachMemberIsPartOf` does no
 Until now we have seen how to represent the total number of members of a household. For representing the number of members of a given type - say, children or adults - we will need a slightly different pattern:
 
 ```
-ex:All158ConstableAvenueHouseholdChildrenMembers a rdfs:Class, ies:FiniteClassOfElement ;
+ex:All158ConstableAvenueHouseholdChildMembers a rdfs:Class, ies:FiniteClassOfElement ;
     ies:finiteMembershipCount "2"^^xsd:integer ;
     rdfs:subClassOf ex:All158ConstableAvenueHouseholdMembers, ies-ext:Child .
 ```
