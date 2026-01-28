@@ -106,20 +106,24 @@ WHERE {
 
 SELECT ?number_of_members
 WHERE {
-   ?household a building:Household .
+   ?members_class a ies:FiniteClassOfElement .
+   ?members_class ies-ext:eachMemberIsPartOf ?household .
    ?household ies:inPeriod ex:2020_2024 .
    ?household ies:residesIn ?building .
    ?building ies:isStateOf ex:158_Constable_Avenue .
-   ?household ies-ext:hasNumberOfMembers ?number_of_members .
+   ?members_class ies:finiteMembershipCount ?number_of_members .
 }
 
 # 9. How many children were in the household who resided at 158 Constable Avenue from 2020 to 2024?
 
 SELECT ?number_of_children
 WHERE {
-   ?household a building:Household .
+   ?children_class a ies:FiniteClassOfElement .
+   ?children_class rdfs:subClassOf ies-ext:Child .
+   ?children_class rdfs:subClassOf ?members_class .
+   ?members_class ies-ext:eachMemberIsPartOf ?household .
    ?household ies:inPeriod ex:2020_2024 .
    ?household ies:residesIn ?building .
    ?building ies:isStateOf ex:158_Constable_Avenue .
-   ?household ies-ext:hasNumberOfChildMembers ?number_of_children .
+   ?children_class ies:finiteMembershipCount ?number_of_children .
 }
