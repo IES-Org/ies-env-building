@@ -1,6 +1,8 @@
 @prefix : <http://ies.data.gov.uk/diagram-specification/> .
-@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
 @prefix blg-class: <http://informationexchangestandard.org/ont/ies/building-classification/> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.com/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
 @prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -8,12 +10,11 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix dcterms: <http://purl.org/dc/terms/> .
 
 [] a :DiagramSpecification ;
-    rdfs:label "Number Of Members" ;
+    rdfs:label "Household Sample Data Modelling" ;
     :diagramDirection "TB" ;
-    :outputTo "number_of_members" .
+    :outputTo "households_sample_data_modelling" .
 
 :ies_container a :DiagramContainer ;
     :basedOnNamespace ies: ;
@@ -45,13 +46,7 @@
             dcterms:identifier .
 
 [] a :NodeDetailSpecification ;
-    :excludes :common_exclusions ;
-    :focusNode ies-ext:hasNumberOfMembers .
+    :focusNode ex:All158ConstableAvenueHouseholdMembers .
 
 [] a :NodeDetailSpecification ;
-    :excludes :common_exclusions ;
-    :focusNode ies-ext:hasNumberOfAdultMembers .
-
-[] a :NodeDetailSpecification ;
-    :excludes :common_exclusions ;
-    :focusNode ies-ext:hasNumberOfChildMembers .
+    :focusNode ex:All158ConstableAvenueHouseholdChildMembers .
