@@ -192,7 +192,7 @@ ex:All158ConstableAvenueHouseholdChildMembers a rdfs:Class, ies:FiniteClassOfEle
     ies:finiteMembershipCount "2"^^xsd:integer ;
     rdfs:subClassOf ex:All158ConstableAvenueHouseholdMembers, ies-ext:Child .
 ```
-These triples define another class which is a subclass of `ex:All158ConstableAvenueHouseholdMembers`, as well as a subclass of `ies-ext:Child`, and then ascribe to it a cardinality.
+These triples define another class that is a subclass of `ex:All158ConstableAvenueHouseholdMembers`, as well as a subclass of `ies-ext:Child`, and then ascribe to it a cardinality.
 
 
 ## 5. Residency and Ownership
