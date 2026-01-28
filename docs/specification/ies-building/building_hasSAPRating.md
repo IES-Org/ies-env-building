@@ -1,4 +1,4 @@
-# building:hasSAPRating
+# building:assessedSAPRating
 
 **Label(s):** has SAP Rating
 
@@ -21,6 +21,6 @@
 
 - ies:relationship
 
-![Generated Diagram](cbd_diagrams/building_hasSAPRating_cbd.png)
+![Generated Diagram](cbd_diagrams/building_assessedSAPRating_cbd.png)
 
 [Return to Index](INDEX.md)

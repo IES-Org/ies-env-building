@@ -380,7 +380,7 @@
 - [building:hasNumberOfOccupants](./building_hasNumberOfOccupants.md)
 - [building:hasOperationCost](./building_hasOperationCost.md)
 - [building:hasRoofingArea](./building_hasRoofingArea.md)
-- [building:hasSAPRating](./building_hasSAPRating.md)
+- [building:assessedSAPRating](./building_assessedSAPRating.md)
 - [building:hasTMLicence](./building_hasTMLicence.md)
 - [building:hasTotalFlooringArea](./building_hasTotalFlooringArea.md)
 - [building:isEquipmentOf](./building_isEquipmentOf.md)

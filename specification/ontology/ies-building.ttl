@@ -1,9 +1,10 @@
 @prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
-@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -13,7 +14,7 @@
 building: a owl:Ontology ;
    owl:versionInfo "1.0.0-rc2" ;
    owl:versionIRI <http://informationexchangestandard.org/ont/building/1.0.0-rc2> ;
-   dcterms:title "IES Domain Ontology - Buildling Ontology part of Built Environment"@en-gb ;
+   dcterms:title "IES Domain Ontology - Building Ontology part of Built Environment"@en-gb ;
    dcterms:modified "2026-01-09"^^xsd:date ;
    vann:preferredNamespacePrefix "building" ;
    vann:preferredNamespaceUri "http://informationexchangestandard.org/ont/ies/building/" ;
@@ -40,8 +41,8 @@ building:EnergyReportReferenceNumber a rdfs:Class ;
 
 building:AirTightnessTestValue a rdfs:Class ;
     rdfs:label "Air Tightness Test Value"@en-gb ;
-    rdfs:comment "An `ies:MeasureValue` that is the result of an air tightness test of a `building:Envelope`."@en-gb ;
-    rdfs:subClassOf ies:MeasureValue . 
+    rdfs:comment "An `ies-ext:QuantityValue` that is the result of an air tightness test of a `building:Envelope`."@en-gb ;
+    rdfs:subClassOf ies-ext:QuantityValue . 
 
 building:PreRetrofitPulseAirTightnessTestRatingValue a rdfs:Class ;
     rdfs:label "Pre-Retrofit Pulse Air Tightness Test Rating Value"@en-gb ;
@@ -65,8 +66,8 @@ building:Obstruction a rdfs:Class ;
 
   building:NumberOfOccupants a rdfs:Class ;
     rdfs:label "Number of Occupants"@en-gb ;
-    rdfs:comment "An `ies:MeasureValue` that is the number of occupants in a `building:BuildingUnit`."@en-gb ;
-    rdfs:subClassOf ies:MeasureValue .  # ??? ies:Measure
+    rdfs:comment "An `ies-ext:QuantityValue` that is the number of occupants in a `building:BuildingUnit`."@en-gb ;
+    rdfs:subClassOf ies-ext:QuantityValue .  # ??? ies:Measure
 
 building:LevelInStructure a rdfs:Class ;
     rdfs:label "Level In Structure"@en-gb ;
@@ -119,14 +120,14 @@ building:EPC_Lodgement_Identifier a rdfs:CLass ;
 
 building:EnvironmentalImpactRatingValue a rdfs:Class ;
     rdfs:label "Environmental Impact Rating"@en-gb ;
-    rdfs:comment "An `ies:MeasureValue` that is the rating of the environmental impact assessed by the UK EPC assessment process."@en-gb ;
-    rdfs:subClassOf ies:MeasureValue .
+    rdfs:comment "An `ies-ext:QuantityValue` that is the rating of the environmental impact assessed by the UK EPC assessment process."@en-gb ;
+    rdfs:subClassOf ies-ext:QuantityValue .
 
 building:SAPRatingValue a rdfs:Class ;
     rdfs:label "SAP Rating Value"@en-gb ;
-    rdfs:comment "A `ies:MeasureValue` that is the result of the SAP Rating Calculation"@en-gb ;
+    rdfs:comment "A `ies-ext:QuantityValue` that is the result of the SAP Rating Calculation"@en-gb ;
     skos:altLabel "Current SAP Score"@en-gb ;
-    rdfs:subClassOf ies:MeasureValue .
+    rdfs:subClassOf ies-ext:QuantityValue .
 
 ### Building Internal Division
 building:BuildingInternalDivision a rdfs:Class ;
@@ -430,13 +431,11 @@ building:Gantry a rdfs:Class ;
 
 building:Gate a rdfs:Class ;
     rdfs:label "Gate"@en-gb ;
-    ies:powertype building:ClassOfGate ;
     rdfs:comment "An `ies-ext:ArtificialFeature` that provides a hinged, sliding, or otherwise movable closure to control passage through an opening in a fence, wall, or similar boundary."@en-gb ;
     rdfs:subClassOf ies-ext:ArtificialFeature .
 
 building:Turnstile a rdfs:Class ;
     rdfs:label "Turnstile"@en-gb ;
-    ies:powertype building:ClassOfTurnstile ;
     rdfs:comment "An `ies-ext:ArtificialFeature` that permits controlled, usually one-way, passage of individuals, typically for access control or fare collection."@en-gb ;
     rdfs:subClassOf ies-ext:ArtificialFeature .
 
@@ -578,21 +577,18 @@ building:Barrier a rdfs:Class ;
 
 building:Ramp a rdfs:Class ;
     rdfs:label "Ramp"@en-gb ;
-    ies:powertype building:ClassOfRamp ;
     rdfs:comment "An `ies-ext:ArtificialFeature` that provides an inclined surface for pedestrian or vehicular movement between different elevations, facilitating accessibility or transport."@en-gb ;
     rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcRamp> ;
   rdfs:subClassOf ies-ext:ArtificialFeature .
 
 building:Step a rdfs:Class ;
     rdfs:label "Step"@en-gb ;
-    ies:powertype building:ClassOfStep ;
     rdfs:comment "An `ies-ext:ArtificialFeature` that forms part of a stair or other structure, intended for ascending or descending between different elevations."@en-gb ;
     rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcStairFlight> ;
   rdfs:subClassOf ies-ext:ArtificialFeature .
 
 building:StairCase a rdfs:Class ;
     rdfs:label "Staircase"@en-gb ;
-    ies:powertype building:ClassOfStairCase ;
     rdfs:comment "An `ies-ext:ArtificialFeature` consisting of a flight or series of flights of steps, with or without landings, designed to allow passage between different elevations within or between structures."@en-gb ;
     rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcStair> ;
   rdfs:subClassOf ies-ext:ArtificialFeature .
@@ -899,7 +895,6 @@ building:PositiveInputVentilation a rdfs:Class ;
 
 building:Elevator a rdfs:Class ;
     rdfs:label "Elevator"@en-gb ;
-    ies:powertype building:ClassOfElevator ;
     rdfs:comment "A `building:TechnicalSystem` that vertically transports people or goods between different levels within a structure."@en-gb ;
     rdfs:subClassOf building:TechnicalSystem .
 
@@ -1060,7 +1055,7 @@ building:PortableHeater a rdfs:Class ;
 
 building:ElectricCeilingHeater a rdfs:Class ;
     rdfs:label "Electric Ceiling Heater"@en-gb ;
-    rdfs:comment:"A `building:HeatingSystem` that is mounted on the ceiling and uses electricity to generate heat, typically through resistance coils or infrared radiation."@en-gb ;
+    rdfs:comment "A `building:HeatingSystem` that is mounted on the ceiling and uses electricity to generate heat, typically through resistance coils or infrared radiation."@en-gb ;
     rdfs:subClassOf building:HeatingSystem .
 
 building:FanCoilUnit a rdfs:Class ;
@@ -1247,7 +1242,7 @@ building:EnergyCarrierFlow a rdfs:Class ;
 building:ClassOfEnergyCarrierFlow a rdfs:Class, ies:ClassOfClassOfElement ;
    rdfs:label "Class Of Energy Carrier Flow"@en-gb ;
    rdfs:comment "The powertype of `building:EnergyCarrierFlow`"@en-gb ;
-   rdfs:subClassOf building:ClassOfElement .
+   rdfs:subClassOf ies:ClassOfElement .
 
 ############# Primary Energy Carrier Flow Taxonomy #########################
 
@@ -1490,35 +1485,41 @@ building:ImproveCavityWallInsulation
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Improve cavity wall insulation"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to enhance the thermal insulation of cavity walls in a building."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Cavity Wall Insulation; RdSAP: Cavity wall insulation."@en-gb .
 
 building:ImproveSolidWallInsulationInternal
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Improve solid wall insulation – internal (IWI)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to enhance the thermal insulation of solid walls in a building by adding insulation to the internal surface."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Solid Wall Insulation (internal); RdSAP: Solid wall insulation (internal)."@en-gb .
 
 building:ImproveSolidWallInsulationExternal
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Improve solid wall insulation – external (EWI)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to enhance the thermal insulation of solid walls in a building by adding insulation to the external surface."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Solid Wall Insulation (external); RdSAP: Solid wall insulation (external)."@en-gb .
 
 building:ImproveLoftInsulation
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Improve loft insulation"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to enhance the thermal insulation of lofts/roof spaces in a building."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Roof/Loft insulation; RdSAP: Loft insulation."@en-gb .
 
 building:ImproveRoomInRoofInsulation
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Improve room-in-roof insulation"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to enhance the thermal insulation of rooms located within the roof space of a building."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Room-in-roof; RdSAP: Room-in-roof insulation."@en-gb .
 
 building:ImproveFloorInsulation
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to enhance the thermal insulation of floors in a building."@en-gb ;
     rdfs:label "Improve floor insulation"@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Floor insulation; RdSAP: Floor insulation."@en-gb .
 
@@ -1526,6 +1527,7 @@ building:ImproveParkHomeInsulation
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Improve park home insulation"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to enhance the thermal insulation of park homes."@en-gb ;
     skos:note "Coverage: TM-primary (RdSAP special). PAS/TM: Park Home Insulation; RdSAP: Modelled per conventions, limited/conditional."@en-gb .
 
 ### Glazing & doors
@@ -1534,12 +1536,14 @@ building:UpgradeWindowsDoubleOrTripleGlazing
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Upgrade windows (double/triple glazing)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to improve the thermal performance of windows in a building by installing double or triple glazing."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Windows; RdSAP: Glazing improvements."@en-gb .
 
 building:UpgradeExternalDoors
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Upgrade external doors"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to improve the thermal performance of external doors in a building."@en-gb ;
     skos:note "Coverage: Both (limited in RdSAP). PAS/TM: Doors; RdSAP: Door improvements variably represented via U-values/assumptions."@en-gb .
 
 ### Heating
@@ -1548,42 +1552,49 @@ building:ReplaceBoiler
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Replace boiler"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to replace an existing boiler in a building with a more efficient model."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Boiler; RdSAP: Boiler replacement improvement."@en-gb .
 
 building:InstallAirSourceHeatPump
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Install air source heat pump (ASHP)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to install an air source heat pump (ASHP) in a building."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Other Heating/Microgeneration; RdSAP 10: Heat pumps supported."@en-gb .
 
 building:InstallGroundSourceHeatPump
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Install ground source heat pump (GSHP)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to install a ground source heat pump (GSHP) in a building."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Other Heating/Microgeneration; RdSAP 10: Heat pumps supported."@en-gb .
 
 building:UpgradeHeatingControls
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Upgrade heating controls (programmer/room stat/TRVs/zoning/compensation)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to improve the heating controls in a building, such as by installing a programmer, room thermostat, thermostatic radiator valves (TRVs), zoning controls, or weather compensation controls."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Controls under building services; RdSAP: Heating control improvements."@en-gb .
 
 building:InstallOrUpgradeElectricStorageHeating
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Install or upgrade electric storage heating (incl. high heat retention)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to install or upgrade electric storage heating systems in a building, including high heat retention models."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Electric Storage Heating; RdSAP: Electric storage heating options."@en-gb .
 
 building:ConnectToOrUpgradeDistrictHeatingIncluding
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Connect to or upgrade district heating (incl. HIU)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to connect a building to a district heating system or to upgrade an existing connection, including the installation or upgrade of a heat interface unit (HIU)."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: District Heating; RdSAP: Community/district heating options."@en-gb .
 
 building:UpgradeSecondaryHeating
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Upgrade secondary heating (e.g. room heater, gas/electric fire, wood stove)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to upgrade secondary heating systems in a building, such as room heaters, gas or electric fires, or wood stoves."@en-gb ;
     skos:note "Coverage: RdSAP-primary (TM other heating). PAS/TM: Other Heating; RdSAP: Secondary heating recognised, limited improvement recommendations."@en-gb .
 
 ### Hot water
@@ -1592,12 +1603,14 @@ building:InsulateHotWaterCylinder
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Insulate hot water cylinder"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to improve the thermal insulation of hot water cylinders in a building."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Hot water; RdSAP: Cylinder insulation improvement."@en-gb .
 
 building:UpgradeHotWaterSystemOrControls
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Upgrade hot water system / controls"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to upgrade the hot water system or its controls in a building."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Hot water; RdSAP: Efficient water heating / controls where supported."@en-gb .
 
 ### Ventilation & airtightness
@@ -1606,18 +1619,21 @@ building:InstallMechanicalExtractVentilation
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Install mechanical extract ventilation (MEV)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to install mechanical extract ventilation (MEV) systems in a building."@en-gb ;
     skos:note "Coverage: TM-primary (RdSAP partial). PAS/TM: Ventilation systems; RdSAP 10: Expanded inputs; improvement recommendation may be indirect."@en-gb .
 
 building:InstallMechanicalVentilationWithHeatRecovery
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Install mechanical ventilation with heat recovery (MVHR)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to install mechanical ventilation with heat recovery (MVHR) systems in a building."@en-gb ;
     skos:note "Coverage: TM-primary (RdSAP partial). PAS/TM: Heat recovery/MVHR; RdSAP 10: Partial/indirect handling."@en-gb .
 
 building:EnhanceAirtightness
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Enhance airtightness (fabric sealing)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to improve the airtightness of a building by sealing gaps and cracks in the building fabric."@en-gb ;
     skos:note "Coverage: TM-primary (RdSAP input). PAS/TM: Fabric QA; RdSAP 10: Accepts measured air test, but not typically a standalone recommendation."@en-gb .
 
 ### Renewables & storage
@@ -1626,18 +1642,21 @@ building:InstallSolarPhotovoltaics
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Install solar photovoltaics (PV)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to install solar photovoltaic (PV) panels in a building."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Micro-Generation; RdSAP: Solar PV improvement."@en-gb .
 
 building:InstallSolarThermalHotWater
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Install solar thermal hot water"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to install solar thermal panels for hot water generation in a building."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Micro-Generation; RdSAP: Solar hot water improvement."@en-gb .
 
 building:InstallBatteryStorage
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Install battery storage"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to install battery storage systems in a building."@en-gb ;
     skos:note "Coverage: TM-only. PAS/TM: Storage referenced; RdSAP: Generally not directly modelled."@en-gb .
 
 ### Lighting
@@ -1646,6 +1665,7 @@ building:UpgradeLightingLowEnergy
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Upgrade lighting (low-energy lamps/fixtures)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to upgrade the lighting in a building by installing low-energy lamps and fixtures."@en-gb ;
     skos:note "Coverage: Both. PAS/TM: Lighting; RdSAP: Low energy lighting improvement."@en-gb .
 
 ### Appliances
@@ -1654,6 +1674,7 @@ building:ReplaceOrServiceAppliancesEfficientModels
     a rdfs:Class ;
     rdfs:subClassOf building:EnergyEfficiencyProject ;
     rdfs:label "Replace or service appliances (efficient models)"@en-gb ;
+    rdfs:comment "A `building:EnergyEfficiencyProject` to replace or service appliances in a building with more efficient models."@en-gb ;
     skos:note "Coverage: TM-only. PAS/TM: Appliance intervention area; RdSAP: Appliances not modelled."@en-gb .
 
 
@@ -1900,17 +1921,17 @@ building:NonMetropolitanCounty a rdfs:Class ;
 building:ScottishCouncilArea a rdfs:Class ;
    rdfs:label "Scottish Council Area"@en-gb ;
    rdfs:comment "A `building:UpperTierLocalAdministrativeRegion` that is a direct administrative division of Scotland; all Scottish council areas are unitary authority regions"@en-gb ;
-   rdfs:subClassOf building:UpperTierLocalAdministrativeRegion, building:UnitaryAuthorityRegion .
+   rdfs:subClassOf building:UnitaryAuthorityRegion .
 
 building:WelshPrincipalArea a rdfs:Class ;
    rdfs:label "Welsh Principal Area"@en-gb ;
    rdfs:comment "A `building:UpperTierLocalAdministrativeRegion` that is a direct administrative division of Wales; all Welsh principal areas are unitary authority regions"@en-gb ;
-   rdfs:subClassOf building:UpperTierLocalAdministrativeRegion, building:UnitaryAuthorityRegion .
+   rdfs:subClassOf building:UnitaryAuthorityRegion .
 
 building:NorthernIrelandDistrict a rdfs:Class ;
    rdfs:label "Northern Ireland District"@en-gb ;
    rdfs:comment "A `building:UpperTierLocalAdministrativeRegion` that is a direct administrative division of Northern Ireland; all Northern Ireland Districts are unitary authority regions"@en-gb ;
-   rdfs:subClassOf building:UpperTierLocalAdministrativeRegion, building:UnitaryAuthorityRegion .
+   rdfs:subClassOf building:UnitaryAuthorityRegion .
 
 building:EnglishDistrict a rdfs:Class ;
    rdfs:label "English District"@en-gb ;
@@ -1920,12 +1941,12 @@ building:EnglishDistrict a rdfs:Class ;
 building:CivilParish a rdfs:Class ;
    rdfs:label "Civil Parish"@en-gb ;
    rdfs:comment "A `building:LowerTierLocalAdministrativeRegion` that is a direct administrative division of either a unitary authority or an English district; civil parishes are the lowest-level administrative divisions of England, since they have no smaller administrative divisions; civil parishes are typically - but not exclusively - found in rural areas"@en-gb ;
-   rdfs:subClassOf building:LowerTierLocalAdministrativeRegion, building:CivilParishOrCommunityArea .
+   rdfs:subClassOf building:CivilParishOrCommunityArea .
 
 building:WelshCommunityArea a rdfs:Class ;
    rdfs:label "Welsh Community Area"@en-gb ;
    rdfs:comment "A `building:LowerTierLocalAdministrativeRegion` that is a direct administrative division of a Welsh principal area; community areas can be viewed as the Welsh analog of English civil parishes and have similarly localized responsibilities"@en-gb ;
-   rdfs:subClassOf building:LowerTierLocalAdministrativeRegion, building:CivilParishOrCommunityArea .
+   rdfs:subClassOf building:CivilParishOrCommunityArea .
 
 building:CivilParishOrCommunityArea a rdfs:Class ;
    rdfs:label "Civil Parish Or Community Area"@en-gb ;
@@ -2098,46 +2119,123 @@ building:UKDomesticEPC a rdfs:Class ;
 
 building:EnergyPerformanceBand a rdfs:Class ;
     rdfs:label "Energy Performance Band"@en-gb ;
-    rdfs:comment """An `ies:MeasureValue` that is the assessed energy performance band of a `building:BuildingUnit` """@en-gb ;
-    rdfs:subClassOf ies:MeasureValue .
+    rdfs:comment """An `ies-ext:QuantityRange` that is the assessed energy performance band of a `building:BuildingUnit` """@en-gb ;
+    rdfs:subClassOf ies-ext:QuantityRange . #ies:MeasureValue . # should be ies-ext:QunatityRange
 
 building:UkDomesticEnergyPerformanceBand a rdfs:Class ;
     rdfs:label "A `building:EnergyPerformanceBand"@en-gb ;
-    rdfs:comment """A `building:EnergyPerforanceBand` according to UK Domestic SAP"""@en-gb ;
+    rdfs:comment """A `building:EnergyPerforanceBand` according to UK Domestic SAP.  Note that values tested are rounded before being tested against the band."""@en-gb ;
     rdfs:subClassOf building:EnergyPerformanceBand .
 
 building:UKDomesticEPC_G a building:UkDomesticEnergyPerformanceBand ;
-    ies:representationValue "G" ;
+    ies:isIdentifiedBy [
+        a ies:Identifier ;
+        ies:representationValue "G" ;
+    ] ;
+    ies:upperBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "20"^^xsd:float ;
+    ] ;
+    ies:lowerBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "1"^^xsd:float ;
+    ] ;
     rdfs:label "UK Domestic EPC G"@en-gb ;
     rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade G, corresponding to a `building:SAPRating` of between 1 and 20.  "@en-gb .
 building:UKDomesticEPC_F a building:UkDomesticEnergyPerformanceBand  ;
     rdfs:label "UK Domestic EPC F"@en-gb ;
-    ies:representationValue "F" ;
+    ies:isIdentifiedBy [
+        a ies:Identifier ;
+        ies:representationValue "F" ;
+    ] ;
+    ies:upperBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "38"^^xsd:float ;
+    ] ;
+    ies:lowerBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "21"^^xsd:float ;
+    ] ;
     rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade F, corresponding to a `building:SAPRating` of between 21 and 38.  "@en-gb .
 
 building:UKDomesticEPC_E a building:UkDomesticEnergyPerformanceBand  ;
     rdfs:label "UK Domestic EPC E"@en-gb ;
-    ies:representationValue "E" ;
+    ies:isIdentifiedBy [
+        a ies:Identifier ;
+        ies:representationValue "E" ;
+    ] ;
+    ies:upperBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "54"^^xsd:float ;
+    ] ;
+    ies:lowerBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "39"^^xsd:float ;
+    ] ;
     rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade E, corresponding to a `building:SAPRating` of between 39 and 54."@en-gb .
 
 building:UKDomesticEPC_A a building:UkDomesticEnergyPerformanceBand ;
     rdfs:label "UK Domestic EPC A"@en-gb ;
-    ies:representationValue "A" ;
+    ies:isIdentifiedBy [
+        a ies:Identifier ;
+        ies:representationValue "A" ;
+    ] ;
+    ies:upperBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "100"^^xsd:float ;
+    ] ;
+    ies:lowerBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "92"^^xsd:float ;
+    ] ;
     rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade A, corresponding to a `building:SAPRating` of between 92 and 100.  "@en-gb .
 
 building:UKDomesticEPC_B a building:UkDomesticEnergyPerformanceBand  ;
     rdfs:label "UK Domestic EPC B"@en-gb ;
-    ies:representationValue "B" ;
+    ies:isIdentifiedBy [
+        a ies:Identifier ;
+        ies:representationValue "E" ;
+    ] ;
+    ies:upperBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "91"^^xsd:float ;
+    ] ;
+    ies:lowerBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "81"^^xsd:float ;
+    ] ;
     rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade B, corresponding to a `building:SAPRating` of between 81 and 91.  "@en-gb .
 
 building:UKDomesticEPC_C a building:UkDomesticEnergyPerformanceBand  ;
     rdfs:label "UK Domestic EPC C"@en-gb ;
-    ies:representationValue "C" ;
-    rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade C, corresponding to a `building:SAPRating` of between 69 and 80.  "@en-gb .
+    ies:isIdentifiedBy [
+        a ies:Identifier ;
+        ies:representationValue "C" ;
+    ] ;
+    ies:upperBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "80"^^xsd:float ;
+    ] ;
+    ies:lowerBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "69"^^xsd:float ;
+    ] ;
+    rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade C, corresponding to a `building:SAPRating` of between 69 and 80. "@en-gb .
 
 building:UKDomesticEPC_D a building:UkDomesticEnergyPerformanceBand  ;
     rdfs:label "UK Domestic EPC D"@en-gb ;
-    ies:representationValue "D" ;
+    ies:isIdentifiedBy [
+        a ies:Identifier ;
+        ies:representationValue "D" ;
+    ] ;
+    ies:upperBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "68"^^xsd:float ;
+    ] ;
+    ies:lowerBound [
+        a building:SAPRatingValue ;  # ultimately a ies:Measure
+        qudt:numericValue "55"^^xsd:float ;
+    ] ;
     rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade D, corresponding to a `building:SAPRating` of between 55 and 68.  "@en-gb .
 
 ######################### Properties ###########################
@@ -2254,7 +2352,7 @@ building:hasEnvironmentalImpactRating a owl:ObjectProperty ;
   rdfs:range building:EnvironmentalImpactRatingValue ;
   rdfs:subPropertyOf ies:relationship .
 
-building:hasSAPRating a owl:ObjectProperty ;
+building:assessedSAPRating a owl:ObjectProperty ;
   rdfs:label "has SAP Rating"@en-gb ;
   rdfs:comment "An `ies:relationship` that relates a `building:EnergyPerformanceAssessmentRestult` to a `building:SAPRating` that indicates the SAP rating assigned to the building."@en-gb ;
   rdfs:domain building:EnergyPerformanceAssessmentResult ;
