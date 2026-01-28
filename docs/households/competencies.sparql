@@ -17,9 +17,9 @@ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 SELECT ?household_type
 WHERE {
-   ?household ies:residesAt ?dwelling .
-   ?dwelling ies:isStateOf ex:158_Constable_Avenue .
-   ?dwelling ies:inPeriod ex:2020_2024 .
+   ?household ies:residesAt ?building .
+   ?building ies:isStateOf ex:158_Constable_Avenue .
+   ?building ies:inPeriod ex:2020_2024 .
    ?household a ?household_type .
    ?household_type a building:ClassOfHousehold .
 }
@@ -28,19 +28,19 @@ WHERE {
 
 SELECT ?owner
 WHERE {
-   ?owner_state ies:owns ?dwelling .
+   ?owner_state ies:owns ?building .
    ?owner_state ies:isStateOf ?owner .
-   ?dwelling ies:isStateOf ex:158_Constable_Avenue .
-   ?dwelling ies:inPeriod ex:2020_2024 .
+   ?building ies:isStateOf ex:158_Constable_Avenue .
+   ?building ies:inPeriod ex:2020_2024 .
 }
 
 # 3. Who has been residing at 158 Constable Avenue from 2020 to 2024?
 
 SELECT ?resident
 WHERE {
-   ?resident ies:residesIn ?dwelling .
-   ?dwelling ies:isStateOf ex:158_Constable_Avenue .
-   ?dwelling ies:inPeriod ex:2020_2024 .
+   ?resident ies:residesIn ?building .
+   ?building ies:isStateOf ex:158_Constable_Avenue .
+   ?building ies:inPeriod ex:2020_2024 .
 }
 
 # 4. What children - if any - have been member of the household living at 158 Constable Avenue from 2020 to 2024?
@@ -67,8 +67,8 @@ WHERE {
    ?spouse_1 ies:isPartOf ?couple .
    ?spouse_2 ies:isPartOf ?couple .
    ?household a building:Household .
-   ?household ies:residesIn ?dwelling .
-   ?dwelling ies:isStateOf ex:158_Constable_Avenue .
+   ?household ies:residesIn ?building .
+   ?building ies:isStateOf ex:158_Constable_Avenue .
    ?spouse_1 ies:isPartOf ?household .
    ?spouse_2 ies:isPartOf ?household .
 }
@@ -94,9 +94,9 @@ WHERE {
    ?member a ies:Member .
    ?member ies:isPartOf ?household .
    ?household a building:Household .
-   ?household ies:residesIn ?dwelling .
-   ?dwelling ies:isStateOf ex:158_Constable_Avenue .
-   ?dwelling ies:inPeriod ex:2020_2024 .
+   ?household ies:residesIn ?building .
+   ?building ies:isStateOf ex:158_Constable_Avenue .
+   ?building ies:inPeriod ex:2020_2024 .
    ?member ies:isStateOf ?person_state .
    ?person_state a ?age_category .
    ?age_category a building:AgeCategory .
@@ -108,8 +108,8 @@ SELECT ?number_of_members
 WHERE {
    ?household a building:Household .
    ?household ies:inPeriod ex:2020_2024 .
-   ?household ies:residesIn ?dwelling .
-   ?dwelling ies:isStateOf ex:158_Constable_Avenue .
+   ?household ies:residesIn ?building .
+   ?building ies:isStateOf ex:158_Constable_Avenue .
    ?household ies-ext:hasNumberOfMembers ?number_of_members .
 }
 
@@ -119,7 +119,7 @@ SELECT ?number_of_children
 WHERE {
    ?household a building:Household .
    ?household ies:inPeriod ex:2020_2024 .
-   ?household ies:residesIn ?dwelling .
-   ?dwelling ies:isStateOf ex:158_Constable_Avenue .
+   ?household ies:residesIn ?building .
+   ?building ies:isStateOf ex:158_Constable_Avenue .
    ?household ies-ext:hasNumberOfChildMembers ?number_of_children .
 }
