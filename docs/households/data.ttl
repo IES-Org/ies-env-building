@@ -111,19 +111,11 @@ ex:Jill_2020_2024 ies:isPartOf ex:158_Constable_Avenue_Smith_Household .
 
 ex:Jack_and_Jill_2020_2024 ies:isPartOf ex:158_Constable_Avenue_Smith_Household .
 
-# ex:158_Constable_Avenue_Smith_Household ies-ext:hasNumberOfMembers ex:Four_Members .
-
-# ex:Four_Members a ies-ext:NumberOfMembers ;
-#     rdfs:label "Four Members" .
 ex:158_Constable_Avenue_Smith_Household a rdfs:Class, ies-ext:FiniteClassOfElement ;
     ies:finiteMembershipCount "4"^^xsd:integer ;
     ies-ext:eachMemberIsPartOf ex:158_Constable_Avenue_Smith_Household ;
     rdfs:subClassOf building:Member .
     
-# ex:158_Constable_Avenue_Smith_Household ies-ext:hasNumberOfChildMembers ex:Two_Children_Members .
-# ex:Two_Children_Members a ies-ext:NumberOfChildMembers ;
-#     rdfs:label "Two Children Members" .
-
 ex:158_Constable_Avenue_Smith_Household a rdfs:Class, ies-ext:FiniteClassOfElement ;
     ies:finiteMembershipCount "2"^^xsd:integer ;
     ies-ext:eachMemberIsPartOf ex:158_Constable_Avenue_Smith_Household ;
