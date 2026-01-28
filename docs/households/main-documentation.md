@@ -166,49 +166,33 @@ It is important to stress that these solutions do not constitute yet a comprehen
 
 ### 4.3 Counting Members
 
-There are various purposes for which users might need to say how many members an organisation has; furthemore, they might need to say how many members of a certain category an organisation has. For counting or representing cardinalities, it is not enough to list individual members; consider the following triples:
+There are various purposes for which users might need to say how many members an organisation has; furthemore, they might need to say how many members of a certain category an organisation has. An antecedent is offered by a pattern that has already been used in `ies-building` for representing the number of parts of a bulding that belong to a given type - for example, the number of storeys of a building. This pattern relies on the class `ies:FiniteClassOfElement` and the relation `ies:finiteMembershipCount`:
 
 ```
-ex:Jack_2020_2024 a ies-ext:Member ;
-    ies:isStateOf ex:Jack ;
-    ies:isPartOf ex:158_Constable_Avenue_Smith_Household .
-
-ex:Jill_2020_2024 a ies-ext:Member ;
-    ies:isStateOf ex:Jill ;
-    ies:isPartOf ex:158_Constable_Avenue_Smith_Household .
-
-ex:Emma_2020_2024 ies-ext:Member ;
-    ies:isStateOf ex:Emma ;
-    ies:isPartOf ex:158_Constable_Avenue_Smith_Household .
-
-ex:David_2020_2024 ies-ext:Member ;
-    ies:isStateOf ex:David ;
-    ies:isPartOf ex:158_Constable_Avenue_Smith_Household .
+ex:StoreysOfNapoleonsLandingIn2010 a rdfs:Class, ies:FiniteClassOfElement ;
+   ies:finiteMembershipCount "5"^^xsd:integer ;
+    ies-ext:eachMemberIsPartOf ex:NapoleonsLandingIn2010 ;
+    rdfs:subClassOf building:Storey .
 ```
-
-The triples above don't entail that the 158 Constable Avenue household has four members, because it does not rule out the possibility that there are some unmentioned further members; in other words, they say that the household has as members Jack, Jill, Emma, and David, but they don't say that the household has no other member. Consequently, this set of triples only entails that the household has *at least* four members: what we need is a pattern for specifying the *exact* number of the members of a household - or any organisation. An antecedent is offered by a pattern that has been developed in `ies-building` for representing the number of occupants of a building unit; this pattern relies on the class `building:NumberOfOccupants` and the relation `building:hasNumberOfOccupants`:
+Since the relation `ies:finiteMembershipCount` ascribes a number of members to a class, we cannot apply it directly to a household: in fact, according to our proposed ontology a household is an element, not a class. Therefore, for saying that a household has a certain number of members, we need to first create a class and then link it to the household using the relation `ies-ext:eachMemberIsPartOf`:
 
 ```
-building:hasNumberOfOccupants a owl:ObjectProperty ;
-    rdfs:label "has number of Occupants"@en-gb ;
-    rdfs:comment "An `ies:relationship` connecting a `building:BuildingUnit` to its `building:NumberOfOccupants`."@en-gb ;
-    rdfs:domain building:BuildingUnit ;
-    rdfs:range building:NumberOfOccupants ;
-    rdfs:subPropertyOf ies:relationship .
-
-building:NumberOfOccupants a rdfs:Class ;
-    rdfs:label "Number of Occupants"@en-gb ;
-    rdfs:comment "An `ies:MeasureValue` that is the number of occupants in a `building:BuildingUnit`."@en-gb ;
-    rdfs:subClassOf ies-ext:QuantityValue .  
+ex:All158ConstableAvenueHouseholdMembers a rdfs:Class, ies:FiniteClassOfElement ;
+    ies:finiteMembershipCount "4"^^xsd:integer ;
+    ies-ext:eachMemberIsPartOf ex:158_Constable_Avenue_Smith_Household ;
+    rdfs:subClassOf ies-ext:Member .
 ```
 
-Based on this antecedent, we propose to define a relation `ies-ext:hasNumberOfMembers`, which will have `ies:OrganisationState` as domain and the specialised class `ies-ext:NumberOfMembers` as range: this will constitute a very general apparatus for saying how many members an organisation state has; we are picking `ies:OrganisationState` as domain instead of `ies:Organisation` because many types of organisations can change the number of their members over time. In the context of the 'qualify the resident' use case, this pattern will be used for saying how many members a household or a family unit have.
+It is important to stress that the relation `ies-ext:eachMemberIsPartOf` does not say that the household at 158 Constable Avenue has as members all and only the instances of the class `ex:All158ConstableAvenueHouseholdMembers`, but just that it has as members *all* of its instances; consequently, it does not rule out the possibility that there is some other, greater class of household members of which `ex:All158ConstableAvenueHouseholdMembers` is a subclass. Nevertheless, this is the most powerful counting pattern that is currently available in IES and its domain extensions; if some enhanced pattern is developed in the future, it will be applied to this use case too.
 
-For allocating grants and benefits to households, it is common to take into account the number of children - that is, underage people. With this in mind, we also propose the relations `ies-ext:hasNumberOfAdultMembers` and `ies-ext:NumberOfChildMembers`, which will have as range respectively the class `ies-ext:NumberOfAdultMembers` and the class `ies-ext:NumberOfChildMembers`; both the relations will have `ies:OrganisationState` as domain. It is important to stress that, despite the conceptual connection, these will *not* be sub-relations of `ies-ext:hasNumberOfMembers`: for example, the fact that a household has 3 as number of children members does not entail that it also has 3 has total number of members.
+Until now we have seen how to represent the total number of members of a household. For representing the number of members of a given type - say, children or adults - we will need a slightly different pattern:
 
-The diagram below illustrates the relationships between `ies-ext:hasNumberOfMembers`, `ies-ext:hasNumberOfAdultMembers`, `ies-ext:hasNumberOfChildMembers`, and their domains and ranges:
-
-![alt text](number_of_members.png)
+```
+ex:All158ConstableAvenueHouseholdChildrenMembers a rdfs:Class, ies:FiniteClassOfElement ;
+    ies:finiteMembershipCount "2"^^xsd:integer ;
+    rdfs:subClassOf ex:All158ConstableAvenueHouseholdMembers, ies-ext:Child .
+```
+These triples define another class which is a subclass of `ex:All158ConstableAvenueHouseholdMembers`, as well as a subclass of `ies-ext:Child`, and then ascribe to it a cardinality.
 
 
 ## 5. Residency and Ownership
