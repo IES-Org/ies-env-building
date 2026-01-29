@@ -160,7 +160,7 @@ To facilitate information retrieval, we propose to define a meta-class `ies-ext:
 
 The diagram below illustrates the relationships between `ies-ext:Adult`, `ies-ext:Child`, and the relevant meta-classes:
 
-![alt text](age_category.png)
+![alt text](class_of_person_state_by_age.png)
 
 It is important to stress that these solutions do not constitute yet a comprehensive pattern for representing people's age, which will be the scope of a dedicated ontology development activity.
 
