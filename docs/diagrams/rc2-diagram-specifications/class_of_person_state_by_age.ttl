@@ -11,9 +11,9 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 [] a :DiagramSpecification ;
-    rdfs:label "Age Category" ;
+    rdfs:label "Class Of Person State By Age" ;
     :diagramDirection "TB" ;
-    :outputTo "age_category" .
+    :outputTo "class_of_person_state_by_age" .
 
 :ies_container a :DiagramContainer ;
     :basedOnNamespace ies: ;
@@ -57,7 +57,7 @@
     :direction "up" .
 
 [] a :NodeDetailSpecification ;
-    :focusNode building:AgeCategory ;
+    :focusNode ies-ext:ClassOfPersonStateByAge ;
     :excludes :common_exclusions .
 
 [] a :NodeDetailSpecification ;
