@@ -810,17 +810,17 @@ blg-class:MasonryWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
 blg-class:BrickWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
    rdfs:label "Brick Walling"@en-gb ;
    rdfs:comment "A walling that is made of bricks glued together with mortar"@en-gb ;
-   rdfs:subClassOf building:MasonryWalling .
+   rdfs:subClassOf blg-class:MasonryWalling .
 
 blg-class:ConcreteWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
    rdfs:label "Concrete Walling"@en-gb ;
    rdfs:comment "A walling that is made of blocks or panels of concrete"@en-gb ;
-   rdfs:subClassOf building:MasonryWalling .
+   rdfs:subClassOf blg-class:MasonryWalling .
 
 blg-class:StoneOrLimestoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
    rdfs:label "Stone or Limestone Walling"@en-gb ;
    rdfs:comment "A walling that is made of either stone in general or specifically limestone"@en-gb ;
-   rdfs:subClassOf building:StoneWalling .
+   rdfs:subClassOf blg-class:StoneWalling .
 
 blg-class:StoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
    rdfs:label "Stone Walling"@en-gb ;
@@ -835,22 +835,22 @@ blg-class:LimestoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
 blg-class:SandstoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
    rdfs:label "Sandstone Walling"@en-gb ;
    rdfs:comment "A stone walling that is made of blocks of sandstone glued together with mortar"@en-gb ;
-   rdfs:subClassOf building:StoneWalling .
+   rdfs:subClassOf blg-class:StoneWalling .
 
 blg-class:GraniteOrWhinstoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
    rdfs:label "Granite or Whinstone Walling"@en-gb ;
    rdfs:comment "A stone walling that is made of either granite or whinstone blocks bonded together with mortar"@en-gb ;
-   rdfs:subClassOf building:StoneWalling .
+   rdfs:subClassOf blg-class:StoneWalling .
 
 blg-class:GraniteWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
    rdfs:label "Granite Walling"@en-gb ;
    rdfs:comment "A stone walling that is made of blocks of granite glued together with mortar"@en-gb ;
-   rdfs:subClassOf building:GraniteOrWhinstoneWalling .
+   rdfs:subClassOf blg-class:GraniteOrWhinstoneWalling .
 
 blg-class:WhinstoneWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
    rdfs:label "Whinstone Walling"@en-gb ;
    rdfs:comment "A stone walling that is made of blocks of whinstone bonded together with mortar"@en-gb ;
-   rdfs:subClassOf building:GraniteOrWhinstoneWalling .
+   rdfs:subClassOf blg-class:GraniteOrWhinstoneWalling .
 
 blg-class:TimberFrameWalling a rdfs:Class, building:ClassOfWallingByMaterial ;
    rdfs:label "Timber Frame Walling"@en-gb ;
