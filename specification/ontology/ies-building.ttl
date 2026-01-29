@@ -1133,12 +1133,17 @@ building:ClassOfWalling a rdfs:Class ;
 
 building:ClassOfWallingByInsulation a rdfs:Class ;
   rdfs:label "Class Of Walling By Insulation"@en-gb ;
-  rdfs:comment "The powertype of  `building:Walling` By Insulation"@en-gb ;
+  rdfs:comment "The powertype of  `building:Walling` By Insulation."@en-gb ;
+  rdfs:subClassOf building:ClassOfWalling .
+
+building:ClassOfWallingByMaterial a rdfs:Class ;
+  rdfs:label "Class Of Walling By Material"@en-gb ;
+  rdfs:comment "The powertype of  `building:Walling` By the primary material."@en-gb ;
   rdfs:subClassOf building:ClassOfWalling .
 
 building:ClassOfBuildingByMaterial a rdfs:Class ;
   rdfs:label "Class Of Building By Material"@en-gb ;
-  rdfs:comment "The powertype of  `building:Walling` by the primary material"@en-gb ;
+  rdfs:comment "The powertype of  `building:Walling` by the primary material."@en-gb ;
   rdfs:subClassOf building:ClassOfWalling .
 
 building:ClassOfRoofing a rdfs:Class ;
