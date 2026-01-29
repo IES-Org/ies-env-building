@@ -13,7 +13,7 @@ blg-class: a owl:Ontology ;
    owl:versionInfo "1.0.0-rc2" ;
    owl:versionIRI <http://informationexchangestandard.org/ont/ies-building-classification/1.0.0-rc2> ;
    dcterms:title "IES Domain Ontology - Building Ontology Classification Layer"@en-gb ;
-   dcterms:modified "2026-01-22"^^xsd:date ;
+   dcterms:modified "2026-01-29"^^xsd:date ;
    vann:preferredNamespacePrefix "blg-class" ;
    vann:preferredNamespaceUri "http://informationexchangestandard.org/ont/ies/building-classification/" ;
    dcterms:license <https://spdx.org/licenses/MIT.html> .
@@ -1036,195 +1036,200 @@ blg-class:UKCtrl_2106 a building:ClassOfHeatingControlSystem ;
         ies:representationValue "2106"
     ] .
 
-########################## Phase 1A VISTA Site Classifications ##############################
-#                                                                                           #
-# Site classifications derived from VISTA-data.json requirements for OS NGD compatibility  #
-# Added as part of Phase 1A: Structure and Building Patterns for OS NGD                     #
-#                                                                                           #
-# Naming convention: Use OS NGD term where possible. Drop 'Site' suffix unless needed       #
-# to avoid name clashes or where it adds clarity.                                           #
-#                                                                                           #
-#############################################################################################
+########################## Phase 1A VISTA Facility Classifications ##############################
+#                                                                                               #
+# Facility classifications derived from VISTA-data.json requirements for OS NGD compatibility  #
+# Added as part of Phase 1A: Structure and Building Patterns for OS NGD                         #
+#                                                                                               #
+# These classifications represent man-made operational locations that carry Asset semantics     #
+# via the ies:Facility inheritance path (ies:Facility → ies:RealEstate → ies:Asset).           #
+#                                                                                               #
+# Naming convention: Use OS NGD term where possible. Drop 'Site' suffix unless needed           #
+# to avoid name clashes or where it adds clarity.                                               #
+#                                                                                               #
+#################################################################################################
 
-########################## Healthcare Site Classifications ##############################
+########################## Healthcare Facility Classifications ##############################
 
 blg-class:Hospital a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Hospital"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains healthcare facilities providing medical treatment, emergency care, surgical procedures, and related health services. Corresponds to OS NGD 'Hospital' classification in the lus-fts-site-2 collection."@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:comment "An `ies:Facility` that contains healthcare facilities providing medical treatment, emergency care, surgical procedures, and related health services. Corresponds to OS NGD 'Hospital' classification in the lus-fts-site-2 collection."@en-gb ;
+    rdfs:subClassOf ies:Facility .
 
 blg-class:AnimalTreatmentSite a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Animal Treatment Site"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains facilities providing veterinary medical treatment and care for animals. Corresponds to OS NGD 'Animal Treatment Site' classification in the lus-fts-site-2 collection."@en-gb ;
+    rdfs:comment "An `ies:Facility` that contains facilities providing veterinary medical treatment and care for animals. Corresponds to OS NGD 'Animal Treatment Site' classification in the lus-fts-site-2 collection."@en-gb ;
     skos:altLabel "Veterinary Hospital"@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:subClassOf ies:Facility .
 
 blg-class:NursingHome a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Nursing Home"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains residential care facilities providing accommodation and nursing care for elderly or infirm persons."@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:comment "An `ies:Facility` that contains residential care facilities providing accommodation and nursing care for elderly or infirm persons."@en-gb ;
+    rdfs:subClassOf ies:Facility .
 
-########################## Education Site Classifications ##############################
+########################## Education Facility Classifications ##############################
 # Note: OS NGD does not provide fine-grained education site classifications.
 # These are derived from VISTA requirements and UK education system structure.
 # Where OS NGD has a 'School' or 'Education' classification, map to appropriate subclass.
 
 blg-class:ChildrensNursery a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Children's Nursery"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains nursery or early years educational facilities for children below primary school age. Corresponds to OS NGD 'Children's Nursery' classification in the lus-fts-site-2 collection."@en-gb ;
+    rdfs:comment "An `ies:Facility` that contains nursery or early years educational facilities for children below primary school age. Corresponds to OS NGD 'Children's Nursery' classification in the lus-fts-site-2 collection."@en-gb ;
     skos:altLabel "Pre-School Site"@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:subClassOf ies:Facility .
 
 blg-class:PrimarySchool a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Primary School"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains educational facilities for primary education, typically for children aged 4-11 years. Maps to OS NGD education-related site classifications where 'description' indicates primary education."@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:comment "An `ies:Facility` that contains educational facilities for primary education, typically for children aged 4-11 years. Maps to OS NGD education-related site classifications where 'description' indicates primary education."@en-gb ;
+    rdfs:subClassOf ies:Facility .
 
 blg-class:SecondarySchool a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Secondary School"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains educational facilities for secondary education, typically for students aged 11-18 years. Maps to OS NGD education-related site classifications where 'description' indicates secondary education."@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:comment "An `ies:Facility` that contains educational facilities for secondary education, typically for students aged 11-18 years. Maps to OS NGD education-related site classifications where 'description' indicates secondary education."@en-gb ;
+    rdfs:subClassOf ies:Facility .
 
 blg-class:FurtherEducationCollege a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Further Education College"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains facilities for post-16 education and vocational training. Maps to OS NGD education-related site classifications where 'description' indicates further education."@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:comment "An `ies:Facility` that contains facilities for post-16 education and vocational training. Maps to OS NGD education-related site classifications where 'description' indicates further education."@en-gb ;
+    rdfs:subClassOf ies:Facility .
 
 blg-class:TertiaryCollege a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Tertiary College"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains facilities for higher education and university-level programmes. Maps to OS NGD education-related site classifications where 'description' indicates tertiary/higher education."@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:comment "An `ies:Facility` that contains facilities for higher education and university-level programmes. Maps to OS NGD education-related site classifications where 'description' indicates tertiary/higher education."@en-gb ;
+    rdfs:subClassOf ies:Facility .
 
-########################## Utility Infrastructure Site Classifications ##############################
+########################## Utility Infrastructure Facility Classifications ##############################
 
 blg-class:ElectricitySubStation a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Electricity Sub Station"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains electrical infrastructure for transforming and distributing electrical power. Corresponds to OS NGD 'Electricity Sub Station' classification in the lus-fts-site-2 collection."@en-gb ;
+    rdfs:comment "An `ies:Facility` that contains electrical infrastructure for transforming and distributing electrical power. Corresponds to OS NGD 'Electricity Sub Station' classification in the lus-fts-site-2 collection."@en-gb ;
     skos:altLabel "Electricity Substation"@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:subClassOf ies:Facility .
 
 blg-class:ElectricityDistributionSite a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Electricity Distribution Site"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` containing electrical distribution infrastructure, typically operating at lower voltage levels than main substations. Corresponds to OS NGD 'Electricity Distribution Site' classification in the lus-fts-site-2 collection."@en-gb ;
+    rdfs:comment "An `ies:Facility` containing electrical distribution infrastructure, typically operating at lower voltage levels than main substations. Corresponds to OS NGD 'Electricity Distribution Site' classification in the lus-fts-site-2 collection."@en-gb ;
     rdfs:subClassOf blg-class:ElectricitySubStation .
 
 blg-class:TelephoneExchange a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Telephone Exchange"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains telecommunications switching and routing equipment. Corresponds to OS NGD 'Telephone Exchange' classification in the lus-fts-site-2 collection."@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:comment "An `ies:Facility` that contains telecommunications switching and routing equipment. Corresponds to OS NGD 'Telephone Exchange' classification in the lus-fts-site-2 collection."@en-gb ;
+    rdfs:subClassOf ies:Facility .
 
 blg-class:TelecommunicationsFacility a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Telecommunications Facility"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains telecommunications infrastructure and equipment."@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:comment "An `ies:Facility` that contains telecommunications infrastructure and equipment."@en-gb ;
+    rdfs:subClassOf ies:Facility .
 
 blg-class:WaterDistribution a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Water Distribution"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains infrastructure for the distribution of potable water."@en-gb ;
+    rdfs:comment "An `ies:Facility` that contains infrastructure for the distribution of potable water."@en-gb ;
     skos:altLabel "Water Distribution Site"@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:subClassOf ies:Facility .
 
 blg-class:WaterTreatment a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Water Treatment"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains facilities for the extraction and treatment of water for potable supply."@en-gb ;
+    rdfs:comment "An `ies:Facility` that contains facilities for the extraction and treatment of water for potable supply."@en-gb ;
     skos:altLabel "Water Treatment Site"@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:subClassOf ies:Facility .
 
 blg-class:WasteWaterTreatmentWorks a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Waste Water Treatment Works"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains facilities for the treatment of wastewater and sewage. Corresponds to OS NGD 'Waste Water Treatment Works' classification in the lus-fts-site-2 collection."@en-gb ;
+    rdfs:comment "An `ies:Facility` that contains facilities for the treatment of wastewater and sewage. Corresponds to OS NGD 'Waste Water Treatment Works' classification in the lus-fts-site-2 collection."@en-gb ;
     skos:altLabel "Wastewater Treatment Site"@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:subClassOf ies:Facility .
 
 blg-class:WasteDisposal a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Waste Disposal"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains facilities for the disposal or processing of waste materials."@en-gb ;
+    rdfs:comment "An `ies:Facility` that contains facilities for the disposal or processing of waste materials."@en-gb ;
     skos:altLabel "Waste Disposal Site"@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:subClassOf ies:Facility .
 
-########################## Energy Generation Site Classifications ##############################
+########################## Energy Generation Facility Classifications ##############################
 
 blg-class:SolarPowerFacility a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Solar Power Facility"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains photovoltaic arrays or solar thermal equipment for electricity generation. Corresponds to OS NGD 'Solar Power Facility' classification in the lus-fts-site-2 collection."@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:comment "An `ies:Facility` that contains photovoltaic arrays or solar thermal equipment for electricity generation. Corresponds to OS NGD 'Solar Power Facility' classification in the lus-fts-site-2 collection."@en-gb ;
+    rdfs:subClassOf ies:Facility .
 
-########################## Emergency Services Site Classifications ##############################
+########################## Emergency Services Facility Classifications ##############################
 
 blg-class:FireStation a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Fire Station"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains fire and rescue service facilities including vehicle storage, equipment, and crew accommodation. Corresponds to OS NGD 'Fire Station' classification in the lus-fts-site-2 collection."@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:comment "An `ies:Facility` that contains fire and rescue service facilities including vehicle storage, equipment, and crew accommodation. Corresponds to OS NGD 'Fire Station' classification in the lus-fts-site-2 collection."@en-gb ;
+    rdfs:subClassOf ies:Facility .
 
 blg-class:LifeboatStation a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Lifeboat Station"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains facilities for launching and maintaining lifeboats for maritime rescue operations."@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:comment "An `ies:Facility` that contains facilities for launching and maintaining lifeboats for maritime rescue operations."@en-gb ;
+    rdfs:subClassOf ies:Facility .
 
-########################## Community and Leisure Site Classifications ##############################
+########################## Community and Leisure Facility Classifications ##############################
 
 blg-class:CommunityCentre a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Community Centre"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains facilities for community gatherings, meetings, and activities."@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:comment "An `ies:Facility` that contains facilities for community gatherings, meetings, and activities."@en-gb ;
+    rdfs:subClassOf ies:Facility .
 
 blg-class:SportsGround a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Sports Ground"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains facilities for outdoor sports activities including playing fields, pitches, and associated amenities."@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:comment "An `ies:Facility` that contains facilities for outdoor sports activities including playing fields, pitches, and associated amenities."@en-gb ;
+    rdfs:subClassOf ies:Facility .
 
 blg-class:Stadium a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Stadium"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains a large sports venue with tiered seating for spectators."@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:comment "An `ies:Facility` that contains a large sports venue with tiered seating for spectators."@en-gb ;
+    rdfs:subClassOf ies:Facility .
 
 blg-class:Crematorium a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Crematorium"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains facilities for the cremation of human remains and associated memorial services."@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:comment "An `ies:Facility` that contains facilities for the cremation of human remains and associated memorial services."@en-gb ;
+    rdfs:subClassOf ies:Facility .
 
 blg-class:Hotel a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Hotel"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains commercial accommodation facilities providing lodging and related hospitality services."@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:comment "An `ies:Facility` that contains commercial accommodation facilities providing lodging and related hospitality services."@en-gb ;
+    rdfs:subClassOf ies:Facility .
 
-########################## Transport Site Classifications ##############################
+########################## Transport Facility Classifications ##############################
 
 blg-class:RailwayStation a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Railway Station"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains facilities for passenger rail services including platforms, ticket offices, and waiting areas."@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:comment "An `ies:Facility` that contains facilities for passenger rail services including platforms, ticket offices, and waiting areas."@en-gb ;
+    rdfs:subClassOf ies:Facility .
 
 blg-class:BusStation a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Bus Station"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains facilities for bus services including bays, waiting areas, and passenger amenities."@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:comment "An `ies:Facility` that contains facilities for bus services including bays, waiting areas, and passenger amenities."@en-gb ;
+    rdfs:subClassOf ies:Facility .
 
 blg-class:PublicCarPark a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Public Car Park"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that provides parking facilities for vehicles available to the public. Corresponds to OS NGD 'Public Car Park' classification in the lus-fts-site-2 collection."@en-gb ;
+    rdfs:comment "An `ies:Facility` that provides parking facilities for vehicles available to the public. Corresponds to OS NGD 'Public Car Park' classification in the lus-fts-site-2 collection."@en-gb ;
     skos:altLabel "Car Park"@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:subClassOf ies:Facility .
 
 blg-class:FillingStation a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Filling Station"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains facilities for dispensing motor vehicle fuels such as petrol or diesel. Corresponds to OS NGD 'Filling Station' classification in the lus-fts-site-2 collection."@en-gb ;
+    rdfs:comment "An `ies:Facility` that contains facilities for dispensing motor vehicle fuels such as petrol or diesel. Corresponds to OS NGD 'Filling Station' classification in the lus-fts-site-2 collection."@en-gb ;
     skos:altLabel "Petrol Station"@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:subClassOf ies:Facility .
 
 blg-class:VehicleChargingSite a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Vehicle Charging Site"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains facilities for charging electric vehicles. Corresponds to OS NGD 'Vehicle Charging Site' or similar electric vehicle infrastructure classifications."@en-gb ;
+    rdfs:comment "An `ies:Facility` that contains facilities for charging electric vehicles. Corresponds to OS NGD 'Vehicle Charging Site' or similar electric vehicle infrastructure classifications."@en-gb ;
     skos:altLabel "EV Charging Station"@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:subClassOf ies:Facility .
 
 ########################## Phase 1A VISTA Gap Completion ################################
 #                                                                                       #
-# Additional Site classifications identified from VISTA gap analysis                    #
+# Additional classifications identified from VISTA gap analysis                         #
 #                                                                                       #
 #########################################################################################
 
 ########################## Recreation and Conservation Site Classifications ##############################
+# Note: These remain as Sites (not Facilities) because they represent natural or designated
+# areas rather than man-made operational locations. They do not carry Asset semantics.
 
 blg-class:PublicParkOrGarden a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Public Park Or Garden"@en-gb ;
@@ -1241,56 +1246,56 @@ blg-class:NatureReserve a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:comment "A `ies-ext:Site` that is an area of land managed primarily for the conservation of wildlife, habitats, and natural features. Corresponds to OS NGD 'Nature Reserve' classification."@en-gb ;
     rdfs:subClassOf ies-ext:Site .
 
-########################## Funeral Services Site Classifications ##############################
+########################## Funeral Services Facility Classifications ##############################
 
 blg-class:Mortuary a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Mortuary"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains facilities for the temporary storage and preparation of deceased persons prior to burial or cremation."@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:comment "An `ies:Facility` that contains facilities for the temporary storage and preparation of deceased persons prior to burial or cremation."@en-gb ;
+    rdfs:subClassOf ies:Facility .
 
-########################## Agriculture and Aquaculture Site Classifications ##############################
+########################## Agriculture and Aquaculture Facility Classifications ##############################
 
 blg-class:Fishery a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Fishery"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains facilities for fish farming, aquaculture, or commercial fishing operations."@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:comment "An `ies:Facility` that contains facilities for fish farming, aquaculture, or commercial fishing operations."@en-gb ;
+    rdfs:subClassOf ies:Facility .
 
 blg-class:Farmyard a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Farmyard"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that is the central working area of a farm, typically containing agricultural buildings, storage facilities, and livestock enclosures."@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:comment "An `ies:Facility` that is the central working area of a farm, typically containing agricultural buildings, storage facilities, and livestock enclosures."@en-gb ;
+    rdfs:subClassOf ies:Facility .
 
-########################## Commercial and Industrial Site Classifications ##############################
+########################## Commercial and Industrial Facility Classifications ##############################
 
 blg-class:IndustrialPark a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Industrial Park"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that is a designated area containing industrial and manufacturing facilities, typically with shared infrastructure and services."@en-gb ;
+    rdfs:comment "An `ies:Facility` that is a designated area containing industrial and manufacturing facilities, typically with shared infrastructure and services."@en-gb ;
     skos:altLabel "Industrial Estate"@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:subClassOf ies:Facility .
 
-########################## Maritime Site Classifications ##############################
+########################## Maritime Facility Classifications ##############################
 
 blg-class:Quay a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Quay"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that is a solid wharf or platform along a waterfront for loading and unloading vessels. Corresponds to OS NGD 'Quay' classification."@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:comment "An `ies:Facility` that is a solid wharf or platform along a waterfront for loading and unloading vessels. Corresponds to OS NGD 'Quay' classification."@en-gb ;
+    rdfs:subClassOf ies:Facility .
 
-########################## Energy Generation Site Classifications ##############################
+########################## Energy Generation Facility Classifications ##############################
 
 blg-class:BiomassPowerFacility a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Biomass Power Facility"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains facilities for generating electricity from biomass materials such as wood, agricultural residues, or organic waste."@en-gb ;
+    rdfs:comment "An `ies:Facility` that contains facilities for generating electricity from biomass materials such as wood, agricultural residues, or organic waste."@en-gb ;
     skos:altLabel "Biomass Power Station"@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:subClassOf ies:Facility .
 
 blg-class:FossilFuelPowerFacility a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Fossil Fuel Power Facility"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains facilities for generating electricity from fossil fuels such as coal, oil, or natural gas."@en-gb ;
+    rdfs:comment "An `ies:Facility` that contains facilities for generating electricity from fossil fuels such as coal, oil, or natural gas."@en-gb ;
     skos:altLabel "Oil Fired Power Generation Complex"@en-gb, "Coal Power Station"@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:subClassOf ies:Facility .
 
 blg-class:GasDistributionFacility a rdfs:Class, ies-ext:ClassOfSiteByFunction ;
     rdfs:label "Gas Distribution Facility"@en-gb ;
-    rdfs:comment "A `ies-ext:Site` that contains infrastructure for the distribution of natural gas to consumers, including pressure reduction stations and metering equipment."@en-gb ;
+    rdfs:comment "An `ies:Facility` that contains infrastructure for the distribution of natural gas to consumers, including pressure reduction stations and metering equipment."@en-gb ;
     skos:altLabel "Gas Distribution Complex"@en-gb ;
-    rdfs:subClassOf ies-ext:Site .
+    rdfs:subClassOf ies:Facility .

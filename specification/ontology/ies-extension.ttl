@@ -12,7 +12,7 @@ ies-ext: a owl:Ontology ;
    owl:versionInfo "1.0.0-rc2" ;
    owl:versionIRI <http://informationexchangestandard.org/ont/ies-extension/1.0.0-rc2> ;
    dcterms:title "IES Domain Ontology - extensions to IES common to support building and other NDT domains"@en-gb ;
-   dcterms:modified "2026-01-23"^^xsd:date ;
+   dcterms:modified "2026-01-29"^^xsd:date ;
    vann:preferredNamespacePrefix "ies-ext" ;
    vann:preferredNamespaceUri "http://informationexchangestandard.org/ont/ies/extension/" .
 
@@ -151,6 +151,33 @@ ies-ext:ClassOfSiteByFunction a rdfs:Class ;
    rdfs:label "Class Of Site By Function"@en-gb ;
    rdfs:comment "A `ies-ext:ClassOfSite` that classifies `ies-ext:Site` by its primary functional purpose or use."@en-gb ;
    rdfs:subClassOf ies-ext:ClassOfSite .
+
+##############################################################################################
+##                                                                                          ##
+##  Alignment with IES Common: Facility as a subclass of Site                               ##
+##                                                                                          ##
+##  ies:Facility is defined in IES Common as "A Location that is man-made, but is typically ##
+##  larger than an Address (i.e. it may have more than one postal address)".                ##
+##                                                                                          ##
+##  Since every Facility occupies a defined spatial extent, and ies-ext:Site represents     ##
+##  "the total extent of a defined property, parcel, or facility", all Facilities are       ##
+##  Sites. The converse is NOT true: not every Site is a Facility (e.g., natural features,  ##
+##  conservation areas, undeveloped land).                                                  ##
+##                                                                                          ##
+##  Key distinction:                                                                        ##
+##    - Site: emphasises spatial extent/land boundary (pure Location)                       ##
+##    - Facility: emphasises man-made, operational function (carries Asset semantics        ##
+##      via RealEstate)                                                                     ##
+##                                                                                          ##
+##  Usage guidance:                                                                         ##
+##    - Use ies-ext:Site with ClassOfSite classifiers for natural features, conservation    ##
+##      areas, or designated boundaries where Asset semantics are not required              ##
+##    - Use ies:Facility (or subclasses) for man-made operational locations where           ##
+##      ownership/value semantics are appropriate                                           ##
+##                                                                                          ##
+##############################################################################################
+
+ies:Facility rdfs:subClassOf ies-ext:Site .
 
 ies-ext:Space a rdfs:Class ;
    rdfs:label "Space"@en-gb ;
