@@ -112,11 +112,15 @@ ex:Jill_2020_2024 ies:isPartOf ex:158_Constable_Avenue_Smith_Household .
 ex:Jack_and_Jill_2020_2024 ies:isPartOf ex:158_Constable_Avenue_Smith_Household .
 
 ex:All158ConstableAvenueHouseholdMembers a rdfs:Class, ies:FiniteClassOfElement ;
+    rdfs:label "All 158 Constable Avenue Household Members" ;
+    rdfs:comment "The class of all the members of the 158 Constable Avenue household" ;
     ies:finiteMembershipCount "4"^^xsd:integer ;
     ies-ext:eachMemberIsPartOf ex:158_Constable_Avenue_Smith_Household ;
     rdfs:subClassOf ies-ext:Member .
 
 ex:All158ConstableAvenueHouseholdChildrenMembers a rdfs:Class, ies:FiniteClassOfElement ;
+    rdfs:label "All 158 Constable Avenue Household Child Members" ;
+    rdfs:comment "The class of all the children members of the 158 Constable Avenue household" ;
     ies:finiteMembershipCount "2"^^xsd:integer ;
     rdfs:subClassOf ex:All158ConstableAvenueHouseholdMembers, ies-ext:Child .
 
