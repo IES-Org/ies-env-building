@@ -156,7 +156,7 @@ ex:Emma_2020_2024 a ies-ext:Member ;
     ies:isPartOf ex:158_Constable_Avenue_Smith_Household .
 ```
 
-To facilitate information retrieval, we propose to define a meta-class `building:AgeCategory`, which will have as instances all the classes that group person states according to their age; in particular, it will have `ies-ext:Adult` and `ies-ext:Child` as instances. For subsuming `building:AgeCategory` under IES Common, we propose to define a broader meta-class `ies:ClassOfPersonState`, which will be the powertype of `ies:PersonState`; therefore, `building:AgeCategory` will be a subclass of `ies:ClassOfPersonState`.
+To facilitate information retrieval, we propose to define a meta-class `building:ClassOfPersonStateByAge`, which will have as instances all the classes that group person states according to their age; in particular, it will have `ies-ext:Adult` and `ies-ext:Child` as instances. For subsuming `building:ClassOfPersonStateByAge` under IES Common, we propose to define a broader meta-class `ies:ClassOfPersonState`, which will be the powertype of `ies:PersonState`; therefore, `building:ClassOfPersonStateByAge` will be a subclass of `ies:ClassOfPersonState`.
 
 The diagram below illustrates the relationships between `ies-ext:Adult`, `ies-ext:Child`, and the relevant meta-classes:
 
