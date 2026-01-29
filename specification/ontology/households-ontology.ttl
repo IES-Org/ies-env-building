@@ -32,22 +32,22 @@ building:Couple a rdfs:Class, ies:ClassOfOrganisation ;
    ies:powertype building:ClassOfCouple ;
    rdfs:subClassOf ies:Organisation .
 
-building:ClassOfCouple a rdfs:Class, ies:ClassOfClassOfElement ;
+building:ClassOfCouple a rdfs:Class, building:ClassOfCouple ;
    rdfs:label "Class Of Couple" ;
    rdfs:comment "A class of couples - that is, a subclass of building:Couple" ;
    rdfs:subClassOf building:ClassOfOrganisation .
 
-building:MarriedCouple a rdfs:Class, ies:ClassOfCouple ;
+building:MarriedCouple a rdfs:Class, building:ClassOfCouple ;
    rdfs:label "Married Couple" ;
    rdfs:comment "A couple whose members are legally married to each other" ;
    rdfs:subClassOf building:Couple .
 
-building:CivilPartnership a rdfs:Class, ies:ClassOfCouple ;
+building:CivilPartnership a rdfs:Class, building:ClassOfCouple ;
    rdfs:label "Civil Partnership" ;
    rdfs:comment "A couple whose members are legally registered together as civil partners" ;
    rdfs:subClassOf building:Couple .
 
-building:CohabitingCouple a rdfs:Class, ies:ClassOfCouple ;
+building:CohabitingCouple a rdfs:Class, building:ClassOfCouple ;
    rdfs:label "Cohabiting Couple" ;
    rdfs:comment "A couple whose members are neither married nor in a civil partnership, yet cohabit for an indefinite, prolonged period of time" ;
    rdfs:subClassOf building:Couple .
