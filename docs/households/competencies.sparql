@@ -1,0 +1,129 @@
+PREFIX : <workspace:/docs/households/competencies.sparql#> 
+PREFIX building: <http://informationexchangestandard.org/ont/ies/building/> 
+PREFIX dct: <http://purl.org/dc/terms/> 
+PREFIX dcterms: <http://purl.org/dc/terms/> 
+PREFIX ies: <http://informationexchangestandard.org/ont/ies/common/> 
+PREFIX ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> 
+PREFIX ex: <http://example.com/> 
+PREFIX owl: <http://www.w3.org/2002/07/owl#> 
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> 
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> 
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#> 
+PREFIX vann: <http://purl.org/vocab/vann/> 
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> 
+
+
+# 1. What type of household has been residing at 158 Constable Avenue from 2020 to 2024?
+
+SELECT ?household_type
+WHERE {
+   ?household ies:residesAt ?dwelling .
+   ?dwelling ies:isStateOf ex:158_Constable_Avenue .
+   ?dwelling ies:inPeriod ex:2020_2024 .
+   ?household a ?household_type .
+   ?household_type a building:ClassOfHousehold .
+}
+
+# 2. Who owned 158 Constable Avenue from 2020 to 2024?
+
+SELECT ?owner
+WHERE {
+   ?owner_state ies:owns ?dwelling .
+   ?owner_state ies:isStateOf ?owner .
+   ?dwelling ies:isStateOf ex:158_Constable_Avenue .
+   ?dwelling ies:inPeriod ex:2020_2024 .
+}
+
+# 3. Who has been residing at 158 Constable Avenue from 2020 to 2024?
+
+SELECT ?resident
+WHERE {
+   ?resident ies:residesIn ?dwelling .
+   ?dwelling ies:isStateOf ex:158_Constable_Avenue .
+   ?dwelling ies:inPeriod ex:2020_2024 .
+}
+
+# 4. What children - if any - have been member of the household living at 158 Constable Avenue from 2020 to 2024?
+
+SELECT ?child
+WHERE {
+   ?child a building:Child .
+   ?child_member a ies:Member .
+   ?child_member ies:isStateOf ?child .
+   ?child_member ies:isPartOf ?household .
+   ?household a building::Household .
+   ?household ies:residesIn ?dwelling .
+   ?dwelling ies:isStateOf ex:158_Constable_Avenue .
+   ?dwelling ies:inPeriod ex:2020_2024 .
+}
+
+# 5. What married people - if any - have been member of the household living at 158 Constable Avenue from 2020 to 2024?
+
+SELECT ?spouse_1 ?spouse_2
+WHERE {
+   ?spouse_1 a building:Spouse .
+   ?spouse_2 a building:Spouse .
+   ?couple a building:MarriedCouple .
+   ?spouse_1 ies:isPartOf ?couple .
+   ?spouse_2 ies:isPartOf ?couple .
+   ?household a building:Household .
+   ?household ies:residesIn ?dwelling .
+   ?dwelling ies:isStateOf ex:158_Constable_Avenue .
+   ?spouse_1 ies:isPartOf ?household .
+   ?spouse_2 ies:isPartOf ?household .
+}
+
+# 6. What type of couple are Jack and Jill Smith?
+
+SELECT ?couple_type
+WHERE {
+   ?spouse_1 a building:Spouse .
+   ?spouse_1 ies:isStateOf ex:Jack_Smith .
+   ?spouse_2 a building:Spouse .
+   ?spouse_2 ies:isStateOf ex:Jill_Smith .
+   ?spouse_1 ies:isPartOf ?couple .
+   ?spouse_2 ies:isPartOf ?couple .
+   ?couple a ?couple_type .
+   ?couple_type a building:ClassOfCouple .
+}
+
+# 7. What's the age category of the members of the household occupying 158 Constable Avenue from 2020 to 2024?
+
+SELECT ?member ?age_category
+WHERE {
+   ?member a ies:Member .
+   ?member ies:isPartOf ?household .
+   ?household a building:Household .
+   ?household ies:residesIn ?dwelling .
+   ?dwelling ies:isStateOf ex:158_Constable_Avenue .
+   ?dwelling ies:inPeriod ex:2020_2024 .
+   ?member ies:isStateOf ?person_state .
+   ?person_state a ?age_category .
+   ?age_category a ies-ext:ClassOfPersonStateByAge .
+}
+
+# 8. How many members were in the household who resided at 158 Constable Avenue from 2020 to 2024?
+
+SELECT ?number_of_members
+WHERE {
+   ?members_class a ies:FiniteClassOfElement .
+   ?members_class ies-ext:eachMemberIsPartOf ?household .
+   ?household ies:inPeriod ex:2020_2024 .
+   ?household ies:residesIn ?building .
+   ?building ies:isStateOf ex:158_Constable_Avenue .
+   ?members_class ies:finiteMembershipCount ?number_of_members .
+}
+
+# 9. How many children were in the household who resided at 158 Constable Avenue from 2020 to 2024?
+
+SELECT ?number_of_children
+WHERE {
+   ?children_class a ies:FiniteClassOfElement .
+   ?children_class rdfs:subClassOf ies-ext:Child .
+   ?children_class rdfs:subClassOf ?members_class .
+   ?members_class ies-ext:eachMemberIsPartOf ?household .
+   ?household ies:inPeriod ex:2020_2024 .
+   ?household ies:residesIn ?building .
+   ?building ies:isStateOf ex:158_Constable_Avenue .
+   ?children_class ies:finiteMembershipCount ?number_of_children .
+}
