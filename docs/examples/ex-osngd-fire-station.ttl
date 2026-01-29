@@ -12,27 +12,28 @@
 # OS NGD Phase 1A Example: Fire Station (Emergency Services)
 # =============================================================================
 #
-# This example demonstrates the FireStation classification, which is part of
+# This example demonstrates the FireStation primary type, which is part of
 # the Emergency Services category in Phase 1A - a CRITICAL resilience type.
 #
-# PATTERN: Site with Emergency Services Classification
-# ====================================================
-# 1. Typed as ies-ext:Site (the physical facility)
-# 2. Classified as blg-class:FireStation
+# PATTERN: Primary Type
+# =====================
+# building:FireStation is a direct subclass of ies-ext:ArtificialFeature.
+# This pattern is used because fire stations are a distinct type of facility,
+# not merely a classification applied to a generic site.
 #
 # FireStation is defined as:
 #   "A facility housing firefighting equipment and personnel, serving as a
 #    base for emergency response to fires and other incidents."
 #
-# Emergency service classifications are marked CRITICAL because they support
-# UK resilience and emergency planning use cases.
+# Emergency service types are marked CRITICAL because they support UK
+# resilience and emergency planning use cases.
 #
 # Source: VISTA asset data - Fire brigade complex (Freshwater area)
 # Asset Type: Fire brigade complex
 # =============================================================================
 
 data:140ef490c6c0
-    a ies-ext:Site , blg-class:FireStation ;
+    a building:FireStation ;
     rdfs:label "Freshwater Fire Station" ;
     rdfs:comment "A fire brigade complex on the Isle of Wight providing emergency fire services." ;
     geo:hasGeometry data:140ef490c6c0_geom .

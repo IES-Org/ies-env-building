@@ -1,95 +1,138 @@
-# Phase 1A Classifications
+# Phase 1A Primary Types
 
-This document describes the Site classifications and Physical Structure Types added in Phase 1A to support OS NGD compatibility for VISTA.
+This document describes the Site and Facility types added in Phase 1A to support OS NGD compatibility for VISTA. These are now modelled as **primary types** (subclasses of `ies-ext:ArtificialFeature` or `ies:GeographicFeature`) rather than orthogonal classifications.
 
 ## Naming Conventions
 
-The following conventions apply to Phase 1A classifications:
+The following conventions apply to Phase 1A types:
 
 1. **Use OS NGD terms** where possible (e.g., `Hospital` not `HospitalSite`)
 2. **Drop the 'Site' suffix** unless needed to avoid name clashes or where it adds clarity
 3. Where the IES name differs from OS NGD, add `skos:altLabel` with the source term
 4. Use British English throughout
 
-## Site Classifications
+## Design Decision: Primary Types vs Classifications
 
-Site classifications extend `ies-ext:Site` via the `ies-ext:ClassOfSiteByFunction` dimension.
+In earlier versions, site and facility types were modelled as orthogonal classifications using `blg-class:` namespace instances. Following review (Issue #13), these have been **migrated to primary types** in the `building:` namespace for the following reasons:
 
-### Healthcare Sites
+1. **They describe what something physically IS**, not how it is used or what state it is in
+2. **They follow the same pattern as existing types** like `building:Bridge`, `building:Tower`, `building:Gate`
+3. **Orthogonal classifications are reserved for** use-based classifications (e.g., `ResidentialStructure`, `EducationStructure`) and state-based classifications (e.g., `CompletedStructure`, `DerelictStructure`)
 
-| IES Classification | OS NGD Description | Collection | Notes |
-|--------------------|-------------------|------------|-------|
-| `blg-class:Hospital` | Hospital | lus-fts-site-2 | Healthcare facilities |
-| `blg-class:AnimalTreatmentSite` | Animal Treatment Site | lus-fts-site-2 | Veterinary care |
-| `blg-class:NursingHome` | — | — | Residential care (no direct OS NGD mapping) |
+## Site and Facility Types
+
+All site and facility types are now defined in `ies-building.ttl` as direct subclasses of `ies-ext:ArtificialFeature`.
+
+### Healthcare
+
+| IES Type | OS NGD Description | Collection | Notes |
+|----------|-------------------|------------|-------|
+| `building:Hospital` | Hospital | lus-fts-site-2 | Healthcare facilities |
+| `building:AnimalTreatmentSite` | Animal Treatment Site | lus-fts-site-2 | Veterinary care |
+| `building:NursingHome` | — | — | Residential care (no direct OS NGD mapping) |
 
 **Rationale for `AnimalTreatmentSite`**: The OS NGD term "Animal Treatment Site" is more general than "Veterinary Hospital" and may include facilities that are not hospitals (e.g., animal shelters with treatment facilities). Using the OS NGD term preserves this generality.
 
-### Education Sites
+### Education
 
-| IES Classification | OS NGD Description | Collection | Notes |
-|--------------------|-------------------|------------|-------|
-| `blg-class:ChildrensNursery` | Children's Nursery | lus-fts-site-2 | Early years education |
-| `blg-class:PrimarySchool` | (Education-related) | lus-fts-site-2 | Primary education |
-| `blg-class:SecondarySchool` | (Education-related) | lus-fts-site-2 | Secondary education |
-| `blg-class:FurtherEducationCollege` | (Education-related) | lus-fts-site-2 | Post-16 education |
-| `blg-class:TertiaryCollege` | (Education-related) | lus-fts-site-2 | Higher education |
+| IES Type | OS NGD Description | Collection | Notes |
+|----------|-------------------|------------|-------|
+| `building:ChildrensNursery` | Children's Nursery | lus-fts-site-2 | Early years education |
+| `building:PrimarySchool` | (Education-related) | lus-fts-site-2 | Primary education |
+| `building:SecondarySchool` | (Education-related) | lus-fts-site-2 | Secondary education |
+| `building:FurtherEducationCollege` | (Education-related) | lus-fts-site-2 | Post-16 education |
+| `building:TertiaryCollege` | (Education-related) | lus-fts-site-2 | Higher education |
 
 **Rationale**: OS NGD does not provide fine-grained education site classifications. The IES education site hierarchy is derived from VISTA requirements and the UK education system structure. `ChildrensNursery` uses the OS NGD term; `skos:altLabel "Pre-School Site"` provides the alternative common name.
 
-### Utility Infrastructure Sites
+### Utility Infrastructure
 
-| IES Classification | OS NGD Description | Collection | Notes |
-|--------------------|-------------------|------------|-------|
-| `blg-class:ElectricitySubStation` | Electricity Sub Station | lus-fts-site-2 | Power transformation |
-| `blg-class:ElectricityDistributionSite` | Electricity Distribution Site | lus-fts-site-2 | Lower voltage distribution |
-| `blg-class:TelephoneExchange` | Telephone Exchange | lus-fts-site-2 | Telecoms switching |
-| `blg-class:TelecommunicationsFacility` | — | — | General telecoms infrastructure |
-| `blg-class:WaterDistribution` | — | — | Water supply infrastructure |
-| `blg-class:WaterTreatment` | — | — | Water treatment |
-| `blg-class:WasteWaterTreatmentWorks` | Waste Water Treatment Works | lus-fts-site-2 | Sewage treatment |
-| `blg-class:WasteDisposal` | — | — | Waste management |
+| IES Type | OS NGD Description | Collection | Notes |
+|----------|-------------------|------------|-------|
+| `building:ElectricitySubStation` | Electricity Sub Station | lus-fts-site-2 | Power transformation |
+| `building:ElectricityDistributionSite` | Electricity Distribution Site | lus-fts-site-2 | Lower voltage distribution |
+| `building:TelephoneExchange` | Telephone Exchange | lus-fts-site-2 | Telecoms switching |
+| `building:TelecommunicationsFacility` | — | — | General telecoms infrastructure |
+| `building:WaterDistribution` | — | — | Water supply infrastructure |
+| `building:WaterTreatment` | — | — | Water treatment |
+| `building:WasteWaterTreatmentWorks` | Waste Water Treatment Works | lus-fts-site-2 | Sewage treatment |
+| `building:WasteDisposal` | — | — | Waste management |
 
-### Energy Generation Sites
+**Note**: `building:ElectricityDistributionSite` is a subclass of `building:ElectricitySubStation`, and `building:MinorSubstation` is also a subclass of `building:ElectricitySubStation`, forming a hierarchy of electricity infrastructure.
 
-| IES Classification | OS NGD Description | Collection | Notes |
-|--------------------|-------------------|------------|-------|
-| `blg-class:SolarPowerFacility` | Solar Power Facility | lus-fts-site-2 | PV generation |
+### Energy Generation
+
+| IES Type | OS NGD Description | Collection | Notes |
+|----------|-------------------|------------|-------|
+| `building:SolarPowerFacility` | Solar Power Facility | lus-fts-site-2 | PV generation |
+| `building:BiomassPowerFacility` | — | — | Biomass energy generation |
+| `building:FossilFuelPowerFacility` | — | — | Fossil fuel energy generation |
+| `building:GasDistributionFacility` | — | — | Gas distribution infrastructure |
 
 **Rationale for `SolarPowerFacility`**: Uses the OS NGD term directly. The suffix 'Facility' is retained as it appears in the source data and distinguishes from solar installations on buildings.
 
-### Emergency Services Sites
+### Emergency Services
 
-| IES Classification | OS NGD Description | Collection | Notes |
-|--------------------|-------------------|------------|-------|
-| `blg-class:FireStation` | Fire Station | lus-fts-site-2 | Fire and rescue |
-| `blg-class:LifeboatStation` | — | — | Maritime rescue |
+| IES Type | OS NGD Description | Collection | Notes |
+|----------|-------------------|------------|-------|
+| `building:FireStation` | Fire Station | lus-fts-site-2 | Fire and rescue |
+| `building:LifeboatStation` | — | — | Maritime rescue |
 
-### Community and Leisure Sites
+### Community and Leisure
 
-| IES Classification | OS NGD Description | Collection | Notes |
-|--------------------|-------------------|------------|-------|
-| `blg-class:CommunityCentre` | — | — | Community facilities |
-| `blg-class:SportsGround` | — | — | Outdoor sports |
-| `blg-class:Stadium` | — | — | Large sports venues |
-| `blg-class:Crematorium` | — | — | Cremation facilities |
-| `blg-class:Hotel` | — | — | Commercial accommodation |
+| IES Type | OS NGD Description | Collection | Notes |
+|----------|-------------------|------------|-------|
+| `building:CommunityCentre` | — | — | Community facilities |
+| `building:SportsGround` | — | — | Outdoor sports |
+| `building:Stadium` | — | — | Large sports venues |
+| `building:Crematorium` | — | — | Cremation facilities |
+| `building:Hotel` | — | — | Commercial accommodation |
+| `building:Mortuary` | — | — | Mortuary facilities |
 
-### Transport Sites
+### Transport
 
-| IES Classification | OS NGD Description | Collection | Notes |
-|--------------------|-------------------|------------|-------|
-| `blg-class:RailwayStation` | — | — | Rail passenger facilities |
-| `blg-class:BusStation` | — | — | Bus services |
-| `blg-class:PublicCarPark` | Public Car Park | lus-fts-site-2 | Vehicle parking |
-| `blg-class:FillingStation` | Filling Station | lus-fts-site-2 | Fuel dispensing |
-| `blg-class:VehicleChargingSite` | (Vehicle Charging Site) | lus-fts-site-2 | EV charging |
+| IES Type | OS NGD Description | Collection | Notes |
+|----------|-------------------|------------|-------|
+| `building:RailwayStation` | — | — | Rail passenger facilities |
+| `building:BusStation` | — | — | Bus services |
+| `building:PublicCarPark` | Public Car Park | lus-fts-site-2 | Vehicle parking |
+| `building:FillingStation` | Filling Station | lus-fts-site-2 | Fuel dispensing |
+| `building:VehicleChargingSite` | (Vehicle Charging Site) | lus-fts-site-2 | EV charging |
 
-**Rationale for separate `FillingStation` and `VehicleChargingSite`**: These are distinct facility types in OS NGD and serve different purposes (liquid fuel vs electric charging). They were previously combined but are now separated for accuracy.
+**Rationale for separate `FillingStation` and `VehicleChargingSite`**: These are distinct facility types in OS NGD and serve different purposes (liquid fuel vs electric charging).
+
+### Agriculture
+
+| IES Type | OS NGD Description | Collection | Notes |
+|----------|-------------------|------------|-------|
+| `building:Fishery` | — | — | Fish farming facilities |
+| `building:Farmyard` | — | — | Agricultural facilities |
+
+### Commercial/Industrial
+
+| IES Type | OS NGD Description | Collection | Notes |
+|----------|-------------------|------------|-------|
+| `building:IndustrialPark` | — | — | Industrial and commercial areas |
+
+### Maritime
+
+| IES Type | OS NGD Description | Collection | Notes |
+|----------|-------------------|------------|-------|
+| `building:Quay` | — | — | Maritime loading/unloading facilities |
+
+## Natural Features
+
+Natural geographic features are modelled as subclasses of `ies:GeographicFeature` rather than `ies-ext:ArtificialFeature`:
+
+| IES Type | OS NGD Description | Collection | Notes |
+|----------|-------------------|------------|-------|
+| `building:PublicParkOrGarden` | Public Park Or Garden | lus-fts-site-2 | Public recreational areas |
+| `building:CountryPark` | Country Park | lus-fts-site-2 | Large countryside recreational areas |
+| `building:NatureReserve` | — | — | Protected natural areas |
 
 ## Physical Structure Types
 
-Physical structure types describe **what something IS** (primary classification) rather than **how it is USED** (orthogonal classification). They are defined in `ies-building.ttl` as direct subclasses of `ies-ext:ArtificialFeature`, following the same pattern as existing types like `building:Bridge`, `building:Tower`, and `building:Gate`.
+Physical structure types describe **what something physically IS**. They are defined in `ies-building.ttl` as direct subclasses of `ies-ext:ArtificialFeature`, following the same pattern as existing types like `building:Bridge`, `building:Tower`, and `building:Gate`.
 
 ### Pattern
 
@@ -99,13 +142,7 @@ Each physical structure type follows this pattern:
 building:Pylon a rdfs:Class ;
     rdfs:label "Pylon"@en-gb ;
     rdfs:comment "An `ies-ext:ArtificialFeature` that is..."@en-gb ;
-    ies:powertype building:ClassOfPylon ;
     rdfs:subClassOf ies-ext:ArtificialFeature .
-
-building:ClassOfPylon a rdfs:Class ;
-    rdfs:label "Class Of Pylon"@en-gb ;
-    rdfs:comment "The powertype of `building:Pylon`."@en-gb ;
-    rdfs:subClassOf ies-ext:ClassOfArtificialFeature .
 ```
 
 ### Pre-existing Structure Types (in ies-building.ttl / ies-extension.ttl)
@@ -142,41 +179,37 @@ These types were added in Phase 1A to support VISTA's OS NGD integration require
 |-----------|-------------------|------------|-------|
 | `building:Underpass` | Underpass | str-fts-compoundstructure-2 | Passages underneath roads, railways, or other obstacles |
 
-### Why These Are Not "Classifications"
+## Instance Pattern
 
-These six types were initially added as orthogonal classifications (in `ies-building-classification.ttl`) but were corrected to be primary types because:
-
-1. **They describe what something physically IS**, not how it is used or what state it is in
-2. **They follow the same pattern as existing types** like `building:Bridge`, `building:Tower`, `building:Gate`
-3. **They have their own powertype classes**, enabling further subclassification if needed
-4. **The orthogonal classification pattern is reserved for** use-based classifications (e.g., `ResidentialStructure`, `EducationStructure`) and state-based classifications (e.g., `CompletedStructure`, `DerelictStructure`)
-
-### Instance Pattern
-
-When instantiating these types, use the primary type plus any relevant orthogonal classifications:
+When instantiating these types, use the primary type directly:
 
 ```turtle
+# A fire station
+ex:FreshwaterFireStation a building:FireStation ;
+    rdfs:label "Freshwater Fire Station" ;
+    rdfs:comment "A fire brigade complex on the Isle of Wight." ;
+    geo:hasGeometry ex:FreshwaterFireStation_geom .
+
 # A specific electricity pylon
-ex:NationalGridPylon123 a building:Pylon,                                     # Primary type: WHAT it is
-                          blg-class:CompletedStructure,                       # Orthogonal: physical state
-                          blg-class:UtilitiesAndEnvironmentalProtectionStructure . # Orthogonal: use classification
+ex:WoottonPylon a building:Pylon ;
+    rdfs:label "Wootton Transmission Pylon" ;
+    rdfs:comment "An electricity transmission pylon on the Isle of Wight." ;
+    geo:hasGeometry ex:WoottonPylon_geom .
 ```
 
-Compare with existing correct patterns:
+Orthogonal classifications can still be applied where relevant:
 
 ```turtle
-# A specific building (from documentation)
-ex:Fairwinds a building:Building,                    # Primary type: WHAT it is
-               blg-class:BuildingComplete,           # Orthogonal: completion status
-               blg-class:ResidentialStructure,       # Orthogonal: use classification
-               blg-class:StandaloneBuilding .        # Orthogonal: connectivity
+# A building with orthogonal classifications
+ex:Fairwinds a building:Building,            # Primary type: WHAT it is
+               blg-class:BuildingComplete,   # Orthogonal: completion status
+               blg-class:ResidentialStructure,  # Orthogonal: use classification
+               blg-class:StandaloneBuilding .   # Orthogonal: connectivity
 ```
 
 ## Orthogonal Structure Classifications
 
-Orthogonal classifications describe **how a structure is USED** or **what STATE it is in**. They are defined in `ies-building-classification.ttl` using the `building:ClassOfStructureByUse` and `building:ClassOfStructureByPhysicalState` dimensions.
-
-These classifications can be applied to **any** structure type as additional typing:
+Orthogonal classifications describe **how a structure is USED** or **what STATE it is in**. They remain in `ies-building-classification.ttl` using the `building:ClassOfStructureByUse` and `building:ClassOfStructureByPhysicalState` dimensions.
 
 ### By Use
 
@@ -201,31 +234,41 @@ The following table summarises how OS NGD collections map to IES concepts:
 
 | OS NGD Collection | IES Concept | Pattern |
 |-------------------|-------------|---------|
-| `lus-fts-site-2` | `ies-ext:Site` | Classification by function |
+| `lus-fts-site-2` | `building:*` types | Primary type (subclass of ArtificialFeature or GeographicFeature) |
 | `bld-fts-building-4` | `building:Building` | Existing Building classifications |
-| `str-fts-structure-3` | `ies-ext:ArtificialFeature` / `ies-ext:Structure` | Polygon geometry structures |
-| `str-fts-structurepoint-1` | `ies-ext:ArtificialFeature` / `ies-ext:Structure` | Point geometry structures |
-| `str-fts-structureline-1` | `ies-ext:ArtificialFeature` / `ies-ext:Structure` | Line geometry structures |
-| `str-fts-compoundstructure-2` | `ies-ext:ArtificialFeature` / `ies-ext:Structure` | Compound structures |
+| `str-fts-structure-3` | `building:*` types | Primary type (subclass of ArtificialFeature) |
+| `str-fts-structurepoint-1` | `building:*` types | Primary type (subclass of ArtificialFeature) |
+| `str-fts-structureline-1` | `building:*` types | Primary type (subclass of ArtificialFeature) |
+| `str-fts-compoundstructure-2` | `building:*` types | Primary type (subclass of ArtificialFeature) |
 
-**Note on geometry collections**: The same conceptual type (e.g., `building:Pylon`) can appear in different geometry collections. The geometry is a representation of the structure, not a different type. Use `ies:hasGeometry` to attach geometry regardless of source collection.
+**Note on geometry collections**: The same conceptual type (e.g., `building:Pylon`) can appear in different geometry collections. The geometry is a representation of the structure, not a different type. Use `geo:hasGeometry` to attach geometry regardless of source collection.
 
-## Classification vs Type Hierarchy Summary
+## Type Hierarchy Summary
 
 ```
 ies-ext:ArtificialFeature (in ies-extension.ttl)
-    └── building:Bridge         (primary type - what it IS)
-    └── building:Tower          (primary type - what it IS)
-    └── building:Gate           (primary type - what it IS)
-    └── building:Pylon          (primary type - what it IS) ← Phase 1A
-    └── building:ElectricitySupportPole    ← Phase 1A
-    └── building:ElectricityTransmissionLine    ← Phase 1A
-    └── building:MinorSubstation    ← Phase 1A
-    └── building:RoofedStorageTank    ← Phase 1A
-    └── building:Underpass    ← Phase 1A
-    └── ...
+    └── building:Bridge         (primary type - physical structure)
+    └── building:Tower          (primary type - physical structure)
+    └── building:Gate           (primary type - physical structure)
+    └── building:Pylon          (primary type - physical structure)
+    └── building:ElectricitySupportPole
+    └── building:ElectricityTransmissionLine
+    └── building:MinorSubstation
+    └── building:RoofedStorageTank
+    └── building:Underpass
+    └── building:Hospital       (primary type - facility)
+    └── building:FireStation    (primary type - facility)
+    └── building:SolarPowerFacility
+    └── building:ElectricitySubStation
+        └── building:ElectricityDistributionSite
+    └── ... (other facility types)
 
-ies-ext:Structure (in ies-extension.ttl)
+ies:GeographicFeature (in ies-common.ttl)
+    └── building:PublicParkOrGarden    (primary type - natural feature)
+    └── building:CountryPark           (primary type - natural feature)
+    └── building:NatureReserve         (primary type - natural feature)
+
+ies-ext:Structure (orthogonal classifications in ies-building-classification.ttl)
     └── blg-class:ResidentialStructure     (orthogonal - how it's USED)
     └── blg-class:EducationStructure       (orthogonal - how it's USED)
     └── blg-class:CompletedStructure       (orthogonal - what STATE it's in)
@@ -234,11 +277,11 @@ ies-ext:Structure (in ies-extension.ttl)
 
 ## VISTA Integration
 
-These classifications and types support VISTA's categorisation scheme:
+These types support VISTA's categorisation scheme:
 
-| VISTA Primary Category | Related Types and Classifications |
-|----------------------|----------------------------------|
-| Essential Services | Hospital, TelephoneExchange, SolarPowerFacility |
-| Transport and Infrastructure | ElectricitySubStation, Pylon, ElectricitySupportPole, ElectricityTransmissionLine, PublicCarPark |
-| Wastewater Management | WasteWaterTreatmentWorks |
-| Public Safety and Shelter | ChildrensNursery, PrimarySchool, SecondarySchool, FireStation |
+| VISTA Primary Category | Related Types |
+|----------------------|---------------|
+| Essential Services | `building:Hospital`, `building:TelephoneExchange`, `building:SolarPowerFacility` |
+| Transport and Infrastructure | `building:ElectricitySubStation`, `building:Pylon`, `building:ElectricitySupportPole`, `building:ElectricityTransmissionLine`, `building:PublicCarPark` |
+| Wastewater Management | `building:WasteWaterTreatmentWorks` |
+| Public Safety and Shelter | `building:ChildrensNursery`, `building:PrimarySchool`, `building:SecondarySchool`, `building:FireStation` |

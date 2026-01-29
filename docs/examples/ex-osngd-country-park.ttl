@@ -9,16 +9,17 @@
 @prefix data:      <http://example.org/vista/> .
 
 # =============================================================================
-# OS NGD Phase 1A Example: Country Park (Recreation Site)
+# OS NGD Phase 1A Example: Country Park (Natural Feature)
 # =============================================================================
 #
-# This example demonstrates the CountryPark classification, which is part of
+# This example demonstrates the CountryPark primary type, which is part of
 # the Recreation category in Phase 1A.
 #
-# PATTERN: Site with Recreation Classification
-# ============================================
-# 1. Typed as ies-ext:Site (the park area)
-# 2. Classified as blg-class:CountryPark
+# PATTERN: Primary Type (Geographic Feature)
+# ==========================================
+# building:CountryPark is a direct subclass of ies:GeographicFeature (not
+# ies-ext:ArtificialFeature) because country parks are primarily natural
+# landscape areas, even though they may contain some man-made features.
 #
 # CountryPark is defined as:
 #   "A large area of countryside designated for recreational use, typically
@@ -32,7 +33,7 @@
 # =============================================================================
 
 data:36cbcfec3f40
-    a ies-ext:Site , blg-class:CountryPark ;
+    a building:CountryPark ;
     rdfs:label "Fort Victoria Country Park" ;
     rdfs:comment "A country park on the western tip of the Isle of Wight, incorporating the historic Fort Victoria." ;
     geo:hasGeometry data:36cbcfec3f40_geom .

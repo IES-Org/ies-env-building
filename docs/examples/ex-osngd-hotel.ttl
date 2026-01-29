@@ -9,30 +9,30 @@
 @prefix data:      <http://example.org/vista/> .
 
 # =============================================================================
-# OS NGD Phase 1A Example: Hotel (Site with Classifier)
+# OS NGD Phase 1A Example: Hotel (Primary Type)
 # =============================================================================
 #
-# This example demonstrates the standard pattern for representing OS NGD
-# features that are classified as specific site types:
+# This example demonstrates the Hotel primary type, which is part of the
+# Community and Leisure category in Phase 1A.
 #
-# PATTERN: Site with Orthogonal Classification
-# ============================================
-# 1. The feature is typed as ies-ext:Site (the physical area)
-# 2. It also has an orthogonal classification (blg-class:Hotel)
-# 3. The classification uses the powertype pattern via ies:ClassOfElement
+# PATTERN: Primary Type
+# =====================
+# building:Hotel is a direct subclass of ies-ext:ArtificialFeature.
+# This pattern is used because hotels are a distinct type of facility,
+# not merely a classification applied to a generic site.
 #
-# The dual-typing approach separates:
-# - WHAT something physically IS (a Site - an area of land)
-# - HOW it is USED/CLASSIFIED (as a Hotel)
+# This approach separates:
+# - WHAT something physically IS (a Hotel) - expressed via primary type
+# - HOW it is USED or what STATE it is in - expressed via orthogonal classifications
 #
 # Source: VISTA asset data - "Old Park Hotel"
 # Asset Type: Hotel
 # =============================================================================
 
 data:167031cc3006
-    a ies-ext:Site , blg-class:Hotel ;
+    a building:Hotel ;
     rdfs:label "Old Park Hotel" ;
-    rdfs:comment "A hotel site on the Isle of Wight, derived from VISTA asset data." ;
+    rdfs:comment "A hotel on the Isle of Wight, derived from VISTA asset data." ;
     geo:hasGeometry data:167031cc3006_geom .
 
 data:167031cc3006_geom

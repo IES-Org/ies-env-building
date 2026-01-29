@@ -12,27 +12,28 @@
 # OS NGD Phase 1A Example: Solar Power Facility (Energy Infrastructure)
 # =============================================================================
 #
-# This example demonstrates the SolarPowerFacility classification, which is
+# This example demonstrates the SolarPowerFacility primary type, which is
 # part of the Energy category in Phase 1A.
 #
-# PATTERN: Site with Energy Classification
-# ========================================
-# 1. Typed as ies-ext:Site (the physical installation area)
-# 2. Classified as blg-class:SolarPowerFacility
+# PATTERN: Primary Type
+# =====================
+# building:SolarPowerFacility is a direct subclass of ies-ext:ArtificialFeature.
+# This pattern is used because solar power facilities are a distinct type of
+# facility, not merely a classification applied to a generic site.
 #
 # SolarPowerFacility is defined as:
 #   "A facility that generates electricity from sunlight using photovoltaic
 #    panels or solar thermal systems."
 #
 # The VISTA source data describes this as "Photovoltaic power generation complex",
-# which maps to the more general SolarPowerFacility classification.
+# which maps to the more general SolarPowerFacility type.
 #
 # Source: VISTA asset data - Photovoltaic power generation complex (Newtown area)
 # Asset Type: Photovoltaic power generation complex
 # =============================================================================
 
 data:2622bc4c118f
-    a ies-ext:Site , blg-class:SolarPowerFacility ;
+    a building:SolarPowerFacility ;
     rdfs:label "Newtown Solar Farm" ;
     rdfs:comment "A photovoltaic power generation facility on the Isle of Wight." ;
     geo:hasGeometry data:2622bc4c118f_geom .

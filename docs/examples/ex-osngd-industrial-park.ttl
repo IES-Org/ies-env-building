@@ -9,16 +9,17 @@
 @prefix data:      <http://example.org/vista/> .
 
 # =============================================================================
-# OS NGD Phase 1A Example: Industrial Park (Commercial/Industrial Site)
+# OS NGD Phase 1A Example: Industrial Park (Commercial/Industrial)
 # =============================================================================
 #
-# This example demonstrates the IndustrialPark classification, which is part
+# This example demonstrates the IndustrialPark primary type, which is part
 # of the Commercial category in Phase 1A.
 #
-# PATTERN: Site with Commercial Classification
-# ============================================
-# 1. Typed as ies-ext:Site (the business/industrial area)
-# 2. Classified as blg-class:IndustrialPark
+# PATTERN: Primary Type
+# =====================
+# building:IndustrialPark is a direct subclass of ies-ext:ArtificialFeature.
+# This pattern is used because industrial parks are a distinct type of
+# facility, not merely a classification applied to a generic site.
 #
 # IndustrialPark is defined as:
 #   "A designated area for industrial and commercial activities, typically
@@ -32,7 +33,7 @@
 # =============================================================================
 
 data:e47a5ba838c2
-    a ies-ext:Site , blg-class:IndustrialPark ;
+    a building:IndustrialPark ;
     rdfs:label "Langbridge Business Centre" ;
     rdfs:comment "A business centre near Arreton on the Isle of Wight." ;
     geo:hasGeometry data:e47a5ba838c2_geom .

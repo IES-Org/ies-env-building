@@ -9,16 +9,17 @@
 @prefix data:      <http://example.org/vista/> .
 
 # =============================================================================
-# OS NGD Phase 1A Example: Public Park (Site with Classifier)
+# OS NGD Phase 1A Example: Public Park (Natural Feature)
 # =============================================================================
 #
-# This example demonstrates the PublicParkOrGarden classification, which is
-# part of the Recreation category in the Phase 1A classifications.
+# This example demonstrates the PublicParkOrGarden primary type, which is
+# part of the Recreation category in Phase 1A.
 #
-# PATTERN: Site with Recreation Classification
-# ============================================
-# 1. Typed as ies-ext:Site (the physical area)
-# 2. Classified as blg-class:PublicParkOrGarden
+# PATTERN: Primary Type (Geographic Feature)
+# ==========================================
+# building:PublicParkOrGarden is a direct subclass of ies:GeographicFeature
+# (not ies-ext:ArtificialFeature) because public parks are primarily natural
+# landscape areas, even though they may contain some man-made features.
 #
 # PublicParkOrGarden is defined as:
 #   "An area of land set aside for public enjoyment, typically featuring
@@ -29,7 +30,7 @@
 # =============================================================================
 
 data:f94adaff2d94
-    a ies-ext:Site , blg-class:PublicParkOrGarden ;
+    a building:PublicParkOrGarden ;
     rdfs:label "Puckpool Park" ;
     rdfs:comment "A public park on the Isle of Wight providing recreational amenities." ;
     geo:hasGeometry data:f94adaff2d94_geom .

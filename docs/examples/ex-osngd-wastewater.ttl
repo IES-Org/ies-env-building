@@ -12,13 +12,14 @@
 # OS NGD Phase 1A Example: Wastewater Treatment (Utility Infrastructure)
 # =============================================================================
 #
-# This example demonstrates the WasteWaterTreatmentWorks classification, which
+# This example demonstrates the WasteWaterTreatmentWorks primary type, which
 # is part of the Utility Infrastructure category in Phase 1A.
 #
-# PATTERN: Site with Utility Classification
-# =========================================
-# 1. Typed as ies-ext:Site (the treatment facility)
-# 2. Classified as blg-class:WasteWaterTreatmentWorks
+# PATTERN: Primary Type
+# =====================
+# building:WasteWaterTreatmentWorks is a direct subclass of ies-ext:ArtificialFeature.
+# This pattern is used because wastewater treatment facilities are a distinct
+# type of facility, not merely a classification applied to a generic site.
 #
 # WasteWaterTreatmentWorks is defined as:
 #   "A facility that processes wastewater to remove contaminants and produce
@@ -32,7 +33,7 @@
 # =============================================================================
 
 data:a3ddda3044f5
-    a ies-ext:Site , blg-class:WasteWaterTreatmentWorks ;
+    a building:WasteWaterTreatmentWorks ;
     rdfs:label "Sandown Wastewater Treatment Works" ;
     rdfs:comment "A wastewater treatment facility on the Isle of Wight." ;
     geo:hasGeometry data:a3ddda3044f5_geom .
