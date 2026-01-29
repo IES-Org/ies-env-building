@@ -10,7 +10,7 @@
 
 ies-ext: a owl:Ontology ;
    owl:versionInfo "1.0.0-rc2" ;
-   owl:versionIRI <http://informationexchangestandard.org/ont/ies-extension/1.0.0-rc2> ;
+   owl:versionIRI <http://informationexchangestandard.org/ont/ies/extension/1.0.0-rc2> ;
    dcterms:title "IES Domain Ontology - extensions to IES common to support building and other NDT domains"@en-gb ;
    dcterms:modified "2026-01-29"^^xsd:date ;
    vann:preferredNamespacePrefix "ies-ext" ;
@@ -26,7 +26,7 @@ ies-ext: a owl:Ontology ;
 ##                                                                                          ##
 ##  Renaming of IES Measure and related classes for compatibility with the VIM and QUDT.    ##
 ##                                                                                          ##
-##  Definitions are also modified for compatility with the VIM.                             ##
+##  Definitions are also modified for compatibility with the VIM.                             ##
 ##                                                                                          ##
 ##############################################################################################
 
@@ -139,7 +139,6 @@ ies-ext:ClassOfLocation a rdfs:Class ;
 ies-ext:Site a rdfs:Class ;
    rdfs:label "Site"@en-gb ;
    rdfs:comment "An `ies:Location`that is the total extent of a defined property, parcel, or facility."@en-gb ;
-   ies:powertype ies-ext:ClassOfSite ;
    rdfs:subClassOf ies:Location .
 
 ies-ext:ClassOfSite a rdfs:Class ;
@@ -248,7 +247,7 @@ ies-ext:Flow rdf:type rdfs:Class ;
 
 Note 1: Flows can be connected together to form a Network.
 
-Note 2: A Flow can be called a 'stream'."""@en-gb .
+Note 2: A Flow can be called a 'stream'.""" .
 
 ies-ext:ClassOfFlow a rdfs:Class ;
    rdfs:label "Class of Flow"@en-gb ;
