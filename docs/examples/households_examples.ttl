@@ -1,8 +1,15 @@
+@prefix : <workspace:/docs/households/data.ttl#> .
 @prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
 @prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
 @prefix ex: <http://example.com/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 ex:Emma_Smith a ies:Person ;
@@ -51,7 +58,7 @@ ex:2020_2024 a ies:PeriodOfTime ;
     rdfs:label "2020-2024" ;
     rdfs:comment "The period of time that goes from 2020 to 2024, during which the Smiths reside at 158 Constable Avenue" .
 
-ex:158_Constable_Avenue_2020_2024 a building:Building, ies:Asset ;
+ex:158_Constable_Avenue_2020_2024 a building:BuildingUnit, ies:Asset ;
     rdfs:label "158 Constable Avenue 2020-2024" ;
     rdfs:comment "The state of 158 Constable Avenue that exists in the period from 2020 to 2024, when the Smiths reside there" ;
     ies:isStateOf ex:158_Constable_Avenue ;
@@ -106,14 +113,14 @@ ex:Jack_and_Jill_2020_2024 ies:isPartOf ex:158_Constable_Avenue_Smith_Household 
 
 ex:All158ConstableAvenueHouseholdMembers a rdfs:Class, ies:FiniteClassOfElement ;
     rdfs:label "All 158 Constable Avenue Household Members" ;
-    rdfs:comment "The class of the members of the household at 158 Constable Avenue" ;
+    rdfs:comment "The class of all the members of the 158 Constable Avenue household" ;
     ies:finiteMembershipCount "4"^^xsd:integer ;
     ies-ext:eachMemberIsPartOf ex:158_Constable_Avenue_Smith_Household ;
     rdfs:subClassOf ies-ext:Member .
 
-ex:All158ConstableAvenueHouseholdChildMembers a rdfs:Class, ies:FiniteClassOfElement ;
+ex:All158ConstableAvenueHouseholdChildrenMembers a rdfs:Class, ies:FiniteClassOfElement ;
     rdfs:label "All 158 Constable Avenue Household Child Members" ;
-    rdfs:comment "The class of the child members of the household at 158 Constable Avenue" ;
+    rdfs:comment "The class of all the children members of the 158 Constable Avenue household" ;
     ies:finiteMembershipCount "2"^^xsd:integer ;
     rdfs:subClassOf ex:All158ConstableAvenueHouseholdMembers, ies-ext:Child .
 

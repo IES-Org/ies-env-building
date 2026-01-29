@@ -156,11 +156,11 @@ ex:Emma_2020_2024 a ies-ext:Member ;
     ies:isPartOf ex:158_Constable_Avenue_Smith_Household .
 ```
 
-To facilitate information retrieval, we propose to define a meta-class `building:AgeCategory`, which will have as instances all the classes that group person states according to their age; in particular, it will have `ies-ext:Adult` and `ies-ext:Child` as instances. For subsuming `building:AgeCategory` under IES Common, we propose to define a broader meta-class `ies:ClassOfPersonState`, which will be the powertype of `ies:PersonState`; therefore, `building:AgeCategory` will be a subclass of `ies:ClassOfPersonState`.
+To facilitate information retrieval, we propose to define a meta-class `ies-ext:ClassOfPersonStateByAge`, which will have as instances all the classes that group person states according to their age; in particular, it will have `ies-ext:Adult` and `ies-ext:Child` as instances. For subsuming `ies-ext:ClassOfPersonStateByAge` under IES Common, we propose to define a broader meta-class `ies:ClassOfPersonState`, which will be the powertype of `ies:PersonState`; therefore, `ies-ext:ClassOfPersonStateByAge` will be a subclass of `ies:ClassOfPersonState`.
 
 The diagram below illustrates the relationships between `ies-ext:Adult`, `ies-ext:Child`, and the relevant meta-classes:
 
-![alt text](age_category.png)
+![alt text](class_of_person_state_by_age.png)
 
 It is important to stress that these solutions do not constitute yet a comprehensive pattern for representing people's age, which will be the scope of a dedicated ontology development activity.
 
@@ -192,7 +192,7 @@ ex:All158ConstableAvenueHouseholdChildMembers a rdfs:Class, ies:FiniteClassOfEle
     ies:finiteMembershipCount "2"^^xsd:integer ;
     rdfs:subClassOf ex:All158ConstableAvenueHouseholdMembers, ies-ext:Child .
 ```
-These triples define another class that is a subclass of `ex:All158ConstableAvenueHouseholdMembers`, as well as a subclass of `ies-ext:Child`, and then ascribe to it a cardinality.
+These triples define another class that is a subclass of `ex:All158ConstableAvenueHouseholdMembers`, as well as a subclass of `ies-ext:Child`, and then ascribe to it a cardinality. It is worth noticing that classes like `ex:All158ConstableAvenueHouseholdMembers` and `ex:All158ConstableAvenueHouseholdChildMembers` will be added to the data layer, rather than to the ontology.
 
 
 ## 5. Residency and Ownership
@@ -203,7 +203,7 @@ Once we have modelled the main types of entities that reside at dwelling, we nee
 
 IES already contains a relation for representing residency, namely `ies:residesIn`, which has `ies:ResponsibleActorState` as domain and `ies:Location`. Since individual person states, households, and couples are all responsible actor states, we have flexibility in picking the entities or entity states to which we want to ascribe residency.
 
-Given this flexibility, there are at least two patterns that we can use for saying that certain people reside at a dwelling over a certain period of time. One pattern consists in saying of each person or person state that they reside at the dwelling:
+Given this flexibility, there are at least two patterns that we can use for saying that certain people reside at a building over a certain period of time. One pattern consists in saying of each person or person state that they reside at the building:
 
 ```
 ex:Jack_2020_2024 a ies:PersonState ;
@@ -223,7 +223,7 @@ ex:David_2020_2024 a ies:PersonState ;
     ies:residesIn ex:158_Constable_Avenue_20204 .
 ```
 
-Another pattern consists in first representing the overall composition of a household - using parthood and the concept of a member - and then saying of the whole household that it resides at the dwelling in question:
+Another pattern consists in first representing the overall composition of a household - using parthood and the concept of a member - and then saying of the whole household that it resides at the building in question:
 
 ```
 ex:Jack_2020_2024 a ies-ext:Member ;
@@ -251,10 +251,10 @@ As a stipulation, one might even decide to restrict the domain of `ies:residesIn
 
 ### 5.3 Property Ownership
 
-IES also contains a relation for representing ownership, namely `ies:owns`, which has `ies:ResponsibleActorState` as domain and `ies:Asset` as range. To say that a person or an organisation owns a dwelling, we will first say that the dwelling is an instance of `ies:Asset` and then we will apply the relation `ies:owns`:
+IES also contains a relation for representing ownership, namely `ies:owns`, which has `ies:ResponsibleActorState` as domain and `ies:Asset` as range. To say that a person or an organisation owns a building, we will first say that the building is an instance of `ies:Asset` and then we will apply the relation `ies:owns`:
 
 ```
-ex:158_Constable_Avenue_2020_2024 a building:Dwelling, ies:Asset .
+ex:158_Constable_Avenue_2020_2024 a building:Building, ies:Asset .
 
 ex:John_Doe a ies:Person .
 
