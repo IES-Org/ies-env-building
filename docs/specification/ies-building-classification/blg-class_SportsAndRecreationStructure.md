@@ -7,7 +7,7 @@
 
 ## rdf:type
 
-- ies-ext:StructureByUse
+- building:ClassOfStructureByUse
 - rdfs:Class
 
 ## rdfs:subClassOf

@@ -103,3 +103,9 @@ This section provides practical examples demonstrating how to utilise the IES Bu
 ```
 {% include-markdown "../examples/illustration15.ttl" %}
 ```
+
+## Defining households
+
+```
+{%include-markdown "../examples/households_examples.ttl" %}
+```

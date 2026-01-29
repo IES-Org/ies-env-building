@@ -1,6 +1,7 @@
 prefix building: <http://informationexchangestandard.org/ont/ies/building/>
 prefix ies: <http://informationexchangestandard.org/ont/ies/common/>
 prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+prefix qudt: <http://qudt.org/schema/qudt/> 
 
 select distinct ?subj ?assessment ?participant ?rating
 where {
@@ -10,6 +11,6 @@ where {
     ?participant ies:isParticipantIn ?assessment .
     ?participant a ?p_type .
     ?p_type rdfs:subClassOf* building:EnergyPerformanceAssessmentResult .
-    ?participant building:hasEnvironmentalImpactRating/ies:representationValue ?rating .
+    ?participant building:hasEnvironmentalImpactRating/qudt:numericValue ?rating .
     filter (?rating > 74)
 } order by ?subj

@@ -2,7 +2,7 @@ prefix building: <http://informationexchangestandard.org/ont/ies/building/>
 prefix ies: <http://informationexchangestandard.org/ont/ies/common/>
 prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-select distinct ?subj ?assessment ?participant ?epcLetter ?c_type ?certificate
+select distinct ?subj ?assessment ?participant ?epcLetter ?certificate
 where {
     ?type rdfs:subClassOf* building:BuildingUnit .
     ?subj a ?type .
@@ -11,7 +11,6 @@ where {
     ?participant a ?p_type .
     ?p_type rdfs:subClassOf* building:EnergyPerformanceAssessmentResult .
     ?participant ies:isPartOf ?certificate .
-    ?certificate a ?c_type .
-    ?c_type ies:representationValue ?epcLetter .
-    filter (?epcLetter >= "C")
+    ?participant building:assessedInEnergyPerformanceBand/ies:isIdentifiedBy/ies:representationValue ?epcLetter .
+    filter (?epcLetter <= "C")
 } order by ?subj

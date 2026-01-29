@@ -100,9 +100,9 @@ ex:EPCResult_53Woodbine_2015 a building:EnergyPerformanceAssessmentResult ;
     ies:isPartOf ex:EPC_8835-7022-4639-9107-7906 ;
     ies:isParticipantIn ex:EPCAssessment_53Woodbine_2015 ;
     building:assessedInEnergyPerformanceBand building:UKDomesticEPC_C ; 
-    building:hasSAPRating [
+    building:assessedSAPRating [
         a building:SAPRatingValue ;
-        ies:representationValue "74.0"^^xsd:float
+        qudt:numericValue "74.0"^^xsd:float
     ] .
 
 ex:EPC_53Woodbine_2015 a ies:EventParticipant ;
