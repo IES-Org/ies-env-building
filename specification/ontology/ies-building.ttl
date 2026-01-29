@@ -1176,7 +1176,12 @@ building:ClassOfRoofingByCompassOrientation a rdfs:Class ;
 
 building:ClassOfRoofingByMaterial a rdf:Class ;
   rdfs:label "ClassOfRoofingByMaterial"@en-gb ;
-  rdfs:comment "The powertype of `building:Roofing` by the primary constituent material"@en-gb ;
+  rdfs:comment "The powertype of `building:Roofing` by the primary constituent material."@en-gb ;
+  rdfs:subClassOf building:ClassOfRoofing .
+
+building:ClassOfRoofingByShape a rdf:Class ;
+  rdfs:label "ClassOfRoofingByMaterial"@en-gb ;
+  rdfs:comment "The powertype of `building:Roofing` by the shape of the roof."@en-gb ;
   rdfs:subClassOf building:ClassOfRoofing .
 
 building:ClassOfFlooring a rdfs:Class ;
@@ -1189,12 +1194,12 @@ building:ClassOfFlooring a rdfs:Class ;
 
 building:ClassOfFlooringByInsulation a rdfs:Class ;
   rdfs:label "Class Of Flooring By Insulation"@en-gb ;
-  rdfs:comment "The powertype of `building:Roofing` By Insulation"@en-gb ;
+  rdfs:comment "The powertype of `building:Roofing` By Insulation."@en-gb ;
   rdfs:subClassOf building:ClassOfFlooring .
 
 building:ClassOfFlooringByConstruction a rdfs:Class ;
   rdfs:label "Class Of Flooring By Construction"@en-gb ;
-  rdfs:comment "The powertype of `building:Roofing` By Construction"@en-gb ;
+  rdfs:comment "The powertype of `building:Roofing` By Construction."@en-gb ;
   rdfs:subClassOf building:ClassOfFlooring .
 
 building:ClassOfFlooring-CeilingWork a rdfs:Class ;
