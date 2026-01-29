@@ -243,3 +243,32 @@ ies-ext:AssetInScenario rdf:type rdfs:Class ;
    rdfs:subClassOf ies-ext:ClassOfAssetState ;
    rdfs:comment """A `ies:ClassOfAssetState` are possible states of the same `ies:AssetState` in the same `ies:Scenario`.""" .
 
+###################### Defined from households ################################
+
+ies-ext:Family a rdfs:Class, ies:ClassOfOrganisation ;
+   rdfs:label "Family"@en-gb ;
+   rdfs:label "An organisation of persons or person states who are related to each other by marriage, civil partnership, or blood kinship"@en-gb ;
+   rdfs:subClassOf ies:Organisation .
+
+ies-ext:Member a rdfs:Class, ies:ClassOfResponsibleActorState ;
+   rdfs:label "Member"@en-gb ;
+   rdfs:comment """A responsible actor state who is part of an organisation or an organisation state and contributes to the operations and activities of the organisation or organisation state in question
+   
+Note: a member of an organisation can be either a person state or another organisation state: for example, the members of international organisations are states or governments, which are organisations themselves"""@en-gb ;
+   rdfs:subClassOf ies:ResponsibleActorState .
+
+ies-ext:Adult a rdfs:Class, ies-ext:AgeCategory ;
+   rdfs:label "Adult"@en-gb ;
+   rdfs:label "A person state who is at least 18 years old"@en-gb ;
+   rdfs:subClassOf ies:PersonState .
+
+ies-ext:Child a rdfs:Class, ies-ext:AgeCategory ;
+   rdfs:label "Child"@en-gb ;
+   rdfs:label "A person state who is less than 18 years old"@en-gb ;
+   rdfs:subClassOf ies:PersonState .
+
+ies-ext:AgeCategory a rdfs:Class, ies:ClassOfClassOfElement ;
+   rdfs:label "Age Category"@en-gb ;
+   rdfs:label "A class of person states that groups person states according to their age"@en-gb ;
+   rdfs:subClassOf ies:ClassOfPersonState .
+   

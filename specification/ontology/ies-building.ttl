@@ -2506,11 +2506,6 @@ building:CohabitingCouple a rdfs:Class, ies:ClassOfCouple ;
    rdfs:label "A couple whose members are neither married nor in a civil partnership, yet cohabit for an indefinite, prolonged period of time"@en-gb ;
    rdfs:subClassOf building:Couple .
 
-ies-ext:Family a rdfs:Class, ies:ClassOfOrganisation ;
-   rdfs:label "Family"@en-gb ;
-   rdfs:label "An organisation of persons or person states who are related to each other by marriage, civil partnership, or blood kinship"@en-gb ;
-   rdfs:subClassOf ies:Organisation .
-
 building:FamilyUnit a rdfs:Class, ies:ClassOfOrganisation ;
    rdfs:label "Family Unit"@en-gb ;
    rdfs:label "An organisation whose members belong to the same family and reside at the same building or building unit; a family unit can be an entire family or only part of a family"@en-gb ;
@@ -2525,15 +2520,8 @@ building:NonFamilyHousehold a rdfs:Class, building:ClassOfHousehold ;
    rdfs:label "Non-Family Household"@en-gb ;
    rdfs:comment """A household that is not a family unit
    
-Note: despite not being identical to a family unit, a non-family household can have one or more family units as parts; for example, a non-family household can either consist of multiple unrelated members, or of multiple family units, or of one or more family units and some unrelated member; for example, a family unit and a lodger residing at the same building or building unit constitute one non-family household""" ;
+Note: despite not being identical to a family unit, a non-family household can have one or more family units as parts; for example, a non-family household can either consist of multiple unrelated members, or of multiple family units, or of one or more family units and some unrelated member; for example, a family unit and a lodger residing at the same building or building unit constitute one non-family household"""@en-gb ;
    rdfs:subClassOf building:Household .
-
-ies-ext:Member a rdfs:Class, ies:ClassOfResponsibleActorState ;
-   rdfs:label "Member"@en-gb ;
-   rdfs:comment """A responsible actor state who is part of an organisation or an organisation state and contributes to the operations and activities of the organisation or organisation state in question
-   
-Note: a member of an organisation can be either a person state or another organisation state: for example, the members of international organisations are states or governments, which are organisations themselves""" ;
-   rdfs:subClassOf ies:ResponsibleActorState .
 
 building:FamilyUnitMember a rdfs:Class, ies:ClassOfPersonState ;
    rdfs:label "Family Unit Member"@en-gb ;
@@ -2560,31 +2548,16 @@ building:CohabitingPartner a rdfs:Class, ies:ClassOfPersonState ;
    rdfs:label "A couple partner who is member of a cohabiting couple"@en-gb ;
    rdfs:subClassOf building:CouplePartner .
 
-building:AgeCategory a rdfs:Class, ies:ClassOfClassOfElement ;
-   rdfs:label "Age Category"@en-gb ;
-   rdfs:label "A class of person states that groups person states according to their age"@en-gb ;
-   rdfs:subClassOf ies:ClassOfPersonState .
-
-ies-ext:Adult a rdfs:Class, building:AgeCategory ;
-   rdfs:label "Adult"@en-gb ;
-   rdfs:label "A person state who is at least 18 years old"@en-gb ;
-   rdfs:subClassOf ies:PersonState .
-
-ies-ext:Child a rdfs:Class, building:AgeCategory ;
-   rdfs:label "Child"@en-gb ;
-   rdfs:label "A person state who is less than 18 years old"@en-gb ;
-   rdfs:subClassOf ies:PersonState .
-
 building:Tenant a rdfs:Class, ies:ClassOfPersonState ;
    rdfs:label "Tenant"@en-gb ;
    rdfs:comment """A person state who resides at a dwelling that they don't own by paying a rent, while none of the owners resides at the dwelling in question
    
-Note: in the United Kingdom, tenancy is regulated by a contract between the tenant and the owner(s) of the dwelling, known as tenancy agreement""" ;
+Note: in the United Kingdom, tenancy is regulated by a contract between the tenant and the owner(s) of the dwelling, known as tenancy agreement"""@en-gb ;
    rdfs:subClassOf ies:PersonState .
 
 building:Lodger a rdfs:Class, ies:ClassOfPersonState ;
    rdfs:label "Lodger"@en-gb ;
    rdfs:comment """A member of a household who (i) does not own the building or building unit, and (ii) resides at the building or building unit sharing the common areas and the kitchen facilities with one or more of the owners
    
-Note: in the United Kingdom, lodging is regulated by lodger agreements, which are different from tenancy agreements; lodgers typically enjoy less legal protection compared to tenants""" ;
+Note: in the United Kingdom, lodging is regulated by lodger agreements, which are different from tenancy agreements; lodgers typically enjoy less legal protection compared to tenants"""@en-gb ;
    rdfs:subClassOf ies-ext:Member, ies:PersonState .
