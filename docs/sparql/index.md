@@ -45,3 +45,9 @@ In order to reproduce the results here you need to get the following files into 
 ```
 {% include-markdown "../sparql/query4.rq" %}
 ```
+
+## Households Examples
+
+```
+{% include-markdown "../sparql/households_competencies.sparql" %}
+```
