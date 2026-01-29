@@ -141,16 +141,6 @@ ies-ext:Site a rdfs:Class ;
    rdfs:comment "An `ies:Location`that is the total extent of a defined property, parcel, or facility."@en-gb ;
    rdfs:subClassOf ies:Location .
 
-ies-ext:ClassOfSite a rdfs:Class ;
-   rdfs:label "Class Of Site"@en-gb ;
-   rdfs:comment "A `ies-ext:ClassOfLocation` that classifies `ies-ext:Site`. Instances of ClassOfSite represent categories or types of sites, such as utility sites, recreational sites, or commercial sites."@en-gb ;
-   rdfs:subClassOf ies-ext:ClassOfLocation .
-
-ies-ext:ClassOfSiteByFunction a rdfs:Class ;
-   rdfs:label "Class Of Site By Function"@en-gb ;
-   rdfs:comment "A `ies-ext:ClassOfSite` that classifies `ies-ext:Site` by its primary functional purpose or use."@en-gb ;
-   rdfs:subClassOf ies-ext:ClassOfSite .
-
 ##############################################################################################
 ##                                                                                          ##
 ##  Alignment with IES Common: Facility as a subclass of Site                               ##
