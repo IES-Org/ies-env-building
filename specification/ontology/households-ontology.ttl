@@ -17,7 +17,7 @@
 
 building:Household a rdfs:Class, ies:ClassOfResponsibleActor ;
    rdfs:label "Household" ;
-   rdfs:comment "A responsible actor that consists of all and only the person states - possibly one - who resides at the same building or building unit and share the common areas and kitchen facilities; a household that consists of only one person state is identical to that person state, whereas a household that consists of two or more person states is an organisation" ;
+   rdfs:comment "A responsible actor that consists of all and only the person states - possibly one - who resides at the same building unit and share the common areas and kitchen facilities; a household that consists of only one person state is identical to that person state, whereas a household that consists of two or more person states is an organisation" ;
    ies:powertype building:ClassOfHousehold ;
    rdfs:subClassOf ies:ResponsibleActor .
 
@@ -54,7 +54,7 @@ building:CohabitingCouple a rdfs:Class, ies:ClassOfCouple ;
 
 ies-ext:Family a rdfs:Class, ies:ClassOfOrganisation ;
    rdfs:label "Family" ;
-   rdfs:comment "An organisation of persons or person states who are related to each other by marriage, civil partnership, or blood kinship" ;
+   rdfs:comment "An organisation of persons or person states who are related to each other by blood kinship, legal bonds such as marriage, civil partnership, and adoption, step-relationship, or committed long-term relationships" ;
    rdfs:subClassOf ies:Organisation .
 
 building:FamilyUnit a rdfs:Class, ies:ClassOfOrganisation ;
@@ -106,8 +106,8 @@ building:CohabitingPartner a rdfs:Class, ies:ClassOfPersonState ;
    rdfs:comment "A couple partner who is member of a cohabiting couple" ;
    rdfs:subClassOf building:CouplePartner .
 
-building:AgeCategory a rdfs:Class, ies:ClassOfClassOfElement ;
-   rdfs:label "Age Category" ;
+building:ClassOfPersonStateByAge a rdfs:Class, ies:ClassOfClassOfElement ;
+   rdfs:label "Class Of Person State By Age" ;
    rdfs:comment "A class of person states that groups person states according to their age" ;
    rdfs:subClassOf ies:ClassOfPersonState .
 
