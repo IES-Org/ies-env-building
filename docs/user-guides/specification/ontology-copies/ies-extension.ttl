@@ -9,7 +9,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 ies-ext: a owl:Ontology ;
-   owl:imports <http://ies.data.gov.uk/ontology/ies-4.3.3> ;
+   # owl:imports <http://ies.data.gov.uk/ontology/ies-4.3.3> ;
    owl:versionInfo "1.0.0-rc2" ;
    owl:versionIRI <http://informationexchangestandard.org/ont/ies/extension/1.0.0-rc2> ;
    dcterms:title "IES Domain Ontology - extensions to IES common to support building and other NDT domains"@en-gb ;
@@ -28,7 +28,7 @@ ies-ext: a owl:Ontology ;
 ##                                                                                          ##
 ##  Renaming of IES Measure and related classes for compatibility with the VIM and QUDT.    ##
 ##                                                                                          ##
-##  Definitions are also modified for compatility with the VIM.                             ##
+##  Definitions are also modified for compatibility with the VIM.                             ##
 ##                                                                                          ##
 ##############################################################################################
 
@@ -243,3 +243,31 @@ ies-ext:AssetInScenario rdf:type rdfs:Class ;
    rdfs:subClassOf ies-ext:ClassOfAssetState ;
    rdfs:comment """A `ies:ClassOfAssetState` are possible states of the same `ies:AssetState` in the same `ies:Scenario`.""" .
 
+###################### Defined from households ################################
+
+ies-ext:Family a rdfs:Class, ies:ClassOfOrganisation ;
+   rdfs:label "Family"@en-gb ;
+   rdfs:comment "An organisation of persons or person states who are related to each other by blood kinship, legal bonds (such as marriage, civil partnership, and adoption), step-relationship, or committed long-term relationships"@en-gb ;
+   rdfs:subClassOf ies:Organisation .
+
+ies-ext:Member a rdfs:Class, ies:ClassOfResponsibleActorState ;
+   rdfs:label "Member"@en-gb ;
+   rdfs:comment """A responsible actor state who is part of an organisation or an organisation state and contributes to the operations and activities of the organisation or organisation state in question
+   
+Note: a member of an organisation can be either a person state or another organisation state: for example, the members of international organisations are states or governments, which are organisations themselves"""@en-gb ;
+   rdfs:subClassOf ies:ResponsibleActorState .
+
+ies-ext:ClassOfPersonStateByAge a rdfs:Class, ies:ClassOfClassOfElement ;
+   rdfs:label "Class Of Person State By Age"@en-gb ;
+   rdfs:comment "A class of person states that groups person states according to their age"@en-gb ;
+   rdfs:subClassOf ies:ClassOfPersonState .
+
+ies-ext:Adult a rdfs:Class, ies-ext:ClassOfPersonStateByAge ;
+   rdfs:label "Adult"@en-gb ;
+   rdfs:comment "A person state who is at least 18 years old"@en-gb ;
+   rdfs:subClassOf ies:PersonState .
+
+ies-ext:Child a rdfs:Class, ies-ext:ClassOfPersonStateByAge ;
+   rdfs:label "Child"@en-gb ;
+   rdfs:comment "A person state who is less than 18 years old"@en-gb ;
+   rdfs:subClassOf ies:PersonState .

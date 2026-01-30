@@ -2787,3 +2787,100 @@ building:assessedInEnergyPerformanceBand a owl:ObjectProperty ;
     rdfs:domain building:EnergyPerformanceAssessmentResult ;
     rdfs:range building:EnergyPerformanceBand ;
     rdfs:subPropertyOf ies:relationship .
+
+#################################################
+# Ontology of Households, Couples, and Families #
+#################################################
+
+building:Household a rdfs:Class, ies:ClassOfResponsibleActor ;
+   rdfs:label "Household"@en-gb ;
+   rdfs:comment "A responsible actor that consists of all and only the person states - possibly one - who resides at the same building unit and share the common areas and kitchen facilities; a household that consists of only one person state is identical to that person state, whereas a household that consists of two or more person states is an organisation"@en-gb ;
+   ies:powertype building:ClassOfHousehold ;
+   rdfs:subClassOf ies:ResponsibleActor .
+
+building:ClassOfHousehold a rdfs:Class, ies:ClassOfClassOfElement ;
+   rdfs:label "Class Of Household"@en-gb ;
+   rdfs:comment "A class of households - that is, a subclass of building:Household"@en-gb ;
+   rdfs:subClassOf building:ClassOfElement .
+
+building:Couple a rdfs:Class, ies:ClassOfOrganisation ;
+   rdfs:label "Couple"@en-gb ;
+   rdfs:comment "An organisation whose members are two person states who have a legal or informal commitment in the form of marriage, civil partnership, or cohabitation"@en-gb ;
+   ies:powertype building:ClassOfCouple ;
+   rdfs:subClassOf ies:Organisation .
+
+building:ClassOfCouple a rdfs:Class, ies:ClassOfClassOfElement ;
+   rdfs:label "Class Of Couple"@en-gb ;
+   rdfs:comment "A class of couples - that is, a subclass of building:Couple"@en-gb ;
+   rdfs:subClassOf ies:ClassOfOrganisation .
+
+building:MarriedCouple a rdfs:Class, building:ClassOfCouple ;
+   rdfs:label "Married Couple"@en-gb ;
+   rdfs:comment "A couple whose members are legally married to each other"@en-gb ;
+   rdfs:subClassOf building:Couple .
+
+building:CivilPartnership a rdfs:Class, building:ClassOfCouple ;
+   rdfs:label "Civil Partnership"@en-gb ;
+   rdfs:comment "A couple whose members are legally registered together as civil partners"@en-gb ;
+   rdfs:subClassOf building:Couple .
+
+building:CohabitingCouple a rdfs:Class, building:ClassOfCouple ;
+   rdfs:label "Cohabiting Couple"@en-gb ;
+   rdfs:comment "A couple whose members are neither married nor in a civil partnership, yet cohabit for an indefinite, prolonged period of time"@en-gb ;
+   rdfs:subClassOf building:Couple .
+
+building:FamilyUnit a rdfs:Class, ies:ClassOfOrganisation ;
+   rdfs:label "Family Unit"@en-gb ;
+   rdfs:comment "An organisation whose members belong to the same family and reside at the same building unit; a family unit can be an entire family or only part of a family"@en-gb ;
+   rdfs:subClassOf ies:Organisation .
+
+building:FamilyHousehold a rdfs:Class, building:ClassOfHousehold ;
+   rdfs:label "Family Household"@en-gb ;
+   rdfs:comment "A household that is also a family unit"@en-gb ;
+   rdfs:subClassOf building:Household, building:FamilyUnit .
+
+building:NonFamilyHousehold a rdfs:Class, building:ClassOfHousehold ;
+   rdfs:label "Non-Family Household"@en-gb ;
+   rdfs:comment """A household that is not a family unit
+   
+Note: despite not being identical to a family unit, a non-family household can have one or more family units as parts; for example, a non-family household can either consist of multiple unrelated members, or of multiple family units, or of one or more family units and some unrelated member; for example, a family unit and a lodger residing at the same building or building unit constitute one non-family household"""@en-gb ;
+   rdfs:subClassOf building:Household .
+
+building:FamilyUnitMember a rdfs:Class, ies:ClassOfPersonState ;
+   rdfs:label "Family Unit Member"@en-gb ;
+   rdfs:comment "A person state who is member of a family unit"@en-gb ;
+   rdfs:subClassOf ies-ext:Member, ies:PersonState .
+
+building:CouplePartner a rdfs:Class, ies:ClassOfPersonState ;
+   rdfs:label "Couple Partner"@en-gb ;
+   rdfs:comment "A person state who is member of a couple"@en-gb ;
+   rdfs:subClassOf ies-ext:Member, ies:PersonState .
+
+building:Spouse a rdfs:Class, ies:ClassOfPersonState ;
+   rdfs:label "Spouse"@en-gb ;
+   rdfs:comment "A couple partner who is member of a married couple"@en-gb ;
+   rdfs:subClassOf building:CouplePartner .
+
+building:CivilPartner a rdfs:Class, ies:ClassOfPersonState ;
+   rdfs:label "Civil Partner"@en-gb ;
+   rdfs:comment "A couple partner who is member of a civil partnership"@en-gb ;
+   rdfs:subClassOf building:CouplePartner .
+
+building:CohabitingPartner a rdfs:Class, ies:ClassOfPersonState ;
+   rdfs:label "Cohabiting Partner"@en-gb ;
+   rdfs:comment "A couple partner who is member of a cohabiting couple"@en-gb ;
+   rdfs:subClassOf building:CouplePartner .
+
+building:Tenant a rdfs:Class, ies:ClassOfPersonState ;
+   rdfs:label "Tenant"@en-gb ;
+   rdfs:comment """A person state who resides at a dwelling that they don't own by paying a rent, while none of the owners resides at the dwelling in question
+   
+Note: in the United Kingdom, tenancy is regulated by a contract between the tenant and the owner(s) of the dwelling, known as tenancy agreement"""@en-gb ;
+   rdfs:subClassOf ies:PersonState .
+
+building:Lodger a rdfs:Class, ies:ClassOfPersonState ;
+   rdfs:label "Lodger"@en-gb ;
+   rdfs:comment """A member of a household who (i) does not own the building or building unit, and (ii) resides at the building or building unit sharing the common areas and the kitchen facilities with one or more of the owners
+   
+Note: in the United Kingdom, lodging is regulated by lodger agreements, which are different from tenancy agreements; lodgers typically enjoy less legal protection compared to tenants"""@en-gb ;
+   rdfs:subClassOf ies-ext:Member, ies:PersonState .

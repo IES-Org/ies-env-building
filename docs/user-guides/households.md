@@ -1,0 +1,152 @@
+# Guidance: Modelling Households, Couples, and Residents (IES / ECO4)
+
+This note explains **how to represent households, couples, members, residency, ownership, and member counts** in IES-based data.
+
+---
+
+## 1. Households
+
+### 1.1 Create a household
+- Model every household as an instance of `building:Household`.
+- `building:Household` is a subclass of `ies:ResponsibleActor`.
+
+### 1.2 One-person household
+Represent a one-person household by typing the **person state** as a household:
+
+```turtle
+ex:Bob_2020_2023 a ies:PersonState, building:Household .
+```
+
+Do **not** create a separate class like `building:OnePersonHousehold`.
+
+### 1.3 Multi-person household
+Create one household instance and link each member state to it via `ies:isPartOf`:
+
+```turtle
+ex:Smith_Household a building:Household .
+
+ex:Jack_2020_2024 a ies-ext:Member ;
+  ies:isStateOf ex:Jack ;
+  ies:isPartOf ex:Smith_Household .
+```
+
+---
+
+## 2. Household types (family vs non-family)
+
+### 2.1 Use these classes
+- `ies-ext:Family` — related people (marriage, civil partnership, kinship), regardless of residence
+- `building:FamilyUnit` — family members who live together
+- `building:FamilyHousehold` — a household whose members all belong to the same family
+- `building:NonFamilyHousehold` — all other households
+
+### 2.2 Type the household directly
+```turtle
+ex:Smith_Household a building:FamilyHousehold .
+```
+
+### 2.3 Query household type
+Household type classes are instances of `building:ClassOfHousehold`. Retrieve a household’s type by selecting rdf:types that are `building:ClassOfHousehold`.
+
+---
+
+## 3. Couples
+
+### 3.1 What counts as a couple
+Only model couples under these commitments:
+- marriage
+- civil partnership
+- cohabitation
+
+### 3.2 How to model couples
+Create a `building:Couple` instance typed as one of:
+- `building:MarriedCouple`
+- `building:CivilPartnership`
+- `building:CohabitingCouple`
+
+```turtle
+ex:JackJill_Couple a building:MarriedCouple .
+```
+
+Link partner states to the couple using `ies:isPartOf`.
+
+---
+
+## 4. Members
+
+### 4.1 Use `ies-ext:Member`
+Model participation in households, couples, and families using `ies-ext:Member`:
+
+```turtle
+ex:Jack_2020_2024 a ies-ext:Member ;
+  ies:isStateOf ex:Jack ;
+  ies:isPartOf ex:Smith_Household .
+```
+
+### 4.2 Changing membership
+If membership varies over time, attach members to an **organisation state** rather than directly to the household.
+
+---
+
+## 5. Children and adults
+
+### 5.1 Age categories
+Model age categories as person states:
+- `ies-ext:Child`
+- `ies-ext:Adult`
+
+```turtle
+ex:Emma_Child a ies-ext:Child ;
+  ies:isStateOf ex:Emma .
+```
+
+---
+
+## 6. Counting members
+
+### 6.1 Total members
+```turtle
+ex:SmithHouseholdMembers a rdfs:Class, ies:FiniteClassOfElement ;
+  ies:finiteMembershipCount "4"^^xsd:integer ;
+  ies-ext:eachMemberIsPartOf ex:Smith_Household ;
+  rdfs:subClassOf ies-ext:Member .
+```
+
+### 6.2 Counting children
+```turtle
+ex:SmithHouseholdChildren a rdfs:Class, ies:FiniteClassOfElement ;
+  ies:finiteMembershipCount "2"^^xsd:integer ;
+  rdfs:subClassOf ex:SmithHouseholdMembers, ies-ext:Child .
+```
+
+---
+
+## 7. Residency
+
+### 7.1 Household-level residency
+```turtle
+ex:Smith_Household ies:residesIn ex:158_Constable_Avenue_2020_2024 .
+```
+
+---
+
+## 8. Ownership
+
+```turtle
+ex:158_Constable_Avenue_2020_2024 a building:Dwelling, ies:Asset .
+
+ex:John_2020_2024 a ies:PersonState ;
+  ies:isStateOf ex:John ;
+  ies:inPeriod ex:2020_2024 ;
+  ies:owns ex:158_Constable_Avenue_2020_2024 .
+```
+
+---
+
+## Rules of thumb
+
+- Households are actors; members are states.
+- Always use `ies-ext:Member` for membership.
+- Represent residency with explicit time.
+- Count members via finite classes.
+- Age categories are states, not attributes.
