@@ -212,8 +212,8 @@ building:UPRN a rdfs:Class ;
     rdfs:label "UPRN"@en-gb ;
     rdfs:comment "An `ies: GeoIdentity` that is a unique numeric identifier for every addressable location in Great Britain. The UPRN is the persistent identifier providing consistency across the AddressBase product range. Each address record has a UPRN, assigned by Local Authorities in England, Wales and Scotland or Ordnance Survey depending on the type of address. This is the primary key of the AddressBase product. Throughout its lifecycle, information on the address of a property can change. This may be due to a change of name, change of use, or the eventual demolition of the property. Independent of any changes being made the UPRN associated to an address is never changed, meaning the unique identifier remains persistent and reliable"@en-gb ;
     rdfs:subClassOf ies:GeoIdentity ;
-    skos:note """UPRN can regarded an identifier of a whole-life Entity.  
-    'UPRNs provide every property or object with a unique identifier 
+    skos:note """UPRN can regarded an identifier of a whole-life Entity.
+    'UPRNs provide every property or object with a unique identifier
     throughout its lifecycle, from planning through to demolition.'"""@en-gb ;
     skos:seeAlso <https://www.geoplace.co.uk/blog/2020/so-what-are-these-uprns-and-usrns-that-everyone-is-talking-about> .
 
@@ -221,7 +221,7 @@ building:OSID a rdfs:Class ;
     rdfs:label "OSID"@en-gb ;
     rdfs:comment "An `ies:GeoIdentity` that is the persistent unique identifier assigned by Ordnance Survey UK to a real-world geographic feature within its authoritative datasets, such as the OS MasterMap Topography Layer. An OSID enables the consistent referencing of a feature over time, even if its geometry or attributes change. It is assigned when the feature is first captured in the dataset and remains in place until the feature is removed."@en-gb ;
     rdfs:subClassOf ies:GeoIdentity ;
-    skos:note """OSIDs are used internally within Ordnance Survey products and APIs to ensure consistency across dataset updates. 
+    skos:note """OSIDs are used internally within Ordnance Survey products and APIs to ensure consistency across dataset updates.
     While some OSIDs appear in open datasets (such as certain linked data resources), many originate from licensed datasets like OS MasterMap and are not directly searchable in public web maps."""@en-gb ;
     skos:seeAlso <https://www.ordnancesurvey.co.uk/products/mastermap-topography> .
 
@@ -305,7 +305,7 @@ building:ClassOfBuildingByConnectivity a rdfs:Class ;
 
 # Risk Grade classification of Buildings
 building:ClassOfBuildingByRiskGrade a rdfs:Class ;
-    rdfs:label "Class Of Building By Risk Grade"@en-gb ;  
+    rdfs:label "Class Of Building By Risk Grade"@en-gb ;
     rdfs:comment "The powertype of `building:Building` by its assessed risk grade, reflecting factors such as high rise, conventional, protected, or system-built construction."@en-gb ;
     rdfs:subClassOf building:ClassOfBuilding .
 
@@ -336,7 +336,7 @@ building:ClassOfBuildingUnitByFunctionalPurpose a rdfs:Class ;
 building:ClassOfBuildingUnitByTenure a rdfs:Class ;
     rdfs:label "Class Of Building Unit By Tenure"@en-gb ;
     rdfs:comment "The powertype of `building:BuildingUnit` by its tenure or ownership status."@en-gb ;
-    rdfs:subClassOf building:ClassOfBuildingUnit .  
+    rdfs:subClassOf building:ClassOfBuildingUnit .
 
 building:ClassOfBuildingUnitByPresenceOfHeating a rdfs:Class ;
     rdfs:label "Class Of Building Unit By Presence Of Heating"@en-gb ;
@@ -392,8 +392,8 @@ building:Shelter a rdfs:Class ;
 building:MobileHome a rdfs:Class ;
     rdfs:label "Mobile Home"@en-gb ;
     rdfs:comment """
-An `ies-ext:ArtificialFeature` that, in UK law, is a prefabricated structure that is capable of being 
-moved and is used as a residence. To be legally classed as a mobile home, it must meet specific 
+An `ies-ext:ArtificialFeature` that, in UK law, is a prefabricated structure that is capable of being
+moved and is used as a residence. To be legally classed as a mobile home, it must meet specific
 requirements under the Caravan Sites and Control of Development Act 1960 and the Mobile Homes Act 1983.
 """@en-gb ;
     skos:altLabel "Static Caravan"@en-gb, "Park Home"@en-gb ;
@@ -480,7 +480,7 @@ building:Stand a rdfs:Class ;
 
 building:Terraces a rdfs:Class ;
   rdfs:label "Terraces"@en-gb ;
-  rdfs:comment "A `building:SpectatorAccommodation` that comprises banked, wide steps forming spectator accommodation with at least one open side.  In the UK this historically implied standing accommodation, but standing is now regulated as regulated “licensed standing”"@en-gb ;
+  rdfs:comment "A `building:SpectatorAccommodation` that comprises banked, wide steps forming spectator accommodation with at least one open side.  In the UK this historically implied standing accommodation, but standing is now regulated as 'licensed standing'"@en-gb ;
   rdfs:subClassOf building:SpectatorAccommodation .
 
 building:TelecommunicationsMast a rdfs:Class ;
@@ -572,6 +572,71 @@ building:Barrier a rdfs:Class ;
     rdfs:label "Barrier"@en-gb ;
     rdfs:comment "An `ies-ext:ArtificialFeature` that obstructs, directs, or controls movement of people, vehicles, or animals."@en-gb ;
   rdfs:subClassOf ies-ext:ArtificialFeature .
+
+########################## Utility Infrastructure ##############################
+# Structures supporting electrical transmission and distribution networks
+
+building:Pylon a rdfs:Class ;
+    rdfs:label "Pylon"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is a tall lattice tower used to support overhead electricity transmission lines. Part of the electricity transmission network infrastructure. Corresponds to OS NGD 'Electricity Pylon' classification in the str-fts-structure-3 collection."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:ElectricitySupportPole a rdfs:Class ;
+    rdfs:label "Electricity Support Pole"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is a pole used to support overhead electricity distribution lines, typically at lower voltages than pylons. Corresponds to OS NGD 'Electricity Support Pole' and 'Electricity Support Poles' classifications in the str-fts-structurepoint-1 collection."@en-gb ;
+    skos:altLabel "Electricity Pole"@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:ElectricityTransmissionLine a rdfs:Class ;
+    rdfs:label "Electricity Transmission Line"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` comprising conductors and supporting infrastructure used for the bulk transmission of electrical power at high voltages over long distances. Corresponds to OS NGD 'Electricity Transmission Lines' classification in the str-fts-structureline-1 collection."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:ElectricitySubStation a rdfs:Class ;
+    rdfs:label "Electricity Sub Station"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that contains electrical infrastructure for transforming and distributing electrical power."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:ElectricityDistributionSite a rdfs:Class ;
+    rdfs:label "Electricity Distribution Site"@en-gb ;
+    rdfs:comment "A `building:ElectricitySubStation` containing electrical distribution infrastructure, typically operating at lower voltage levels than main substations."@en-gb ;
+    rdfs:subClassOf building:ElectricitySubStation .
+
+building:MinorSubstation a rdfs:Class ;
+    rdfs:label "Minor Substation"@en-gb ;
+    rdfs:comment "A `building:ElectricitySubStation` that is a small electrical substation for local power distribution, often pole-mounted or in a small enclosure."@en-gb ;
+    rdfs:subClassOf building:ElectricitySubStation .
+
+########################## Storage Structures ##############################
+
+building:RoofedStorageTank a rdfs:Class ;
+    rdfs:label "Roofed Storage Tank"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is a tank with a roof or cover used for storing liquids or other materials. Corresponds to OS NGD 'Roofed Storage Tank' classification in the str-fts-structure-3 collection."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+########################## Transport Infrastructure ##############################
+
+building:Underpass a rdfs:Class ;
+    rdfs:label "Underpass"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that provides a passage underneath a road, railway, or other obstacle. Corresponds to OS NGD 'Underpass' classification in the str-fts-compoundstructure-2 collection."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+########################## Maritime and Transport Structures ##############################
+
+building:Pier a rdfs:Class ;
+    rdfs:label "Pier"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is a raised platform structure extending from the shore over water, used for mooring boats, fishing, or as a promenade. Corresponds to OS NGD 'Pier' classification in the str-fts-compoundstructure-2 collection."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:Tunnel a rdfs:Class ;
+    rdfs:label "Tunnel"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is an underground or underwater passage excavated or constructed through ground or rock, used for transportation or utility conduits. Corresponds to OS NGD roadstructure value 'In Tunnel' and railway structure types."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:Slipway a rdfs:Class ;
+    rdfs:label "Slipway"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is a sloping surface leading down to water, used for launching and retrieving boats or ships. Corresponds to OS NGD 'Slipway' classification in the lnd-fts-land-3 collection."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
 
 ############################## Smaller Artificial Features ####################################
 
@@ -868,7 +933,7 @@ building:ContinuousMechanicalExtractVentilation a rdfs:Class ;
     skos:altLabel "CMEV"@en-gb ;
     rdfs:comment "A `building:VentilationSystem` where the mechanical systems that extract air operate continuously."@en-gb ;
     rdfs:subClassOf building:VentilationSystem .
-    
+
 building:IntermittentExtractVentilation a rdfs:Class ;
     rdfs:label "Intermittent Extract Ventilation"@en-gb ;
     skos:altLabel "IEV"@en-gb ;
@@ -1247,7 +1312,7 @@ building:EnergyCarrierFlow a rdfs:Class ;
    rdfs:label "Energy Carrier Flow"@en-gb ;
    rdfs:comment "An `ies-ext:Flow` that consists of some energy carrier participating in an event"@en-gb ;
    ies:powertype building:ClassOfEnergyCarrierFlow ;
-   rdfs:subClassOf ies-ext:Flow . 
+   rdfs:subClassOf ies-ext:Flow .
 
 building:ClassOfEnergyCarrierFlow a rdfs:Class, ies:ClassOfClassOfElement ;
    rdfs:label "Class Of Energy Carrier Flow"@en-gb ;
@@ -1413,7 +1478,7 @@ building:FossilElectricityFlow a rdfs:Class, building:ClassOfEnergyCarrierFlow ;
 building:Emission a rdfs:Class ;
    rdfs:label "Emission"@en-gb ;
    rdfs:comment "An `ies-ext:Flow` that consists of matter released into the atmosphere as a by-product of some event - in our domain of interest, primarily of technical system operations"@en-gb ;
-   rdfs:subClassOf ies-ext:Flow . 
+   rdfs:subClassOf ies-ext:Flow .
 
 building:GreenhouseGasEmission a rdfs:Class ;
    rdfs:label "Greenhouse Gas Emission"@en-gb ;
@@ -1423,7 +1488,7 @@ building:GreenhouseGasEmission a rdfs:Class ;
 building:CarbonEmission a rdfs:Class ;
    rdfs:label "Carbon Emission"@en-gb ;
    rdfs:comment "A `building:Emission` that consists of carbon-based gases; carbon emissions are among the main causes of the greenhouse effect and of anthropogenic climate change more generally, although not all carbon-based gases contribute to that; among carbon emissions, the most impactful on atmosphere are carbon dioxide emissions and methane emissions"@en-gb ;
-   rdfs:subClassOf building:Emission . 
+   rdfs:subClassOf building:Emission .
 
 building:CO2Emission a rdfs:Class ;
    rdfs:label "CO2 Emission"@en-gb ;
@@ -1821,7 +1886,7 @@ building:AppraisalOfHeritage a rdfs:Class ;
     rdfs:label "Appraisal of Heritage"@en-gb ;
     rdfs:comment "A `building:TrustMarkAssessment` asserting the appraisal of the dwelling's heritage, architectural features, structure, construction and condition and the installed building services (ventilation, heating, hot water and lighting) in sufficient detail to establish the suitability of the dwelling for improvement"@en-gb ;
     rdfs:subClassOf building:TrustMarkAssessment .
- 
+
 building:EPCAssessment a rdfs:Class ;
     rdfs:label "UK Energy Performance Certificate (EPC) Assessment"@en-gb ;
     rdfs:comment "A `building:EnergyPerformanceAssessment` that assesses the various states of a building in the UK at the time of the assessment. "@en-gb ;
@@ -2248,6 +2313,269 @@ building:UKDomesticEPC_D a building:UkDomesticEnergyPerformanceBand  ;
     ] ;
     rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade D, corresponding to a `building:SAPRating` of between 55 and 68.  "@en-gb .
 
+########################## Natural Geographic Features ##############################
+#                                                                                   #
+# Natural geographic features as subclasses of ies:GeographicFeature               #
+# Added to support VISTA asset types for natural landscape elements                 #
+#                                                                                   #
+#####################################################################################
+
+building:Woodland a rdfs:Class ;
+    rdfs:label "Woodland"@en-gb ;
+    rdfs:comment "An `ies:GeographicFeature` that is an area of land covered predominantly with trees and undergrowth. Includes forests, copses, and other wooded areas."@en-gb ;
+    rdfs:subClassOf ies:GeographicFeature .
+
+building:OpenGrassland a rdfs:Class ;
+    rdfs:label "Open Grassland"@en-gb ;
+    rdfs:comment "An `ies:GeographicFeature` that is an area of land covered predominantly with grasses and herbaceous plants, with few or no trees. Includes meadows, pastures, and natural grassland areas."@en-gb ;
+    rdfs:subClassOf ies:GeographicFeature .
+
+building:Hill a rdfs:Class ;
+    rdfs:label "Hill"@en-gb ;
+    rdfs:comment "An `ies:GeographicFeature` that is a naturally raised area of land, smaller than a mountain but elevated above the surrounding terrain."@en-gb ;
+    rdfs:subClassOf ies:GeographicFeature .
+
+building:Lake a rdfs:Class ;
+    rdfs:label "Lake"@en-gb ;
+    rdfs:comment "An `ies:GeographicFeature` that is a body of fresh or salt water of considerable size, surrounded by land. A Lake is a type of waterbody distinguished by its enclosed nature."@en-gb ;
+    rdfs:subClassOf ies:GeographicFeature, building:Waterbody .
+
+########################## Site and Facility Types ##############################
+#                                                                               #
+# Primary types migrated from ies-building-classification.ttl                   #
+# These represent physical infrastructure and facilities as primary types       #
+# Instances can be double-typed with ies:Facility when the site aspect is      #
+# relevant                                                                      #
+#                                                                               #
+#################################################################################
+
+########################## Healthcare Facilities ##############################
+
+building:Hospital a rdfs:Class ;
+    rdfs:label "Hospital"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is a healthcare facility providing medical treatment, emergency care, surgical procedures, and related health services."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:AnimalTreatmentSite a rdfs:Class ;
+    rdfs:label "Animal Treatment Site"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is a facility providing veterinary medical treatment and care for animals."@en-gb ;
+    skos:altLabel "Veterinary Hospital"@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:NursingHome a rdfs:Class ;
+    rdfs:label "Nursing Home"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is a residential care facility providing accommodation and nursing care for elderly or infirm persons."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+########################## Education Facilities ##############################
+
+building:ChildrensNursery a rdfs:Class ;
+    rdfs:label "Children's Nursery"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is a nursery or early years educational facility for children below primary school age."@en-gb ;
+    skos:altLabel "Pre-School"@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:PrimarySchool a rdfs:Class ;
+    rdfs:label "Primary School"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is an educational facility for primary education, typically for children aged 4-11 years."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:SecondarySchool a rdfs:Class ;
+    rdfs:label "Secondary School"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is an educational facility for secondary education, typically for students aged 11-18 years."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:FurtherEducationCollege a rdfs:Class ;
+    rdfs:label "Further Education College"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is a facility for post-16 education and vocational training."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:TertiaryCollege a rdfs:Class ;
+    rdfs:label "Tertiary College"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is a facility for higher education and university-level programmes."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+########################## Telecommunications Facilities ##############################
+
+building:TelephoneExchange a rdfs:Class ;
+    rdfs:label "Telephone Exchange"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that contains telecommunications switching and routing equipment."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:TelecommunicationsFacility a rdfs:Class ;
+    rdfs:label "Telecommunications Facility"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that contains telecommunications infrastructure and equipment."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+########################## Water Infrastructure ##############################
+
+building:WaterDistribution a rdfs:Class ;
+    rdfs:label "Water Distribution"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that contains infrastructure for the distribution of potable water."@en-gb ;
+    skos:altLabel "Water Distribution Site"@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:WaterTreatment a rdfs:Class ;
+    rdfs:label "Water Treatment"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that contains facilities for the extraction and treatment of water for potable supply."@en-gb ;
+    skos:altLabel "Water Treatment Site"@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:WasteWaterTreatmentWorks a rdfs:Class ;
+    rdfs:label "Waste Water Treatment Works"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that contains facilities for the treatment of wastewater and sewage."@en-gb ;
+    skos:altLabel "Wastewater Treatment Site"@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:WasteDisposal a rdfs:Class ;
+    rdfs:label "Waste Disposal"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that contains facilities for the disposal or processing of waste materials."@en-gb ;
+    skos:altLabel "Waste Disposal Site"@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+########################## Energy Generation Facilities ##############################
+
+building:SolarPowerFacility a rdfs:Class ;
+    rdfs:label "Solar Power Facility"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that contains photovoltaic arrays or solar thermal equipment for electricity generation."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:BiomassPowerFacility a rdfs:Class ;
+    rdfs:label "Biomass Power Facility"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that contains facilities for generating electricity from biomass materials such as wood, agricultural residues, or organic waste."@en-gb ;
+    skos:altLabel "Biomass Power Station"@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:FossilFuelPowerFacility a rdfs:Class ;
+    rdfs:label "Fossil Fuel Power Facility"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that contains facilities for generating electricity from fossil fuels such as coal, oil, or natural gas."@en-gb ;
+    skos:altLabel "Oil Fired Power Generation Complex"@en-gb, "Coal Power Station"@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:GasDistributionFacility a rdfs:Class ;
+    rdfs:label "Gas Distribution Facility"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that contains infrastructure for the distribution of natural gas to consumers, including pressure reduction stations and metering equipment."@en-gb ;
+    skos:altLabel "Gas Distribution Complex"@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+########################## Emergency Services Facilities ##############################
+
+building:FireStation a rdfs:Class ;
+    rdfs:label "Fire Station"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that contains fire and rescue service facilities including vehicle storage, equipment, and crew accommodation."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:LifeboatStation a rdfs:Class ;
+    rdfs:label "Lifeboat Station"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that contains facilities for launching and maintaining lifeboats for maritime rescue operations."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+########################## Community and Leisure Facilities ##############################
+
+building:CommunityCentre a rdfs:Class ;
+    rdfs:label "Community Centre"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that contains facilities for community gatherings, meetings, and activities."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:SportsGround a rdfs:Class ;
+    rdfs:label "Sports Ground"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that contains facilities for outdoor sports activities including playing fields, pitches, and associated amenities."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:Stadium a rdfs:Class ;
+    rdfs:label "Stadium"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is a large sports venue with tiered seating for spectators."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:Crematorium a rdfs:Class ;
+    rdfs:label "Crematorium"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that contains facilities for the cremation of human remains and associated memorial services."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:Hotel a rdfs:Class ;
+    rdfs:label "Hotel"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is a commercial accommodation facility providing lodging and related hospitality services."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:Mortuary a rdfs:Class ;
+    rdfs:label "Mortuary"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that contains facilities for the temporary storage and preparation of deceased persons prior to burial or cremation."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+########################## Transport Facilities ##############################
+
+building:RailwayStation a rdfs:Class ;
+    rdfs:label "Railway Station"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that contains facilities for passenger rail services including platforms, ticket offices, and waiting areas."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:BusStation a rdfs:Class ;
+    rdfs:label "Bus Station"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that contains facilities for bus services including bays, waiting areas, and passenger amenities."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:PublicCarPark a rdfs:Class ;
+    rdfs:label "Public Car Park"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that provides parking facilities for vehicles available to the public."@en-gb ;
+    skos:altLabel "Car Park"@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:FillingStation a rdfs:Class ;
+    rdfs:label "Filling Station"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that contains facilities for dispensing motor vehicle fuels such as petrol or diesel."@en-gb ;
+    skos:altLabel "Petrol Station"@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:VehicleChargingSite a rdfs:Class ;
+    rdfs:label "Vehicle Charging Site"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that contains facilities for charging electric vehicles."@en-gb ;
+    skos:altLabel "EV Charging Station"@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+########################## Agriculture and Aquaculture Facilities ##############################
+
+building:Fishery a rdfs:Class ;
+    rdfs:label "Fishery"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that contains facilities for fish farming, aquaculture, or commercial fishing operations."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+building:Farmyard a rdfs:Class ;
+    rdfs:label "Farmyard"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is the central working area of a farm, typically containing agricultural buildings, storage facilities, and livestock enclosures."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+########################## Commercial and Industrial Facilities ##############################
+
+building:IndustrialPark a rdfs:Class ;
+    rdfs:label "Industrial Park"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is a designated area containing industrial and manufacturing facilities, typically with shared infrastructure and services."@en-gb ;
+    skos:altLabel "Industrial Estate"@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+########################## Maritime Facilities ##############################
+
+building:Quay a rdfs:Class ;
+    rdfs:label "Quay"@en-gb ;
+    rdfs:comment "An `ies-ext:ArtificialFeature` that is a solid wharf or platform along a waterfront for loading and unloading vessels."@en-gb ;
+    rdfs:subClassOf ies-ext:ArtificialFeature .
+
+########################## Natural Geographic Features (with functional designation) ##############################
+
+building:PublicParkOrGarden a rdfs:Class ;
+    rdfs:label "Public Park Or Garden"@en-gb ;
+    rdfs:comment "An `ies:GeographicFeature` that is an area of land set aside for public recreational use, including landscaped gardens, playgrounds, and open green spaces."@en-gb ;
+    rdfs:subClassOf ies:GeographicFeature .
+
+building:CountryPark a rdfs:Class ;
+    rdfs:label "Country Park"@en-gb ;
+    rdfs:comment "An `ies:GeographicFeature` that is a designated area of countryside for recreational use, typically featuring natural landscapes, walking trails, and visitor facilities."@en-gb ;
+    rdfs:subClassOf ies:GeographicFeature .
+
+building:NatureReserve a rdfs:Class ;
+    rdfs:label "Nature Reserve"@en-gb ;
+    rdfs:comment "An `ies:GeographicFeature` that is an area of land managed primarily for the conservation of wildlife, habitats, and natural features."@en-gb ;
+    rdfs:subClassOf ies:GeographicFeature .
+
 ######################### Properties ###########################
 
 building:hasRoofingArea a owl:ObjectProperty ;
@@ -2407,7 +2735,7 @@ building:hasDomicileIn a owl:ObjectProperty ;
 building:residesIn a owl:ObjectProperty ;
     rdfs:label "Resides In"@en-gb ;
     rdfs:domain ies:PersonState ;
-    rdfs:range ies:Location ; 
+    rdfs:range ies:Location ;
     rdfs:comment "A `building:hasDomicileIn` connecting a `ies:PersonState` to an `ies:Location` in which they live."@en-gb ;
     rdfs:subPropertyOf building:hasDomicileIn .
 

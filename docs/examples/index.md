@@ -103,3 +103,162 @@ This section provides practical examples demonstrating how to utilise the IES Bu
 ```
 {% include-markdown "../examples/illustration15.ttl" %}
 ```
+
+---
+
+# OS National Geographic Database (OS NGD) Integration Examples
+
+The following examples demonstrate the IES Building ontology patterns for integrating Ordnance Survey National Geographic Database (OS NGD) Feature Collections. These examples use real data from the VISTA system (Isle of Wight) with actual GeoSPARQL geometries.
+
+## Phase 1A: Structure and Building Patterns
+
+Phase 1A covers the OS NGD Building, Site, and Structure Feature Collections, demonstrating two primary patterns:
+
+1. **Site with Orthogonal Classification**: Features typed as `ies-ext:Site` with classification instances indicating their function (e.g., `blg-class:Hotel`)
+2. **Physical Structure as Primary Type**: Features typed directly as physical structure classes (e.g., `building:Pylon`, `building:Bridge`) which are subclasses of `ies-ext:ArtificialFeature`
+
+### Site Classification Examples
+
+These examples demonstrate the pattern where a feature is typed as `ies-ext:Site` and classified using `blg-class:*` classification instances. This separates WHAT something physically IS (a Site) from HOW it is USED or CLASSIFIED.
+
+#### Hotel Site (Old Park Hotel)
+
+```
+{% include-markdown "../examples/ex-osngd-hotel.ttl" %}
+```
+
+#### Public Park (Puckpool Park)
+
+```
+{% include-markdown "../examples/ex-osngd-public-park.ttl" %}
+```
+
+#### Country Park (Fort Victoria Country Park)
+
+```
+{% include-markdown "../examples/ex-osngd-country-park.ttl" %}
+```
+
+#### Industrial Park (Langbridge Business Centre)
+
+```
+{% include-markdown "../examples/ex-osngd-industrial-park.ttl" %}
+```
+
+#### Fire Station (Freshwater Fire Station)
+
+```
+{% include-markdown "../examples/ex-osngd-fire-station.ttl" %}
+```
+
+#### Electricity Substation (Shanklin Minor Substation)
+
+```
+{% include-markdown "../examples/ex-osngd-substation.ttl" %}
+```
+
+#### Solar Power Facility (Newtown Solar Farm)
+
+```
+{% include-markdown "../examples/ex-osngd-solar-power.ttl" %}
+```
+
+#### Wastewater Treatment Works (Sandown)
+
+```
+{% include-markdown "../examples/ex-osngd-wastewater.ttl" %}
+```
+
+### Physical Structure Examples
+
+These examples demonstrate the pattern where a feature is typed directly as a physical structure class (subclass of `ies-ext:ArtificialFeature`). This is used when the primary identity of the feature is its physical form rather than its site function.
+
+#### Transmission Pylon (Wootton)
+
+```
+{% include-markdown "../examples/ex-osngd-pylon.ttl" %}
+```
+
+#### Bridge (Newtown Bridge)
+
+```
+{% include-markdown "../examples/ex-osngd-bridge.ttl" %}
+```
+
+#### Pier (Ryde Pier)
+
+```
+{% include-markdown "../examples/ex-osngd-pier.ttl" %}
+```
+
+---
+
+## SPARQL Queries for OS NGD Examples
+
+The following SPARQL queries demonstrate how to query the patterns shown in the Phase 1A examples. These queries can be run against any triple store containing IES Building data.
+
+### Query 01: List All Classified Sites
+
+Finds all Sites that have been given an orthogonal classification.
+
+```sparql
+{% include-markdown "../examples/queries/osngd-01-list-all-sites.rq" %}
+```
+
+### Query 02: Find Physical Structures by Type
+
+Finds physical infrastructure using the Primary Type pattern.
+
+```sparql
+{% include-markdown "../examples/queries/osngd-02-find-physical-structures.rq" %}
+```
+
+### Query 03: Find Emergency Services Sites
+
+Finds sites classified as emergency services facilities (Fire Stations, Police Stations, etc.).
+
+```sparql
+{% include-markdown "../examples/queries/osngd-03-emergency-services.rq" %}
+```
+
+### Query 04: Find Utility Infrastructure
+
+Finds utility infrastructure including both Sites (substations) and Structures (pylons).
+
+```sparql
+{% include-markdown "../examples/queries/osngd-04-utility-infrastructure.rq" %}
+```
+
+### Query 05: Find Recreation Sites
+
+Finds recreational facilities including public parks and country parks.
+
+```sparql
+{% include-markdown "../examples/queries/osngd-05-recreation-sites.rq" %}
+```
+
+### Query 06: GeoSPARQL Spatial Queries
+
+Demonstrates GeoSPARQL operations for extracting and analysing geometries.
+
+```sparql
+{% include-markdown "../examples/queries/osngd-06-geosparql-spatial.rq" %}
+```
+
+### Query 07: Find Commercial and Industrial Sites
+
+Finds commercial and industrial facilities including hotels and industrial parks.
+
+```sparql
+{% include-markdown "../examples/queries/osngd-07-commercial-sites.rq" %}
+```
+
+### Query 08: Compare Classification Patterns
+
+Demonstrates the distinction between the two classification patterns:
+- **Site + Classifier**: Features typed as `ies-ext:Site` with a `blg-class:*` classifier
+- **Primary Type**: Features typed directly as physical structure classes
+
+```sparql
+{% include-markdown "../examples/queries/osngd-08-pattern-comparison.rq" %}
+```
