@@ -58,7 +58,7 @@ The NGD classifiers generally applies at the level of `building:Site` and `build
 
 **label:** ClassOfRoofingByMaterial
 
-**comment:** The powertype of `building:Roofing` by the primary constituent material
+**comment:** The powertype of `building:Roofing` by the primary constituent material.
 
 
 We provide the following built-in values:
@@ -67,6 +67,64 @@ We provide the following built-in values:
 - blg-class:ClayRoofing
 
 - blg-class:StoneRoofing
+
+
+
+
+## blg-class:ConcreteOrWaterproofMembraneRoofing
+
+
+
+**label:** Concrete Or Waterproof Membrane Roofing
+
+**comment:** A roofing that is either made of concrete or consists of a solid surface covered with a continuous water-tight barrier
+
+
+
+### building:ClassOfRoofingByMaterial
+
+
+**label:** ClassOfRoofingByMaterial
+
+**comment:** The powertype of `building:Roofing` by the primary constituent material.
+
+
+We provide the following built-in values:
+
+
+- blg-class:ConcreteRoofing
+
+- blg-class:WaterproofMembraneRoofing
+
+- blg-class:BitumenRoofing
+
+
+
+
+## blg-class:DoubleGlazed
+
+
+
+**label:** Double Glazed
+
+**comment:** A Glazing specification that has two panes of glass
+
+
+
+### building:ClassOfGlazingByPaneCount
+
+
+**label:** ClassOfGlazingByPaneCount
+
+**comment:** The powertype of `building:Glazing` based on the number of panes of glass.
+
+
+We provide the following built-in values:
+
+
+- blg-class:DoubleGlazedBefore2002
+
+- blg-class:DoubleGlazedAfter2002
 
 
 
@@ -86,7 +144,7 @@ We provide the following built-in values:
 
 **label:** ClassOfRoofingByMaterial
 
-**comment:** The powertype of `building:Roofing` by the primary constituent material
+**comment:** The powertype of `building:Roofing` by the primary constituent material.
 
 
 We provide the following built-in values:
@@ -95,6 +153,120 @@ We provide the following built-in values:
 - blg-class:GlassRoofing
 
 - blg-class:PolycarbonateRoofing
+
+
+
+
+## blg-class:GraniteOrWhinstoneWalling
+
+
+
+**label:** Granite or Whinstone Walling
+
+**comment:** A stone walling that is made of either granite or whinstone blocks bonded together with mortar
+
+
+
+### building:ClassOfWallingByMaterial
+
+
+**label:** Class Of Walling By Material
+
+**comment:** The powertype of  `building:Walling` By the primary material.
+
+
+We provide the following built-in values:
+
+
+- blg-class:GraniteWalling
+
+- blg-class:WhinstoneWalling
+
+
+
+
+## blg-class:MasonryWalling
+
+
+
+**label:** Brick Or Concrete Or Stone Walling
+
+**comment:** A walling that is made of bricks or stones or concrete blocks bound together with mortar
+
+
+
+### building:ClassOfWallingByMaterial
+
+
+**label:** Class Of Walling By Material
+
+**comment:** The powertype of  `building:Walling` By the primary material.
+
+
+We provide the following built-in values:
+
+
+- blg-class:BrickWalling
+
+- blg-class:ConcreteWalling
+
+- blg-class:StoneWalling
+
+
+
+
+## blg-class:StoneOrLimestoneWalling
+
+
+
+**label:** Stone or Limestone Walling
+
+**comment:** A walling that is made of either stone in general or specifically limestone
+
+
+
+### building:ClassOfWallingByMaterial
+
+
+**label:** Class Of Walling By Material
+
+**comment:** The powertype of  `building:Walling` By the primary material.
+
+
+We provide the following built-in values:
+
+
+- blg-class:LimestoneWalling
+
+
+
+
+## blg-class:StoneWalling
+
+
+
+**label:** Stone Walling
+
+**comment:** A walling that is made of blocks of stone glued together with mortar
+
+
+
+### building:ClassOfWallingByMaterial
+
+
+**label:** Class Of Walling By Material
+
+**comment:** The powertype of  `building:Walling` By the primary material.
+
+
+We provide the following built-in values:
+
+
+- blg-class:StoneOrLimestoneWalling
+
+- blg-class:SandstoneWalling
+
+- blg-class:GraniteOrWhinstoneWalling
 
 
 
@@ -114,7 +286,7 @@ We provide the following built-in values:
 
 **label:** ClassOfRoofingByMaterial
 
-**comment:** The powertype of `building:Roofing` by the primary constituent material
+**comment:** The powertype of `building:Roofing` by the primary constituent material.
 
 
 We provide the following built-in values:
@@ -140,7 +312,7 @@ We provide the following built-in values:
 
 **label:** Class of Access Point by Access Mode
 
-**comment:** The powertype of `building:AccessPoint` by the mode(s) permitted at the access point (pedestrian, vehicular, or both), aligned to OS NGD accessmodevalue.
+**comment:** The powertype of `building:AccessPoint` by the mode(s) permitted at the access point (pedestrian, vehicular, or both), aligned to OS NGD `accessmodevalue`.
 
 
 We provide the following built-in values:
@@ -193,6 +365,36 @@ We provide the following built-in values:
 - blg-class:AccessPointObstructedByRamp
 
 - blg-class:AccessPointObstructedByStairs
+
+
+
+
+## building:BiofuelFlow
+
+
+
+**label:** Biofuel Flow
+
+**comment:** A `building:RenewableEnergyCarrierFlow` that consists of matter deriving from organic elements, such as wood, crops, or organic waste
+
+
+
+### building:ClassOfEnergyCarrierFlow
+
+
+**label:** Class Of Energy Carrier Flow
+
+**comment:** The powertype of `building:EnergyCarrierFlow`
+
+
+We provide the following built-in values:
+
+
+- building:BiomassFlow
+
+- building:BiogasFlow
+
+- building:LiquidBiofuelFlow
 
 
 
@@ -353,7 +555,7 @@ We provide the following built-in values:
 ### building:ClassOfBuildingUnitByDwellingType
 
 
-**label:** Dwelling Type
+**label:** Accommodation Type
 
 **comment:** The powertype of `building:BuildingUnit` that defines the dwelling type of a Building Unit.
 
@@ -429,60 +631,96 @@ We provide the following built-in values:
 
 
 
-## building:ConcreteOrWaterproofMembraneRoofing
+## building:CoalFlow
 
 
 
-**label:** None
+**label:** Coal Flow
 
-**comment:** None
-
-
-
-### building:ClassOfRoofingByMaterial
-
-
-**label:** ClassOfRoofingByMaterial
-
-**comment:** The powertype of `building:Roofing` by the primary constituent material
-
-
-We provide the following built-in values:
-
-
-- blg-class:ConcreteRoofing
-
-- blg-class:WaterproofMembraneRoofing
-
-- blg-class:BitumenRoofing
+**comment:** A `building:MineralFuelFlow` that consists of coal, that is, a solid material that has more than 50 percent by mass or 70 percent by volume of carbonaceous matter produced by the compaction and hardening of altered plant remains
 
 
 
-
-## building:DoubleGlazed
-
+### building:ClassOfEnergyCarrierFlow
 
 
-**label:** None
+**label:** Class Of Energy Carrier Flow
 
-**comment:** None
-
-
-
-### building:ClassOfGlazingByPaneCount
-
-
-**label:** ClassOfGlazingByPaneCount
-
-**comment:** The powertype of `building:Glazing` based on the number of panes of glass.
+**comment:** The powertype of `building:EnergyCarrierFlow`
 
 
 We provide the following built-in values:
 
 
-- blg-class:DoubleGlazedBefore2002
+- building:AnthraciteFlow
 
-- blg-class:DoubleGlazedAfter2002
+- building:SmokelessCoalFlow
+
+- building:BituminousCoalFlow
+
+
+
+
+## building:ElectricityFlow
+
+
+
+**label:** Electricity Flow
+
+**comment:** A `building:EnergyCarrierFlow` that consists of electricity, that is, electrons that move across a conductor; electricity per se is neither renewable nor non-renewable, but it can be renewable or non-renewable depending on the primary energy source that is used for its generation
+
+
+
+### building:ClassOfEnergyCarrierFlow
+
+
+**label:** Class Of Energy Carrier Flow
+
+**comment:** The powertype of `building:EnergyCarrierFlow`
+
+
+We provide the following built-in values:
+
+
+- building:SolarElectricityFlow
+
+- building:GeothermalElectricityFlow
+
+- building:WindGeneratedElectricityFlow
+
+- building:HydroElectricityFlow
+
+
+
+
+## building:EnergyCarrierFlow
+
+
+
+**label:** Energy Carrier Flow
+
+**comment:** An `ies-ext:Flow` that consists of some energy carrier participating in an event
+
+
+
+### building:ClassOfEnergyCarrierFlow
+
+
+**label:** Class Of Energy Carrier Flow
+
+**comment:** The powertype of `building:EnergyCarrierFlow`
+
+
+We provide the following built-in values:
+
+
+- building:RenewableEnergyCarrierFlow
+
+- building:NonRenewableEnergyCarrierFlow
+
+- building:PartlyRenewableEnergyCarrierFlow
+
+- building:ElectricityFlow
 
 
 
@@ -510,7 +748,7 @@ We provide the following built-in values:
 
 **label:** Class Of Flooring By Construction
 
-**comment:** The powertype of `building:Roofing` By Construction
+**comment:** The powertype of `building:Roofing` By Construction.
 
 
 We provide the following built-in values:
@@ -531,7 +769,7 @@ We provide the following built-in values:
 
 **label:** Class Of Flooring By Insulation
 
-**comment:** The powertype of `building:Roofing` By Insulation
+**comment:** The powertype of `building:Roofing` By Insulation.
 
 
 We provide the following built-in values:
@@ -657,6 +895,176 @@ We provide the following built-in values:
 - blg-class:UKCtrl_2204
 
 - blg-class:UKCtrl_2106
+
+
+
+
+## building:HeatingOilFlow
+
+
+
+**label:** Heating Oil Flow
+
+**comment:** A `building:MineralFuelFlow` that consists of some petroleum-based oil that is typically used for fuelling heating systems
+
+
+
+### building:ClassOfEnergyCarrierFlow
+
+
+**label:** Class Of Energy Carrier Flow
+
+**comment:** The powertype of `building:EnergyCarrierFlow`
+
+
+We provide the following built-in values:
+
+
+- building:KeroseneFlow
+
+
+
+
+## building:LiquidBiofuelFlow
+
+
+
+**label:** Liquid Biofuel Flow
+
+**comment:** A `building:BiofuelFlow` that comes in a liquid aggregation state
+
+
+
+### building:ClassOfEnergyCarrierFlow
+
+
+**label:** Class Of Energy Carrier Flow
+
+**comment:** The powertype of `building:EnergyCarrierFlow`
+
+
+We provide the following built-in values:
+
+
+- building:BiodieselFlow
+
+- building:FAMEFlow
+
+
+
+
+## building:MineralFuelFlow
+
+
+
+**label:** Mineral Fuel Flow
+
+**comment:** A `building:EnergyCarrierFlow`n that consists of naturally occurring, energy-rich matter coming from the Earth's crust
+
+
+
+### building:ClassOfEnergyCarrierFlow
+
+
+**label:** Class Of Energy Carrier Flow
+
+**comment:** The powertype of `building:EnergyCarrierFlow`
+
+
+We provide the following built-in values:
+
+
+- building:CoalFlow
+
+- building:NaturalGasFlow
+
+- building:LPGFlow
+
+- building:HeatingOilFlow
+
+
+
+
+## building:NonRenewableEnergyCarrierFlow
+
+
+
+**label:** Non-Renewable Energy Carrier Flow
+
+**comment:** A `building:EnergyCarrierFlow` consisting of a source that cannot be replenished at a faster rate than it is consumed
+
+
+
+### building:ClassOfEnergyCarrierFlow
+
+
+**label:** Class Of Energy Carrier Flow
+
+**comment:** The powertype of `building:EnergyCarrierFlow`
+
+
+We provide the following built-in values:
+
+
+- building:MineralFuelFlow
+
+- building:NuclearElectricityFlow
+
+- building:FossilElectricityFlow
+
+
+
+
+## building:PartlyRenewableEnergyCarrierFlow
+
+
+
+**label:** Partly Renewable Energy Carrier Flow
+
+**comment:** A `building:EnergyCarrierFlow` consisting of a mixture of different sources, of which some are renewable and some non-renewable
+
+
+
+### building:ClassOfEnergyCarrierFlow
+
+
+**label:** Class Of Energy Carrier Flow
+
+**comment:** The powertype of `building:EnergyCarrierFlow`
+
+
+We provide the following built-in values:
+
+
+- building:B30KFlow
+
+
+
+
+## building:RenewableEnergyCarrierFlow
+
+
+
+**label:** Renewable Energy Carrier Flow
+
+**comment:** A `building:EnergyCarrierFlow` consisting of a source that can be replenished at a faster rate than it is consumed
+
+
+
+### building:ClassOfEnergyCarrierFlow
+
+
+**label:** Class Of Energy Carrier Flow
+
+**comment:** The powertype of `building:EnergyCarrierFlow`
+
+
+We provide the following built-in values:
+
+
+- building:WoodFlow
+
+- building:BiofuelFlow
 
 
 
@@ -839,7 +1247,7 @@ We provide the following built-in values:
 
 **label:** ClassOfRoofingByMaterial
 
-**comment:** The powertype of `building:Roofing` by the primary constituent material
+**comment:** The powertype of `building:Roofing` by the primary constituent material.
 
 
 We provide the following built-in values:
@@ -868,6 +1276,21 @@ We provide the following built-in values:
 - blg-class:TileRoofing
 
 - blg-class:SheetRoofing
+
+
+
+### building:ClassOfRoofingByShape
+
+
+**label:** ClassOfRoofingByMaterial
+
+**comment:** The powertype of `building:Roofing` by the shape of the roof.
+
+
+We provide the following built-in values:
+
+
+- blg-class:MixedRoofing
 
 
 
@@ -913,7 +1336,7 @@ We provide the following built-in values:
 
 **label:** Class Of Walling By Insulation
 
-**comment:** The powertype of  `building:Walling` By Insulation
+**comment:** The powertype of  `building:Walling` By Insulation.
 
 
 We provide the following built-in values:
@@ -932,6 +1355,73 @@ We provide the following built-in values:
 - blg-class:NoInsulationInWalling
 
 - blg-class:PartiallyInsulatedWalling
+
+
+
+### building:ClassOfWallingByMaterial
+
+
+**label:** Class Of Walling By Material
+
+**comment:** The powertype of  `building:Walling` By the primary material.
+
+
+We provide the following built-in values:
+
+
+- blg-class:MasonryWalling
+
+- blg-class:TimberFrameWalling
+
+- blg-class:SteelFrameWalling
+
+- blg-class:GlassWalling
+
+- blg-class:PolycarbonateWalling
+
+- blg-class:BrickCladWalling
+
+- blg-class:SolidBrickWalling
+
+- blg-class:SlateCladWalling
+
+- blg-class:TimberCladWalling
+
+- blg-class:FibreCementCladWalling
+
+- blg-class:MetalCladWalling
+
+- blg-class:CobWalling
+
+
+
+
+## building:WoodFlow
+
+
+
+**label:** Wood Flow
+
+**comment:** A `building:RenewableEnergyCarrierFlow` that consists of wood, that is, the strengthening and nutrient-conducting tissues of trees, lianas, and shrubs
+
+
+
+### building:ClassOfEnergyCarrierFlow
+
+
+**label:** Class Of Energy Carrier Flow
+
+**comment:** The powertype of `building:EnergyCarrierFlow`
+
+
+We provide the following built-in values:
+
+
+- building:WoodLogsFlow
+
+- building:WoodChipsFlow
+
+- building:WoodPelletsFlow
 
 
 
@@ -965,6 +1455,159 @@ We provide the following built-in values:
 
 
 
+### building:ClassOfStructureByUse
+
+
+**label:** Class Of Structure By Use
+
+**comment:** The powertype of `ies:Structure` by its primary functional use.
+
+
+We provide the following built-in values:
+
+
+- blg-class:AgricultureAndAquacultureStructure
+
+- blg-class:MedicalOrHealthStructure
+
+- blg-class:MixedUseStructure
+
+- blg-class:ConstructionTransitionalStructure
+
+- blg-class:ConstructionStructure
+
+- blg-class:ResidentialStructure
+
+- blg-class:UnknownNaturalStructure
+
+- blg-class:UtilitiesAndEnvironmentalProtectionStructure
+
+- blg-class:UnknownArtificialStructure
+
+- blg-class:SportsAndRecreationStructure
+
+- blg-class:GovernmentOrPublicAdministrationStructure
+
+- blg-class:HistoricOrHeritageStructure
+
+- blg-class:HospitalityAndTemporaryStayStructure
+
+- blg-class:EducationStructure
+
+- blg-class:DefenceStructure
+
+- blg-class:AttractionOrActivityStructure
+
+- blg-class:CommercialAnimalServicesStructure
+
+- blg-class:CommercialDistributionOrStorageStructure
+
+- blg-class:CommercialOtherStructure
+
+- blg-class:CommercialIndustrialOrManufacturingStructure
+
+- blg-class:CommercialRetailStructure
+
+- blg-class:CommunityEmergencyServicesStructure
+
+- blg-class:CommunityFuneralServicesStructure
+
+- blg-class:CommunityOtherStructure
+
+- blg-class:CommunityReligiousStructure
+
+- blg-class:AirTransportStructure
+
+- blg-class:WaterTransportStructure
+
+- blg-class:RoadTrackOrPathTransportStructure
+
+- blg-class:RailTransportStructure
+
+
+
+
+## ies:Organisation
+
+
+
+**label:** Organisation
+
+**comment:** A ResponsibleActor that is a group of people formed for one or more of purposes – e.g. government organisations, educational organisations, terrorists organisations, religious organisations, etc.
+
+
+
+### ies:ClassOfOrganisation
+
+
+**label:** Class Of Organisation
+
+**comment:** The set of all subclasses of `ies:Organisation`.
+
+
+We provide the following built-in values:
+
+
+- ies-ext:Family
+
+
+
+
+## ies:PersonState
+
+
+
+**label:** Person State
+
+**comment:** A temporal state of a Person
+
+
+
+### ies-ext:ClassOfPersonStateByAge
+
+
+**label:** Class Of Person State By Age
+
+**comment:** A class of person states that groups person states according to their age
+
+
+We provide the following built-in values:
+
+
+- ies-ext:Adult
+
+- ies-ext:Child
+
+
+
+
+## ies:ResponsibleActorState
+
+
+
+**label:** Responsible Actor State
+
+**comment:** A temporal state of a ResponsibleActor
+
+Note:  this is the superclass of ResponsibleActor (the whole life person or organisation) because the whole-life state is just a special case of a ResponsibleActorState. This pattern is true for all states. 
+
+
+
+### ies:ClassOfResponsibleActorState
+
+
+**label:** Class Of Responsible Actor State
+
+**comment:** A ClassOfState that is the powertype of ResponsibleActorState 
+
+
+We provide the following built-in values:
+
+
+- ies-ext:Member
+
+
+
 
 ## None
 
@@ -976,12 +1619,53 @@ We provide the following built-in values:
 
 
 
+### building:SAPRatingValue
+
+
+**label:** SAP Rating Value
+
+**comment:** A `ies-ext:QuantityValue` that is the result of the SAP Rating Calculation
+
+
+We provide the following built-in values:
+
+
+- _:n4b8fc52b53d8417790d6353674d1e4c0b2
+
+- _:n4b8fc52b53d8417790d6353674d1e4c0b3
+
+- _:n4b8fc52b53d8417790d6353674d1e4c0b5
+
+- _:n4b8fc52b53d8417790d6353674d1e4c0b6
+
+- _:n4b8fc52b53d8417790d6353674d1e4c0b8
+
+- _:n4b8fc52b53d8417790d6353674d1e4c0b9
+
+- _:n4b8fc52b53d8417790d6353674d1e4c0b11
+
+- _:n4b8fc52b53d8417790d6353674d1e4c0b12
+
+- _:n4b8fc52b53d8417790d6353674d1e4c0b14
+
+- _:n4b8fc52b53d8417790d6353674d1e4c0b15
+
+- _:n4b8fc52b53d8417790d6353674d1e4c0b17
+
+- _:n4b8fc52b53d8417790d6353674d1e4c0b18
+
+- _:n4b8fc52b53d8417790d6353674d1e4c0b20
+
+- _:n4b8fc52b53d8417790d6353674d1e4c0b21
+
+
+
 ### building:UkDomesticEnergyPerformanceBand
 
 
 **label:** A `building:EnergyPerformanceBand
 
-**comment:** A `building:EnergyPerforanceBand` according to UK Domestic SAP
+**comment:** A `building:EnergyPerformanceBand` according to UK Domestic SAP.  Note that values tested are rounded before being tested against the band.
 
 
 We provide the following built-in values:
