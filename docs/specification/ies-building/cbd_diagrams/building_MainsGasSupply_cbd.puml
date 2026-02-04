@@ -10,8 +10,8 @@ note bottom of "MainsGasSupply": 'label:\nMains Gas Supply'
 package ies {
 class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
 }
-"MainsGasSupply" -[#blue]up-|> "EnergySupply"
 "EnergySupply" -[#blue]up-|> "Event"
+"MainsGasSupply" -[#blue]up-|> "EnergySupply"
 
 hide members
 @enduml

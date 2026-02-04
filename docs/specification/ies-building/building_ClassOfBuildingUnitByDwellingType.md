@@ -1,6 +1,6 @@
 # building:ClassOfBuildingUnitByDwellingType
 
-**Label(s):** Accomodation Type, Dwelling Type
+**Label(s):** Accommodation Type, Dwelling Type
 
 **Comment(s):**
 - The powertype of `building:BuildingUnit` that defines the dwelling type of a Building Unit.

@@ -2,6 +2,9 @@
 
 **Label(s):** Upgrade windows (double/triple glazing)
 
+**Comment(s):**
+- A `building:EnergyEfficiencyProject` to improve the thermal performance of windows in a building by installing double or triple glazing.
+
 ## rdf:type
 
 - rdfs:Class

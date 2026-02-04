@@ -3,7 +3,7 @@
 **Label(s):** Water Transport Structure
 
 **Comment(s):**
-- A `ies:Structure` that is primarily used for water transport purposes, such as ports, docks, or marinas.
+- A `ies-ext:Structure` that is primarily used for water transport purposes, such as ports, docks, or marinas.
 
 ## rdf:type
 

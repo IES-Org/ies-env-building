@@ -3,7 +3,7 @@
 **Label(s):** Wood Flow
 
 **Comment(s):**
-- A `building:RenewableEnergyCarrierFlow` that consists of wood, that is, the streghtening and nutrient-conducting tissues of trees, lianas, and shrubs
+- A `building:RenewableEnergyCarrierFlow` that consists of wood, that is, the strengthening and nutrient-conducting tissues of trees, lianas, and shrubs
 
 **Super Class Of:**
 

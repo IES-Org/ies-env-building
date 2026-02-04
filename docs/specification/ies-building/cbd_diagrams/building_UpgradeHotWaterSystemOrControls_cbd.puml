@@ -3,17 +3,18 @@ skinparam linetype ortho
 top to bottom direction 
 package building {
 class "UpgradeHotWaterSystemOrControls" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
+class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
 class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
 class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
-class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
-note bottom of "UpgradeHotWaterSystemOrControls": 'label:\nUpgrade hot water system / controls'
 note bottom of "UpgradeHotWaterSystemOrControls": 'note:\nCoverage: Both. PAS/TM: Hot water; RdSAP: Efficient water\nheating / controls where supported.'
+note bottom of "UpgradeHotWaterSystemOrControls": 'label:\nUpgrade hot water system / controls'
+note bottom of "UpgradeHotWaterSystemOrControls": 'comment:\nA `building:EnergyEfficiencyProject` to upgrade the hot\nwater system or its controls in a building.'
 }
 package ies {
 class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
 }
-"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
 "UpgradeHotWaterSystemOrControls" -[#blue]up-|> "EnergyEfficiencyProject"
+"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
 "RenovationProject" -[#blue]up-|> "ConstructionProject"
 "ConstructionProject" -[#blue]up-|> "Event"
 

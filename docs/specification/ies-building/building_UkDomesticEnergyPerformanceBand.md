@@ -3,7 +3,7 @@
 **Label(s):** A `building:EnergyPerformanceBand
 
 **Comment(s):**
-- A `building:EnergyPerforanceBand` according to UK Domestic SAP
+- A `building:EnergyPerformanceBand` according to UK Domestic SAP.  Note that values tested are rounded before being tested against the band.
 
 ## rdf:type
 

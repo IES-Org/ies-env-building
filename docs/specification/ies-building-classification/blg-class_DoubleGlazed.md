@@ -5,6 +5,12 @@
 **Comment(s):**
 - A Glazing specification that has two panes of glass
 
+**Super Class Of:**
+
+- [blg-class:DoubleGlazedBefore2002](../blg-class_DoubleGlazedBefore2002/)
+
+- [blg-class:DoubleGlazedAfter2002](../blg-class_DoubleGlazedAfter2002/)
+
 ## rdf:type
 
 - building:ClassOfGlazingByPaneCount

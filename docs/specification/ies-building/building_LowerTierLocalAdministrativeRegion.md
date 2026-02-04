@@ -9,10 +9,6 @@
 
 - [building:EnglishDistrict](../building_EnglishDistrict/)
 
-- [building:CivilParish](../building_CivilParish/)
-
-- [building:WelshCommunityArea](../building_WelshCommunityArea/)
-
 - [building:CivilParishOrCommunityArea](../building_CivilParishOrCommunityArea/)
 
 ## rdf:type

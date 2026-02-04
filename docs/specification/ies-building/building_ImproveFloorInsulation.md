@@ -2,6 +2,9 @@
 
 **Label(s):** Improve floor insulation
 
+**Comment(s):**
+- A `building:EnergyEfficiencyProject` to enhance the thermal insulation of floors in a building.
+
 ## rdf:type
 
 - rdfs:Class

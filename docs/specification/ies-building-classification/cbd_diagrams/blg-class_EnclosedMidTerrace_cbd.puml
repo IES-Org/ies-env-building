@@ -1,25 +1,25 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+package classification {
+class "EnclosedMidTerrace" << (2,#ccccff) building:BuildingUnit >> #ebe134;text:000000
+note bottom of "EnclosedMidTerrace": 'comment:\nA Building Unit that is not at the end of a row, but has one\nrather than two external walls. This could be through some\naddition like a conservatory.'
+note bottom of "EnclosedMidTerrace": 'label:\nEnclosed Mid Terrace'
 }
 package building {
 class "BuildingUnit" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 class "ClassOfBuildingUnitByBuiltForm" << (C,#ccccff) building:ClassOfBuildingUnit >> #34a5eb;text:000000
 }
-package classification {
-class "EnclosedMidTerrace" << (2,#ccccff) building:BuildingUnit >> #ebe134;text:000000
-note bottom of "EnclosedMidTerrace": 'label:\nEnclosed Mid Terrace'
-note bottom of "EnclosedMidTerrace": 'comment:\nA Building Unit that is not at the end of a row, but has one\nrather than two external walls. This could be through some\naddition like a conservatory.'
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
-"EnclosedMidTerrace" -[#blue]up-|> "BuildingUnit"
 "EnclosedMidTerrace" -[#red,dashed]up-> "ClassOfBuildingUnitByBuiltForm"
 "BuildingUnit" -[#blue]up-|> "ArtificialFeature"
 "ArtificialFeature" -[#blue]up-|> "Location"
+"EnclosedMidTerrace" -[#blue]up-|> "BuildingUnit"
 
 hide members
 @enduml

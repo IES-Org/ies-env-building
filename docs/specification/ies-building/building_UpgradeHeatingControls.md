@@ -2,6 +2,9 @@
 
 **Label(s):** Upgrade heating controls (programmer/room stat/TRVs/zoning/compensation)
 
+**Comment(s):**
+- A `building:EnergyEfficiencyProject` to improve the heating controls in a building, such as by installing a programmer, room thermostat, thermostatic radiator valves (TRVs), zoning controls, or weather compensation controls.
+
 ## rdf:type
 
 - rdfs:Class

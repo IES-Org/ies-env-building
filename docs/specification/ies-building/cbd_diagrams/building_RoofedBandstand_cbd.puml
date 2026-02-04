@@ -1,20 +1,20 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+package building {
+class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "RoofedBandstand" << (C,#ccccff) building:Building >> #ebe134;text:000000
+note bottom of "RoofedBandstand": 'label:\nRoofed Bandstand'
+note bottom of "RoofedBandstand": 'comment:\nA `building:Building` that is a roofed performance platform,\ntypically open at the sides, for public musical events.'
 }
 package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
-package building {
-class "RoofedBandstand" << (C,#ccccff) building:Building >> #ebe134;text:000000
-class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "RoofedBandstand": 'comment:\nA `building:Building` that is a roofed performance platform,\ntypically open at the sides, for public musical events.'
-note bottom of "RoofedBandstand": 'label:\nRoofed Bandstand'
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
-"ArtificialFeature" -[#blue]up-|> "Location"
 "Building" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
 "RoofedBandstand" -[#blue]up-|> "Building"
 
 hide members

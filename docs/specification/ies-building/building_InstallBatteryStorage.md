@@ -2,6 +2,9 @@
 
 **Label(s):** Install battery storage
 
+**Comment(s):**
+- A `building:EnergyEfficiencyProject` to install battery storage systems in a building.
+
 ## rdf:type
 
 - rdfs:Class

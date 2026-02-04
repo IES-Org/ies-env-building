@@ -1,17 +1,17 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "ClassOfAccessPointByAccessPurpose" << (C,#ccccff) building:ClassOfAccessPoint >> #34a5eb;text:000000
-class "AccessPoint" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
 package classification {
 class "PrimaryPublicAccess" << (2,#ccccff) building:AccessPoint >> #ebe134;text:000000
 note bottom of "PrimaryPublicAccess": 'label:\nPrimary Public Access'
 note bottom of "PrimaryPublicAccess": "comment:\nAn instance of `building:ClassOfAccessPointByAccessPurpose`\ncorresponding to OS NGD `accesspurposevalue` 'Primary\nPublic' — a principal entrance/exit location that is\nintended for public use, usually referred to as the ‘Main\nEntrance’. A given Site/Building may have more than one\nprimary public access location, especially for larger\nfeatures."
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package building {
+class "AccessPoint" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+class "ClassOfAccessPointByAccessPurpose" << (C,#ccccff) building:ClassOfAccessPoint >> #34a5eb;text:000000
 }
 "PrimaryPublicAccess" -[#blue]up-|> "AccessPoint"
 "PrimaryPublicAccess" -[#red,dashed]up-> "ClassOfAccessPointByAccessPurpose"

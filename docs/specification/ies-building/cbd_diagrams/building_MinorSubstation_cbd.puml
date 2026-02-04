@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package building {
+class "MinorSubstation" << (C,#ccccff) building:ElectricitySubStation >> #ebe134;text:000000
+class "ElectricitySubStation" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "MinorSubstation": 'label:\nMinor Substation'
+note bottom of "MinorSubstation": 'comment:\nA `building:ElectricitySubStation` that is a small\nelectrical substation for local power distribution, often\npole-mounted or in a small enclosure.'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"ElectricitySubStation" -[#blue]up-|> "ArtificialFeature"
+"MinorSubstation" -[#blue]up-|> "ElectricitySubStation"
+"ArtificialFeature" -[#blue]up-|> "Location"
+
+hide members
+@enduml

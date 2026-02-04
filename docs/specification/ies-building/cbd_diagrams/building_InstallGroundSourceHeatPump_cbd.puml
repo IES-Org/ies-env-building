@@ -3,19 +3,20 @@ skinparam linetype ortho
 top to bottom direction 
 package building {
 class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
-class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
-class "InstallGroundSourceHeatPump" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
 class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
+class "InstallGroundSourceHeatPump" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
+class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
 note bottom of "InstallGroundSourceHeatPump": 'label:\nInstall ground source heat pump (GSHP)'
 note bottom of "InstallGroundSourceHeatPump": 'note:\nCoverage: Both. PAS/TM: Other Heating/Microgeneration; RdSAP\n10: Heat pumps supported.'
+note bottom of "InstallGroundSourceHeatPump": 'comment:\nA `building:EnergyEfficiencyProject` to install a ground\nsource heat pump (GSHP) in a building.'
 }
 package ies {
 class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
 }
-"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
-"InstallGroundSourceHeatPump" -[#blue]up-|> "EnergyEfficiencyProject"
 "ConstructionProject" -[#blue]up-|> "Event"
+"InstallGroundSourceHeatPump" -[#blue]up-|> "EnergyEfficiencyProject"
 "RenovationProject" -[#blue]up-|> "ConstructionProject"
+"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
 
 hide members
 @enduml

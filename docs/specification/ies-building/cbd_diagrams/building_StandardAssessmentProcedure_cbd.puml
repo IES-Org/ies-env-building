@@ -2,10 +2,10 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "StandardAssessmentProcedure" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
 class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
-note bottom of "StandardAssessmentProcedure": 'label:\nStandard Assessment Procedure'
+class "StandardAssessmentProcedure" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
 note bottom of "StandardAssessmentProcedure": "comment:\nA `building:EnergyPerformanceAssessment` that uses the\nStandard Assessment Procedure (SAP) which is the UK\nGovernment's recommended method for measuring the energy\nrating of residential properties."
+note bottom of "StandardAssessmentProcedure": 'label:\nStandard Assessment Procedure'
 }
 package ies {
 class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000

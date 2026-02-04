@@ -3,7 +3,7 @@
 **Label(s):** Hospitality And Temporary Stay Structure
 
 **Comment(s):**
-- A `ies:Structure` that is primarily used for hospitality or temporary accommodation purposes, such as hotels, motels, or guesthouses.
+- A `ies-ext:Structure` that is primarily used for hospitality or temporary accommodation purposes, such as hotels, motels, or guesthouses.
 
 ## rdf:type
 

@@ -2,6 +2,9 @@
 
 **Label(s):** Improve cavity wall insulation
 
+**Comment(s):**
+- A `building:EnergyEfficiencyProject` to enhance the thermal insulation of cavity walls in a building.
+
 ## rdf:type
 
 - rdfs:Class

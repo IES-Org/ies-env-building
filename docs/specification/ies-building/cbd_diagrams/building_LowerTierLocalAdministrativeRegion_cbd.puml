@@ -2,10 +2,10 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "LowerTierLocalAdministrativeRegion" << (C,#ccccff) building:UKLocalAdministrativeRegion >> #ebe134;text:000000
 class "UKLocalAdministrativeRegion" << (C,#ccccff) ies:RegionOfCountry >> #ebe134;text:000000
-note bottom of "LowerTierLocalAdministrativeRegion": 'label:\nLower-Tier Local Administrative Region'
+class "LowerTierLocalAdministrativeRegion" << (C,#ccccff) building:UKLocalAdministrativeRegion >> #ebe134;text:000000
 note bottom of "LowerTierLocalAdministrativeRegion": 'comment:\nA `building:UKLocalAdministrativeRegion` that is not a\ndirect administrative division of one of the constituent\ncountries of the United Kingdom; the councils of lower-tier\nlocal administrative regions are only responsible for\nlocalized services like housing, waste collection, and\nleisure'
+note bottom of "LowerTierLocalAdministrativeRegion": 'label:\nLower-Tier Local Administrative Region'
 }
 package ies {
 class "RegionOfCountry" << (I,#ccccff) >> #ebe134;text:000000

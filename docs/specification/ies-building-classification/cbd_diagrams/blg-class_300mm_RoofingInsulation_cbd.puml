@@ -16,10 +16,10 @@ class "300mm_RoofingInsulation" << (2,#ccccff) building:Roofing >> #ebe134;text:
 note bottom of "300mm_RoofingInsulation": 'comment:\nA Roofing specification that has 300mm of insulation\nthickness'
 note bottom of "300mm_RoofingInsulation": 'label:\n300mm Roofing Insulation'
 }
-"300mm_RoofingInsulation" -[#blue]up-|> "Roofing"
 "ArtificialFeature" -[#blue]up-|> "Location"
-"Roofing" -[#blue]up-|> "ArtificialFeature"
 "300mm_RoofingInsulation" -[#red,dashed]up-> "ClassOfRoofingByInsulationThickness"
+"300mm_RoofingInsulation" -[#blue]up-|> "Roofing"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

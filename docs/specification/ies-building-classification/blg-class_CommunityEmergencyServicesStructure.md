@@ -3,7 +3,7 @@
 **Label(s):** Community Emergency Services Structure
 
 **Comment(s):**
-- A `ies:Structure` that is primarily used for community emergency services, such as fire stations, police stations, or emergency response centers.
+- A `ies-ext:Structure` that is primarily used for community emergency services, such as fire stations, police stations, or emergency response centers.
 
 ## rdf:type
 

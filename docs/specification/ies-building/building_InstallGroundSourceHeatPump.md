@@ -2,6 +2,9 @@
 
 **Label(s):** Install ground source heat pump (GSHP)
 
+**Comment(s):**
+- A `building:EnergyEfficiencyProject` to install a ground source heat pump (GSHP) in a building.
+
 ## rdf:type
 
 - rdfs:Class

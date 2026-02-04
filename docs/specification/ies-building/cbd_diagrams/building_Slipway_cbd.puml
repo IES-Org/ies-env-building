@@ -1,0 +1,19 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "Slipway" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "Slipway": 'label:\nSlipway'
+note bottom of "Slipway": "comment:\nAn `ies-ext:ArtificialFeature` that is a sloping surface\nleading down to water, used for launching and retrieving\nboats or ships. Corresponds to OS NGD 'Slipway'\nclassification in the lnd-fts-land-3 collection."
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Slipway" -[#blue]up-|> "ArtificialFeature"
+
+hide members
+@enduml

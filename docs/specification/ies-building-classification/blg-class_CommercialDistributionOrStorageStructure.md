@@ -3,7 +3,7 @@
 **Label(s):** Commercial Distribution Or Storage Structure
 
 **Comment(s):**
-- A `ies:Structure` that is primarily used for commercial distribution or storage purposes, such as warehouses, distribution centers, or logistics hubs.
+- A `ies-ext:Structure` that is primarily used for commercial distribution or storage purposes, such as warehouses, distribution centers, or logistics hubs.
 
 ## rdf:type
 

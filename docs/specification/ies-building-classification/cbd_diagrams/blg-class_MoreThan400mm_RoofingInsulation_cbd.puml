@@ -1,14 +1,6 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package classification {
-class "MoreThan400mm_RoofingInsulation" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
-note bottom of "MoreThan400mm_RoofingInsulation": 'label:\nMore Than 400mm Roofing Insulation'
-note bottom of "MoreThan400mm_RoofingInsulation": 'comment:\nA Roofing specification that has more than 400mm of\ninsulation thickness'
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
 package building {
 class "ClassOfRoofingByInsulationThickness" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
 class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
@@ -16,10 +8,18 @@ class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package classification {
+class "MoreThan400mm_RoofingInsulation" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
+note bottom of "MoreThan400mm_RoofingInsulation": 'label:\nMore Than 400mm Roofing Insulation'
+note bottom of "MoreThan400mm_RoofingInsulation": 'comment:\nA Roofing specification that has more than 400mm of\ninsulation thickness'
+}
 "MoreThan400mm_RoofingInsulation" -[#red,dashed]up-> "ClassOfRoofingByInsulationThickness"
-"Roofing" -[#blue]up-|> "ArtificialFeature"
 "MoreThan400mm_RoofingInsulation" -[#blue]up-|> "Roofing"
 "ArtificialFeature" -[#blue]up-|> "Location"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

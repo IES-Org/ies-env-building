@@ -12,6 +12,8 @@
 
 - [building:ClassOfWallingByInsulation](../building_ClassOfWallingByInsulation/)
 
+- [building:ClassOfWallingByMaterial](../building_ClassOfWallingByMaterial/)
+
 - [building:ClassOfBuildingByMaterial](../building_ClassOfBuildingByMaterial/)
 
 ## rdf:type

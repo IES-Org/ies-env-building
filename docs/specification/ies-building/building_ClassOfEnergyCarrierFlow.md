@@ -12,7 +12,7 @@
 
 ## rdfs:subClassOf
 
-- building:ClassOfElement
+- ies:ClassOfElement
 
 ![Generated Diagram](cbd_diagrams/building_ClassOfEnergyCarrierFlow_cbd.png)
 

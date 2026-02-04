@@ -1,13 +1,13 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Identifier" << (I,#ccccff) >> #34a5eb;text:000000
+}
 package building {
 class "UK_EPC_Identifier" << (C,#ccccff) ies:Identifier >> #34a5eb;text:000000
 note bottom of "UK_EPC_Identifier": 'label:\nUK EPC Identifier'
 note bottom of "UK_EPC_Identifier": 'comment:\nAn `ies:Identifier` that is used to identify a\n`building:UKEnergyPerformanceCertificate`'
-}
-package ies {
-class "Identifier" << (I,#ccccff) >> #34a5eb;text:000000
 }
 "UK_EPC_Identifier" -[#blue]up-|> "Identifier"
 

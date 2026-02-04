@@ -12,7 +12,7 @@
 
 ## rdfs:subClassOf
 
-- building:GraniteOrWhinstoneWalling
+- [blg-class:GraniteOrWhinstoneWalling](./blg-class_GraniteOrWhinstoneWalling.md)
 
 ![Generated Diagram](cbd_diagrams/blg-class_WhinstoneWalling_cbd.png)
 

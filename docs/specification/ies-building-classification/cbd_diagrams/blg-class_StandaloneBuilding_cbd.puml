@@ -6,8 +6,8 @@ class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
 package classification {
 class "StandaloneBuilding" << (2,#ccccff) building:Building >> #ebe134;text:000000
-note bottom of "StandaloneBuilding": 'label:\nStandalone Building'
 note bottom of "StandaloneBuilding": 'comment:\nA Building that is not connected to any neighbouring\nBuildings'
+note bottom of "StandaloneBuilding": 'label:\nStandalone Building'
 }
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
@@ -16,9 +16,9 @@ package building {
 class "ClassOfBuildingByConnectivity" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
 class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 }
-"StandaloneBuilding" -[#blue]up-|> "Building"
 "ArtificialFeature" -[#blue]up-|> "Location"
 "Building" -[#blue]up-|> "ArtificialFeature"
+"StandaloneBuilding" -[#blue]up-|> "Building"
 "StandaloneBuilding" -[#red,dashed]up-> "ClassOfBuildingByConnectivity"
 
 hide members

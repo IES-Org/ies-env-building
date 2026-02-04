@@ -5,21 +5,21 @@ package building {
 class "ClassOfWallingByInsulation" << (C,#ccccff) building:ClassOfWalling >> #34a5eb;text:000000
 class "Walling" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
 package classification {
 class "FilledWallCavityInsulation" << (2,#ccccff) building:Walling >> #ebe134;text:000000
-note bottom of "FilledWallCavityInsulation": 'comment:\nA Walling specification in which the wall cavity has been\nfilled with insulation'
 note bottom of "FilledWallCavityInsulation": 'label:\nFilled Wall Cavity Insulation'
+note bottom of "FilledWallCavityInsulation": 'comment:\nA Walling specification in which the wall cavity has been\nfilled with insulation'
 }
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"Walling" -[#blue]up-|> "ArtificialFeature"
 "ArtificialFeature" -[#blue]up-|> "Location"
 "FilledWallCavityInsulation" -[#blue]up-|> "Walling"
 "FilledWallCavityInsulation" -[#red,dashed]up-> "ClassOfWallingByInsulation"
-"Walling" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

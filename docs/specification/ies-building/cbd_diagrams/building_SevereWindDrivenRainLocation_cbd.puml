@@ -10,8 +10,8 @@ note bottom of "SevereWindDrivenRainLocation": 'label:\nExposure Zone 4 (severe/
 package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
-"SevereWindDrivenRainLocation" -[#blue]up-|> "ExposureZoneLocation"
 "ExposureZoneLocation" -[#blue]up-|> "Location"
+"SevereWindDrivenRainLocation" -[#blue]up-|> "ExposureZoneLocation"
 
 hide members
 @enduml

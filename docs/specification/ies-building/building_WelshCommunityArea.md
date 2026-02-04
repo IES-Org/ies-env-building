@@ -12,7 +12,6 @@
 ## rdfs:subClassOf
 
 - [building:CivilParishOrCommunityArea](./building_CivilParishOrCommunityArea.md)
-- [building:LowerTierLocalAdministrativeRegion](./building_LowerTierLocalAdministrativeRegion.md)
 
 ![Generated Diagram](cbd_diagrams/building_WelshCommunityArea_cbd.png)
 

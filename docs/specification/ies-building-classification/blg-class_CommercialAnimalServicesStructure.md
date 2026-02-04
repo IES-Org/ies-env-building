@@ -3,7 +3,7 @@
 **Label(s):** Commercial Animal Services Structure
 
 **Comment(s):**
-- A `ies:Structure` that is primarily used for commercial animal services, such as veterinary clinics, pet grooming salons, or animal boarding facilities.
+- A `ies-ext:Structure` that is primarily used for commercial animal services, such as veterinary clinics, pet grooming salons, or animal boarding facilities.
 
 ## rdf:type
 

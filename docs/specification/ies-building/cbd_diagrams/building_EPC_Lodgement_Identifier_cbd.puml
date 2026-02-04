@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "EPC_Lodgement_Identifier" << (C,#ccccff) ies:Identifier >> #34a5eb;text:000000
+note bottom of "EPC_Lodgement_Identifier": 'comment:\nA system-assigned unique identifier for an Energy\nPerformance Certificate lodgement in the England and Wales\nEPC register, used to identify a specific lodged EPC record\nin official datasets and APIs.'
+note bottom of "EPC_Lodgement_Identifier": 'label:\nEPC Lodgement Identifier'
+}
+package ies {
+class "Identifier" << (I,#ccccff) >> #34a5eb;text:000000
+}
+"EPC_Lodgement_Identifier" -[#blue]up-|> "Identifier"
+
+hide members
+@enduml

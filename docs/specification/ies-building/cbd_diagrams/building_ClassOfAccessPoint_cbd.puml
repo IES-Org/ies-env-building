@@ -5,17 +5,17 @@ package ies {
 class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
 class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
 }
-package ies-ext {
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
-}
 package building {
 class "ClassOfAccessPoint" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
-note bottom of "ClassOfAccessPoint": 'comment:\nThe powertype of `building:AccessPoint`, e.g.,\npedestrian-only access, vehicular access, or mixed-use\naccess points.'
 note bottom of "ClassOfAccessPoint": 'label:\nClass of Access Point Location'
+note bottom of "ClassOfAccessPoint": 'comment:\nThe powertype of `building:AccessPoint`, e.g.,\npedestrian-only access, vehicular access, or mixed-use\naccess points.'
 }
-"ClassOfAccessPoint" -[#blue]up-|> "ClassOfLocation"
+package ies-ext {
+class "ClassOfLocation" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
+}
 "ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
 "ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"ClassOfAccessPoint" -[#blue]up-|> "ClassOfLocation"
 
 hide members
 @enduml

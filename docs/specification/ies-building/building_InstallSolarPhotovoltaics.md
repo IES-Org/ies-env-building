@@ -2,6 +2,9 @@
 
 **Label(s):** Install solar photovoltaics (PV)
 
+**Comment(s):**
+- A `building:EnergyEfficiencyProject` to install solar photovoltaic (PV) panels in a building.
+
 ## rdf:type
 
 - rdfs:Class

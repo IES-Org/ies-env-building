@@ -1,17 +1,17 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
 package building {
 class "ClassOfAccessPoint" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
 class "AccessPoint" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 note bottom of "AccessPoint": "comment:\nAn `ies:Location` that allows pedestrian or vehicular access\nto or from a site, consistent with Ordnance Survey's 'Site\nAccess Location' concept."
 note bottom of "AccessPoint": 'label:\nAccess Point'
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-"AccessPoint" -[#red,thickness=2]up-> "ClassOfAccessPoint"
 "AccessPoint" -[#blue]up-|> "Location"
+"AccessPoint" -[#red,thickness=2]up-> "ClassOfAccessPoint"
 
 hide members
 @enduml

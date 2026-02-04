@@ -13,8 +13,8 @@ class "SpectatorAccommodation" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe1
 note bottom of "Stand": 'label:\nStand'
 note bottom of "Stand": 'comment:\nA `building:SpectatorAccommodation` that provides tiered\nseating and/or standing accommodation for spectators, with\nat least one open side.'
 }
-"Stand" -[#blue]up-|> "SpectatorAccommodation"
 "ArtificialFeature" -[#blue]up-|> "Location"
+"Stand" -[#blue]up-|> "SpectatorAccommodation"
 "SpectatorAccommodation" -[#blue]up-|> "ArtificialFeature"
 
 hide members

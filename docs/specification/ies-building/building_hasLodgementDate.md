@@ -3,7 +3,7 @@
 **Label(s):** has Lodgement Date
 
 **Comment(s):**
-- An `ies:relationshp` that realtes an `ies: ParticularPeriod ` to the date on which the `building:EnergyPerformanceResult` was lodged into the Register.
+- An `ies:relationship` that relates an `ies: ParticularPeriod ` to the date on which the `building:EnergyPerformanceResult` was lodged into the Register.
 
 ## rdf:type
 

@@ -3,7 +3,7 @@
 **Label(s):** Residential Structure
 
 **Comment(s):**
-- A `ies:Structure` that is primarily used for residential purposes, providing living accommodations for individuals or families.
+- A `ies-ext:Structure` that is primarily used for residential purposes, providing living accommodations for individuals or families.
 
 ## rdf:type
 

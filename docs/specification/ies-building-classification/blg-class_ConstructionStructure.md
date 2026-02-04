@@ -3,7 +3,7 @@
 **Label(s):** Construction Structure
 
 **Comment(s):**
-- A `ies:Structure` that is actively involved in the construction process, such as scaffolding, cranes, or temporary buildings used on construction sites.
+- A `ies-ext:Structure` that is actively involved in the construction process, such as scaffolding, cranes, or temporary buildings used on construction sites.
 
 ## rdf:type
 

@@ -5,10 +5,6 @@
 **Comment(s):**
 - A `building:TechnicalSystem` that vertically transports people or goods between different levels within a structure.
 
-## ies:powertype
-
-- building:ClassOfElevator
-
 ## rdf:type
 
 - rdfs:Class

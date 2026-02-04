@@ -1,17 +1,17 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
-}
 package building {
-class "ClassOfEnergyCarrierFlow" << (2,#ccccff) building:ClassOfElement >> #eeeeee;text:000000
 class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
+class "ClassOfEnergyCarrierFlow" << (2,#ccccff) ies:ClassOfElement >> #34a5eb;text:000000
 note bottom of "EnergyCarrierFlow": 'comment:\nAn `ies-ext:Flow` that consists of some energy carrier\nparticipating in an event'
 note bottom of "EnergyCarrierFlow": 'label:\nEnergy Carrier Flow'
 }
 package ies-ext {
 class "Flow" << (C,#ccccff) ies:State >> #f5c720;text:000000
+}
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
 }
 "Flow" -[#blue]up-|> "State"
 "EnergyCarrierFlow" -[#blue]up-|> "Flow"

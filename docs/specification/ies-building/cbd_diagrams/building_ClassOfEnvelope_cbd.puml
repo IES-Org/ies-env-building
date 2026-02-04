@@ -1,22 +1,22 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
-}
 package building {
 class "ClassOfEnvelope" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
 note bottom of "ClassOfEnvelope": 'label:\nClass Of Envelope'
 note bottom of "ClassOfEnvelope": 'comment:\nThe powertype of `building:Envelope`.'
 }
 package ies-ext {
+class "ClassOfLocation" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
 class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
 }
-"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+package ies {
+class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
+}
 "ClassOfLocation" -[#blue]up-|> "ClassOfState"
 "ClassOfEnvelope" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
 "ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
 
 hide members

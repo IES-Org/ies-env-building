@@ -3,7 +3,7 @@
 **Label(s):** Class Of Building By Material
 
 **Comment(s):**
-- The powertype of  `building:Walling` by the primary material
+- The powertype of  `building:Walling` by the primary material.
 
 ## rdf:type
 

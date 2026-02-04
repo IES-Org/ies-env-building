@@ -3,7 +3,7 @@
 **Label(s):** B30K Flow
 
 **Comment(s):**
-- A `building:EnergyCarrierFlow` that consists of a mixture of 30% FAME and 70% kerosene by volume
+- A `building:EnergyCarrierFlow` that consists of a mixture of 30% FAME and 70% kerosene by volume.
 
 ## rdf:type
 

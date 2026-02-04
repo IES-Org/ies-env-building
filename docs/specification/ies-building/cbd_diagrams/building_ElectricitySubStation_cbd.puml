@@ -1,0 +1,19 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package building {
+class "ElectricitySubStation" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "ElectricitySubStation": 'comment:\nAn `ies-ext:ArtificialFeature` that contains electrical\ninfrastructure for transforming and distributing electrical\npower.'
+note bottom of "ElectricitySubStation": 'label:\nElectricity Sub Station'
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+"ElectricitySubStation" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+
+hide members
+@enduml

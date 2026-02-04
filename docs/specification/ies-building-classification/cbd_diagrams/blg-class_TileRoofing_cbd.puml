@@ -3,7 +3,7 @@ skinparam linetype ortho
 top to bottom direction 
 package building {
 class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfRoofingByMaterial" << (I,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+class "ClassOfRoofingByMaterial" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
 }
 package classification {
 class "TileRoofing" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
@@ -17,9 +17,9 @@ package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
 "TileRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
-"Roofing" -[#blue]up-|> "ArtificialFeature"
 "ArtificialFeature" -[#blue]up-|> "Location"
 "TileRoofing" -[#blue]up-|> "Roofing"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

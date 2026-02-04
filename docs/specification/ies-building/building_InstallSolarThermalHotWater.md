@@ -2,6 +2,9 @@
 
 **Label(s):** Install solar thermal hot water
 
+**Comment(s):**
+- A `building:EnergyEfficiencyProject` to install solar thermal panels for hot water generation in a building.
+
 ## rdf:type
 
 - rdfs:Class

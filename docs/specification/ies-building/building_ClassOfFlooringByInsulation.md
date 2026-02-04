@@ -3,7 +3,7 @@
 **Label(s):** Class Of Flooring By Insulation
 
 **Comment(s):**
-- The powertype of `building:Roofing` By Insulation
+- The powertype of `building:Roofing` By Insulation.
 
 ## rdf:type
 

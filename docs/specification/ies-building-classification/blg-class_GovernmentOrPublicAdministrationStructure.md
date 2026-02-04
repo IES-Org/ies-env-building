@@ -3,7 +3,7 @@
 **Label(s):** Government Or Public Administration Structure
 
 **Comment(s):**
-- A `ies:Structure` that is primarily used for government or public administration purposes, such as government offices, courthouses, or municipal buildings.
+- A `ies-ext:Structure` that is primarily used for government or public administration purposes, such as government offices, courthouses, or municipal buildings.
 
 ## rdf:type
 

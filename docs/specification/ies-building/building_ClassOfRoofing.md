@@ -20,6 +20,8 @@
 
 - [building:ClassOfRoofingByMaterial](../building_ClassOfRoofingByMaterial/)
 
+- [building:ClassOfRoofingByShape](../building_ClassOfRoofingByShape/)
+
 ## rdf:type
 
 - rdfs:Class

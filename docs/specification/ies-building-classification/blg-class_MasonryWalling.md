@@ -7,6 +7,10 @@
 
 **Super Class Of:**
 
+- [blg-class:BrickWalling](../blg-class_BrickWalling/)
+
+- [blg-class:ConcreteWalling](../blg-class_ConcreteWalling/)
+
 - [blg-class:StoneWalling](../blg-class_StoneWalling/)
 
 ## rdf:type

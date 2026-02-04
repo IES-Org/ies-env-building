@@ -4,22 +4,22 @@ top to bottom direction
 package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
-package classification {
-class "HistoricBuilding" << (2,#ccccff) building:Building >> #ebe134;text:000000
-note bottom of "HistoricBuilding": 'label:\nHistoric Building'
-note bottom of "HistoricBuilding": 'comment:\nA Building recognised as historic due to age, heritage, or\ncultural significance'
-}
 package building {
 class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfBuildingByBuiltStatus" << (I,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
+class "ClassOfBuildingByBuiltStatus" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
+}
+package classification {
+class "HistoricBuilding" << (2,#ccccff) building:Building >> #ebe134;text:000000
+note bottom of "HistoricBuilding": 'comment:\nA Building recognised as historic due to age, heritage, or\ncultural significance'
+note bottom of "HistoricBuilding": 'label:\nHistoric Building'
 }
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
+"HistoricBuilding" -[#blue]up-|> "Building"
+"HistoricBuilding" -[#red,dashed]up-> "ClassOfBuildingByBuiltStatus"
 "Building" -[#blue]up-|> "ArtificialFeature"
 "ArtificialFeature" -[#blue]up-|> "Location"
-"HistoricBuilding" -[#red,dashed]up-> "ClassOfBuildingByBuiltStatus"
-"HistoricBuilding" -[#blue]up-|> "Building"
 
 hide members
 @enduml

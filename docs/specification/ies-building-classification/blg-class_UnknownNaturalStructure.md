@@ -3,7 +3,7 @@
 **Label(s):** Unknown Natural Structure
 
 **Comment(s):**
-- A `ies:Structure` of natural origin whose specific use or function is unknown.
+- A `ies-ext:Structure` of natural origin whose specific use or function is unknown.
 
 ## rdf:type
 

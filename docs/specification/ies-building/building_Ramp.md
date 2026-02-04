@@ -5,10 +5,6 @@
 **Comment(s):**
 - An `ies-ext:ArtificialFeature` that provides an inclined surface for pedestrian or vehicular movement between different elevations, facilitating accessibility or transport.
 
-## ies:powertype
-
-- building:ClassOfRamp
-
 ## rdf:type
 
 - rdfs:Class

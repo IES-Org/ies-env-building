@@ -3,7 +3,7 @@
 **Label(s):** has TrustMark Licence
 
 **Comment(s):**
-- An `ies:inPossesionOf` relationship that relates between a `building:TMInstaller` and an asset (TrustMark licence) in their possession.
+- An `ies:inPossessionOf` relationship that relates between a `building:TMInstaller` and an asset (TrustMark licence) in their possession.
 
 ## rdf:type
 

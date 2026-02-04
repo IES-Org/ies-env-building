@@ -5,10 +5,6 @@
 **Comment(s):**
 - An `ies-ext:ArtificialFeature` that forms part of a stair or other structure, intended for ascending or descending between different elevations.
 
-## ies:powertype
-
-- building:ClassOfStep
-
 ## rdf:type
 
 - rdfs:Class

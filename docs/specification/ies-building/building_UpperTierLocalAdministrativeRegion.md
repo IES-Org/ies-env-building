@@ -11,12 +11,6 @@
 
 - [building:EnglishAdministrativeCounty](../building_EnglishAdministrativeCounty/)
 
-- [building:ScottishCouncilArea](../building_ScottishCouncilArea/)
-
-- [building:WelshPrincipalArea](../building_WelshPrincipalArea/)
-
-- [building:NorthernIrelandDistrict](../building_NorthernIrelandDistrict/)
-
 ## rdf:type
 
 - rdfs:Class

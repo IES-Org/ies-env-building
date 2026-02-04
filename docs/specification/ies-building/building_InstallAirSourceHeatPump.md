@@ -2,6 +2,9 @@
 
 **Label(s):** Install air source heat pump (ASHP)
 
+**Comment(s):**
+- A `building:EnergyEfficiencyProject` to install an air source heat pump (ASHP) in a building.
+
 ## rdf:type
 
 - rdfs:Class

@@ -6,16 +6,17 @@ class "InstallAirSourceHeatPump" << (C,#ccccff) building:EnergyEfficiencyProject
 class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
 class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
 class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
-note bottom of "InstallAirSourceHeatPump": 'label:\nInstall air source heat pump (ASHP)'
 note bottom of "InstallAirSourceHeatPump": 'note:\nCoverage: Both. PAS/TM: Other Heating/Microgeneration; RdSAP\n10: Heat pumps supported.'
+note bottom of "InstallAirSourceHeatPump": 'comment:\nA `building:EnergyEfficiencyProject` to install an air\nsource heat pump (ASHP) in a building.'
+note bottom of "InstallAirSourceHeatPump": 'label:\nInstall air source heat pump (ASHP)'
 }
 package ies {
 class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
 }
-"ConstructionProject" -[#blue]up-|> "Event"
-"InstallAirSourceHeatPump" -[#blue]up-|> "EnergyEfficiencyProject"
 "EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
 "RenovationProject" -[#blue]up-|> "ConstructionProject"
+"ConstructionProject" -[#blue]up-|> "Event"
+"InstallAirSourceHeatPump" -[#blue]up-|> "EnergyEfficiencyProject"
 
 hide members
 @enduml

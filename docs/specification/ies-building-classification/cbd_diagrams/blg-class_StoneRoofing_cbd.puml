@@ -2,8 +2,11 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "ClassOfRoofingByMaterial" << (I,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
 class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfRoofingByMaterial" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
 package classification {
 class "ClayOrStoneRoofing" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
@@ -14,13 +17,10 @@ note bottom of "StoneRoofing": 'label:\nStone Roofing'
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-"ArtificialFeature" -[#blue]up-|> "Location"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
 "StoneRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
 "ClayOrStoneRoofing" -[#blue]up-|> "Roofing"
-"Roofing" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
 "StoneRoofing" -[#blue]up-|> "ClayOrStoneRoofing"
 
 hide members

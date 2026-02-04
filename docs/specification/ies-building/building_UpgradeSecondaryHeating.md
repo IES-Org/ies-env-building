@@ -2,6 +2,9 @@
 
 **Label(s):** Upgrade secondary heating (e.g. room heater, gas/electric fire, wood stove)
 
+**Comment(s):**
+- A `building:EnergyEfficiencyProject` to upgrade secondary heating systems in a building, such as room heaters, gas or electric fires, or wood stoves.
+
 ## rdf:type
 
 - rdfs:Class

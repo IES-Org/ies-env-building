@@ -15,8 +15,8 @@
 
 ## skos:note
 
-- "UPRN can regarded an identifier of a whole-life Entity.  
-    'UPRNs provide every property or object with a unique identifier 
+- "UPRN can regarded an identifier of a whole-life Entity.
+    'UPRNs provide every property or object with a unique identifier
     throughout its lifecycle, from planning through to demolition.'"@en-gb
 
 ## skos:seeAlso

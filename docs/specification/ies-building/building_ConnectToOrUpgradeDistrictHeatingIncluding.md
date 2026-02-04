@@ -2,6 +2,9 @@
 
 **Label(s):** Connect to or upgrade district heating (incl. HIU)
 
+**Comment(s):**
+- A `building:EnergyEfficiencyProject` to connect a building to a district heating system or to upgrade an existing connection, including the installation or upgrade of a heat interface unit (HIU).
+
 ## rdf:type
 
 - rdfs:Class

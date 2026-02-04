@@ -16,10 +16,10 @@ note bottom of "NorthWestFacingRoofing": 'comment:\nRoofing that faces northwest
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
-"Roofing" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
 "NorthWestFacingRoofing" -[#blue]up-|> "Roofing"
 "NorthWestFacingRoofing" -[#red,dashed]up-> "ClassOfRoofingByCompassOrientation"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

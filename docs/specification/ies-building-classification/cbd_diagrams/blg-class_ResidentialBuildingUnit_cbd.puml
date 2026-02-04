@@ -1,25 +1,25 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+package classification {
+class "ResidentialBuildingUnit" << (2,#ccccff) building:BuildingUnit >> #ebe134;text:000000
+note bottom of "ResidentialBuildingUnit": 'label:\nResidential Building Unit'
+note bottom of "ResidentialBuildingUnit": 'comment:\nA Building Unit that is designed and used primarily for\nresidential purposes, providing living accommodations for\nindividuals or families.'
 }
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
 package building {
-class "BuildingUnit" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 class "ClassOfBuildingUnitByFunctionalPurpose" << (C,#ccccff) building:ClassOfBuildingUnit >> #34a5eb;text:000000
+class "BuildingUnit" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 }
-package classification {
-class "ResidentialBuildingUnit" << (2,#ccccff) building:BuildingUnit >> #ebe134;text:000000
-note bottom of "ResidentialBuildingUnit": 'comment:\nA Building Unit that is designed and used primarily for\nresidential purposes, providing living accommodations for\nindividuals or families.'
-note bottom of "ResidentialBuildingUnit": 'label:\nResidential Building Unit'
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
 "ArtificialFeature" -[#blue]up-|> "Location"
-"BuildingUnit" -[#blue]up-|> "ArtificialFeature"
 "ResidentialBuildingUnit" -[#red,dashed]up-> "ClassOfBuildingUnitByFunctionalPurpose"
 "ResidentialBuildingUnit" -[#blue]up-|> "BuildingUnit"
+"BuildingUnit" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

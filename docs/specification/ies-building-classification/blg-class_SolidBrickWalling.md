@@ -3,7 +3,7 @@
 **Label(s):** Solid Brick Walling
 
 **Comment(s):**
-- A walling that is only bricks and motar
+- A walling that is only bricks and mortar.
 
 ## rdf:type
 

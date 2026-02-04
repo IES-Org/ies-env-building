@@ -1,21 +1,21 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
+}
 package building {
-class "CostEstimate" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
 class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
+class "CostEstimate" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
 class "DomesticHeatingCostEstimate" << (C,#ccccff) building:DomesticEnergyRelatedCosts >> #FFC0CB;text:000000
 class "DomesticEnergyRelatedCosts" << (C,#ccccff) building:CostEstimate >> #FFC0CB;text:000000
 note bottom of "DomesticHeatingCostEstimate": 'comment:\nA `building:DomesticEnergyRelatedCosts` that is an estimate\nof the cost of heating a domestic `building:BuildingUnit`.'
 note bottom of "DomesticHeatingCostEstimate": 'label:\nDomestic Heating Cost Estimate'
 }
-package ies {
-class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
-}
 "DomesticHeatingCostEstimate" -[#blue]up-|> "DomesticEnergyRelatedCosts"
-"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
-"DomesticEnergyRelatedCosts" -[#blue]up-|> "CostEstimate"
 "CostEstimate" -[#blue]up-|> "EnergyPerformanceAssessment"
+"DomesticEnergyRelatedCosts" -[#blue]up-|> "CostEstimate"
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
 
 hide members
 @enduml

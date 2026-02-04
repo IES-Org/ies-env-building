@@ -1,20 +1,20 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "WindPump" << (C,#ccccff) building:Tower >> #ebe134;text:000000
-class "Tower" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "WindPump": 'label:\nWind Pump'
-note bottom of "WindPump": 'comment:\nAn `ies-ext:ArtificialFeature` that is a tower or mast\nsupporting wind‑driven blades used to pump water.'
-}
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
 package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
-"WindPump" -[#blue]up-|> "Tower"
+package building {
+class "WindPump" << (C,#ccccff) building:Tower >> #ebe134;text:000000
+class "Tower" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "WindPump": 'comment:\nAn `ies-ext:ArtificialFeature` that is a tower or mast\nsupporting wind‑driven blades used to pump water.'
+note bottom of "WindPump": 'label:\nWind Pump'
+}
 "Tower" -[#blue]up-|> "ArtificialFeature"
+"WindPump" -[#blue]up-|> "Tower"
 "ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members

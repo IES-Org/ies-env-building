@@ -1,9 +1,6 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
@@ -13,12 +10,15 @@ class "BuildingUnit" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:00
 }
 package classification {
 class "CommercialBuildingUnit" << (2,#ccccff) building:BuildingUnit >> #ebe134;text:000000
-note bottom of "CommercialBuildingUnit": 'label:\nCommercial Building Unit'
 note bottom of "CommercialBuildingUnit": 'comment:\nA Building Unit that is designed and used primarily for\ncommercial purposes, such as offices, retail spaces, or\nservice establishments.'
+note bottom of "CommercialBuildingUnit": 'label:\nCommercial Building Unit'
 }
-"CommercialBuildingUnit" -[#red,dashed]up-> "ClassOfBuildingUnitByFunctionalPurpose"
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
 "ArtificialFeature" -[#blue]up-|> "Location"
 "BuildingUnit" -[#blue]up-|> "ArtificialFeature"
+"CommercialBuildingUnit" -[#red,dashed]up-> "ClassOfBuildingUnitByFunctionalPurpose"
 "CommercialBuildingUnit" -[#blue]up-|> "BuildingUnit"
 
 hide members

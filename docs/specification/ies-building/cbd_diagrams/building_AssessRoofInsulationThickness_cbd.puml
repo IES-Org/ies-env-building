@@ -1,18 +1,18 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
-}
 package building {
-class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
-class "AssessPerformanceOfInsulation" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
 class "AssessRoofInsulationThickness" << (C,#ccccff) building:AssessPerformanceOfInsulation >> #FFC0CB;text:000000
+class "AssessPerformanceOfInsulation" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
 note bottom of "AssessRoofInsulationThickness": 'comment:\nA `building:AssessPerformanceOfInsulation` that assesses the\nthe thickness of roof insulation of a\n`building:StructureOrBuildingUnit'
 note bottom of "AssessRoofInsulationThickness": 'label:\nAssess Roof Insulation Thickness'
 }
-"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+package ies {
+class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
+}
 "AssessRoofInsulationThickness" -[#blue]up-|> "AssessPerformanceOfInsulation"
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
 "AssessPerformanceOfInsulation" -[#blue]up-|> "EnergyPerformanceAssessment"
 
 hide members

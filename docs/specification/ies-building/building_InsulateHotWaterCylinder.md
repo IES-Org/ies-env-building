@@ -2,6 +2,9 @@
 
 **Label(s):** Insulate hot water cylinder
 
+**Comment(s):**
+- A `building:EnergyEfficiencyProject` to improve the thermal insulation of hot water cylinders in a building.
+
 ## rdf:type
 
 - rdfs:Class

@@ -1,13 +1,13 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
 package building {
 class "AboveSurfaceLevel" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-note bottom of "AboveSurfaceLevel": 'comment:\nAn `ies:Location` that is situated above the natural surface\nlevel, such as an elevated walkway, footbridge, or raised\nplatform access point.'
 note bottom of "AboveSurfaceLevel": 'label:\nAccess Above Surface Level'
+note bottom of "AboveSurfaceLevel": 'comment:\nAn `ies:Location` that is situated above the natural surface\nlevel, such as an elevated walkway, footbridge, or raised\nplatform access point.'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
 "AboveSurfaceLevel" -[#blue]up-|> "Location"
 

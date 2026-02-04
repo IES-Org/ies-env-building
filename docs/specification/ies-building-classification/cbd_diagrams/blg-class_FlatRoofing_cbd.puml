@@ -1,25 +1,25 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "ClassOfRoofingByConstruction" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
-class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-}
-package classification {
-class "FlatRoofing" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
-note bottom of "FlatRoofing": 'comment:\nRoofing that is predominantly comprised of faces with a\npitch value of ≤ 15° (OS NGD Roof Shape: Flat).'
-note bottom of "FlatRoofing": 'label:\nFlat Roofing'
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
 package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+package classification {
+class "FlatRoofing" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
+note bottom of "FlatRoofing": 'label:\nFlat Roofing'
+note bottom of "FlatRoofing": 'comment:\nRoofing that is predominantly comprised of faces with a\npitch value of ≤ 15° (OS NGD Roof Shape: Flat).'
 }
+package building {
+class "ClassOfRoofingByConstruction" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
+"FlatRoofing" -[#red,dashed]up-> "ClassOfRoofingByConstruction"
 "Roofing" -[#blue]up-|> "ArtificialFeature"
 "FlatRoofing" -[#blue]up-|> "Roofing"
 "ArtificialFeature" -[#blue]up-|> "Location"
-"FlatRoofing" -[#red,dashed]up-> "ClassOfRoofingByConstruction"
 
 hide members
 @enduml

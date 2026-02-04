@@ -12,7 +12,7 @@
 
 ## rdfs:subClassOf
 
-- building:StoneWalling
+- [blg-class:StoneWalling](./blg-class_StoneWalling.md)
 
 ![Generated Diagram](cbd_diagrams/blg-class_SandstoneWalling_cbd.png)
 

@@ -1,0 +1,18 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "Lake" << (C,#ccccff) building:Waterbody >> #ebe134;text:000000
+class "Waterbody" << (C,#ccccff) ies:GeographicFeature >> #ebe134;text:000000
+note bottom of "Lake": 'label:\nLake'
+note bottom of "Lake": 'comment:\nAn `ies:GeographicFeature` that is a body of fresh or salt\nwater of considerable size, surrounded by land. A Lake is a\ntype of waterbody distinguished by its enclosed nature.'
+}
+package ies {
+class "GeographicFeature" << (I,#ccccff) >> #ebe134;text:000000
+}
+"Lake" -[#blue]up-|> "Waterbody"
+"Waterbody" -[#blue]up-|> "GeographicFeature"
+"Lake" -[#blue]up-|> "GeographicFeature"
+
+hide members
+@enduml

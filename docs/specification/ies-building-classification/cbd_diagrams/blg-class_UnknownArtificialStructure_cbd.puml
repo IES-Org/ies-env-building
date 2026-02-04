@@ -1,25 +1,27 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies-ext {
+class "Structure" << (C,#ccccff) ies-ext:StructureState >> #ebe134;text:000000
+class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+}
+package building {
+class "ClassOfStructureByUse" << (C,#ccccff) ies-ext:ClassOfStructure >> #34a5eb;text:000000
+}
 package ies {
 class "Entity" << (I,#ccccff) >> #ebe134;text:000000
 class "State" << (I,#ccccff) >> #f5c720;text:000000
 }
 package classification {
 class "UnknownArtificialStructure" << (2,#ccccff) ies-ext:Structure >> #ebe134;text:000000
+note bottom of "UnknownArtificialStructure": 'comment:\nA `ies-ext:Structure` of human-made origin whose specific\nuse or function is unknown.'
 note bottom of "UnknownArtificialStructure": 'label:\nUnknown Artificial Structure'
-note bottom of "UnknownArtificialStructure": 'comment:\nA `ies:Structure` of human-made origin whose specific use or\nfunction is unknown.'
 }
-package ies-ext {
-class "Structure" << (C,#ccccff) ies-ext:StructureState >> #ebe134;text:000000
-class "StructureByUse" << (I,#ccccff) >> #eeeeee;text:000000
-class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-}
-"Structure" -[#blue]up-|> "StructureState"
+"StructureState" -[#blue]up-|> "State"
 "UnknownArtificialStructure" -[#blue]up-|> "Structure"
 "Structure" -[#blue]up-|> "Entity"
-"UnknownArtificialStructure" -[#red,dashed]up-> "StructureByUse"
-"StructureState" -[#blue]up-|> "State"
+"Structure" -[#blue]up-|> "StructureState"
+"UnknownArtificialStructure" -[#red,dashed]up-> "ClassOfStructureByUse"
 
 hide members
 @enduml

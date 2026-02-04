@@ -4,8 +4,8 @@
 
 **Comment(s):**
 - 
-An `ies-ext:ArtificialFeature` that, in UK law, is a prefabricated structure that is capable of being 
-moved and is used as a residence. To be legally classed as a mobile home, it must meet specific 
+An `ies-ext:ArtificialFeature` that, in UK law, is a prefabricated structure that is capable of being
+moved and is used as a residence. To be legally classed as a mobile home, it must meet specific
 requirements under the Caravan Sites and Control of Development Act 1960 and the Mobile Homes Act 1983.
 
 

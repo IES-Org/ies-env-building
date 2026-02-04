@@ -1,6 +1,9 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
 package building {
 class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 class "ClassOfRoofingByInsulationThickness" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
@@ -13,11 +16,8 @@ note bottom of "25mm_RoofingInsulation": 'comment:\nA Roofing specification that
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-"25mm_RoofingInsulation" -[#red,dashed]up-> "ClassOfRoofingByInsulationThickness"
 "25mm_RoofingInsulation" -[#blue]up-|> "Roofing"
+"25mm_RoofingInsulation" -[#red,dashed]up-> "ClassOfRoofingByInsulationThickness"
 "ArtificialFeature" -[#blue]up-|> "Location"
 "Roofing" -[#blue]up-|> "ArtificialFeature"
 

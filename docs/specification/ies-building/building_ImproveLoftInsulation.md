@@ -2,6 +2,9 @@
 
 **Label(s):** Improve loft insulation
 
+**Comment(s):**
+- A `building:EnergyEfficiencyProject` to enhance the thermal insulation of lofts/roof spaces in a building.
+
 ## rdf:type
 
 - rdfs:Class

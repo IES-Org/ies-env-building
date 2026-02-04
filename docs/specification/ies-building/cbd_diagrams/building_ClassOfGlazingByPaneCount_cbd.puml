@@ -2,24 +2,24 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies-ext {
-class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
 class "ClassOfLocation" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
-}
-package building {
-class "ClassOfGlazingByPaneCount" << (C,#ccccff) building:ClassOfGlazing >> #34a5eb;text:000000
-class "ClassOfGlazing" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
-note bottom of "ClassOfGlazingByPaneCount": 'comment:\nThe powertype of `building:Glazing` based on the number of\npanes of glass.'
-note bottom of "ClassOfGlazingByPaneCount": 'label:\nClassOfGlazingByPaneCount'
+class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
 }
 package ies {
 class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
 class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
 }
+package building {
+class "ClassOfGlazing" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
+class "ClassOfGlazingByPaneCount" << (C,#ccccff) building:ClassOfGlazing >> #34a5eb;text:000000
+note bottom of "ClassOfGlazingByPaneCount": 'comment:\nThe powertype of `building:Glazing` based on the number of\npanes of glass.'
+note bottom of "ClassOfGlazingByPaneCount": 'label:\nClassOfGlazingByPaneCount'
+}
 "ClassOfLocation" -[#blue]up-|> "ClassOfState"
-"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
-"ClassOfGlazing" -[#blue]up-|> "ClassOfArtificialFeature"
-"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
 "ClassOfGlazingByPaneCount" -[#blue]up-|> "ClassOfGlazing"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+"ClassOfGlazing" -[#blue]up-|> "ClassOfArtificialFeature"
 
 hide members
 @enduml

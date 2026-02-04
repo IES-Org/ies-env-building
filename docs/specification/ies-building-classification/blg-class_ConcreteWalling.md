@@ -12,7 +12,7 @@
 
 ## rdfs:subClassOf
 
-- building:MasonryWalling
+- [blg-class:MasonryWalling](./blg-class_MasonryWalling.md)
 
 ![Generated Diagram](cbd_diagrams/blg-class_ConcreteWalling_cbd.png)
 

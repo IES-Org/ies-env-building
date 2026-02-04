@@ -2,6 +2,9 @@
 
 **Label(s):** Improve solid wall insulation – external (EWI)
 
+**Comment(s):**
+- A `building:EnergyEfficiencyProject` to enhance the thermal insulation of solid walls in a building by adding insulation to the external surface.
+
 ## rdf:type
 
 - rdfs:Class

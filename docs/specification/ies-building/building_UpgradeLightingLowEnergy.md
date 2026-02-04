@@ -2,6 +2,9 @@
 
 **Label(s):** Upgrade lighting (low-energy lamps/fixtures)
 
+**Comment(s):**
+- A `building:EnergyEfficiencyProject` to upgrade the lighting in a building by installing low-energy lamps and fixtures.
+
 ## rdf:type
 
 - rdfs:Class

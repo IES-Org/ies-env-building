@@ -5,6 +5,14 @@
 **Comment(s):**
 - A walling that is made of blocks of stone glued together with mortar
 
+**Super Class Of:**
+
+- [blg-class:StoneOrLimestoneWalling](../blg-class_StoneOrLimestoneWalling/)
+
+- [blg-class:SandstoneWalling](../blg-class_SandstoneWalling/)
+
+- [blg-class:GraniteOrWhinstoneWalling](../blg-class_GraniteOrWhinstoneWalling/)
+
 ## rdf:type
 
 - building:ClassOfWallingByMaterial

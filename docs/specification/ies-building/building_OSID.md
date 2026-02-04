@@ -15,7 +15,7 @@
 
 ## skos:note
 
-- "OSIDs are used internally within Ordnance Survey products and APIs to ensure consistency across dataset updates. 
+- "OSIDs are used internally within Ordnance Survey products and APIs to ensure consistency across dataset updates.
     While some OSIDs appear in open datasets (such as certain linked data resources), many originate from licensed datasets like OS MasterMap and are not directly searchable in public web maps."@en-gb
 
 ## skos:seeAlso

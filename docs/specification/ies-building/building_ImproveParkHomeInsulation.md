@@ -2,6 +2,9 @@
 
 **Label(s):** Improve park home insulation
 
+**Comment(s):**
+- A `building:EnergyEfficiencyProject` to enhance the thermal insulation of park homes.
+
 ## rdf:type
 
 - rdfs:Class

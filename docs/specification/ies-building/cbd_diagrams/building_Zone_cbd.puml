@@ -1,6 +1,9 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies-ext {
+class "Space" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
 package building {
 class "Zone" << (C,#ccccff) ies-ext:Space >> #ebe134;text:000000
 note bottom of "Zone": 'label:\nZone'
@@ -9,11 +12,8 @@ note bottom of "Zone": 'comment:\nA `ies:Space` identified for a particular anal
 package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
-package ies-ext {
-class "Space" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-"Zone" -[#blue]up-|> "Space"
 "Space" -[#blue]up-|> "Location"
+"Zone" -[#blue]up-|> "Space"
 
 hide members
 @enduml

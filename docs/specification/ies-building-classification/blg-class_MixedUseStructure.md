@@ -3,7 +3,7 @@
 **Label(s):** Mixed Use Structure
 
 **Comment(s):**
-- A `ies:Structure` that serves multiple functional purposes, combining different uses such as residential, commercial, and recreational within the same structure.
+- A `ies-ext:Structure` that serves multiple functional purposes, combining different uses such as residential, commercial, and recreational within the same structure.
 
 ## rdf:type
 

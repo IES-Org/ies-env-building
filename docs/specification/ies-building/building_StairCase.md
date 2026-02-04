@@ -5,10 +5,6 @@
 **Comment(s):**
 - An `ies-ext:ArtificialFeature` consisting of a flight or series of flights of steps, with or without landings, designed to allow passage between different elevations within or between structures.
 
-## ies:powertype
-
-- building:ClassOfStairCase
-
 ## rdf:type
 
 - rdfs:Class

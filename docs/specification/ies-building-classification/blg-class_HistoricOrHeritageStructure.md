@@ -3,7 +3,7 @@
 **Label(s):** Historic Or Heritage Structure
 
 **Comment(s):**
-- A `ies:Structure` that holds historical or heritage significance, often preserved for its cultural, architectural, or historical value.
+- A `ies-ext:Structure` that holds historical or heritage significance, often preserved for its cultural, architectural, or historical value.
 
 ## rdf:type
 

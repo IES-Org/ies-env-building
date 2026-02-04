@@ -4,20 +4,20 @@ top to bottom direction
 package https {
 class "weighbridge-operator-certificate" << (I,#ccccff) >> #eeeeee;text:000000
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
 package building {
 class "Weighbridge" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 note bottom of "Weighbridge": 'label:\nWeighbridge'
 note bottom of "Weighbridge": 'comment:\nAn `ies-ext:ArtificialFeature` that houses apparatus for\nweighing vehicles and their loads.'
 }
-"ArtificialFeature" -[#blue]up-|> "Location"
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
 "Weighbridge" --> "weighbridge-operator-certificate" : "seeAlso"
 "Weighbridge" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

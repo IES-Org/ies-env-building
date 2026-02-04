@@ -3,7 +3,7 @@
 **Label(s):** Sports And Recreation Structure
 
 **Comment(s):**
-- A `ies:Structure` that is primarily used for sports or recreational activities, such as stadiums, gyms, or recreational centers.
+- A `ies-ext:Structure` that is primarily used for sports or recreational activities, such as stadiums, gyms, or recreational centers.
 
 ## rdf:type
 

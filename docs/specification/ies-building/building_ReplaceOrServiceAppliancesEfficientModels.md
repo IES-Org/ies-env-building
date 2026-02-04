@@ -2,6 +2,9 @@
 
 **Label(s):** Replace or service appliances (efficient models)
 
+**Comment(s):**
+- A `building:EnergyEfficiencyProject` to replace or service appliances in a building with more efficient models.
+
 ## rdf:type
 
 - rdfs:Class

@@ -2,6 +2,9 @@
 
 **Label(s):** Install mechanical extract ventilation (MEV)
 
+**Comment(s):**
+- A `building:EnergyEfficiencyProject` to install mechanical extract ventilation (MEV) systems in a building.
+
 ## rdf:type
 
 - rdfs:Class

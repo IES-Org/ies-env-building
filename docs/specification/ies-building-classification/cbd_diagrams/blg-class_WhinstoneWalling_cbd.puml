@@ -2,16 +2,33 @@
 skinparam linetype ortho
 top to bottom direction 
 package classification {
-class "WhinstoneWalling" << (2,#ccccff) building:GraniteOrWhinstoneWalling >> #eeeeee;text:000000
+class "StoneWalling" << (2,#ccccff) classification:MasonryWalling >> #ebe134;text:000000
+class "MasonryWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
+class "GraniteOrWhinstoneWalling" << (2,#ccccff) classification:StoneWalling >> #ebe134;text:000000
+class "WhinstoneWalling" << (2,#ccccff) classification:GraniteOrWhinstoneWalling >> #ebe134;text:000000
+class "StoneOrLimestoneWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
 note bottom of "WhinstoneWalling": 'label:\nWhinstone Walling'
 note bottom of "WhinstoneWalling": 'comment:\nA stone walling that is made of blocks of whinstone bonded\ntogether with mortar'
 }
-package building {
-class "ClassOfWallingByMaterial" << (I,#ccccff) >> #eeeeee;text:000000
-class "GraniteOrWhinstoneWalling" << (I,#ccccff) >> #eeeeee;text:000000
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
-"WhinstoneWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package building {
+class "ClassOfWallingByMaterial" << (C,#ccccff) building:ClassOfWalling >> #34a5eb;text:000000
+class "Walling" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
+"StoneWalling" -[#blue]up-|> "StoneOrLimestoneWalling"
+"Walling" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"GraniteOrWhinstoneWalling" -[#blue]up-|> "StoneWalling"
 "WhinstoneWalling" -[#blue]up-|> "GraniteOrWhinstoneWalling"
+"StoneOrLimestoneWalling" -[#blue]up-|> "Walling"
+"WhinstoneWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
+"MasonryWalling" -[#blue]up-|> "Walling"
+"StoneWalling" -[#blue]up-|> "MasonryWalling"
 
 hide members
 @enduml

@@ -1,25 +1,27 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+package building {
+class "ClassOfStructureByUse" << (C,#ccccff) ies-ext:ClassOfStructure >> #34a5eb;text:000000
 }
 package ies-ext {
 class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-class "StructureByUse" << (I,#ccccff) >> #eeeeee;text:000000
 class "Structure" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
 }
 package classification {
 class "DefenceStructure" << (2,#ccccff) ies-ext:Structure >> #ebe134;text:000000
+note bottom of "DefenceStructure": 'comment:\nA `ies-ext:Structure` that is primarily used for defence or\nmilitary purposes, such as forts, bunkers, or military\nbases.'
 note bottom of "DefenceStructure": 'label:\nDefence Structure'
-note bottom of "DefenceStructure": 'comment:\nA `ies:Structure` that is primarily used for defence or\nmilitary purposes, such as forts, bunkers, or military\nbases.'
 }
-"Structure" -[#blue]up-|> "StructureState"
-"DefenceStructure" -[#blue]up-|> "Structure"
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+}
 "StructureState" -[#blue]up-|> "State"
+"Structure" -[#blue]up-|> "StructureState"
 "Structure" -[#blue]up-|> "Entity"
-"DefenceStructure" -[#red,dashed]up-> "StructureByUse"
+"DefenceStructure" -[#red,dashed]up-> "ClassOfStructureByUse"
+"DefenceStructure" -[#blue]up-|> "Structure"
 
 hide members
 @enduml

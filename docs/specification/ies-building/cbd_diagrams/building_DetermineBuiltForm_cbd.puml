@@ -4,14 +4,14 @@ top to bottom direction
 package building {
 class "DetermineBuiltForm" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
 class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
-note bottom of "DetermineBuiltForm": 'comment:\nA `building:EnergyPerformanceAssessment` to establish the\nbuilt form of the `building:BuildingUnit`.'
 note bottom of "DetermineBuiltForm": 'label:\nDetermine Built Form'
+note bottom of "DetermineBuiltForm": 'comment:\nA `building:EnergyPerformanceAssessment` to establish the\nbuilt form of the `building:BuildingUnit`.'
 }
 package ies {
 class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
 }
-"DetermineBuiltForm" -[#blue]up-|> "EnergyPerformanceAssessment"
 "EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"DetermineBuiltForm" -[#blue]up-|> "EnergyPerformanceAssessment"
 
 hide members
 @enduml

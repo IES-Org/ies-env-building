@@ -2,6 +2,9 @@
 
 **Label(s):** Upgrade hot water system / controls
 
+**Comment(s):**
+- A `building:EnergyEfficiencyProject` to upgrade the hot water system or its controls in a building.
+
 ## rdf:type
 
 - rdfs:Class

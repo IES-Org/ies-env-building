@@ -2,6 +2,9 @@
 
 **Label(s):** Install mechanical ventilation with heat recovery (MVHR)
 
+**Comment(s):**
+- A `building:EnergyEfficiencyProject` to install mechanical ventilation with heat recovery (MVHR) systems in a building.
+
 ## rdf:type
 
 - rdfs:Class

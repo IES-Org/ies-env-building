@@ -1,21 +1,21 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
 package building {
-class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 class "Columbarium" << (C,#ccccff) building:Building >> #ebe134;text:000000
+class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 note bottom of "Columbarium": 'comment:\nA `building:Building` that houses niches for urns containing\nhuman remains and provides access to those niches.'
 note bottom of "Columbarium": 'label:\nColumbarium'
 }
-"ArtificialFeature" -[#blue]up-|> "Location"
-"Building" -[#blue]up-|> "ArtificialFeature"
 "Columbarium" -[#blue]up-|> "Building"
+"Building" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

@@ -3,7 +3,7 @@
 **Label(s):** Number of Occupants
 
 **Comment(s):**
-- An `ies:MeasureValue` that is the number of occupants in a `building:BuildingUnit`.
+- An `ies-ext:QuantityValue` that is the number of occupants in a `building:BuildingUnit`.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies:MeasureValue
+- ies-ext:QuantityValue
 
 ![Generated Diagram](cbd_diagrams/building_NumberOfOccupants_cbd.png)
 

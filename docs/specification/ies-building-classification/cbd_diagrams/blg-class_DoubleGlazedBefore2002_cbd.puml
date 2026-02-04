@@ -1,16 +1,26 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
 package classification {
-class "DoubleGlazedBefore2002" << (2,#ccccff) building:DoubleGlazed >> #eeeeee;text:000000
+class "DoubleGlazedBefore2002" << (2,#ccccff) classification:DoubleGlazed >> #ebe134;text:000000
+class "DoubleGlazed" << (2,#ccccff) building:Glazing >> #ebe134;text:000000
 note bottom of "DoubleGlazedBefore2002": 'comment:\nA Glazing specification that has two panes of glass, but\nmanufactured before 2002'
 note bottom of "DoubleGlazedBefore2002": 'label:\nDouble Glazed'
 }
 package building {
+class "Glazing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 class "ClassOfGlazingByPaneCount" << (C,#ccccff) building:ClassOfGlazing >> #34a5eb;text:000000
-class "DoubleGlazed" << (I,#ccccff) >> #eeeeee;text:000000
 }
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"DoubleGlazed" -[#blue]up-|> "Glazing"
+"Glazing" -[#blue]up-|> "ArtificialFeature"
 "DoubleGlazedBefore2002" -[#red,dashed]up-> "ClassOfGlazingByPaneCount"
+"ArtificialFeature" -[#blue]up-|> "Location"
 "DoubleGlazedBefore2002" -[#blue]up-|> "DoubleGlazed"
 
 hide members

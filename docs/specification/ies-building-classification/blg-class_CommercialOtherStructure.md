@@ -3,7 +3,7 @@
 **Label(s):** Commercial Other Structure
 
 **Comment(s):**
-- A `ies:Structure` that is used for commercial purposes not specifically classified under other categories.
+- A `ies-ext:Structure` that is used for commercial purposes not specifically classified under other categories.
 
 ## rdf:type
 

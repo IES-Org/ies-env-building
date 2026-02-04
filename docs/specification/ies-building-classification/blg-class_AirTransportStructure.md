@@ -3,7 +3,7 @@
 **Label(s):** Air Transport Structure
 
 **Comment(s):**
-- A `ies:Structure` that is primarily used for air transport purposes, such as airports, hangars, or air traffic control towers.
+- A `ies-ext:Structure` that is primarily used for air transport purposes, such as airports, hangars, or air traffic control towers.
 
 ## rdf:type
 

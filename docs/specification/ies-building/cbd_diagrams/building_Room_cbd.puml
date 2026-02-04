@@ -2,10 +2,10 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "Room" << (C,#ccccff) building:EnclosedSpace >> #ebe134;text:000000
 class "EnclosedSpace" << (C,#ccccff) ies-ext:Space >> #ebe134;text:000000
-note bottom of "Room": 'comment:\nA `building:EnclosedSpace` that is typically designated for\na specific function such as sleeping, cooking, or working.'
+class "Room" << (C,#ccccff) building:EnclosedSpace >> #ebe134;text:000000
 note bottom of "Room": 'label:\nRoom'
+note bottom of "Room": 'comment:\nA `building:EnclosedSpace` that is typically designated for\na specific function such as sleeping, cooking, or working.'
 }
 package ies-ext {
 class "Space" << (C,#ccccff) ies:Location >> #ebe134;text:000000

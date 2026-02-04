@@ -3,7 +3,7 @@
 **Label(s):** Tidal Water Body
 
 **Comment(s):**
-- A `building:Waterbody` that is affected by tides - that is, cyclical changes in the water level due to the gravitational pull of the Moon and the Sun; besides seas, oceans, and their parts, other types of waterbody can also be tidal, including rivers and lakes that are connected to the sea
+- A `building:Waterbody` that is affected by tides - that is, cyclical changes in the water level due to the gravitational pull of the Moon and the Sun; besides seas, oceans, and their parts, other types of water body can also be tidal, including rivers and lakes that are connected to the sea
 
 ## rdf:type
 

@@ -2,6 +2,9 @@
 
 **Label(s):** Enhance airtightness (fabric sealing)
 
+**Comment(s):**
+- A `building:EnergyEfficiencyProject` to improve the airtightness of a building by sealing gaps and cracks in the building fabric.
+
 ## rdf:type
 
 - rdfs:Class

@@ -2,6 +2,9 @@
 
 **Label(s):** Improve room-in-roof insulation
 
+**Comment(s):**
+- A `building:EnergyEfficiencyProject` to enhance the thermal insulation of rooms located within the roof space of a building.
+
 ## rdf:type
 
 - rdfs:Class

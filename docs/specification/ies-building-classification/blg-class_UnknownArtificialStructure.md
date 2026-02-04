@@ -3,7 +3,7 @@
 **Label(s):** Unknown Artificial Structure
 
 **Comment(s):**
-- A `ies:Structure` of human-made origin whose specific use or function is unknown.
+- A `ies-ext:Structure` of human-made origin whose specific use or function is unknown.
 
 ## rdf:type
 

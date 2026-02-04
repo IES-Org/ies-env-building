@@ -3,7 +3,7 @@
 **Label(s):** has Envelope Airtighness Value
 
 **Comment(s):**
-- An `ies:relationship` that relates a `building:Evelope` to a `building:EnvelopeAirtightnessValue` that indicates the airtightness of the building envelope.
+- An `ies:relationship` that relates a `building:Envelope` to a `building:EnvelopeAirtightnessValue` that indicates the airtightness of the building envelope.
 
 ## rdf:type
 

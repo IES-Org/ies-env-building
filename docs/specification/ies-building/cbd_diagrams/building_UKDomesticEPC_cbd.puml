@@ -2,18 +2,18 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "UKDomesticEPC" << (C,#ccccff) building:UKEnergyPerformanceCertificate >> #ebe134;text:000000
 class "UKEnergyPerformanceCertificate" << (C,#ccccff) building:EnergyPerformanceCertificate >> #ebe134;text:000000
 class "EnergyPerformanceCertificate" << (C,#ccccff) ies:IndividualDocument >> #ebe134;text:000000
+class "UKDomesticEPC" << (C,#ccccff) building:UKEnergyPerformanceCertificate >> #ebe134;text:000000
 note bottom of "UKDomesticEPC": 'comment:\nAn `ies:ClassOfIndividualDocument` that is the Energy\nPerformance Certificate (EPC) for a domestic building in the\nUnited Kingdom, which provides information about the energy\nefficiency of the building and recommendations for\nimprovement.'
 note bottom of "UKDomesticEPC": 'label:\nUK Domestic Energy Performance Certificate (EPC)'
 }
 package ies {
 class "IndividualDocument" << (I,#ccccff) >> #ebe134;text:000000
 }
-"UKEnergyPerformanceCertificate" -[#blue]up-|> "EnergyPerformanceCertificate"
-"UKDomesticEPC" -[#blue]up-|> "UKEnergyPerformanceCertificate"
 "EnergyPerformanceCertificate" -[#blue]up-|> "IndividualDocument"
+"UKDomesticEPC" -[#blue]up-|> "UKEnergyPerformanceCertificate"
+"UKEnergyPerformanceCertificate" -[#blue]up-|> "EnergyPerformanceCertificate"
 
 hide members
 @enduml

@@ -2,8 +2,8 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "CrownDependency" << (C,#ccccff) building:GeopoliticalDependency >> #ebe134;text:000000
 class "GeopoliticalDependency" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+class "CrownDependency" << (C,#ccccff) building:GeopoliticalDependency >> #ebe134;text:000000
 note bottom of "CrownDependency": 'label:\nCrown Dependency'
 note bottom of "CrownDependency": 'comment:\nA `building:GeopoliticalDependency` that (i) is a dependency\nof the United Kingdom, (ii) is part of the British Isles,\nand (iii) is under the sovereignty of the British Crown;\nthere are three Crown dependencies: the Isle of Man, the\nBailiwick of Jersey, and the Bailiwick of Guernsey'
 }

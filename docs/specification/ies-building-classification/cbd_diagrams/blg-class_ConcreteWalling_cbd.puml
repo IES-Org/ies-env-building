@@ -1,17 +1,27 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "ClassOfWallingByMaterial" << (I,#ccccff) >> #eeeeee;text:000000
-class "MasonryWalling" << (I,#ccccff) >> #eeeeee;text:000000
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
 package classification {
-class "ConcreteWalling" << (2,#ccccff) building:MasonryWalling >> #eeeeee;text:000000
+class "ConcreteWalling" << (2,#ccccff) classification:MasonryWalling >> #ebe134;text:000000
+class "MasonryWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
 note bottom of "ConcreteWalling": 'comment:\nA walling that is made of blocks or panels of concrete'
 note bottom of "ConcreteWalling": 'label:\nConcrete Walling'
 }
+package building {
+class "ClassOfWallingByMaterial" << (C,#ccccff) building:ClassOfWalling >> #34a5eb;text:000000
+class "Walling" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
 "ConcreteWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
 "ConcreteWalling" -[#blue]up-|> "MasonryWalling"
+"Walling" -[#blue]up-|> "ArtificialFeature"
+"MasonryWalling" -[#blue]up-|> "Walling"
 
 hide members
 @enduml

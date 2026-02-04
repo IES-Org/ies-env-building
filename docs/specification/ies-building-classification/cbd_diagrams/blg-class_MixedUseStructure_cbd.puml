@@ -1,25 +1,27 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package classification {
-class "MixedUseStructure" << (2,#ccccff) ies-ext:Structure >> #ebe134;text:000000
-note bottom of "MixedUseStructure": 'comment:\nA `ies:Structure` that serves multiple functional purposes,\ncombining different uses such as residential, commercial,\nand recreational within the same structure.'
-note bottom of "MixedUseStructure": 'label:\nMixed Use Structure'
-}
 package ies-ext {
-class "StructureByUse" << (I,#ccccff) >> #eeeeee;text:000000
-class "Structure" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
 class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "Structure" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+}
+package building {
+class "ClassOfStructureByUse" << (C,#ccccff) ies-ext:ClassOfStructure >> #34a5eb;text:000000
 }
 package ies {
 class "Entity" << (I,#ccccff) >> #ebe134;text:000000
 class "State" << (I,#ccccff) >> #f5c720;text:000000
 }
+package classification {
+class "MixedUseStructure" << (2,#ccccff) ies-ext:Structure >> #ebe134;text:000000
+note bottom of "MixedUseStructure": 'label:\nMixed Use Structure'
+note bottom of "MixedUseStructure": 'comment:\nA `ies-ext:Structure` that serves multiple functional\npurposes, combining different uses such as residential,\ncommercial, and recreational within the same structure.'
+}
+"MixedUseStructure" -[#blue]up-|> "Structure"
+"MixedUseStructure" -[#red,dashed]up-> "ClassOfStructureByUse"
 "Structure" -[#blue]up-|> "Entity"
-"MixedUseStructure" -[#red,dashed]up-> "StructureByUse"
 "Structure" -[#blue]up-|> "StructureState"
 "StructureState" -[#blue]up-|> "State"
-"MixedUseStructure" -[#blue]up-|> "Structure"
 
 hide members
 @enduml

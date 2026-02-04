@@ -3,7 +3,7 @@
 **Label(s):** Class of Access Point by Access Mode
 
 **Comment(s):**
-- The powertype of `building:AccessPoint` by the mode(s) permitted at the access point (pedestrian, vehicular, or both), aligned to OS NGD accessmodevalue.
+- The powertype of `building:AccessPoint` by the mode(s) permitted at the access point (pedestrian, vehicular, or both), aligned to OS NGD `accessmodevalue`.
 
 ## rdf:type
 

@@ -3,7 +3,7 @@
 **Label(s):** EPC Valid From Date
 
 **Comment(s):**
-- An `ies:validFromDate` realtionship that relates a `building:EnergyPerformanceCertificate` to a `ies:ParticularPeriod` that indicates the date from which the `building:EnergyPerformanceCertificate` is valid.
+- An `ies:validFromDate` relationship that relates a `building:EnergyPerformanceCertificate` to a `ies:ParticularPeriod` that indicates the date from which the `building:EnergyPerformanceCertificate` is valid.
 
 ## rdf:type
 

@@ -6,19 +6,19 @@ class "MoreThan300mm_RoofingInsulation" << (2,#ccccff) building:Roofing >> #ebe1
 note bottom of "MoreThan300mm_RoofingInsulation": 'label:\nMore Than 300mm Roofing Insulation'
 note bottom of "MoreThan300mm_RoofingInsulation": 'comment:\nA Roofing specification that has more than 300mm of\ninsulation thickness'
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+package building {
+class "ClassOfRoofingByInsulationThickness" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 }
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
-package building {
-class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfRoofingByInsulationThickness" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
 "Roofing" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
 "MoreThan300mm_RoofingInsulation" -[#blue]up-|> "Roofing"
+"ArtificialFeature" -[#blue]up-|> "Location"
 "MoreThan300mm_RoofingInsulation" -[#red,dashed]up-> "ClassOfRoofingByInsulationThickness"
 
 hide members

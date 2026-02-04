@@ -2,6 +2,9 @@
 
 **Label(s):** Upgrade external doors
 
+**Comment(s):**
+- A `building:EnergyEfficiencyProject` to improve the thermal performance of external doors in a building.
+
 ## rdf:type
 
 - rdfs:Class

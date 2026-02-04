@@ -1,15 +1,21 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies-ext {
+class "Quantity" << (C,#ccccff) ies:Characteristic >> #34a5eb;text:000000
+class "QuantityValue" << (C,#ccccff) ies-ext:Quantity >> #34a5eb;text:000000
+}
 package ies {
-class "MeasureValue" << (I,#ccccff) >> #34a5eb;text:000000
+class "Characteristic" << (I,#ccccff) >> #34a5eb;text:000000
 }
 package building {
-class "NumberOfOccupants" << (C,#ccccff) ies:MeasureValue >> #34a5eb;text:000000
-note bottom of "NumberOfOccupants": 'comment:\nAn `ies:MeasureValue` that is the number of occupants in a\n`building:BuildingUnit`.'
+class "NumberOfOccupants" << (C,#ccccff) ies-ext:QuantityValue >> #34a5eb;text:000000
 note bottom of "NumberOfOccupants": 'label:\nNumber of Occupants'
+note bottom of "NumberOfOccupants": 'comment:\nAn `ies-ext:QuantityValue` that is the number of occupants\nin a `building:BuildingUnit`.'
 }
-"NumberOfOccupants" -[#blue]up-|> "MeasureValue"
+"QuantityValue" -[#blue]up-|> "Quantity"
+"NumberOfOccupants" -[#blue]up-|> "QuantityValue"
+"Quantity" -[#blue]up-|> "Characteristic"
 
 hide members
 @enduml

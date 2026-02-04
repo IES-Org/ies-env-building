@@ -2,21 +2,20 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "CivilParish" << (C,#ccccff) building:LowerTierLocalAdministrativeRegion >> #ebe134;text:000000
+class "CivilParishOrCommunityArea" << (C,#ccccff) building:LowerTierLocalAdministrativeRegion >> #ebe134;text:000000
 class "UKLocalAdministrativeRegion" << (C,#ccccff) ies:RegionOfCountry >> #ebe134;text:000000
 class "LowerTierLocalAdministrativeRegion" << (C,#ccccff) building:UKLocalAdministrativeRegion >> #ebe134;text:000000
-class "CivilParishOrCommunityArea" << (C,#ccccff) building:LowerTierLocalAdministrativeRegion >> #ebe134;text:000000
-note bottom of "CivilParish": 'comment:\nA `building:LowerTierLocalAdministrativeRegion` that is a\ndirect administrative division of either a unitary authority\nor an English district; civil parishes are the lowest-level\nadministrative divisions of England, since they have no\nsmaller administrative divisions; civil parishes are\ntypically - but not exclusively - found in rural areas'
+class "CivilParish" << (C,#ccccff) building:CivilParishOrCommunityArea >> #ebe134;text:000000
 note bottom of "CivilParish": 'label:\nCivil Parish'
+note bottom of "CivilParish": 'comment:\nA `building:LowerTierLocalAdministrativeRegion` that is a\ndirect administrative division of either a unitary authority\nor an English district; civil parishes are the lowest-level\nadministrative divisions of England, since they have no\nsmaller administrative divisions; civil parishes are\ntypically - but not exclusively - found in rural areas'
 }
 package ies {
 class "RegionOfCountry" << (I,#ccccff) >> #ebe134;text:000000
 }
-"CivilParish" -[#blue]up-|> "LowerTierLocalAdministrativeRegion"
-"LowerTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
 "CivilParishOrCommunityArea" -[#blue]up-|> "LowerTierLocalAdministrativeRegion"
 "UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
 "CivilParish" -[#blue]up-|> "CivilParishOrCommunityArea"
+"LowerTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
 
 hide members
 @enduml

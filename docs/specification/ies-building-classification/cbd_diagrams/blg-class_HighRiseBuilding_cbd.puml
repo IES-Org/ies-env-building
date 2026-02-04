@@ -16,8 +16,8 @@ package building {
 class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 class "ClassOfBuildingByRiskGrade" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
 }
-"HighRiseBuilding" -[#blue]up-|> "Building"
 "Building" -[#blue]up-|> "ArtificialFeature"
+"HighRiseBuilding" -[#blue]up-|> "Building"
 "HighRiseBuilding" -[#red,dashed]up-> "ClassOfBuildingByRiskGrade"
 "ArtificialFeature" -[#blue]up-|> "Location"
 

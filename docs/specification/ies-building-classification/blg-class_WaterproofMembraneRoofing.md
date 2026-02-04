@@ -16,7 +16,7 @@
 
 ## rdfs:subClassOf
 
-- building:ConcreteOrWaterproofMembraneRoofing
+- [blg-class:ConcreteOrWaterproofMembraneRoofing](./blg-class_ConcreteOrWaterproofMembraneRoofing.md)
 
 ![Generated Diagram](cbd_diagrams/blg-class_WaterproofMembraneRoofing_cbd.png)
 

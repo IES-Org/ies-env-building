@@ -3,7 +3,7 @@
 **Label(s):** Class Of Flooring By Construction
 
 **Comment(s):**
-- The powertype of `building:Roofing` By Construction
+- The powertype of `building:Roofing` By Construction.
 
 ## rdf:type
 

@@ -5,6 +5,10 @@
 **Comment(s):**
 - An `ies:Location`that is the total extent of a defined property, parcel, or facility.
 
+**Super Class Of:**
+
+- [ies:Facility](../ies_Facility/)
+
 ## rdf:type
 
 - rdfs:Class

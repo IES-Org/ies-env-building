@@ -10,14 +10,14 @@ note bottom of "MechanicalSupplyAndExtract": 'comment:\nA `building:VentilationS
 note bottom of "MechanicalSupplyAndExtract": 'label:\nMechanical Supply And Extract'
 }
 package ies {
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
 class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
 }
-"TechnicalSystemState" -[#blue]up-|> "State"
-"MechanicalSupplyAndExtract" -[#blue]up-|> "VentilationSystem"
-"TechnicalSystem" -[#blue]up-|> "Entity"
-"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
 "VentilationSystem" -[#blue]up-|> "TechnicalSystem"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"MechanicalSupplyAndExtract" -[#blue]up-|> "VentilationSystem"
 
 hide members
 @enduml

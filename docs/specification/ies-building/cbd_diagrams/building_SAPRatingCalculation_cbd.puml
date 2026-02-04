@@ -1,17 +1,17 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package building {
+class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
+class "SAPRatingCalculation" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
+note bottom of "SAPRatingCalculation": 'comment:\nA `building:EnergyPerformanceAssessment` that is the\ncalculation of the SAP Rating based on details provide\nduring the `building:EPCAssessment`.'
+note bottom of "SAPRatingCalculation": 'label:\nSAP Rating Calculation'
+}
 package ies {
 class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
 }
-package building {
-class "SAPRatingCalculation" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
-class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
-note bottom of "SAPRatingCalculation": 'label:\nSAP Rating Calculation'
-note bottom of "SAPRatingCalculation": 'comment:\nA `building:EnergyPerformanceAssessment` that is the\ncalculation of the SAP Rating based on details provide\nduring the `building:EPCAssessment`.'
-}
-"SAPRatingCalculation" -[#blue]up-|> "EnergyPerformanceAssessment"
 "EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"SAPRatingCalculation" -[#blue]up-|> "EnergyPerformanceAssessment"
 
 hide members
 @enduml

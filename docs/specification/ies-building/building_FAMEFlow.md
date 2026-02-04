@@ -3,7 +3,7 @@
 **Label(s):** FAME Flow
 
 **Comment(s):**
-- A `building:LiquidBiofuelFlow` that consists of FAME - namely, fatty acid methyl esters made by reacting vegetable oil or animal fat with methanol in a transesterification process
+- A `building:LiquidBiofuelFlow` that consists of FAME - namely, fatty acid methyl esters made by reacting vegetable oil or animal fat with methanol in a transesterification process.
 
 ## rdf:type
 

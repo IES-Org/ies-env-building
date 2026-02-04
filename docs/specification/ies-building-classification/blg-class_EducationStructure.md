@@ -3,7 +3,7 @@
 **Label(s):** Education Structure
 
 **Comment(s):**
-- A `ies:Structure` that is primarily used for educational purposes, such as schools, colleges, or universities.
+- A `ies-ext:Structure` that is primarily used for educational purposes, such as schools, colleges, or universities.
 
 ## rdf:type
 

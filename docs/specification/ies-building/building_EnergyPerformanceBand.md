@@ -3,7 +3,7 @@
 **Label(s):** Energy Performance Band
 
 **Comment(s):**
-- An `ies:MeasureValue` that is the assessed energy performance band of a `building:BuildingUnit` 
+- An `ies-ext:QuantityRange` that is the assessed energy performance band of a `building:BuildingUnit` 
 
 **Super Class Of:**
 
@@ -15,7 +15,7 @@
 
 ## rdfs:subClassOf
 
-- ies:MeasureValue
+- ies-ext:QuantityRange
 
 ![Generated Diagram](cbd_diagrams/building_EnergyPerformanceBand_cbd.png)
 

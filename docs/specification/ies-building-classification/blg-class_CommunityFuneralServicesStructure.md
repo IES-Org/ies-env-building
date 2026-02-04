@@ -3,7 +3,7 @@
 **Label(s):** Community Funeral Services Structure
 
 **Comment(s):**
-- A `ies:Structure` that is primarily used for community funeral services, such as funeral homes, crematoriums, or cemeteries.
+- A `ies-ext:Structure` that is primarily used for community funeral services, such as funeral homes, crematoriums, or cemeteries.
 
 ## rdf:type
 
