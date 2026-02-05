@@ -14,16 +14,25 @@ This repository contains the development artifacts for the IES Building ontology
 
 ## Repository Structure
 
-The repository follows the IES standardized structure for ontology development:
-
-* `.github/` - GitHub workflows and issue templates
-* `docs/` - Project documentation
-  * `assets/` - Documentation assets like images and logos
-  * `examples/` - IES Common examples
-  * `specification/` - IES Common specification
-  * `user-guides/` - User guides and tutorials
-* `ies_tools/` - Development tools
-* `imports/` - Imported ontologies and dependencies
+.
+├── docs - Documentation
+│   ├── assets
+│   ├── diagrams
+│   ├── examples
+│   ├── sparql
+│   ├── specification
+│   └── user-guides
+├── hooks - CI/CD Helpers
+├── ies_tools - General Tools
+│   ├── src
+│   └── tests
+├── imports
+├── project_history 
+│   └── design - Design choices in narrative form
+└── specification - Complete specification
+    ├── competencies
+    ├── data
+    └── ontology
 
 ## Licensing
 
@@ -39,10 +48,10 @@ All intellectual property rights are held by the **Department for Business and T
 
 ### Attribution
 
-When using this ontology, you must include the attribution: [© Crown Copyright 2020-2024 (Department for Business and Trade)][copyright].
+When using this ontology, you must include the attribution: [© Crown Copyright 2024-2026 (Department for Business and Trade)][copyright].
 
 ## Acknowledgements  
-This repository has benefited from collaboration with various organisations. For a list of acknowledgments, see `ACKNOWLEDGEMENTS.md`.  
+This repository has benefited from collaboration with various organisations. For a list of acknowledgments, see [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md).  
 
 ### Third Party Components
 
@@ -50,7 +59,7 @@ This project includes third party software and tools under different licenses. S
 
 ## Changelog
 
-See [CHANGELOG][CHANGELOG] for a list of changes in each release.
+See [CHANGELOG.md][CHANGELOG] for a list of changes in each release.
 
 ## Version
 
