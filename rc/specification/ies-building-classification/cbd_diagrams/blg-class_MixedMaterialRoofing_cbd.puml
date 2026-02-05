@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package building {
+class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfRoofingByMaterial" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package classification {
+class "MixedMaterialRoofing" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
+note bottom of "MixedMaterialRoofing": 'label:\nMixed Material Roofing'
+note bottom of "MixedMaterialRoofing": 'comment:\nA roofing that is made of multiple different materials, with\nnone of those materials accounting for more than 60% of the\nentire roof'
+}
+"MixedMaterialRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+"MixedMaterialRoofing" -[#blue]up-|> "Roofing"
+
+hide members
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+}
+package building {
+class "ElectricityGenerationSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+class "WindTurbine" << (C,#ccccff) building:ElectricityGenerationSystem >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+note bottom of "WindTurbine": 'comment:\nA `building:ElectricityGenerationSystem` that converts wind\nenergy into electricity.'
+note bottom of "WindTurbine": 'label:\nWind Turbine'
+}
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"ElectricityGenerationSystem" -[#blue]up-|> "TechnicalSystem"
+"WindTurbine" -[#blue]up-|> "ElectricityGenerationSystem"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+
+hide members
+@enduml

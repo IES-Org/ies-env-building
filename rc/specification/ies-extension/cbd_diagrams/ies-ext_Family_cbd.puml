@@ -1,0 +1,17 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-ext {
+class "Family" << (2,#ccccff) ies:Organisation >> #ebe134;text:000000
+note bottom of "Family": 'label:\nFamily'
+note bottom of "Family": 'comment:\nAn organisation of persons or person states who are related\nto each other by blood kinship, legal bonds (such as\nmarriage, civil partnership, and adoption),\nstep-relationship, or committed long-term relationships'
+}
+package ies {
+class "Organisation" << (I,#ccccff) >> #ebe134;text:000000
+class "ClassOfOrganisation" << (I,#ccccff) >> #34a5eb;text:000000
+}
+"Family" -[#red,dashed]up-> "ClassOfOrganisation"
+"Family" -[#blue]up-|> "Organisation"
+
+hide members
+@enduml

@@ -1,0 +1,19 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-ext {
+class "Space" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+note bottom of "Space": 'label:\nSpace'
+note bottom of "Space": 'comment:\nAn `ies:Location` that is region of space-time providing\nfunctions within, or associated with, a `Building` or\n`Site`. Note A `Space` can be enclosed by a `Building` or\n`BuildingUnit`, but the `Space` is not part of the\n`Building` or `BuildingUnit`. Furniture within a `Space` is\npart of the `Space` but not part of the enclosing `Building`\nor `BuildingUnit`. IFC definition: A space represents an\narea or volume bounded actually or theoretically. Spaces are\nareas or volumes that provide for certain functions within a\nbuilding.'
+}
+package https {
+class "IfcSpace" << (I,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"Space" -[#blue]up-|> "Location"
+"Space" --> "IfcSpace" : "seeAlso"
+
+hide members
+@enduml

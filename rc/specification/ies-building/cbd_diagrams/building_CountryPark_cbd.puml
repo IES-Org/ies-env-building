@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "CountryPark" << (C,#ccccff) ies:GeographicFeature >> #ebe134;text:000000
+note bottom of "CountryPark": 'label:\nCountry Park'
+note bottom of "CountryPark": 'comment:\nAn `ies:GeographicFeature` that is a designated area of\ncountryside for recreational use, typically featuring\nnatural landscapes, walking trails, and visitor facilities.'
+}
+package ies {
+class "GeographicFeature" << (I,#ccccff) >> #ebe134;text:000000
+}
+"CountryPark" -[#blue]up-|> "GeographicFeature"
+
+hide members
+@enduml

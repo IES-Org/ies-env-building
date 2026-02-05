@@ -1,0 +1,17 @@
+prefix building: <http://informationexchangestandard.org/ont/ies/building/>
+prefix ies: <http://informationexchangestandard.org/ont/ies/common/>
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+select distinct ?subj ?assessment ?participant ?certificate ?part ?part_type
+where {
+    ?type rdfs:subClassOf* building:BuildingUnit .
+    ?subj a ?type .
+    ?assessment ies:assessed ?subj .
+    ?participant ies:isParticipantIn ?assessment .
+    ?participant a ?p_type .
+    ?p_type rdfs:subClassOf* building:EnergyPerformanceAssessmentResult .
+    ?participant ies:isPartOf ?certificate .
+    ?certificate ies:isIdentifiedBy/ies:representationValue "8835-7022-4639-9107-7906" .
+    ?part ies:isPartOf+ ?subj .
+    ?part a ?part_type .
+} order by ?subj

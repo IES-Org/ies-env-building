@@ -1,0 +1,23 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+}
+package building {
+class "HeatDistributionSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+class "FanCoilUnit" << (C,#ccccff) building:HeatDistributionSystem >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
+note bottom of "FanCoilUnit": 'comment:\nA `building:HeatDistributionSystem` that uses a coil and a\nfan to heat or cool air and distribute it within a space.\nFan coil units are typically part of HVAC systems and can be\nused for both heating and cooling by circulating air over a\ncoil containing hot or cold water.'
+note bottom of "FanCoilUnit": 'label:\nFan Coil Unit'
+}
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"FanCoilUnit" -[#blue]up-|> "HeatDistributionSystem"
+"HeatDistributionSystem" -[#blue]up-|> "TechnicalSystem"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+
+hide members
+@enduml

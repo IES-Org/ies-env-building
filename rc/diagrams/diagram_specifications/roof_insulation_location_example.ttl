@@ -1,0 +1,60 @@
+@prefix : <http://ies.data.gov.uk/diagram-specification/> .
+@prefix building: <http://ies.data.gov.uk/ontology/ies-building1#> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+[] a :DiagramSpecification ;
+    rdfs:label "All Assessed Roof Insulation Location Example" ;
+    :diagramDirection "TB" ;
+    :outputTo "AllAssessedRoofInsulationLocationExample" .
+
+:ies_container a :DiagramContainer ;
+    :basedOnNamespace ies: ;
+    rdfs:label "ies" ;
+    :containerColour "#eeffff" .
+
+:building_container a :DiagramContainer ;
+    :basedOnNamespace building: ;
+    rdfs:label "building" ;
+    :containerColour "#eeffff" .
+
+:exclusions         a :EdgeExclusionList ;
+        :consistsOf ies:isIdentifiedBy,
+                ies:inLocation,
+                skos:note,
+                skos:example, 
+                rdfs:seeAlso .
+
+[] a :HierarchySpecification ;
+    :focusNode building:AllAssessedRoofSections ;
+    :direction "up" .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:Space_53 ;
+    :excludes :exclusions .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:PROTO_da6be1e8 ;
+    :excludes :exclusions .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:AllRoofsAt53LoftInsulated ;
+    :excludes :exclusions .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:AllRoofSectionsAt53LoftInsulated ;
+    :excludes :exclusions .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:EV_6a4f .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:AllRoofSections_53Ex .
+
+[] a :NodeDetailSpecification ;
+    :focusNode ex:AllRoofs_53Ex .
+

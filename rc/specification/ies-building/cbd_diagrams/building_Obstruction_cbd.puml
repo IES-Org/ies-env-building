@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
+}
+package building {
+class "Obstruction" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
+note bottom of "Obstruction": "comment:\nAn `ies:Event` during which some entity's normal\naccess/function is impeded by another, potentially affecting\nfurther entities."
+note bottom of "Obstruction": 'label:\nAccess Obstruction'
+}
+"Obstruction" -[#blue]up-|> "Event"
+
+hide members
+@enduml

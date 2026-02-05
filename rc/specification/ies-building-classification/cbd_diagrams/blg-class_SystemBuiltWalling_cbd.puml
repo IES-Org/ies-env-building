@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package classification {
+class "SystemBuiltWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
+note bottom of "SystemBuiltWalling": 'comment:\nWalling that is realised using a standardised, pre-designed\nconstruction system, typically involving prefabricated or\nindustrially produced components.'
+note bottom of "SystemBuiltWalling": 'label:\nSystem Built Walling'
+}
+package building {
+class "Walling" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfWalling" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+"Walling" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"SystemBuiltWalling" -[#blue]up-|> "Walling"
+"SystemBuiltWalling" -[#red,dashed]up-> "ClassOfWalling"
+
+hide members
+@enduml

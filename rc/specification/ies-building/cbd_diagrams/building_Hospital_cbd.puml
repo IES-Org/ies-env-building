@@ -1,0 +1,19 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "Hospital" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "Hospital": 'comment:\nAn `ies-ext:ArtificialFeature` that is a healthcare facility\nproviding medical treatment, emergency care, surgical\nprocedures, and related health services.'
+note bottom of "Hospital": 'label:\nHospital'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+"Hospital" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+
+hide members
+@enduml

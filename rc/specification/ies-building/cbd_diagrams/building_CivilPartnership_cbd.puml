@@ -1,0 +1,17 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "CivilPartnership" << (C,#ccccff) building:Couple >> #ebe134;text:000000
+class "Couple" << (C,#ccccff) ies:Organisation >> #ebe134;text:000000
+note bottom of "CivilPartnership": 'comment:\nA couple whose members are legally registered together as\ncivil partners'
+note bottom of "CivilPartnership": 'label:\nCivil Partnership'
+}
+package ies {
+class "Organisation" << (I,#ccccff) >> #ebe134;text:000000
+}
+"Couple" -[#blue]up-|> "Organisation"
+"CivilPartnership" -[#blue]up-|> "Couple"
+
+hide members
+@enduml

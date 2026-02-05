@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "FamilyUnit" << (C,#ccccff) ies:Organisation >> #ebe134;text:000000
+note bottom of "FamilyUnit": 'comment:\nAn organisation whose members belong to the same family and\nreside at the same building unit; a family unit can be an\nentire family or only part of a family'
+note bottom of "FamilyUnit": 'label:\nFamily Unit'
+}
+package ies {
+class "Organisation" << (I,#ccccff) >> #ebe134;text:000000
+}
+"FamilyUnit" -[#blue]up-|> "Organisation"
+
+hide members
+@enduml

@@ -1,0 +1,24 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "PositiveInputVentilation" << (C,#ccccff) building:VentilationSystem >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
+class "VentilationSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+note bottom of "PositiveInputVentilation": 'comment:\nA `building:VentilationSystem` that uses a small, low-energy\nfan to push filtered fresh air into a building.'
+note bottom of "PositiveInputVentilation": 'label:\nPositive Input Ventilation'
+note bottom of "PositiveInputVentilation": 'altLabel:\nPIV'
+}
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+}
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"PositiveInputVentilation" -[#blue]up-|> "VentilationSystem"
+"VentilationSystem" -[#blue]up-|> "TechnicalSystem"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+
+hide members
+@enduml

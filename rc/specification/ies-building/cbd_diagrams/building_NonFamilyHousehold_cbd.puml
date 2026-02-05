@@ -1,0 +1,17 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "Household" << (C,#ccccff) ies:ResponsibleActor >> #ebe134;text:000000
+class "NonFamilyHousehold" << (C,#ccccff) building:Household >> #ebe134;text:000000
+note bottom of "NonFamilyHousehold": 'comment:\nA household that is not a family unit Note: despite not\nbeing identical to a family unit, a non-family household can\nhave one or more family units as parts; for example, a\nnon-family household can either consist of multiple\nunrelated members, or of multiple family units, or of one or\nmore family units and some unrelated member; for example, a\nfamily unit and a lodger residing at the same building or\nbuilding unit constitute one non-family household'
+note bottom of "NonFamilyHousehold": 'label:\nNon-Family Household'
+}
+package ies {
+class "ResponsibleActor" << (I,#ccccff) >> #ebe134;text:000000
+}
+"Household" -[#blue]up-|> "ResponsibleActor"
+"NonFamilyHousehold" -[#blue]up-|> "Household"
+
+hide members
+@enduml

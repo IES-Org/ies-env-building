@@ -1,0 +1,47 @@
+@prefix building:  <http://informationexchangestandard.org/ont/ies/building/> .
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/building/classification/> .
+@prefix ies:       <http://informationexchangestandard.org/ont/ies/> .
+@prefix ies-ext:   <http://informationexchangestandard.org/ont/ies/extension/> .
+@prefix geo:       <http://www.opengis.net/ont/geosparql#> .
+@prefix sf:        <http://www.opengis.net/ont/sf#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:       <http://www.w3.org/2001/XMLSchema#> .
+@prefix data:      <http://example.org/vista/> .
+
+# =============================================================================
+# OS NGD Phase 1A Example: Pylon (Physical Structure Type)
+# =============================================================================
+#
+# This example demonstrates the PRIMARY TYPE pattern for physical structures.
+# Unlike sites which use orthogonal classification, physical infrastructure
+# uses direct subclasses of ies-ext:ArtificialFeature.
+#
+# PATTERN: Physical Structure as Primary Type
+# ===========================================
+# 1. Typed DIRECTLY as building:Pylon (not as Site + classifier)
+# 2. building:Pylon is a subclass of ies-ext:ArtificialFeature
+#
+# This distinction is important:
+# - Sites are AREAS where activities occur → use classifier pattern
+# - Physical structures are THINGS that exist → use primary type
+#
+# building:Pylon is defined as:
+#   "A tall structure used to support overhead electrical power lines or
+#    other cables, typically made of steel lattice or concrete."
+#
+# Note the POINT geometry - pylons are typically represented as point features
+# in OS NGD Structure Point collections.
+#
+# Source: VISTA asset data - Pylon (Wootton area)
+# Asset Type: Pylon
+# =============================================================================
+
+data:bfc35cfcf3a9
+    a building:Pylon ;
+    rdfs:label "Wootton Transmission Pylon" ;
+    rdfs:comment "An electricity transmission pylon on the Isle of Wight." ;
+    geo:hasGeometry data:bfc35cfcf3a9_geom .
+
+data:bfc35cfcf3a9_geom
+    a geo:Geometry , sf:Point ;
+    geo:asWKT "<http://www.opengis.net/def/crs/OGC/0/CRS84> MULTIPOINT(-1.2491104 50.70192)"^^geo:wktLiteral .

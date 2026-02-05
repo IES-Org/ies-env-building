@@ -1,0 +1,27 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package classification {
+class "ConcreteOrWaterproofMembraneRoofing" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
+class "BitumenRoofing" << (2,#ccccff) classification:ConcreteOrWaterproofMembraneRoofing >> #ebe134;text:000000
+note bottom of "BitumenRoofing": 'label:\nBitumen Roofing'
+note bottom of "BitumenRoofing": 'comment:\nA waterproof membrane roofing that consists of a solid\nsurface coated with bitumen'
+}
+package building {
+class "ClassOfRoofingByMaterial" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+"ConcreteOrWaterproofMembraneRoofing" -[#blue]up-|> "Roofing"
+"BitumenRoofing" -[#blue]up-|> "ConcreteOrWaterproofMembraneRoofing"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"BitumenRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
+
+hide members
+@enduml

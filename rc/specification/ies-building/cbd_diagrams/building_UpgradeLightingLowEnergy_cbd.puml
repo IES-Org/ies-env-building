@@ -1,0 +1,22 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
+class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
+class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
+class "UpgradeLightingLowEnergy" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
+note bottom of "UpgradeLightingLowEnergy": 'note:\nCoverage: Both. PAS/TM: Lighting; RdSAP: Low energy lighting\nimprovement.'
+note bottom of "UpgradeLightingLowEnergy": 'label:\nUpgrade lighting (low-energy lamps/fixtures)'
+note bottom of "UpgradeLightingLowEnergy": 'comment:\nA `building:EnergyEfficiencyProject` to upgrade the lighting\nin a building by installing low-energy lamps and fixtures.'
+}
+package ies {
+class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
+}
+"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
+"UpgradeLightingLowEnergy" -[#blue]up-|> "EnergyEfficiencyProject"
+"ConstructionProject" -[#blue]up-|> "Event"
+"RenovationProject" -[#blue]up-|> "ConstructionProject"
+
+hide members
+@enduml

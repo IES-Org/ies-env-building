@@ -1,0 +1,19 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+}
+package ies-ext {
+class "Flow" << (C,#ccccff) ies:State >> #f5c720;text:000000
+}
+package building {
+class "Emission" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
+note bottom of "Emission": 'comment:\nAn `ies-ext:Flow` that consists of matter released into the\natmosphere as a by-product of some event - in our domain of\ninterest, primarily of technical system operations'
+note bottom of "Emission": 'label:\nEmission'
+}
+"Emission" -[#blue]up-|> "Flow"
+"Flow" -[#blue]up-|> "State"
+
+hide members
+@enduml

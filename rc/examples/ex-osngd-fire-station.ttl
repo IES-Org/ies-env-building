@@ -1,0 +1,43 @@
+@prefix building:  <http://informationexchangestandard.org/ont/ies/building/> .
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/building/classification/> .
+@prefix ies:       <http://informationexchangestandard.org/ont/ies/> .
+@prefix ies-ext:   <http://informationexchangestandard.org/ont/ies/extension/> .
+@prefix geo:       <http://www.opengis.net/ont/geosparql#> .
+@prefix sf:        <http://www.opengis.net/ont/sf#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:       <http://www.w3.org/2001/XMLSchema#> .
+@prefix data:      <http://example.org/vista/> .
+
+# =============================================================================
+# OS NGD Phase 1A Example: Fire Station (Emergency Services)
+# =============================================================================
+#
+# This example demonstrates the FireStation primary type, which is part of
+# the Emergency Services category in Phase 1A - a CRITICAL resilience type.
+#
+# PATTERN: Primary Type
+# =====================
+# building:FireStation is a direct subclass of ies-ext:ArtificialFeature.
+# This pattern is used because fire stations are a distinct type of facility,
+# not merely a classification applied to a generic site.
+#
+# FireStation is defined as:
+#   "A facility housing firefighting equipment and personnel, serving as a
+#    base for emergency response to fires and other incidents."
+#
+# Emergency service types are marked CRITICAL because they support UK
+# resilience and emergency planning use cases.
+#
+# Source: VISTA asset data - Fire brigade complex (Freshwater area)
+# Asset Type: Fire brigade complex
+# =============================================================================
+
+data:140ef490c6c0
+    a building:FireStation ;
+    rdfs:label "Freshwater Fire Station" ;
+    rdfs:comment "A fire brigade complex on the Isle of Wight providing emergency fire services." ;
+    geo:hasGeometry data:140ef490c6c0_geom .
+
+data:140ef490c6c0_geom
+    a geo:Geometry , sf:Polygon ;
+    geo:asWKT "<http://www.opengis.net/def/crs/OGC/0/CRS84> POLYGON((-1.5291441 50.6832902,-1.5290914 50.6833521,-1.5291216 50.6833625,-1.5291027 50.6833845,-1.5290725 50.683374,-1.5290626 50.6833857,-1.5289355 50.6833419,-1.5289106 50.683368,-1.5287675 50.6833187,-1.5288362 50.683238,-1.5289082 50.6832627,-1.5289464 50.6832179,-1.5290186 50.6832428,-1.5290158 50.6832461,-1.5291441 50.6832902))"^^geo:wktLiteral .

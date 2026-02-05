@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "PublicParkOrGarden" << (C,#ccccff) ies:GeographicFeature >> #ebe134;text:000000
+note bottom of "PublicParkOrGarden": 'label:\nPublic Park Or Garden'
+note bottom of "PublicParkOrGarden": 'comment:\nAn `ies:GeographicFeature` that is an area of land set aside\nfor public recreational use, including landscaped gardens,\nplaygrounds, and open green spaces.'
+}
+package ies {
+class "GeographicFeature" << (I,#ccccff) >> #ebe134;text:000000
+}
+"PublicParkOrGarden" -[#blue]up-|> "GeographicFeature"
+
+hide members
+@enduml

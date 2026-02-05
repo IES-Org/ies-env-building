@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "OpenGrassland" << (C,#ccccff) ies:GeographicFeature >> #ebe134;text:000000
+note bottom of "OpenGrassland": 'label:\nOpen Grassland'
+note bottom of "OpenGrassland": 'comment:\nAn `ies:GeographicFeature` that is an area of land covered\npredominantly with grasses and herbaceous plants, with few\nor no trees. Includes meadows, pastures, and natural\ngrassland areas.'
+}
+package ies {
+class "GeographicFeature" << (I,#ccccff) >> #ebe134;text:000000
+}
+"OpenGrassland" -[#blue]up-|> "GeographicFeature"
+
+hide members
+@enduml

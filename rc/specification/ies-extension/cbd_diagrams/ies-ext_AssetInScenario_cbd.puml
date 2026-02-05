@@ -1,0 +1,17 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-ext {
+class "AssetInScenario" << (C,#ccccff) ies-ext:ClassOfAssetState >> #34a5eb;text:000000
+class "ClassOfAssetState" << (I,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
+note bottom of "AssetInScenario": 'label:\nAsset In Scenario'
+note bottom of "AssetInScenario": 'comment:\nA `ies:ClassOfAssetState` are possible states of the same\n`ies:AssetState` in the same `ies:Scenario`.'
+}
+package ies {
+class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
+}
+"ClassOfAssetState" -[#blue]up-|> "ClassOfState"
+"AssetInScenario" -[#blue]up-|> "ClassOfAssetState"
+
+hide members
+@enduml

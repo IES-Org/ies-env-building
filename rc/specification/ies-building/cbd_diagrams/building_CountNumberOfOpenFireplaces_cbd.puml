@@ -1,0 +1,19 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "CountNumberOfOpenFireplaces" << (C,#ccccff) building:AssessHeatingSystem >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
+class "AssessHeatingSystem" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
+note bottom of "CountNumberOfOpenFireplaces": 'comment:\nA `building:AssessHeatingSystem` that counts the number of\nopen fireplaces.'
+note bottom of "CountNumberOfOpenFireplaces": 'label:\nCount Number Of Open Fireplaces'
+}
+package ies {
+class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
+}
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"CountNumberOfOpenFireplaces" -[#blue]up-|> "AssessHeatingSystem"
+"AssessHeatingSystem" -[#blue]up-|> "EnergyPerformanceAssessment"
+
+hide members
+@enduml

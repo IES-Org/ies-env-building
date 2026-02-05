@@ -1,0 +1,18 @@
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix ex: <http://example.com/> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
+
+ex:BuildingAt37Dury a building:Building .
+
+ex:DuryResidential a building:Building ;
+    ies:isStateOf ex:BuildingAt37Dury .
+
+ex:NewFlat1 a building:BuildingUnit ;
+    ies:isPartOf ex:DuryResidential .
+
+ex:DuryBuildingEnvelope a building:Envelope ;
+    ies:isPartOf ex:DuryResidential .
+
+ex:Flat1Envelope a building:Envelope ;
+    ies:isPartOf ex:NewFlat1 .
+

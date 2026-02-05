@@ -1,0 +1,23 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
+}
+package building {
+class "ClassOfAccessPoint" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
+class "ClassOfAccessPointByObstruction" << (C,#ccccff) building:ClassOfAccessPoint >> #34a5eb;text:000000
+note bottom of "ClassOfAccessPointByObstruction": 'comment:\nThe powertype of `building:AccessPoint` by obstruction.'
+note bottom of "ClassOfAccessPointByObstruction": 'label:\nAccess Point by Obstruction'
+}
+package ies-ext {
+class "ClassOfLocation" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
+}
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+"ClassOfAccessPointByObstruction" -[#blue]up-|> "ClassOfAccessPoint"
+"ClassOfAccessPoint" -[#blue]up-|> "ClassOfLocation"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+
+hide members
+@enduml

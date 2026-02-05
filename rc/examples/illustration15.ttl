@@ -1,0 +1,44 @@
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/building-classification/> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Unit53Woodbine a building:BuildingUnit . 
+
+ex:Unit53WoodbineIn2015 a blg-class:House,
+                    blg-class:MidTerraceBuildingUnit ;
+    ies:isStateOf ex:Unit53Woodbine .
+
+ex:EPCAssessment_53Woodbine_2015 a building:RdSAP ;
+    ies:assessed ex:Unit53WoodbineIn2015 .
+
+ex:EPCAssessmentResult_53Woodbine_2015 a building:EnergyPerformanceAssessmentResult ;
+    ies:isParticipantIn ex:EPCAssessment_53Woodbine_2015 ;
+    ies:isPartOf ex:EPC_8835-7022-4639-9107-7906 ;
+    building:assessedInEnergyPerformanceBand building:UKDomesticEPC_C .
+
+ex:Unit53WoodbineRoofingIn2015 a blg-class:PitchedRoof ,
+                            blg-class:200mm_RoofingInsulation,
+                            blg-class:LoftInsulation ;
+    ies:isPartOf ex:Unit53WoodbineIn2015 .
+
+ex:EPC_8835-7022-4639-9107-7906 a building:EnergyPerformanceCertificate ;
+    ies:isIdentifiedBy [ a building:UK_EPC_Identifier ;
+            ies:representationValue "8835-7022-4639-9107-7906" ] .
+
+ex:EPCResult_53Woodbine_2015 a building:EnergyPerformanceAssessmentResult ;
+    ies:isPartOf ex:EPC_8835-7022-4639-9107-7906 ;
+    ies:isParticipantIn ex:EPCAssessment_53Woodbine_2015 ;
+    building:hasEnvironmentalImpactRating [
+        a building:EnvironmentalImpactRatingValue ;
+        qudt:hasNumericValue "73.0"^^xsd:float
+    ].
+
+ex:EPC_53Woodbine_2015 a ies:EventParticipant ;
+    ies:isStateOf ex:EPC_8835-7022-4639-9107-7906 ;
+    ies:isParticipantIn ex:EPCAssessment_53Woodbine_2015 .
+
+
+

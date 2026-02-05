@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "Site" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+note bottom of "Site": 'label:\nSite'
+note bottom of "Site": 'comment:\nAn `ies:Location`that is the total extent of a defined\nproperty, parcel, or facility.'
+}
+"Site" -[#blue]up-|> "Location"
+
+hide members
+@enduml

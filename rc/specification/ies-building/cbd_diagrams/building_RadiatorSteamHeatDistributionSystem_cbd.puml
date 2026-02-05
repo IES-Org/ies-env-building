@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "RadiatorSteamHeatDistributionSystem" << (C,#ccccff) building:SteamHeatDistributionSystem >> #ebe134;text:000000
+class "HeatDistributionSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+class "SteamHeatDistributionSystem" << (C,#ccccff) building:HeatDistributionSystem >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+note bottom of "RadiatorSteamHeatDistributionSystem": 'comment:\nA `building:SteamHeatDistributionSystem` that operates by\ncirculating hot water steam through a network of pipes and\nradiators'
+note bottom of "RadiatorSteamHeatDistributionSystem": 'label:\nRadiator Steam Heat Distribution System'
+}
+package ies {
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+}
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"RadiatorSteamHeatDistributionSystem" -[#blue]up-|> "SteamHeatDistributionSystem"
+"HeatDistributionSystem" -[#blue]up-|> "TechnicalSystem"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"SteamHeatDistributionSystem" -[#blue]up-|> "HeatDistributionSystem"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+
+hide members
+@enduml

@@ -1,0 +1,92 @@
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/building-classification/> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
+@prefix iso8601: <http://iso8601.iso.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<> dcterms:conformsTo <http://informationexchangestandard.org/ont/ies-building/1.0.0-rc1> .
+
+ex:Scotland a ies:Country ;
+    rdfs:label "Scotland" .
+
+ex:AB252TG a ies:PostalCode ;  # ies:Identifier
+    rdfs:label "AB25 2TG" ;
+    ies:representationValue "AB25 2TG" .
+
+ex:Loc_AB252TG a ies:Location ;
+    rdfs:label "The location corresponding to a postal code of AB252TG" ;
+    ies:isIdentifiedBy ex:AB252TG .
+
+ex:AbRosT6 a ies:FirstLineOfAddress  ; # ies:Identifier
+    rdfs:label "6 Rosemount Terrace, Aberdeen" ;
+    ies:representationValue "6 Rosemount Terrace, Aberdeen" .
+
+ex:SixRosemount a building:Building ; 
+    rdfs:label "The building known as 6 Rosemount Terrace, Aberdeen" ;
+    ies:isIdentifiedBy ex:AbRosT6, ex:AB252TG .
+
+ex:UPRN_9051068082 a building:UPRN ;  # ies:Identifier
+    rdfs:label "UPRN 9051068082" ;
+    ies:representationValue "9051068082" .
+
+ex:6Rosemount a blg-class:Flat ;
+    rdfs:label "The ground floor flat at 6 Rosemount Terrace, Aberdeen" ;
+    ies:inLocation ex:Loc_AB252TG ;
+    ies:isIdentifiedBy ex:UPRN_9051068082, ex:AbRosT6, ex:AB252TG ;
+    ies:isPartOf ex:SixRosemount .
+
+iso8601:2025-02-13 a ies:ParticularPeriod ;
+    ies:isRepresentedAs [
+        a ies:Representation ;
+        ies:representationValue "2025-02-13"^^xsd:date ;
+    ] .
+
+iso8601:2035-02-12 a ies:ParticularPeriod ;
+    ies:isRepresentedAs [
+        a ies:Representation ;
+        ies:representationValue "2035-02-12"^^xsd:date ;
+    ] .
+
+ex:Assessment_0180-2332 a building:EPCAssessment ;  # ies:Event
+    rdfs:label "EPC assessment for 6 Rosemount Terrace, Aberdeen" ;
+    ies:assessed ex:6Rosemount .
+
+ex:RES_EPC_0180-2332 a building:EnergyPerformanceAssessmentResult ;  # ies:EventParticipant
+    rdfs:label "Energy performance assessment result for 6 Rosemount Terrace, Aberdeen" ;
+    ies:isPartOf ex:EPC_0180-2332 ;
+    building:assessedInEnergyPerformanceBand building:UKDomesticEPC_D ;
+    ies:isParticipantIn ex:Assessment_0180-2332 .
+
+ex:EPC_0180-2332 a  building:EnergyPerformanceCertificate ;
+    rdfs:label "Energy Performance Certificate for 6 Rosemount Terrace, Aberdeen" ;
+    ies:inLocation ex:Scotland ;
+    building:hasLodgementDate iso8601:2025-02-13 ;
+    building:epcValidFromDate iso8601:2025-02-13 ;
+    building:epcValidToDate iso8601:2035-02-12 ;
+    ies:isIdentifiedBy [
+        a building:UK_EPC_Identifier ;
+        rdfs:label "Scot EPC 0180-2332-4020-2095-1011" ;
+        ies:representationValue "0180-2332-4020-2095-1011"
+    ] .
+
+ex:Rosemount6_Walling1 a blg-class:GraniteOrWhinstoneWalling,
+                        blg-class:NoInsulationInWalling ;
+                        ies:isPartOf ex:6Rosemount .
+
+ex:Rosemount6_Walling2 a blg-class:SolidBrickWalling,
+                        blg-class:NoInsulationInWalling ;
+                        ies:isPartOf ex:6Rosemount .
+
+ex:Rosemount6_Glazing1 a blg-class:SingleGlazed ;
+    ies:isPartOf ex:6Rosemount .
+
+ex:Rosemount6_Glazing2 a blg-class:DoubleGlazed ;
+    ies:isPartOf ex:6Rosemount .
