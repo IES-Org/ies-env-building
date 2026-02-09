@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:dcterms="http://purl.org/dc/terms/"
+   xmlns:ies="http://informationexchangestandard.org/ont/ies/common/"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+   xmlns:vann="http://purl.org/vocab/vann/"
+>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/ClassOfLocation">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdfs:label xml:lang="en-gb">Class Of Location</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:ClassOfClassOfElement` that classifies `ies:Location`.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/common/ClassOfState"/>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/common/ClassOfEntity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/Space">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdfs:label xml:lang="en-gb">Space</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">An `ies:Location` that is region of space-time providing functions within, or associated with, a `Building` or `Site`.
+
+Note  A `Space` can be enclosed by a `Building` or `BuildingUnit`, but the `Space` is not part of the `Building` or `BuildingUnit`.  Furniture within a `Space` is part of the `Space` but not part of the enclosing `Building` or `BuildingUnit`.
+
+IFC definition: A space represents an area or volume bounded actually or theoretically. Spaces are areas or volumes that provide for certain functions within a building.</rdfs:comment>
+    <rdfs:seeAlso rdf:resource="https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace"/>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/common/Location"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/Adult">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/extension/ClassOfPersonStateByAge"/>
+    <rdfs:label xml:lang="en-gb">Adult</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A person state who is at least 18 years old</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/common/PersonState"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/ClassOfPersonStateByAge">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/common/ClassOfClassOfElement"/>
+    <rdfs:label xml:lang="en-gb">Class Of Person State By Age</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A class of person states that groups person states according to their age</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/common/ClassOfPersonState"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/common/Facility">
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/extension/Site"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/ClassOfFlow">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdfs:label xml:lang="en-gb">Class of Flow</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A classifier of Flows.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/common/ClassOfState"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/ClassOfCharacteristic">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdfs:label xml:lang="en-gb">Class Of Characteristic</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">The set of all subclasses of `Characteristic`.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/common/ClassOfClassOfElement"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/Site">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdfs:label xml:lang="en-gb">Site</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">An `ies:Location`that is the total extent of a defined property, parcel, or facility.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/common/Location"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/ClassOfStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdfs:label xml:lang="en-gb">Class Of Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:ClassOfClassOfElement` that classifies `ies-ext:Structure`.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/common/ClassOfState"/>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/common/ClassOfEntity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/eachMemberIsPartOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en-gb">each member is part of</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A relationship that asserts the every instance of the domain is part of an instance of the range</rdfs:comment>
+    <rdfs:domain rdf:resource="http://informationexchangestandard.org/ont/ies/common/ClassOfElement"/>
+    <rdfs:range rdf:resource="http://informationexchangestandard.org/ont/ies/common/Element"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/ClassOfAssetState">
+    <rdfs:label xml:lang="en-gb">ClassOfAssetState</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/common/ClassOfState"/>
+    <rdfs:comment>A subclass of `ies:AssetState`.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/Flow">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdfs:label xml:lang="en-gb">Flow</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/common/State"/>
+    <ies:powertype rdf:resource="http://informationexchangestandard.org/ont/ies/extension/ClassOfFlow"/>
+    <rdfs:comment>A State that is the matter, energy or signal that crosses a surface or passes along path.
+
+Note 1: Flows can be connected together to form a Network.
+
+Note 2: A Flow can be called a 'stream'.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/Structure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdfs:label xml:lang="en-gb">Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">An `ies:Entity` that maintains coherent form and exhibits structural integrity.</rdfs:comment>
+    <ies:powertype rdf:resource="http://informationexchangestandard.org/ont/ies/extension/ClassOfStructure"/>
+    <skos:note xml:lang="en-gb">Definition adapted from ISO 13824:2020 Bases for design of structures - General principles on risk assessment of systems involving structures.</skos:note>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/extension/StructureState"/>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/common/Entity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/common/ElectricCurrent">
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/extension/KindOfQuantity"/>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/extension/Quantity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/eachIsAStateOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en-gb">each Is A State Of</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A relationship between a `ies:ClassOfState` and a `ies:State` that assets that the `ies:ClassOfState` consists of substates of the `ies:State`.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://informationexchangestandard.org/ont/ies/common/ClassOfState"/>
+    <rdfs:range rdf:resource="http://informationexchangestandard.org/ont/ies/common/State"/>
+    <rdfs:subPropertyOf rdf:resource="http://informationexchangestandard.org/ont/ies/extension/eachMemberIsPartOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/common/Length">
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/extension/KindOfQuantity"/>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/extension/Quantity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/eachIsAParticipantInAMemberOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en-gb">each Is A Participant In A Member Of</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A relationship between a `ies:ClassOfState` and a `ies:ClassOfEvent` that assets that the `ies:ClassOfState` consists of participants in members of the `ies:ClassOfEvent`.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://informationexchangestandard.org/ont/ies/common/ClassOfState"/>
+    <rdfs:range rdf:resource="http://informationexchangestandard.org/ont/ies/common/ClassOfEvent"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/AssetInScenario">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdfs:label xml:lang="en-gb">Asset In Scenario</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/extension/ClassOfAssetState"/>
+    <rdfs:comment>A `ies:ClassOfAssetState` are possible states of the same `ies:AssetState` in the same `ies:Scenario`.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <owl:versionInfo>1.0.0-rc2</owl:versionInfo>
+    <owl:versionIRI rdf:resource="http://informationexchangestandard.org/ont/ies/extension/1.0.0-rc2"/>
+    <dcterms:title xml:lang="en-gb">IES Domain Ontology - extensions to IES common to support building and other NDT domains</dcterms:title>
+    <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-01-29</dcterms:modified>
+    <vann:preferredNamespacePrefix>ies-ext</vann:preferredNamespacePrefix>
+    <vann:preferredNamespaceUri>http://informationexchangestandard.org/ont/ies/extension/</vann:preferredNamespaceUri>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/Area">
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/extension/KindOfQuantity"/>
+    <rdfs:label xml:lang="en-gb">Area</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/extension/Quantity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/Scenario">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdfs:label xml:lang="en-gb">Scenario</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/common/ClassOfEvent"/>
+    <rdfs:comment>A `ies:ClassOfEvent` which can occur and requires consideration.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/Child">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/extension/ClassOfPersonStateByAge"/>
+    <rdfs:label xml:lang="en-gb">Child</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A person state who is less than 18 years old</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/common/PersonState"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/Family">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/common/ClassOfOrganisation"/>
+    <rdfs:label xml:lang="en-gb">Family</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">An organisation of persons or person states who are related to each other by blood kinship, legal bonds (such as marriage, civil partnership, and adoption), step-relationship, or committed long-term relationships</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/common/Organisation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/ratioAsNumber">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en-gb">ratio As Number</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">Real that identifies a Ratio</rdfs:comment>
+    <rdfs:domain rdf:resource="http://informationexchangestandard.org/ont/ies/extension/Ratio"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/Member">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/common/ClassOfResponsibleActorState"/>
+    <rdfs:label xml:lang="en-gb">Member</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A responsible actor state who is part of an organisation or an organisation state and contributes to the operations and activities of the organisation or organisation state in question
+   
+Note: a member of an organisation can be either a person state or another organisation state: for example, the members of international organisations are states or governments, which are organisations themselves</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/common/ResponsibleActorState"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/hasRank">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en-gb">has Rank</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">Integer that identifies a member of a CountableKindOfQuantity
+
+Example `Resilience` is a `Countable Kind Of Quantity`.  A member of a `Resilience` and `QuantityValue` is assigned an integer by a `has Rank`.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://informationexchangestandard.org/ont/ies/extension/QuantityValue"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/QuantityRange">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdfs:label xml:lang="en-gb">Quantity Range</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">`Quantity` that is the a connected range of magnitudes
+
+IES definition:  An `ies:Measure` specified by upper and lower bound `ies:Measures`.</rdfs:comment>
+    <owl:sameAs rdf:resource="http://informationexchangestandard.org/ont/ies/common/MeasureRange"/>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/extension/Quantity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/KindOfQuantity">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdfs:label xml:lang="en-gb">Kind Of Quantity</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">`ClassOfQuantity` that consists of mutually comparable `Quantities`
+VIM definition: aspect common to mutually comparable quantities
+VIM example 1: The quantities diameter, circumference, and wavelength are generally considered to be quantities of the same kind, namely of the kind of quantity called length.
+VIM example 2: The quantities heat, kinetic energy, and potential energy are generally considered to be quantities of the same kind, namely of the kind of quantity called energy.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/extension/ClassOfQuantity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/Ratio">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdfs:label xml:lang="en-gb">Ratio</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">`Quantity` that is a ratio</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/common/Characteristic"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/CountableKindOfQuantity">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdfs:label xml:lang="en-gb">Countable Kind Of Quantity</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">`Kind Of Quantity` that has countable magnitudes
+
+Note Members of a `Countable Kind Of Quantity` can be identified by integers.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/extension/KindOfQuantity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/common/Characteristic">
+    <ies:powertype rdf:resource="http://informationexchangestandard.org/ont/ies/extension/ClassOfCharacteristic"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/common/AmountOfSubstance">
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/extension/KindOfQuantity"/>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/extension/Quantity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/common/Mass">
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/extension/KindOfQuantity"/>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/extension/Quantity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/StructureState">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdfs:label xml:lang="en-gb">Structure State</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">An `ies:State` that describes the condition of a `ies-ext:Structure`.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/common/State"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/ArtificialFeature">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdfs:label xml:lang="en-gb">Artificial Feature</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">An `ies:Location` that is human-made and is substantially at rest with respect to some frame of reference, usually the earth.</rdfs:comment>
+    <ies:powertype rdf:resource="http://informationexchangestandard.org/ont/ies/extension/ClassOfArtificialFeature"/>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/common/Location"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/ClassOfArtificialFeature">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdfs:label xml:lang="en-gb">Class Of Artificial Feature</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:ClassOClassOfLocation` that classifies `ies-ext:ArtificialFeature`.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/extension/ClassOfLocation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/ClassOfQuantity">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdfs:label xml:lang="en-gb">Class Of Quantity</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">The set of all subclasses of `Quantity`.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/extension/ClassOfCharacteristic"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/AssetState">
+    <ies:powertype rdf:resource="http://informationexchangestandard.org/ont/ies/extension/ClassOfAssetState"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/common/Temperature">
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/extension/KindOfQuantity"/>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/extension/Quantity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/QuantityValue">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdfs:label xml:lang="en-gb">Quantity Value</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">`Quantity` that is a single magnitude</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/extension/Quantity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/extension/Quantity">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdfs:label xml:lang="en-gb">Quantity</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">IES definition:  An `ies:Characteristic` which is measurable on a scale.
+
+VIM definition:  property of a phenomenon, body, or substance, where the property has a magnitude that can be expressed as a number and a reference</rdfs:comment>
+    <owl:sameAs rdf:resource="http://informationexchangestandard.org/ont/ies/common/Measure"/>
+    <ies:powertype rdf:resource="http://informationexchangestandard.org/ont/ies/common/ClassOfQuantity"/>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/common/Characteristic"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/common/LuminousIntensity">
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/extension/KindOfQuantity"/>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/extension/Quantity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/common/Duration">
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/extension/KindOfQuantity"/>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/extension/Quantity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/common/Location">
+    <ies:powertype rdf:resource="http://informationexchangestandard.org/ont/ies/extension/ClassOfLocation"/>
+  </rdf:Description>
+</rdf:RDF>

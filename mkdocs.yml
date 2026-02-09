@@ -218,22 +218,24 @@ extra:
 
 # Navigation structure
 nav:
-  - Home: user-guides/index.md
+  - Home: index.md
   - Notation: user-guides/notation.md
   - Core Concepts: user-guides/concepts.md
-  - Specifications: user-guides/specification.md
+  - Specifications: specification/index.md
   - Examples: examples/index.md
-  - Illustrative queries: sparql/index.md
+  - Illustrative queries: competencies/index.md
 
   - User Guides:
-      - Classifications: user-guides/classifications.md
       - Properties: user-guides/properties.md
       - Events: user-guides/events.md
-      - Specification:
-          - IES Extension: specification/ies-extension/INDEX.md
-          - IES Building: specification/ies-building/INDEX.md
-          - IES Building Classifications: specification/ies-building-classification/INDEX.md
+      - Households: user-guides/households.md
+      - Buildings: user-guides/OS_NGD_Phase_1A_Scope_and_Usage_Guide.md
+      - Classifications: user-guides/classifications.md
   - Glossary: glossary.md
+  - Index:
+      - IES Extension: index/ies-extension/INDEX.md
+      - IES Building: index/ies-building/INDEX.md
+      - IES Building Classifications: index/ies-building-classification/INDEX.md
 
 # Validation and hooks (disabled for now)
 # hooks:
@@ -242,3 +244,6 @@ nav:
 
 # Navigation for User Guides
 
+extra:
+  version:
+    provider: mike

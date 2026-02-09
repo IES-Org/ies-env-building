@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package building {
+class "Glazing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfGlazingByPaneCount" << (C,#ccccff) building:ClassOfGlazing >> #34a5eb;text:000000
+}
+package classification {
+class "SingleGlazed" << (2,#ccccff) building:Glazing >> #ebe134;text:000000
+note bottom of "SingleGlazed": 'comment:\nA Glazing specification that has one pane of glass'
+note bottom of "SingleGlazed": 'label:\nSingle Glazed'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"SingleGlazed" -[#blue]up-|> "Glazing"
+"Glazing" -[#blue]up-|> "ArtificialFeature"
+"SingleGlazed" -[#red,dashed]up-> "ClassOfGlazingByPaneCount"
+"ArtificialFeature" -[#blue]up-|> "Location"
+
+hide members
+@enduml

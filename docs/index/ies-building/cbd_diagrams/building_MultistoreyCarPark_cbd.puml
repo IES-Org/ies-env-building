@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package building {
+class "MultistoreyCarPark" << (C,#ccccff) building:Building >> #ebe134;text:000000
+class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "MultistoreyCarPark": 'label:\nMultistorey Car Park'
+note bottom of "MultistoreyCarPark": 'comment:\nA `building:Building` that comprises multiple levels\ndedicated to the parking or storage of vehicles.'
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+"Building" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"MultistoreyCarPark" -[#blue]up-|> "Building"
+
+hide members
+@enduml

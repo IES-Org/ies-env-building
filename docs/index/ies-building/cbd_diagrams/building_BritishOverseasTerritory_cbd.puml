@@ -1,0 +1,17 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "GeopoliticalDependency" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+class "BritishOverseasTerritory" << (C,#ccccff) building:GeopoliticalDependency >> #ebe134;text:000000
+note bottom of "BritishOverseasTerritory": "comment:\nA `building:GeopoliticalDependency` that (i) is a dependency\nof the United Kingdom, (ii) is located outside of the\nBritish Isles, and (iii) is under the rule of the United\nKingdom's government; most British overseas territories are\nformer colonies of the British Empire, but some are not: for\nexample, the British Antarctic Territory and South Georgia\nand the South Sandwich Islands, both of which are mainly\nused for research purposes"
+note bottom of "BritishOverseasTerritory": 'label:\nBritish Overseas Territory'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"GeopoliticalDependency" -[#blue]up-|> "Location"
+"BritishOverseasTerritory" -[#blue]up-|> "GeopoliticalDependency"
+
+hide members
+@enduml

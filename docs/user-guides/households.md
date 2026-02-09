@@ -17,7 +17,14 @@ Represent a one-person household by typing the **person state** as a household:
 ex:Bob_2020_2023 a ies:PersonState, building:Household .
 ```
 
-Do **not** create a separate class like `building:OnePersonHousehold`.
+An equivalent formulation which will lead to simpler queries across all households to retrieve members is to create one person household data as follows:
+
+```
+ex:Bob_2020_2023 a ies:PersonState, building:Household ;
+    ies:isPartOf ex:Household_Bob_2020_2023 .
+
+ex:Household_Bob_2020_2023 a building:Household .
+```
 
 ### 1.3 Multi-person household
 Create one household instance and link each member state to it via `ies:isPartOf`:
@@ -53,13 +60,15 @@ Household type classes are instances of `building:ClassOfHousehold`. Retrieve a 
 ## 3. Couples
 
 ### 3.1 What counts as a couple
-Only model couples under these commitments:
+We only model these couple types:
+
 - marriage
 - civil partnership
 - cohabitation
 
 ### 3.2 How to model couples
 Create a `building:Couple` instance typed as one of:
+
 - `building:MarriedCouple`
 - `building:CivilPartnership`
 - `building:CohabitingCouple`
@@ -84,14 +93,30 @@ ex:Jack_2020_2024 a ies-ext:Member ;
 ```
 
 ### 4.2 Changing membership
-If membership varies over time, attach members to an **organisation state** rather than directly to the household.
+
+Changing membership can be modelled simply as follows:
+
+```turtle
+ex:Household_Before_Bob_Got_Married a building:Household .
+
+ex:Household_After_Bob_Got_Married a building:Household ;
+    ies:successorTo ex:Household_Before_Bob_Got_Married .
+
+ex:Bob_At_Parents a ies:PersonState ;
+    ies:isStateOf ex:Bob ;
+    ies:isPartOf ex:Household_Before_Bob_Got_Married .
+
+ex:Bob a ies:Person .
+```
 
 ---
 
 ## 5. Children and adults
 
 ### 5.1 Age categories
+
 Model age categories as person states:
+
 - `ies-ext:Child`
 - `ies-ext:Adult`
 
@@ -105,6 +130,7 @@ ex:Emma_Child a ies-ext:Child ;
 ## 6. Counting members
 
 ### 6.1 Total members
+
 ```turtle
 ex:SmithHouseholdMembers a rdfs:Class, ies:FiniteClassOfElement ;
   ies:finiteMembershipCount "4"^^xsd:integer ;
@@ -113,17 +139,22 @@ ex:SmithHouseholdMembers a rdfs:Class, ies:FiniteClassOfElement ;
 ```
 
 ### 6.2 Counting children
+
 ```turtle
 ex:SmithHouseholdChildren a rdfs:Class, ies:FiniteClassOfElement ;
   ies:finiteMembershipCount "2"^^xsd:integer ;
-  rdfs:subClassOf ex:SmithHouseholdMembers, ies-ext:Child .
+  ies-ext:eachMemberIsPartOf ex:Smith_Household ;
+  rdfs:subClassOf ies-ext:Child, ies-ext:Member .
 ```
+
+All other types of household members, like Old Age Pensioners, can be handled in a similar way.
 
 ---
 
 ## 7. Residency
 
 ### 7.1 Household-level residency
+
 ```turtle
 ex:Smith_Household ies:residesIn ex:158_Constable_Avenue_2020_2024 .
 ```
@@ -133,7 +164,7 @@ ex:Smith_Household ies:residesIn ex:158_Constable_Avenue_2020_2024 .
 ## 8. Ownership
 
 ```turtle
-ex:158_Constable_Avenue_2020_2024 a building:Dwelling, ies:Asset .
+ex:158_Constable_Avenue_2020_2024 a building:BuildingUnit, ies:Asset .
 
 ex:John_2020_2024 a ies:PersonState ;
   ies:isStateOf ex:John ;
@@ -141,12 +172,3 @@ ex:John_2020_2024 a ies:PersonState ;
   ies:owns ex:158_Constable_Avenue_2020_2024 .
 ```
 
----
-
-## Rules of thumb
-
-- Households are actors; members are states.
-- Always use `ies-ext:Member` for membership.
-- Represent residency with explicit time.
-- Count members via finite classes.
-- Age categories are states, not attributes.

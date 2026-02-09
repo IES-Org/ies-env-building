@@ -1,0 +1,22 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "InstallOrUpgradeElectricStorageHeating" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
+class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
+class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
+class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
+note bottom of "InstallOrUpgradeElectricStorageHeating": 'label:\nInstall or upgrade electric storage heating (incl. high heat\nretention)'
+note bottom of "InstallOrUpgradeElectricStorageHeating": 'note:\nCoverage: Both. PAS/TM: Electric Storage Heating; RdSAP:\nElectric storage heating options.'
+note bottom of "InstallOrUpgradeElectricStorageHeating": 'comment:\nA `building:EnergyEfficiencyProject` to install or upgrade\nelectric storage heating systems in a building, including\nhigh heat retention models.'
+}
+package ies {
+class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
+}
+"InstallOrUpgradeElectricStorageHeating" -[#blue]up-|> "EnergyEfficiencyProject"
+"RenovationProject" -[#blue]up-|> "ConstructionProject"
+"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
+"ConstructionProject" -[#blue]up-|> "Event"
+
+hide members
+@enduml

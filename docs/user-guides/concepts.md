@@ -64,6 +64,7 @@ We show this in rdf turtle below:
 ```
 {% include-markdown "../examples/illustration1.ttl" %}
 ```
+[Link](../examples/illustration1.ttl)
 
 You can see the boundary of the postal code (and other features) in the diagram of illustration 2 below.
 
@@ -73,7 +74,7 @@ Notice how we include in the WKT string the reference to the appropriate coordin
 
 In `ies-building` we extend the concept of location in a few specific ways.  These are introduced in the diagram below:
 
-![artificial features basic](assets/artificial_feature_basic.png)
+![artificial features basic](../diagrams/rendered/artificial_feature_basic.png)
 
 We add a few classes using the `ies-ext` namespace as we expect these to be suggested for inclusion into `ies-common`.  First, we add `ies-ext:ArtificialFeature` as a complement to `ies:GeographicFeature`, the distinction being that `ies:GeographicFeature` consists of naturally occurring features, while `ies-ext:ArtificialFeature` consists of human-made features. We define it as: "An `ies:Location` that is human-made and is substantially at rest with respect to some frame of reference, usually the earth."  To this we add `ies-ext:Site` and `ies-ext:Space` as sibling classes.
 
@@ -87,11 +88,14 @@ In illustration 2 below we show an approximate Buckingham Palace Site [^3] which
 
 [^3]:We are assuming the site consists of the gardens, the palace complex, and the Royal Mews.
 
-![Buckingham Palace Site](assets/buckingham_site.png)
+![Buckingham Palace Site](../diagrams/rendered/buckingham_site.png) 
+
+<!-- assets/buckingham_site.png) -->
 
 ```
 {% include-markdown "../examples/illustration2.ttl" %}
 ```
+[Link](../examples/illustration2.ttl)
 
 ## Space
 
@@ -102,16 +106,17 @@ An `ies-ext:Space` is defined as "An `ies:Location` that is a region of space-ti
 ```
 {% include-markdown "../examples/illustration2a.ttl" %}
 ```
+[Link](../examples/illustration2a.ttl)
 
 ## ArtificialFeatures
 
-![The real world is messy](assets/real-world.jpeg)
+![The real world is messy](../diagrams/rendered/real-world.jpeg)
 
 The real-world is messy and doesn't always fit into neat boxes.  In `ies-building` we provide classes and properties that when mixed and matched appropriately will provide sufficient semantic flexibility to meet most needs.
 
 `ies-ext:ArtificialFeature` introduced earlier is the main class for expressing these ideas.  Here we mainly concern ourselves with buildings, building units, and the envelopes that enclose them.  This basic arrangement is shown in the diagram below.
 
-![Building Basic](assets/building_basic.png)
+![Building Basic](../diagrams/rendered/building_basic.png)
 
 There are many other sub classes of `ies-ext:ArtificialFeature` that are not shown here and discussed in later sections.
 
@@ -126,6 +131,7 @@ We extend Illustration 2 with the palace as follows:
 ```
 {% include-markdown "../examples/illustration3.ttl" %}
 ```
+[Link](../examples/illustration3.ttl)
 
 Notice that we have to place it in both locations as we did not explicitly identify the overlap between the two locations; we would use `ies:Crossing` for that.
 
@@ -139,13 +145,14 @@ From our perspective, the footprint is a temporal aspect (states); a building ca
 
 The figure below shows the footprint of the palace in purple as at the time of writing.
 
-![Palace Footprint](assets/palace-footprint.png)
+![Palace Footprint](../diagrams/rendered/palace-footprint.png)
 
 This is shown in turtle below:
 
 ```
 {% include-markdown "../examples/illustration4.ttl" %}
 ```
+[Link](../examples/illustration4.ttl)
 
 Notice that were this data in a rdf triple-store with a `geosparql` engine, we could deduce that the footprint shape is within both the postal code SW1 1AA and Buckingham Palace Site.  
 
@@ -159,15 +166,16 @@ The simplest way to understand this is that it is the unit that is rented or sol
 
 ### Illustration 6
 
-![37 Dury Road, Barnet](assets/Rays%20place%20composite.png)
+![37 Dury Road, Barnet](../diagrams/rendered/Rays%20place%20composite.png)
 
 In illustration 6, we pivot away from the Royal residence to a more likely scenario that we might want to record.  In the images above you see the facade of a structure located at 37 Dury Rd, Barnet EN5 5PU.  In 2008, it was operating as a Residential Care Home.  In 2020 it was under construction for a conversion programme.  By 2024 the structure consisted of four residential apartments.
 
 ```turtle
 {% include-markdown "../examples/illustration6.ttl" %}
 ```
+[Link](../examples/illustration6.ttl)
 
-![Illustration 6](assets/illustration6_diagram.png)
+![Illustration 6](../diagrams/rendered/illustration6_diagram.png)
 
 Notice the use of `ies:successorTo` to give the order of the states of the building from Care Home to Residential Units.
 
@@ -190,10 +198,11 @@ The envelope of a building or building unit refers to the collection of physical
 ```
 {% include-markdown "../examples/illustration6a.ttl" %}
 ```
+[Link](../examples/illustration6a.ttl)
 
 The envelope of The ground floor flat is different from the envelope of the whole building.  This is shown in illustration 6a below:
 
-![Illustration 6a](assets/illustration6a_diagram.png)
+![Illustration 6a](../diagrams/rendered/illustration6a_diagram.png)
 
 In `ies-building` we define `building:Envelope` as "An `ies:ArtificialFeature` that is the physical boundary separating the internal Spaces of a Building or BuildingUnit from the external environment or from adjacent spaces. An Envelope is composed of various built elements including Walling, Roofing, Flooring, Flooring-CeilingWork, Glazing, and DoorWork[^6], which are related to the Envelope using `ies:isPartOf`".
 
@@ -205,7 +214,7 @@ We focus on `building:Walling` below, but the same approach applies directly to 
 
 The image below shows the google street view from the front of two sample buildings.
 
-![Front of 53 Woodbine and Napoleon's Landing](assets/DefiningAWall.png)
+![Front of 53 Woodbine and Napoleon's Landing](../diagrams/rendered/DefiningAWall.png)
 
 In the upper image we see the front of an apartment building.  It could be argued from the image that the front of the building consists of a number of walls as there are clear concrete separators between each storey.  In this sort of construction, the skeleton is cast for the whole building and then the walls are built between them. [^8] It is more difficult to argue that there is a separate wall in front of each flat/apartment on each storey. 
 
@@ -220,8 +229,9 @@ In illustration 7, we focus on the case where we have parts of one wall that are
 ```turtle
 {% include-markdown "../examples/illustration7.ttl" %}
 ```
+[Link](../examples/illustration7.ttl)
 
-![Illustration 7](assets/illustration7_diagram.png)
+![Illustration 7](../diagrams/rendered/illustration7_diagram.png)
 
 Notice that the shared wall is part of each unit's envelope and the larger wall which is in turn part of the terrace.
 
@@ -233,6 +243,6 @@ We define `ies-ext:Structure` as "An `ies:Entity` that maintains coherent form a
 
 The diagram below shows the basic layout of `ies-ext:Structure`.
 
-![Structure](assets/structure_basic.png)
+![Structure](../diagrams/rendered/structure_basic.png)
 
 In the next section we will elaborate on the many ways in which we can classify the classes we have discussed so far further enriching our ability to document buildings.

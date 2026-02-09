@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "AccessPoint" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+class "ClassOfAccessPointByObstruction" << (C,#ccccff) building:ClassOfAccessPoint >> #34a5eb;text:000000
+}
+package classification {
+class "AccessPointObstructedByRamp" << (2,#ccccff) building:AccessPoint >> #ebe134;text:000000
+note bottom of "AccessPointObstructedByRamp": 'label:\nAccess Point Obstructed By Ramp'
+note bottom of "AccessPointObstructedByRamp": "comment:\nAn instance of `building:ClassOfAccessPointByObstruction`\ncorresponding to OS NGD `accessobstructionvalue` 'Ramp' — an\nentrance/exit location that is partially or fully blocked by\na ramp."
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"AccessPointObstructedByRamp" -[#blue]up-|> "AccessPoint"
+"AccessPoint" -[#blue]up-|> "Location"
+"AccessPointObstructedByRamp" -[#red,dashed]up-> "ClassOfAccessPointByObstruction"
+
+hide members
+@enduml

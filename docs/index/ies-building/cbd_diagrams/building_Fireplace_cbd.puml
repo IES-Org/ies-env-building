@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+}
+package building {
+class "RadiantHeatingSystem" << (C,#ccccff) building:HeatingSystem >> #ebe134;text:000000
+class "Fireplace" << (C,#ccccff) building:RadiantHeatingSystem >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "HeatingSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+note bottom of "Fireplace": 'label:\nFireplace'
+note bottom of "Fireplace": 'comment:\nA `building:RadiantHeatingSystem` that radiates the heat\nfrom a fire.'
+}
+"RadiantHeatingSystem" -[#blue]up-|> "HeatingSystem"
+"Fireplace" -[#blue]up-|> "RadiantHeatingSystem"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+
+hide members
+@enduml

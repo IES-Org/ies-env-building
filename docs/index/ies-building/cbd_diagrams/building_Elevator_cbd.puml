@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "Elevator" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+note bottom of "Elevator": 'label:\nElevator'
+note bottom of "Elevator": 'comment:\nA `building:TechnicalSystem` that vertically transports\npeople or goods between different levels within a structure.'
+}
+package ies {
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+}
+"TechnicalSystemState" -[#blue]up-|> "State"
+"Elevator" -[#blue]up-|> "TechnicalSystem"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+
+hide members
+@enduml

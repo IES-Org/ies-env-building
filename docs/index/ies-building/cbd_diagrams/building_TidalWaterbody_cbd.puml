@@ -1,0 +1,17 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "Waterbody" << (C,#ccccff) ies:GeographicFeature >> #ebe134;text:000000
+class "TidalWaterbody" << (C,#ccccff) building:Waterbody >> #ebe134;text:000000
+note bottom of "TidalWaterbody": 'label:\nTidal Water Body'
+note bottom of "TidalWaterbody": 'comment:\nA `building:Waterbody` that is affected by tides - that is,\ncyclical changes in the water level due to the gravitational\npull of the Moon and the Sun; besides seas, oceans, and\ntheir parts, other types of water body can also be tidal,\nincluding rivers and lakes that are connected to the sea'
+}
+package ies {
+class "GeographicFeature" << (I,#ccccff) >> #ebe134;text:000000
+}
+"TidalWaterbody" -[#blue]up-|> "Waterbody"
+"Waterbody" -[#blue]up-|> "GeographicFeature"
+
+hide members
+@enduml

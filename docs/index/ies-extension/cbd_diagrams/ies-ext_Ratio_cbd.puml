@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Characteristic" << (I,#ccccff) >> #34a5eb;text:000000
+}
+package ies-ext {
+class "Ratio" << (C,#ccccff) ies:Characteristic >> #34a5eb;text:000000
+note bottom of "Ratio": 'comment:\n`Quantity` that is a ratio'
+note bottom of "Ratio": 'label:\nRatio'
+}
+"Ratio" -[#blue]up-|> "Characteristic"
+
+hide members
+@enduml

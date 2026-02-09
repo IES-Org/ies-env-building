@@ -1,0 +1,22 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
+class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
+class "ImproveRoomInRoofInsulation" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
+class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
+note bottom of "ImproveRoomInRoofInsulation": 'comment:\nA `building:EnergyEfficiencyProject` to enhance the thermal\ninsulation of rooms located within the roof space of a\nbuilding.'
+note bottom of "ImproveRoomInRoofInsulation": 'label:\nImprove room-in-roof insulation'
+note bottom of "ImproveRoomInRoofInsulation": 'note:\nCoverage: Both. PAS/TM: Room-in-roof; RdSAP: Room-in-roof\ninsulation.'
+}
+package ies {
+class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
+}
+"ConstructionProject" -[#blue]up-|> "Event"
+"RenovationProject" -[#blue]up-|> "ConstructionProject"
+"ImproveRoomInRoofInsulation" -[#blue]up-|> "EnergyEfficiencyProject"
+"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
+
+hide members
+@enduml

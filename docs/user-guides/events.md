@@ -50,7 +50,7 @@ Consider the example where we have a DIY project to replace a gas boiler with an
 
 Notice how MyNewBoiler is the successor to MyOldBoiler and the states of MyMaisonette are matched with that as shown in the diagram below:
 
-![Illustration 13](assets/illustration13_diagram.png)
+![Illustration 13](../diagrams/rendered/illustration13_diagram.png)
 
 ## Energy Performance Assessment
 
@@ -98,7 +98,7 @@ Consider a reduced data standard assessment procedure performed on building unit
 
 These assertions are set out in the diagram below:
 
-![Illustration 14](assets/illustration14_diagram.png)
+![Illustration 14](../diagrams/rendered/illustration14_diagram.png)
 
 ## Operation of Heating Systems
 
@@ -112,5 +112,7 @@ Illustration 12 shows the operation of a heating system over a period of a year.
 {% include-markdown "../examples/illustration12.ttl" %}
 ```
 
-![Illustration 12](assets/illustration12_diagram.png)
+[Link](../examples/illustration12.ttl)
+
+![Illustration 12](../diagrams/rendered/illustration12_diagram.png)
 

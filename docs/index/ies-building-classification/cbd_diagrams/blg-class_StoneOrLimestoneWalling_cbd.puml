@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "Walling" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfWallingByMaterial" << (C,#ccccff) building:ClassOfWalling >> #34a5eb;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package classification {
+class "StoneOrLimestoneWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
+note bottom of "StoneOrLimestoneWalling": 'comment:\nA walling that is made of either stone in general or\nspecifically limestone'
+note bottom of "StoneOrLimestoneWalling": 'label:\nStone or Limestone Walling'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Walling" -[#blue]up-|> "ArtificialFeature"
+"StoneOrLimestoneWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
+"StoneOrLimestoneWalling" -[#blue]up-|> "Walling"
+
+hide members
+@enduml

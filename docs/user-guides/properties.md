@@ -16,6 +16,8 @@ Suppose we have a building the in 2024 consisted of 5 storey's, which during 202
 {% include-markdown "../examples/illustration9.ttl" %}
 ```
 
+[Link](../examples/illustration9.ttl)
+
 **Note:** This is simply the standard deployment of the `ies:FiniteClassOfElement` pattern.  It is included here for completeness and to highlight an additional requirement on data providers.
 
 `ies-ext:eachIsPartOf` links Class to the state of the building in such a way that were we to come to know about a specific Storey of the building, we would expect it to be listed as `ies:isPartOf` the building state.
@@ -24,7 +26,7 @@ Suppose we have a building the in 2024 consisted of 5 storey's, which during 202
 
 This arrangement is shown in the diagram below:
 
-![Illustration 9](assets/illustration9_diagram.png)
+![Illustration 9](../diagrams/rendered/illustration9_diagram.png)
 
 ## Measuring Things
 
@@ -36,7 +38,9 @@ Consider a building with a 2500m2 thatch roof.  We would record it as follows:
 {% include-markdown "../examples/illustration10.ttl" %}
 ```
 
-![Illustration 10](assets/illustration10_diagram.png)
+[Link](../examples/illustration10.ttl)
+
+![Illustration 10](../diagrams/rendered/illustration10_diagram.png)
 
 ## Object Properties
 
@@ -48,5 +52,7 @@ For example, consider a building unit that has a mains gas boiler.  The rdf snip
 {% include-markdown "../examples/illustration11.ttl" %}
 ```
 
-![Illustration 11](assets/illustration11_diagram.png)
+[Link](../examples/illustration11.ttl)
+
+![Illustration 11](../diagrams/rendered/illustration11_diagram.png)
 

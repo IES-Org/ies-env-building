@@ -1,0 +1,27 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+}
+package ies-ext {
+class "Structure" << (C,#ccccff) ies-ext:StructureState >> #ebe134;text:000000
+class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+}
+package classification {
+class "WaterTransportStructure" << (2,#ccccff) ies-ext:Structure >> #ebe134;text:000000
+note bottom of "WaterTransportStructure": 'label:\nWater Transport Structure'
+note bottom of "WaterTransportStructure": 'comment:\nA `ies-ext:Structure` that is primarily used for water\ntransport purposes, such as ports, docks, or marinas.'
+}
+package building {
+class "ClassOfStructureByUse" << (C,#ccccff) ies-ext:ClassOfStructure >> #34a5eb;text:000000
+}
+"StructureState" -[#blue]up-|> "State"
+"Structure" -[#blue]up-|> "StructureState"
+"WaterTransportStructure" -[#red,dashed]up-> "ClassOfStructureByUse"
+"WaterTransportStructure" -[#blue]up-|> "Structure"
+"Structure" -[#blue]up-|> "Entity"
+
+hide members
+@enduml

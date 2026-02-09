@@ -1,0 +1,18 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "EnergyPerformanceCertificate" << (C,#ccccff) ies:IndividualDocument >> #ebe134;text:000000
+class "UKEnergyPerformanceCertificate" << (C,#ccccff) building:EnergyPerformanceCertificate >> #ebe134;text:000000
+note bottom of "UKEnergyPerformanceCertificate": 'label:\nUK Energy Performance Certificate (EPC)'
+note bottom of "UKEnergyPerformanceCertificate": 'note:\nThe same methodologies (SAP and RdSAP) are used across the\nUK, the EPC ratings and values assigned are comparable.'
+note bottom of "UKEnergyPerformanceCertificate": "comment:\nA `building:EnergyPerformanceCertificate` that is a document\nin the UK that provides information about a property's\nenergy use and typical energy costs. It also offers\nrecommendations on how to reduce energy and save money.\nProperties are rated on a scale from A (most efficient) to G\n(least efficient), and the certificate is required when\nselling or renting a property. Since the same methodologies\n(SAP and RdSAP) are used, the EPC ratings and values\nassigned are comparable across all home nations. This means\nan EPC rating of 'A' in England represents the same level of\nenergy efficiency as an 'A' rating in Scotland, Wales, or\nNorthern Ireland."
+}
+package ies {
+class "IndividualDocument" << (I,#ccccff) >> #ebe134;text:000000
+}
+"EnergyPerformanceCertificate" -[#blue]up-|> "IndividualDocument"
+"UKEnergyPerformanceCertificate" -[#blue]up-|> "EnergyPerformanceCertificate"
+
+hide members
+@enduml

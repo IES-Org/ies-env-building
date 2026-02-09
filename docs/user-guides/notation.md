@@ -4,13 +4,13 @@ In this domain ontology we adopt the following standards for diagrams.
 
 Consider the following diagram from [properties.md](properties.md) which shows a maisonette with a natural gas boiler.  The purpose here is not deal with the content of this illustration; rather to explain the symbols and colours used throughout this domain ontology. 
 
-![illustration 11](assets/illustration11_diagram.png)
+![illustration 11](../diagrams/rendered/illustration11_diagram.png)
 
 All diagrams have containers for each namespace.  Here you see all five containers: `ies-common`, `ies-extension`, `ies-building`- this ontology, `classification` in this domain, and sample `data`.
 
 The legend below highlights the way in which the diagram can be interpreted:
 
-![generic](assets/generic%20class.png)
+![generic](../diagrams/rendered/generic%20class.png)
 
 Where,
 
@@ -50,7 +50,7 @@ We adopt the following colour palette closely following that of `ies-common`:
 
 The diagram below is the legend for relationships:
 
-![lines](assets/line%20legend.png)
+![lines](../diagrams/rendered/line%20legend.png)
 
 Giving the following interpretation:
 

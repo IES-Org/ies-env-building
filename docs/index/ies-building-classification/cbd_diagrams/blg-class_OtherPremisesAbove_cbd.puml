@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "ClassOfFlooring-CeilingWorkByVerticalAdjacency" << (C,#ccccff) building:ClassOfFlooring-CeilingWork >> #34a5eb;text:000000
+class "Flooring-CeilingWork" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package classification {
+class "OtherPremisesAbove" << (2,#ccccff) building:Flooring-CeilingWork >> #ebe134;text:000000
+note bottom of "OtherPremisesAbove": 'comment:\nA Flooring–Ceiling adjacency condition where non-dwelling\npremises are located above'
+note bottom of "OtherPremisesAbove": 'label:\nOther Premises Above'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"OtherPremisesAbove" -[#red,dashed]up-> "ClassOfFlooring-CeilingWorkByVerticalAdjacency"
+"Flooring-CeilingWork" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"OtherPremisesAbove" -[#blue]up-|> "Flooring-CeilingWork"
+
+hide members
+@enduml

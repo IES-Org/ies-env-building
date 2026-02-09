@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "RailWeighbridge" << (C,#ccccff) building:Weighbridge >> #ebe134;text:000000
+class "Weighbridge" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+note bottom of "RailWeighbridge": 'label:\nRail Weighbridge'
+note bottom of "RailWeighbridge": 'comment:\nA `building:Weighbridge` for weighing rail vehicles.'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+"Weighbridge" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"RailWeighbridge" -[#blue]up-|> "Weighbridge"
+
+hide members
+@enduml

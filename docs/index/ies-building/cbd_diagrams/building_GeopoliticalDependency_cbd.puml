@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package building {
+class "GeopoliticalDependency" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+note bottom of "GeopoliticalDependency": 'label:\nGeopolitical Dependency'
+note bottom of "GeopoliticalDependency": 'comment:\nAn `ies:Location` that (i) is not part of a sovereign\ncountry, and (ii) is in some respects under the jurisdiction\nof the institutions of a sovereign country; examples include\nPuerto Rico (which is a dependency of the USA), the Cook\nIslands (which are a dependency of New Zealand), and the\nBritish Overseas Territories - and the Falklands - which are\ndependencies of the United Kingdom'
+}
+"GeopoliticalDependency" -[#blue]up-|> "Location"
+
+hide members
+@enduml

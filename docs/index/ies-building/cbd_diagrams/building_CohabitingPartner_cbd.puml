@@ -1,0 +1,23 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "CouplePartner" << (C,#ccccff) ies-ext:Member >> #f5c720;text:000000
+class "CohabitingPartner" << (C,#ccccff) building:CouplePartner >> #f5c720;text:000000
+note bottom of "CohabitingPartner": 'label:\nCohabiting Partner'
+note bottom of "CohabitingPartner": 'comment:\nA couple partner who is member of a cohabiting couple'
+}
+package ies {
+class "PersonState" << (I,#ccccff) >> #f5c720;text:000000
+class "ResponsibleActorState" << (I,#ccccff) >> #f5c720;text:000000
+}
+package ies-ext {
+class "Member" << (2,#ccccff) ies:ResponsibleActorState >> #f5c720;text:000000
+}
+"CohabitingPartner" -[#blue]up-|> "CouplePartner"
+"Member" -[#blue]up-|> "ResponsibleActorState"
+"CouplePartner" -[#blue]up-|> "PersonState"
+"CouplePartner" -[#blue]up-|> "Member"
+
+hide members
+@enduml

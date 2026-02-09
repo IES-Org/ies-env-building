@@ -1,0 +1,17 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "GeographicFeature" << (I,#ccccff) >> #ebe134;text:000000
+}
+package building {
+class "Waterbody" << (C,#ccccff) ies:GeographicFeature >> #ebe134;text:000000
+class "NonTidalWaterbody" << (C,#ccccff) building:Waterbody >> #ebe134;text:000000
+note bottom of "NonTidalWaterbody": 'comment:\nA `building:Waterbody` that is not affected by tides'
+note bottom of "NonTidalWaterbody": 'label:\nNon-Tidal Water Body'
+}
+"NonTidalWaterbody" -[#blue]up-|> "Waterbody"
+"Waterbody" -[#blue]up-|> "GeographicFeature"
+
+hide members
+@enduml

@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "UDPRN" << (C,#ccccff) ies:GeoIdentity >> #34a5eb;text:000000
+note bottom of "UDPRN": 'label:\nUDPRN'
+note bottom of "UDPRN": 'comment:\nAn `ies:GeoIdentity` that is the UK Royal Mail’s Unique\nDelivery Point Reference Number (UDPRN).'
+}
+package ies {
+class "GeoIdentity" << (I,#ccccff) >> #34a5eb;text:000000
+}
+"UDPRN" -[#blue]up-|> "GeoIdentity"
+
+hide members
+@enduml

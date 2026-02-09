@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "ClassOfRoofingByMaterial" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package classification {
+class "ConcreteOrWaterproofMembraneRoofing" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
+note bottom of "ConcreteOrWaterproofMembraneRoofing": 'label:\nConcrete Or Waterproof Membrane Roofing'
+note bottom of "ConcreteOrWaterproofMembraneRoofing": 'comment:\nA roofing that is either made of concrete or consists of a\nsolid surface covered with a continuous water-tight barrier'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+"ConcreteOrWaterproofMembraneRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
+"ConcreteOrWaterproofMembraneRoofing" -[#blue]up-|> "Roofing"
+"ArtificialFeature" -[#blue]up-|> "Location"
+
+hide members
+@enduml

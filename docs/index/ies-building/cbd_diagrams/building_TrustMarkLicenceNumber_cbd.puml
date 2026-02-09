@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "TrustMarkLicenceNumber" << (C,#ccccff) ies:Identifier >> #34a5eb;text:000000
+note bottom of "TrustMarkLicenceNumber": 'label:\nTrustMark Licence Number'
+note bottom of "TrustMarkLicenceNumber": 'comment:\nAn`ies:Identifier` that is the licence number a business\nobtains upon completing the TrustMark certification.'
+}
+package ies {
+class "Identifier" << (I,#ccccff) >> #34a5eb;text:000000
+}
+"TrustMarkLicenceNumber" -[#blue]up-|> "Identifier"
+
+hide members
+@enduml

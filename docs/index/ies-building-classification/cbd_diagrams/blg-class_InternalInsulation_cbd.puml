@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package classification {
+class "InternalInsulation" << (2,#ccccff) building:Walling >> #ebe134;text:000000
+note bottom of "InternalInsulation": 'label:\nInternal Insulation'
+note bottom of "InternalInsulation": 'comment:\nA Walling specification in which insulation is applied\ninternally'
+}
+package building {
+class "ClassOfWallingByInsulation" << (C,#ccccff) building:ClassOfWalling >> #34a5eb;text:000000
+class "Walling" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+}
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"InternalInsulation" -[#blue]up-|> "Walling"
+"Walling" -[#blue]up-|> "ArtificialFeature"
+"InternalInsulation" -[#red,dashed]up-> "ClassOfWallingByInsulation"
+
+hide members
+@enduml

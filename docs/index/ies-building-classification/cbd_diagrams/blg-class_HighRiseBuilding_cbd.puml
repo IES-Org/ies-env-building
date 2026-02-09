@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-ext {
+class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+}
+package classification {
+class "HighRiseBuilding" << (2,#ccccff) building:Building >> #ebe134;text:000000
+note bottom of "HighRiseBuilding": 'label:\nHigh Rise Building'
+note bottom of "HighRiseBuilding": 'comment:\nA Building that is classified as high rise in terms of its\nrisk grade, generally defined as a building significantly\ntaller than the surrounding structures, often requiring\nspecial safety and evacuation measures.'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
+}
+package building {
+class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfBuildingByRiskGrade" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
+}
+"Building" -[#blue]up-|> "ArtificialFeature"
+"HighRiseBuilding" -[#blue]up-|> "Building"
+"HighRiseBuilding" -[#red,dashed]up-> "ClassOfBuildingByRiskGrade"
+"ArtificialFeature" -[#blue]up-|> "Location"
+
+hide members
+@enduml
