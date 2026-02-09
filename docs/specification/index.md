@@ -26,11 +26,11 @@ All original ontologies are found in {RepoRoot}/specification/ontology. All docu
 
 The ontology consists of 3 files:
 
-[ies-extension](../../specification/ontology/ies-extension.ttl): Some extension to ies classes and properties that are seen as spanning multiple domains and are likely to be proposed for future versions of ies.
+[ies-extension](ies-extension-alpha.ttl): Some extension to ies classes and properties that are seen as spanning multiple domains and are likely to be proposed for future versions of ies.
 
-[ies-building](../../specification/ontology/ies-building.ttl): The main domain ontology
+[ies-building](ies-building-alpha.ttl): The main domain ontology
 
-[ies-building-classification](../../specification/ontology/ies-building-classification.ttl): A classification layer that follows the `ies:powertype` pattern.  It can be though of as "built-in" classifications.  This file can be modified or replaced in settings that require different classification schemes.
+[ies-building-classification](ies-building-classification-alpha.ttl): A classification layer that follows the `ies:powertype` pattern.  It can be though of as "built-in" classifications.  This file can be modified or replaced in settings that require different classification schemes.
 
 ---
 

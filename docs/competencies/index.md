@@ -1,4 +1,4 @@
-# Sparql Examples
+# competencies Examples
 
 We illustrate a number of queries to address various dimensions of the sample data provided.  Each sample .json file has been transcribed to .ttl files in full or in part.  These files form the combined test data for the queries that follow.
 
@@ -23,19 +23,19 @@ In order to reproduce the results here you need to get the following files into 
 ## Find all building units with an Energy Performance Certificate of category "C" or worse.
 
 ```
-{% include-markdown "../sparql/query1.rq" %}
+{% include-markdown "../competencies/query1.rq" %}
 ```
 
 ## Find all building units with an Energy Performance Rating of better than 75
 
 ```
-{% include-markdown "../sparql/query2.rq" %}
+{% include-markdown "../competencies/query2.rq" %}
 ```
 
 ## Describe the make up of the building unit corresponding to certificate "8835-7022-4639-9107-7906" in the EPC register of England and Wales
 
 ```
-{% include-markdown "../sparql/query3.rq" %}
+{% include-markdown "../competencies/query3.rq" %}
 ```
 
 {{ read_csv('woodbine.csv') }}
@@ -43,11 +43,11 @@ In order to reproduce the results here you need to get the following files into 
 ## List buildings by their south facing roof areas in descending order 
 
 ```
-{% include-markdown "../sparql/query4.rq" %}
+{% include-markdown "../competencies/query4.rq" %}
 ```
 
 ## Households Examples
 
 ```
-{% include-markdown "../sparql/households_competencies.sparql" %}
+{% include-markdown "../competencies/households_competencies.sparql" %}
 ```
