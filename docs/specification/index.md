@@ -34,6 +34,32 @@ The ontology consists of 3 files:
 
 ---
 
+## Available Formats
+
+### ies-extension
+
+- [turtle](./ies-extension-alpha.ttl)
+- [json-ld](./ies-extension.json-ld)
+- [n3](./ies-extension.n3)
+- [nt](./ies-extension.nt)
+- [xml](./ies-extension.xml)
+
+### ies-building
+
+- [turtle](./ies-building-alpha.ttl)
+- [json-ld](./ies-building.json-ld)
+- [n3](./ies-building.n3)
+- [nt](./ies-building.nt)
+- [xml](./ies-building.xml)
+
+### ies-building-extension
+
+- [turtle](./ies-building-classification-alpha.ttl)
+- [json-ld](./ies-building-classification.json-ld)
+- [n3](./ies-building-classification.n3)
+- [nt](./ies-building-classification.nt)
+- [xml](./ies-building-classification.xml)
+
 ## Related Documentation
 
 - [Core Concepts](../user-guides/concepts.md)

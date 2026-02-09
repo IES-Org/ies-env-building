@@ -42,7 +42,7 @@ By following these steps, you can start modelling building-related information i
 
 ## RDF Serializations
 
-The `ies-building` ontology is available in several RDF serialization formats:
+The `ies-building` ontology is available in several RDF serialization formats, which can be found [here](./specification/index.md):
 
 •	Turtle (.ttl): human-readable, compact, and easy for development or inspection.
 
