@@ -64,6 +64,7 @@ We show this in rdf turtle below:
 ```
 {% include-markdown "../examples/illustration1.ttl" %}
 ```
+[Link](../examples/illustration1.ttl)
 
 You can see the boundary of the postal code (and other features) in the diagram of illustration 2 below.
 
@@ -94,6 +95,7 @@ In illustration 2 below we show an approximate Buckingham Palace Site [^3] which
 ```
 {% include-markdown "../examples/illustration2.ttl" %}
 ```
+[Link](../examples/illustration2.ttl)
 
 ## Space
 
@@ -104,6 +106,7 @@ An `ies-ext:Space` is defined as "An `ies:Location` that is a region of space-ti
 ```
 {% include-markdown "../examples/illustration2a.ttl" %}
 ```
+[Link](../examples/illustration2a.ttl)
 
 ## ArtificialFeatures
 
@@ -128,6 +131,7 @@ We extend Illustration 2 with the palace as follows:
 ```
 {% include-markdown "../examples/illustration3.ttl" %}
 ```
+[Link](../examples/illustration3.ttl)
 
 Notice that we have to place it in both locations as we did not explicitly identify the overlap between the two locations; we would use `ies:Crossing` for that.
 
@@ -148,6 +152,7 @@ This is shown in turtle below:
 ```
 {% include-markdown "../examples/illustration4.ttl" %}
 ```
+[Link](../examples/illustration4.ttl)
 
 Notice that were this data in a rdf triple-store with a `geosparql` engine, we could deduce that the footprint shape is within both the postal code SW1 1AA and Buckingham Palace Site.  
 
@@ -168,6 +173,7 @@ In illustration 6, we pivot away from the Royal residence to a more likely scena
 ```turtle
 {% include-markdown "../examples/illustration6.ttl" %}
 ```
+[Link](../examples/illustration6.ttl)
 
 ![Illustration 6](../diagrams/rendered/illustration6_diagram.png)
 
@@ -192,6 +198,7 @@ The envelope of a building or building unit refers to the collection of physical
 ```
 {% include-markdown "../examples/illustration6a.ttl" %}
 ```
+[Link](../examples/illustration6a.ttl)
 
 The envelope of The ground floor flat is different from the envelope of the whole building.  This is shown in illustration 6a below:
 
@@ -222,6 +229,7 @@ In illustration 7, we focus on the case where we have parts of one wall that are
 ```turtle
 {% include-markdown "../examples/illustration7.ttl" %}
 ```
+[Link](../examples/illustration7.ttl)
 
 ![Illustration 7](../diagrams/rendered/illustration7_diagram.png)
 

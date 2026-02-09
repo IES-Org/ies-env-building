@@ -80,30 +80,38 @@ The following embedded examples illustrate how Phase 1A is applied to typical OS
 
 ### Bridge – single physical structure
 
-```turtle
+```
 {% include-markdown "../examples/ex-osngd-bridge.ttl" %}
 ```
+
+[Link](../examples/ex-osngd-bridge.ttl)
 
 ---
 
 ### Hotel – building with deferred meaning
 
-```turtle
+```
 {% include-markdown "../examples/ex-osngd-hotel.ttl" %}
 ```
+
+[Link](../examples/ex-osngd-hotel.ttl)
 
 ---
 
 ### Country park – site without buildings
 
-```turtle
+```
 {% include-markdown "../examples/ex-osngd-country-park.ttl" %}
 ```
+
+[Link](../examples/ex-osngd-country-park.ttl)
 
 ---
 
 ### Electrical substation – facility distinct from buildings
 
-```turtle
+```
 {% include-markdown "../examples/ex-osngd-substation.ttl" %}
 ```
+
+[Link](../examples/ex-osngd-substation.ttl)

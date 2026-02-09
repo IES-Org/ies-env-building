@@ -8,11 +8,15 @@ This section provides practical examples demonstrating how to utilise the IES Bu
 {% include-markdown "../examples/illustration1.ttl" %}
 ```
 
+[Link](../examples/illustration1.ttl)
+
 ## Site with geometry
 
 ```
 {% include-markdown "../examples/illustration2.ttl" %}
 ```
+
+[Link](../examples/illustration2.ttl)
 
 ## Space as part of a Site
 
@@ -20,11 +24,15 @@ This section provides practical examples demonstrating how to utilise the IES Bu
 {% include-markdown "../examples/illustration2a.ttl" %}
 ```
 
+[Link](../examples/illustration2a.ttl)
+
 ## A Building as part of the Site and Postal Code
 
 ```
 {% include-markdown "../examples/illustration3.ttl" %}
 ```
+
+[Link](../examples/illustration3.ttl)
 
 ## A Building's 2d representation (footprint)
 
@@ -32,11 +40,15 @@ This section provides practical examples demonstrating how to utilise the IES Bu
 {% include-markdown "../examples/illustration4.ttl" %}
 ```
 
+[Link](../examples/illustration4.ttl)
+
 ## An enclosed space that is part of a building
 
 ```
 {% include-markdown "../examples/illustration5.ttl" %}
 ```
+
+[Link](../examples/illustration5.ttl)
 
 ## A building changing to have four residential apartments
 
@@ -44,11 +56,15 @@ This section provides practical examples demonstrating how to utilise the IES Bu
 {% include-markdown "../examples/illustration6.ttl" %}
 ```
 
+[Link](../examples/illustration6.ttl)
+
 ## The envelope of a building and the envelope of an apartment
 
 ```
 {% include-markdown "../examples/illustration6a.ttl" %}
 ```
+
+[Link](../examples/illustration6a.ttl)
 
 ## Shared walling between two building units
 
@@ -56,11 +72,15 @@ This section provides practical examples demonstrating how to utilise the IES Bu
 {% include-markdown "../examples/illustration7.ttl" %}
 ```
 
+[Link](../examples/illustration7.ttl)
+
 ## Access to a structure
 
 ```
 {% include-markdown "../examples/illustration8.ttl" %}
 ```
+
+[Link](../examples/illustration8.ttl)
 
 ## Adding a new storey to a building
 
@@ -68,11 +88,15 @@ This section provides practical examples demonstrating how to utilise the IES Bu
 {% include-markdown "../examples/illustration9.ttl" %}
 ```
 
+[Link](../examples/illustration9.ttl)
+
 ## Size and type of roofing material
 
 ```
 {% include-markdown "../examples/illustration10.ttl" %}
 ```
+
+[Link](../examples/illustration10.ttl)
 
 ## A gas boiler at a maisonette
 
@@ -80,11 +104,15 @@ This section provides practical examples demonstrating how to utilise the IES Bu
 {% include-markdown "../examples/illustration11.ttl" %}
 ```
 
+[Link](../examples/illustration11.ttl)
+
 ## Measuring carbon emissions
 
 ```
 {% include-markdown "../examples/illustration12.ttl" %}
 ```
+
+[Link](../examples/illustration12.ttl)
 
 ## Replacing a boiler
 
@@ -92,17 +120,23 @@ This section provides practical examples demonstrating how to utilise the IES Bu
 {% include-markdown "../examples/illustration13.ttl" %}
 ```
 
+[Link](../examples/illustration13.ttl)
+
 ## A pitched roof with 200mm loft insulation
 
 ```
 {% include-markdown "../examples/illustration14.ttl" %}
 ```
 
+[Link](../examples/illustration14.ttl)
+
 ## A domestic UK Energy Performance Certificate of Class C with an 73 Environmental Impact
 
 ```
 {% include-markdown "../examples/illustration15.ttl" %}
 ```
+
+[Link](../examples/illustration15.ttl)
 
 ---
 
@@ -127,11 +161,15 @@ These examples demonstrate the pattern where a feature is typed as `ies-ext:Site
 {% include-markdown "../examples/ex-osngd-hotel.ttl" %}
 ```
 
+[Link](../examples/ex-osngd-hotel.ttl)
+
 #### Public Park (Puckpool Park)
 
 ```
 {% include-markdown "../examples/ex-osngd-public-park.ttl" %}
 ```
+
+[Link](../examples/ex-osngd-public-park.ttl)
 
 #### Country Park (Fort Victoria Country Park)
 
@@ -139,11 +177,15 @@ These examples demonstrate the pattern where a feature is typed as `ies-ext:Site
 {% include-markdown "../examples/ex-osngd-country-park.ttl" %}
 ```
 
+[Link](../examples/ex-osngd-country-park.ttl)
+
 #### Industrial Park (Langbridge Business Centre)
 
 ```
 {% include-markdown "../examples/ex-osngd-industrial-park.ttl" %}
 ```
+
+[Link](../examples/ex-osngd-industrial-park.ttl)
 
 #### Fire Station (Freshwater Fire Station)
 
@@ -151,11 +193,15 @@ These examples demonstrate the pattern where a feature is typed as `ies-ext:Site
 {% include-markdown "../examples/ex-osngd-fire-station.ttl" %}
 ```
 
+[Link](../examples/ex-osngd-fire-station.ttl)
+
 #### Electricity Substation (Shanklin Minor Substation)
 
 ```
 {% include-markdown "../examples/ex-osngd-substation.ttl" %}
 ```
+
+[Link](../examples/ex-osngd-substation.ttl)
 
 #### Solar Power Facility (Newtown Solar Farm)
 
@@ -163,11 +209,15 @@ These examples demonstrate the pattern where a feature is typed as `ies-ext:Site
 {% include-markdown "../examples/ex-osngd-solar-power.ttl" %}
 ```
 
+[Link](../examples/ex-osngd-solar-power.ttl)
+
 #### Wastewater Treatment Works (Sandown)
 
 ```
 {% include-markdown "../examples/ex-osngd-wastewater.ttl" %}
 ```
+
+[Link](../examples/ex-osngd-wastewater.ttl)
 
 ### Physical Structure Examples
 
@@ -179,16 +229,22 @@ These examples demonstrate the pattern where a feature is typed directly as a ph
 {% include-markdown "../examples/ex-osngd-pylon.ttl" %}
 ```
 
+[Link](../examples/ex-osngd-pylon.ttl)
+
 #### Bridge (Newtown Bridge)
 
 ```
 {% include-markdown "../examples/ex-osngd-bridge.ttl" %}
 ```
 
+[Link](../examples/ex-osngd-bridge.ttl)
+
 #### Pier (Ryde Pier)
 
 ```
 {% include-markdown "../examples/ex-osngd-pier.ttl" %}
 ```
+
+[Link](../examples/ex-osngd-pier.ttl)
 
 ---

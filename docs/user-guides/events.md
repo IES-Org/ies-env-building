@@ -112,5 +112,7 @@ Illustration 12 shows the operation of a heating system over a period of a year.
 {% include-markdown "../examples/illustration12.ttl" %}
 ```
 
+[Link](../examples/illustration12.ttl)
+
 ![Illustration 12](../diagrams/rendered/illustration12_diagram.png)
 
