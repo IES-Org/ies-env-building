@@ -14,25 +14,25 @@ This repository contains the development artifacts for the IES Building ontology
 
 ## Repository Structure
 
-.
-├── docs - Documentation
-│   ├── assets
-│   ├── diagrams
-│   ├── examples
-│   ├── sparql
-│   ├── specification
-│   └── user-guides
-├── hooks - CI/CD Helpers
-├── ies_tools - General Tools
-│   ├── src
-│   └── tests
-├── imports
-├── project_history 
-│   └── design - Design choices in narrative form
-└── specification - Complete specification
-    ├── competencies
-    ├── data
-    └── ontology
+
+- docs - Documentation
+    -  assets
+    -  diagrams
+    - examples
+    - sparql
+    - specification
+    - user-guides
+- hooks - CI/CD Helpers
+- ies_tools - General Tools
+    - src
+    - tests
+- imports
+- project_history 
+    - design - Design choices in narrative form
+- specification - Complete specification
+    - competencies
+    - data
+    - ontology
 
 ## Licensing
 
