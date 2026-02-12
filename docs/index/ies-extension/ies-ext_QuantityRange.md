@@ -17,8 +17,8 @@ IES definition:  An `ies:Measure` specified by upper and lower bound `ies:Measur
 
 ## rdfs:subClassOf
 
-- [ies:Quantity](./ies-ext_Quantity.md)
+- [ies:Quantity](./ies_Quantity.md)
 
-![Generated Diagram](cbd_diagrams/ies-ext_QuantityRange_cbd.png)
+![Generated Diagram](cbd_diagrams/ies_QuantityRange_cbd.png)
 
 [Return to Index](INDEX.md)

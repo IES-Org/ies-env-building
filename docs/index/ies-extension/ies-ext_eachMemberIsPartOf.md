@@ -17,6 +17,6 @@
 
 - ies:Element
 
-![Generated Diagram](cbd_diagrams/ies-ext_eachMemberIsPartOf_cbd.png)
+![Generated Diagram](cbd_diagrams/ies_eachMemberIsPartOf_cbd.png)
 
 [Return to Index](INDEX.md)

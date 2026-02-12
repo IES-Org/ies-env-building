@@ -13,7 +13,7 @@ class "TraditionalBuilding" << (2,#ccccff) building:Building >> #ebe134;text:000
 note bottom of "TraditionalBuilding": 'label:\nTraditional Building'
 note bottom of "TraditionalBuilding": 'comment:\nA Building that is classified as traditional in terms of its\nrisk grade, typically reflecting historical construction\ntechniques and materials that may present unique\npreservation and safety challenges.'
 }
-package ies-ext {
+package ies {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
 "TraditionalBuilding" -[#blue]up-|> "Building"

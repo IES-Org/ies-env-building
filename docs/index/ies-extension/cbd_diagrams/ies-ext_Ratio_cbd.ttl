@@ -27,7 +27,7 @@
         :diagramTitle "ies:Ratio" ;        # also makes sense to show QName
         :linkedTo ies:Ratio
     ] ;
-    :outputTo "ies-ext_Ratio_cbd" ;               # ← updated: filename stem for puml/svg/png
+    :outputTo "ies_Ratio_cbd" ;               # ← updated: filename stem for puml/svg/png
     :thickness "3"^^xsd:integer .
 
 :rootIes a :DiagramContainer ;
@@ -40,9 +40,9 @@
     rdfs:label "building" ;
     :containerColour "#eeffff" .
 
-:ies-ext a :DiagramContainer ;
+:ies a :DiagramContainer ;
     :basedOnNamespace ies: ;
-    rdfs:label "ies-ext" ;
+    rdfs:label "ies" ;
     :containerColour "#eeffff" .
 
 :unit a :DiagramContainer ;

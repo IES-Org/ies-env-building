@@ -76,7 +76,7 @@ In `ies-building` we extend the concept of location in a few specific ways.  The
 
 ![artificial features basic](../diagrams/rendered/artificial_feature_basic.png)
 
-We add a few classes using the `ies-ext` namespace as we expect these to be suggested for inclusion into `ies-common`.  First, we add `ies:ArtificialFeature` as a complement to `ies:GeographicFeature`, the distinction being that `ies:GeographicFeature` consists of naturally occurring features, while `ies:ArtificialFeature` consists of human-made features. We define it as: "An `ies:Location` that is human-made and is substantially at rest with respect to some frame of reference, usually the earth."  To this we add `ies:Site` and `ies:Space` as sibling classes.
+We add a few classes using the `ies` namespace as we expect these to be suggested for inclusion into `ies-common`.  First, we add `ies:ArtificialFeature` as a complement to `ies:GeographicFeature`, the distinction being that `ies:GeographicFeature` consists of naturally occurring features, while `ies:ArtificialFeature` consists of human-made features. We define it as: "An `ies:Location` that is human-made and is substantially at rest with respect to some frame of reference, usually the earth."  To this we add `ies:Site` and `ies:Space` as sibling classes.
 
 ## Sites
 

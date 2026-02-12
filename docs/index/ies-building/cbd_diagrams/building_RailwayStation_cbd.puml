@@ -9,7 +9,7 @@ class "RailwayStation" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:0000
 note bottom of "RailwayStation": 'label:\nRailway Station'
 note bottom of "RailwayStation": 'comment:\nAn `ies:ArtificialFeature` that contains facilities for\npassenger rail services including platforms, ticket offices,\nand waiting areas.'
 }
-package ies-ext {
+package ies {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
 "ArtificialFeature" -[#blue]up-|> "Location"

@@ -21,6 +21,6 @@ Note 2: A Flow can be called a 'stream'.
 
 - ies:State
 
-![Generated Diagram](cbd_diagrams/ies-ext_Flow_cbd.png)
+![Generated Diagram](cbd_diagrams/ies_Flow_cbd.png)
 
 [Return to Index](INDEX.md)

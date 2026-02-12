@@ -13,6 +13,6 @@
 
 - ies:ClassOfEvent
 
-![Generated Diagram](cbd_diagrams/ies-ext_Scenario_cbd.png)
+![Generated Diagram](cbd_diagrams/ies_Scenario_cbd.png)
 
 [Return to Index](INDEX.md)

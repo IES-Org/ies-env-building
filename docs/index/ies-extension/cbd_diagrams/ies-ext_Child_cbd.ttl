@@ -27,7 +27,7 @@
         :diagramTitle "ies:Child" ;        # also makes sense to show QName
         :linkedTo ies:Child
     ] ;
-    :outputTo "ies-ext_Child_cbd" ;               # ← updated: filename stem for puml/svg/png
+    :outputTo "ies_Child_cbd" ;               # ← updated: filename stem for puml/svg/png
     :thickness "3"^^xsd:integer .
 
 :rootIes a :DiagramContainer ;
@@ -40,9 +40,9 @@
     rdfs:label "building" ;
     :containerColour "#eeffff" .
 
-:ies-ext a :DiagramContainer ;
+:ies a :DiagramContainer ;
     :basedOnNamespace ies: ;
-    rdfs:label "ies-ext" ;
+    rdfs:label "ies" ;
     :containerColour "#eeffff" .
 
 :unit a :DiagramContainer ;

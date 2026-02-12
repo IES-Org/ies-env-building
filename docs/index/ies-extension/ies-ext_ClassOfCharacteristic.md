@@ -7,7 +7,7 @@
 
 **Super Class Of:**
 
-- [ies:ClassOfQuantity](../ies-ext_ClassOfQuantity/)
+- [ies:ClassOfQuantity](../ies_ClassOfQuantity/)
 
 ## rdf:type
 
@@ -17,6 +17,6 @@
 
 - ies:ClassOfClassOfElement
 
-![Generated Diagram](cbd_diagrams/ies-ext_ClassOfCharacteristic_cbd.png)
+![Generated Diagram](cbd_diagrams/ies_ClassOfCharacteristic_cbd.png)
 
 [Return to Index](INDEX.md)

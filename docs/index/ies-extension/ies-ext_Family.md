@@ -14,6 +14,6 @@
 
 - ies:Organisation
 
-![Generated Diagram](cbd_diagrams/ies-ext_Family_cbd.png)
+![Generated Diagram](cbd_diagrams/ies_Family_cbd.png)
 
 [Return to Index](INDEX.md)

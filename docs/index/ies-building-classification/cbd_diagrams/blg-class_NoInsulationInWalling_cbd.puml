@@ -13,7 +13,7 @@ class "NoInsulationInWalling" << (2,#ccccff) building:Walling >> #ebe134;text:00
 note bottom of "NoInsulationInWalling": 'comment:\nA Walling specification in which no insulation is present in\nthe wall'
 note bottom of "NoInsulationInWalling": 'label:\nNo Insulation In Walling'
 }
-package ies-ext {
+package ies {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
 "NoInsulationInWalling" -[#blue]up-|> "Walling"

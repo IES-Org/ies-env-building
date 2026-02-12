@@ -9,11 +9,11 @@ VIM definition:  property of a phenomenon, body, or substance, where the propert
 
 **Super Class Of:**
 
-- [ies:QuantityValue](../ies-ext_QuantityValue/)
+- [ies:QuantityValue](../ies_QuantityValue/)
 
-- [ies:QuantityRange](../ies-ext_QuantityRange/)
+- [ies:QuantityRange](../ies_QuantityRange/)
 
-- [ies:Area](../ies-ext_Area/)
+- [ies:Area](../ies_Area/)
 
 - [ies:AmountOfSubstance](../ies_AmountOfSubstance/)
 
@@ -45,6 +45,6 @@ VIM definition:  property of a phenomenon, body, or substance, where the propert
 
 - ies:Characteristic
 
-![Generated Diagram](cbd_diagrams/ies-ext_Quantity_cbd.png)
+![Generated Diagram](cbd_diagrams/ies_Quantity_cbd.png)
 
 [Return to Index](INDEX.md)

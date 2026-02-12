@@ -15,13 +15,13 @@
 
 ## rdfs:subClassOf
 
-- [ies:StructureState](./ies-ext_StructureState.md)
+- [ies:StructureState](./ies_StructureState.md)
 - ies:Entity
 
 ## skos:note
 
 - "Definition adapted from ISO 13824:2020 Bases for design of structures - General principles on risk assessment of systems involving structures."@en-gb
 
-![Generated Diagram](cbd_diagrams/ies-ext_Structure_cbd.png)
+![Generated Diagram](cbd_diagrams/ies_Structure_cbd.png)
 
 [Return to Index](INDEX.md)

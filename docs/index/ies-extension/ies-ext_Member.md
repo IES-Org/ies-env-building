@@ -16,6 +16,6 @@ Note: a member of an organisation can be either a person state or another organi
 
 - ies:ResponsibleActorState
 
-![Generated Diagram](cbd_diagrams/ies-ext_Member_cbd.png)
+![Generated Diagram](cbd_diagrams/ies_Member_cbd.png)
 
 [Return to Index](INDEX.md)

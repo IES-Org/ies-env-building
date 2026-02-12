@@ -7,7 +7,7 @@
 
 **Super Class Of:**
 
-- [ies:ClassOfArtificialFeature](../ies-ext_ClassOfArtificialFeature/)
+- [ies:ClassOfArtificialFeature](../ies_ClassOfArtificialFeature/)
 
 ## rdf:type
 
@@ -18,6 +18,6 @@
 - ies:ClassOfEntity
 - ies:ClassOfState
 
-![Generated Diagram](cbd_diagrams/ies-ext_ClassOfLocation_cbd.png)
+![Generated Diagram](cbd_diagrams/ies_ClassOfLocation_cbd.png)
 
 [Return to Index](INDEX.md)

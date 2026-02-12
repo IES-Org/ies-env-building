@@ -13,6 +13,6 @@
 
 - ies:Characteristic
 
-![Generated Diagram](cbd_diagrams/ies-ext_Ratio_cbd.png)
+![Generated Diagram](cbd_diagrams/ies_Ratio_cbd.png)
 
 [Return to Index](INDEX.md)

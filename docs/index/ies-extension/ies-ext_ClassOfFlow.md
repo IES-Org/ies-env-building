@@ -13,6 +13,6 @@
 
 - ies:ClassOfState
 
-![Generated Diagram](cbd_diagrams/ies-ext_ClassOfFlow_cbd.png)
+![Generated Diagram](cbd_diagrams/ies_ClassOfFlow_cbd.png)
 
 [Return to Index](INDEX.md)

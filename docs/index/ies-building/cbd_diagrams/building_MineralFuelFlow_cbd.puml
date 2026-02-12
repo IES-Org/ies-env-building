@@ -12,7 +12,7 @@ class "ClassOfEnergyCarrierFlow" << (2,#ccccff) ies:ClassOfElement >> #34a5eb;te
 note bottom of "MineralFuelFlow": 'label:\nMineral Fuel Flow'
 note bottom of "MineralFuelFlow": "comment:\nA `building:EnergyCarrierFlow`n that consists of naturally\noccurring, energy-rich matter coming from the Earth's crust"
 }
-package ies-ext {
+package ies {
 class "Flow" << (C,#ccccff) ies:State >> #f5c720;text:000000
 }
 "NonRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"

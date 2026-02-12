@@ -7,7 +7,7 @@
 
 **Super Class Of:**
 
-- [ies:Structure](../ies-ext_Structure/)
+- [ies:Structure](../ies_Structure/)
 
 ## rdf:type
 
@@ -17,6 +17,6 @@
 
 - ies:State
 
-![Generated Diagram](cbd_diagrams/ies-ext_StructureState_cbd.png)
+![Generated Diagram](cbd_diagrams/ies_StructureState_cbd.png)
 
 [Return to Index](INDEX.md)

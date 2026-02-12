@@ -14,7 +14,7 @@ class "NonRenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow 
 note bottom of "AnthraciteFlow": 'comment:\nA `building:CoalFlow` that consists of anthracite, that is,\na type of coal that has at least 87 percent of fixed carbon'
 note bottom of "AnthraciteFlow": 'label:\nAnthracite Flow'
 }
-package ies-ext {
+package ies {
 class "Flow" << (C,#ccccff) ies:State >> #f5c720;text:000000
 }
 "MineralFuelFlow" -[#blue]up-|> "NonRenewableEnergyCarrierFlow"

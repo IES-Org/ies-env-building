@@ -13,6 +13,6 @@
 
 - ies:ClassOfAssetState
 
-![Generated Diagram](cbd_diagrams/ies-ext_AssetInScenario_cbd.png)
+![Generated Diagram](cbd_diagrams/ies_AssetInScenario_cbd.png)
 
 [Return to Index](INDEX.md)

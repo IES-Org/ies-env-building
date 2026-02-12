@@ -13,7 +13,7 @@ class "PartiallyInsulatedWalling" << (2,#ccccff) building:Walling >> #ebe134;tex
 note bottom of "PartiallyInsulatedWalling": 'label:\nPartially Insulated Walling'
 note bottom of "PartiallyInsulatedWalling": 'comment:\nA Walling specification in which insulation is present but\nincomplete or limited'
 }
-package ies-ext {
+package ies {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
 "Walling" -[#blue]up-|> "ArtificialFeature"

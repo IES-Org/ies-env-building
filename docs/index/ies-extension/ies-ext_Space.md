@@ -21,6 +21,6 @@ IFC definition: A space represents an area or volume bounded actually or theoret
 
 - ies:Location
 
-![Generated Diagram](cbd_diagrams/ies-ext_Space_cbd.png)
+![Generated Diagram](cbd_diagrams/ies_Space_cbd.png)
 
 [Return to Index](INDEX.md)

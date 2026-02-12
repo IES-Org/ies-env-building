@@ -13,7 +13,7 @@ class "CoalFlow" << (2,#ccccff) building:MineralFuelFlow >> #f5c720;text:000000
 note bottom of "CoalFlow": 'label:\nCoal Flow'
 note bottom of "CoalFlow": 'comment:\nA `building:MineralFuelFlow` that consists of coal, that is,\na solid material that has more than 50 percent by mass or 70\npercent by volume of carbonaceous matter produced by the\ncompaction and hardening of altered plant remains'
 }
-package ies-ext {
+package ies {
 class "Flow" << (C,#ccccff) ies:State >> #f5c720;text:000000
 }
 "MineralFuelFlow" -[#blue]up-|> "NonRenewableEnergyCarrierFlow"

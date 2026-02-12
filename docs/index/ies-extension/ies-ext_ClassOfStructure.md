@@ -14,6 +14,6 @@
 - ies:ClassOfEntity
 - ies:ClassOfState
 
-![Generated Diagram](cbd_diagrams/ies-ext_ClassOfStructure_cbd.png)
+![Generated Diagram](cbd_diagrams/ies_ClassOfStructure_cbd.png)
 
 [Return to Index](INDEX.md)

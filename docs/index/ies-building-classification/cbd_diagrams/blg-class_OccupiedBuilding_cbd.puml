@@ -13,7 +13,7 @@ class "OccupiedBuilding" << (2,#ccccff) building:Building >> #ebe134;text:000000
 note bottom of "OccupiedBuilding": 'comment:\nA Building that currently has one or more occupants'
 note bottom of "OccupiedBuilding": 'label:\nOccupied Building'
 }
-package ies-ext {
+package ies {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
 "OccupiedBuilding" -[#blue]up-|> "Building"

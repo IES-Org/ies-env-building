@@ -11,8 +11,8 @@
 
 ## rdfs:subClassOf
 
-- [ies:ClassOfLocation](./ies-ext_ClassOfLocation.md)
+- [ies:ClassOfLocation](./ies_ClassOfLocation.md)
 
-![Generated Diagram](cbd_diagrams/ies-ext_ClassOfArtificialFeature_cbd.png)
+![Generated Diagram](cbd_diagrams/ies_ClassOfArtificialFeature_cbd.png)
 
 [Return to Index](INDEX.md)

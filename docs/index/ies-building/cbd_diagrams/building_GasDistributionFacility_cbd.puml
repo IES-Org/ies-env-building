@@ -10,7 +10,7 @@ note bottom of "GasDistributionFacility": 'label:\nGas Distribution Facility'
 note bottom of "GasDistributionFacility": 'comment:\nAn `ies:ArtificialFeature` that contains infrastructure\nfor the distribution of natural gas to consumers, including\npressure reduction stations and metering equipment.'
 note bottom of "GasDistributionFacility": 'altLabel:\nGas Distribution Complex'
 }
-package ies-ext {
+package ies {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
 "ArtificialFeature" -[#blue]up-|> "Location"

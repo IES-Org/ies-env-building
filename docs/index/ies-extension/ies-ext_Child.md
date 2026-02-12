@@ -14,6 +14,6 @@
 
 - ies:PersonState
 
-![Generated Diagram](cbd_diagrams/ies-ext_Child_cbd.png)
+![Generated Diagram](cbd_diagrams/ies_Child_cbd.png)
 
 [Return to Index](INDEX.md)

@@ -17,6 +17,6 @@
 
 - ies:Location
 
-![Generated Diagram](cbd_diagrams/ies-ext_ArtificialFeature_cbd.png)
+![Generated Diagram](cbd_diagrams/ies_ArtificialFeature_cbd.png)
 
 [Return to Index](INDEX.md)

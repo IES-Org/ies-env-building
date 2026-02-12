@@ -13,7 +13,7 @@ package building {
 class "BuildingUnit" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 class "ClassOfBuildingUnitByBuiltForm" << (C,#ccccff) building:ClassOfBuildingUnit >> #34a5eb;text:000000
 }
-package ies-ext {
+package ies {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
 "DetachedBuildingUnit" -[#red,dashed]up-> "ClassOfBuildingUnitByBuiltForm"

@@ -21,6 +21,6 @@
 
 - ies:eachMemberIsPartOf
 
-![Generated Diagram](cbd_diagrams/ies-ext_eachIsAStateOf_cbd.png)
+![Generated Diagram](cbd_diagrams/ies_eachIsAStateOf_cbd.png)
 
 [Return to Index](INDEX.md)

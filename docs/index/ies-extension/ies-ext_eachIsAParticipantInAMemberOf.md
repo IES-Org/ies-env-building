@@ -17,6 +17,6 @@
 
 - ies:ClassOfEvent
 
-![Generated Diagram](cbd_diagrams/ies-ext_eachIsAParticipantInAMemberOf_cbd.png)
+![Generated Diagram](cbd_diagrams/ies_eachIsAParticipantInAMemberOf_cbd.png)
 
 [Return to Index](INDEX.md)
