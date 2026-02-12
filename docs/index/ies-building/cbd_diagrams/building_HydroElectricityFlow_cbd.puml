@@ -9,7 +9,7 @@ class "ClassOfEnergyCarrierFlow" << (2,#ccccff) ies:ClassOfElement >> #34a5eb;te
 class "HydroElectricityFlow" << (2,#ccccff) building:ElectricityFlow >> #f5c720;text:000000
 class "ElectricityFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
 class "RenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
-class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) ies:Flow >> #f5c720;text:000000
 note bottom of "HydroElectricityFlow": 'comment:\nA `building:ElectricityFlow` that is generated using the\nenergy derived from the movement of water'
 note bottom of "HydroElectricityFlow": 'label:\nHydro-Electricity Flow'
 }

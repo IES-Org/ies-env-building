@@ -1,4 +1,4 @@
-# ies-ext:Flow
+# ies:Flow
 
 **Label(s):** Flow
 
@@ -11,7 +11,7 @@ Note 2: A Flow can be called a 'stream'.
 
 ## ies:powertype
 
-- ies-ext:ClassOfFlow
+- ies:ClassOfFlow
 
 ## rdf:type
 

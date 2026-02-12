@@ -3,7 +3,7 @@
 **Label(s):** Community Religious Structure
 
 **Comment(s):**
-- A `ies-ext:Structure` that is primarily used for religious purposes, such as churches, mosques, temples, or synagogues.
+- A `ies:Structure` that is primarily used for religious purposes, such as churches, mosques, temples, or synagogues.
 
 ## rdf:type
 
@@ -12,7 +12,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:Structure
+- ies:Structure
 
 ![Generated Diagram](cbd_diagrams/blg-class_CommunityReligiousStructure_cbd.png)
 

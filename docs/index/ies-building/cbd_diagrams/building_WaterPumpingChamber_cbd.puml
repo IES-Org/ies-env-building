@@ -5,9 +5,9 @@ package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
 package building {
-class "WaterPumpingChamber" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "WaterPumpingChamber" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 note bottom of "WaterPumpingChamber": 'label:\nWater Pumping Chamber'
-note bottom of "WaterPumpingChamber": 'comment:\nAn `ies-ext:ArtificialFeature` that contains a void or\nchamber from which fresh water is pumped to regulate supply.'
+note bottom of "WaterPumpingChamber": 'comment:\nAn `ies:ArtificialFeature` that contains a void or\nchamber from which fresh water is pumped to regulate supply.'
 }
 package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000

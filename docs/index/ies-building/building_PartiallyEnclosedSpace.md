@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:Space
+- ies:Space
 
 ![Generated Diagram](cbd_diagrams/building_PartiallyEnclosedSpace_cbd.png)
 

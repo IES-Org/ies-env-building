@@ -7,9 +7,9 @@ class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
 }
 package ies-ext {
 class "ClassOfLocation" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
-class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) ies:ClassOfLocation >> #34a5eb;text:000000
 note bottom of "ClassOfArtificialFeature": 'label:\nClass Of Artificial Feature'
-note bottom of "ClassOfArtificialFeature": 'comment:\nA `ies:ClassOClassOfLocation` that classifies\n`ies-ext:ArtificialFeature`.'
+note bottom of "ClassOfArtificialFeature": 'comment:\nA `ies:ClassOClassOfLocation` that classifies\n`ies:ArtificialFeature`.'
 }
 "ClassOfLocation" -[#blue]up-|> "ClassOfState"
 "ClassOfLocation" -[#blue]up-|> "ClassOfEntity"

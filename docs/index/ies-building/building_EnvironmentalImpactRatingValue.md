@@ -3,7 +3,7 @@
 **Label(s):** Environmental Impact Rating
 
 **Comment(s):**
-- An `ies-ext:QuantityValue` that is the rating of the environmental impact assessed by the UK EPC assessment process.
+- An `ies:QuantityValue` that is the rating of the environmental impact assessed by the UK EPC assessment process.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:QuantityValue
+- ies:QuantityValue
 
 ![Generated Diagram](cbd_diagrams/building_EnvironmentalImpactRatingValue_cbd.png)
 

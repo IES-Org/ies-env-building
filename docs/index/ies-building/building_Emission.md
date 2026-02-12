@@ -3,7 +3,7 @@
 **Label(s):** Emission
 
 **Comment(s):**
-- An `ies-ext:Flow` that consists of matter released into the atmosphere as a by-product of some event - in our domain of interest, primarily of technical system operations
+- An `ies:Flow` that consists of matter released into the atmosphere as a by-product of some event - in our domain of interest, primarily of technical system operations
 
 **Super Class Of:**
 
@@ -17,7 +17,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:Flow
+- ies:Flow
 
 ![Generated Diagram](cbd_diagrams/building_Emission_cbd.png)
 

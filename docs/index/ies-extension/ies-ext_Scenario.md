@@ -1,4 +1,4 @@
-# ies-ext:Scenario
+# ies:Scenario
 
 **Label(s):** Scenario
 

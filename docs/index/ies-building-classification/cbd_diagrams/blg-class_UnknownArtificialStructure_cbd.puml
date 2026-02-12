@@ -2,19 +2,19 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies-ext {
-class "Structure" << (C,#ccccff) ies-ext:StructureState >> #ebe134;text:000000
+class "Structure" << (C,#ccccff) ies:StructureState >> #ebe134;text:000000
 class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
 }
 package building {
-class "ClassOfStructureByUse" << (C,#ccccff) ies-ext:ClassOfStructure >> #34a5eb;text:000000
+class "ClassOfStructureByUse" << (C,#ccccff) ies:ClassOfStructure >> #34a5eb;text:000000
 }
 package ies {
 class "Entity" << (I,#ccccff) >> #ebe134;text:000000
 class "State" << (I,#ccccff) >> #f5c720;text:000000
 }
 package classification {
-class "UnknownArtificialStructure" << (2,#ccccff) ies-ext:Structure >> #ebe134;text:000000
-note bottom of "UnknownArtificialStructure": 'comment:\nA `ies-ext:Structure` of human-made origin whose specific\nuse or function is unknown.'
+class "UnknownArtificialStructure" << (2,#ccccff) ies:Structure >> #ebe134;text:000000
+note bottom of "UnknownArtificialStructure": 'comment:\nA `ies:Structure` of human-made origin whose specific\nuse or function is unknown.'
 note bottom of "UnknownArtificialStructure": 'label:\nUnknown Artificial Structure'
 }
 "StructureState" -[#blue]up-|> "State"

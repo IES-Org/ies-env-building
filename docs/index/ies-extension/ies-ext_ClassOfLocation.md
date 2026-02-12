@@ -1,4 +1,4 @@
-# ies-ext:ClassOfLocation
+# ies:ClassOfLocation
 
 **Label(s):** Class Of Location
 
@@ -7,7 +7,7 @@
 
 **Super Class Of:**
 
-- [ies-ext:ClassOfArtificialFeature](../ies-ext_ClassOfArtificialFeature/)
+- [ies:ClassOfArtificialFeature](../ies-ext_ClassOfArtificialFeature/)
 
 ## rdf:type
 

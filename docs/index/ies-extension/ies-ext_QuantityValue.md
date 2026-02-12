@@ -1,4 +1,4 @@
-# ies-ext:QuantityValue
+# ies:QuantityValue
 
 **Label(s):** Quantity Value
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- [ies-ext:Quantity](./ies-ext_Quantity.md)
+- [ies:Quantity](./ies-ext_Quantity.md)
 
 ![Generated Diagram](cbd_diagrams/ies-ext_QuantityValue_cbd.png)
 

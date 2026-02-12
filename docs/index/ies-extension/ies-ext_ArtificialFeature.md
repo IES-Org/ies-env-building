@@ -1,4 +1,4 @@
-# ies-ext:ArtificialFeature
+# ies:ArtificialFeature
 
 **Label(s):** Artificial Feature
 
@@ -7,7 +7,7 @@
 
 ## ies:powertype
 
-- ies-ext:ClassOfArtificialFeature
+- ies:ClassOfArtificialFeature
 
 ## rdf:type
 

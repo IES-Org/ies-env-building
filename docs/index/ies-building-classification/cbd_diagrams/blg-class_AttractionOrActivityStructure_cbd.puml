@@ -10,12 +10,12 @@ class "Structure" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
 class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
 }
 package classification {
-class "AttractionOrActivityStructure" << (2,#ccccff) ies-ext:Structure >> #ebe134;text:000000
-note bottom of "AttractionOrActivityStructure": 'comment:\nA `ies-ext:Structure` that is primarily used for attractions\nor activities, such as amusement parks, museums, or\nentertainment venues.'
+class "AttractionOrActivityStructure" << (2,#ccccff) ies:Structure >> #ebe134;text:000000
+note bottom of "AttractionOrActivityStructure": 'comment:\nA `ies:Structure` that is primarily used for attractions\nor activities, such as amusement parks, museums, or\nentertainment venues.'
 note bottom of "AttractionOrActivityStructure": 'label:\nAttraction Or Activity Structure'
 }
 package building {
-class "ClassOfStructureByUse" << (C,#ccccff) ies-ext:ClassOfStructure >> #34a5eb;text:000000
+class "ClassOfStructureByUse" << (C,#ccccff) ies:ClassOfStructure >> #34a5eb;text:000000
 }
 "Structure" -[#blue]up-|> "Entity"
 "AttractionOrActivityStructure" -[#blue]up-|> "Structure"

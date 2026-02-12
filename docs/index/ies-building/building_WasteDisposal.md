@@ -3,7 +3,7 @@
 **Label(s):** Waste Disposal
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that contains facilities for the disposal or processing of waste materials.
+- An `ies:ArtificialFeature` that contains facilities for the disposal or processing of waste materials.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ## skos:altLabel
 

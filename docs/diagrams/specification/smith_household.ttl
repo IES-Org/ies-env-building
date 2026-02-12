@@ -4,7 +4,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ex: <http://example.com/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
-@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/extension/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -22,7 +22,7 @@
     :containerColour "#eeffff" .
 
 :ies_extention_container a :DiagramContainer ;
-    :basedOnNamespace ies-ext: ;
+    :basedOnNamespace ies: ;
     rdfs:label "ies-extension" ;
     :containerColour "#eeffff" .
 
@@ -44,8 +44,8 @@
             rdfs:label,
             rdfs:seeAlso ,
             dcterms:identifier,
-            ies-ext:hasNumberOfMembers,
-            ies-ext:hasNumberOfChildMembers .
+            ies:hasNumberOfMembers,
+            ies:hasNumberOfChildMembers .
 
 [] a :NodeDetailSpecification ;
     :excludes :common_exclusions ;

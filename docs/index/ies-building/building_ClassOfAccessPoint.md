@@ -19,7 +19,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ClassOfLocation
+- ies:ClassOfLocation
 
 ![Generated Diagram](cbd_diagrams/building_ClassOfAccessPoint_cbd.png)
 

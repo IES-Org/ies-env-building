@@ -3,7 +3,7 @@
 **Label(s):** Floating Structure
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that is situated upon the surface of water.
+- An `ies:ArtificialFeature` that is situated upon the surface of water.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_FloatingArtificialFeature_cbd.png)
 

@@ -3,7 +3,7 @@
 **Label(s):** Public Car Park
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that provides parking facilities for vehicles available to the public.
+- An `ies:ArtificialFeature` that provides parking facilities for vehicles available to the public.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ## skos:altLabel
 

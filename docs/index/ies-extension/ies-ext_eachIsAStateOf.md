@@ -1,4 +1,4 @@
-# ies-ext:eachIsAStateOf
+# ies:eachIsAStateOf
 
 **Label(s):** each Is A State Of
 
@@ -19,7 +19,7 @@
 
 ## rdfs:subPropertyOf
 
-- ies-ext:eachMemberIsPartOf
+- ies:eachMemberIsPartOf
 
 ![Generated Diagram](cbd_diagrams/ies-ext_eachIsAStateOf_cbd.png)
 

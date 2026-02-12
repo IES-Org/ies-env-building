@@ -1,9 +1,9 @@
-# ies-ext:ClassOfStructure
+# ies:ClassOfStructure
 
 **Label(s):** Class Of Structure
 
 **Comment(s):**
-- A `ies:ClassOfClassOfElement` that classifies `ies-ext:Structure`.
+- A `ies:ClassOfClassOfElement` that classifies `ies:Structure`.
 
 ## rdf:type
 

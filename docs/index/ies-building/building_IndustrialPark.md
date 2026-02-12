@@ -3,7 +3,7 @@
 **Label(s):** Industrial Park
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that is a designated area containing industrial and manufacturing facilities, typically with shared infrastructure and services.
+- An `ies:ArtificialFeature` that is a designated area containing industrial and manufacturing facilities, typically with shared infrastructure and services.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ## skos:altLabel
 

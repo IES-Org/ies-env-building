@@ -3,7 +3,7 @@
 **Label(s):** Crematorium
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that contains facilities for the cremation of human remains and associated memorial services.
+- An `ies:ArtificialFeature` that contains facilities for the cremation of human remains and associated memorial services.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_Crematorium_cbd.png)
 

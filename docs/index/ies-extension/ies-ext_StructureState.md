@@ -1,13 +1,13 @@
-# ies-ext:StructureState
+# ies:StructureState
 
 **Label(s):** Structure State
 
 **Comment(s):**
-- An `ies:State` that describes the condition of a `ies-ext:Structure`.
+- An `ies:State` that describes the condition of a `ies:Structure`.
 
 **Super Class Of:**
 
-- [ies-ext:Structure](../ies-ext_Structure/)
+- [ies:Structure](../ies-ext_Structure/)
 
 ## rdf:type
 

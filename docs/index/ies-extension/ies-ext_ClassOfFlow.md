@@ -1,4 +1,4 @@
-# ies-ext:ClassOfFlow
+# ies:ClassOfFlow
 
 **Label(s):** Class of Flow
 

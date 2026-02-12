@@ -3,7 +3,7 @@
 **Label(s):** Electricity Sub Station
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that contains electrical infrastructure for transforming and distributing electrical power.
+- An `ies:ArtificialFeature` that contains electrical infrastructure for transforming and distributing electrical power.
 
 **Super Class Of:**
 
@@ -17,7 +17,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_ElectricitySubStation_cbd.png)
 

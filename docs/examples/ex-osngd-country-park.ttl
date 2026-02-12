@@ -1,7 +1,7 @@
 @prefix building:  <http://informationexchangestandard.org/ont/ies/building/> .
 @prefix blg-class: <http://informationexchangestandard.org/ont/ies/building/classification/> .
 @prefix ies:       <http://informationexchangestandard.org/ont/ies/> .
-@prefix ies-ext:   <http://informationexchangestandard.org/ont/ies/extension/> .
+@prefix ies:   <http://informationexchangestandard.org/ont/ies/extension/> .
 @prefix geo:       <http://www.opengis.net/ont/geosparql#> .
 @prefix sf:        <http://www.opengis.net/ont/sf#> .
 @prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
@@ -18,7 +18,7 @@
 # PATTERN: Primary Type (Geographic Feature)
 # ==========================================
 # building:CountryPark is a direct subclass of ies:GeographicFeature (not
-# ies-ext:ArtificialFeature) because country parks are primarily natural
+# ies:ArtificialFeature) because country parks are primarily natural
 # landscape areas, even though they may contain some man-made features.
 #
 # CountryPark is defined as:

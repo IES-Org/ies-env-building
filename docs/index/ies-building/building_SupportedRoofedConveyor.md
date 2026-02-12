@@ -3,7 +3,7 @@
 **Label(s):** Supported Roofed Conveyor
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that is an elevated, roofed conveyor installation for transporting materials.
+- An `ies:ArtificialFeature` that is an elevated, roofed conveyor installation for transporting materials.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_SupportedRoofedConveyor_cbd.png)
 

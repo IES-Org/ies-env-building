@@ -3,7 +3,7 @@
 **Label(s):** Water Distribution
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that contains infrastructure for the distribution of potable water.
+- An `ies:ArtificialFeature` that contains infrastructure for the distribution of potable water.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ## skos:altLabel
 

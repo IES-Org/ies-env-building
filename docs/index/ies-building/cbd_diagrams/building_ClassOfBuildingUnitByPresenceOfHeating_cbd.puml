@@ -7,13 +7,13 @@ class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
 }
 package building {
 class "ClassOfBuildingUnitByPresenceOfHeating" << (C,#ccccff) building:ClassOfBuildingUnit >> #34a5eb;text:000000
-class "ClassOfBuildingUnit" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
+class "ClassOfBuildingUnit" << (C,#ccccff) ies:ClassOfArtificialFeature >> #34a5eb;text:000000
 note bottom of "ClassOfBuildingUnitByPresenceOfHeating": 'comment:\nThe powertype of `building:BuildingUnit` by the presence or\nabsence of heating systems.'
 note bottom of "ClassOfBuildingUnitByPresenceOfHeating": 'label:\nClass Of Building Unit By Presence Of Heating'
 }
 package ies-ext {
 class "ClassOfLocation" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
-class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) ies:ClassOfLocation >> #34a5eb;text:000000
 }
 "ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
 "ClassOfBuildingUnitByPresenceOfHeating" -[#blue]up-|> "ClassOfBuildingUnit"

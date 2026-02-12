@@ -1,4 +1,4 @@
-# ies-ext:eachMemberIsPartOf
+# ies:eachMemberIsPartOf
 
 **Label(s):** each member is part of
 

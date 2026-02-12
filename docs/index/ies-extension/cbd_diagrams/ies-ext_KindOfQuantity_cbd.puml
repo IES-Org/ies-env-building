@@ -3,8 +3,8 @@ skinparam linetype ortho
 top to bottom direction 
 package ies-ext {
 class "ClassOfCharacteristic" << (C,#ccccff) ies:ClassOfClassOfElement >> #34ebd6;text:000000
-class "KindOfQuantity" << (C,#ccccff) ies-ext:ClassOfQuantity >> #34ebd6;text:000000
-class "ClassOfQuantity" << (C,#ccccff) ies-ext:ClassOfCharacteristic >> #34ebd6;text:000000
+class "KindOfQuantity" << (C,#ccccff) ies:ClassOfQuantity >> #34ebd6;text:000000
+class "ClassOfQuantity" << (C,#ccccff) ies:ClassOfCharacteristic >> #34ebd6;text:000000
 note bottom of "KindOfQuantity": 'comment:\n`ClassOfQuantity` that consists of mutually comparable\n`Quantities` VIM definition: aspect common to mutually\ncomparable quantities VIM example 1: The quantities\ndiameter, circumference, and wavelength are generally\nconsidered to be quantities of the same kind, namely of the\nkind of quantity called length. VIM example 2: The\nquantities heat, kinetic energy, and potential energy are\ngenerally considered to be quantities of the same kind,\nnamely of the kind of quantity called energy.'
 note bottom of "KindOfQuantity": 'label:\nKind Of Quantity'
 }

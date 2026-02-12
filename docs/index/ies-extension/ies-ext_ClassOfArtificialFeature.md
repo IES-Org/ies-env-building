@@ -1,9 +1,9 @@
-# ies-ext:ClassOfArtificialFeature
+# ies:ClassOfArtificialFeature
 
 **Label(s):** Class Of Artificial Feature
 
 **Comment(s):**
-- A `ies:ClassOClassOfLocation` that classifies `ies-ext:ArtificialFeature`.
+- A `ies:ClassOClassOfLocation` that classifies `ies:ArtificialFeature`.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- [ies-ext:ClassOfLocation](./ies-ext_ClassOfLocation.md)
+- [ies:ClassOfLocation](./ies-ext_ClassOfLocation.md)
 
 ![Generated Diagram](cbd_diagrams/ies-ext_ClassOfArtificialFeature_cbd.png)
 

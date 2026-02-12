@@ -3,7 +3,7 @@
 **Label(s):** Waste Water Treatment Works
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that contains facilities for the treatment of wastewater and sewage.
+- An `ies:ArtificialFeature` that contains facilities for the treatment of wastewater and sewage.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ## skos:altLabel
 

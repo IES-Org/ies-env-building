@@ -4,7 +4,7 @@ top to bottom direction
 package building {
 class "CarbonEmission" << (C,#ccccff) building:Emission >> #f5c720;text:000000
 class "GreenhouseGasEmission" << (C,#ccccff) building:Emission >> #f5c720;text:000000
-class "Emission" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
+class "Emission" << (C,#ccccff) ies:Flow >> #f5c720;text:000000
 class "MethaneEmission" << (C,#ccccff) building:CarbonEmission >> #f5c720;text:000000
 note bottom of "MethaneEmission": 'comment:\nA `building:CarbonEmission` that consists of methane (CH4)'
 note bottom of "MethaneEmission": 'label:\nMethane Emission'

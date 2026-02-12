@@ -3,7 +3,7 @@
 **Label(s):** Water Treatment
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that contains facilities for the extraction and treatment of water for potable supply.
+- An `ies:ArtificialFeature` that contains facilities for the extraction and treatment of water for potable supply.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ## skos:altLabel
 

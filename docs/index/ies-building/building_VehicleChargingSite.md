@@ -3,7 +3,7 @@
 **Label(s):** Vehicle Charging Site
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that contains facilities for charging electric vehicles.
+- An `ies:ArtificialFeature` that contains facilities for charging electric vehicles.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ## skos:altLabel
 

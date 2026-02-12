@@ -1,4 +1,4 @@
-# ies-ext:Structure
+# ies:Structure
 
 **Label(s):** Structure
 
@@ -7,7 +7,7 @@
 
 ## ies:powertype
 
-- ies-ext:ClassOfStructure
+- ies:ClassOfStructure
 
 ## rdf:type
 
@@ -15,7 +15,7 @@
 
 ## rdfs:subClassOf
 
-- [ies-ext:StructureState](./ies-ext_StructureState.md)
+- [ies:StructureState](./ies-ext_StructureState.md)
 - ies:Entity
 
 ## skos:note

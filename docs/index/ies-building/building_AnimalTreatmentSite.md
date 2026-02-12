@@ -3,7 +3,7 @@
 **Label(s):** Animal Treatment Site
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that is a facility providing veterinary medical treatment and care for animals.
+- An `ies:ArtificialFeature` that is a facility providing veterinary medical treatment and care for animals.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ## skos:altLabel
 

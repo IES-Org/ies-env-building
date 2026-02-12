@@ -3,14 +3,14 @@ skinparam linetype ortho
 top to bottom direction 
 package ies-ext {
 class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
-class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) ies:ClassOfLocation >> #34a5eb;text:000000
 }
 package ies {
 class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
 class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
 }
 package building {
-class "ClassOfFlooring" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
+class "ClassOfFlooring" << (C,#ccccff) ies:ClassOfArtificialFeature >> #34a5eb;text:000000
 class "ClassOfFlooringByInsulation" << (C,#ccccff) building:ClassOfFlooring >> #34a5eb;text:000000
 note bottom of "ClassOfFlooringByInsulation": 'label:\nClass Of Flooring By Insulation'
 note bottom of "ClassOfFlooringByInsulation": 'comment:\nThe powertype of `building:Roofing` By Insulation.'

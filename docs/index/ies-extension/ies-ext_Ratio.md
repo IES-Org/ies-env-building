@@ -1,4 +1,4 @@
-# ies-ext:Ratio
+# ies:Ratio
 
 **Label(s):** Ratio
 

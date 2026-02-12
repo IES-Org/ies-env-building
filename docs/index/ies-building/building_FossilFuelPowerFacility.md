@@ -3,7 +3,7 @@
 **Label(s):** Fossil Fuel Power Facility
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that contains facilities for generating electricity from fossil fuels such as coal, oil, or natural gas.
+- An `ies:ArtificialFeature` that contains facilities for generating electricity from fossil fuels such as coal, oil, or natural gas.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ## skos:altLabel
 

@@ -8,9 +8,9 @@ package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
 package building {
-class "FireStation" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "FireStation" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 note bottom of "FireStation": 'label:\nFire Station'
-note bottom of "FireStation": 'comment:\nAn `ies-ext:ArtificialFeature` that contains fire and rescue\nservice facilities including vehicle storage, equipment, and\ncrew accommodation.'
+note bottom of "FireStation": 'comment:\nAn `ies:ArtificialFeature` that contains fire and rescue\nservice facilities including vehicle storage, equipment, and\ncrew accommodation.'
 }
 "FireStation" -[#blue]up-|> "ArtificialFeature"
 "ArtificialFeature" -[#blue]up-|> "Location"

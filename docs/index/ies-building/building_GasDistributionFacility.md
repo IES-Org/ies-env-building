@@ -3,7 +3,7 @@
 **Label(s):** Gas Distribution Facility
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that contains infrastructure for the distribution of natural gas to consumers, including pressure reduction stations and metering equipment.
+- An `ies:ArtificialFeature` that contains infrastructure for the distribution of natural gas to consumers, including pressure reduction stations and metering equipment.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ## skos:altLabel
 

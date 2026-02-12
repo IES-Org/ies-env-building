@@ -8,9 +8,9 @@ package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
 package building {
-class "CommunityCentre" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "CommunityCentre" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 note bottom of "CommunityCentre": 'label:\nCommunity Centre'
-note bottom of "CommunityCentre": 'comment:\nAn `ies-ext:ArtificialFeature` that contains facilities for\ncommunity gatherings, meetings, and activities.'
+note bottom of "CommunityCentre": 'comment:\nAn `ies:ArtificialFeature` that contains facilities for\ncommunity gatherings, meetings, and activities.'
 }
 "CommunityCentre" -[#blue]up-|> "ArtificialFeature"
 "ArtificialFeature" -[#blue]up-|> "Location"

@@ -3,7 +3,7 @@
 **Label(s):** Turnstile
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that permits controlled, usually one-way, passage of individuals, typically for access control or fare collection.
+- An `ies:ArtificialFeature` that permits controlled, usually one-way, passage of individuals, typically for access control or fare collection.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_Turnstile_cbd.png)
 

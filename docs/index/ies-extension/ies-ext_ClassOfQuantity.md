@@ -1,4 +1,4 @@
-# ies-ext:ClassOfQuantity
+# ies:ClassOfQuantity
 
 **Label(s):** Class Of Quantity
 
@@ -7,7 +7,7 @@
 
 **Super Class Of:**
 
-- [ies-ext:KindOfQuantity](../ies-ext_KindOfQuantity/)
+- [ies:KindOfQuantity](../ies-ext_KindOfQuantity/)
 
 ## rdf:type
 
@@ -15,7 +15,7 @@
 
 ## rdfs:subClassOf
 
-- [ies-ext:ClassOfCharacteristic](./ies-ext_ClassOfCharacteristic.md)
+- [ies:ClassOfCharacteristic](./ies-ext_ClassOfCharacteristic.md)
 
 ![Generated Diagram](cbd_diagrams/ies-ext_ClassOfQuantity_cbd.png)
 

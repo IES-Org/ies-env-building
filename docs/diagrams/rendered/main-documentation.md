@@ -23,7 +23,7 @@ We have already seen that one basic division is that between households that con
 ex:Bob_Bob_2020_2023 a ies:PersonState, building:Household .
 ```
 
-A more interesting kind of households to model is that of those households whose members all belong to the same family. However, it is important to stress the distinction between a family proper and a familial household. Consider a household consisting of a married couple and their children: such a household will not costitute the entirety of a family, because the family - both in the ordinary and in the legal sense - will also include the parents of the couple, their siblings, their cousins, and so on. For the sake of systematicity, it is useful to introduce `ies-ext:Family` as a separate class: a family is any organisation of person or person states that are related to each other by marriage, civil partnership, or blood kinship, irrespective of whether they cohabit or not; therefore, `ies-ext:Family` will be a direct subclass of `ies:Organisation`. Given its generality, we propose to add it under the `ies-ext` namespace.
+A more interesting kind of households to model is that of those households whose members all belong to the same family. However, it is important to stress the distinction between a family proper and a familial household. Consider a household consisting of a married couple and their children: such a household will not costitute the entirety of a family, because the family - both in the ordinary and in the legal sense - will also include the parents of the couple, their siblings, their cousins, and so on. For the sake of systematicity, it is useful to introduce `ies:Family` as a separate class: a family is any organisation of person or person states that are related to each other by marriage, civil partnership, or blood kinship, irrespective of whether they cohabit or not; therefore, `ies:Family` will be a direct subclass of `ies:Organisation`. Given its generality, we propose to add it under the `ies-ext` namespace.
 
 Once we have defined the concept of a family, we can define the related but distinct concept of a *family household*, that is, a household whose members all belong to the same family: for example, a couple and their children residing together will constitute a family unit, even though there are family members - say, the parents of the couple - who live elsewhere; `building:FamilyHousehold` will be a direct subclass of `building:Household`. As a complementary class, we propose to define `building:NonFamilyHousehold`, which will encompass all of those households that are not family households.
 
@@ -41,7 +41,7 @@ WHERE {
    ?household_type a building:ClassOfHousehold .
 }
 ```
-The diagram below illustrates the position of `building:Household`, `ies-ext:Family`, `building:FamilyUnit`, and their respective powertypes within IES's hierarchy:
+The diagram below illustrates the position of `building:Household`, `ies:Family`, `building:FamilyUnit`, and their respective powertypes within IES's hierarchy:
 
 ![alt text](household_and_its_cognates.png)
 
@@ -88,26 +88,26 @@ The diagram below illustrates our taxonomies of couples and couple partners:
 
 In the previous sections, have been talking of groups like households and couples as organisations (`ies:Organisation`). For referring to the people who participate or fill some role in those groups, we have been talking informally of "members". In this section, we are going to analyse and regiment the concept of an organisation's member more rigorously.
 
-We propose to define a specialised class `ies-ext:Member`, which given its generality is best added under the `ies-ext:` namespace. Since organisations typically have persons - in IES's terms, person states - as members, one might think of modelling `ies-ext:Member` as a direct subclass of `ies:PersonState`. However, it is worth considering that there are also organisations that have as members other organisations: for example, international organisations like the United Nations or the European Union have as members governments or states, which are themselves organisations. Since `ies-ext:Member` is going to be a top-level concept, we propose to stay as broad and future-proof as possible, treating it as a direct subclass of `ies:ResponsibleActor`: this leaves open the possibility that an organisation or organisation state is member of another organisation. 
+We propose to define a specialised class `ies:Member`, which given its generality is best added under the `ies:` namespace. Since organisations typically have persons - in IES's terms, person states - as members, one might think of modelling `ies:Member` as a direct subclass of `ies:PersonState`. However, it is worth considering that there are also organisations that have as members other organisations: for example, international organisations like the United Nations or the European Union have as members governments or states, which are themselves organisations. Since `ies:Member` is going to be a top-level concept, we propose to stay as broad and future-proof as possible, treating it as a direct subclass of `ies:ResponsibleActor`: this leaves open the possibility that an organisation or organisation state is member of another organisation. 
 
-In addition to these core concepts, we also propose to define a few subclasses of `ies-ext:Member`, like `building:CoupleMember`; this will have further subclasses, such as `building:Spouse`, `building:CivilPartner`, and `building:CohabitingPartner`, which group couple members depending on the type of commitment that they have entered. Another subclass that is useful to add is `building:Lodger`, which is going to encompass those person states who reside at a dwelling sharing common areas and kitchen facilities with the dwelling's owner(s). All of these will be subclasses of `ies-ext:Member` as well as `ies:PersonState`.
+In addition to these core concepts, we also propose to define a few subclasses of `ies:Member`, like `building:CoupleMember`; this will have further subclasses, such as `building:Spouse`, `building:CivilPartner`, and `building:CohabitingPartner`, which group couple members depending on the type of commitment that they have entered. Another subclass that is useful to add is `building:Lodger`, which is going to encompass those person states who reside at a dwelling sharing common areas and kitchen facilities with the dwelling's owner(s). All of these will be subclasses of `ies:Member` as well as `ies:PersonState`.
 
 ### 4.1 Members and Other Parts 
 
-Ontologically, the main gain brought by the addition of the class `ies-ext:Member` is that it enables us to represent the structure of an organisation making up the shortcomings of parthood. In IES, the constitution of compound elements (`ies:Element`) is analysed using the relation `ies:isPartOf`: consequently, an organisation will have persons or person states as parts. Since parthood is a transitive relation, if a person is part of an organisation then the parts of that person - for example, their bodily organs - are also parts of the organisation in question. However, even if John Doe is member of an organisation, it does not follow that his liver and his heart are members of that organisation. The class `ies-ext:Member` comes to our aid, preventing us from putting on the same level organisation members and their parts. Suppose that Jack Smith is part of a household: since parthood is transitive, his liver and his heart will also be parts of the household; the difference is that Jack will also be an instance of `ies-ext:Member`, whereas his liver and his heart will not. This formalism allows us to regiment the platitude that persons are members of organisations, but their bodily parts are not.
+Ontologically, the main gain brought by the addition of the class `ies:Member` is that it enables us to represent the structure of an organisation making up the shortcomings of parthood. In IES, the constitution of compound elements (`ies:Element`) is analysed using the relation `ies:isPartOf`: consequently, an organisation will have persons or person states as parts. Since parthood is a transitive relation, if a person is part of an organisation then the parts of that person - for example, their bodily organs - are also parts of the organisation in question. However, even if John Doe is member of an organisation, it does not follow that his liver and his heart are members of that organisation. The class `ies:Member` comes to our aid, preventing us from putting on the same level organisation members and their parts. Suppose that Jack Smith is part of a household: since parthood is transitive, his liver and his heart will also be parts of the household; the difference is that Jack will also be an instance of `ies:Member`, whereas his liver and his heart will not. This formalism allows us to regiment the platitude that persons are members of organisations, but their bodily parts are not.
 
 ```
 ex:Jack_Smith a ies:Person .
 
 ex:year_2020_2024 a ies:PeriodOfTime .
 
-ex:Jack_2020_2024 a ies-ext:Member ;
+ex:Jack_2020_2024 a ies:Member ;
     ies:isStateOf ex:Jack_Smith ;
     ies:inPeriod ex:2020_2024 ;
     ies:isPartOf ex:158_Constable_Avenue_Smith_Household .
 ```
 
-In addition to `ies-ext:Member` and its subclasses, we also propose to introduce the cognate class `building:Tenant`: a tenant will be a person state who resides at a dwelling without owning it and while paying a rent to the owners - without the owner living on-site. Since there are also lonely tenants, who are not member of a many-person household, `building:Tenant` will not be a subclass of `ies-ext:Member`; instead, it will be a direct subclass of `ies:PersonState`.
+In addition to `ies:Member` and its subclasses, we also propose to introduce the cognate class `building:Tenant`: a tenant will be a person state who resides at a dwelling without owning it and while paying a rent to the owners - without the owner living on-site. Since there are also lonely tenants, who are not member of a many-person household, `building:Tenant` will not be a subclass of `ies:Member`; instead, it will be a direct subclass of `ies:PersonState`.
 
 The diagram below illustrates the position of different types of members within IES's hierarchy:
 
@@ -138,7 +138,7 @@ ex:Bob_Wells_2010-2012 a building:Lodger ;
 
 The criteria for the allocation of ECO4 grants take into account, among the other things, the age of the household's members - in particular, whether there are underage members. In this context, underage household or family members are generally called *children*, encompassing teenagers as well. With this in mind, we need to model the distinction between children - in this broad sense - and adults.
 
-From IES's standpoint, both children and adults are person states: a child is the state of a person that last up to the end of the 18th year from the birth; the adult is the state that is successor to that (`ies:successorTo`). Therefore, both `ies-ext:Child` and `ies-ext:Adult` will both be subclasses of `ies:PersonState`; given their generality, we propose to add them under the `ies-ext` namespace.
+From IES's standpoint, both children and adults are person states: a child is the state of a person that last up to the end of the 18th year from the birth; the adult is the state that is successor to that (`ies:successorTo`). Therefore, both `ies:Child` and `ies:Adult` will both be subclasses of `ies:PersonState`; given their generality, we propose to add them under the `ies-ext` namespace.
 
 It is important to keep in mind that often the member of a household will not be, strictly speaking, a child or an adult, but rather a narrower state of a child or adult. For example, let's suppose that Emma and his family lived at 158 Constable Avenue for four years, from the time Emma was 3 to the time he was 7; in such a scenario, the child is a state of Emma that exists for 18 years, whereas the member of the household is a state of that child that only exists for four years. Similar considerations apply to adults. 
 
@@ -151,14 +151,14 @@ ex:child_Emma a building:Child ;
     ies:isStateOf ex:Emma_Smith ;
     ies:inPeriod ex:2020_2024 .
 
-ex:Emma_2020_2024 a ies-ext:Member ;
+ex:Emma_2020_2024 a ies:Member ;
     ies:isStateOf ex:child_Emma ;
     ies:isPartOf ex:158_Constable_Avenue_Smith_Household .
 ```
 
-To facilitate information retrieval, we propose to define a meta-class `building:AgeCategory`, which will have as instances all the classes that group person states according to their age; in particular, it will have `ies-ext:Adult` and `ies-ext:Child` as instances. For subsuming `building:AgeCategory` under IES Common, we propose to define a broader meta-class `ies:ClassOfPersonState`, which will be the powertype of `ies:PersonState`; therefore, `building:AgeCategory` will be a subclass of `ies:ClassOfPersonState`.
+To facilitate information retrieval, we propose to define a meta-class `building:AgeCategory`, which will have as instances all the classes that group person states according to their age; in particular, it will have `ies:Adult` and `ies:Child` as instances. For subsuming `building:AgeCategory` under IES Common, we propose to define a broader meta-class `ies:ClassOfPersonState`, which will be the powertype of `ies:PersonState`; therefore, `building:AgeCategory` will be a subclass of `ies:ClassOfPersonState`.
 
-The diagram below illustrates the relationships between `ies-ext:Adult`, `ies-ext:Child`, and the relevant meta-classes:
+The diagram below illustrates the relationships between `ies:Adult`, `ies:Child`, and the relevant meta-classes:
 
 ![alt text](age_category.png)
 
@@ -171,28 +171,28 @@ There are various purposes for which users might need to say how many members an
 ```
 ex:StoreysOfNapoleonsLandingIn2010 a rdfs:Class, ies:FiniteClassOfElement ;
    ies:finiteMembershipCount "5"^^xsd:integer ;
-    ies-ext:eachMemberIsPartOf ex:NapoleonsLandingIn2010 ;
+    ies:eachMemberIsPartOf ex:NapoleonsLandingIn2010 ;
     rdfs:subClassOf building:Storey .
 ```
-Since the relation `ies:finiteMembershipCount` ascribes a number of members to a class, we cannot apply it directly to a household: in fact, according to our proposed ontology a household is an element, not a class. Therefore, for saying that a household has a certain number of members, we need to first create a class and then link it to the household using the relation `ies-ext:eachMemberIsPartOf`:
+Since the relation `ies:finiteMembershipCount` ascribes a number of members to a class, we cannot apply it directly to a household: in fact, according to our proposed ontology a household is an element, not a class. Therefore, for saying that a household has a certain number of members, we need to first create a class and then link it to the household using the relation `ies:eachMemberIsPartOf`:
 
 ```
 ex:All158ConstableAvenueHouseholdMembers a rdfs:Class, ies:FiniteClassOfElement ;
     ies:finiteMembershipCount "4"^^xsd:integer ;
-    ies-ext:eachMemberIsPartOf ex:158_Constable_Avenue_Smith_Household ;
-    rdfs:subClassOf ies-ext:Member .
+    ies:eachMemberIsPartOf ex:158_Constable_Avenue_Smith_Household ;
+    rdfs:subClassOf ies:Member .
 ```
 
-It is important to stress that the relation `ies-ext:eachMemberIsPartOf` does not say that the household at 158 Constable Avenue has as members all and only the instances of the class `ex:All158ConstableAvenueHouseholdMembers`, but just that it has as members *all* of its instances; consequently, it does not rule out the possibility that there is some other, greater class of household members of which `ex:All158ConstableAvenueHouseholdMembers` is a subclass. Nevertheless, this is the most powerful counting pattern that is currently available in IES and its domain extensions; if some enhanced pattern is developed in the future, it will be applied to this use case too.
+It is important to stress that the relation `ies:eachMemberIsPartOf` does not say that the household at 158 Constable Avenue has as members all and only the instances of the class `ex:All158ConstableAvenueHouseholdMembers`, but just that it has as members *all* of its instances; consequently, it does not rule out the possibility that there is some other, greater class of household members of which `ex:All158ConstableAvenueHouseholdMembers` is a subclass. Nevertheless, this is the most powerful counting pattern that is currently available in IES and its domain extensions; if some enhanced pattern is developed in the future, it will be applied to this use case too.
 
 Until now we have seen how to represent the total number of members of a household. For representing the number of members of a given type - say, children or adults - we will need a slightly different pattern:
 
 ```
 ex:All158ConstableAvenueHouseholdChildMembers a rdfs:Class, ies:FiniteClassOfElement ;
     ies:finiteMembershipCount "2"^^xsd:integer ;
-    rdfs:subClassOf ex:All158ConstableAvenueHouseholdMembers, ies-ext:Child .
+    rdfs:subClassOf ex:All158ConstableAvenueHouseholdMembers, ies:Child .
 ```
-These triples define another class that is a subclass of `ex:All158ConstableAvenueHouseholdMembers`, as well as a subclass of `ies-ext:Child`, and then ascribe to it a cardinality.
+These triples define another class that is a subclass of `ex:All158ConstableAvenueHouseholdMembers`, as well as a subclass of `ies:Child`, and then ascribe to it a cardinality.
 
 
 ## 5. Residency and Ownership
@@ -226,19 +226,19 @@ ex:David_2020_2024 a ies:PersonState ;
 Another pattern consists in first representing the overall composition of a household - using parthood and the concept of a member - and then saying of the whole household that it resides at the dwelling in question:
 
 ```
-ex:Jack_2020_2024 a ies-ext:Member ;
+ex:Jack_2020_2024 a ies:Member ;
     ies:isStateOf ex:Jack ;
     ies:isPartOf ex:158_Constable_Avenue_Smith_Household .
 
-ex:Jill_2020_2024 a ies-ext:Member ;
+ex:Jill_2020_2024 a ies:Member ;
     ies:isStateOf ex:Jill ;
     ies:isPartOf ex:158_Constable_Avenue_Smith_Household .
 
-ex:Emma_2020_2024 ies-ext:Member ;
+ex:Emma_2020_2024 ies:Member ;
     ies:isStateOf ex:Emma ;
     ies:isPartOf ex:158_Constable_Avenue_Smith_Household .
 
-ex:David_2020_2024 ies-ext:Member ;
+ex:David_2020_2024 ies:Member ;
     ies:isStateOf ex:David ;
     ies:isPartOf ex:158_Constable_Avenue_Smith_Household .
 

@@ -405,7 +405,7 @@ We provide the following built-in values:
 
 **label:** Building
 
-**comment:** An `ies-ext:ArtificialFeature` that is a permanent or semi-permanent construction with walls and a roof, intended for human occupation, use, or shelter. A Building is a coherent physical structure that exists independently, typically identified by a discrete footprint and address. A Building may contain one or more BuildingUnits (such as flats, offices, or retail units) and is bounded by an Envelope that separates its internal Spaces from the external environment. A Building persists through changes to its parts (renovation, extension, partial demolition) as long as continuity of identity is maintained. Examples include: a detached residential house; a Victorian terrace building containing multiple flats; a mixed-use building with retail and residential units.
+**comment:** An `ies:ArtificialFeature` that is a permanent or semi-permanent construction with walls and a roof, intended for human occupation, use, or shelter. A Building is a coherent physical structure that exists independently, typically identified by a discrete footprint and address. A Building may contain one or more BuildingUnits (such as flats, offices, or retail units) and is bounded by an Envelope that separates its internal Spaces from the external environment. A Building persists through changes to its parts (renovation, extension, partial demolition) as long as continuity of identity is maintained. Examples include: a detached residential house; a Victorian terrace building containing multiple flats; a mixed-use building with retail and residential units.
 
 
 
@@ -523,7 +523,7 @@ We provide the following built-in values:
 
 **label:** Building Unit
 
-**comment:** An `ies-ext:ArtificialFeature` that is a discrete, functionally independent subdivision of a Building capable of separate occupation or use. A BuildingUnit represents a distinct tenancy, ownership, or functional area within a larger Building structure. Each BuildingUnit has its own Envelope that defines its physical boundaries, which may intersect with the Building's Envelope and with the Envelopes of adjacent BuildingUnits. Common examples include residential flats, individual offices within an office building, retail units within a shopping centre, and hotel rooms. A BuildingUnit is distinguished from a Space by its functional independence - it typically has its own access, services, and can be separately let, sold, or occupied. Examples include: a first-floor flat with self-contained facilities; a ground-floor retail unit with separate street entrance; an office suite leased to a single tenant.
+**comment:** An `ies:ArtificialFeature` that is a discrete, functionally independent subdivision of a Building capable of separate occupation or use. A BuildingUnit represents a distinct tenancy, ownership, or functional area within a larger Building structure. Each BuildingUnit has its own Envelope that defines its physical boundaries, which may intersect with the Building's Envelope and with the Envelopes of adjacent BuildingUnits. Common examples include residential flats, individual offices within an office building, retail units within a shopping centre, and hotel rooms. A BuildingUnit is distinguished from a Space by its functional independence - it typically has its own access, services, and can be separately let, sold, or occupied. Examples include: a first-floor flat with self-contained facilities; a ground-floor retail unit with separate street entrance; an office suite leased to a single tenant.
 
 
 
@@ -699,7 +699,7 @@ We provide the following built-in values:
 
 **label:** Energy Carrier Flow
 
-**comment:** An `ies-ext:Flow` that consists of some energy carrier participating in an event
+**comment:** An `ies:Flow` that consists of some energy carrier participating in an event
 
 
 
@@ -732,7 +732,7 @@ We provide the following built-in values:
 **label:** Flooring
 
 **comment:** 
-    An `ies-ext:ArtificialFeature` that is an arrangement of building materials, possibly discontinuous, that forms the lowermost
+    An `ies:ArtificialFeature` that is an arrangement of building materials, possibly discontinuous, that forms the lowermost
     physical boundary of an Envelope, providing a surface to support loads and walk upon. Flooring separates and
     protects the Spaces above from the ground, external air, or unoccupied voids below. Flooring is distinguished from
     Flooring-CeilingWork in that there is no other occupied Building or BuildingUnit below it.
@@ -791,7 +791,7 @@ We provide the following built-in values:
 **label:** Flooring-Ceiling Work
 
 **comment:** 
-    An `ies-ext:ArtificialFeature` that is an arrangement of building materials, possibly discontinuous, forming a shared physical
+    An `ies:ArtificialFeature` that is an arrangement of building materials, possibly discontinuous, forming a shared physical
     boundary between vertically adjacent Spaces. It provides both a floor surface (for the Space above) and a ceiling
     surface (for the Space below). Unlike Flooring or Roofing, which bound an Envelope against the external
     environment, Flooring-CeilingWork is simultaneously part of two or more Envelopes - those of the Building or
@@ -833,7 +833,7 @@ We provide the following built-in values:
 **label:** Glazing
 
 **comment:** 
-    An `ies-ext:ArtificialFeature` that is an arrangement of building materials, usually discontinuous, where transparency or
+    An `ies:ArtificialFeature` that is an arrangement of building materials, usually discontinuous, where transparency or
     translucency is the primary functional characteristic. Glazing admits natural light into enclosed Spaces while
     providing protection from the external environment. This includes windows, glazed doors, skylights, and glazed
     curtain walls.
@@ -1106,7 +1106,7 @@ We provide the following built-in values:
 **label:** Roofing
 
 **comment:** 
-    An `ies-ext:ArtificialFeature` that is an arrangement of building materials, possibly discontinuous, that forms the uppermost
+    An `ies:ArtificialFeature` that is an arrangement of building materials, possibly discontinuous, that forms the uppermost
     physical boundary of an Envelope, covering the Spaces below and protecting them from the external environment
     (atmospheric agents, precipitation, solar radiation, etc.). Roofing is distinguished from Flooring-CeilingWork in
     that it is directly exposed to the external environment above, rather than forming a shared boundary with another
@@ -1302,7 +1302,7 @@ We provide the following built-in values:
 **label:** Walling
 
 **comment:** 
-    An `ies-ext:ArtificialFeature` that is a vertical or near-vertical arrangement of building materials, possibly discontinuous,
+    An `ies:ArtificialFeature` that is a vertical or near-vertical arrangement of building materials, possibly discontinuous,
     that forms the lateral boundaries of enclosed Spaces. Walling serves to enclose, divide, or protect internal spaces
     from the external environment or from adjacent spaces. Unlike Glazing, walling is primarily opaque, though it may
     incorporate openings or glazed sections.
@@ -1426,7 +1426,7 @@ We provide the following built-in values:
 
 
 
-## ies-ext:Structure
+## ies:Structure
 
 
 
@@ -1548,7 +1548,7 @@ We provide the following built-in values:
 We provide the following built-in values:
 
 
-- ies-ext:Family
+- ies:Family
 
 
 
@@ -1563,7 +1563,7 @@ We provide the following built-in values:
 
 
 
-### ies-ext:ClassOfPersonStateByAge
+### ies:ClassOfPersonStateByAge
 
 
 **label:** Class Of Person State By Age
@@ -1574,9 +1574,9 @@ We provide the following built-in values:
 We provide the following built-in values:
 
 
-- ies-ext:Adult
+- ies:Adult
 
-- ies-ext:Child
+- ies:Child
 
 
 
@@ -1604,7 +1604,7 @@ Note:  this is the superclass of ResponsibleActor (the whole life person or orga
 We provide the following built-in values:
 
 
-- ies-ext:Member
+- ies:Member
 
 
 
@@ -1624,7 +1624,7 @@ We provide the following built-in values:
 
 **label:** SAP Rating Value
 
-**comment:** A `ies-ext:QuantityValue` that is the result of the SAP Rating Calculation
+**comment:** A `ies:QuantityValue` that is the result of the SAP Rating Calculation
 
 
 We provide the following built-in values:

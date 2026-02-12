@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:Member
+- ies:Member
 - ies:PersonState
 
 ![Generated Diagram](cbd_diagrams/building_FamilyUnitMember_cbd.png)

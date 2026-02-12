@@ -3,7 +3,7 @@
 **Label(s):** Fire Station
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that contains fire and rescue service facilities including vehicle storage, equipment, and crew accommodation.
+- An `ies:ArtificialFeature` that contains fire and rescue service facilities including vehicle storage, equipment, and crew accommodation.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_FireStation_cbd.png)
 

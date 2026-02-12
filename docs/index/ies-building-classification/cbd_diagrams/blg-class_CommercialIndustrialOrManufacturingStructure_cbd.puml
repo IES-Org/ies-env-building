@@ -2,19 +2,19 @@
 skinparam linetype ortho
 top to bottom direction 
 package classification {
-class "CommercialIndustrialOrManufacturingStructure" << (2,#ccccff) ies-ext:Structure >> #ebe134;text:000000
+class "CommercialIndustrialOrManufacturingStructure" << (2,#ccccff) ies:Structure >> #ebe134;text:000000
 note bottom of "CommercialIndustrialOrManufacturingStructure": 'label:\nCommercial Industrial Or Manufacturing Structure'
-note bottom of "CommercialIndustrialOrManufacturingStructure": 'comment:\nA `ies-ext:Structure` that is primarily used for commercial\nindustrial or manufacturing purposes, such as factories,\nproduction facilities, or industrial plants.'
+note bottom of "CommercialIndustrialOrManufacturingStructure": 'comment:\nA `ies:Structure` that is primarily used for commercial\nindustrial or manufacturing purposes, such as factories,\nproduction facilities, or industrial plants.'
 }
 package ies {
 class "Entity" << (I,#ccccff) >> #ebe134;text:000000
 class "State" << (I,#ccccff) >> #f5c720;text:000000
 }
 package building {
-class "ClassOfStructureByUse" << (C,#ccccff) ies-ext:ClassOfStructure >> #34a5eb;text:000000
+class "ClassOfStructureByUse" << (C,#ccccff) ies:ClassOfStructure >> #34a5eb;text:000000
 }
 package ies-ext {
-class "Structure" << (C,#ccccff) ies-ext:StructureState >> #ebe134;text:000000
+class "Structure" << (C,#ccccff) ies:StructureState >> #ebe134;text:000000
 class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
 }
 "Structure" -[#blue]up-|> "StructureState"

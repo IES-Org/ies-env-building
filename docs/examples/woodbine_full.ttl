@@ -2,7 +2,7 @@
 @prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
 @prefix ex: <http://example.com/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
-@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/extension/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix unit: <http://qudt.org/vocab/unit/> .
@@ -33,7 +33,7 @@ ex:Unit53WoodbineConstructed a ies:Created ;
 ex:Unit53WoodbineIn2015 a blg-class:House,
                     blg-class:MidTerraceBuildingUnit ;
     building:hasTotalFlooringArea [
-        a ies-ext:Area ;
+        a ies:Area ;
         qudt:hasNumericValue "84.0"^^xsd:float ;
         qudt:hasUnit unit:M2 ;
     ] ;
@@ -61,7 +61,7 @@ ex:Unit53WoodbineFlooringIn2015 a blg-class:SuspendedFlooring ,
 
 ex:OpenFireplaces_53WoodbineIn2015 a rdfs:Class, ies:FiniteClassOfElement ;
     ies:finiteMembershipCount "0"^^xsd:integer ;
-    ies-ext:eachMemberIsPartOf ex:Unit53WoodbineIn2015 ;
+    ies:eachMemberIsPartOf ex:Unit53WoodbineIn2015 ;
     rdfs:subClassOf building:OpenFireplace .
 
 ex:Unit53WoodbineGlazingIn2015 a blg-class:DoubleGlazedAfter2002 ;

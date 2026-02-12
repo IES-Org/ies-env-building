@@ -5,7 +5,7 @@ package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
 package building {
-class "Shelter" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "Shelter" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 class "Hide" << (C,#ccccff) building:Shelter >> #ebe134;text:000000
 note bottom of "Hide": 'label:\nHide'
 note bottom of "Hide": 'comment:\nA `building:Shelter` that is a camouflaged shelter\npermitting observation of wildlife without disturbance.'

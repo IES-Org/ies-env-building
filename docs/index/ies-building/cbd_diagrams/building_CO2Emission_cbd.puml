@@ -5,7 +5,7 @@ package building {
 class "CarbonEmission" << (C,#ccccff) building:Emission >> #f5c720;text:000000
 class "CO2Emission" << (C,#ccccff) building:CarbonEmission >> #f5c720;text:000000
 class "GreenhouseGasEmission" << (C,#ccccff) building:Emission >> #f5c720;text:000000
-class "Emission" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
+class "Emission" << (C,#ccccff) ies:Flow >> #f5c720;text:000000
 note bottom of "CO2Emission": 'label:\nCO2 Emission'
 note bottom of "CO2Emission": 'comment:\nA `building:CarbonEmission` that consists of carbon dioxide\n(CO2)'
 }

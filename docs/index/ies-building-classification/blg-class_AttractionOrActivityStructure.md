@@ -3,7 +3,7 @@
 **Label(s):** Attraction Or Activity Structure
 
 **Comment(s):**
-- A `ies-ext:Structure` that is primarily used for attractions or activities, such as amusement parks, museums, or entertainment venues.
+- A `ies:Structure` that is primarily used for attractions or activities, such as amusement parks, museums, or entertainment venues.
 
 ## rdf:type
 
@@ -12,7 +12,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:Structure
+- ies:Structure
 
 ![Generated Diagram](cbd_diagrams/blg-class_AttractionOrActivityStructure_cbd.png)
 

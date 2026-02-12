@@ -2,7 +2,7 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "Bridge" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "Bridge" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 class "CableBridge" << (C,#ccccff) building:Bridge >> #ebe134;text:000000
 note bottom of "CableBridge": 'comment:\nA `building:Bridge` that is built to carry cables over an\nobstacle such as a river or road.'
 note bottom of "CableBridge": 'label:\nCable Bridge'

@@ -3,7 +3,7 @@
 **Label(s):** has Roofing Area
 
 **Comment(s):**
-- An `ies:relationship` that relates `building:Roofing` to a `ies-ext:Area` that is the surface area of the `building:Roofing`.
+- An `ies:relationship` that relates `building:Roofing` to a `ies:Area` that is the surface area of the `building:Roofing`.
 
 ## rdf:type
 
@@ -15,7 +15,7 @@
 
 ## rdfs:range
 
-- ies-ext:Area
+- ies:Area
 
 ## rdfs:subPropertyOf
 

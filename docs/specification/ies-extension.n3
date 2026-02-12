@@ -1,89 +1,89 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
-@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/extension/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix vann: <http://purl.org/vocab/vann/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-ies-ext:Adult a ies-ext:ClassOfPersonStateByAge,
+ies:Adult a ies:ClassOfPersonStateByAge,
         rdfs:Class ;
     rdfs:label "Adult"@en-gb ;
     rdfs:comment "A person state who is at least 18 years old"@en-gb ;
     rdfs:subClassOf ies:PersonState .
 
-ies-ext:ArtificialFeature a rdfs:Class ;
+ies:ArtificialFeature a rdfs:Class ;
     rdfs:label "Artificial Feature"@en-gb ;
-    ies:powertype ies-ext:ClassOfArtificialFeature ;
+    ies:powertype ies:ClassOfArtificialFeature ;
     rdfs:comment "An `ies:Location` that is human-made and is substantially at rest with respect to some frame of reference, usually the earth."@en-gb ;
     rdfs:subClassOf ies:Location .
 
-ies-ext:AssetInScenario a rdfs:Class ;
+ies:AssetInScenario a rdfs:Class ;
     rdfs:label "Asset In Scenario"@en-gb ;
     rdfs:comment "A `ies:ClassOfAssetState` are possible states of the same `ies:AssetState` in the same `ies:Scenario`." ;
-    rdfs:subClassOf ies-ext:ClassOfAssetState .
+    rdfs:subClassOf ies:ClassOfAssetState .
 
-ies-ext:Child a ies-ext:ClassOfPersonStateByAge,
+ies:Child a ies:ClassOfPersonStateByAge,
         rdfs:Class ;
     rdfs:label "Child"@en-gb ;
     rdfs:comment "A person state who is less than 18 years old"@en-gb ;
     rdfs:subClassOf ies:PersonState .
 
-ies-ext:ClassOfArtificialFeature a rdfs:Class ;
+ies:ClassOfArtificialFeature a rdfs:Class ;
     rdfs:label "Class Of Artificial Feature"@en-gb ;
-    rdfs:comment "A `ies:ClassOClassOfLocation` that classifies `ies-ext:ArtificialFeature`."@en-gb ;
-    rdfs:subClassOf ies-ext:ClassOfLocation .
+    rdfs:comment "A `ies:ClassOClassOfLocation` that classifies `ies:ArtificialFeature`."@en-gb ;
+    rdfs:subClassOf ies:ClassOfLocation .
 
-ies-ext:ClassOfCharacteristic a rdfs:Class ;
+ies:ClassOfCharacteristic a rdfs:Class ;
     rdfs:label "Class Of Characteristic"@en-gb ;
     rdfs:comment "The set of all subclasses of `Characteristic`."@en-gb ;
     rdfs:subClassOf ies:ClassOfClassOfElement .
 
-ies-ext:ClassOfFlow a rdfs:Class ;
+ies:ClassOfFlow a rdfs:Class ;
     rdfs:label "Class of Flow"@en-gb ;
     rdfs:comment "A classifier of Flows."@en-gb ;
     rdfs:subClassOf ies:ClassOfState .
 
-ies-ext:ClassOfLocation a rdfs:Class ;
+ies:ClassOfLocation a rdfs:Class ;
     rdfs:label "Class Of Location"@en-gb ;
     rdfs:comment "A `ies:ClassOfClassOfElement` that classifies `ies:Location`."@en-gb ;
     rdfs:subClassOf ies:ClassOfEntity,
         ies:ClassOfState .
 
-ies-ext:ClassOfPersonStateByAge a ies:ClassOfClassOfElement,
+ies:ClassOfPersonStateByAge a ies:ClassOfClassOfElement,
         rdfs:Class ;
     rdfs:label "Class Of Person State By Age"@en-gb ;
     rdfs:comment "A class of person states that groups person states according to their age"@en-gb ;
     rdfs:subClassOf ies:ClassOfPersonState .
 
-ies-ext:ClassOfQuantity a rdfs:Class ;
+ies:ClassOfQuantity a rdfs:Class ;
     rdfs:label "Class Of Quantity"@en-gb ;
     rdfs:comment "The set of all subclasses of `Quantity`."@en-gb ;
-    rdfs:subClassOf ies-ext:ClassOfCharacteristic .
+    rdfs:subClassOf ies:ClassOfCharacteristic .
 
-ies-ext:ClassOfStructure a rdfs:Class ;
+ies:ClassOfStructure a rdfs:Class ;
     rdfs:label "Class Of Structure"@en-gb ;
-    rdfs:comment "A `ies:ClassOfClassOfElement` that classifies `ies-ext:Structure`."@en-gb ;
+    rdfs:comment "A `ies:ClassOfClassOfElement` that classifies `ies:Structure`."@en-gb ;
     rdfs:subClassOf ies:ClassOfEntity,
         ies:ClassOfState .
 
-ies-ext:CountableKindOfQuantity a rdfs:Class ;
+ies:CountableKindOfQuantity a rdfs:Class ;
     rdfs:label "Countable Kind Of Quantity"@en-gb ;
     rdfs:comment """`Kind Of Quantity` that has countable magnitudes
 
 Note Members of a `Countable Kind Of Quantity` can be identified by integers."""@en-gb ;
-    rdfs:subClassOf ies-ext:KindOfQuantity .
+    rdfs:subClassOf ies:KindOfQuantity .
 
-ies-ext:Family a ies:ClassOfOrganisation,
+ies:Family a ies:ClassOfOrganisation,
         rdfs:Class ;
     rdfs:label "Family"@en-gb ;
     rdfs:comment "An organisation of persons or person states who are related to each other by blood kinship, legal bonds (such as marriage, civil partnership, and adoption), step-relationship, or committed long-term relationships"@en-gb ;
     rdfs:subClassOf ies:Organisation .
 
-ies-ext:Flow a rdfs:Class ;
+ies:Flow a rdfs:Class ;
     rdfs:label "Flow"@en-gb ;
-    ies:powertype ies-ext:ClassOfFlow ;
+    ies:powertype ies:ClassOfFlow ;
     rdfs:comment """A State that is the matter, energy or signal that crosses a surface or passes along path.
 
 Note 1: Flows can be connected together to form a Network.
@@ -91,15 +91,15 @@ Note 1: Flows can be connected together to form a Network.
 Note 2: A Flow can be called a 'stream'.""" ;
     rdfs:subClassOf ies:State .
 
-ies-ext:KindOfQuantity a rdfs:Class ;
+ies:KindOfQuantity a rdfs:Class ;
     rdfs:label "Kind Of Quantity"@en-gb ;
     rdfs:comment """`ClassOfQuantity` that consists of mutually comparable `Quantities`
 VIM definition: aspect common to mutually comparable quantities
 VIM example 1: The quantities diameter, circumference, and wavelength are generally considered to be quantities of the same kind, namely of the kind of quantity called length.
 VIM example 2: The quantities heat, kinetic energy, and potential energy are generally considered to be quantities of the same kind, namely of the kind of quantity called energy."""@en-gb ;
-    rdfs:subClassOf ies-ext:ClassOfQuantity .
+    rdfs:subClassOf ies:ClassOfQuantity .
 
-ies-ext:Member a ies:ClassOfResponsibleActorState,
+ies:Member a ies:ClassOfResponsibleActorState,
         rdfs:Class ;
     rdfs:label "Member"@en-gb ;
     rdfs:comment """A responsible actor state who is part of an organisation or an organisation state and contributes to the operations and activities of the organisation or organisation state in question
@@ -107,7 +107,7 @@ ies-ext:Member a ies:ClassOfResponsibleActorState,
 Note: a member of an organisation can be either a person state or another organisation state: for example, the members of international organisations are states or governments, which are organisations themselves"""@en-gb ;
     rdfs:subClassOf ies:ResponsibleActorState .
 
-ies-ext:Quantity a rdfs:Class ;
+ies:Quantity a rdfs:Class ;
     rdfs:label "Quantity"@en-gb ;
     ies:powertype ies:ClassOfQuantity ;
     rdfs:comment """IES definition:  An `ies:Characteristic` which is measurable on a scale.
@@ -116,35 +116,35 @@ VIM definition:  property of a phenomenon, body, or substance, where the propert
     rdfs:subClassOf ies:Characteristic ;
     = ies:Measure .
 
-ies-ext:QuantityRange a rdfs:Class ;
+ies:QuantityRange a rdfs:Class ;
     rdfs:label "Quantity Range"@en-gb ;
     rdfs:comment """`Quantity` that is the a connected range of magnitudes
 
 IES definition:  An `ies:Measure` specified by upper and lower bound `ies:Measures`."""@en-gb ;
-    rdfs:subClassOf ies-ext:Quantity ;
+    rdfs:subClassOf ies:Quantity ;
     = ies:MeasureRange .
 
-ies-ext:QuantityValue a rdfs:Class ;
+ies:QuantityValue a rdfs:Class ;
     rdfs:label "Quantity Value"@en-gb ;
     rdfs:comment "`Quantity` that is a single magnitude"@en-gb ;
-    rdfs:subClassOf ies-ext:Quantity .
+    rdfs:subClassOf ies:Quantity .
 
-ies-ext:Ratio a rdfs:Class ;
+ies:Ratio a rdfs:Class ;
     rdfs:label "Ratio"@en-gb ;
     rdfs:comment "`Quantity` that is a ratio"@en-gb ;
     rdfs:subClassOf ies:Characteristic .
 
-ies-ext:Scenario a rdfs:Class ;
+ies:Scenario a rdfs:Class ;
     rdfs:label "Scenario"@en-gb ;
     rdfs:comment "A `ies:ClassOfEvent` which can occur and requires consideration." ;
     rdfs:subClassOf ies:ClassOfEvent .
 
-ies-ext:Site a rdfs:Class ;
+ies:Site a rdfs:Class ;
     rdfs:label "Site"@en-gb ;
     rdfs:comment "An `ies:Location`that is the total extent of a defined property, parcel, or facility."@en-gb ;
     rdfs:subClassOf ies:Location .
 
-ies-ext:Space a rdfs:Class ;
+ies:Space a rdfs:Class ;
     rdfs:label "Space"@en-gb ;
     rdfs:comment """An `ies:Location` that is region of space-time providing functions within, or associated with, a `Building` or `Site`.
 
@@ -154,94 +154,94 @@ IFC definition: A space represents an area or volume bounded actually or theoret
     rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> ;
     rdfs:subClassOf ies:Location .
 
-ies-ext:Structure a rdfs:Class ;
+ies:Structure a rdfs:Class ;
     rdfs:label "Structure"@en-gb ;
-    ies:powertype ies-ext:ClassOfStructure ;
+    ies:powertype ies:ClassOfStructure ;
     rdfs:comment "An `ies:Entity` that maintains coherent form and exhibits structural integrity."@en-gb ;
     rdfs:subClassOf ies:Entity,
-        ies-ext:StructureState ;
+        ies:StructureState ;
     skos:note "Definition adapted from ISO 13824:2020 Bases for design of structures - General principles on risk assessment of systems involving structures."@en-gb .
 
-ies-ext:StructureState a rdfs:Class ;
+ies:StructureState a rdfs:Class ;
     rdfs:label "Structure State"@en-gb ;
-    rdfs:comment "An `ies:State` that describes the condition of a `ies-ext:Structure`."@en-gb ;
+    rdfs:comment "An `ies:State` that describes the condition of a `ies:Structure`."@en-gb ;
     rdfs:subClassOf ies:State .
 
-ies:AmountOfSubstance a ies-ext:KindOfQuantity ;
-    rdfs:subClassOf ies-ext:Quantity .
+ies:AmountOfSubstance a ies:KindOfQuantity ;
+    rdfs:subClassOf ies:Quantity .
 
-ies:Duration a ies-ext:KindOfQuantity ;
-    rdfs:subClassOf ies-ext:Quantity .
+ies:Duration a ies:KindOfQuantity ;
+    rdfs:subClassOf ies:Quantity .
 
-ies:ElectricCurrent a ies-ext:KindOfQuantity ;
-    rdfs:subClassOf ies-ext:Quantity .
+ies:ElectricCurrent a ies:KindOfQuantity ;
+    rdfs:subClassOf ies:Quantity .
 
-ies:Facility rdfs:subClassOf ies-ext:Site .
+ies:Facility rdfs:subClassOf ies:Site .
 
-ies:Length a ies-ext:KindOfQuantity ;
-    rdfs:subClassOf ies-ext:Quantity .
+ies:Length a ies:KindOfQuantity ;
+    rdfs:subClassOf ies:Quantity .
 
-ies:LuminousIntensity a ies-ext:KindOfQuantity ;
-    rdfs:subClassOf ies-ext:Quantity .
+ies:LuminousIntensity a ies:KindOfQuantity ;
+    rdfs:subClassOf ies:Quantity .
 
-ies:Mass a ies-ext:KindOfQuantity ;
-    rdfs:subClassOf ies-ext:Quantity .
+ies:Mass a ies:KindOfQuantity ;
+    rdfs:subClassOf ies:Quantity .
 
-ies:Temperature a ies-ext:KindOfQuantity ;
-    rdfs:subClassOf ies-ext:Quantity .
+ies:Temperature a ies:KindOfQuantity ;
+    rdfs:subClassOf ies:Quantity .
 
-ies-ext: a owl:Ontology ;
+ies: a owl:Ontology ;
     dcterms:modified "2026-01-29"^^xsd:date ;
     dcterms:title "IES Domain Ontology - extensions to IES common to support building and other NDT domains"@en-gb ;
     vann:preferredNamespacePrefix "ies-ext" ;
     vann:preferredNamespaceUri "http://informationexchangestandard.org/ont/ies/extension/" ;
-    owl:versionIRI ies-ext:1.0.0-rc2 ;
+    owl:versionIRI ies:1.0.0-rc2 ;
     owl:versionInfo "1.0.0-rc2" .
 
-ies-ext:Area a ies-ext:KindOfQuantity ;
+ies:Area a ies:KindOfQuantity ;
     rdfs:label "Area"@en-gb ;
-    rdfs:subClassOf ies-ext:Quantity .
+    rdfs:subClassOf ies:Quantity .
 
-ies-ext:AssetState ies:powertype ies-ext:ClassOfAssetState .
+ies:AssetState ies:powertype ies:ClassOfAssetState .
 
-ies-ext:eachIsAParticipantInAMemberOf a owl:ObjectProperty ;
+ies:eachIsAParticipantInAMemberOf a owl:ObjectProperty ;
     rdfs:label "each Is A Participant In A Member Of"@en-gb ;
     rdfs:comment "A relationship between a `ies:ClassOfState` and a `ies:ClassOfEvent` that assets that the `ies:ClassOfState` consists of participants in members of the `ies:ClassOfEvent`."@en-gb ;
     rdfs:domain ies:ClassOfState ;
     rdfs:range ies:ClassOfEvent .
 
-ies-ext:eachIsAStateOf a owl:ObjectProperty ;
+ies:eachIsAStateOf a owl:ObjectProperty ;
     rdfs:label "each Is A State Of"@en-gb ;
     rdfs:comment "A relationship between a `ies:ClassOfState` and a `ies:State` that assets that the `ies:ClassOfState` consists of substates of the `ies:State`."@en-gb ;
     rdfs:domain ies:ClassOfState ;
     rdfs:range ies:State ;
-    rdfs:subPropertyOf ies-ext:eachMemberIsPartOf .
+    rdfs:subPropertyOf ies:eachMemberIsPartOf .
 
-ies-ext:hasRank a owl:DatatypeProperty ;
+ies:hasRank a owl:DatatypeProperty ;
     rdfs:label "has Rank"@en-gb ;
     rdfs:comment """Integer that identifies a member of a CountableKindOfQuantity
 
 Example `Resilience` is a `Countable Kind Of Quantity`.  A member of a `Resilience` and `QuantityValue` is assigned an integer by a `has Rank`."""@en-gb ;
-    rdfs:domain ies-ext:QuantityValue ;
+    rdfs:domain ies:QuantityValue ;
     rdfs:range xsd:integer .
 
-ies-ext:ratioAsNumber a owl:DatatypeProperty ;
+ies:ratioAsNumber a owl:DatatypeProperty ;
     rdfs:label "ratio As Number"@en-gb ;
     rdfs:comment "Real that identifies a Ratio"@en-gb ;
-    rdfs:domain ies-ext:Ratio ;
+    rdfs:domain ies:Ratio ;
     rdfs:range xsd:float .
 
-ies-ext:eachMemberIsPartOf a owl:ObjectProperty ;
+ies:eachMemberIsPartOf a owl:ObjectProperty ;
     rdfs:label "each member is part of"@en-gb ;
     rdfs:comment "A relationship that asserts the every instance of the domain is part of an instance of the range"@en-gb ;
     rdfs:domain ies:ClassOfElement ;
     rdfs:range ies:Element .
 
-ies:Characteristic ies:powertype ies-ext:ClassOfCharacteristic .
+ies:Characteristic ies:powertype ies:ClassOfCharacteristic .
 
-ies-ext:ClassOfAssetState rdfs:label "ClassOfAssetState"@en-gb ;
+ies:ClassOfAssetState rdfs:label "ClassOfAssetState"@en-gb ;
     rdfs:comment "A subclass of `ies:AssetState`." ;
     rdfs:subClassOf ies:ClassOfState .
 
-ies:Location ies:powertype ies-ext:ClassOfLocation .
+ies:Location ies:powertype ies:ClassOfLocation .
 

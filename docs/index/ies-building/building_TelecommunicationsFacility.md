@@ -3,7 +3,7 @@
 **Label(s):** Telecommunications Facility
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that contains telecommunications infrastructure and equipment.
+- An `ies:ArtificialFeature` that contains telecommunications infrastructure and equipment.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_TelecommunicationsFacility_cbd.png)
 

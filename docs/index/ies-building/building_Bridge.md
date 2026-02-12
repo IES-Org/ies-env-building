@@ -3,7 +3,7 @@
 **Label(s):** Bridge
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that is built to span a physical obstacle, such as a river, valley, or road, providing a passage for pedestrians, vehicles, or utilities.
+- An `ies:ArtificialFeature` that is built to span a physical obstacle, such as a river, valley, or road, providing a passage for pedestrians, vehicles, or utilities.
 
 **Super Class Of:**
 
@@ -15,7 +15,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_Bridge_cbd.png)
 

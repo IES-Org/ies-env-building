@@ -4,7 +4,7 @@
 
 **Comment(s):**
 - 
-    An `ies-ext:ArtificialFeature` that is an arrangement of building materials, possibly discontinuous, that forms the lowermost
+    An `ies:ArtificialFeature` that is an arrangement of building materials, possibly discontinuous, that forms the lowermost
     physical boundary of an Envelope, providing a surface to support loads and walk upon. Flooring separates and
     protects the Spaces above from the ground, external air, or unoccupied voids below. Flooring is distinguished from
     Flooring-CeilingWork in that there is no other occupied Building or BuildingUnit below it.
@@ -23,7 +23,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_Flooring_cbd.png)
 

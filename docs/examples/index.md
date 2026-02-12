@@ -148,12 +148,12 @@ The following examples demonstrate the IES Building ontology patterns for integr
 
 Phase 1A covers the OS NGD Building, Site, and Structure Feature Collections, demonstrating two primary patterns:
 
-1. **Site with Orthogonal Classification**: Features typed as `ies-ext:Site` with classification instances indicating their function (e.g., `blg-class:Hotel`)
-2. **Physical Structure as Primary Type**: Features typed directly as physical structure classes (e.g., `building:Pylon`, `building:Bridge`) which are subclasses of `ies-ext:ArtificialFeature`
+1. **Site with Orthogonal Classification**: Features typed as `ies:Site` with classification instances indicating their function (e.g., `blg-class:Hotel`)
+2. **Physical Structure as Primary Type**: Features typed directly as physical structure classes (e.g., `building:Pylon`, `building:Bridge`) which are subclasses of `ies:ArtificialFeature`
 
 ### Site Classification Examples
 
-These examples demonstrate the pattern where a feature is typed as `ies-ext:Site` and classified using `blg-class:*` classification instances. This separates WHAT something physically IS (a Site) from HOW it is USED or CLASSIFIED.
+These examples demonstrate the pattern where a feature is typed as `ies:Site` and classified using `blg-class:*` classification instances. This separates WHAT something physically IS (a Site) from HOW it is USED or CLASSIFIED.
 
 #### Hotel Site (Old Park Hotel)
 
@@ -221,7 +221,7 @@ These examples demonstrate the pattern where a feature is typed as `ies-ext:Site
 
 ### Physical Structure Examples
 
-These examples demonstrate the pattern where a feature is typed directly as a physical structure class (subclass of `ies-ext:ArtificialFeature`). This is used when the primary identity of the feature is its physical form rather than its site function.
+These examples demonstrate the pattern where a feature is typed directly as a physical structure class (subclass of `ies:ArtificialFeature`). This is used when the primary identity of the feature is its physical form rather than its site function.
 
 #### Transmission Pylon (Wootton)
 

@@ -3,7 +3,7 @@
 **Label(s):** Spectator Accommodation
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that provides seating and/or standing space for spectators at events.
+- An `ies:ArtificialFeature` that provides seating and/or standing space for spectators at events.
 
 **Super Class Of:**
 
@@ -17,7 +17,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_SpectatorAccommodation_cbd.png)
 

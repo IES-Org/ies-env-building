@@ -1,4 +1,4 @@
-# ies-ext:eachIsAParticipantInAMemberOf
+# ies:eachIsAParticipantInAMemberOf
 
 **Label(s):** each Is A Participant In A Member Of
 

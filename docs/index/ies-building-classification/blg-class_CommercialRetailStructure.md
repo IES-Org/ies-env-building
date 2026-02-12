@@ -3,7 +3,7 @@
 **Label(s):** Commercial Retail Structure
 
 **Comment(s):**
-- A `ies-ext:Structure` that is primarily used for commercial retail purposes, such as shops, malls, or retail outlets.
+- A `ies:Structure` that is primarily used for commercial retail purposes, such as shops, malls, or retail outlets.
 
 ## rdf:type
 
@@ -12,7 +12,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:Structure
+- ies:Structure
 
 ![Generated Diagram](cbd_diagrams/blg-class_CommercialRetailStructure_cbd.png)
 

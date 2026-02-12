@@ -1,4 +1,4 @@
-# ies-ext:Quantity
+# ies:Quantity
 
 **Label(s):** Quantity
 
@@ -9,11 +9,11 @@ VIM definition:  property of a phenomenon, body, or substance, where the propert
 
 **Super Class Of:**
 
-- [ies-ext:QuantityValue](../ies-ext_QuantityValue/)
+- [ies:QuantityValue](../ies-ext_QuantityValue/)
 
-- [ies-ext:QuantityRange](../ies-ext_QuantityRange/)
+- [ies:QuantityRange](../ies-ext_QuantityRange/)
 
-- [ies-ext:Area](../ies-ext_Area/)
+- [ies:Area](../ies-ext_Area/)
 
 - [ies:AmountOfSubstance](../ies_AmountOfSubstance/)
 

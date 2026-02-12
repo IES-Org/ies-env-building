@@ -3,7 +3,7 @@
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
-@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/extension/> .
 @prefix ex: <http://example.com/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -40,12 +40,12 @@ ex:married_Jill a building:Spouse ;
     ies:isPartOf ex:Jack_and_Jill_Smith ;
     ies:isStateOf ex:Jill_Smith .
 
-ex:child_Emma a ies-ext:Child ;
+ex:child_Emma a ies:Child ;
     rdfs:label "child Emma" ;
     rdfs:comment "The state of Emma that is a child" ;
     ies:isStateOf ex:Emma_Smith .
 
-ex:child_David a ies-ext:Child ;
+ex:child_David a ies:Child ;
     rdfs:label "child David" ;
     rdfs:comment "The state of David that is a child" ;
     ies:isStateOf ex:David_Smith .
@@ -115,14 +115,14 @@ ex:All158ConstableAvenueHouseholdMembers a rdfs:Class, ies:FiniteClassOfElement 
     rdfs:label "All 158 Constable Avenue Household Members" ;
     rdfs:comment "The class of all the members of the 158 Constable Avenue household" ;
     ies:finiteMembershipCount "4"^^xsd:integer ;
-    ies-ext:eachMemberIsPartOf ex:158_Constable_Avenue_Smith_Household ;
-    rdfs:subClassOf ies-ext:Member .
+    ies:eachMemberIsPartOf ex:158_Constable_Avenue_Smith_Household ;
+    rdfs:subClassOf ies:Member .
 
 ex:All158ConstableAvenueHouseholdChildrenMembers a rdfs:Class, ies:FiniteClassOfElement ;
     rdfs:label "All 158 Constable Avenue Household Child Members" ;
     rdfs:comment "The class of all the children members of the 158 Constable Avenue household" ;
     ies:finiteMembershipCount "2"^^xsd:integer ;
-    rdfs:subClassOf ex:All158ConstableAvenueHouseholdMembers, ies-ext:Child .
+    rdfs:subClassOf ex:All158ConstableAvenueHouseholdMembers, ies:Child .
 
 ex:John_Doe a ies:Person ;
     rdfs:label "John Doe" .

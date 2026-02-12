@@ -3,7 +3,7 @@
 **Label(s):** Lifeboat Station
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that contains facilities for launching and maintaining lifeboats for maritime rescue operations.
+- An `ies:ArtificialFeature` that contains facilities for launching and maintaining lifeboats for maritime rescue operations.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_LifeboatStation_cbd.png)
 

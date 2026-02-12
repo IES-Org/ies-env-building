@@ -2,13 +2,13 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "ClassOfWalling" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
+class "ClassOfWalling" << (C,#ccccff) ies:ClassOfArtificialFeature >> #34a5eb;text:000000
 note bottom of "ClassOfWalling": 'label:\nClass Of Walling'
 note bottom of "ClassOfWalling": 'comment:\nThe powertype of `building:Walling`. Instances of this class\nprovide orthogonal categorisations of walling extents, such\nas by construction method, insulation status, structural\nfunction, or orientation.'
 }
 package ies-ext {
 class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
-class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) ies:ClassOfLocation >> #34a5eb;text:000000
 }
 package ies {
 class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000

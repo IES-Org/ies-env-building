@@ -3,7 +3,7 @@
 **Label(s):** Energy Carrier Flow
 
 **Comment(s):**
-- An `ies-ext:Flow` that consists of some energy carrier participating in an event
+- An `ies:Flow` that consists of some energy carrier participating in an event
 
 **Super Class Of:**
 
@@ -25,7 +25,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:Flow
+- ies:Flow
 
 ![Generated Diagram](cbd_diagrams/building_EnergyCarrierFlow_cbd.png)
 

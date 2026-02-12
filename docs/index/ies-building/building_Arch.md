@@ -3,7 +3,7 @@
 **Label(s):** Arch
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that is a curved structural element spanning an opening and bearing load from above.
+- An `ies:ArtificialFeature` that is a curved structural element spanning an opening and bearing load from above.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_Arch_cbd.png)
 

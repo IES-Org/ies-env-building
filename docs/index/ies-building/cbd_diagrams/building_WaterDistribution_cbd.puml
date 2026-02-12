@@ -5,9 +5,9 @@ package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
 package building {
-class "WaterDistribution" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "WaterDistribution" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 note bottom of "WaterDistribution": 'altLabel:\nWater Distribution Site'
-note bottom of "WaterDistribution": 'comment:\nAn `ies-ext:ArtificialFeature` that contains infrastructure\nfor the distribution of potable water.'
+note bottom of "WaterDistribution": 'comment:\nAn `ies:ArtificialFeature` that contains infrastructure\nfor the distribution of potable water.'
 note bottom of "WaterDistribution": 'label:\nWater Distribution'
 }
 package ies {

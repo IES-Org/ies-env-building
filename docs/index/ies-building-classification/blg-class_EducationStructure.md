@@ -3,7 +3,7 @@
 **Label(s):** Education Structure
 
 **Comment(s):**
-- A `ies-ext:Structure` that is primarily used for educational purposes, such as schools, colleges, or universities.
+- A `ies:Structure` that is primarily used for educational purposes, such as schools, colleges, or universities.
 
 ## rdf:type
 
@@ -12,7 +12,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:Structure
+- ies:Structure
 
 ![Generated Diagram](cbd_diagrams/blg-class_EducationStructure_cbd.png)
 

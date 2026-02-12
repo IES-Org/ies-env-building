@@ -2,9 +2,9 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "SolarPowerFacility" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "SolarPowerFacility" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 note bottom of "SolarPowerFacility": 'label:\nSolar Power Facility'
-note bottom of "SolarPowerFacility": 'comment:\nAn `ies-ext:ArtificialFeature` that contains photovoltaic\narrays or solar thermal equipment for electricity\ngeneration.'
+note bottom of "SolarPowerFacility": 'comment:\nAn `ies:ArtificialFeature` that contains photovoltaic\narrays or solar thermal equipment for electricity\ngeneration.'
 }
 package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000

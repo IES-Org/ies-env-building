@@ -1,4 +1,4 @@
-# ies-ext:ClassOfCharacteristic
+# ies:ClassOfCharacteristic
 
 **Label(s):** Class Of Characteristic
 
@@ -7,7 +7,7 @@
 
 **Super Class Of:**
 
-- [ies-ext:ClassOfQuantity](../ies-ext_ClassOfQuantity/)
+- [ies:ClassOfQuantity](../ies-ext_ClassOfQuantity/)
 
 ## rdf:type
 

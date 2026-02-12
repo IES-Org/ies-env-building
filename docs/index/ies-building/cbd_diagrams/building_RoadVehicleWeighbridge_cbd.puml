@@ -5,7 +5,7 @@ package ies-ext {
 class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
 package building {
-class "Weighbridge" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "Weighbridge" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 class "RoadVehicleWeighbridge" << (C,#ccccff) building:Weighbridge >> #ebe134;text:000000
 note bottom of "RoadVehicleWeighbridge": 'comment:\nA `building:Weighbridge` for weighing road vehicles.'
 note bottom of "RoadVehicleWeighbridge": 'label:\nRoad Vehicle Weighbridge'

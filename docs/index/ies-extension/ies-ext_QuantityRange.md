@@ -1,4 +1,4 @@
-# ies-ext:QuantityRange
+# ies:QuantityRange
 
 **Label(s):** Quantity Range
 
@@ -17,7 +17,7 @@ IES definition:  An `ies:Measure` specified by upper and lower bound `ies:Measur
 
 ## rdfs:subClassOf
 
-- [ies-ext:Quantity](./ies-ext_Quantity.md)
+- [ies:Quantity](./ies-ext_Quantity.md)
 
 ![Generated Diagram](cbd_diagrams/ies-ext_QuantityRange_cbd.png)
 

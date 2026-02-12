@@ -1,4 +1,4 @@
-# ies-ext:CountableKindOfQuantity
+# ies:CountableKindOfQuantity
 
 **Label(s):** Countable Kind Of Quantity
 
@@ -13,7 +13,7 @@ Note Members of a `Countable Kind Of Quantity` can be identified by integers.
 
 ## rdfs:subClassOf
 
-- [ies-ext:KindOfQuantity](./ies-ext_KindOfQuantity.md)
+- [ies:KindOfQuantity](./ies-ext_KindOfQuantity.md)
 
 ![Generated Diagram](cbd_diagrams/ies-ext_CountableKindOfQuantity_cbd.png)
 

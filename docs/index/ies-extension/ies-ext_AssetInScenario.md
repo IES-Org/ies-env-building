@@ -1,4 +1,4 @@
-# ies-ext:AssetInScenario
+# ies:AssetInScenario
 
 **Label(s):** Asset In Scenario
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ClassOfAssetState
+- ies:ClassOfAssetState
 
 ![Generated Diagram](cbd_diagrams/ies-ext_AssetInScenario_cbd.png)
 

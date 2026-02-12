@@ -1,4 +1,4 @@
-# ies-ext:KindOfQuantity
+# ies:KindOfQuantity
 
 **Label(s):** Kind Of Quantity
 
@@ -10,7 +10,7 @@ VIM example 2: The quantities heat, kinetic energy, and potential energy are gen
 
 **Super Class Of:**
 
-- [ies-ext:CountableKindOfQuantity](../ies-ext_CountableKindOfQuantity/)
+- [ies:CountableKindOfQuantity](../ies-ext_CountableKindOfQuantity/)
 
 ## rdf:type
 
@@ -18,7 +18,7 @@ VIM example 2: The quantities heat, kinetic energy, and potential energy are gen
 
 ## rdfs:subClassOf
 
-- [ies-ext:ClassOfQuantity](./ies-ext_ClassOfQuantity.md)
+- [ies:ClassOfQuantity](./ies-ext_ClassOfQuantity.md)
 
 ![Generated Diagram](cbd_diagrams/ies-ext_KindOfQuantity_cbd.png)
 

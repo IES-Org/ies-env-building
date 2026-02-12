@@ -2,10 +2,10 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "DoorWork" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfDoorWork" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
+class "DoorWork" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfDoorWork" << (C,#ccccff) ies:ClassOfArtificialFeature >> #34a5eb;text:000000
 note bottom of "DoorWork": 'label:\nDoor Work'
-note bottom of "DoorWork": 'comment:\nAn `ies-ext:ArtificialFeature` that is an arrangement of\nbuilding materials, usually discontinuous, whose primary\nfunction is to provide controlled access (ingress and\negress) to and from enclosed Spaces. DoorWork includes door\nleaves, frames, and associated hardware that allow the\naccess point to be opened and closed. This includes external\ndoors (providing access from outside), internal doors\n(between spaces), and fire doors (providing\ncompartmentalisation). Glazed doors are classified as\nDoorWork (not Glazing) because their primary function is\naccess control rather than light transmission, though they\nmay also be classified by glazing properties using the\nClassOfDoorWork hierarchy. Examples include: the external\ndoors of a dwelling (front, back, side entrances); fire\ndoors on a commercial floor plate providing\ncompartmentalisation; internal doors throughout a\nresidential unit separating rooms.'
+note bottom of "DoorWork": 'comment:\nAn `ies:ArtificialFeature` that is an arrangement of\nbuilding materials, usually discontinuous, whose primary\nfunction is to provide controlled access (ingress and\negress) to and from enclosed Spaces. DoorWork includes door\nleaves, frames, and associated hardware that allow the\naccess point to be opened and closed. This includes external\ndoors (providing access from outside), internal doors\n(between spaces), and fire doors (providing\ncompartmentalisation). Glazed doors are classified as\nDoorWork (not Glazing) because their primary function is\naccess control rather than light transmission, though they\nmay also be classified by glazing properties using the\nClassOfDoorWork hierarchy. Examples include: the external\ndoors of a dwelling (front, back, side entrances); fire\ndoors on a commercial floor plate providing\ncompartmentalisation; internal doors throughout a\nresidential unit separating rooms.'
 }
 package ies {
 class "Location" << (I,#ccccff) >> #ebe134;text:000000

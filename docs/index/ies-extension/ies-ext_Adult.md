@@ -1,4 +1,4 @@
-# ies-ext:Adult
+# ies:Adult
 
 **Label(s):** Adult
 
@@ -7,7 +7,7 @@
 
 ## rdf:type
 
-- ies-ext:ClassOfPersonStateByAge
+- ies:ClassOfPersonStateByAge
 - rdfs:Class
 
 ## rdfs:subClassOf

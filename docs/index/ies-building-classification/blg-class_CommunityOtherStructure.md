@@ -3,7 +3,7 @@
 **Label(s):** Community Other Structure
 
 **Comment(s):**
-- A `ies-ext:Structure` that is used for community purposes not specifically classified under other categories.
+- A `ies:Structure` that is used for community purposes not specifically classified under other categories.
 
 ## rdf:type
 
@@ -12,7 +12,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:Structure
+- ies:Structure
 
 ![Generated Diagram](cbd_diagrams/blg-class_CommunityOtherStructure_cbd.png)
 

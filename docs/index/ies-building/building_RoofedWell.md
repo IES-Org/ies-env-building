@@ -3,7 +3,7 @@
 **Label(s):** Roofed Well
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that is a water‑extraction well provided with a protective roof.
+- An `ies:ArtificialFeature` that is a water‑extraction well provided with a protective roof.
 
 ## rdf:type
 

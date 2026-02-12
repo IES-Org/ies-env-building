@@ -2,7 +2,7 @@
 @prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
 @prefix blg-class: <http://informationexchangestandard.org/ont/ies/building-classification/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
-@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/extension/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -12,7 +12,7 @@
 @prefix unit: <http://qudt.org/vocab/unit/> .
 
 [] a :DiagramSpecification ;
-    rdfs:label "ies-ext:Member" ;              # ← updated: label shows QName
+    rdfs:label "ies:Member" ;              # ← updated: label shows QName
     :diagramDirection "TB" ;
     :defaultColour "#f75d59" ;
     :defaultShape "box" ;
@@ -24,8 +24,8 @@
         ies:reifiedClass building:InformationExchange
     ] ;
     :subDiagram [
-        :diagramTitle "ies-ext:Member" ;        # also makes sense to show QName
-        :linkedTo ies-ext:Member
+        :diagramTitle "ies:Member" ;        # also makes sense to show QName
+        :linkedTo ies:Member
     ] ;
     :outputTo "ies-ext_Member_cbd" ;               # ← updated: filename stem for puml/svg/png
     :thickness "3"^^xsd:integer .
@@ -41,7 +41,7 @@
     :containerColour "#eeffff" .
 
 :ies-ext a :DiagramContainer ;
-    :basedOnNamespace ies-ext: ;
+    :basedOnNamespace ies: ;
     rdfs:label "ies-ext" ;
     :containerColour "#eeffff" .
 
@@ -61,8 +61,8 @@
     :containerColour "#eeffff" .
 
 [] a :HierarchySpecification ;
-    :focusNode ies-ext:Member ;
+    :focusNode ies:Member ;
     :direction "up" .
 
 [] a :NodeDetailSpecification ;
-    :focusNode ies-ext:Member .
+    :focusNode ies:Member .

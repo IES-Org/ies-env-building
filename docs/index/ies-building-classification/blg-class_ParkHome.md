@@ -3,7 +3,7 @@
 **Label(s):** Park Home
 
 **Comment(s):**
-- A `building:BuildingUnit` that is a single-storey, detached residential `ies-ext:StructureUnit` situated within private or local authority-run parks.
+- A `building:BuildingUnit` that is a single-storey, detached residential `ies:StructureUnit` situated within private or local authority-run parks.
 
 ## rdf:type
 

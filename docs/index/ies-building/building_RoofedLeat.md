@@ -3,7 +3,7 @@
 **Label(s):** Roofed Leat
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that is a watercourse enclosed by a conventional roof, conveying water for processes.
+- An `ies:ArtificialFeature` that is a watercourse enclosed by a conventional roof, conveying water for processes.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_RoofedLeat_cbd.png)
 

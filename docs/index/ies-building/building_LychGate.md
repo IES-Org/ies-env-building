@@ -3,7 +3,7 @@
 **Label(s):** Lych Gate
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that is a roofed gateway typically at the entrance to a churchyard.
+- An `ies:ArtificialFeature` that is a roofed gateway typically at the entrance to a churchyard.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_LychGate_cbd.png)
 

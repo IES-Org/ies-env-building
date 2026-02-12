@@ -24,7 +24,7 @@
 <http://informationexchangestandard.org/ont/ies/extension/Scenario> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
 <http://informationexchangestandard.org/ont/ies/extension/eachMemberIsPartOf> <http://www.w3.org/2000/01/rdf-schema#domain> <http://informationexchangestandard.org/ont/ies/common/ClassOfElement> .
 <http://informationexchangestandard.org/ont/ies/extension/Child> <http://www.w3.org/2000/01/rdf-schema#label> "Child"@en-gb .
-<http://informationexchangestandard.org/ont/ies/extension/ClassOfStructure> <http://www.w3.org/2000/01/rdf-schema#comment> "A `ies:ClassOfClassOfElement` that classifies `ies-ext:Structure`."@en-gb .
+<http://informationexchangestandard.org/ont/ies/extension/ClassOfStructure> <http://www.w3.org/2000/01/rdf-schema#comment> "A `ies:ClassOfClassOfElement` that classifies `ies:Structure`."@en-gb .
 <http://informationexchangestandard.org/ont/ies/common/Length> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://informationexchangestandard.org/ont/ies/extension/KindOfQuantity> .
 <http://informationexchangestandard.org/ont/ies/extension/eachIsAStateOf> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://informationexchangestandard.org/ont/ies/extension/eachMemberIsPartOf> .
 <http://informationexchangestandard.org/ont/ies/extension/Space> <http://www.w3.org/2000/01/rdf-schema#comment> "An `ies:Location` that is region of space-time providing functions within, or associated with, a `Building` or `Site`.\n\nNote  A `Space` can be enclosed by a `Building` or `BuildingUnit`, but the `Space` is not part of the `Building` or `BuildingUnit`.  Furniture within a `Space` is part of the `Space` but not part of the enclosing `Building` or `BuildingUnit`.\n\nIFC definition: A space represents an area or volume bounded actually or theoretically. Spaces are areas or volumes that provide for certain functions within a building."@en-gb .
@@ -64,7 +64,7 @@
 <http://informationexchangestandard.org/ont/ies/extension/> <http://purl.org/vocab/vann/preferredNamespaceUri> "http://informationexchangestandard.org/ont/ies/extension/" .
 <http://informationexchangestandard.org/ont/ies/extension/CountableKindOfQuantity> <http://www.w3.org/2000/01/rdf-schema#comment> "`Kind Of Quantity` that has countable magnitudes\n\nNote Members of a `Countable Kind Of Quantity` can be identified by integers."@en-gb .
 <http://informationexchangestandard.org/ont/ies/extension/Space> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
-<http://informationexchangestandard.org/ont/ies/extension/ClassOfArtificialFeature> <http://www.w3.org/2000/01/rdf-schema#comment> "A `ies:ClassOClassOfLocation` that classifies `ies-ext:ArtificialFeature`."@en-gb .
+<http://informationexchangestandard.org/ont/ies/extension/ClassOfArtificialFeature> <http://www.w3.org/2000/01/rdf-schema#comment> "A `ies:ClassOClassOfLocation` that classifies `ies:ArtificialFeature`."@en-gb .
 <http://informationexchangestandard.org/ont/ies/extension/ClassOfQuantity> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://informationexchangestandard.org/ont/ies/extension/ClassOfCharacteristic> .
 <http://informationexchangestandard.org/ont/ies/extension/AssetState> <http://informationexchangestandard.org/ont/ies/common/powertype> <http://informationexchangestandard.org/ont/ies/extension/ClassOfAssetState> .
 <http://informationexchangestandard.org/ont/ies/extension/Adult> <http://www.w3.org/2000/01/rdf-schema#label> "Adult"@en-gb .
@@ -148,7 +148,7 @@
 <http://informationexchangestandard.org/ont/ies/extension/ClassOfQuantity> <http://www.w3.org/2000/01/rdf-schema#comment> "The set of all subclasses of `Quantity`."@en-gb .
 <http://informationexchangestandard.org/ont/ies/extension/Flow> <http://informationexchangestandard.org/ont/ies/common/powertype> <http://informationexchangestandard.org/ont/ies/extension/ClassOfFlow> .
 <http://informationexchangestandard.org/ont/ies/extension/ClassOfFlow> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://informationexchangestandard.org/ont/ies/common/ClassOfState> .
-<http://informationexchangestandard.org/ont/ies/extension/StructureState> <http://www.w3.org/2000/01/rdf-schema#comment> "An `ies:State` that describes the condition of a `ies-ext:Structure`."@en-gb .
+<http://informationexchangestandard.org/ont/ies/extension/StructureState> <http://www.w3.org/2000/01/rdf-schema#comment> "An `ies:State` that describes the condition of a `ies:Structure`."@en-gb .
 <http://informationexchangestandard.org/ont/ies/extension/StructureState> <http://www.w3.org/2000/01/rdf-schema#label> "Structure State"@en-gb .
 <http://informationexchangestandard.org/ont/ies/extension/Structure> <http://www.w3.org/2004/02/skos/core#note> "Definition adapted from ISO 13824:2020 Bases for design of structures - General principles on risk assessment of systems involving structures."@en-gb .
 <http://informationexchangestandard.org/ont/ies/extension/Child> <http://www.w3.org/2000/01/rdf-schema#comment> "A person state who is less than 18 years old"@en-gb .

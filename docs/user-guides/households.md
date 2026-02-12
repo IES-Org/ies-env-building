@@ -32,7 +32,7 @@ Create one household instance and link each member state to it via `ies:isPartOf
 ```turtle
 ex:Smith_Household a building:Household .
 
-ex:Jack_2020_2024 a ies-ext:Member ;
+ex:Jack_2020_2024 a ies:Member ;
   ies:isStateOf ex:Jack ;
   ies:isPartOf ex:Smith_Household .
 ```
@@ -42,7 +42,7 @@ ex:Jack_2020_2024 a ies-ext:Member ;
 ## 2. Household types (family vs non-family)
 
 ### 2.1 Use these classes
-- `ies-ext:Family` — related people (marriage, civil partnership, kinship), regardless of residence
+- `ies:Family` — related people (marriage, civil partnership, kinship), regardless of residence
 - `building:FamilyUnit` — family members who live together
 - `building:FamilyHousehold` — a household whose members all belong to the same family
 - `building:NonFamilyHousehold` — all other households
@@ -83,11 +83,11 @@ Link partner states to the couple using `ies:isPartOf`.
 
 ## 4. Members
 
-### 4.1 Use `ies-ext:Member`
-Model participation in households, couples, and families using `ies-ext:Member`:
+### 4.1 Use `ies:Member`
+Model participation in households, couples, and families using `ies:Member`:
 
 ```turtle
-ex:Jack_2020_2024 a ies-ext:Member ;
+ex:Jack_2020_2024 a ies:Member ;
   ies:isStateOf ex:Jack ;
   ies:isPartOf ex:Smith_Household .
 ```
@@ -117,11 +117,11 @@ ex:Bob a ies:Person .
 
 Model age categories as person states:
 
-- `ies-ext:Child`
-- `ies-ext:Adult`
+- `ies:Child`
+- `ies:Adult`
 
 ```turtle
-ex:Emma_Child a ies-ext:Child ;
+ex:Emma_Child a ies:Child ;
   ies:isStateOf ex:Emma .
 ```
 
@@ -134,8 +134,8 @@ ex:Emma_Child a ies-ext:Child ;
 ```turtle
 ex:SmithHouseholdMembers a rdfs:Class, ies:FiniteClassOfElement ;
   ies:finiteMembershipCount "4"^^xsd:integer ;
-  ies-ext:eachMemberIsPartOf ex:Smith_Household ;
-  rdfs:subClassOf ies-ext:Member .
+  ies:eachMemberIsPartOf ex:Smith_Household ;
+  rdfs:subClassOf ies:Member .
 ```
 
 ### 6.2 Counting children
@@ -143,8 +143,8 @@ ex:SmithHouseholdMembers a rdfs:Class, ies:FiniteClassOfElement ;
 ```turtle
 ex:SmithHouseholdChildren a rdfs:Class, ies:FiniteClassOfElement ;
   ies:finiteMembershipCount "2"^^xsd:integer ;
-  ies-ext:eachMemberIsPartOf ex:Smith_Household ;
-  rdfs:subClassOf ies-ext:Child, ies-ext:Member .
+  ies:eachMemberIsPartOf ex:Smith_Household ;
+  rdfs:subClassOf ies:Child, ies:Member .
 ```
 
 All other types of household members, like Old Age Pensioners, can be handled in a similar way.
