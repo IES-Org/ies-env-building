@@ -8,7 +8,6 @@ In order to reproduce the results here you need to get the following files into 
 
 - specification/ontology/ies-building-classification.ttl 
 - specification/ontology/ies-building.ttl
-- specification/ontology/iesension.ttl
 
 **Sample data files**
 
