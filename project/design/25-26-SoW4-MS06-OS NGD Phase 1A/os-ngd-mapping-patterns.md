@@ -115,7 +115,7 @@ The IES uses a consistent pattern for multi-faceted classification. Rather than 
 ### Example: Site Classification
 
 ```turtle
-# Schema level (in iesension.ttl)
+# Schema level (in ies-extension.ttl)
 ies:ClassOfSiteByFunction a rdfs:Class ;
     rdfs:subClassOf ies:ClassOfSite ;
     rdfs:label "Class Of Site By Function"@en-gb .
@@ -170,7 +170,7 @@ OS NGD Structure features map to either:
 | Electricity Support Pole(s) | `building:ElectricitySupportPole` | ies-building.ttl | str-fts-structurepoint-1 |
 | Electricity Transmission Lines | `building:ElectricityTransmissionLine` | ies-building.ttl | str-fts-structureline-1 |
 | Bridge | `building:Bridge` | ies-building.ttl | str-fts-compoundstructure-2 |
-| Leisure Pier | `ies:Pier` | iesension.ttl | str-fts-compoundstructure-2 |
+| Leisure Pier | `ies:Pier` | ies-extension.ttl | str-fts-compoundstructure-2 |
 
 **Note on Geometry Collections**: OS NGD provides the same conceptual type (e.g., a pylon) across different geometry collections (structure-3 for polygons, structurepoint-1 for points). These map to the **same** IES class — the geometry is recorded separately via `ies:hasGeometry`.
 

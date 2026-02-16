@@ -145,12 +145,12 @@ building:Pylon a rdfs:Class ;
     rdfs:subClassOf ies:ArtificialFeature .
 ```
 
-### Pre-existing Structure Types (in ies-building.ttl / iesension.ttl)
+### Pre-existing Structure Types (in ies-building.ttl / ies-extension.ttl)
 
 | IES Class | OS NGD Description | Collection | Location |
 |-----------|-------------------|------------|----------|
 | `building:Bridge` | Bridge | str-fts-compoundstructure-2 | ies-building.ttl |
-| `ies:Pier` | Leisure Pier | str-fts-compoundstructure-2 | iesension.ttl |
+| `ies:Pier` | Leisure Pier | str-fts-compoundstructure-2 | ies-extension.ttl |
 
 ### Phase 1A Physical Structure Types (in ies-building.ttl)
 
@@ -246,7 +246,7 @@ The following table summarises how OS NGD collections map to IES concepts:
 ## Type Hierarchy Summary
 
 ```
-ies:ArtificialFeature (in iesension.ttl)
+ies:ArtificialFeature (in ies-extension.ttl)
     └── building:Bridge         (primary type - physical structure)
     └── building:Tower          (primary type - physical structure)
     └── building:Gate           (primary type - physical structure)
