@@ -1,25 +1,21 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package classification {
-class "RuinedBuilding" << (2,#ccccff) building:Building >> #ebe134;text:000000
-note bottom of "RuinedBuilding": 'label:\nRuined Building'
-note bottom of "RuinedBuilding": 'comment:\nA Building that is the temporal condition of a Building when\nmuch of its fabric has decayed or collapsed so it is no\nlonger fully functional.'
-}
 package building {
+class "Building" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 class "ClassOfBuildingByCompletionStatus" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
-class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-}
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 }
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
+package classification {
+class "RuinedBuilding" << (2,#ccccff) building:Building >> #ebe134;text:000000
+note bottom of "RuinedBuilding": 'comment:\nA Building that is the temporal condition of a Building when\nmuch of its fabric has decayed or collapsed so it is no\nlonger fully functional.'
+note bottom of "RuinedBuilding": 'label:\nRuined Building'
+}
+"RuinedBuilding" -[#red,dashed]up-> "ClassOfBuildingByCompletionStatus"
 "Building" -[#blue]up-|> "ArtificialFeature"
 "RuinedBuilding" -[#blue]up-|> "Building"
-"ArtificialFeature" -[#blue]up-|> "Location"
-"RuinedBuilding" -[#red,dashed]up-> "ClassOfBuildingByCompletionStatus"
 
 hide members
 @enduml

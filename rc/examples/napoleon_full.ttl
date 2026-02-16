@@ -2,7 +2,6 @@
 @prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
 @prefix ex: <http://example.com/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
-@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
 @prefix iso8601: <http://iso8601.iso.org/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
@@ -33,7 +32,7 @@ ex:Unit12NapoleonConstructed a ies:Created ;
 ex:Unit12NapoleonIn2010 a blg-class:Flat,
                     blg-class:MidTerraceBuildingUnit ;
     building:hasTotalFlooringArea [
-        a ies-ext:Area ;
+        a ies:Area ;
         qudt:hasNumericValue "75.26"^^xsd:float ;
         qudt:hasUnit unit:M2 ;
     ] ;
@@ -58,7 +57,7 @@ ex:Unit12NapoleonFlooringCeilingIn2010 a blg-class:OtherPremisesBelow ;
 
 ex:OpenFireplaces_12NapoleonIn2010 a rdfs:Class, ies:FiniteClassOfElement ;
     ies:finiteMembershipCount "0"^^xsd:integer ;
-    ies-ext:eachMemberIsPartOf ex:Unit12NapoleonIn2010 ;
+    ies:eachMemberIsPartOf ex:Unit12NapoleonIn2010 ;
     rdfs:subClassOf building:OpenFireplace .
 
 ex:Unit12NapoleonGlazingIn2010 a blg-class:DoubleGlazedAfter2002 ;
@@ -166,7 +165,7 @@ ex:NapoleonsLandingIn2010 a building:Building ;
 
 ex:StoreysOfNapoleonsLandingIn2010 a rdfs:Class, ies:FiniteClassOfElement ;
    ies:finiteMembershipCount "5"^^xsd:integer ;
-    ies-ext:eachMemberIsPartOf ex:NapoleonsLandingIn2010 ;
+    ies:eachMemberIsPartOf ex:NapoleonsLandingIn2010 ;
     rdfs:subClassOf building:Storey .
 
 ex:Level2_NapoleonsLanding a ex:StoreysOfNapoleonsLandingIn2010 ;

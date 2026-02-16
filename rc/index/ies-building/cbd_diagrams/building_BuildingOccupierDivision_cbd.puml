@@ -1,9 +1,6 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Crossing" << (I,#ccccff) >> #ebe134;text:000000
-}
 package building {
 class "BuildingOccupierDivision" << (C,#ccccff) ies:Crossing >> #ebe134;text:000000
 note bottom of "BuildingOccupierDivision": 'label:\nBuilding Occupier Division'
@@ -11,6 +8,9 @@ note bottom of "BuildingOccupierDivision": 'comment:\nAn `ies:Location` that den
 }
 package https {
 class "buildinglinedescriptionvalue" << (I,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "Crossing" << (I,#ccccff) >> #ebe134;text:000000
 }
 "BuildingOccupierDivision" --> "buildinglinedescriptionvalue" : "source"
 "BuildingOccupierDivision" -[#blue]up-|> "Crossing"

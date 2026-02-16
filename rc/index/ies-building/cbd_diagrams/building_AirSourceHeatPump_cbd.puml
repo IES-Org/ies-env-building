@@ -1,24 +1,24 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package building {
+class "AirSourceHeatPump" << (C,#ccccff) building:HeatPump >> #ebe134;text:000000
+class "HeatPump" << (C,#ccccff) building:HeatProductionSystem >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "HeatProductionSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
+note bottom of "AirSourceHeatPump": 'comment:\nA `building:HeatPump` that operates by absorbing heat from\nexternal air'
+note bottom of "AirSourceHeatPump": 'label:\nAir Source Heat Pump'
+}
 package ies {
 class "Entity" << (I,#ccccff) >> #ebe134;text:000000
 class "State" << (I,#ccccff) >> #f5c720;text:000000
 }
-package building {
-class "AirSourceHeatPump" << (C,#ccccff) building:HeatPump >> #ebe134;text:000000
-class "HeatPump" << (C,#ccccff) building:HeatProductionSystem >> #ebe134;text:000000
-class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
-class "HeatProductionSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
-class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-note bottom of "AirSourceHeatPump": 'comment:\nA `building:HeatPump` that operates by absorbing heat from\nexternal air'
-note bottom of "AirSourceHeatPump": 'label:\nAir Source Heat Pump'
-}
+"TechnicalSystemState" -[#blue]up-|> "State"
 "HeatPump" -[#blue]up-|> "HeatProductionSystem"
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
-"TechnicalSystemState" -[#blue]up-|> "State"
-"HeatProductionSystem" -[#blue]up-|> "TechnicalSystem"
 "AirSourceHeatPump" -[#blue]up-|> "HeatPump"
+"HeatProductionSystem" -[#blue]up-|> "TechnicalSystem"
 "TechnicalSystem" -[#blue]up-|> "Entity"
 
 hide members

@@ -1,14 +1,14 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
 package building {
 class "ModerateWindDrivenRainLocation" << (C,#ccccff) building:ExposureZoneLocation >> #ebe134;text:000000
 class "ExposureZoneLocation" << (C,#ccccff) ies:Location >> #ebe134;text:000000
 note bottom of "ModerateWindDrivenRainLocation": 'label:\nExposure Zone 2 (moderate)'
 note bottom of "ModerateWindDrivenRainLocation": 'comment:\nA `buildingExposureZoneLocation` that is characterised by\nMODERATE wind-driven rain exposure, commonly in reasonably\nopen inland contexts without pronounced coastal or ridge\nexposure; contrasted with Zone 1 by greater façade wetting\nand with Zone 3–4 by absence of persistent severe exposure.\nRetrofit implication: CWI typically suitable subject to\nsound walls, verified cavities/ties, and compliant\ndetailing/QA.'
+}
+package ies {
+class "Location" << (I,#ccccff) >> #ebe134;text:000000
 }
 "ModerateWindDrivenRainLocation" -[#blue]up-|> "ExposureZoneLocation"
 "ExposureZoneLocation" -[#blue]up-|> "Location"

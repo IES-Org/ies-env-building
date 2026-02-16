@@ -2,18 +2,14 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "PublicCarPark" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "PublicCarPark": 'altLabel:\nCar Park'
+class "PublicCarPark" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+note bottom of "PublicCarPark": 'comment:\nAn `ies:ArtificialFeature` that provides parking facilities\nfor vehicles available to the public.'
 note bottom of "PublicCarPark": 'label:\nPublic Car Park'
-note bottom of "PublicCarPark": 'comment:\nAn `ies-ext:ArtificialFeature` that provides parking\nfacilities for vehicles available to the public.'
-}
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+note bottom of "PublicCarPark": 'altLabel:\nCar Park'
 }
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
-"ArtificialFeature" -[#blue]up-|> "Location"
 "PublicCarPark" -[#blue]up-|> "ArtificialFeature"
 
 hide members

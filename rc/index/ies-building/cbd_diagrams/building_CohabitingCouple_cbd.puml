@@ -2,8 +2,8 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "Couple" << (C,#ccccff) ies:Organisation >> #ebe134;text:000000
 class "CohabitingCouple" << (C,#ccccff) building:Couple >> #ebe134;text:000000
+class "Couple" << (C,#ccccff) ies:Organisation >> #ebe134;text:000000
 note bottom of "CohabitingCouple": 'comment:\nA couple whose members are neither married nor in a civil\npartnership, yet cohabit for an indefinite, prolonged period\nof time'
 note bottom of "CohabitingCouple": 'label:\nCohabiting Couple'
 }

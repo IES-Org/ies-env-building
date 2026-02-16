@@ -2,24 +2,20 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "ClassOfBuilding" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
-class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "Building": 'comment:\nAn `ies-ext:ArtificialFeature` that is a permanent or\nsemi-permanent construction with walls and a roof, intended\nfor human occupation, use, or shelter. A Building is a\ncoherent physical structure that exists independently,\ntypically identified by a discrete footprint and address. A\nBuilding may contain one or more BuildingUnits (such as\nflats, offices, or retail units) and is bounded by an\nEnvelope that separates its internal Spaces from the\nexternal environment. A Building persists through changes to\nits parts (renovation, extension, partial demolition) as\nlong as continuity of identity is maintained. Examples\ninclude: a detached residential house; a Victorian terrace\nbuilding containing multiple flats; a mixed-use building\nwith retail and residential units.'
+class "Building" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfBuilding" << (C,#ccccff) ies:ClassOfArtificialFeature >> #34a5eb;text:000000
 note bottom of "Building": 'label:\nBuilding'
+note bottom of "Building": 'comment:\nAn `ies:ArtificialFeature` that is a permanent or\nsemi-permanent construction with walls and a roof, intended\nfor human occupation, use, or shelter. A Building is a\ncoherent physical structure that exists independently,\ntypically identified by a discrete footprint and address. A\nBuilding may contain one or more BuildingUnits (such as\nflats, offices, or retail units) and is bounded by an\nEnvelope that separates its internal Spaces from the\nexternal environment. A Building persists through changes to\nits parts (renovation, extension, partial demolition) as\nlong as continuity of identity is maintained. Examples\ninclude: a detached residential house; a Victorian terrace\nbuilding containing multiple flats; a mixed-use building\nwith retail and residential units.'
 }
 package https {
 class "IfcBuilding" << (I,#ccccff) >> #eeeeee;text:000000
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
-"Building" --> "IfcBuilding" : "seeAlso"
-"ArtificialFeature" -[#blue]up-|> "Location"
-"Building" -[#blue]up-|> "ArtificialFeature"
 "Building" -[#red,thickness=2]up-> "ClassOfBuilding"
+"Building" --> "IfcBuilding" : "seeAlso"
+"Building" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

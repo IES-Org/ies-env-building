@@ -2,18 +2,14 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "TravellingCrane" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "TravellingCrane": 'comment:\nAn `ies-ext:ArtificialFeature` that moves horizontally while\nlifting and lowering loads. Instead of being fixed in one\nspot, it travels along a defined path—typically rails,\nbeams, or a runway—so it can serve a wide working area.'
+class "TravellingCrane" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+note bottom of "TravellingCrane": 'comment:\nAn `ies:ArtificialFeature` that moves horizontally while\nlifting and lowering loads. Instead of being fixed in one\nspot, it travels along a defined path—typically rails,\nbeams, or a runway—so it can serve a wide working area.'
 note bottom of "TravellingCrane": 'label:\nTravelling Crane'
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
 "TravellingCrane" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

@@ -1,23 +1,17 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-ext {
-class "QuantityValue" << (C,#ccccff) ies-ext:Quantity >> #34a5eb;text:000000
-class "Quantity" << (C,#ccccff) ies:Characteristic >> #34a5eb;text:000000
-}
 package ies {
-class "Characteristic" << (I,#ccccff) >> #34a5eb;text:000000
+class "QuantityValue" << (I,#ccccff) >> #34a5eb;text:000000
 }
 package building {
 class "PreRetrofitPulseAirTightnessTestRatingValue" << (C,#ccccff) building:AirTightnessTestValue >> #34a5eb;text:000000
-class "AirTightnessTestValue" << (C,#ccccff) ies-ext:QuantityValue >> #34a5eb;text:000000
+class "AirTightnessTestValue" << (C,#ccccff) ies:QuantityValue >> #34a5eb;text:000000
 note bottom of "PreRetrofitPulseAirTightnessTestRatingValue": 'label:\nPre-Retrofit Pulse Air Tightness Test Rating Value'
 note bottom of "PreRetrofitPulseAirTightnessTestRatingValue": 'comment:\nA `building:AirTightnessTestValue` that is the rating\nobtained from tests conducted before a retrofit project to\nassess the air tightness of a building.'
 }
-"PreRetrofitPulseAirTightnessTestRatingValue" -[#blue]up-|> "AirTightnessTestValue"
 "AirTightnessTestValue" -[#blue]up-|> "QuantityValue"
-"Quantity" -[#blue]up-|> "Characteristic"
-"QuantityValue" -[#blue]up-|> "Quantity"
+"PreRetrofitPulseAirTightnessTestRatingValue" -[#blue]up-|> "AirTightnessTestValue"
 
 hide members
 @enduml

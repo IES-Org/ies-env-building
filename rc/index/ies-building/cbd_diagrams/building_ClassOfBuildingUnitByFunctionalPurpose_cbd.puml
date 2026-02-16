@@ -1,25 +1,17 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "ClassOfArtificialFeature" << (I,#ccccff) >> #34a5eb;text:000000
+}
 package building {
+class "ClassOfBuildingUnit" << (C,#ccccff) ies:ClassOfArtificialFeature >> #34a5eb;text:000000
 class "ClassOfBuildingUnitByFunctionalPurpose" << (C,#ccccff) building:ClassOfBuildingUnit >> #34a5eb;text:000000
-class "ClassOfBuildingUnit" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
 note bottom of "ClassOfBuildingUnitByFunctionalPurpose": 'comment:\nThe powertype of `building:BuildingUnit` by its primary\nfunctional purpose or use.'
 note bottom of "ClassOfBuildingUnitByFunctionalPurpose": 'label:\nClass Of Building Unit By Functional Purpose'
 }
-package ies-ext {
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
-class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
-}
-package ies {
-class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
-}
-"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
-"ClassOfBuildingUnit" -[#blue]up-|> "ClassOfArtificialFeature"
-"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
-"ClassOfLocation" -[#blue]up-|> "ClassOfState"
 "ClassOfBuildingUnitByFunctionalPurpose" -[#blue]up-|> "ClassOfBuildingUnit"
+"ClassOfBuildingUnit" -[#blue]up-|> "ClassOfArtificialFeature"
 
 hide members
 @enduml

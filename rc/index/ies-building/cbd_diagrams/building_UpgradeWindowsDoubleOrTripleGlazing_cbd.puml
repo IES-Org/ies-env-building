@@ -1,20 +1,20 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
+}
 package building {
-class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
 class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
-class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
 class "UpgradeWindowsDoubleOrTripleGlazing" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
+class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
+class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
 note bottom of "UpgradeWindowsDoubleOrTripleGlazing": 'label:\nUpgrade windows (double/triple glazing)'
 note bottom of "UpgradeWindowsDoubleOrTripleGlazing": 'note:\nCoverage: Both. PAS/TM: Windows; RdSAP: Glazing\nimprovements.'
 note bottom of "UpgradeWindowsDoubleOrTripleGlazing": 'comment:\nA `building:EnergyEfficiencyProject` to improve the thermal\nperformance of windows in a building by installing double or\ntriple glazing.'
 }
-package ies {
-class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
-}
-"UpgradeWindowsDoubleOrTripleGlazing" -[#blue]up-|> "EnergyEfficiencyProject"
 "EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
+"UpgradeWindowsDoubleOrTripleGlazing" -[#blue]up-|> "EnergyEfficiencyProject"
 "ConstructionProject" -[#blue]up-|> "Event"
 "RenovationProject" -[#blue]up-|> "ConstructionProject"
 

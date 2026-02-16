@@ -1,25 +1,21 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-package building {
-class "ClassOfWallingByInsulation" << (C,#ccccff) building:ClassOfWalling >> #34a5eb;text:000000
-class "Walling" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-}
 package classification {
 class "AdditionalWallInsulation" << (2,#ccccff) building:Walling >> #ebe134;text:000000
-note bottom of "AdditionalWallInsulation": 'label:\nAdditional Wall Insulation'
 note bottom of "AdditionalWallInsulation": 'comment:\nA Walling specification in which additional insulation has\nbeen added'
+note bottom of "AdditionalWallInsulation": 'label:\nAdditional Wall Insulation'
 }
-"Walling" -[#blue]up-|> "ArtificialFeature"
+package ies {
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+}
+package building {
+class "Walling" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfWallingByInsulation" << (C,#ccccff) building:ClassOfWalling >> #34a5eb;text:000000
+}
 "AdditionalWallInsulation" -[#blue]up-|> "Walling"
 "AdditionalWallInsulation" -[#red,dashed]up-> "ClassOfWallingByInsulation"
-"ArtificialFeature" -[#blue]up-|> "Location"
+"Walling" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

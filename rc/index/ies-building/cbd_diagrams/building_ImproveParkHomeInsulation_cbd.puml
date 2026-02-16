@@ -2,20 +2,20 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "ImproveParkHomeInsulation" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
+class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
 class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
 class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
-class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
-note bottom of "ImproveParkHomeInsulation": 'note:\nCoverage: TM-primary (RdSAP special). PAS/TM: Park Home\nInsulation; RdSAP: Modelled per conventions,\nlimited/conditional.'
-note bottom of "ImproveParkHomeInsulation": 'comment:\nA `building:EnergyEfficiencyProject` to enhance the thermal\ninsulation of park homes.'
+class "ImproveParkHomeInsulation" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
 note bottom of "ImproveParkHomeInsulation": 'label:\nImprove park home insulation'
+note bottom of "ImproveParkHomeInsulation": 'comment:\nA `building:EnergyEfficiencyProject` to enhance the thermal\ninsulation of park homes.'
+note bottom of "ImproveParkHomeInsulation": 'note:\nCoverage: TM-primary (RdSAP special). PAS/TM: Park Home\nInsulation; RdSAP: Modelled per conventions,\nlimited/conditional.'
 }
 package ies {
 class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
 }
-"ImproveParkHomeInsulation" -[#blue]up-|> "EnergyEfficiencyProject"
 "EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
 "RenovationProject" -[#blue]up-|> "ConstructionProject"
+"ImproveParkHomeInsulation" -[#blue]up-|> "EnergyEfficiencyProject"
 "ConstructionProject" -[#blue]up-|> "Event"
 
 hide members

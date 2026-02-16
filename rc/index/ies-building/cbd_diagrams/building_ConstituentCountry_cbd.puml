@@ -1,17 +1,17 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "ConstituentCountry" << (C,#ccccff) ies:Country >> #ebe134;text:000000
-note bottom of "ConstituentCountry": 'comment:\nAn `ies:Country` that is An `ies:RegionOfCountry` of another\ncountry; constituent countries have typically been devolved\na high degree of autonomy because of its distinctive\nhistorical and cultural identity; England, Scotland, Wales,\nand Northern Ireland are the four constituent countries of\nthe United Kingdom of Great Britain and Northern Ireland;\nother examples of constituent countries include Denmark,\nGreenland, and the Faroe Islands, which are the three\nconstituent countries of the Kingdom of Denmark'
-note bottom of "ConstituentCountry": 'label:\nConstituent Country'
-}
 package ies {
 class "Country" << (I,#ccccff) >> #ebe134;text:000000
 class "RegionOfCountry" << (I,#ccccff) >> #ebe134;text:000000
 }
-"ConstituentCountry" -[#blue]up-|> "Country"
+package building {
+class "ConstituentCountry" << (C,#ccccff) ies:RegionOfCountry >> #ebe134;text:000000
+note bottom of "ConstituentCountry": 'comment:\nAn `ies:Country` that is An `ies:RegionOfCountry` of another\ncountry; constituent countries have typically been devolved\na high degree of autonomy because of its distinctive\nhistorical and cultural identity; England, Scotland, Wales,\nand Northern Ireland are the four constituent countries of\nthe United Kingdom of Great Britain and Northern Ireland;\nother examples of constituent countries include Denmark,\nGreenland, and the Faroe Islands, which are the three\nconstituent countries of the Kingdom of Denmark'
+note bottom of "ConstituentCountry": 'label:\nConstituent Country'
+}
 "ConstituentCountry" -[#blue]up-|> "RegionOfCountry"
+"ConstituentCountry" -[#blue]up-|> "Country"
 
 hide members
 @enduml

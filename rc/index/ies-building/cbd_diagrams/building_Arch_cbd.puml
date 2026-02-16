@@ -1,19 +1,15 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "Arch" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "Arch": 'label:\nArch'
-note bottom of "Arch": 'comment:\nAn `ies-ext:ArtificialFeature` that is a curved structural\nelement spanning an opening and bearing load from above.'
-}
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+package building {
+class "Arch" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+note bottom of "Arch": 'comment:\nAn `ies:ArtificialFeature` that is a curved structural\nelement spanning an opening and bearing load from above.'
+note bottom of "Arch": 'label:\nArch'
 }
 "Arch" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

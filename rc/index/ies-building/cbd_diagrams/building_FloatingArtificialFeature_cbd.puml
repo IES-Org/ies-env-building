@@ -1,19 +1,15 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
 package building {
-class "FloatingArtificialFeature" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "FloatingArtificialFeature" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 note bottom of "FloatingArtificialFeature": 'label:\nFloating Structure'
-note bottom of "FloatingArtificialFeature": 'comment:\nAn `ies-ext:ArtificialFeature` that is situated upon the\nsurface of water.'
+note bottom of "FloatingArtificialFeature": 'comment:\nAn `ies:ArtificialFeature` that is situated upon the surface\nof water.'
 }
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
 "FloatingArtificialFeature" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

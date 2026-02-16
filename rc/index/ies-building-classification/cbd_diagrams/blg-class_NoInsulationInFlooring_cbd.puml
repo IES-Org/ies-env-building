@@ -1,25 +1,21 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-package building {
-class "ClassOfFlooringByInsulation" << (C,#ccccff) building:ClassOfFlooring >> #34a5eb;text:000000
-class "Flooring" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-}
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
 package classification {
 class "NoInsulationInFlooring" << (2,#ccccff) building:Flooring >> #ebe134;text:000000
-note bottom of "NoInsulationInFlooring": 'comment:\nA Flooring specification in which no insulation is present\nin the floor'
 note bottom of "NoInsulationInFlooring": 'label:\nNo Insulation In Flooring'
+note bottom of "NoInsulationInFlooring": 'comment:\nA Flooring specification in which no insulation is present\nin the floor'
 }
-"Flooring" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
-"NoInsulationInFlooring" -[#blue]up-|> "Flooring"
+package building {
+class "Flooring" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfFlooringByInsulation" << (C,#ccccff) building:ClassOfFlooring >> #34a5eb;text:000000
+}
+package ies {
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+}
 "NoInsulationInFlooring" -[#red,dashed]up-> "ClassOfFlooringByInsulation"
+"Flooring" -[#blue]up-|> "ArtificialFeature"
+"NoInsulationInFlooring" -[#blue]up-|> "Flooring"
 
 hide members
 @enduml

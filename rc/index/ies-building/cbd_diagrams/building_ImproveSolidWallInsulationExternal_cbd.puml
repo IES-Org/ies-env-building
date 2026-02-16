@@ -3,19 +3,19 @@ skinparam linetype ortho
 top to bottom direction 
 package building {
 class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
+class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
 class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
 class "ImproveSolidWallInsulationExternal" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
-class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
-note bottom of "ImproveSolidWallInsulationExternal": 'note:\nCoverage: Both. PAS/TM: Solid Wall Insulation (external);\nRdSAP: Solid wall insulation (external).'
 note bottom of "ImproveSolidWallInsulationExternal": 'label:\nImprove solid wall insulation – external (EWI)'
 note bottom of "ImproveSolidWallInsulationExternal": 'comment:\nA `building:EnergyEfficiencyProject` to enhance the thermal\ninsulation of solid walls in a building by adding insulation\nto the external surface.'
+note bottom of "ImproveSolidWallInsulationExternal": 'note:\nCoverage: Both. PAS/TM: Solid Wall Insulation (external);\nRdSAP: Solid wall insulation (external).'
 }
 package ies {
 class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
 }
-"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
-"ConstructionProject" -[#blue]up-|> "Event"
 "ImproveSolidWallInsulationExternal" -[#blue]up-|> "EnergyEfficiencyProject"
+"ConstructionProject" -[#blue]up-|> "Event"
+"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
 "RenovationProject" -[#blue]up-|> "ConstructionProject"
 
 hide members

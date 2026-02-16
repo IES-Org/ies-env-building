@@ -2,24 +2,24 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "B30K_Boiler" << (C,#ccccff) building:BoilerHeatProductionSystem >> #ebe134;text:000000
-class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
 class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "B30K_Boiler" << (C,#ccccff) building:BoilerHeatProductionSystem >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
 class "HeatProductionSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
 class "BoilerHeatProductionSystem" << (C,#ccccff) building:HeatProductionSystem >> #ebe134;text:000000
 note bottom of "B30K_Boiler": 'comment:\nA `building:BoilerHeatProductionSystem` that is compatible\nwith B30K fuel, a blend of kerosene and FAME biofuel.'
 note bottom of "B30K_Boiler": 'label:\nB30K Boiler'
 }
 package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
 class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (I,#ccccff) >> #f5c720;text:000000
 }
 "TechnicalSystemState" -[#blue]up-|> "State"
-"B30K_Boiler" -[#blue]up-|> "BoilerHeatProductionSystem"
-"HeatProductionSystem" -[#blue]up-|> "TechnicalSystem"
 "BoilerHeatProductionSystem" -[#blue]up-|> "HeatProductionSystem"
+"HeatProductionSystem" -[#blue]up-|> "TechnicalSystem"
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
 "TechnicalSystem" -[#blue]up-|> "Entity"
+"B30K_Boiler" -[#blue]up-|> "BoilerHeatProductionSystem"
 
 hide members
 @enduml

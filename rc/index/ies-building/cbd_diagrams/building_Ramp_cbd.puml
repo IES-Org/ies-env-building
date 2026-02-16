@@ -2,22 +2,18 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "Ramp" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "Ramp" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 note bottom of "Ramp": 'label:\nRamp'
-note bottom of "Ramp": 'comment:\nAn `ies-ext:ArtificialFeature` that provides an inclined\nsurface for pedestrian or vehicular movement between\ndifferent elevations, facilitating accessibility or\ntransport.'
+note bottom of "Ramp": 'comment:\nAn `ies:ArtificialFeature` that provides an inclined surface\nfor pedestrian or vehicular movement between different\nelevations, facilitating accessibility or transport.'
 }
 package https {
 class "IfcRamp" << (I,#ccccff) >> #eeeeee;text:000000
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
-"Ramp" --> "IfcRamp" : "seeAlso"
 "Ramp" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
+"Ramp" --> "IfcRamp" : "seeAlso"
 
 hide members
 @enduml

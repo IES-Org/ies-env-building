@@ -2,17 +2,13 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "RoofedLeat" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "RoofedLeat": 'comment:\nAn `ies-ext:ArtificialFeature` that is a watercourse\nenclosed by a conventional roof, conveying water for\nprocesses.'
+class "RoofedLeat" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+note bottom of "RoofedLeat": 'comment:\nAn `ies:ArtificialFeature` that is a watercourse enclosed by\na conventional roof, conveying water for processes.'
 note bottom of "RoofedLeat": 'label:\nRoofed Leat'
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
-"ArtificialFeature" -[#blue]up-|> "Location"
 "RoofedLeat" -[#blue]up-|> "ArtificialFeature"
 
 hide members

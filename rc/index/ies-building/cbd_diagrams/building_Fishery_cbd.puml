@@ -1,19 +1,15 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
 package building {
-class "Fishery" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "Fishery": 'comment:\nAn `ies-ext:ArtificialFeature` that contains facilities for\nfish farming, aquaculture, or commercial fishing operations.'
+class "Fishery" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+note bottom of "Fishery": 'comment:\nAn `ies:ArtificialFeature` that contains facilities for fish\nfarming, aquaculture, or commercial fishing operations.'
 note bottom of "Fishery": 'label:\nFishery'
 }
+package ies {
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+}
 "Fishery" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

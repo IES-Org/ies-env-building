@@ -1,26 +1,22 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-ext {
-class "Flow" << (C,#ccccff) ies:State >> #f5c720;text:000000
-}
 package building {
+class "MineralFuelFlow" << (2,#ccccff) building:NonRenewableEnergyCarrierFlow >> #f5c720;text:000000
 class "ClassOfEnergyCarrierFlow" << (2,#ccccff) ies:ClassOfElement >> #34a5eb;text:000000
 class "HeatingOilFlow" << (2,#ccccff) building:MineralFuelFlow >> #f5c720;text:000000
 class "NonRenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
-class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
-class "MineralFuelFlow" << (2,#ccccff) building:NonRenewableEnergyCarrierFlow >> #f5c720;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) ies:Flow >> #f5c720;text:000000
 note bottom of "HeatingOilFlow": 'label:\nHeating Oil Flow'
 note bottom of "HeatingOilFlow": 'comment:\nA `building:MineralFuelFlow` that consists of some\npetroleum-based oil that is typically used for fuelling\nheating systems'
 }
 package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Flow" << (I,#ccccff) >> #f5c720;text:000000
 }
-"HeatingOilFlow" -[#blue]up-|> "MineralFuelFlow"
-"Flow" -[#blue]up-|> "State"
 "EnergyCarrierFlow" -[#blue]up-|> "Flow"
-"MineralFuelFlow" -[#blue]up-|> "NonRenewableEnergyCarrierFlow"
 "NonRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"HeatingOilFlow" -[#blue]up-|> "MineralFuelFlow"
+"MineralFuelFlow" -[#blue]up-|> "NonRenewableEnergyCarrierFlow"
 "HeatingOilFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
 
 hide members

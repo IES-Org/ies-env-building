@@ -2,24 +2,20 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 class "ClassOfBuildingByBuiltStatus" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "Building" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 }
 package classification {
 class "OccupiedBuilding" << (2,#ccccff) building:Building >> #ebe134;text:000000
-note bottom of "OccupiedBuilding": 'comment:\nA Building that currently has one or more occupants'
 note bottom of "OccupiedBuilding": 'label:\nOccupied Building'
+note bottom of "OccupiedBuilding": 'comment:\nA Building that currently has one or more occupants'
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+package ies {
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
-"OccupiedBuilding" -[#blue]up-|> "Building"
-"ArtificialFeature" -[#blue]up-|> "Location"
-"OccupiedBuilding" -[#red,dashed]up-> "ClassOfBuildingByBuiltStatus"
 "Building" -[#blue]up-|> "ArtificialFeature"
+"OccupiedBuilding" -[#blue]up-|> "Building"
+"OccupiedBuilding" -[#red,dashed]up-> "ClassOfBuildingByBuiltStatus"
 
 hide members
 @enduml

@@ -1,25 +1,21 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package building {
+class "ClassOfBuildingUnitByDwellingType" << (C,#ccccff) building:ClassOfBuildingUnit >> #34a5eb;text:000000
+class "BuildingUnit" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+}
+package ies {
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+}
 package classification {
 class "Bungalow" << (2,#ccccff) building:BuildingUnit >> #ebe134;text:000000
 note bottom of "Bungalow": 'comment:\nA `building:BuildingUnit` that is a type of low-rise\nresidential building, typically consisting of a single story\nor a partial second story built into a sloped roof.\nBungalows are characterised by their compact layout, often\nfeaturing a broad, covered porch, wide eaves, and a\nlow-pitched roof.'
 note bottom of "Bungalow": 'label:\nBungalow'
 }
-package building {
-class "BuildingUnit" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfBuildingUnitByDwellingType" << (C,#ccccff) building:ClassOfBuildingUnit >> #34a5eb;text:000000
-}
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
 "BuildingUnit" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
-"Bungalow" -[#red,dashed]up-> "ClassOfBuildingUnitByDwellingType"
 "Bungalow" -[#blue]up-|> "BuildingUnit"
+"Bungalow" -[#red,dashed]up-> "ClassOfBuildingUnitByDwellingType"
 
 hide members
 @enduml

@@ -1,25 +1,21 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+}
+package building {
+class "Roofing" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfRoofingByCompassOrientation" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+}
 package classification {
 class "EastFacingRoofing" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
 note bottom of "EastFacingRoofing": 'label:\nEast Facing Roofing'
 note bottom of "EastFacingRoofing": 'comment:\nRoofing that faces east.'
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-package building {
-class "ClassOfRoofingByCompassOrientation" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
-class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-}
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-"ArtificialFeature" -[#blue]up-|> "Location"
-"EastFacingRoofing" -[#red,dashed]up-> "ClassOfRoofingByCompassOrientation"
-"Roofing" -[#blue]up-|> "ArtificialFeature"
 "EastFacingRoofing" -[#blue]up-|> "Roofing"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+"EastFacingRoofing" -[#red,dashed]up-> "ClassOfRoofingByCompassOrientation"
 
 hide members
 @enduml

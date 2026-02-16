@@ -6,16 +6,16 @@ class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
 }
 package building {
 class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
+class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
 class "ImproveFloorInsulation" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
 class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
-class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
 note bottom of "ImproveFloorInsulation": 'comment:\nA `building:EnergyEfficiencyProject` to enhance the thermal\ninsulation of floors in a building.'
 note bottom of "ImproveFloorInsulation": 'note:\nCoverage: Both. PAS/TM: Floor insulation; RdSAP: Floor\ninsulation.'
 note bottom of "ImproveFloorInsulation": 'label:\nImprove floor insulation'
 }
 "ConstructionProject" -[#blue]up-|> "Event"
-"RenovationProject" -[#blue]up-|> "ConstructionProject"
 "ImproveFloorInsulation" -[#blue]up-|> "EnergyEfficiencyProject"
+"RenovationProject" -[#blue]up-|> "ConstructionProject"
 "EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
 
 hide members

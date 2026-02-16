@@ -1,6 +1,5 @@
 PREFIX building: <http://informationexchangestandard.org/ont/ies/building/> 
 PREFIX ies: <http://informationexchangestandard.org/ont/ies/common/> 
-PREFIX ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> 
 PREFIX ex: <http://example.com/> 
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> 
 
@@ -91,7 +90,7 @@ WHERE {
    ?building ies:inPeriod ex:2020_2024 .
    ?member ies:isStateOf ?person_state .
    ?person_state a ?age_group .
-   ?age_group a ies-ext:ClassOfPersonStateByAge .
+   ?age_group a ies:ClassOfPersonStateByAge .
 }
 
 # 8. How many members were in the household who resided at 158 Constable Avenue from 2020 to 2024?
@@ -99,7 +98,7 @@ WHERE {
 SELECT ?number_of_members
 WHERE {
    ?members_class a ies:FiniteClassOfElement .
-   ?members_class ies-ext:eachMemberIsPartOf ?household .
+   ?members_class ies:eachMemberIsPartOf ?household .
    ?household ies:inPeriod ex:2020_2024 .
    ?household ies:residesIn ?building .
    ?building ies:isStateOf ex:158_Constable_Avenue .
@@ -111,9 +110,9 @@ WHERE {
 SELECT ?number_of_children
 WHERE {
    ?children_class a ies:FiniteClassOfElement .
-   ?children_class rdfs:subClassOf ies-ext:Child .
+   ?children_class rdfs:subClassOf ies:Child .
    ?children_class rdfs:subClassOf ?members_class .
-   ?members_class ies-ext:eachMemberIsPartOf ?household .
+   ?members_class ies:eachMemberIsPartOf ?household .
    ?household ies:inPeriod ex:2020_2024 .
    ?household ies:residesIn ?building .
    ?building ies:isStateOf ex:158_Constable_Avenue .

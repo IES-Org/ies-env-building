@@ -1,19 +1,15 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+}
 package building {
-class "Farmyard" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "Farmyard": 'comment:\nAn `ies-ext:ArtificialFeature` that is the central working\narea of a farm, typically containing agricultural buildings,\nstorage facilities, and livestock enclosures.'
+class "Farmyard" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+note bottom of "Farmyard": 'comment:\nAn `ies:ArtificialFeature` that is the central working area\nof a farm, typically containing agricultural buildings,\nstorage facilities, and livestock enclosures.'
 note bottom of "Farmyard": 'label:\nFarmyard'
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
 "Farmyard" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

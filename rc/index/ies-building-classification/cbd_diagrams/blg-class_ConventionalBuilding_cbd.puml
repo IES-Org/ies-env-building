@@ -1,25 +1,21 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
 package building {
+class "Building" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 class "ClassOfBuildingByRiskGrade" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
-class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+package ies {
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
 package classification {
 class "ConventionalBuilding" << (2,#ccccff) building:Building >> #ebe134;text:000000
-note bottom of "ConventionalBuilding": 'label:\nConventional Building'
 note bottom of "ConventionalBuilding": 'comment:\nA Building that is classified as conventional in terms of\nits risk grade, typically indicating standard construction\nmethods and materials without special risk considerations.'
+note bottom of "ConventionalBuilding": 'label:\nConventional Building'
 }
-"ArtificialFeature" -[#blue]up-|> "Location"
 "Building" -[#blue]up-|> "ArtificialFeature"
-"ConventionalBuilding" -[#blue]up-|> "Building"
 "ConventionalBuilding" -[#red,dashed]up-> "ClassOfBuildingByRiskGrade"
+"ConventionalBuilding" -[#blue]up-|> "Building"
 
 hide members
 @enduml

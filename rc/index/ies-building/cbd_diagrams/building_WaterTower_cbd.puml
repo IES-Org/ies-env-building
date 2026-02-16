@@ -2,20 +2,16 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
+class "Tower" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 class "WaterTower" << (C,#ccccff) building:Tower >> #ebe134;text:000000
-class "Tower" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "WaterTower": 'comment:\nA `building:Tower` that is a tall tower supporting a water\ntank to provide pressure and regulate supply.'
 note bottom of "WaterTower": 'label:\nWater Tower'
+note bottom of "WaterTower": 'comment:\nA `building:Tower` that is a tall tower supporting a water\ntank to provide pressure and regulate supply.'
 }
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-"Tower" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
 "WaterTower" -[#blue]up-|> "Tower"
+"Tower" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

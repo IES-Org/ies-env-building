@@ -1,27 +1,19 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-ext {
-class "Structure" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
-class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-}
 package building {
-class "ClassOfStructureByUse" << (C,#ccccff) ies-ext:ClassOfStructure >> #34a5eb;text:000000
-}
-package classification {
-class "CommercialDistributionOrStorageStructure" << (2,#ccccff) ies-ext:Structure >> #ebe134;text:000000
-note bottom of "CommercialDistributionOrStorageStructure": 'label:\nCommercial Distribution Or Storage Structure'
-note bottom of "CommercialDistributionOrStorageStructure": 'comment:\nA `ies-ext:Structure` that is primarily used for commercial\ndistribution or storage purposes, such as warehouses,\ndistribution centers, or logistics hubs.'
+class "ClassOfStructureByUse" << (C,#ccccff) ies:ClassOfStructure >> #34a5eb;text:000000
 }
 package ies {
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
-class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Structure" << (I,#ccccff) >> #ebe134;text:000000
 }
-"Structure" -[#blue]up-|> "StructureState"
-"StructureState" -[#blue]up-|> "State"
-"Structure" -[#blue]up-|> "Entity"
-"CommercialDistributionOrStorageStructure" -[#red,dashed]up-> "ClassOfStructureByUse"
+package classification {
+class "CommercialDistributionOrStorageStructure" << (2,#ccccff) ies:Structure >> #ebe134;text:000000
+note bottom of "CommercialDistributionOrStorageStructure": 'label:\nCommercial Distribution Or Storage Structure'
+note bottom of "CommercialDistributionOrStorageStructure": 'comment:\nA `ies:Structure` that is primarily used for commercial\ndistribution or storage purposes, such as warehouses,\ndistribution centers, or logistics hubs.'
+}
 "CommercialDistributionOrStorageStructure" -[#blue]up-|> "Structure"
+"CommercialDistributionOrStorageStructure" -[#red,dashed]up-> "ClassOfStructureByUse"
 
 hide members
 @enduml

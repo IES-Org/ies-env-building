@@ -1,19 +1,19 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
+}
 package building {
-class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
 class "CombustionVentilationAcceptable" << (C,#ccccff) building:AssessHeatingSystem >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
 class "AssessHeatingSystem" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
 note bottom of "CombustionVentilationAcceptable": 'comment:\nA `building:AssessHeatingSystem` establishing if the\nventilation for combustion processes is acceptable or not.'
 note bottom of "CombustionVentilationAcceptable": 'label:\nCombustion Ventilation Acceptable'
 }
-package ies {
-class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
-}
 "AssessHeatingSystem" -[#blue]up-|> "EnergyPerformanceAssessment"
-"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
 "CombustionVentilationAcceptable" -[#blue]up-|> "AssessHeatingSystem"
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
 
 hide members
 @enduml

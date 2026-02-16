@@ -12,10 +12,10 @@ package ies {
 class "Entity" << (I,#ccccff) >> #ebe134;text:000000
 class "State" << (I,#ccccff) >> #f5c720;text:000000
 }
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"TechnicalSystem" -[#blue]up-|> "Entity"
 "ElectricitySupplySystem" -[#blue]up-|> "TechnicalSystem"
 "TechnicalSystemState" -[#blue]up-|> "State"
-"TechnicalSystem" -[#blue]up-|> "Entity"
-"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
 
 hide members
 @enduml

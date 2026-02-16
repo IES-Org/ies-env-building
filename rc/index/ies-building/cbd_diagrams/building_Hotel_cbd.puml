@@ -1,18 +1,14 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
 package building {
-class "Hotel" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "Hotel": 'comment:\nAn `ies-ext:ArtificialFeature` that is a commercial\naccommodation facility providing lodging and related\nhospitality services.'
+class "Hotel" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+note bottom of "Hotel": 'comment:\nAn `ies:ArtificialFeature` that is a commercial\naccommodation facility providing lodging and related\nhospitality services.'
 note bottom of "Hotel": 'label:\nHotel'
 }
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
-"ArtificialFeature" -[#blue]up-|> "Location"
 "Hotel" -[#blue]up-|> "ArtificialFeature"
 
 hide members

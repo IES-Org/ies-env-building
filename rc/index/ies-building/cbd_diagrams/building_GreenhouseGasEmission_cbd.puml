@@ -3,18 +3,14 @@ skinparam linetype ortho
 top to bottom direction 
 package building {
 class "GreenhouseGasEmission" << (C,#ccccff) building:Emission >> #f5c720;text:000000
-class "Emission" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
-note bottom of "GreenhouseGasEmission": "comment:\nA `building:Emission` that consists of gases that have the\ntendency to trap heat in the Earth's atmosphere, hence\nrising its temperature"
+class "Emission" << (C,#ccccff) ies:Flow >> #f5c720;text:000000
 note bottom of "GreenhouseGasEmission": 'label:\nGreenhouse Gas Emission'
-}
-package ies-ext {
-class "Flow" << (C,#ccccff) ies:State >> #f5c720;text:000000
+note bottom of "GreenhouseGasEmission": "comment:\nA `building:Emission` that consists of gases that have the\ntendency to trap heat in the Earth's atmosphere, hence\nrising its temperature"
 }
 package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Flow" << (I,#ccccff) >> #f5c720;text:000000
 }
 "Emission" -[#blue]up-|> "Flow"
-"Flow" -[#blue]up-|> "State"
 "GreenhouseGasEmission" -[#blue]up-|> "Emission"
 
 hide members

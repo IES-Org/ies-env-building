@@ -2,17 +2,13 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
 package building {
-class "Underpass" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "Underpass" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+note bottom of "Underpass": "comment:\nAn `ies:ArtificialFeature` that provides a passage\nunderneath a road, railway, or other obstacle. Corresponds\nto OS NGD 'Underpass' classification in the\nstr-fts-compoundstructure-2 collection."
 note bottom of "Underpass": 'label:\nUnderpass'
-note bottom of "Underpass": "comment:\nAn `ies-ext:ArtificialFeature` that provides a passage\nunderneath a road, railway, or other obstacle. Corresponds\nto OS NGD 'Underpass' classification in the\nstr-fts-compoundstructure-2 collection."
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-"ArtificialFeature" -[#blue]up-|> "Location"
 "Underpass" -[#blue]up-|> "ArtificialFeature"
 
 hide members

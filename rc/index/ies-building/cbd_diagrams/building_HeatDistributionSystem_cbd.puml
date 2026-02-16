@@ -2,15 +2,15 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
 class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
 class "HeatDistributionSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
-note bottom of "HeatDistributionSystem": 'label:\nHeat Distribution System'
+class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
 note bottom of "HeatDistributionSystem": 'comment:\nA `building:TechnicalSystem` that is designed to be the\nsub-system of a central heating system that distributes the\nproduced heat across a structure unit or a group of\nstructure units in order to heat them up; it operates by\ncirculating a warm fluid as a medium for delivering heat'
+note bottom of "HeatDistributionSystem": 'label:\nHeat Distribution System'
 }
 package ies {
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
 class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
 }
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
 "TechnicalSystemState" -[#blue]up-|> "State"

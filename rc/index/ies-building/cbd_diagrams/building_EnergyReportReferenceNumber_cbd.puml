@@ -6,11 +6,11 @@ class "EnergyReportReferenceNumber" << (C,#ccccff) ies:Identifier >> #34a5eb;tex
 note bottom of "EnergyReportReferenceNumber": 'comment:\nAn `ies:Identifier` that is the report reference number\n(RRN) for Energy Performance Certificates & Recommendations\nreports, Action Plans, Display Energy Certificates &\nAdvisory Reports held on the Scottish Energy Performance\nCertificate Register.'
 note bottom of "EnergyReportReferenceNumber": 'label:\nEnergy Report Reference Number'
 }
-package https {
-class "" << (I,#ccccff) >> #eeeeee;text:000000
-}
 package ies {
 class "Identifier" << (I,#ccccff) >> #34a5eb;text:000000
+}
+package https {
+class "" << (I,#ccccff) >> #eeeeee;text:000000
 }
 "EnergyReportReferenceNumber" -[#blue]up-|> "Identifier"
 "EnergyReportReferenceNumber" --> "" : "seeAlso"

@@ -1,19 +1,19 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "UpperTierLocalAdministrativeRegion" << (C,#ccccff) building:UKLocalAdministrativeRegion >> #ebe134;text:000000
-class "UKLocalAdministrativeRegion" << (C,#ccccff) ies:RegionOfCountry >> #ebe134;text:000000
-class "UnitaryAuthorityRegion" << (C,#ccccff) building:UpperTierLocalAdministrativeRegion >> #ebe134;text:000000
-note bottom of "UnitaryAuthorityRegion": 'label:\nUnitary Authority Region'
-note bottom of "UnitaryAuthorityRegion": 'comment:\nA `building:UpperTierLocalAdministrativeRegion` whose\nadministration is responsible for all government functions\nand services in a given area; informally, a unitary\nauthority can be said to combine the functions of a county\ncouncil and those of a district council'
-}
 package ies {
 class "RegionOfCountry" << (I,#ccccff) >> #ebe134;text:000000
 }
-"UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
-"UpperTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
+package building {
+class "UKLocalAdministrativeRegion" << (C,#ccccff) ies:RegionOfCountry >> #ebe134;text:000000
+class "UpperTierLocalAdministrativeRegion" << (C,#ccccff) building:UKLocalAdministrativeRegion >> #ebe134;text:000000
+class "UnitaryAuthorityRegion" << (C,#ccccff) building:UpperTierLocalAdministrativeRegion >> #ebe134;text:000000
+note bottom of "UnitaryAuthorityRegion": 'comment:\nA `building:UpperTierLocalAdministrativeRegion` whose\nadministration is responsible for all government functions\nand services in a given area; informally, a unitary\nauthority can be said to combine the functions of a county\ncouncil and those of a district council'
+note bottom of "UnitaryAuthorityRegion": 'label:\nUnitary Authority Region'
+}
 "UnitaryAuthorityRegion" -[#blue]up-|> "UpperTierLocalAdministrativeRegion"
+"UpperTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
+"UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
 
 hide members
 @enduml

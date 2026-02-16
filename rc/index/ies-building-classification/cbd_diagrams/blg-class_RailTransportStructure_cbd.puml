@@ -2,26 +2,18 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "ClassOfStructureByUse" << (C,#ccccff) ies-ext:ClassOfStructure >> #34a5eb;text:000000
-}
-package ies-ext {
-class "Structure" << (C,#ccccff) ies-ext:StructureState >> #ebe134;text:000000
-class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-}
-package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "ClassOfStructureByUse" << (C,#ccccff) ies:ClassOfStructure >> #34a5eb;text:000000
 }
 package classification {
-class "RailTransportStructure" << (2,#ccccff) ies-ext:Structure >> #ebe134;text:000000
-note bottom of "RailTransportStructure": 'comment:\nA `ies-ext:Structure` that is primarily used for rail\ntransport purposes, such as railway stations, rail yards, or\nmaintenance depots.'
+class "RailTransportStructure" << (2,#ccccff) ies:Structure >> #ebe134;text:000000
+note bottom of "RailTransportStructure": 'comment:\nA `ies:Structure` that is primarily used for rail transport\npurposes, such as railway stations, rail yards, or\nmaintenance depots.'
 note bottom of "RailTransportStructure": 'label:\nRail Transport Structure'
 }
-"Structure" -[#blue]up-|> "Entity"
+package ies {
+class "Structure" << (I,#ccccff) >> #ebe134;text:000000
+}
 "RailTransportStructure" -[#blue]up-|> "Structure"
 "RailTransportStructure" -[#red,dashed]up-> "ClassOfStructureByUse"
-"Structure" -[#blue]up-|> "StructureState"
-"StructureState" -[#blue]up-|> "State"
 
 hide members
 @enduml

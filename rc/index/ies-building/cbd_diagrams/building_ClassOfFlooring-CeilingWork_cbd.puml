@@ -2,22 +2,14 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
-class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
-}
-package ies-ext {
-class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (I,#ccccff) >> #34a5eb;text:000000
 }
 package building {
-class "ClassOfFlooring-CeilingWork" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
-note bottom of "ClassOfFlooring-CeilingWork": 'label:\nClass Of Flooring-Ceiling Work'
+class "ClassOfFlooring-CeilingWork" << (C,#ccccff) ies:ClassOfArtificialFeature >> #34a5eb;text:000000
 note bottom of "ClassOfFlooring-CeilingWork": 'comment:\nThe powertype of `building:Roofing-CeilingWork`. Instances\nof this class provide orthogonal categorisations of\nflooring-ceiling work extents, such as by construction\nmethod, acoustic rating, or fire resistance.'
+note bottom of "ClassOfFlooring-CeilingWork": 'label:\nClass Of Flooring-Ceiling Work'
 }
-"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
-"ClassOfLocation" -[#blue]up-|> "ClassOfState"
 "ClassOfFlooring-CeilingWork" -[#blue]up-|> "ClassOfArtificialFeature"
-"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
 
 hide members
 @enduml

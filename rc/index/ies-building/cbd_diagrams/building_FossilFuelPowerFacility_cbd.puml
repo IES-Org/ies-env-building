@@ -1,21 +1,17 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
 package building {
-class "FossilFuelPowerFacility" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "FossilFuelPowerFacility": 'altLabel:\nOil Fired Power Generation Complex'
+class "FossilFuelPowerFacility" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 note bottom of "FossilFuelPowerFacility": 'altLabel:\nCoal Power Station'
+note bottom of "FossilFuelPowerFacility": 'altLabel:\nOil Fired Power Generation Complex'
+note bottom of "FossilFuelPowerFacility": 'comment:\nAn `ies:ArtificialFeature` that contains facilities for\ngenerating electricity from fossil fuels such as coal, oil,\nor natural gas.'
 note bottom of "FossilFuelPowerFacility": 'label:\nFossil Fuel Power Facility'
-note bottom of "FossilFuelPowerFacility": 'comment:\nAn `ies-ext:ArtificialFeature` that contains facilities for\ngenerating electricity from fossil fuels such as coal, oil,\nor natural gas.'
 }
 "FossilFuelPowerFacility" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

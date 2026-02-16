@@ -1,20 +1,16 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
 package building {
-class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
 class "Pagoda" << (C,#ccccff) building:Building >> #ebe134;text:000000
-note bottom of "Pagoda": 'label:\nPagoda'
+class "Building" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 note bottom of "Pagoda": 'comment:\nA `building:Building` that is a multi‑storey structure with\nornamental roofs at each level, stylistically derived from\nfrom East and South East Asia temple forms.'
+note bottom of "Pagoda": 'label:\nPagoda'
 }
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
 "Pagoda" -[#blue]up-|> "Building"
-"ArtificialFeature" -[#blue]up-|> "Location"
 "Building" -[#blue]up-|> "ArtificialFeature"
 
 hide members

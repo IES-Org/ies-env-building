@@ -5,8 +5,8 @@ package building {
 class "AssessRoofInsulationThickness" << (C,#ccccff) building:AssessPerformanceOfInsulation >> #FFC0CB;text:000000
 class "AssessPerformanceOfInsulation" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
 class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
-note bottom of "AssessRoofInsulationThickness": 'comment:\nA `building:AssessPerformanceOfInsulation` that assesses the\nthe thickness of roof insulation of a\n`building:StructureOrBuildingUnit'
 note bottom of "AssessRoofInsulationThickness": 'label:\nAssess Roof Insulation Thickness'
+note bottom of "AssessRoofInsulationThickness": 'comment:\nA `building:AssessPerformanceOfInsulation` that assesses the\nthe thickness of roof insulation of a\n`building:StructureOrBuildingUnit'
 }
 package ies {
 class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000

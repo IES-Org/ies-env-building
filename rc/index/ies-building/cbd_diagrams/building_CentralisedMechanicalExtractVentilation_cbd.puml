@@ -2,22 +2,22 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
+class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
 class "CentralisedMechanicalExtractVentilation" << (C,#ccccff) building:VentilationSystem >> #ebe134;text:000000
 class "VentilationSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
-class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
-class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-note bottom of "CentralisedMechanicalExtractVentilation": 'comment:\nA `building:VentilationSystem` that has centralised the\nmechanical systems required to extract air.'
 note bottom of "CentralisedMechanicalExtractVentilation": 'label:\nCentralised Mechanical Extract Ventilation'
 note bottom of "CentralisedMechanicalExtractVentilation": 'altLabel:\nCentralised MEV'
+note bottom of "CentralisedMechanicalExtractVentilation": 'comment:\nA `building:VentilationSystem` that has centralised the\nmechanical systems required to extract air.'
 }
 package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
 class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (I,#ccccff) >> #f5c720;text:000000
 }
-"TechnicalSystem" -[#blue]up-|> "Entity"
-"CentralisedMechanicalExtractVentilation" -[#blue]up-|> "VentilationSystem"
-"VentilationSystem" -[#blue]up-|> "TechnicalSystem"
 "TechnicalSystemState" -[#blue]up-|> "State"
+"CentralisedMechanicalExtractVentilation" -[#blue]up-|> "VentilationSystem"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"VentilationSystem" -[#blue]up-|> "TechnicalSystem"
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
 
 hide members

@@ -1,18 +1,14 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+}
 package building {
-class "Pier" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "Pier": "comment:\nAn `ies-ext:ArtificialFeature` that is a raised platform\nstructure extending from the shore over water, used for\nmooring boats, fishing, or as a promenade. Corresponds to OS\nNGD 'Pier' classification in the str-fts-compoundstructure-2\ncollection."
+class "Pier" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+note bottom of "Pier": "comment:\nAn `ies:ArtificialFeature` that is a raised platform\nstructure extending from the shore over water, used for\nmooring boats, fishing, or as a promenade. Corresponds to OS\nNGD 'Pier' classification in the str-fts-compoundstructure-2\ncollection."
 note bottom of "Pier": 'label:\nPier'
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-"ArtificialFeature" -[#blue]up-|> "Location"
 "Pier" -[#blue]up-|> "ArtificialFeature"
 
 hide members

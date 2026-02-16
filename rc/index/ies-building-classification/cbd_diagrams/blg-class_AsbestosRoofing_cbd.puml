@@ -1,11 +1,8 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
 package building {
-class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "Roofing" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 class "ClassOfRoofingByMaterial" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
 }
 package classification {
@@ -14,10 +11,9 @@ note bottom of "AsbestosRoofing": 'comment:\nA roofing that is made of tiles or 
 note bottom of "AsbestosRoofing": 'label:\nAsbestos Roofing'
 }
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
 "AsbestosRoofing" -[#blue]up-|> "Roofing"
-"ArtificialFeature" -[#blue]up-|> "Location"
 "Roofing" -[#blue]up-|> "ArtificialFeature"
 "AsbestosRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
 

@@ -1,24 +1,24 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+}
 package building {
-class "VentilationSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
 class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
 class "PassiveStackVentilation" << (C,#ccccff) building:VentilationSystem >> #ebe134;text:000000
-class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
-note bottom of "PassiveStackVentilation": 'altLabel:\nPSV'
+class "VentilationSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
 note bottom of "PassiveStackVentilation": 'comment:\nA `building:VentilationSystem` that ses differences in air\ntemperature and pressure to move stale air out of a building\nand draw in fresh air—without the need for mechanical fans.'
 note bottom of "PassiveStackVentilation": 'label:\nPassive Stack Ventilation'
+note bottom of "PassiveStackVentilation": 'altLabel:\nPSV'
 }
-package ies {
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
-class "State" << (I,#ccccff) >> #f5c720;text:000000
-}
-"VentilationSystem" -[#blue]up-|> "TechnicalSystem"
-"TechnicalSystem" -[#blue]up-|> "Entity"
 "TechnicalSystemState" -[#blue]up-|> "State"
 "PassiveStackVentilation" -[#blue]up-|> "VentilationSystem"
+"VentilationSystem" -[#blue]up-|> "TechnicalSystem"
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"TechnicalSystem" -[#blue]up-|> "Entity"
 
 hide members
 @enduml
