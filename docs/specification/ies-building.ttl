@@ -1,7 +1,6 @@
 @prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
-@prefix ies: <http://informationexchangestandard.org/ont/ies/extension/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -671,8 +670,8 @@ building:Couple a rdfs:Class ;
 building:CouplePartner a rdfs:Class ;
     rdfs:label "Couple Partner"@en-gb ;
     rdfs:comment "A person state who is member of a couple"@en-gb ;
-    rdfs:subClassOf ies:PersonState,
-        ies:Member .
+    rdfs:subClassOf ies:Member,
+        ies:PersonState .
 
 building:Crematorium a rdfs:Class ;
     rdfs:label "Crematorium"@en-gb ;
@@ -1005,8 +1004,8 @@ building:FamilyUnit a rdfs:Class ;
 building:FamilyUnitMember a rdfs:Class ;
     rdfs:label "Family Unit Member"@en-gb ;
     rdfs:comment "A person state who is member of a family unit"@en-gb ;
-    rdfs:subClassOf ies:PersonState,
-        ies:Member .
+    rdfs:subClassOf ies:Member,
+        ies:PersonState .
 
 building:FanCoilUnit a rdfs:Class ;
     rdfs:label "Fan Coil Unit"@en-gb ;
@@ -1432,8 +1431,8 @@ building:Lodger a rdfs:Class ;
     rdfs:comment """A member of a household who (i) does not own the building or building unit, and (ii) resides at the building or building unit sharing the common areas and the kitchen facilities with one or more of the owners
    
 Note: in the United Kingdom, lodging is regulated by lodger agreements, which are different from tenancy agreements; lodgers typically enjoy less legal protection compared to tenants"""@en-gb ;
-    rdfs:subClassOf ies:PersonState,
-        ies:Member .
+    rdfs:subClassOf ies:Member,
+        ies:PersonState .
 
 building:LowWindDrivenRainLocation a rdfs:Class ;
     rdfs:label "Exposure Zone 1 (sheltered/low)"@en-gb ;
