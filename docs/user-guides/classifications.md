@@ -210,8 +210,6 @@ We provide the following built-in values:
 
 - blg-class:ConcreteWalling
 
-- blg-class:StoneWalling
-
 
 
 
@@ -235,6 +233,8 @@ We provide the following built-in values:
 
 We provide the following built-in values:
 
+
+- blg-class:StoneWalling
 
 - blg-class:LimestoneWalling
 
@@ -261,8 +261,6 @@ We provide the following built-in values:
 
 We provide the following built-in values:
 
-
-- blg-class:StoneOrLimestoneWalling
 
 - blg-class:SandstoneWalling
 
@@ -555,7 +553,7 @@ We provide the following built-in values:
 ### building:ClassOfBuildingUnitByDwellingType
 
 
-**label:** Accommodation Type
+**label:** Dwelling Type
 
 **comment:** The powertype of `building:BuildingUnit` that defines the dwelling type of a Building Unit.
 
@@ -682,13 +680,13 @@ We provide the following built-in values:
 We provide the following built-in values:
 
 
-- building:SolarElectricityFlow
-
 - building:GeothermalElectricityFlow
 
-- building:WindGeneratedElectricityFlow
-
 - building:HydroElectricityFlow
+
+- building:NuclearElectricityFlow
+
+- building:FossilElectricityFlow
 
 
 
@@ -1008,10 +1006,6 @@ We provide the following built-in values:
 
 - building:MineralFuelFlow
 
-- building:NuclearElectricityFlow
-
-- building:FossilElectricityFlow
-
 
 
 
@@ -1065,6 +1059,10 @@ We provide the following built-in values:
 - building:WoodFlow
 
 - building:BiofuelFlow
+
+- building:SolarElectricityFlow
+
+- building:WindGeneratedElectricityFlow
 
 
 
@@ -1371,6 +1369,8 @@ We provide the following built-in values:
 
 - blg-class:MasonryWalling
 
+- blg-class:StoneOrLimestoneWalling
+
 - blg-class:TimberFrameWalling
 
 - blg-class:SteelFrameWalling
@@ -1527,88 +1527,6 @@ We provide the following built-in values:
 
 
 
-## ies:Organisation
-
-
-
-**label:** Organisation
-
-**comment:** A ResponsibleActor that is a group of people formed for one or more of purposes – e.g. government organisations, educational organisations, terrorists organisations, religious organisations, etc.
-
-
-
-### ies:ClassOfOrganisation
-
-
-**label:** Class Of Organisation
-
-**comment:** The set of all subclasses of `ies:Organisation`.
-
-
-We provide the following built-in values:
-
-
-- ies:Family
-
-
-
-
-## ies:PersonState
-
-
-
-**label:** Person State
-
-**comment:** A temporal state of a Person
-
-
-
-### ies:ClassOfPersonStateByAge
-
-
-**label:** Class Of Person State By Age
-
-**comment:** A class of person states that groups person states according to their age
-
-
-We provide the following built-in values:
-
-
-- ies:Adult
-
-- ies:Child
-
-
-
-
-## ies:ResponsibleActorState
-
-
-
-**label:** Responsible Actor State
-
-**comment:** A temporal state of a ResponsibleActor
-
-Note:  this is the superclass of ResponsibleActor (the whole life person or organisation) because the whole-life state is just a special case of a ResponsibleActorState. This pattern is true for all states. 
-
-
-
-### ies:ClassOfResponsibleActorState
-
-
-**label:** Class Of Responsible Actor State
-
-**comment:** A ClassOfState that is the powertype of ResponsibleActorState 
-
-
-We provide the following built-in values:
-
-
-- ies:Member
-
-
-
-
 ## None
 
 
@@ -1616,47 +1534,6 @@ We provide the following built-in values:
 **label:** None
 
 **comment:** None
-
-
-
-### building:SAPRatingValue
-
-
-**label:** SAP Rating Value
-
-**comment:** A `ies:QuantityValue` that is the result of the SAP Rating Calculation
-
-
-We provide the following built-in values:
-
-
-- _:n4b8fc52b53d8417790d6353674d1e4c0b2
-
-- _:n4b8fc52b53d8417790d6353674d1e4c0b3
-
-- _:n4b8fc52b53d8417790d6353674d1e4c0b5
-
-- _:n4b8fc52b53d8417790d6353674d1e4c0b6
-
-- _:n4b8fc52b53d8417790d6353674d1e4c0b8
-
-- _:n4b8fc52b53d8417790d6353674d1e4c0b9
-
-- _:n4b8fc52b53d8417790d6353674d1e4c0b11
-
-- _:n4b8fc52b53d8417790d6353674d1e4c0b12
-
-- _:n4b8fc52b53d8417790d6353674d1e4c0b14
-
-- _:n4b8fc52b53d8417790d6353674d1e4c0b15
-
-- _:n4b8fc52b53d8417790d6353674d1e4c0b17
-
-- _:n4b8fc52b53d8417790d6353674d1e4c0b18
-
-- _:n4b8fc52b53d8417790d6353674d1e4c0b20
-
-- _:n4b8fc52b53d8417790d6353674d1e4c0b21
 
 
 
