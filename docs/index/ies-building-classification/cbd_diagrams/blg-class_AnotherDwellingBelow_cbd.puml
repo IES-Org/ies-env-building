@@ -1,25 +1,21 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package classification {
+class "AnotherDwellingBelow" << (2,#ccccff) building:Flooring-CeilingWork >> #ebe134;text:000000
+note bottom of "AnotherDwellingBelow": 'label:\nAnother Dwelling Below'
+note bottom of "AnotherDwellingBelow": 'comment:\nA Flooring–Ceiling adjacency condition where another\ndwelling is located below'
+}
+package ies {
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+}
 package building {
 class "ClassOfFlooring-CeilingWorkByVerticalAdjacency" << (C,#ccccff) building:ClassOfFlooring-CeilingWork >> #34a5eb;text:000000
 class "Flooring-CeilingWork" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 }
-package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-package classification {
-class "AnotherDwellingBelow" << (2,#ccccff) building:Flooring-CeilingWork >> #ebe134;text:000000
-note bottom of "AnotherDwellingBelow": 'comment:\nA Flooring–Ceiling adjacency condition where another\ndwelling is located below'
-note bottom of "AnotherDwellingBelow": 'label:\nAnother Dwelling Below'
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
+"Flooring-CeilingWork" -[#blue]up-|> "ArtificialFeature"
 "AnotherDwellingBelow" -[#red,dashed]up-> "ClassOfFlooring-CeilingWorkByVerticalAdjacency"
 "AnotherDwellingBelow" -[#blue]up-|> "Flooring-CeilingWork"
-"ArtificialFeature" -[#blue]up-|> "Location"
-"Flooring-CeilingWork" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

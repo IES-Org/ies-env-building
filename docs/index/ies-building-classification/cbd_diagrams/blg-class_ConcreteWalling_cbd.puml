@@ -1,27 +1,23 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+package building {
+class "Walling" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfWallingByMaterial" << (C,#ccccff) building:ClassOfWalling >> #34a5eb;text:000000
 }
 package classification {
-class "ConcreteWalling" << (2,#ccccff) classification:MasonryWalling >> #ebe134;text:000000
 class "MasonryWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
-note bottom of "ConcreteWalling": 'comment:\nA walling that is made of blocks or panels of concrete'
+class "ConcreteWalling" << (2,#ccccff) classification:MasonryWalling >> #ebe134;text:000000
 note bottom of "ConcreteWalling": 'label:\nConcrete Walling'
+note bottom of "ConcreteWalling": 'comment:\nA walling that is made of blocks or panels of concrete'
 }
-package building {
-class "ClassOfWallingByMaterial" << (C,#ccccff) building:ClassOfWalling >> #34a5eb;text:000000
-class "Walling" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+package ies {
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
-"ArtificialFeature" -[#blue]up-|> "Location"
+"MasonryWalling" -[#blue]up-|> "Walling"
 "ConcreteWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
 "ConcreteWalling" -[#blue]up-|> "MasonryWalling"
 "Walling" -[#blue]up-|> "ArtificialFeature"
-"MasonryWalling" -[#blue]up-|> "Walling"
 
 hide members
 @enduml

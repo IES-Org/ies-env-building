@@ -1,20 +1,16 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+}
 package building {
 class "VehicleChargingSite" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-note bottom of "VehicleChargingSite": 'altLabel:\nEV Charging Station'
 note bottom of "VehicleChargingSite": 'label:\nVehicle Charging Site'
+note bottom of "VehicleChargingSite": 'altLabel:\nEV Charging Station'
 note bottom of "VehicleChargingSite": 'comment:\nAn `ies:ArtificialFeature` that contains facilities for\ncharging electric vehicles.'
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
 "VehicleChargingSite" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

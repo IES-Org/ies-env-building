@@ -4,16 +4,12 @@ top to bottom direction
 package building {
 class "SolarPowerFacility" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 note bottom of "SolarPowerFacility": 'label:\nSolar Power Facility'
-note bottom of "SolarPowerFacility": 'comment:\nAn `ies:ArtificialFeature` that contains photovoltaic\narrays or solar thermal equipment for electricity\ngeneration.'
+note bottom of "SolarPowerFacility": 'comment:\nAn `ies:ArtificialFeature` that contains photovoltaic arrays\nor solar thermal equipment for electricity generation.'
 }
 package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
 "SolarPowerFacility" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

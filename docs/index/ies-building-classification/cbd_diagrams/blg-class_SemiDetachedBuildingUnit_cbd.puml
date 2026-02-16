@@ -1,25 +1,21 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "ClassOfBuildingUnitByBuiltForm" << (C,#ccccff) building:ClassOfBuildingUnit >> #34a5eb;text:000000
-class "BuildingUnit" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-}
 package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+}
+package building {
+class "BuildingUnit" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfBuildingUnitByBuiltForm" << (C,#ccccff) building:ClassOfBuildingUnit >> #34a5eb;text:000000
 }
 package classification {
 class "SemiDetachedBuildingUnit" << (2,#ccccff) building:BuildingUnit >> #ebe134;text:000000
-note bottom of "SemiDetachedBuildingUnit": 'comment:\nA Building Unit that is a residence sharing one common wall\nwith another residence.'
 note bottom of "SemiDetachedBuildingUnit": 'label:\nSemi-Detached Building Unit'
+note bottom of "SemiDetachedBuildingUnit": 'comment:\nA Building Unit that is a residence sharing one common wall\nwith another residence.'
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-"ArtificialFeature" -[#blue]up-|> "Location"
-"SemiDetachedBuildingUnit" -[#blue]up-|> "BuildingUnit"
-"SemiDetachedBuildingUnit" -[#red,dashed]up-> "ClassOfBuildingUnitByBuiltForm"
 "BuildingUnit" -[#blue]up-|> "ArtificialFeature"
+"SemiDetachedBuildingUnit" -[#red,dashed]up-> "ClassOfBuildingUnitByBuiltForm"
+"SemiDetachedBuildingUnit" -[#blue]up-|> "BuildingUnit"
 
 hide members
 @enduml

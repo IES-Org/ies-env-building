@@ -1,27 +1,19 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
-}
-package ies {
-class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-class "Structure" << (C,#ccccff) ies:StructureState >> #ebe134;text:000000
-}
-package classification {
-class "HospitalityAndTemporaryStayStructure" << (2,#ccccff) ies:Structure >> #ebe134;text:000000
-note bottom of "HospitalityAndTemporaryStayStructure": 'comment:\nA `ies:Structure` that is primarily used for hospitality\nor temporary accommodation purposes, such as hotels, motels,\nor guesthouses.'
-note bottom of "HospitalityAndTemporaryStayStructure": 'label:\nHospitality And Temporary Stay Structure'
-}
 package building {
 class "ClassOfStructureByUse" << (C,#ccccff) ies:ClassOfStructure >> #34a5eb;text:000000
 }
-"StructureState" -[#blue]up-|> "State"
+package ies {
+class "Structure" << (I,#ccccff) >> #ebe134;text:000000
+}
+package classification {
+class "HospitalityAndTemporaryStayStructure" << (2,#ccccff) ies:Structure >> #ebe134;text:000000
+note bottom of "HospitalityAndTemporaryStayStructure": 'label:\nHospitality And Temporary Stay Structure'
+note bottom of "HospitalityAndTemporaryStayStructure": 'comment:\nA `ies:Structure` that is primarily used for hospitality or\ntemporary accommodation purposes, such as hotels, motels, or\nguesthouses.'
+}
 "HospitalityAndTemporaryStayStructure" -[#red,dashed]up-> "ClassOfStructureByUse"
-"Structure" -[#blue]up-|> "Entity"
 "HospitalityAndTemporaryStayStructure" -[#blue]up-|> "Structure"
-"Structure" -[#blue]up-|> "StructureState"
 
 hide members
 @enduml

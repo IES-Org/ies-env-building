@@ -1,24 +1,20 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package classification {
-class "MetalCladWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
-note bottom of "MetalCladWalling": 'label:\nMetal-Cladded Walling'
-note bottom of "MetalCladWalling": 'comment:\nA walling that is cladded with sheets or panels of metal'
+package ies {
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
 package building {
 class "Walling" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 class "ClassOfWallingByMaterial" << (C,#ccccff) building:ClassOfWalling >> #34a5eb;text:000000
 }
-package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+package classification {
+class "MetalCladWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
+note bottom of "MetalCladWalling": 'label:\nMetal-Cladded Walling'
+note bottom of "MetalCladWalling": 'comment:\nA walling that is cladded with sheets or panels of metal'
 }
 "MetalCladWalling" -[#blue]up-|> "Walling"
 "Walling" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
 "MetalCladWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
 
 hide members

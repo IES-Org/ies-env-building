@@ -2,22 +2,18 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "CivilPartner" << (C,#ccccff) building:CouplePartner >> #f5c720;text:000000
 class "CouplePartner" << (C,#ccccff) ies:Member >> #f5c720;text:000000
-note bottom of "CivilPartner": 'label:\nCivil Partner'
+class "CivilPartner" << (C,#ccccff) building:CouplePartner >> #f5c720;text:000000
 note bottom of "CivilPartner": 'comment:\nA couple partner who is member of a civil partnership'
+note bottom of "CivilPartner": 'label:\nCivil Partner'
 }
 package ies {
-class "Member" << (2,#ccccff) ies:ResponsibleActorState >> #f5c720;text:000000
-}
-package ies {
-class "ResponsibleActorState" << (I,#ccccff) >> #f5c720;text:000000
+class "Member" << (I,#ccccff) >> #f5c720;text:000000
 class "PersonState" << (I,#ccccff) >> #f5c720;text:000000
 }
-"CouplePartner" -[#blue]up-|> "Member"
-"Member" -[#blue]up-|> "ResponsibleActorState"
-"CouplePartner" -[#blue]up-|> "PersonState"
 "CivilPartner" -[#blue]up-|> "CouplePartner"
+"CouplePartner" -[#blue]up-|> "PersonState"
+"CouplePartner" -[#blue]up-|> "Member"
 
 hide members
 @enduml

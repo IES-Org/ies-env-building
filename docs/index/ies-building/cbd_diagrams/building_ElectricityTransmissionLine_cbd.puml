@@ -2,17 +2,13 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
 package building {
 class "ElectricityTransmissionLine" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-note bottom of "ElectricityTransmissionLine": 'label:\nElectricity Transmission Line'
 note bottom of "ElectricityTransmissionLine": "comment:\nAn `ies:ArtificialFeature` comprising conductors and\nsupporting infrastructure used for the bulk transmission of\nelectrical power at high voltages over long distances.\nCorresponds to OS NGD 'Electricity Transmission Lines'\nclassification in the str-fts-structureline-1 collection."
+note bottom of "ElectricityTransmissionLine": 'label:\nElectricity Transmission Line'
 }
-"ArtificialFeature" -[#blue]up-|> "Location"
 "ElectricityTransmissionLine" -[#blue]up-|> "ArtificialFeature"
 
 hide members

@@ -1,27 +1,19 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Structure" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
-class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-}
-package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
-}
-package classification {
-class "CommercialOtherStructure" << (2,#ccccff) ies:Structure >> #ebe134;text:000000
-note bottom of "CommercialOtherStructure": 'comment:\nA `ies:Structure` that is used for commercial purposes\nnot specifically classified under other categories.'
-note bottom of "CommercialOtherStructure": 'label:\nCommercial Other Structure'
-}
 package building {
 class "ClassOfStructureByUse" << (C,#ccccff) ies:ClassOfStructure >> #34a5eb;text:000000
 }
+package ies {
+class "Structure" << (I,#ccccff) >> #ebe134;text:000000
+}
+package classification {
+class "CommercialOtherStructure" << (2,#ccccff) ies:Structure >> #ebe134;text:000000
+note bottom of "CommercialOtherStructure": 'label:\nCommercial Other Structure'
+note bottom of "CommercialOtherStructure": 'comment:\nA `ies:Structure` that is used for commercial purposes not\nspecifically classified under other categories.'
+}
 "CommercialOtherStructure" -[#red,dashed]up-> "ClassOfStructureByUse"
 "CommercialOtherStructure" -[#blue]up-|> "Structure"
-"Structure" -[#blue]up-|> "StructureState"
-"StructureState" -[#blue]up-|> "State"
-"Structure" -[#blue]up-|> "Entity"
 
 hide members
 @enduml

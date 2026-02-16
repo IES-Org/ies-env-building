@@ -2,16 +2,16 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "ClassOfHousehold" << (C,#ccccff) building:ClassOfElement >> #eeeeee;text:000000
 class "Household" << (C,#ccccff) ies:ResponsibleActor >> #ebe134;text:000000
+class "ClassOfHousehold" << (C,#ccccff) building:ClassOfElement >> #eeeeee;text:000000
 note bottom of "Household": 'comment:\nA responsible actor that consists of all and only the person\nstates - possibly one - who resides at the same building\nunit and share the common areas and kitchen facilities; a\nhousehold that consists of only one person state is\nidentical to that person state, whereas a household that\nconsists of two or more person states is an organisation'
 note bottom of "Household": 'label:\nHousehold'
 }
 package ies {
 class "ResponsibleActor" << (I,#ccccff) >> #ebe134;text:000000
 }
-"Household" -[#red,thickness=2]up-> "ClassOfHousehold"
 "Household" -[#blue]up-|> "ResponsibleActor"
+"Household" -[#red,thickness=2]up-> "ClassOfHousehold"
 
 hide members
 @enduml

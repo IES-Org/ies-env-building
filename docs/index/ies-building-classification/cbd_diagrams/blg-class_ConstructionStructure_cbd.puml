@@ -1,27 +1,19 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package classification {
+class "ConstructionStructure" << (2,#ccccff) ies:Structure >> #ebe134;text:000000
+note bottom of "ConstructionStructure": 'label:\nConstruction Structure'
+note bottom of "ConstructionStructure": 'comment:\nA `ies:Structure` that is actively involved in the\nconstruction process, such as scaffolding, cranes, or\ntemporary buildings used on construction sites.'
+}
+package ies {
+class "Structure" << (I,#ccccff) >> #ebe134;text:000000
+}
 package building {
 class "ClassOfStructureByUse" << (C,#ccccff) ies:ClassOfStructure >> #34a5eb;text:000000
 }
-package ies {
-class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-class "Structure" << (C,#ccccff) ies:StructureState >> #ebe134;text:000000
-}
-package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
-}
-package classification {
-class "ConstructionStructure" << (2,#ccccff) ies:Structure >> #ebe134;text:000000
-note bottom of "ConstructionStructure": 'comment:\nA `ies:Structure` that is actively involved in the\nconstruction process, such as scaffolding, cranes, or\ntemporary buildings used on construction sites.'
-note bottom of "ConstructionStructure": 'label:\nConstruction Structure'
-}
-"Structure" -[#blue]up-|> "Entity"
-"ConstructionStructure" -[#blue]up-|> "Structure"
 "ConstructionStructure" -[#red,dashed]up-> "ClassOfStructureByUse"
-"StructureState" -[#blue]up-|> "State"
-"Structure" -[#blue]up-|> "StructureState"
+"ConstructionStructure" -[#blue]up-|> "Structure"
 
 hide members
 @enduml

@@ -1,22 +1,22 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
-class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
-class "InstallSolarPhotovoltaics" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
-class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
-note bottom of "InstallSolarPhotovoltaics": 'note:\nCoverage: Both. PAS/TM: Micro-Generation; RdSAP: Solar PV\nimprovement.'
-note bottom of "InstallSolarPhotovoltaics": 'comment:\nA `building:EnergyEfficiencyProject` to install solar\nphotovoltaic (PV) panels in a building.'
-note bottom of "InstallSolarPhotovoltaics": 'label:\nInstall solar photovoltaics (PV)'
-}
 package ies {
 class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
 }
+package building {
+class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
+class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
+class "InstallSolarPhotovoltaics" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
+class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
+note bottom of "InstallSolarPhotovoltaics": 'note:\nCoverage: Both. PAS/TM: Micro-Generation; RdSAP: Solar PV\nimprovement.'
+note bottom of "InstallSolarPhotovoltaics": 'label:\nInstall solar photovoltaics (PV)'
+note bottom of "InstallSolarPhotovoltaics": 'comment:\nA `building:EnergyEfficiencyProject` to install solar\nphotovoltaic (PV) panels in a building.'
+}
 "RenovationProject" -[#blue]up-|> "ConstructionProject"
+"InstallSolarPhotovoltaics" -[#blue]up-|> "EnergyEfficiencyProject"
 "EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
 "ConstructionProject" -[#blue]up-|> "Event"
-"InstallSolarPhotovoltaics" -[#blue]up-|> "EnergyEfficiencyProject"
 
 hide members
 @enduml

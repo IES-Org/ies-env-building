@@ -2,17 +2,17 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "ConstituencyRegion" << (C,#ccccff) ies:RegionOfCountry >> #ebe134;text:000000
 class "DevolvedParliamentConstituencyRegion" << (C,#ccccff) building:ConstituencyRegion >> #ebe134;text:000000
 class "SeneddConstituencyRegion" << (C,#ccccff) building:DevolvedParliamentConstituencyRegion >> #ebe134;text:000000
+class "ConstituencyRegion" << (C,#ccccff) ies:RegionOfCountry >> #ebe134;text:000000
 note bottom of "SeneddConstituencyRegion": 'comment:\nA `building:ConstituencyRegion` that is instituted for\nelecting one member of the Welsh Parliament (aka Senedd\nCymru) in each Senedd election'
 note bottom of "SeneddConstituencyRegion": 'label:\nSenedd Constituency Region'
 }
 package ies {
 class "RegionOfCountry" << (I,#ccccff) >> #ebe134;text:000000
 }
-"ConstituencyRegion" -[#blue]up-|> "RegionOfCountry"
 "DevolvedParliamentConstituencyRegion" -[#blue]up-|> "ConstituencyRegion"
+"ConstituencyRegion" -[#blue]up-|> "RegionOfCountry"
 "SeneddConstituencyRegion" -[#blue]up-|> "DevolvedParliamentConstituencyRegion"
 
 hide members

@@ -2,26 +2,18 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-class "Structure" << (C,#ccccff) ies:StructureState >> #ebe134;text:000000
+class "Structure" << (I,#ccccff) >> #ebe134;text:000000
+}
+package classification {
+class "UtilitiesAndEnvironmentalProtectionStructure" << (2,#ccccff) ies:Structure >> #ebe134;text:000000
+note bottom of "UtilitiesAndEnvironmentalProtectionStructure": 'label:\nUtilities And Environmental Protection Structure'
+note bottom of "UtilitiesAndEnvironmentalProtectionStructure": 'comment:\nA `ies:Structure` that is primarily used for utilities or\nenvironmental protection purposes, such as water treatment\nplants, power stations, or waste management facilities.'
 }
 package building {
 class "ClassOfStructureByUse" << (C,#ccccff) ies:ClassOfStructure >> #34a5eb;text:000000
 }
-package ies {
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
-class "State" << (I,#ccccff) >> #f5c720;text:000000
-}
-package classification {
-class "UtilitiesAndEnvironmentalProtectionStructure" << (2,#ccccff) ies:Structure >> #ebe134;text:000000
-note bottom of "UtilitiesAndEnvironmentalProtectionStructure": 'comment:\nA `ies:Structure` that is primarily used for utilities\nor environmental protection purposes, such as water\ntreatment plants, power stations, or waste management\nfacilities.'
-note bottom of "UtilitiesAndEnvironmentalProtectionStructure": 'label:\nUtilities And Environmental Protection Structure'
-}
-"Structure" -[#blue]up-|> "StructureState"
-"UtilitiesAndEnvironmentalProtectionStructure" -[#blue]up-|> "Structure"
-"Structure" -[#blue]up-|> "Entity"
 "UtilitiesAndEnvironmentalProtectionStructure" -[#red,dashed]up-> "ClassOfStructureByUse"
-"StructureState" -[#blue]up-|> "State"
+"UtilitiesAndEnvironmentalProtectionStructure" -[#blue]up-|> "Structure"
 
 hide members
 @enduml

@@ -1,20 +1,16 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
 package building {
-class "Bedroom" << (C,#ccccff) building:Room >> #ebe134;text:000000
 class "EnclosedSpace" << (C,#ccccff) ies:Space >> #ebe134;text:000000
+class "Bedroom" << (C,#ccccff) building:Room >> #ebe134;text:000000
 class "Room" << (C,#ccccff) building:EnclosedSpace >> #ebe134;text:000000
-note bottom of "Bedroom": 'comment:\nA `building:Room` that is used primarily for sleeping.'
 note bottom of "Bedroom": 'label:\nBedroom'
+note bottom of "Bedroom": 'comment:\nA `building:Room` that is used primarily for sleeping.'
 }
 package ies {
-class "Space" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+class "Space" << (I,#ccccff) >> #ebe134;text:000000
 }
-"Space" -[#blue]up-|> "Location"
 "Bedroom" -[#blue]up-|> "Room"
 "Room" -[#blue]up-|> "EnclosedSpace"
 "EnclosedSpace" -[#blue]up-|> "Space"

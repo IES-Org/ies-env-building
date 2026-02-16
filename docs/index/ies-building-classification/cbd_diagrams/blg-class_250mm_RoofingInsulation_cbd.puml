@@ -1,25 +1,21 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-package classification {
-class "250mm_RoofingInsulation" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
-note bottom of "250mm_RoofingInsulation": 'label:\n250mm Roofing Insulation'
-note bottom of "250mm_RoofingInsulation": 'comment:\nA Roofing specification that has 250mm of insulation\nthickness'
-}
 package building {
 class "Roofing" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 class "ClassOfRoofingByInsulationThickness" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
 }
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
-"250mm_RoofingInsulation" -[#red,dashed]up-> "ClassOfRoofingByInsulationThickness"
+package classification {
+class "250mm_RoofingInsulation" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
+note bottom of "250mm_RoofingInsulation": 'comment:\nA Roofing specification that has 250mm of insulation\nthickness'
+note bottom of "250mm_RoofingInsulation": 'label:\n250mm Roofing Insulation'
+}
 "Roofing" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
 "250mm_RoofingInsulation" -[#blue]up-|> "Roofing"
+"250mm_RoofingInsulation" -[#red,dashed]up-> "ClassOfRoofingByInsulationThickness"
 
 hide members
 @enduml

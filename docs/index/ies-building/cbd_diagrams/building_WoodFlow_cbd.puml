@@ -2,24 +2,20 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "RenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
-class "EnergyCarrierFlow" << (C,#ccccff) ies:Flow >> #f5c720;text:000000
-class "ClassOfEnergyCarrierFlow" << (2,#ccccff) ies:ClassOfElement >> #34a5eb;text:000000
 class "WoodFlow" << (2,#ccccff) building:RenewableEnergyCarrierFlow >> #f5c720;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) ies:Flow >> #f5c720;text:000000
+class "RenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
+class "ClassOfEnergyCarrierFlow" << (2,#ccccff) ies:ClassOfElement >> #34a5eb;text:000000
 note bottom of "WoodFlow": 'label:\nWood Flow'
 note bottom of "WoodFlow": 'comment:\nA `building:RenewableEnergyCarrierFlow` that consists of\nwood, that is, the strengthening and nutrient-conducting\ntissues of trees, lianas, and shrubs'
 }
 package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Flow" << (I,#ccccff) >> #f5c720;text:000000
 }
-package ies {
-class "Flow" << (C,#ccccff) ies:State >> #f5c720;text:000000
-}
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
 "RenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
 "WoodFlow" -[#blue]up-|> "RenewableEnergyCarrierFlow"
 "WoodFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
-"Flow" -[#blue]up-|> "State"
-"EnergyCarrierFlow" -[#blue]up-|> "Flow"
 
 hide members
 @enduml

@@ -8,14 +8,10 @@ note bottom of "Flooring-CeilingWork": 'comment:\nAn `ies:ArtificialFeature` tha
 note bottom of "Flooring-CeilingWork": 'label:\nFlooring-Ceiling Work'
 }
 package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-"Flooring-CeilingWork" -[#red,thickness=2]up-> "ClassOfFlooring-CeilingWork"
 "Flooring-CeilingWork" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
+"Flooring-CeilingWork" -[#red,thickness=2]up-> "ClassOfFlooring-CeilingWork"
 
 hide members
 @enduml

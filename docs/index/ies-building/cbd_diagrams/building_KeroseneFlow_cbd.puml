@@ -1,29 +1,25 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Flow" << (C,#ccccff) ies:State >> #f5c720;text:000000
-}
 package building {
-class "KeroseneFlow" << (2,#ccccff) building:HeatingOilFlow >> #f5c720;text:000000
 class "EnergyCarrierFlow" << (C,#ccccff) ies:Flow >> #f5c720;text:000000
-class "HeatingOilFlow" << (2,#ccccff) building:MineralFuelFlow >> #f5c720;text:000000
 class "NonRenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
+class "HeatingOilFlow" << (2,#ccccff) building:MineralFuelFlow >> #f5c720;text:000000
 class "MineralFuelFlow" << (2,#ccccff) building:NonRenewableEnergyCarrierFlow >> #f5c720;text:000000
+class "KeroseneFlow" << (2,#ccccff) building:HeatingOilFlow >> #f5c720;text:000000
 class "ClassOfEnergyCarrierFlow" << (2,#ccccff) ies:ClassOfElement >> #34a5eb;text:000000
-note bottom of "KeroseneFlow": 'label:\nKerosene Flow'
 note bottom of "KeroseneFlow": 'comment:\nA `building:HeatingOilFlow` that consists of kerosene, which\nis a flammable hydrocarbon liquid distilled from crude oil\nand consisting mainly of saturated straight-chain and\nbranched-chain paraffins'
+note bottom of "KeroseneFlow": 'label:\nKerosene Flow'
 }
 package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Flow" << (I,#ccccff) >> #f5c720;text:000000
 }
 "NonRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
-"KeroseneFlow" -[#blue]up-|> "HeatingOilFlow"
-"Flow" -[#blue]up-|> "State"
-"KeroseneFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
-"EnergyCarrierFlow" -[#blue]up-|> "Flow"
-"MineralFuelFlow" -[#blue]up-|> "NonRenewableEnergyCarrierFlow"
 "HeatingOilFlow" -[#blue]up-|> "MineralFuelFlow"
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
+"KeroseneFlow" -[#blue]up-|> "HeatingOilFlow"
+"MineralFuelFlow" -[#blue]up-|> "NonRenewableEnergyCarrierFlow"
+"KeroseneFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
 
 hide members
 @enduml

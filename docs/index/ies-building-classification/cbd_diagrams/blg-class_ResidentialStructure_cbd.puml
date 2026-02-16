@@ -2,25 +2,17 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "Structure" << (I,#ccccff) >> #ebe134;text:000000
 }
-package ies {
-class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-class "Structure" << (C,#ccccff) ies:StructureState >> #ebe134;text:000000
+package classification {
+class "ResidentialStructure" << (2,#ccccff) ies:Structure >> #ebe134;text:000000
+note bottom of "ResidentialStructure": 'label:\nResidential Structure'
+note bottom of "ResidentialStructure": 'comment:\nA `ies:Structure` that is primarily used for residential\npurposes, providing living accommodations for individuals or\nfamilies.'
 }
 package building {
 class "ClassOfStructureByUse" << (C,#ccccff) ies:ClassOfStructure >> #34a5eb;text:000000
 }
-package classification {
-class "ResidentialStructure" << (2,#ccccff) ies:Structure >> #ebe134;text:000000
-note bottom of "ResidentialStructure": 'comment:\nA `ies:Structure` that is primarily used for residential\npurposes, providing living accommodations for individuals or\nfamilies.'
-note bottom of "ResidentialStructure": 'label:\nResidential Structure'
-}
-"Structure" -[#blue]up-|> "StructureState"
 "ResidentialStructure" -[#blue]up-|> "Structure"
-"Structure" -[#blue]up-|> "Entity"
-"StructureState" -[#blue]up-|> "State"
 "ResidentialStructure" -[#red,dashed]up-> "ClassOfStructureByUse"
 
 hide members

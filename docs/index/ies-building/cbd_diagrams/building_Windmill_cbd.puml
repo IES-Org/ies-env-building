@@ -1,19 +1,15 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
 package building {
-class "Building" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 class "Windmill" << (C,#ccccff) building:Building >> #ebe134;text:000000
-note bottom of "Windmill": 'comment:\nA `building:Building` that is designed to be wind‑driven for\nmilling or pumping and typically comprises an occupiable\ntower with sails.'
+class "Building" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 note bottom of "Windmill": 'label:\nWindmill'
+note bottom of "Windmill": 'comment:\nA `building:Building` that is designed to be wind‑driven for\nmilling or pumping and typically comprises an occupiable\ntower with sails.'
 }
 package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
-"ArtificialFeature" -[#blue]up-|> "Location"
 "Windmill" -[#blue]up-|> "Building"
 "Building" -[#blue]up-|> "ArtificialFeature"
 

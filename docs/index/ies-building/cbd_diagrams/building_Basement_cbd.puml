@@ -1,9 +1,6 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
 package building {
 class "Storey" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 class "Basement" << (C,#ccccff) building:Storey >> #ebe134;text:000000
@@ -11,11 +8,10 @@ note bottom of "Basement": 'comment:\nA `building:Storey` that is wholly or part
 note bottom of "Basement": 'label:\nBasement'
 }
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
 "Basement" -[#blue]up-|> "Storey"
 "Storey" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

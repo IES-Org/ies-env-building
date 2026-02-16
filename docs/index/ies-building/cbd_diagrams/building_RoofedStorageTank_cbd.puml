@@ -1,18 +1,14 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
 package building {
 class "RoofedStorageTank" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 note bottom of "RoofedStorageTank": 'label:\nRoofed Storage Tank'
 note bottom of "RoofedStorageTank": "comment:\nAn `ies:ArtificialFeature` that is a tank with a roof or\ncover used for storing liquids or other materials.\nCorresponds to OS NGD 'Roofed Storage Tank' classification\nin the str-fts-structure-3 collection."
 }
 package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
-"ArtificialFeature" -[#blue]up-|> "Location"
 "RoofedStorageTank" -[#blue]up-|> "ArtificialFeature"
 
 hide members

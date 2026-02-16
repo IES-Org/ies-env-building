@@ -11,15 +11,11 @@ note bottom of "TileRoofing": 'label:\nTile Roofing'
 note bottom of "TileRoofing": 'comment:\nA roofing that is made of tiles - that is, small pieces with\na thin, slate-like edge; tiles can be of various materials,\nsuch as clay, concrete, or slate'
 }
 package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-"TileRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
-"ArtificialFeature" -[#blue]up-|> "Location"
-"TileRoofing" -[#blue]up-|> "Roofing"
 "Roofing" -[#blue]up-|> "ArtificialFeature"
+"TileRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
+"TileRoofing" -[#blue]up-|> "Roofing"
 
 hide members
 @enduml

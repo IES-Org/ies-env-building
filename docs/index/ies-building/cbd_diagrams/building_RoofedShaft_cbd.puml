@@ -1,18 +1,14 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
 package building {
 class "RoofedShaft" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-note bottom of "RoofedShaft": 'label:\nRoofed Shaft'
 note bottom of "RoofedShaft": 'comment:\nAn `ies:ArtificialFeature` that encloses the vertical or\nnear‑vertical entrance to a mine.'
+note bottom of "RoofedShaft": 'label:\nRoofed Shaft'
 }
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
-"ArtificialFeature" -[#blue]up-|> "Location"
 "RoofedShaft" -[#blue]up-|> "ArtificialFeature"
 
 hide members

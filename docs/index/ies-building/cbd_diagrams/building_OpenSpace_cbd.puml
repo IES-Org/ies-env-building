@@ -1,18 +1,14 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Space" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
 package building {
 class "OpenSpace" << (C,#ccccff) ies:Space >> #ebe134;text:000000
 note bottom of "OpenSpace": 'label:\nOpen Space'
 note bottom of "OpenSpace": 'comment:\nA `ies:Space` that is openly exposed to the environment (for\nexample courtyards, external terraces, or open decks).'
 }
-"Space" -[#blue]up-|> "Location"
+package ies {
+class "Space" << (I,#ccccff) >> #ebe134;text:000000
+}
 "OpenSpace" -[#blue]up-|> "Space"
 
 hide members

@@ -4,15 +4,11 @@ top to bottom direction
 package building {
 class "Weir" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 note bottom of "Weir": 'label:\nWeir'
-note bottom of "Weir": 'comment:\nAn `ies:ArtificialFeature` that is a barrier built\nacross a watercourse to control or divert flow.'
+note bottom of "Weir": 'comment:\nAn `ies:ArtificialFeature` that is a barrier built across a\nwatercourse to control or divert flow.'
 }
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
-package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-"ArtificialFeature" -[#blue]up-|> "Location"
 "Weir" -[#blue]up-|> "ArtificialFeature"
 
 hide members

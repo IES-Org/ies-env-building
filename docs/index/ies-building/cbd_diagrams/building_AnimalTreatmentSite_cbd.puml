@@ -1,19 +1,15 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+}
 package building {
 class "AnimalTreatmentSite" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-note bottom of "AnimalTreatmentSite": 'comment:\nAn `ies:ArtificialFeature` that is a facility providing\nveterinary medical treatment and care for animals.'
-note bottom of "AnimalTreatmentSite": 'label:\nAnimal Treatment Site'
 note bottom of "AnimalTreatmentSite": 'altLabel:\nVeterinary Hospital'
+note bottom of "AnimalTreatmentSite": 'label:\nAnimal Treatment Site'
+note bottom of "AnimalTreatmentSite": 'comment:\nAn `ies:ArtificialFeature` that is a facility providing\nveterinary medical treatment and care for animals.'
 }
-package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-"ArtificialFeature" -[#blue]up-|> "Location"
 "AnimalTreatmentSite" -[#blue]up-|> "ArtificialFeature"
 
 hide members

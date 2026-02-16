@@ -3,16 +3,12 @@ skinparam linetype ortho
 top to bottom direction 
 package building {
 class "TelecommunicationsFacility" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-note bottom of "TelecommunicationsFacility": 'comment:\nAn `ies:ArtificialFeature` that contains\ntelecommunications infrastructure and equipment.'
 note bottom of "TelecommunicationsFacility": 'label:\nTelecommunications Facility'
+note bottom of "TelecommunicationsFacility": 'comment:\nAn `ies:ArtificialFeature` that contains telecommunications\ninfrastructure and equipment.'
 }
 package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-"ArtificialFeature" -[#blue]up-|> "Location"
 "TelecommunicationsFacility" -[#blue]up-|> "ArtificialFeature"
 
 hide members

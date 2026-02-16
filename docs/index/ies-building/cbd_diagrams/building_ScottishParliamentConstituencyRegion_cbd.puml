@@ -2,18 +2,18 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "ScottishParliamentConstituencyRegion" << (C,#ccccff) building:DevolvedParliamentConstituencyRegion >> #ebe134;text:000000
-class "DevolvedParliamentConstituencyRegion" << (C,#ccccff) building:ConstituencyRegion >> #ebe134;text:000000
 class "ConstituencyRegion" << (C,#ccccff) ies:RegionOfCountry >> #ebe134;text:000000
-note bottom of "ScottishParliamentConstituencyRegion": 'label:\nScottish Parliament Constituency Region'
+class "DevolvedParliamentConstituencyRegion" << (C,#ccccff) building:ConstituencyRegion >> #ebe134;text:000000
+class "ScottishParliamentConstituencyRegion" << (C,#ccccff) building:DevolvedParliamentConstituencyRegion >> #ebe134;text:000000
 note bottom of "ScottishParliamentConstituencyRegion": 'comment:\nA `building:ConstituencyRegion` that is instituting for\nelecting one member of the Scottish Parliament in each\nScottish Parliament election'
+note bottom of "ScottishParliamentConstituencyRegion": 'label:\nScottish Parliament Constituency Region'
 }
 package ies {
 class "RegionOfCountry" << (I,#ccccff) >> #ebe134;text:000000
 }
-"DevolvedParliamentConstituencyRegion" -[#blue]up-|> "ConstituencyRegion"
 "ConstituencyRegion" -[#blue]up-|> "RegionOfCountry"
 "ScottishParliamentConstituencyRegion" -[#blue]up-|> "DevolvedParliamentConstituencyRegion"
+"DevolvedParliamentConstituencyRegion" -[#blue]up-|> "ConstituencyRegion"
 
 hide members
 @enduml

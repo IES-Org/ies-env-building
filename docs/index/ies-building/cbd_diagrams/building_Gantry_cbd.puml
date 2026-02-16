@@ -2,18 +2,14 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
 package building {
 class "Gantry" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-note bottom of "Gantry": 'label:\nGantry'
 note bottom of "Gantry": 'comment:\nAn `ies:ArtificialFeature` that is an elevated framework\nsupported on legs designed to carry loads or equipment such\nas signals, pipes or tackle.'
-}
-package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+note bottom of "Gantry": 'label:\nGantry'
 }
 "Gantry" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

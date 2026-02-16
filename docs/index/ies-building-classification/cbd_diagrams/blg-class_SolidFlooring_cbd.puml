@@ -6,20 +6,16 @@ class "ClassOfFlooringByConstruction" << (C,#ccccff) building:ClassOfFlooring >>
 class "Flooring" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 }
 package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
 package classification {
 class "SolidFlooring" << (2,#ccccff) building:Flooring >> #ebe134;text:000000
-note bottom of "SolidFlooring": 'comment:\nA Flooring construction that is solid and typically in\ndirect contact with the ground or substrate'
 note bottom of "SolidFlooring": 'label:\nSolid'
+note bottom of "SolidFlooring": 'comment:\nA Flooring construction that is solid and typically in\ndirect contact with the ground or substrate'
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-"SolidFlooring" -[#red,dashed]up-> "ClassOfFlooringByConstruction"
 "Flooring" -[#blue]up-|> "ArtificialFeature"
 "SolidFlooring" -[#blue]up-|> "Flooring"
-"ArtificialFeature" -[#blue]up-|> "Location"
+"SolidFlooring" -[#red,dashed]up-> "ClassOfFlooringByConstruction"
 
 hide members
 @enduml

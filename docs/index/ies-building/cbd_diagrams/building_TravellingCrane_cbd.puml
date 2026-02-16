@@ -7,13 +7,9 @@ note bottom of "TravellingCrane": 'comment:\nAn `ies:ArtificialFeature` that mov
 note bottom of "TravellingCrane": 'label:\nTravelling Crane'
 }
 package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
 "TravellingCrane" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

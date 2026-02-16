@@ -1,10 +1,6 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "QuantityValue" << (C,#ccccff) ies:Quantity >> #34a5eb;text:000000
-class "Quantity" << (C,#ccccff) ies:Characteristic >> #34a5eb;text:000000
-}
 package building {
 class "AirTightnessTestValue" << (C,#ccccff) ies:QuantityValue >> #34a5eb;text:000000
 class "PreRetrofitBlowerDoorAirTightnessTestRatingValue" << (C,#ccccff) building:AirTightnessTestValue >> #34a5eb;text:000000
@@ -12,10 +8,8 @@ note bottom of "PreRetrofitBlowerDoorAirTightnessTestRatingValue": 'comment:\nA 
 note bottom of "PreRetrofitBlowerDoorAirTightnessTestRatingValue": 'label:\nPre-Retrofit Blower Door Air Tightness Test Rating Value'
 }
 package ies {
-class "Characteristic" << (I,#ccccff) >> #34a5eb;text:000000
+class "QuantityValue" << (I,#ccccff) >> #34a5eb;text:000000
 }
-"QuantityValue" -[#blue]up-|> "Quantity"
-"Quantity" -[#blue]up-|> "Characteristic"
 "PreRetrofitBlowerDoorAirTightnessTestRatingValue" -[#blue]up-|> "AirTightnessTestValue"
 "AirTightnessTestValue" -[#blue]up-|> "QuantityValue"
 

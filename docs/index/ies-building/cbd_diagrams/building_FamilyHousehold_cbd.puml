@@ -1,21 +1,21 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "Household" << (C,#ccccff) ies:ResponsibleActor >> #ebe134;text:000000
-class "FamilyUnit" << (C,#ccccff) ies:Organisation >> #ebe134;text:000000
-class "FamilyHousehold" << (C,#ccccff) building:FamilyUnit >> #ebe134;text:000000
-note bottom of "FamilyHousehold": 'comment:\nA household that is also a family unit'
-note bottom of "FamilyHousehold": 'label:\nFamily Household'
-}
 package ies {
 class "Organisation" << (I,#ccccff) >> #ebe134;text:000000
 class "ResponsibleActor" << (I,#ccccff) >> #ebe134;text:000000
 }
-"Household" -[#blue]up-|> "ResponsibleActor"
+package building {
+class "FamilyHousehold" << (C,#ccccff) building:Household >> #ebe134;text:000000
+class "Household" << (C,#ccccff) ies:ResponsibleActor >> #ebe134;text:000000
+class "FamilyUnit" << (C,#ccccff) ies:Organisation >> #ebe134;text:000000
+note bottom of "FamilyHousehold": 'comment:\nA household that is also a family unit'
+note bottom of "FamilyHousehold": 'label:\nFamily Household'
+}
 "FamilyUnit" -[#blue]up-|> "Organisation"
-"FamilyHousehold" -[#blue]up-|> "FamilyUnit"
+"Household" -[#blue]up-|> "ResponsibleActor"
 "FamilyHousehold" -[#blue]up-|> "Household"
+"FamilyHousehold" -[#blue]up-|> "FamilyUnit"
 
 hide members
 @enduml

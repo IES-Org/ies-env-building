@@ -2,18 +2,14 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
 package building {
 class "Tunnel" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 note bottom of "Tunnel": 'label:\nTunnel'
 note bottom of "Tunnel": "comment:\nAn `ies:ArtificialFeature` that is an underground or\nunderwater passage excavated or constructed through ground\nor rock, used for transportation or utility conduits.\nCorresponds to OS NGD roadstructure value 'In Tunnel' and\nrailway structure types."
 }
-package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
 "Tunnel" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

@@ -1,22 +1,18 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+}
 package building {
-class "Roofing" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 class "ClassOfRoofingByInsulationThickness" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+class "Roofing" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 }
 package classification {
 class "0mm_RoofingInsulation" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
 note bottom of "0mm_RoofingInsulation": 'comment:\nA Roofing specification that has 0mm of insulation thickness'
 note bottom of "0mm_RoofingInsulation": 'label:\n0mm Roofing Insulation'
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-"ArtificialFeature" -[#blue]up-|> "Location"
 "Roofing" -[#blue]up-|> "ArtificialFeature"
 "0mm_RoofingInsulation" -[#red,dashed]up-> "ClassOfRoofingByInsulationThickness"
 "0mm_RoofingInsulation" -[#blue]up-|> "Roofing"

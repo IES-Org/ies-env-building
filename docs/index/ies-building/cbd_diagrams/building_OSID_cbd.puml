@@ -1,20 +1,20 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "OSID" << (C,#ccccff) ies:GeoIdentity >> #34a5eb;text:000000
-note bottom of "OSID": 'comment:\nAn `ies:GeoIdentity` that is the persistent unique\nidentifier assigned by Ordnance Survey UK to a real-world\ngeographic feature within its authoritative datasets, such\nas the OS MasterMap Topography Layer. An OSID enables the\nconsistent referencing of a feature over time, even if its\ngeometry or attributes change. It is assigned when the\nfeature is first captured in the dataset and remains in\nplace until the feature is removed.'
-note bottom of "OSID": 'note:\nOSIDs are used internally within Ordnance Survey products\nand APIs to ensure consistency across dataset updates. While\nsome OSIDs appear in open datasets (such as certain linked\ndata resources), many originate from licensed datasets like\nOS MasterMap and are not directly searchable in public web\nmaps.'
-note bottom of "OSID": 'label:\nOSID'
+package ies {
+class "GeoIdentity" << (I,#ccccff) >> #34a5eb;text:000000
 }
 package https {
 class "mastermap-topography" << (I,#ccccff) >> #eeeeee;text:000000
 }
-package ies {
-class "GeoIdentity" << (I,#ccccff) >> #34a5eb;text:000000
+package building {
+class "OSID" << (C,#ccccff) ies:GeoIdentity >> #34a5eb;text:000000
+note bottom of "OSID": 'note:\nOSIDs are used internally within Ordnance Survey products\nand APIs to ensure consistency across dataset updates. While\nsome OSIDs appear in open datasets (such as certain linked\ndata resources), many originate from licensed datasets like\nOS MasterMap and are not directly searchable in public web\nmaps.'
+note bottom of "OSID": 'label:\nOSID'
+note bottom of "OSID": 'comment:\nAn `ies:GeoIdentity` that is the persistent unique\nidentifier assigned by Ordnance Survey UK to a real-world\ngeographic feature within its authoritative datasets, such\nas the OS MasterMap Topography Layer. An OSID enables the\nconsistent referencing of a feature over time, even if its\ngeometry or attributes change. It is assigned when the\nfeature is first captured in the dataset and remains in\nplace until the feature is removed.'
 }
-"OSID" --> "mastermap-topography" : "seeAlso"
 "OSID" -[#blue]up-|> "GeoIdentity"
+"OSID" --> "mastermap-topography" : "seeAlso"
 
 hide members
 @enduml

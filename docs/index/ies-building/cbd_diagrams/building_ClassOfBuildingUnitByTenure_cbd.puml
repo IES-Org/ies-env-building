@@ -4,22 +4,14 @@ top to bottom direction
 package building {
 class "ClassOfBuildingUnit" << (C,#ccccff) ies:ClassOfArtificialFeature >> #34a5eb;text:000000
 class "ClassOfBuildingUnitByTenure" << (C,#ccccff) building:ClassOfBuildingUnit >> #34a5eb;text:000000
-note bottom of "ClassOfBuildingUnitByTenure": 'comment:\nThe powertype of `building:BuildingUnit` by its tenure or\nownership status.'
 note bottom of "ClassOfBuildingUnitByTenure": 'label:\nClass Of Building Unit By Tenure'
+note bottom of "ClassOfBuildingUnitByTenure": 'comment:\nThe powertype of `building:BuildingUnit` by its tenure or\nownership status.'
 }
 package ies {
-class "ClassOfArtificialFeature" << (C,#ccccff) ies:ClassOfLocation >> #34a5eb;text:000000
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (I,#ccccff) >> #34a5eb;text:000000
 }
-package ies {
-class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
-}
-"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
-"ClassOfLocation" -[#blue]up-|> "ClassOfState"
-"ClassOfBuildingUnit" -[#blue]up-|> "ClassOfArtificialFeature"
 "ClassOfBuildingUnitByTenure" -[#blue]up-|> "ClassOfBuildingUnit"
-"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+"ClassOfBuildingUnit" -[#blue]up-|> "ClassOfArtificialFeature"
 
 hide members
 @enduml

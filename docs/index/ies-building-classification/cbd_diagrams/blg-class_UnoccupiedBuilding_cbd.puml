@@ -6,20 +6,16 @@ class "ClassOfBuildingByBuiltStatus" << (C,#ccccff) building:ClassOfBuilding >> 
 class "Building" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 }
 package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
 package classification {
 class "UnoccupiedBuilding" << (2,#ccccff) building:Building >> #ebe134;text:000000
-note bottom of "UnoccupiedBuilding": 'label:\nUnoccupied Building'
 note bottom of "UnoccupiedBuilding": 'comment:\nA Building that currently has no occupants'
+note bottom of "UnoccupiedBuilding": 'label:\nUnoccupied Building'
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-"ArtificialFeature" -[#blue]up-|> "Location"
 "UnoccupiedBuilding" -[#red,dashed]up-> "ClassOfBuildingByBuiltStatus"
-"UnoccupiedBuilding" -[#blue]up-|> "Building"
 "Building" -[#blue]up-|> "ArtificialFeature"
+"UnoccupiedBuilding" -[#blue]up-|> "Building"
 
 hide members
 @enduml

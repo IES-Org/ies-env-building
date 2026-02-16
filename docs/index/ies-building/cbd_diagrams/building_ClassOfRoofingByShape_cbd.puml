@@ -1,25 +1,17 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "ClassOfArtificialFeature" << (I,#ccccff) >> #34a5eb;text:000000
+}
 package building {
-class "ClassOfRoofingByShape" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
 class "ClassOfRoofing" << (C,#ccccff) ies:ClassOfArtificialFeature >> #34a5eb;text:000000
-note bottom of "ClassOfRoofingByShape": 'label:\nClassOfRoofingByMaterial'
+class "ClassOfRoofingByShape" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
 note bottom of "ClassOfRoofingByShape": 'comment:\nThe powertype of `building:Roofing` by the shape of the\nroof.'
+note bottom of "ClassOfRoofingByShape": 'label:\nClassOfRoofingByMaterial'
 }
-package ies {
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
-class "ClassOfArtificialFeature" << (C,#ccccff) ies:ClassOfLocation >> #34a5eb;text:000000
-}
-package ies {
-class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
-}
-"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
-"ClassOfRoofing" -[#blue]up-|> "ClassOfArtificialFeature"
-"ClassOfLocation" -[#blue]up-|> "ClassOfState"
-"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
 "ClassOfRoofingByShape" -[#blue]up-|> "ClassOfRoofing"
+"ClassOfRoofing" -[#blue]up-|> "ClassOfArtificialFeature"
 
 hide members
 @enduml

@@ -1,19 +1,15 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+}
 package building {
 class "AirTrafficControlTower" << (C,#ccccff) building:Tower >> #ebe134;text:000000
 class "Tower" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-note bottom of "AirTrafficControlTower": 'label:\nAir Traffic Control Tower'
 note bottom of "AirTrafficControlTower": 'comment:\nA `building:Tower` from which aircraft movements are\nmonitored and directed.'
+note bottom of "AirTrafficControlTower": 'label:\nAir Traffic Control Tower'
 }
-package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-"ArtificialFeature" -[#blue]up-|> "Location"
 "Tower" -[#blue]up-|> "ArtificialFeature"
 "AirTrafficControlTower" -[#blue]up-|> "Tower"
 

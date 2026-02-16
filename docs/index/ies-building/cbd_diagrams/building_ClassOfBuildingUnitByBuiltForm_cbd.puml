@@ -2,27 +2,19 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "ClassOfBuildingUnit" << (C,#ccccff) ies:ClassOfArtificialFeature >> #34a5eb;text:000000
 class "ClassOfBuildingUnitByBuiltForm" << (C,#ccccff) building:ClassOfBuildingUnit >> #34a5eb;text:000000
+class "ClassOfBuildingUnit" << (C,#ccccff) ies:ClassOfArtificialFeature >> #34a5eb;text:000000
 note bottom of "ClassOfBuildingUnitByBuiltForm": 'comment:\nThe powertype of `building:BuildingUnit` that is a\nclassifier of `building:BuildingUnit` that defines the built\nform of a Building Unit.'
 note bottom of "ClassOfBuildingUnitByBuiltForm": 'example:\nSemi-Detached'
-note bottom of "ClassOfBuildingUnitByBuiltForm": 'example:\nDetached'
 note bottom of "ClassOfBuildingUnitByBuiltForm": 'example:\nEnd of Terrace'
 note bottom of "ClassOfBuildingUnitByBuiltForm": 'label:\nBuilt Form'
+note bottom of "ClassOfBuildingUnitByBuiltForm": 'example:\nDetached'
 }
 package ies {
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
-class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (I,#ccccff) >> #34a5eb;text:000000
 }
-package ies {
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
-class "ClassOfArtificialFeature" << (C,#ccccff) ies:ClassOfLocation >> #34a5eb;text:000000
-}
-"ClassOfBuildingUnit" -[#blue]up-|> "ClassOfArtificialFeature"
 "ClassOfBuildingUnitByBuiltForm" -[#blue]up-|> "ClassOfBuildingUnit"
-"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
-"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
-"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"ClassOfBuildingUnit" -[#blue]up-|> "ClassOfArtificialFeature"
 
 hide members
 @enduml

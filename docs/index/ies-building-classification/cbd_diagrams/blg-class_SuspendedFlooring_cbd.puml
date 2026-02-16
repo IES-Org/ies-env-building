@@ -1,25 +1,21 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package classification {
-class "SuspendedFlooring" << (2,#ccccff) building:Flooring >> #ebe134;text:000000
-note bottom of "SuspendedFlooring": 'comment:\nA Flooring construction that is suspended above the ground\nor supporting structure'
-note bottom of "SuspendedFlooring": 'label:\nSuspended Flooring'
+package ies {
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
 package building {
-class "ClassOfFlooringByConstruction" << (C,#ccccff) building:ClassOfFlooring >> #34a5eb;text:000000
 class "Flooring" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfFlooringByConstruction" << (C,#ccccff) building:ClassOfFlooring >> #34a5eb;text:000000
 }
-package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+package classification {
+class "SuspendedFlooring" << (2,#ccccff) building:Flooring >> #ebe134;text:000000
+note bottom of "SuspendedFlooring": 'label:\nSuspended Flooring'
+note bottom of "SuspendedFlooring": 'comment:\nA Flooring construction that is suspended above the ground\nor supporting structure'
 }
 "SuspendedFlooring" -[#blue]up-|> "Flooring"
-"SuspendedFlooring" -[#red,dashed]up-> "ClassOfFlooringByConstruction"
-"ArtificialFeature" -[#blue]up-|> "Location"
 "Flooring" -[#blue]up-|> "ArtificialFeature"
+"SuspendedFlooring" -[#red,dashed]up-> "ClassOfFlooringByConstruction"
 
 hide members
 @enduml

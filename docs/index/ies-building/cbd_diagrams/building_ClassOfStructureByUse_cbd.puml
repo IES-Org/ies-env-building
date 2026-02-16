@@ -7,15 +7,9 @@ note bottom of "ClassOfStructureByUse": 'comment:\nThe powertype of `ies:Structu
 note bottom of "ClassOfStructureByUse": 'label:\nClass Of Structure By Use'
 }
 package ies {
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
-class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
-}
-package ies {
-class "ClassOfStructure" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
+class "ClassOfStructure" << (I,#ccccff) >> #34a5eb;text:000000
 }
 "ClassOfStructureByUse" -[#blue]up-|> "ClassOfStructure"
-"ClassOfStructure" -[#blue]up-|> "ClassOfState"
-"ClassOfStructure" -[#blue]up-|> "ClassOfEntity"
 
 hide members
 @enduml

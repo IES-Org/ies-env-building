@@ -1,19 +1,15 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
 package building {
-class "Stand" << (C,#ccccff) building:SpectatorAccommodation >> #ebe134;text:000000
 class "SpectatorAccommodation" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+class "Stand" << (C,#ccccff) building:SpectatorAccommodation >> #ebe134;text:000000
 note bottom of "Stand": 'label:\nStand'
 note bottom of "Stand": 'comment:\nA `building:SpectatorAccommodation` that provides tiered\nseating and/or standing accommodation for spectators, with\nat least one open side.'
 }
-"ArtificialFeature" -[#blue]up-|> "Location"
+package ies {
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+}
 "Stand" -[#blue]up-|> "SpectatorAccommodation"
 "SpectatorAccommodation" -[#blue]up-|> "ArtificialFeature"
 

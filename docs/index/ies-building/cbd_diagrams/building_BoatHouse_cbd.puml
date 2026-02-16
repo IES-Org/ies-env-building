@@ -8,14 +8,10 @@ note bottom of "BoatHouse": 'comment:\nA `building:Building` that is positioned 
 note bottom of "BoatHouse": 'label:\nBoat House'
 }
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
 "Building" -[#blue]up-|> "ArtificialFeature"
 "BoatHouse" -[#blue]up-|> "Building"
-"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

@@ -1,27 +1,19 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package classification {
-class "AgricultureAndAquacultureStructure" << (2,#ccccff) ies:Structure >> #ebe134;text:000000
-note bottom of "AgricultureAndAquacultureStructure": 'comment:\nA `ies:Structure` that is primarily used for\nagricultural or aquacultural purposes, such as farming,\nlivestock rearing, or fish cultivation.'
-note bottom of "AgricultureAndAquacultureStructure": 'label:\nAgriculture And Aquaculture Structure'
-}
 package building {
 class "ClassOfStructureByUse" << (C,#ccccff) ies:ClassOfStructure >> #34a5eb;text:000000
 }
 package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "Structure" << (I,#ccccff) >> #ebe134;text:000000
 }
-package ies {
-class "Structure" << (C,#ccccff) ies:StructureState >> #ebe134;text:000000
-class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+package classification {
+class "AgricultureAndAquacultureStructure" << (2,#ccccff) ies:Structure >> #ebe134;text:000000
+note bottom of "AgricultureAndAquacultureStructure": 'comment:\nA `ies:Structure` that is primarily used for agricultural or\naquacultural purposes, such as farming, livestock rearing,\nor fish cultivation.'
+note bottom of "AgricultureAndAquacultureStructure": 'label:\nAgriculture And Aquaculture Structure'
 }
-"AgricultureAndAquacultureStructure" -[#blue]up-|> "Structure"
 "AgricultureAndAquacultureStructure" -[#red,dashed]up-> "ClassOfStructureByUse"
-"Structure" -[#blue]up-|> "Entity"
-"Structure" -[#blue]up-|> "StructureState"
-"StructureState" -[#blue]up-|> "State"
+"AgricultureAndAquacultureStructure" -[#blue]up-|> "Structure"
 
 hide members
 @enduml

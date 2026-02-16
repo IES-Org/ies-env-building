@@ -1,23 +1,19 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+package building {
+class "StairCase" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+note bottom of "StairCase": 'comment:\nAn `ies:ArtificialFeature` consisting of a flight or series\nof flights of steps, with or without landings, designed to\nallow passage between different elevations within or between\nstructures.'
+note bottom of "StairCase": 'label:\nStaircase'
 }
 package https {
 class "IfcStair" << (I,#ccccff) >> #eeeeee;text:000000
 }
-package building {
-class "StairCase" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-note bottom of "StairCase": 'label:\nStaircase'
-note bottom of "StairCase": 'comment:\nAn `ies:ArtificialFeature` consisting of a flight or\nseries of flights of steps, with or without landings,\ndesigned to allow passage between different elevations\nwithin or between structures.'
-}
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
-"StairCase" --> "IfcStair" : "seeAlso"
 "StairCase" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
+"StairCase" --> "IfcStair" : "seeAlso"
 
 hide members
 @enduml

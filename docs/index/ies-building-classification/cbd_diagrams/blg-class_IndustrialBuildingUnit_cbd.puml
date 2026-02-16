@@ -1,24 +1,20 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "BuildingUnit" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfBuildingUnitByFunctionalPurpose" << (C,#ccccff) building:ClassOfBuildingUnit >> #34a5eb;text:000000
-}
-package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
 package classification {
 class "IndustrialBuildingUnit" << (2,#ccccff) building:BuildingUnit >> #ebe134;text:000000
 note bottom of "IndustrialBuildingUnit": 'label:\nIndustrial Building Unit'
 note bottom of "IndustrialBuildingUnit": 'comment:\nA Building Unit that is designed and used primarily for\nindustrial purposes, such as manufacturing, warehousing, or\ndistribution.'
 }
-"IndustrialBuildingUnit" -[#red,dashed]up-> "ClassOfBuildingUnitByFunctionalPurpose"
-"ArtificialFeature" -[#blue]up-|> "Location"
+package ies {
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+}
+package building {
+class "BuildingUnit" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfBuildingUnitByFunctionalPurpose" << (C,#ccccff) building:ClassOfBuildingUnit >> #34a5eb;text:000000
+}
 "IndustrialBuildingUnit" -[#blue]up-|> "BuildingUnit"
+"IndustrialBuildingUnit" -[#red,dashed]up-> "ClassOfBuildingUnitByFunctionalPurpose"
 "BuildingUnit" -[#blue]up-|> "ArtificialFeature"
 
 hide members

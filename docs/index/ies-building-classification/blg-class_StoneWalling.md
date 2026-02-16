@@ -7,8 +7,6 @@
 
 **Super Class Of:**
 
-- [blg-class:StoneOrLimestoneWalling](../blg-class_StoneOrLimestoneWalling/)
-
 - [blg-class:SandstoneWalling](../blg-class_SandstoneWalling/)
 
 - [blg-class:GraniteOrWhinstoneWalling](../blg-class_GraniteOrWhinstoneWalling/)

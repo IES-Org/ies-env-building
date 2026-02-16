@@ -1,9 +1,6 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
 package classification {
 class "PrivatelyRentedBuildingUnit" << (2,#ccccff) building:BuildingUnit >> #ebe134;text:000000
 note bottom of "PrivatelyRentedBuildingUnit": 'label:\nPrivately Rented Building Unit'
@@ -14,12 +11,11 @@ class "ClassOfBuildingUnitByTenure" << (C,#ccccff) building:ClassOfBuildingUnit 
 class "BuildingUnit" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 }
 package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
-"PrivatelyRentedBuildingUnit" -[#blue]up-|> "BuildingUnit"
 "BuildingUnit" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
 "PrivatelyRentedBuildingUnit" -[#red,dashed]up-> "ClassOfBuildingUnitByTenure"
+"PrivatelyRentedBuildingUnit" -[#blue]up-|> "BuildingUnit"
 
 hide members
 @enduml

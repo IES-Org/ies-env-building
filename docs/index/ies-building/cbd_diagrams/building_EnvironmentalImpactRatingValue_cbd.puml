@@ -1,20 +1,14 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Characteristic" << (I,#ccccff) >> #34a5eb;text:000000
-}
-package ies {
-class "Quantity" << (C,#ccccff) ies:Characteristic >> #34a5eb;text:000000
-class "QuantityValue" << (C,#ccccff) ies:Quantity >> #34a5eb;text:000000
-}
 package building {
 class "EnvironmentalImpactRatingValue" << (C,#ccccff) ies:QuantityValue >> #34a5eb;text:000000
-note bottom of "EnvironmentalImpactRatingValue": 'label:\nEnvironmental Impact Rating'
 note bottom of "EnvironmentalImpactRatingValue": 'comment:\nAn `ies:QuantityValue` that is the rating of the\nenvironmental impact assessed by the UK EPC assessment\nprocess.'
+note bottom of "EnvironmentalImpactRatingValue": 'label:\nEnvironmental Impact Rating'
 }
-"QuantityValue" -[#blue]up-|> "Quantity"
-"Quantity" -[#blue]up-|> "Characteristic"
+package ies {
+class "QuantityValue" << (I,#ccccff) >> #34a5eb;text:000000
+}
 "EnvironmentalImpactRatingValue" -[#blue]up-|> "QuantityValue"
 
 hide members

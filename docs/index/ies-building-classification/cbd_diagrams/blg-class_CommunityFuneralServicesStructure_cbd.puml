@@ -1,27 +1,19 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package classification {
+class "CommunityFuneralServicesStructure" << (2,#ccccff) ies:Structure >> #ebe134;text:000000
+note bottom of "CommunityFuneralServicesStructure": 'comment:\nA `ies:Structure` that is primarily used for community\nfuneral services, such as funeral homes, crematoriums, or\ncemeteries.'
+note bottom of "CommunityFuneralServicesStructure": 'label:\nCommunity Funeral Services Structure'
+}
 package ies {
-class "Structure" << (C,#ccccff) ies:StructureState >> #ebe134;text:000000
-class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "Structure" << (I,#ccccff) >> #ebe134;text:000000
 }
 package building {
 class "ClassOfStructureByUse" << (C,#ccccff) ies:ClassOfStructure >> #34a5eb;text:000000
 }
-package classification {
-class "CommunityFuneralServicesStructure" << (2,#ccccff) ies:Structure >> #ebe134;text:000000
-note bottom of "CommunityFuneralServicesStructure": 'label:\nCommunity Funeral Services Structure'
-note bottom of "CommunityFuneralServicesStructure": 'comment:\nA `ies:Structure` that is primarily used for community\nfuneral services, such as funeral homes, crematoriums, or\ncemeteries.'
-}
-package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
-}
-"CommunityFuneralServicesStructure" -[#red,dashed]up-> "ClassOfStructureByUse"
-"Structure" -[#blue]up-|> "Entity"
-"StructureState" -[#blue]up-|> "State"
 "CommunityFuneralServicesStructure" -[#blue]up-|> "Structure"
-"Structure" -[#blue]up-|> "StructureState"
+"CommunityFuneralServicesStructure" -[#red,dashed]up-> "ClassOfStructureByUse"
 
 hide members
 @enduml

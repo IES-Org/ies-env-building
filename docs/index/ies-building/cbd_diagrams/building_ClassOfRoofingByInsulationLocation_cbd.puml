@@ -8,18 +8,10 @@ note bottom of "ClassOfRoofingByInsulationLocation": 'comment:\nThe powertype of
 note bottom of "ClassOfRoofingByInsulationLocation": 'label:\nClass Of Roofing By Insulation Location'
 }
 package ies {
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
-class "ClassOfArtificialFeature" << (C,#ccccff) ies:ClassOfLocation >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (I,#ccccff) >> #34a5eb;text:000000
 }
-package ies {
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
-class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
-}
-"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
-"ClassOfRoofingByInsulationLocation" -[#blue]up-|> "ClassOfRoofing"
-"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
 "ClassOfRoofing" -[#blue]up-|> "ClassOfArtificialFeature"
-"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"ClassOfRoofingByInsulationLocation" -[#blue]up-|> "ClassOfRoofing"
 
 hide members
 @enduml

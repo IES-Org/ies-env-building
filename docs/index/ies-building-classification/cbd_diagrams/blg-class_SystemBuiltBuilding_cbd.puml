@@ -2,24 +2,20 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "ClassOfBuildingByRiskGrade" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
 class "Building" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfBuildingByRiskGrade" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
+}
+package ies {
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
 package classification {
 class "SystemBuiltBuilding" << (2,#ccccff) building:Building >> #ebe134;text:000000
 note bottom of "SystemBuiltBuilding": 'label:\nSystem-Built Building'
 note bottom of "SystemBuiltBuilding": 'comment:\nA Building that is classified as system-built in terms of\nits risk grade, indicating construction using prefabricated\ncomponents or modular systems that may influence structural\nintegrity and safety assessments.'
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
 "SystemBuiltBuilding" -[#red,dashed]up-> "ClassOfBuildingByRiskGrade"
-"Building" -[#blue]up-|> "ArtificialFeature"
 "SystemBuiltBuilding" -[#blue]up-|> "Building"
-"ArtificialFeature" -[#blue]up-|> "Location"
+"Building" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

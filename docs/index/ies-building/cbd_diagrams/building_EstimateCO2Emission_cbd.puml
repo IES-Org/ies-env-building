@@ -4,8 +4,8 @@ top to bottom direction
 package building {
 class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
 class "EstimateCO2Emission" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
-note bottom of "EstimateCO2Emission": 'label:\nEstimate CO2 Emission'
 note bottom of "EstimateCO2Emission": 'comment:\nA `building:EnergyPerformanceAssessment` that estimates the\nrelease of carbon dioxide (CO2).'
+note bottom of "EstimateCO2Emission": 'label:\nEstimate CO2 Emission'
 }
 package ies {
 class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000

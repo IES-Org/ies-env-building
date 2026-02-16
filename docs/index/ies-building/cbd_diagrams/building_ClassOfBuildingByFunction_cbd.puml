@@ -8,18 +8,10 @@ note bottom of "ClassOfBuildingByFunction": 'comment:\nThe powertype of `buildin
 note bottom of "ClassOfBuildingByFunction": 'label:\nClass Of Building By Function'
 }
 package ies {
-class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (I,#ccccff) >> #34a5eb;text:000000
 }
-package ies {
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
-class "ClassOfArtificialFeature" << (C,#ccccff) ies:ClassOfLocation >> #34a5eb;text:000000
-}
-"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
-"ClassOfBuilding" -[#blue]up-|> "ClassOfArtificialFeature"
-"ClassOfLocation" -[#blue]up-|> "ClassOfState"
-"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
 "ClassOfBuildingByFunction" -[#blue]up-|> "ClassOfBuilding"
+"ClassOfBuilding" -[#blue]up-|> "ClassOfArtificialFeature"
 
 hide members
 @enduml

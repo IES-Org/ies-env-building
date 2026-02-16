@@ -4,15 +4,11 @@ top to bottom direction
 package building {
 class "Slipway" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 note bottom of "Slipway": 'label:\nSlipway'
-note bottom of "Slipway": "comment:\nAn `ies:ArtificialFeature` that is a sloping surface\nleading down to water, used for launching and retrieving\nboats or ships. Corresponds to OS NGD 'Slipway'\nclassification in the lnd-fts-land-3 collection."
+note bottom of "Slipway": "comment:\nAn `ies:ArtificialFeature` that is a sloping surface leading\ndown to water, used for launching and retrieving boats or\nships. Corresponds to OS NGD 'Slipway' classification in the\nlnd-fts-land-3 collection."
 }
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
-package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-"ArtificialFeature" -[#blue]up-|> "Location"
 "Slipway" -[#blue]up-|> "ArtificialFeature"
 
 hide members

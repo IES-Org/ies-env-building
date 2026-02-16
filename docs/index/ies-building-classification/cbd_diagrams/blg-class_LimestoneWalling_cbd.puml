@@ -1,26 +1,22 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
 package building {
-class "ClassOfWallingByMaterial" << (C,#ccccff) building:ClassOfWalling >> #34a5eb;text:000000
 class "Walling" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfWallingByMaterial" << (C,#ccccff) building:ClassOfWalling >> #34a5eb;text:000000
 }
 package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
 package classification {
-class "StoneOrLimestoneWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
 class "LimestoneWalling" << (2,#ccccff) classification:StoneOrLimestoneWalling >> #ebe134;text:000000
-note bottom of "LimestoneWalling": 'label:\nLimestone Walling'
+class "StoneOrLimestoneWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
 note bottom of "LimestoneWalling": 'comment:\nA stone walling that is made of blocks of limestone glued\ntogether with mortar'
+note bottom of "LimestoneWalling": 'label:\nLimestone Walling'
 }
-"ArtificialFeature" -[#blue]up-|> "Location"
-"LimestoneWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
-"Walling" -[#blue]up-|> "ArtificialFeature"
 "LimestoneWalling" -[#blue]up-|> "StoneOrLimestoneWalling"
+"Walling" -[#blue]up-|> "ArtificialFeature"
+"LimestoneWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
 "StoneOrLimestoneWalling" -[#blue]up-|> "Walling"
 
 hide members

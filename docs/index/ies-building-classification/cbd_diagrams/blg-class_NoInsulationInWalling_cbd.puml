@@ -2,7 +2,7 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
 package building {
 class "Walling" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
@@ -13,13 +13,9 @@ class "NoInsulationInWalling" << (2,#ccccff) building:Walling >> #ebe134;text:00
 note bottom of "NoInsulationInWalling": 'comment:\nA Walling specification in which no insulation is present in\nthe wall'
 note bottom of "NoInsulationInWalling": 'label:\nNo Insulation In Walling'
 }
-package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-"NoInsulationInWalling" -[#blue]up-|> "Walling"
-"NoInsulationInWalling" -[#red,dashed]up-> "ClassOfWallingByInsulation"
-"ArtificialFeature" -[#blue]up-|> "Location"
 "Walling" -[#blue]up-|> "ArtificialFeature"
+"NoInsulationInWalling" -[#red,dashed]up-> "ClassOfWallingByInsulation"
+"NoInsulationInWalling" -[#blue]up-|> "Walling"
 
 hide members
 @enduml

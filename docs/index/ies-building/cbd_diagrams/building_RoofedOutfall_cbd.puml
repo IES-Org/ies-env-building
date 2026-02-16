@@ -1,18 +1,14 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
 package building {
 class "RoofedOutfall" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-note bottom of "RoofedOutfall": 'label:\nRoofed Outfall'
 note bottom of "RoofedOutfall": 'comment:\nAn `ies:ArtificialFeature` that is a roofed channel or\nstructure used to discharge liquids to a receiving water\nbody.'
+note bottom of "RoofedOutfall": 'label:\nRoofed Outfall'
 }
-"ArtificialFeature" -[#blue]up-|> "Location"
+package ies {
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+}
 "RoofedOutfall" -[#blue]up-|> "ArtificialFeature"
 
 hide members

@@ -2,18 +2,14 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "ElectricitySubStation" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 class "ElectricityDistributionSite" << (C,#ccccff) building:ElectricitySubStation >> #ebe134;text:000000
+class "ElectricitySubStation" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 note bottom of "ElectricityDistributionSite": 'comment:\nA `building:ElectricitySubStation` containing electrical\ndistribution infrastructure, typically operating at lower\nvoltage levels than main substations.'
 note bottom of "ElectricityDistributionSite": 'label:\nElectricity Distribution Site'
 }
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
-package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-"ArtificialFeature" -[#blue]up-|> "Location"
 "ElectricityDistributionSite" -[#blue]up-|> "ElectricitySubStation"
 "ElectricitySubStation" -[#blue]up-|> "ArtificialFeature"
 

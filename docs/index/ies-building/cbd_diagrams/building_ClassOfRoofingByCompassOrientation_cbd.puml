@@ -8,17 +8,9 @@ note bottom of "ClassOfRoofingByCompassOrientation": 'label:\nClass Of Roofing B
 note bottom of "ClassOfRoofingByCompassOrientation": 'comment:\nThe powertype of `building:Roofing` by the orientation\ntowards a particular compass direction.'
 }
 package ies {
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
-class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
-}
-package ies {
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
-class "ClassOfArtificialFeature" << (C,#ccccff) ies:ClassOfLocation >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (I,#ccccff) >> #34a5eb;text:000000
 }
 "ClassOfRoofingByCompassOrientation" -[#blue]up-|> "ClassOfRoofing"
-"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
-"ClassOfLocation" -[#blue]up-|> "ClassOfState"
-"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
 "ClassOfRoofing" -[#blue]up-|> "ClassOfArtificialFeature"
 
 hide members

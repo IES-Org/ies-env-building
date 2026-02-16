@@ -2,20 +2,14 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Quantity" << (C,#ccccff) ies:Characteristic >> #34a5eb;text:000000
-class "QuantityValue" << (C,#ccccff) ies:Quantity >> #34a5eb;text:000000
-}
-package ies {
-class "Characteristic" << (I,#ccccff) >> #34a5eb;text:000000
+class "QuantityValue" << (I,#ccccff) >> #34a5eb;text:000000
 }
 package building {
 class "NumberOfOccupants" << (C,#ccccff) ies:QuantityValue >> #34a5eb;text:000000
+note bottom of "NumberOfOccupants": 'comment:\nAn `ies:QuantityValue` that is the number of occupants in a\n`building:BuildingUnit`.'
 note bottom of "NumberOfOccupants": 'label:\nNumber of Occupants'
-note bottom of "NumberOfOccupants": 'comment:\nAn `ies:QuantityValue` that is the number of occupants\nin a `building:BuildingUnit`.'
 }
-"QuantityValue" -[#blue]up-|> "Quantity"
 "NumberOfOccupants" -[#blue]up-|> "QuantityValue"
-"Quantity" -[#blue]up-|> "Characteristic"
 
 hide members
 @enduml

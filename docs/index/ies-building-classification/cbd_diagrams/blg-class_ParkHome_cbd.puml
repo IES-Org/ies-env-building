@@ -1,25 +1,21 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "BuildingUnit" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfBuildingUnitByDwellingType" << (C,#ccccff) building:ClassOfBuildingUnit >> #34a5eb;text:000000
-}
 package classification {
 class "ParkHome" << (2,#ccccff) building:BuildingUnit >> #ebe134;text:000000
-note bottom of "ParkHome": 'comment:\nA `building:BuildingUnit` that is a single-storey, detached\nresidential `ies:StructureUnit` situated within private\nor local authority-run parks.'
 note bottom of "ParkHome": 'label:\nPark Home'
+note bottom of "ParkHome": 'comment:\nA `building:BuildingUnit` that is a single-storey, detached\nresidential `ies:StructureUnit` situated within private or\nlocal authority-run parks.'
 }
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
-package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+package building {
+class "ClassOfBuildingUnitByDwellingType" << (C,#ccccff) building:ClassOfBuildingUnit >> #34a5eb;text:000000
+class "BuildingUnit" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 }
 "BuildingUnit" -[#blue]up-|> "ArtificialFeature"
-"ParkHome" -[#blue]up-|> "BuildingUnit"
-"ArtificialFeature" -[#blue]up-|> "Location"
 "ParkHome" -[#red,dashed]up-> "ClassOfBuildingUnitByDwellingType"
+"ParkHome" -[#blue]up-|> "BuildingUnit"
 
 hide members
 @enduml

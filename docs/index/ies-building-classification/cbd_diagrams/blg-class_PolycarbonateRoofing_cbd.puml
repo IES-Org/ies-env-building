@@ -12,16 +12,12 @@ class "ClassOfRoofingByMaterial" << (C,#ccccff) building:ClassOfRoofing >> #34a5
 class "Roofing" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
 }
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
 }
-package ies {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-"PolycarbonateRoofing" -[#blue]up-|> "GlassOrPolycarbonateRoofing"
-"ArtificialFeature" -[#blue]up-|> "Location"
-"PolycarbonateRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
-"GlassOrPolycarbonateRoofing" -[#blue]up-|> "Roofing"
 "Roofing" -[#blue]up-|> "ArtificialFeature"
+"PolycarbonateRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
+"PolycarbonateRoofing" -[#blue]up-|> "GlassOrPolycarbonateRoofing"
+"GlassOrPolycarbonateRoofing" -[#blue]up-|> "Roofing"
 
 hide members
 @enduml
