@@ -1,0 +1,75 @@
+@prefix : <workspace:/ies-building/specification/ontology/health-conditions.ttl#> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# It should be defined in ies-ext. Review by a medical professional advised.
+building:PersonStateByHealthCondition a rdfs:Class ;
+   rdfs:label "Person State By Health Condition" ;
+   rdfs:comment "A ClassOfPersonState indicating the physical state of a person at a particular moment in their life. A health condition refers to the condition of the body due to the presence of an illness, which may be originated by a disease, exposure to ambient factors, genetic profile, injury, aging, or a combination of the above." ;
+   rdfs:subClassOf ies:ClassOfPersonState .
+
+building:CardiovascularCondition a rdfs:Class, building:PersonStateByHealthCondition, building:MedicalReferral ;
+   rdfs:label "Cardiovascular Condition" ;
+   rdfs:comment "A health condition caused by any disease affecting the heart or blood vessels." ;
+   rdfs:subClassOf ies:PersonState .
+
+building:RespiratoryDisease a rdfs:Class, building:PersonStateByHealthCondition, building:MedicalReferral ;
+   rdfs:label "Respiratory Disease" ;
+   rdfs:comment "A health condition caused by any disease affecting the organs and tissues that make breathing difficult." ;
+   rdfs:subClassOf ies:PersonState .
+
+building:LimitedMobility a rdfs:Class, building:PersonStateByHealthCondition, building:MedicalReferral ;
+   rdfs:label "Limited Mobility" ;
+   rdfs:comment "A health condition characterised by upper or lower limb loss or impairment, poor manual dexterity, and damage to one or multiple organs of the body." ;
+   rdfs:subClassOf ies:PersonState .
+
+building:Immunosuppression a rdfs:Class, building:PersonStateByHealthCondition, building:MedicalReferral ;
+   rdfs:label "Immunosuppression" ;
+   rdfs:comment "A health condition characterised by a reduction of the activation or efficacy of the immune system." ;
+   rdfs:subClassOf ies:PersonState .
+
+building:Allergy a rdfs:Class, building:PersonStateByHealthCondition ;
+   rdfs:label "Allergy" ;
+   rdfs:comment "A health condition characterised by a mistaken and exaggerated immune response to a harmless allergen." ;
+   rdfs:subClassOf ies:PersonState .
+
+building:hasHealthCondition
+   a owl:ObjectProperty ;
+   rdfs:label "has Health Condition" ;
+   rdfs:comment "The physical condition by the respective Person at a stage (PersonState) in their life." ;
+   rdfs:domain ies:PersonState ;
+   rdfs:range building:PersonStateByHealthCondition ;
+   rdfs:subPropertyOf rdf:type .
+
+# This class should be a subclass of a more specific class covering and classifying policy, rule, law, etc.
+building:FlexEligibility a rdfs:Class ;
+   rdfs:label "Flex Eligibility" ;
+   rdfs:comment "The flexible eligibility (Flex) component of a scheme, allowing to identify and refer eligible consumers.";
+   rdfs:subClassOf ies:EndToEndAgreement .
+
+building:HouseholdIncome a rdfs:Class ;
+   rdfs:label "Household Income" ;
+   rdfs:comment "An eligibility criterium for households based on a gross annual income.";
+   rdfs:subClassOf building:FlexEligibility .
+
+building:ProxyTargeting a rdfs:Class ;
+   rdfs:label "Proxy Targeting" ;
+   rdfs:comment "An eligibility criterium for households that requires the customer to meet at least two of the proxies. The list of proxies is specified in the ECO4 Local Authority Administration Guidance.";
+   rdfs:subClassOf building:FlexEligibility .
+
+building:MedicalReferral a rdfs:Class ;
+   rdfs:label "Medical Referrals" ;
+   rdfs:comment "An eligibility criterium for households with a person suffering from a severe or long-term health condition, which is adversely affected by living in a cold home.";
+   rdfs:subClassOf building:FlexEligibility .
+
+building:BespokeTargeting a rdfs:Class ;
+   rdfs:label "Bespoke Targeting" ;
+   rdfs:comment "A bespoke eligibility criterium for households, which gives local authorities the opportunity to propose new methods for identifying low-income and vulnerable consumers.";
+   rdfs:subClassOf building:FlexEligibility .
+
