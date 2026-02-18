@@ -1,5 +1,5 @@
 # Acknowledgements  
-**Repository:** `IES Built Environment Ontology`
+**Repository:** `IES Building`
 **Description:** `Recognises suppliers, partner organisations, and other contributors to the repository’s development.`  
 
 The Information Exchange Standard (IES) initiative would like to acknowledge the contributions of various organisations and individuals  
@@ -7,7 +7,8 @@ who have supported the development of this repository.
 
 ## Organisational contributions  
 Over time, the following organisations have provided technical expertise, development support, and domain knowledge  
-that have contributed to the evolution of this project:  
+that have contributed to the evolution of this project:
+- Agilit Ltd
 - Belay Ltd
 - Semantic Partners Ltd
 
@@ -15,7 +16,7 @@ We are grateful for the collaboration that has helped shape this repository.
 
 ## Individual contributions  
 For a list of individual contributors who have made direct commits to this repository, see  
-GitHub’s auto-generated contributor insights: [Contributors](https://github.com/IES-Org/ies/graphs/contributors).  
+GitHub’s auto-generated contributor insights: [Contributors](https://github.com/IES-Org/ies-building/graphs/contributors).  
 
 This work builds upon an IES repository originally released by DSTL. For access to the original contributors and development history, please see the public archive available at https://github.com/dstl/IES4/graphs/contributors.
 
