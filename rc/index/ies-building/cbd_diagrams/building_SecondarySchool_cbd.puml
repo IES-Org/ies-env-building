@@ -2,13 +2,32 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package building {
-class "SecondarySchool" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-note bottom of "SecondarySchool": 'comment:\nAn `ies:ArtificialFeature` that is an educational facility\nfor secondary education, typically for students aged 11-18\nyears.'
+class "SecondarySchool" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "SecondarySchool": 'label:\nSecondary School'
+note bottom of "SecondarySchool": 'comment:\nAn `ies:ArtificialFeature` that is an educational facility\nfor secondary education, typically for students aged 11-18\nyears.'
 }
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Location" -[#blue]up-|> "Feature"
+"Element" -[#blue]up-|> "Thing"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "LocationState"
+"LocationState" -[#blue]up-|> "State"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
 "SecondarySchool" -[#blue]up-|> "ArtificialFeature"
 
 hide members

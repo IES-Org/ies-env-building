@@ -2,15 +2,30 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "ClassOfArtificialFeature" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package building {
-class "ClassOfBuilding" << (C,#ccccff) ies:ClassOfArtificialFeature >> #34a5eb;text:000000
-class "ClassOfBuildingByRiskGrade" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
+class "ClassOfBuildingByRiskGrade" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfBuilding" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "ClassOfBuildingByRiskGrade": 'comment:\nThe powertype of `building:Building` by its assessed risk\ngrade, reflecting factors such as high rise, conventional,\nprotected, or system-built construction.'
 note bottom of "ClassOfBuildingByRiskGrade": 'label:\nClass Of Building By Risk Grade'
 }
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
 "ClassOfBuilding" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfState" -[#blue]up-|> "ClassOfElement"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+"ClassOfElement" -[#blue]up-|> "Thing"
 "ClassOfBuildingByRiskGrade" -[#blue]up-|> "ClassOfBuilding"
 
 hide members

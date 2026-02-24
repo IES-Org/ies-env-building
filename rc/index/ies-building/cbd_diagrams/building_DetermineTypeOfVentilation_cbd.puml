@@ -2,16 +2,26 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
-class "DetermineTypeOfVentilation" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "DetermineTypeOfVentilation" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 note bottom of "DetermineTypeOfVentilation": 'comment:\nA `building:EnergyPerformanceAssessment` to establish the\ntype of ventilation of the `building:BuildingUnit`.'
 note bottom of "DetermineTypeOfVentilation": 'label:\nDetermine Type Of Ventilation'
 }
 package ies {
-class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 "DetermineTypeOfVentilation" -[#blue]up-|> "EnergyPerformanceAssessment"
+"Element" -[#blue]up-|> "Thing"
 "EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"Event" -[#blue]up-|> "Element"
+"Assessment" -[#blue]up-|> "Event"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

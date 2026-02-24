@@ -1,21 +1,40 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
 package building {
-class "UnitaryAuthorityRegion" << (C,#ccccff) building:UpperTierLocalAdministrativeRegion >> #ebe134;text:000000
-class "UKLocalAdministrativeRegion" << (C,#ccccff) ies:RegionOfCountry >> #ebe134;text:000000
-class "UpperTierLocalAdministrativeRegion" << (C,#ccccff) building:UKLocalAdministrativeRegion >> #ebe134;text:000000
-class "NorthernIrelandDistrict" << (C,#ccccff) building:UnitaryAuthorityRegion >> #ebe134;text:000000
+class "UKLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "UnitaryAuthorityRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "NorthernIrelandDistrict" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "UpperTierLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "NorthernIrelandDistrict": 'label:\nNorthern Ireland District'
 note bottom of "NorthernIrelandDistrict": 'comment:\nA `building:UpperTierLocalAdministrativeRegion` that is a\ndirect administrative division of Northern Ireland; all\nNorthern Ireland Districts are unitary authority regions'
 }
-package ies {
-class "RegionOfCountry" << (I,#ccccff) >> #ebe134;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"UnitaryAuthorityRegion" -[#blue]up-|> "UpperTierLocalAdministrativeRegion"
-"UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
+"Location" -[#blue]up-|> "LocationState"
+"RegionOfCountry" -[#blue]up-|> "Location"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "Feature"
 "NorthernIrelandDistrict" -[#blue]up-|> "UnitaryAuthorityRegion"
+"Location" -[#blue]up-|> "Entity"
+"UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
+"Element" -[#blue]up-|> "Thing"
+"UnitaryAuthorityRegion" -[#blue]up-|> "UpperTierLocalAdministrativeRegion"
+"Entity" -[#blue]up-|> "Element"
+"State" -[#blue]up-|> "Element"
 "UpperTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
+"LocationState" -[#blue]up-|> "State"
 
 hide members
 @enduml

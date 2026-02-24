@@ -1,16 +1,41 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Organisation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ResponsibleActor" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Actor" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "OrganisationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ResponsibleActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
 package building {
-class "ClassOfCouple" << (C,#ccccff) ies:ClassOfOrganisation >> #eeeeee;text:000000
-class "Couple" << (C,#ccccff) ies:Organisation >> #ebe134;text:000000
+class "ClassOfCouple" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Couple" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "Couple": 'label:\nCouple'
 note bottom of "Couple": 'comment:\nAn organisation whose members are two person states who have\na legal or informal commitment in the form of marriage,\ncivil partnership, or cohabitation'
 }
-package ies {
-class "Organisation" << (I,#ccccff) >> #ebe134;text:000000
-}
+"ActorState" -[#blue]up-|> "State"
+"State" -[#blue]up-|> "Element"
+"Organisation" -[#blue]up-|> "ResponsibleActor"
+"Actor" -[#blue]up-|> "ActorState"
+"Entity" -[#blue]up-|> "Element"
+"ResponsibleActor" -[#blue]up-|> "Actor"
+"OrganisationState" -[#blue]up-|> "ResponsibleActorState"
+"Element" -[#blue]up-|> "Thing"
+"Actor" -[#blue]up-|> "Entity"
+"Thing" -[#blue]up-|> "Resource"
+"Organisation" -[#blue]up-|> "OrganisationState"
 "Couple" -[#red,thickness=2]up-> "ClassOfCouple"
+"ResponsibleActorState" -[#blue]up-|> "ActorState"
+"ResponsibleActor" -[#blue]up-|> "ResponsibleActorState"
 "Couple" -[#blue]up-|> "Organisation"
 
 hide members

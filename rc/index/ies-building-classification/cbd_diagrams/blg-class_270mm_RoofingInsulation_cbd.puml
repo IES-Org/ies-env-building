@@ -1,21 +1,40 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "ClassOfRoofingByInsulationThickness" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
-class "Roofing" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-}
 package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package building {
+class "ClassOfRoofingByInsulationThickness" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package classification {
-class "270mm_RoofingInsulation" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
-note bottom of "270mm_RoofingInsulation": 'label:\n270mm Roofing Insulation'
+class "270mm_RoofingInsulation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "270mm_RoofingInsulation": 'comment:\nA Roofing specification that has 270mm of insulation\nthickness'
+note bottom of "270mm_RoofingInsulation": 'label:\n270mm Roofing Insulation'
 }
-"Roofing" -[#blue]up-|> "ArtificialFeature"
-"270mm_RoofingInsulation" -[#red,dashed]up-> "ClassOfRoofingByInsulationThickness"
 "270mm_RoofingInsulation" -[#blue]up-|> "Roofing"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Feature"
+"LocationState" -[#blue]up-|> "State"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Entity"
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+"State" -[#blue]up-|> "Element"
+"270mm_RoofingInsulation" -[#red]up-> "ClassOfRoofingByInsulationThickness" : <<rdfType>>
 
 hide members
 @enduml

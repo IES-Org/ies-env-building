@@ -2,14 +2,33 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package building {
-class "ElectricitySupportPole" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-note bottom of "ElectricitySupportPole": 'label:\nElectricity Support Pole'
-note bottom of "ElectricitySupportPole": 'altLabel:\nElectricity Pole'
+class "ElectricitySupportPole" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "ElectricitySupportPole": "comment:\nAn `ies:ArtificialFeature` that is a pole used to support\noverhead electricity distribution lines, typically at lower\nvoltages than pylons. Corresponds to OS NGD 'Electricity\nSupport Pole' and 'Electricity Support Poles'\nclassifications in the str-fts-structurepoint-1 collection."
+note bottom of "ElectricitySupportPole": 'altLabel:\nElectricity Pole'
+note bottom of "ElectricitySupportPole": 'label:\nElectricity Support Pole'
 }
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"LocationState" -[#blue]up-|> "State"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "LocationState"
 "ElectricitySupportPole" -[#blue]up-|> "ArtificialFeature"
 
 hide members

@@ -1,13 +1,21 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "ClassOfHousehold" << (C,#ccccff) building:ClassOfElement >> #eeeeee;text:000000
-class "ClassOfElement" << (I,#ccccff) >> #eeeeee;text:000000
-note bottom of "ClassOfHousehold": 'comment:\nA class of households - that is, a subclass of\nbuilding:Household'
-note bottom of "ClassOfHousehold": 'label:\nClass Of Household'
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package building {
+class "ClassOfHousehold" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+note bottom of "ClassOfHousehold": 'label:\nClass Of Household'
+note bottom of "ClassOfHousehold": 'comment:\nA class of households - that is, a subclass of\nbuilding:Household'
+}
+"Thing" -[#blue]up-|> "Resource"
 "ClassOfHousehold" -[#blue]up-|> "ClassOfElement"
+"ClassOfElement" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

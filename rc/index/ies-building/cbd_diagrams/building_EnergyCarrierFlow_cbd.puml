@@ -1,16 +1,26 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
 package building {
-class "EnergyCarrierFlow" << (C,#ccccff) ies:Flow >> #f5c720;text:000000
-class "ClassOfEnergyCarrierFlow" << (2,#ccccff) ies:ClassOfElement >> #34a5eb;text:000000
+class "ClassOfEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 note bottom of "EnergyCarrierFlow": 'comment:\nAn `ies:Flow` that consists of some energy carrier\nparticipating in an event'
 note bottom of "EnergyCarrierFlow": 'label:\nEnergy Carrier Flow'
 }
-package ies {
-class "Flow" << (I,#ccccff) >> #f5c720;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
+"State" -[#blue]up-|> "Element"
 "EnergyCarrierFlow" -[#red,thickness=2]up-> "ClassOfEnergyCarrierFlow"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"Flow" -[#blue]up-|> "State"
 "EnergyCarrierFlow" -[#blue]up-|> "Flow"
 
 hide members

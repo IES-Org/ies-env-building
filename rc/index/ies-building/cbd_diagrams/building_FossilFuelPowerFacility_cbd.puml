@@ -2,16 +2,35 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package building {
-class "FossilFuelPowerFacility" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+class "FossilFuelPowerFacility" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "FossilFuelPowerFacility": 'altLabel:\nCoal Power Station'
-note bottom of "FossilFuelPowerFacility": 'altLabel:\nOil Fired Power Generation Complex'
 note bottom of "FossilFuelPowerFacility": 'comment:\nAn `ies:ArtificialFeature` that contains facilities for\ngenerating electricity from fossil fuels such as coal, oil,\nor natural gas.'
+note bottom of "FossilFuelPowerFacility": 'altLabel:\nOil Fired Power Generation Complex'
 note bottom of "FossilFuelPowerFacility": 'label:\nFossil Fuel Power Facility'
 }
+"Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Feature"
 "FossilFuelPowerFacility" -[#blue]up-|> "ArtificialFeature"
+"Thing" -[#blue]up-|> "Resource"
+"LocationState" -[#blue]up-|> "State"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Entity"
+"Entity" -[#blue]up-|> "Element"
 
 hide members
 @enduml

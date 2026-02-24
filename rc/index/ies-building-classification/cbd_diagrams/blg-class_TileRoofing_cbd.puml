@@ -2,20 +2,39 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "Roofing" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfRoofingByMaterial" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+class "ClassOfRoofingByMaterial" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package classification {
-class "TileRoofing" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
+class "TileRoofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "TileRoofing": 'label:\nTile Roofing'
 note bottom of "TileRoofing": 'comment:\nA roofing that is made of tiles - that is, small pieces with\na thin, slate-like edge; tiles can be of various materials,\nsuch as clay, concrete, or slate'
 }
-package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
-}
-"Roofing" -[#blue]up-|> "ArtificialFeature"
-"TileRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
 "TileRoofing" -[#blue]up-|> "Roofing"
+"LocationState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"TileRoofing" -[#red]up-> "ClassOfRoofingByMaterial" : <<rdfType>>
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "LocationState"
+"State" -[#blue]up-|> "Element"
+"Entity" -[#blue]up-|> "Element"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "Entity"
 
 hide members
 @enduml

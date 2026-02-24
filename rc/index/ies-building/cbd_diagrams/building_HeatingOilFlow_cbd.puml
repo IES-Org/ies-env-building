@@ -1,23 +1,33 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
 package building {
-class "MineralFuelFlow" << (2,#ccccff) building:NonRenewableEnergyCarrierFlow >> #f5c720;text:000000
-class "ClassOfEnergyCarrierFlow" << (2,#ccccff) ies:ClassOfElement >> #34a5eb;text:000000
-class "HeatingOilFlow" << (2,#ccccff) building:MineralFuelFlow >> #f5c720;text:000000
-class "NonRenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
-class "EnergyCarrierFlow" << (C,#ccccff) ies:Flow >> #f5c720;text:000000
+class "NonRenewableEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "HeatingOilFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "MineralFuelFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ClassOfEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "HeatingOilFlow": 'label:\nHeating Oil Flow'
 note bottom of "HeatingOilFlow": 'comment:\nA `building:MineralFuelFlow` that consists of some\npetroleum-based oil that is typically used for fuelling\nheating systems'
 }
-package ies {
-class "Flow" << (I,#ccccff) >> #f5c720;text:000000
-}
-"EnergyCarrierFlow" -[#blue]up-|> "Flow"
-"NonRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"Flow" -[#blue]up-|> "State"
 "HeatingOilFlow" -[#blue]up-|> "MineralFuelFlow"
 "MineralFuelFlow" -[#blue]up-|> "NonRenewableEnergyCarrierFlow"
-"HeatingOilFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
+"HeatingOilFlow" -[#red]up-> "ClassOfEnergyCarrierFlow" : <<rdfType>>
+"State" -[#blue]up-|> "Element"
+"NonRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
 
 hide members
 @enduml

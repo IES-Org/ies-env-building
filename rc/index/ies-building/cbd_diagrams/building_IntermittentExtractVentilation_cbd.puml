@@ -2,23 +2,32 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-class "IntermittentExtractVentilation" << (C,#ccccff) building:VentilationSystem >> #ebe134;text:000000
-class "VentilationSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
-class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
-note bottom of "IntermittentExtractVentilation": 'label:\nIntermittent Extract Ventilation'
-note bottom of "IntermittentExtractVentilation": 'altLabel:\nIEV'
+class "IntermittentExtractVentilation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "VentilationSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "IntermittentExtractVentilation": 'comment:\nA `building:VentilationSystem` where the mechanical systems\nthat extract air operate intermittently.'
+note bottom of "IntermittentExtractVentilation": 'altLabel:\nIEV'
+note bottom of "IntermittentExtractVentilation": 'label:\nIntermittent Extract Ventilation'
 }
 package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
-"IntermittentExtractVentilation" -[#blue]up-|> "VentilationSystem"
-"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
-"TechnicalSystemState" -[#blue]up-|> "State"
-"TechnicalSystem" -[#blue]up-|> "Entity"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "VentilationSystem" -[#blue]up-|> "TechnicalSystem"
+"IntermittentExtractVentilation" -[#blue]up-|> "VentilationSystem"
+"Thing" -[#blue]up-|> "Resource"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"Entity" -[#blue]up-|> "Element"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
 
 hide members
 @enduml

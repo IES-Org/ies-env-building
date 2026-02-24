@@ -2,22 +2,31 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "BoilerHeatProductionSystem" << (C,#ccccff) building:HeatProductionSystem >> #ebe134;text:000000
-class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-class "HeatProductionSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
-class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
-note bottom of "BoilerHeatProductionSystem": 'comment:\nA `building:HeatProductionSystem`that operates by boiling an\namount of water'
+class "BoilerHeatProductionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "HeatProductionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "BoilerHeatProductionSystem": 'label:\nBoiler Heat Production System'
+note bottom of "BoilerHeatProductionSystem": 'comment:\nA `building:HeatProductionSystem`that operates by boiling an\namount of water'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies {
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
-class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
-"TechnicalSystemState" -[#blue]up-|> "State"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
 "TechnicalSystem" -[#blue]up-|> "Entity"
-"BoilerHeatProductionSystem" -[#blue]up-|> "HeatProductionSystem"
+"Entity" -[#blue]up-|> "Element"
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"Thing" -[#blue]up-|> "Resource"
 "HeatProductionSystem" -[#blue]up-|> "TechnicalSystem"
+"BoilerHeatProductionSystem" -[#blue]up-|> "HeatProductionSystem"
+"TechnicalSystemState" -[#blue]up-|> "State"
 
 hide members
 @enduml

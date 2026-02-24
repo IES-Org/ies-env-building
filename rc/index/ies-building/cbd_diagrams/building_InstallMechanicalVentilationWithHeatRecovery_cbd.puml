@@ -2,21 +2,29 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
-class "InstallMechanicalVentilationWithHeatRecovery" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
-class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
-class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
-note bottom of "InstallMechanicalVentilationWithHeatRecovery": 'note:\nCoverage: TM-primary (RdSAP partial). PAS/TM: Heat\nrecovery/MVHR; RdSAP 10: Partial/indirect handling.'
-note bottom of "InstallMechanicalVentilationWithHeatRecovery": 'label:\nInstall mechanical ventilation with heat recovery (MVHR)'
+class "RenovationProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "EnergyEfficiencyProject" << (I,#ccccff) >> #FFC0CB;text:000000
+class "InstallMechanicalVentilationWithHeatRecovery" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "ConstructionProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 note bottom of "InstallMechanicalVentilationWithHeatRecovery": 'comment:\nA `building:EnergyEfficiencyProject` to install mechanical\nventilation with heat recovery (MVHR) systems in a building.'
+note bottom of "InstallMechanicalVentilationWithHeatRecovery": 'label:\nInstall mechanical ventilation with heat recovery (MVHR)'
+note bottom of "InstallMechanicalVentilationWithHeatRecovery": 'note:\nCoverage: TM-primary (RdSAP partial). PAS/TM: Heat\nrecovery/MVHR; RdSAP 10: Partial/indirect handling.'
 }
 package ies {
-class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
-"RenovationProject" -[#blue]up-|> "ConstructionProject"
-"ConstructionProject" -[#blue]up-|> "Event"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Event" -[#blue]up-|> "Element"
 "InstallMechanicalVentilationWithHeatRecovery" -[#blue]up-|> "EnergyEfficiencyProject"
 "EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
+"RenovationProject" -[#blue]up-|> "ConstructionProject"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"ConstructionProject" -[#blue]up-|> "Event"
 
 hide members
 @enduml

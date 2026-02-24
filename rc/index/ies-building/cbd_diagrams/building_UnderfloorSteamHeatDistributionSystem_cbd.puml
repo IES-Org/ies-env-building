@@ -1,25 +1,34 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
-class "HeatDistributionSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
-class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-class "SteamHeatDistributionSystem" << (C,#ccccff) building:HeatDistributionSystem >> #ebe134;text:000000
-class "UnderfloorSteamHeatDistributionSystem" << (C,#ccccff) building:SteamHeatDistributionSystem >> #ebe134;text:000000
-note bottom of "UnderfloorSteamHeatDistributionSystem": 'label:\nUnderfloor Steam Heat Distribution System'
-note bottom of "UnderfloorSteamHeatDistributionSystem": 'comment:\nA `building:SteamHeatDistributionSystem` that operates by\ncirculating hot water steam through a network of pipes that\nare positioned beneath the floor'
-}
 package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
-"UnderfloorSteamHeatDistributionSystem" -[#blue]up-|> "SteamHeatDistributionSystem"
+package building {
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "HeatDistributionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "UnderfloorSteamHeatDistributionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "SteamHeatDistributionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+note bottom of "UnderfloorSteamHeatDistributionSystem": 'comment:\nA `building:SteamHeatDistributionSystem` that operates by\ncirculating hot water steam through a network of pipes that\nare positioned beneath the floor'
+note bottom of "UnderfloorSteamHeatDistributionSystem": 'label:\nUnderfloor Steam Heat Distribution System'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"UnderfloorSteamHeatDistributionSystem" -[#blue]up-|> "SteamHeatDistributionSystem"
+"HeatDistributionSystem" -[#blue]up-|> "TechnicalSystem"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
 "TechnicalSystem" -[#blue]up-|> "Entity"
 "SteamHeatDistributionSystem" -[#blue]up-|> "HeatDistributionSystem"
-"TechnicalSystemState" -[#blue]up-|> "State"
-"HeatDistributionSystem" -[#blue]up-|> "TechnicalSystem"
 
 hide members
 @enduml

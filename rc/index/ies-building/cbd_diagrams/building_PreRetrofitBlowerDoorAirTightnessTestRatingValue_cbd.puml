@@ -1,17 +1,29 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Quantity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Characteristic" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "QuantityValue" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 package building {
-class "AirTightnessTestValue" << (C,#ccccff) ies:QuantityValue >> #34a5eb;text:000000
-class "PreRetrofitBlowerDoorAirTightnessTestRatingValue" << (C,#ccccff) building:AirTightnessTestValue >> #34a5eb;text:000000
+class "PreRetrofitBlowerDoorAirTightnessTestRatingValue" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "AirTightnessTestValue" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "PreRetrofitBlowerDoorAirTightnessTestRatingValue": 'comment:\nA `building:AirTightnessTestValue` that is the rating\nobtained from blower door tests conducted before a retrofit\nproject to assess the air tightness of a building.'
 note bottom of "PreRetrofitBlowerDoorAirTightnessTestRatingValue": 'label:\nPre-Retrofit Blower Door Air Tightness Test Rating Value'
 }
-package ies {
-class "QuantityValue" << (I,#ccccff) >> #34a5eb;text:000000
-}
-"PreRetrofitBlowerDoorAirTightnessTestRatingValue" -[#blue]up-|> "AirTightnessTestValue"
+"Thing" -[#blue]up-|> "Resource"
+"Quantity" -[#blue]up-|> "Characteristic"
+"ClassOfElement" -[#blue]up-|> "Thing"
 "AirTightnessTestValue" -[#blue]up-|> "QuantityValue"
+"Characteristic" -[#blue]up-|> "ClassOfElement"
+"PreRetrofitBlowerDoorAirTightnessTestRatingValue" -[#blue]up-|> "AirTightnessTestValue"
+"QuantityValue" -[#blue]up-|> "Quantity"
 
 hide members
 @enduml

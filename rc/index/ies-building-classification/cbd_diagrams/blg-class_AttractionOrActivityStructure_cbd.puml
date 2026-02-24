@@ -2,17 +2,32 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "ClassOfStructureByUse" << (C,#ccccff) ies:ClassOfStructure >> #34a5eb;text:000000
+class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package ies {
+class "Structure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "StructureState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package classification {
-class "AttractionOrActivityStructure" << (2,#ccccff) ies:Structure >> #ebe134;text:000000
+class "AttractionOrActivityStructure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "AttractionOrActivityStructure": 'comment:\nA `ies:Structure` that is primarily used for attractions or\nactivities, such as amusement parks, museums, or\nentertainment venues.'
 note bottom of "AttractionOrActivityStructure": 'label:\nAttraction Or Activity Structure'
 }
-package ies {
-class "Structure" << (I,#ccccff) >> #ebe134;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"AttractionOrActivityStructure" -[#red,dashed]up-> "ClassOfStructureByUse"
+"State" -[#blue]up-|> "Element"
+"Entity" -[#blue]up-|> "Element"
+"Structure" -[#blue]up-|> "StructureState"
+"StructureState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"Structure" -[#blue]up-|> "Entity"
+"Element" -[#blue]up-|> "Thing"
+"AttractionOrActivityStructure" -[#red]up-> "ClassOfStructureByUse" : <<rdfType>>
 "AttractionOrActivityStructure" -[#blue]up-|> "Structure"
 
 hide members

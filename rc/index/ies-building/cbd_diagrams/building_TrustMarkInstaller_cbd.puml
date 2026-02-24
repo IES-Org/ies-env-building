@@ -1,17 +1,27 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "TrustMarkInstaller" << (C,#ccccff) building:Installer >> #f5c720;text:000000
-class "Installer" << (C,#ccccff) ies:EventParticipant >> #f5c720;text:000000
-note bottom of "TrustMarkInstaller": 'label:\nTrustMark Installer'
-note bottom of "TrustMarkInstaller": 'comment:\nA `building:Installer` that has been certified under the\nTrustMark quality scheme.'
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies {
-class "EventParticipant" << (I,#ccccff) >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "EventParticipant" << (C,#ccccff) rdfsClass >> #8800ff;text:ffffff
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package building {
+class "Installer" << (C,#ccccff) rdfsClass >> #daafff;text:000000
+class "TrustMarkInstaller" << (C,#ccccff) rdfsClass >> #daafff;text:000000
+note bottom of "TrustMarkInstaller": 'comment:\nA `building:Installer` that has been certified under the\nTrustMark quality scheme.'
+note bottom of "TrustMarkInstaller": 'label:\nTrustMark Installer'
 }
 "TrustMarkInstaller" -[#blue]up-|> "Installer"
+"Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
 "Installer" -[#blue]up-|> "EventParticipant"
+"EventParticipant" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

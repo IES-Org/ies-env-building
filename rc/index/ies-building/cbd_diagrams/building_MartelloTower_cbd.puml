@@ -2,16 +2,35 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "Tower" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-class "MartelloTower" << (C,#ccccff) building:Tower >> #ebe134;text:000000
+class "MartelloTower" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Tower" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "MartelloTower": 'label:\nMartello Tower'
 note bottom of "MartelloTower": 'comment:\nA `building:Tower` that is a low, round coastal defence\ntower historically designed to carry artillery.'
 }
-package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"MartelloTower" -[#blue]up-|> "Tower"
+package ies {
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
 "Tower" -[#blue]up-|> "ArtificialFeature"
+"Thing" -[#blue]up-|> "Resource"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Feature"
+"State" -[#blue]up-|> "Element"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"MartelloTower" -[#blue]up-|> "Tower"
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

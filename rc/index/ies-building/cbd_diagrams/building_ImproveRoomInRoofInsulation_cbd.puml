@@ -1,22 +1,30 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
-}
 package building {
-class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
-class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
-class "ImproveRoomInRoofInsulation" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
-class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
+class "EnergyEfficiencyProject" << (I,#ccccff) >> #FFC0CB;text:000000
+class "ImproveRoomInRoofInsulation" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "RenovationProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "ConstructionProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 note bottom of "ImproveRoomInRoofInsulation": 'comment:\nA `building:EnergyEfficiencyProject` to enhance the thermal\ninsulation of rooms located within the roof space of a\nbuilding.'
 note bottom of "ImproveRoomInRoofInsulation": 'note:\nCoverage: Both. PAS/TM: Room-in-roof; RdSAP: Room-in-roof\ninsulation.'
 note bottom of "ImproveRoomInRoofInsulation": 'label:\nImprove room-in-roof insulation'
 }
-"ImproveRoomInRoofInsulation" -[#blue]up-|> "EnergyEfficiencyProject"
+package ies {
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
+"Event" -[#blue]up-|> "Element"
 "RenovationProject" -[#blue]up-|> "ConstructionProject"
+"Element" -[#blue]up-|> "Thing"
 "ConstructionProject" -[#blue]up-|> "Event"
+"Thing" -[#blue]up-|> "Resource"
+"ImproveRoomInRoofInsulation" -[#blue]up-|> "EnergyEfficiencyProject"
 
 hide members
 @enduml

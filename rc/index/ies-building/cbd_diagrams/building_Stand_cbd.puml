@@ -2,14 +2,33 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "SpectatorAccommodation" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-class "Stand" << (C,#ccccff) building:SpectatorAccommodation >> #ebe134;text:000000
+class "Stand" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "SpectatorAccommodation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "Stand": 'label:\nStand'
 note bottom of "Stand": 'comment:\nA `building:SpectatorAccommodation` that provides tiered\nseating and/or standing accommodation for spectators, with\nat least one open side.'
 }
-package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "Feature"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
+"Entity" -[#blue]up-|> "Element"
+"LocationState" -[#blue]up-|> "State"
 "Stand" -[#blue]up-|> "SpectatorAccommodation"
 "SpectatorAccommodation" -[#blue]up-|> "ArtificialFeature"
 

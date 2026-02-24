@@ -2,14 +2,33 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package building {
-class "Waterwheel" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+class "Waterwheel" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "Waterwheel": 'label:\nWaterwheel'
 note bottom of "Waterwheel": 'comment:\nAn `ies:ArtificialFeature` that is a large wheel driven by\nflowing water to transmit mechanical power.'
 }
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "LocationState"
+"State" -[#blue]up-|> "Element"
 "Waterwheel" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "Entity"
+"Thing" -[#blue]up-|> "Resource"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Feature"
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

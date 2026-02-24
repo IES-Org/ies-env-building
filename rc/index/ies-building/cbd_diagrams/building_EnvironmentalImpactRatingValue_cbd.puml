@@ -2,14 +2,26 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "EnvironmentalImpactRatingValue" << (C,#ccccff) ies:QuantityValue >> #34a5eb;text:000000
-note bottom of "EnvironmentalImpactRatingValue": 'comment:\nAn `ies:QuantityValue` that is the rating of the\nenvironmental impact assessed by the UK EPC assessment\nprocess.'
+class "EnvironmentalImpactRatingValue" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "EnvironmentalImpactRatingValue": 'label:\nEnvironmental Impact Rating'
+note bottom of "EnvironmentalImpactRatingValue": 'comment:\nAn `ies:QuantityValue` that is the rating of the\nenvironmental impact assessed by the UK EPC assessment\nprocess.'
 }
 package ies {
-class "QuantityValue" << (I,#ccccff) >> #34a5eb;text:000000
+class "QuantityValue" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Characteristic" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Quantity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 "EnvironmentalImpactRatingValue" -[#blue]up-|> "QuantityValue"
+"Characteristic" -[#blue]up-|> "ClassOfElement"
+"Thing" -[#blue]up-|> "Resource"
+"QuantityValue" -[#blue]up-|> "Quantity"
+"ClassOfElement" -[#blue]up-|> "Thing"
+"Quantity" -[#blue]up-|> "Characteristic"
 
 hide members
 @enduml

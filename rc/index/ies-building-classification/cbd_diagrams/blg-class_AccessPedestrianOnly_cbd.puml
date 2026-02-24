@@ -1,21 +1,38 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "AccessPoint" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-class "ClassOfAccessPointByAccessMode" << (C,#ccccff) building:ClassOfAccessPoint >> #34a5eb;text:000000
-}
 package classification {
-class "AccessPedestrianOnly" << (2,#ccccff) building:AccessPoint >> #ebe134;text:000000
+class "AccessPedestrianOnly" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "AccessPedestrianOnly": 'label:\nAccess Pedestrian Only'
 note bottom of "AccessPedestrianOnly": "comment:\nAn instance of `building:ClassOfAccessPointByAccessMode`\ncorresponding to OS NGD `accessmodevalue` 'Pedestrian' — an\nentrance/exit location for pedestrians only."
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+package building {
+class "ClassOfAccessPointByAccessMode" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "AccessPoint" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
-"AccessPedestrianOnly" -[#blue]up-|> "AccessPoint"
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Thing" -[#blue]up-|> "Resource"
 "AccessPoint" -[#blue]up-|> "Location"
-"AccessPedestrianOnly" -[#red,dashed]up-> "ClassOfAccessPointByAccessMode"
+"LocationState" -[#blue]up-|> "State"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "Entity"
+"AccessPedestrianOnly" -[#red]up-> "ClassOfAccessPointByAccessMode" : <<rdfType>>
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "LocationState"
+"AccessPedestrianOnly" -[#blue]up-|> "AccessPoint"
+"Entity" -[#blue]up-|> "Element"
 
 hide members
 @enduml

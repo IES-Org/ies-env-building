@@ -2,24 +2,34 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "EnergyCarrierFlow" << (C,#ccccff) ies:Flow >> #f5c720;text:000000
-class "NonRenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
-class "HeatingOilFlow" << (2,#ccccff) building:MineralFuelFlow >> #f5c720;text:000000
-class "MineralFuelFlow" << (2,#ccccff) building:NonRenewableEnergyCarrierFlow >> #f5c720;text:000000
-class "KeroseneFlow" << (2,#ccccff) building:HeatingOilFlow >> #f5c720;text:000000
-class "ClassOfEnergyCarrierFlow" << (2,#ccccff) ies:ClassOfElement >> #34a5eb;text:000000
+class "NonRenewableEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "MineralFuelFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "KeroseneFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "HeatingOilFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ClassOfEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "KeroseneFlow": 'comment:\nA `building:HeatingOilFlow` that consists of kerosene, which\nis a flammable hydrocarbon liquid distilled from crude oil\nand consisting mainly of saturated straight-chain and\nbranched-chain paraffins'
 note bottom of "KeroseneFlow": 'label:\nKerosene Flow'
 }
 package ies {
-class "Flow" << (I,#ccccff) >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 "NonRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
-"HeatingOilFlow" -[#blue]up-|> "MineralFuelFlow"
-"EnergyCarrierFlow" -[#blue]up-|> "Flow"
-"KeroseneFlow" -[#blue]up-|> "HeatingOilFlow"
 "MineralFuelFlow" -[#blue]up-|> "NonRenewableEnergyCarrierFlow"
-"KeroseneFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
+"Flow" -[#blue]up-|> "State"
+"KeroseneFlow" -[#blue]up-|> "HeatingOilFlow"
+"HeatingOilFlow" -[#blue]up-|> "MineralFuelFlow"
+"KeroseneFlow" -[#red]up-> "ClassOfEnergyCarrierFlow" : <<rdfType>>
+"Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

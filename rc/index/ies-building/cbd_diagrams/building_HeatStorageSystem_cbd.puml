@@ -2,22 +2,31 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "HeatStorageSystem" << (C,#ccccff) building:HeatingSystem >> #ebe134;text:000000
-class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
-class "HeatingSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
-note bottom of "HeatStorageSystem": 'label:\nHeat Storage System'
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "HeatStorageSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "HeatingSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "HeatStorageSystem": 'comment:\nA `building:HeatingSystem`that stores thermal energy for\nlater use.'
+note bottom of "HeatStorageSystem": 'label:\nHeat Storage System'
 }
 package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
-"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "TechnicalSystemState" -[#blue]up-|> "State"
-"TechnicalSystem" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
 "HeatStorageSystem" -[#blue]up-|> "HeatingSystem"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"Element" -[#blue]up-|> "Thing"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

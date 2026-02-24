@@ -1,23 +1,32 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
-class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-class "PortableHeater" << (C,#ccccff) building:HeatingSystem >> #ebe134;text:000000
-class "HeatingSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
-note bottom of "PortableHeater": 'label:\nPortable Heater'
-note bottom of "PortableHeater": 'comment:\nA `building:HeatingSystem`that is designed to be easily\nmoved and is typically used for heating a space of a\nstructure unit'
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies {
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
-class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package building {
+class "HeatingSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "PortableHeater" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "PortableHeater": 'comment:\nA `building:HeatingSystem`that is designed to be easily\nmoved and is typically used for heating a space of a\nstructure unit'
+note bottom of "PortableHeater": 'label:\nPortable Heater'
 }
 "TechnicalSystemState" -[#blue]up-|> "State"
-"PortableHeater" -[#blue]up-|> "HeatingSystem"
-"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
-"TechnicalSystem" -[#blue]up-|> "Entity"
 "HeatingSystem" -[#blue]up-|> "TechnicalSystem"
+"PortableHeater" -[#blue]up-|> "HeatingSystem"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

@@ -1,21 +1,29 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
-class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
-class "UpgradeHotWaterSystemOrControls" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
-class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
-note bottom of "UpgradeHotWaterSystemOrControls": 'comment:\nA `building:EnergyEfficiencyProject` to upgrade the hot\nwater system or its controls in a building.'
-note bottom of "UpgradeHotWaterSystemOrControls": 'label:\nUpgrade hot water system / controls'
-note bottom of "UpgradeHotWaterSystemOrControls": 'note:\nCoverage: Both. PAS/TM: Hot water; RdSAP: Efficient water\nheating / controls where supported.'
-}
 package ies {
-class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
-"UpgradeHotWaterSystemOrControls" -[#blue]up-|> "EnergyEfficiencyProject"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package building {
+class "RenovationProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "ConstructionProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "UpgradeHotWaterSystemOrControls" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "EnergyEfficiencyProject" << (I,#ccccff) >> #FFC0CB;text:000000
+note bottom of "UpgradeHotWaterSystemOrControls": 'comment:\nA `building:EnergyEfficiencyProject` to upgrade the hot\nwater system or its controls in a building.'
+note bottom of "UpgradeHotWaterSystemOrControls": 'note:\nCoverage: Both. PAS/TM: Hot water; RdSAP: Efficient water\nheating / controls where supported.'
+note bottom of "UpgradeHotWaterSystemOrControls": 'label:\nUpgrade hot water system / controls'
+}
+"Event" -[#blue]up-|> "Element"
 "EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
 "ConstructionProject" -[#blue]up-|> "Event"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"UpgradeHotWaterSystemOrControls" -[#blue]up-|> "EnergyEfficiencyProject"
 "RenovationProject" -[#blue]up-|> "ConstructionProject"
 
 hide members

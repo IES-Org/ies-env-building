@@ -1,23 +1,42 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
 package building {
-class "Roofing" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfRoofingByMaterial" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
+class "ClassOfRoofingByMaterial" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package classification {
-class "BitumenRoofing" << (2,#ccccff) classification:ConcreteOrWaterproofMembraneRoofing >> #ebe134;text:000000
-class "ConcreteOrWaterproofMembraneRoofing" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
+class "ConcreteOrWaterproofMembraneRoofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "BitumenRoofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "BitumenRoofing": 'label:\nBitumen Roofing'
 note bottom of "BitumenRoofing": 'comment:\nA waterproof membrane roofing that consists of a solid\nsurface coated with bitumen'
 }
-package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"BitumenRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
 "BitumenRoofing" -[#blue]up-|> "ConcreteOrWaterproofMembraneRoofing"
-"Roofing" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"Entity" -[#blue]up-|> "Element"
+"BitumenRoofing" -[#red]up-> "ClassOfRoofingByMaterial" : <<rdfType>>
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Element" -[#blue]up-|> "Thing"
+"LocationState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
 "ConcreteOrWaterproofMembraneRoofing" -[#blue]up-|> "Roofing"
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "LocationState"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

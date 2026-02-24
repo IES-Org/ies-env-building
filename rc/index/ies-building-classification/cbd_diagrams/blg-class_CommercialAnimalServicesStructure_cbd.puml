@@ -2,18 +2,33 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Structure" << (I,#ccccff) >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "StructureState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Structure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package classification {
-class "CommercialAnimalServicesStructure" << (2,#ccccff) ies:Structure >> #ebe134;text:000000
-note bottom of "CommercialAnimalServicesStructure": 'label:\nCommercial Animal Services Structure'
+class "CommercialAnimalServicesStructure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "CommercialAnimalServicesStructure": 'comment:\nA `ies:Structure` that is primarily used for commercial\nanimal services, such as veterinary clinics, pet grooming\nsalons, or animal boarding facilities.'
+note bottom of "CommercialAnimalServicesStructure": 'label:\nCommercial Animal Services Structure'
 }
 package building {
-class "ClassOfStructureByUse" << (C,#ccccff) ies:ClassOfStructure >> #34a5eb;text:000000
+class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
 "CommercialAnimalServicesStructure" -[#blue]up-|> "Structure"
-"CommercialAnimalServicesStructure" -[#red,dashed]up-> "ClassOfStructureByUse"
+"Structure" -[#blue]up-|> "Entity"
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
+"CommercialAnimalServicesStructure" -[#red]up-> "ClassOfStructureByUse" : <<rdfType>>
+"StructureState" -[#blue]up-|> "State"
+"Structure" -[#blue]up-|> "StructureState"
+"Element" -[#blue]up-|> "Thing"
+"Entity" -[#blue]up-|> "Element"
 
 hide members
 @enduml

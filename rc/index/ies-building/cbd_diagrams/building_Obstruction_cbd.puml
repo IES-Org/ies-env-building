@@ -1,14 +1,22 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
 package building {
-class "Obstruction" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
+class "Obstruction" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 note bottom of "Obstruction": 'label:\nAccess Obstruction'
 note bottom of "Obstruction": "comment:\nAn `ies:Event` during which some entity's normal\naccess/function is impeded by another, potentially affecting\nfurther entities."
 }
-package ies {
-class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
+"Event" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
 "Obstruction" -[#blue]up-|> "Event"
 
 hide members

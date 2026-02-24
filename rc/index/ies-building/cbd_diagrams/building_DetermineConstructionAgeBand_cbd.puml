@@ -1,17 +1,27 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 package building {
-class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
-class "DetermineConstructionAgeBand" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
+class "DetermineConstructionAgeBand" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 note bottom of "DetermineConstructionAgeBand": 'comment:\nA `building:EnergyPerformanceAssessment` to establish the\napproximate age of the `building:StructureOrBuildingUnit`'
 note bottom of "DetermineConstructionAgeBand": 'label:\nDetermine Construction Age Band'
 }
-package ies {
-class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
-}
 "EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
 "DetermineConstructionAgeBand" -[#blue]up-|> "EnergyPerformanceAssessment"
+"Assessment" -[#blue]up-|> "Event"
+"Thing" -[#blue]up-|> "Resource"
+"Event" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

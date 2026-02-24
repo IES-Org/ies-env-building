@@ -1,15 +1,34 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "VentilationShaft" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-note bottom of "VentilationShaft": 'label:\nVentilation Shaft'
-note bottom of "VentilationShaft": 'comment:\nAn `ies:ArtificialFeature` that is a vertical passage\nconstructed to allow air flow to or from tunnels or\nunderground spaces.'
-}
 package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package building {
+class "VentilationShaft" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "VentilationShaft": 'comment:\nAn `ies:ArtificialFeature` that is a vertical passage\nconstructed to allow air flow to or from tunnels or\nunderground spaces.'
+note bottom of "VentilationShaft": 'label:\nVentilation Shaft'
+}
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"ArtificialFeature" -[#blue]up-|> "Location"
 "VentilationShaft" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Entity"
+"LocationState" -[#blue]up-|> "State"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

@@ -1,21 +1,40 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "Walling" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfWallingByMaterial" << (C,#ccccff) building:ClassOfWalling >> #34a5eb;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package building {
+class "Walling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfWallingByMaterial" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
 package classification {
-class "SolidBrickWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
+class "SolidBrickWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "SolidBrickWalling": 'label:\nSolid Brick Walling'
 note bottom of "SolidBrickWalling": 'comment:\nA walling that is only bricks and mortar.'
 }
-"SolidBrickWalling" -[#blue]up-|> "Walling"
-"SolidBrickWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
 "Walling" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "Entity"
+"LocationState" -[#blue]up-|> "State"
+"SolidBrickWalling" -[#red]up-> "ClassOfWallingByMaterial" : <<rdfType>>
+"Location" -[#blue]up-|> "LocationState"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"SolidBrickWalling" -[#blue]up-|> "Walling"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"State" -[#blue]up-|> "Element"
+"Entity" -[#blue]up-|> "Element"
 
 hide members
 @enduml

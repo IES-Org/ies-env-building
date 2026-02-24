@@ -2,13 +2,32 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "Zone" << (C,#ccccff) ies:Space >> #ebe134;text:000000
+class "Zone" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "Zone": 'label:\nZone'
 note bottom of "Zone": 'comment:\nA `ies:Space` identified for a particular analytical,\nregulatory, or management purpose (for example a thermal\nzone, fire zone, or occupancy zone). A building:Zone may\ncoincide with one ies:Space, with part of a ies:Space, or\nwith multiple ies:Spaces.'
 }
 package ies {
-class "Space" << (I,#ccccff) >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Space" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"LocationState" -[#blue]up-|> "State"
+"Space" -[#blue]up-|> "Location"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "Feature"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
 "Zone" -[#blue]up-|> "Space"
 
 hide members

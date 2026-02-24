@@ -2,24 +2,33 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "AirSourceHeatPump" << (C,#ccccff) building:HeatPump >> #ebe134;text:000000
-class "HeatPump" << (C,#ccccff) building:HeatProductionSystem >> #ebe134;text:000000
-class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-class "HeatProductionSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
-class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
-note bottom of "AirSourceHeatPump": 'comment:\nA `building:HeatPump` that operates by absorbing heat from\nexternal air'
+class "HeatProductionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "HeatPump" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "AirSourceHeatPump" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "AirSourceHeatPump": 'label:\nAir Source Heat Pump'
+note bottom of "AirSourceHeatPump": 'comment:\nA `building:HeatPump` that operates by absorbing heat from\nexternal air'
 }
 package ies {
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
-class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
-"TechnicalSystemState" -[#blue]up-|> "State"
-"HeatPump" -[#blue]up-|> "HeatProductionSystem"
-"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
-"AirSourceHeatPump" -[#blue]up-|> "HeatPump"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "HeatProductionSystem" -[#blue]up-|> "TechnicalSystem"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
 "TechnicalSystem" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"HeatPump" -[#blue]up-|> "HeatProductionSystem"
+"AirSourceHeatPump" -[#blue]up-|> "HeatPump"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
 
 hide members
 @enduml

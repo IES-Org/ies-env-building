@@ -2,18 +2,33 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Structure" << (I,#ccccff) >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "StructureState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Structure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package building {
+class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
 package classification {
-class "EducationStructure" << (2,#ccccff) ies:Structure >> #ebe134;text:000000
+class "EducationStructure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "EducationStructure": 'comment:\nA `ies:Structure` that is primarily used for educational\npurposes, such as schools, colleges, or universities.'
 note bottom of "EducationStructure": 'label:\nEducation Structure'
 }
-package building {
-class "ClassOfStructureByUse" << (C,#ccccff) ies:ClassOfStructure >> #34a5eb;text:000000
-}
-"EducationStructure" -[#red,dashed]up-> "ClassOfStructureByUse"
+"Structure" -[#blue]up-|> "Entity"
+"Thing" -[#blue]up-|> "Resource"
+"EducationStructure" -[#red]up-> "ClassOfStructureByUse" : <<rdfType>>
+"StructureState" -[#blue]up-|> "State"
+"Structure" -[#blue]up-|> "StructureState"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
 "EducationStructure" -[#blue]up-|> "Structure"
+"Entity" -[#blue]up-|> "Element"
 
 hide members
 @enduml

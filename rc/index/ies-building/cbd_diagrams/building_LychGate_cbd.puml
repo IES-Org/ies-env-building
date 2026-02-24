@@ -1,15 +1,34 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "LychGate" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-note bottom of "LychGate": 'comment:\nAn `ies:ArtificialFeature` that is a roofed gateway\ntypically at the entrance to a churchyard.'
-note bottom of "LychGate": 'label:\nLych Gate'
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
+package building {
+class "LychGate" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "LychGate": 'label:\nLych Gate'
+note bottom of "LychGate": 'comment:\nAn `ies:ArtificialFeature` that is a roofed gateway\ntypically at the entrance to a churchyard.'
+}
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "Entity"
+"ArtificialFeature" -[#blue]up-|> "Location"
 "LychGate" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "LocationState"
+"Entity" -[#blue]up-|> "Element"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"LocationState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

@@ -2,15 +2,34 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package building {
-class "WaterTreatment" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-note bottom of "WaterTreatment": 'altLabel:\nWater Treatment Site'
+class "WaterTreatment" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "WaterTreatment": 'comment:\nAn `ies:ArtificialFeature` that contains facilities for the\nextraction and treatment of water for potable supply.'
+note bottom of "WaterTreatment": 'altLabel:\nWater Treatment Site'
 note bottom of "WaterTreatment": 'label:\nWater Treatment'
 }
+"Location" -[#blue]up-|> "Entity"
+"LocationState" -[#blue]up-|> "State"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"Element" -[#blue]up-|> "Thing"
+"ArtificialFeature" -[#blue]up-|> "Location"
 "WaterTreatment" -[#blue]up-|> "ArtificialFeature"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

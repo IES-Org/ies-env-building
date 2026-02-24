@@ -2,16 +2,36 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Country" << (I,#ccccff) >> #ebe134;text:000000
-class "RegionOfCountry" << (I,#ccccff) >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Country" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package building {
-class "ConstituentCountry" << (C,#ccccff) ies:RegionOfCountry >> #ebe134;text:000000
+class "ConstituentCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "ConstituentCountry": 'comment:\nAn `ies:Country` that is An `ies:RegionOfCountry` of another\ncountry; constituent countries have typically been devolved\na high degree of autonomy because of its distinctive\nhistorical and cultural identity; England, Scotland, Wales,\nand Northern Ireland are the four constituent countries of\nthe United Kingdom of Great Britain and Northern Ireland;\nother examples of constituent countries include Denmark,\nGreenland, and the Faroe Islands, which are the three\nconstituent countries of the Kingdom of Denmark'
 note bottom of "ConstituentCountry": 'label:\nConstituent Country'
 }
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Location" -[#blue]up-|> "LocationState"
+"Country" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "Feature"
+"State" -[#blue]up-|> "Element"
+"Entity" -[#blue]up-|> "Element"
 "ConstituentCountry" -[#blue]up-|> "RegionOfCountry"
+"Thing" -[#blue]up-|> "Resource"
+"RegionOfCountry" -[#blue]up-|> "Location"
+"Element" -[#blue]up-|> "Thing"
 "ConstituentCountry" -[#blue]up-|> "Country"
+"LocationState" -[#blue]up-|> "State"
 
 hide members
 @enduml

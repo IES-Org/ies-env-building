@@ -2,26 +2,35 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-class "RadiantHeatingSystem" << (C,#ccccff) building:HeatingSystem >> #ebe134;text:000000
-class "OpenFireplace" << (C,#ccccff) building:Fireplace >> #ebe134;text:000000
-class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
-class "HeatingSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
-class "Fireplace" << (C,#ccccff) building:RadiantHeatingSystem >> #ebe134;text:000000
-note bottom of "OpenFireplace": 'label:\nOpen Fireplaces'
+class "RadiantHeatingSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "HeatingSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Fireplace" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "OpenFireplace" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "OpenFireplace": 'comment:\nA `building:Fireplace` where the combustible material is\nexposed to the space being heated by it.'
+note bottom of "OpenFireplace": 'label:\nOpen Fireplaces'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies {
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
-class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
 "Fireplace" -[#blue]up-|> "RadiantHeatingSystem"
-"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
-"TechnicalSystemState" -[#blue]up-|> "State"
 "TechnicalSystem" -[#blue]up-|> "Entity"
-"RadiantHeatingSystem" -[#blue]up-|> "HeatingSystem"
+"TechnicalSystemState" -[#blue]up-|> "State"
 "OpenFireplace" -[#blue]up-|> "Fireplace"
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
+"RadiantHeatingSystem" -[#blue]up-|> "HeatingSystem"
+"State" -[#blue]up-|> "Element"
 
 hide members
 @enduml

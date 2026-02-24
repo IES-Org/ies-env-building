@@ -1,21 +1,38 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "AccessPoint" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-class "ClassOfAccessPointByObstruction" << (C,#ccccff) building:ClassOfAccessPoint >> #34a5eb;text:000000
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
 package classification {
-class "AccessPointObstructedByStairs" << (2,#ccccff) building:AccessPoint >> #ebe134;text:000000
-note bottom of "AccessPointObstructedByStairs": 'label:\nAccess Point Obstructed By Stairs'
+class "AccessPointObstructedByStairs" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "AccessPointObstructedByStairs": "comment:\nAn instance of `building:ClassOfAccessPointByObstruction`\ncorresponding to OS NGD `accessobstructionvalue` 'Stairs' —\nan entrance/exit location that is partially or fully blocked\nby stairs."
+note bottom of "AccessPointObstructedByStairs": 'label:\nAccess Point Obstructed By Stairs'
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"AccessPointObstructedByStairs" -[#red,dashed]up-> "ClassOfAccessPointByObstruction"
+package building {
+class "AccessPoint" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfAccessPointByObstruction" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+"Thing" -[#blue]up-|> "Resource"
 "AccessPointObstructedByStairs" -[#blue]up-|> "AccessPoint"
 "AccessPoint" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "LocationState"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Entity" -[#blue]up-|> "Element"
+"AccessPointObstructedByStairs" -[#red]up-> "ClassOfAccessPointByObstruction" : <<rdfType>>
+"LocationState" -[#blue]up-|> "State"
 
 hide members
 @enduml

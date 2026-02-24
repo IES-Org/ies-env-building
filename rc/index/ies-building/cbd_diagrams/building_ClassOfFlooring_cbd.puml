@@ -2,14 +2,29 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "ClassOfArtificialFeature" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package building {
-class "ClassOfFlooring" << (C,#ccccff) ies:ClassOfArtificialFeature >> #34a5eb;text:000000
-note bottom of "ClassOfFlooring": 'label:\nClass Of Flooring'
+class "ClassOfFlooring" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "ClassOfFlooring": 'comment:\nThe powertype of `building:Flooring`. Instances of this\nclass provide orthogonal categorisations of flooring\nextents, such as by construction method, insulation status,\nor situation.'
+note bottom of "ClassOfFlooring": 'label:\nClass Of Flooring'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 "ClassOfFlooring" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"ClassOfState" -[#blue]up-|> "ClassOfElement"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+"ClassOfElement" -[#blue]up-|> "Thing"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
 
 hide members
 @enduml

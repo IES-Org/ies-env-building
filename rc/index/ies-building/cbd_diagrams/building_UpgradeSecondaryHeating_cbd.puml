@@ -1,22 +1,30 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
 package building {
-class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
-class "UpgradeSecondaryHeating" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
-class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
-class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
-note bottom of "UpgradeSecondaryHeating": 'label:\nUpgrade secondary heating (e.g. room heater, gas/electric\nfire, wood stove)'
+class "EnergyEfficiencyProject" << (I,#ccccff) >> #FFC0CB;text:000000
+class "UpgradeSecondaryHeating" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "RenovationProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "ConstructionProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 note bottom of "UpgradeSecondaryHeating": 'comment:\nA `building:EnergyEfficiencyProject` to upgrade secondary\nheating systems in a building, such as room heaters, gas or\nelectric fires, or wood stoves.'
+note bottom of "UpgradeSecondaryHeating": 'label:\nUpgrade secondary heating (e.g. room heater, gas/electric\nfire, wood stove)'
 note bottom of "UpgradeSecondaryHeating": 'note:\nCoverage: RdSAP-primary (TM other heating). PAS/TM: Other\nHeating; RdSAP: Secondary heating recognised, limited\nimprovement recommendations.'
 }
-package ies {
-class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
-"UpgradeSecondaryHeating" -[#blue]up-|> "EnergyEfficiencyProject"
 "RenovationProject" -[#blue]up-|> "ConstructionProject"
 "ConstructionProject" -[#blue]up-|> "Event"
+"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"Event" -[#blue]up-|> "Element"
+"UpgradeSecondaryHeating" -[#blue]up-|> "EnergyEfficiencyProject"
 
 hide members
 @enduml

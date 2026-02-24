@@ -2,19 +2,29 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package building {
-class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
-class "DomesticLightingCostEstimate" << (C,#ccccff) building:DomesticEnergyRelatedCosts >> #FFC0CB;text:000000
-class "CostEstimate" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
-class "DomesticEnergyRelatedCosts" << (C,#ccccff) building:CostEstimate >> #FFC0CB;text:000000
+class "CostEstimate" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "DomesticLightingCostEstimate" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "DomesticEnergyRelatedCosts" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 note bottom of "DomesticLightingCostEstimate": 'label:\nDomestic Lighting Cost Estimate'
 note bottom of "DomesticLightingCostEstimate": 'comment:\nA `building:DomesticEnergyRelatedCosts` that is an estimate\nof the cost of lighting a domestic `building:BuildingUnit`.'
 }
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Assessment" -[#blue]up-|> "Event"
 "EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
-"CostEstimate" -[#blue]up-|> "EnergyPerformanceAssessment"
+"Event" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
 "DomesticEnergyRelatedCosts" -[#blue]up-|> "CostEstimate"
+"CostEstimate" -[#blue]up-|> "EnergyPerformanceAssessment"
 "DomesticLightingCostEstimate" -[#blue]up-|> "DomesticEnergyRelatedCosts"
 
 hide members

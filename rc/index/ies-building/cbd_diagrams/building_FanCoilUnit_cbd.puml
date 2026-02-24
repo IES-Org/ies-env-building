@@ -1,23 +1,32 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "FanCoilUnit" << (C,#ccccff) building:HeatDistributionSystem >> #ebe134;text:000000
-class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
-class "HeatDistributionSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
-note bottom of "FanCoilUnit": 'comment:\nA `building:HeatDistributionSystem` that uses a coil and a\nfan to heat or cool air and distribute it within a space.\nFan coil units are typically part of HVAC systems and can be\nused for both heating and cooling by circulating air over a\ncoil containing hot or cold water.'
-note bottom of "FanCoilUnit": 'label:\nFan Coil Unit'
-}
 package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
-"TechnicalSystemState" -[#blue]up-|> "State"
-"FanCoilUnit" -[#blue]up-|> "HeatDistributionSystem"
-"TechnicalSystem" -[#blue]up-|> "Entity"
-"HeatDistributionSystem" -[#blue]up-|> "TechnicalSystem"
+package building {
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "FanCoilUnit" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "HeatDistributionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+note bottom of "FanCoilUnit": 'label:\nFan Coil Unit'
+note bottom of "FanCoilUnit": 'comment:\nA `building:HeatDistributionSystem` that uses a coil and a\nfan to heat or cool air and distribute it within a space.\nFan coil units are typically part of HVAC systems and can be\nused for both heating and cooling by circulating air over a\ncoil containing hot or cold water.'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"State" -[#blue]up-|> "Element"
+"FanCoilUnit" -[#blue]up-|> "HeatDistributionSystem"
+"Entity" -[#blue]up-|> "Element"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"Thing" -[#blue]up-|> "Resource"
+"HeatDistributionSystem" -[#blue]up-|> "TechnicalSystem"
+"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

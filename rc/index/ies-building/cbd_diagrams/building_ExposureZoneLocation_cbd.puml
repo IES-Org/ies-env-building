@@ -1,15 +1,32 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 package building {
-class "ExposureZoneLocation" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+class "ExposureZoneLocation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "ExposureZoneLocation": 'label:\nExposure zone location'
 note bottom of "ExposureZoneLocation": 'comment:\nAn `ies:Location` classified by its characteristic exposure\nto wind-driven rain, used to judge suitability and detailing\nrequirements for fabric interventions (e.g., cavity wall\ninsulation) per UK practice informed by BS 8104.'
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"LocationState" -[#blue]up-|> "State"
 "ExposureZoneLocation" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "LocationState"
+"State" -[#blue]up-|> "Element"
+"Entity" -[#blue]up-|> "Element"
 
 hide members
 @enduml

@@ -1,21 +1,40 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "Flooring-CeilingWork" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfFlooring-CeilingWorkByVerticalAdjacency" << (C,#ccccff) building:ClassOfFlooring-CeilingWork >> #34a5eb;text:000000
-}
 package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package classification {
-class "OtherPremisesBelow" << (2,#ccccff) building:Flooring-CeilingWork >> #ebe134;text:000000
-note bottom of "OtherPremisesBelow": 'label:\nOther Premises Below'
+class "OtherPremisesBelow" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "OtherPremisesBelow": 'comment:\nA Flooring–Ceiling adjacency condition where non-dwelling\npremises are located below'
+note bottom of "OtherPremisesBelow": 'label:\nOther Premises Below'
 }
+package building {
+class "ClassOfFlooring-CeilingWorkByVerticalAdjacency" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Flooring-CeilingWork" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+"State" -[#blue]up-|> "Element"
+"OtherPremisesBelow" -[#red]up-> "ClassOfFlooring-CeilingWorkByVerticalAdjacency" : <<rdfType>>
 "Flooring-CeilingWork" -[#blue]up-|> "ArtificialFeature"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "LocationState"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"LocationState" -[#blue]up-|> "State"
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "Entity"
 "OtherPremisesBelow" -[#blue]up-|> "Flooring-CeilingWork"
-"OtherPremisesBelow" -[#red,dashed]up-> "ClassOfFlooring-CeilingWorkByVerticalAdjacency"
 
 hide members
 @enduml

@@ -2,18 +2,33 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Structure" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Structure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "StructureState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
-package building {
-class "ClassOfStructureByUse" << (C,#ccccff) ies:ClassOfStructure >> #34a5eb;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package classification {
-class "CommunityOtherStructure" << (2,#ccccff) ies:Structure >> #ebe134;text:000000
-note bottom of "CommunityOtherStructure": 'comment:\nA `ies:Structure` that is used for community purposes not\nspecifically classified under other categories.'
+class "CommunityOtherStructure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "CommunityOtherStructure": 'label:\nCommunity Other Structure'
+note bottom of "CommunityOtherStructure": 'comment:\nA `ies:Structure` that is used for community purposes not\nspecifically classified under other categories.'
 }
+package building {
+class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+"Element" -[#blue]up-|> "Thing"
+"Entity" -[#blue]up-|> "Element"
+"Structure" -[#blue]up-|> "Entity"
+"Structure" -[#blue]up-|> "StructureState"
+"StructureState" -[#blue]up-|> "State"
+"State" -[#blue]up-|> "Element"
 "CommunityOtherStructure" -[#blue]up-|> "Structure"
-"CommunityOtherStructure" -[#red,dashed]up-> "ClassOfStructureByUse"
+"Thing" -[#blue]up-|> "Resource"
+"CommunityOtherStructure" -[#red]up-> "ClassOfStructureByUse" : <<rdfType>>
 
 hide members
 @enduml
