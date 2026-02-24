@@ -77,7 +77,7 @@ To manually trigger the sync:
 1. Permission errors:
 
    - Verify PAT has correct permissions
-   - Ensure PAT is added as `IES_ONTOLOGIES_PAT`
+   - Ensure PAT is added as `IES_ORGANIZATION_PAT_20260727`
    - Check PAT hasn't expired
 
 2. 404 errors:

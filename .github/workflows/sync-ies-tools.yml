@@ -28,13 +28,13 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     env:
-      GH_TOKEN: ${{ secrets.IES_ONTOLOGIES_PAT }}
+      GH_TOKEN: ${{ secrets.IES_ORGANIZATION_PAT_20260727 }}
     steps:
       - name: Checkout consuming repository
         uses: actions/checkout@v4
         with:
           ref: main
-          token: ${{ secrets.IES_ONTOLOGIES_PAT }}
+          token: ${{ secrets.IES_ORGANIZATION_PAT_20260727 }}
 
       - name: Debug Config
         run: |
