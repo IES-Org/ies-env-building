@@ -1,17 +1,36 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "BellTower" << (C,#ccccff) building:Tower >> #ebe134;text:000000
-class "Tower" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-note bottom of "BellTower": 'label:\nBell Tower'
-note bottom of "BellTower": 'comment:\nA `building:Tower` that is a free-standing tower designed\nprimarily to house and sound suspended bells.'
-}
 package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
-"Tower" -[#blue]up-|> "ArtificialFeature"
+package building {
+class "BellTower" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Tower" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "BellTower": 'comment:\nA `building:Tower` that is a free-standing tower designed\nprimarily to house and sound suspended bells.'
+note bottom of "BellTower": 'label:\nBell Tower'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"LocationState" -[#blue]up-|> "State"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"Entity" -[#blue]up-|> "Element"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "LocationState"
+"Thing" -[#blue]up-|> "Resource"
 "BellTower" -[#blue]up-|> "Tower"
+"Tower" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "Feature"
 
 hide members
 @enduml

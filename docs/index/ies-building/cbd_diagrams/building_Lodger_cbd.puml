@@ -1,17 +1,32 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 package ies {
-class "PersonState" << (I,#ccccff) >> #f5c720;text:000000
-class "Member" << (I,#ccccff) >> #f5c720;text:000000
+class "ResponsibleActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Member" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "PersonState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
 package building {
-class "Lodger" << (C,#ccccff) ies:PersonState >> #f5c720;text:000000
+class "Lodger" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 note bottom of "Lodger": 'comment:\nA member of a household who (i) does not own the building or\nbuilding unit, and (ii) resides at the building or building\nunit sharing the common areas and the kitchen facilities\nwith one or more of the owners Note: in the United Kingdom,\nlodging is regulated by lodger agreements, which are\ndifferent from tenancy agreements; lodgers typically enjoy\nless legal protection compared to tenants'
 note bottom of "Lodger": 'label:\nLodger'
 }
+"Thing" -[#blue]up-|> "Resource"
+"ActorState" -[#blue]up-|> "State"
 "Lodger" -[#blue]up-|> "PersonState"
+"Member" -[#blue]up-|> "ResponsibleActorState"
+"State" -[#blue]up-|> "Element"
+"PersonState" -[#blue]up-|> "ResponsibleActorState"
+"ResponsibleActorState" -[#blue]up-|> "ActorState"
 "Lodger" -[#blue]up-|> "Member"
+"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

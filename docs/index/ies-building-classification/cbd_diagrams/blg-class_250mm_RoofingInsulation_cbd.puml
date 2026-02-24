@@ -1,21 +1,40 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "Roofing" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfRoofingByInsulationThickness" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
-}
-package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
-}
 package classification {
-class "250mm_RoofingInsulation" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
+class "250mm_RoofingInsulation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "250mm_RoofingInsulation": 'comment:\nA Roofing specification that has 250mm of insulation\nthickness'
 note bottom of "250mm_RoofingInsulation": 'label:\n250mm Roofing Insulation'
 }
-"Roofing" -[#blue]up-|> "ArtificialFeature"
+package building {
+class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfRoofingByInsulationThickness" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package ies {
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Thing" -[#blue]up-|> "Resource"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "LocationState"
+"250mm_RoofingInsulation" -[#red]up-> "ClassOfRoofingByInsulationThickness" : <<rdfType>>
 "250mm_RoofingInsulation" -[#blue]up-|> "Roofing"
-"250mm_RoofingInsulation" -[#red,dashed]up-> "ClassOfRoofingByInsulationThickness"
+"Location" -[#blue]up-|> "Feature"
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

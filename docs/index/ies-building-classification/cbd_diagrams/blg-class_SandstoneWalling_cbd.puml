@@ -2,27 +2,46 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package building {
+class "ClassOfWallingByMaterial" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Walling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package classification {
-class "SandstoneWalling" << (2,#ccccff) classification:StoneWalling >> #ebe134;text:000000
-class "MasonryWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
-class "StoneWalling" << (2,#ccccff) classification:StoneOrLimestoneWalling >> #ebe134;text:000000
-class "StoneOrLimestoneWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
+class "SandstoneWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "MasonryWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "StoneOrLimestoneWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "StoneWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "SandstoneWalling": 'comment:\nA stone walling that is made of blocks of sandstone glued\ntogether with mortar'
 note bottom of "SandstoneWalling": 'label:\nSandstone Walling'
 }
-package building {
-class "Walling" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfWallingByMaterial" << (C,#ccccff) building:ClassOfWalling >> #34a5eb;text:000000
-}
-"SandstoneWalling" -[#blue]up-|> "StoneWalling"
-"StoneWalling" -[#blue]up-|> "MasonryWalling"
-"StoneOrLimestoneWalling" -[#blue]up-|> "Walling"
-"StoneWalling" -[#blue]up-|> "StoneOrLimestoneWalling"
 "MasonryWalling" -[#blue]up-|> "Walling"
-"SandstoneWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
+"Location" -[#blue]up-|> "LocationState"
+"StoneOrLimestoneWalling" -[#blue]up-|> "Walling"
+"StoneWalling" -[#blue]up-|> "MasonryWalling"
+"Location" -[#blue]up-|> "Feature"
+"SandstoneWalling" -[#blue]up-|> "StoneWalling"
+"Entity" -[#blue]up-|> "Element"
+"SandstoneWalling" -[#red]up-> "ClassOfWallingByMaterial" : <<rdfType>>
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
 "Walling" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"StoneWalling" -[#blue]up-|> "StoneOrLimestoneWalling"
+"Element" -[#blue]up-|> "Thing"
+"LocationState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

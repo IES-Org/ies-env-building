@@ -1,18 +1,37 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
 package building {
-class "UKLocalAdministrativeRegion" << (C,#ccccff) ies:RegionOfCountry >> #ebe134;text:000000
-class "EnglishAdministrativeCounty" << (C,#ccccff) building:UpperTierLocalAdministrativeRegion >> #ebe134;text:000000
-class "UpperTierLocalAdministrativeRegion" << (C,#ccccff) building:UKLocalAdministrativeRegion >> #ebe134;text:000000
+class "UKLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "UpperTierLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "EnglishAdministrativeCounty" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "EnglishAdministrativeCounty": 'label:\nEnglish Administrative County'
 note bottom of "EnglishAdministrativeCounty": 'comment:\nA `building:UpperTierLocalAdministrativeRegion` that (i) is\na direct administrative division of England, and (ii) is\nfurther divided into districts; county councils are\nresponsible for strategic, higher cost services like\neducation, social services, and transport, whereas more\nlocalized services are responsibility of district councils'
 }
-package ies {
-class "RegionOfCountry" << (I,#ccccff) >> #ebe134;text:000000
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"UpperTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
+"Location" -[#blue]up-|> "Entity"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
 "UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
+"State" -[#blue]up-|> "Element"
+"UpperTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
+"Location" -[#blue]up-|> "Feature"
+"LocationState" -[#blue]up-|> "State"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"RegionOfCountry" -[#blue]up-|> "Location"
 "EnglishAdministrativeCounty" -[#blue]up-|> "UpperTierLocalAdministrativeRegion"
 
 hide members

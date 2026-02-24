@@ -1,17 +1,32 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 package building {
-class "ClassOfBuildingUnitByPresenceOfHeating" << (C,#ccccff) building:ClassOfBuildingUnit >> #34a5eb;text:000000
-class "ClassOfBuildingUnit" << (C,#ccccff) ies:ClassOfArtificialFeature >> #34a5eb;text:000000
+class "ClassOfBuildingUnitByPresenceOfHeating" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfBuildingUnit" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "ClassOfBuildingUnitByPresenceOfHeating": 'label:\nClass Of Building Unit By Presence Of Heating'
 note bottom of "ClassOfBuildingUnitByPresenceOfHeating": 'comment:\nThe powertype of `building:BuildingUnit` by the presence or\nabsence of heating systems.'
 }
-package ies {
-class "ClassOfArtificialFeature" << (I,#ccccff) >> #34a5eb;text:000000
-}
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+"ClassOfState" -[#blue]up-|> "ClassOfElement"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
 "ClassOfBuildingUnitByPresenceOfHeating" -[#blue]up-|> "ClassOfBuildingUnit"
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfElement" -[#blue]up-|> "Thing"
 "ClassOfBuildingUnit" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
 
 hide members
 @enduml

@@ -1,17 +1,32 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
 package building {
-class "ClassOfWallingByMaterial" << (C,#ccccff) building:ClassOfWalling >> #34a5eb;text:000000
-class "ClassOfWalling" << (C,#ccccff) ies:ClassOfArtificialFeature >> #34a5eb;text:000000
+class "ClassOfWallingByMaterial" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfWalling" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "ClassOfWallingByMaterial": 'comment:\nThe powertype of `building:Walling` By the primary material.'
 note bottom of "ClassOfWallingByMaterial": 'label:\nClass Of Walling By Material'
 }
-package ies {
-class "ClassOfArtificialFeature" << (I,#ccccff) >> #34a5eb;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"ClassOfWalling" -[#blue]up-|> "ClassOfArtificialFeature"
 "ClassOfWallingByMaterial" -[#blue]up-|> "ClassOfWalling"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+"ClassOfState" -[#blue]up-|> "ClassOfElement"
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfElement" -[#blue]up-|> "Thing"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"ClassOfWalling" -[#blue]up-|> "ClassOfArtificialFeature"
 
 hide members
 @enduml

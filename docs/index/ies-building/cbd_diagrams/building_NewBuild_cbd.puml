@@ -1,17 +1,25 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "NewBuild" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
-class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
-note bottom of "NewBuild": 'label:\nNew Build'
-note bottom of "NewBuild": 'comment:\nA `building:ConstructionProject` that covers the\nconstruction of a new `building:structure`s.'
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies {
-class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 }
+package building {
+class "NewBuild" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "ConstructionProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+note bottom of "NewBuild": 'comment:\nA `building:ConstructionProject` that covers the\nconstruction of a new `building:structure`s.'
+note bottom of "NewBuild": 'label:\nNew Build'
+}
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
 "NewBuild" -[#blue]up-|> "ConstructionProject"
 "ConstructionProject" -[#blue]up-|> "Event"
+"Event" -[#blue]up-|> "Element"
 
 hide members
 @enduml

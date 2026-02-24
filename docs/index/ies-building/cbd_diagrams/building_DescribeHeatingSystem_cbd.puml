@@ -1,17 +1,27 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 package ies {
-class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 }
 package building {
-class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
-class "DescribeHeatingSystem" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
-note bottom of "DescribeHeatingSystem": 'comment:\nA `building:EnergyPerformanceAssessment` that describes the\ninstalled heating system.'
+class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "DescribeHeatingSystem" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 note bottom of "DescribeHeatingSystem": 'label:\nDescribe Heating System'
+note bottom of "DescribeHeatingSystem": 'comment:\nA `building:EnergyPerformanceAssessment` that describes the\ninstalled heating system.'
 }
-"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
 "DescribeHeatingSystem" -[#blue]up-|> "EnergyPerformanceAssessment"
+"Event" -[#blue]up-|> "Element"
+"Assessment" -[#blue]up-|> "Event"
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

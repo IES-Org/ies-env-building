@@ -1,21 +1,40 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package building {
+class "ClassOfBuildingUnitByPresenceOfHeating" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "BuildingUnit" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
 package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package classification {
-class "BuildingUnitServicedWithHeating" << (2,#ccccff) building:BuildingUnit >> #ebe134;text:000000
+class "BuildingUnitServicedWithHeating" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "BuildingUnitServicedWithHeating": 'comment:\nA Building Unit that has a heating system installed or\nprovided.'
 note bottom of "BuildingUnitServicedWithHeating": 'label:\nBuilding Unit Serviced With Heating'
 }
-package building {
-class "ClassOfBuildingUnitByPresenceOfHeating" << (C,#ccccff) building:ClassOfBuildingUnit >> #34a5eb;text:000000
-class "BuildingUnit" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-}
-"BuildingUnitServicedWithHeating" -[#blue]up-|> "BuildingUnit"
-"BuildingUnitServicedWithHeating" -[#red,dashed]up-> "ClassOfBuildingUnitByPresenceOfHeating"
+"Location" -[#blue]up-|> "Entity"
+"LocationState" -[#blue]up-|> "State"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Entity" -[#blue]up-|> "Element"
 "BuildingUnit" -[#blue]up-|> "ArtificialFeature"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "Feature"
+"BuildingUnitServicedWithHeating" -[#blue]up-|> "BuildingUnit"
+"Location" -[#blue]up-|> "LocationState"
+"Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
+"BuildingUnitServicedWithHeating" -[#red]up-> "ClassOfBuildingUnitByPresenceOfHeating" : <<rdfType>>
 
 hide members
 @enduml

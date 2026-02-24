@@ -2,14 +2,33 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "Slipway" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+class "Slipway" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "Slipway": 'label:\nSlipway'
 note bottom of "Slipway": "comment:\nAn `ies:ArtificialFeature` that is a sloping surface leading\ndown to water, used for launching and retrieving boats or\nships. Corresponds to OS NGD 'Slipway' classification in the\nlnd-fts-land-3 collection."
 }
 package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"LocationState" -[#blue]up-|> "State"
+"Element" -[#blue]up-|> "Thing"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "LocationState"
 "Slipway" -[#blue]up-|> "ArtificialFeature"
+"State" -[#blue]up-|> "Element"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "Entity"
 
 hide members
 @enduml

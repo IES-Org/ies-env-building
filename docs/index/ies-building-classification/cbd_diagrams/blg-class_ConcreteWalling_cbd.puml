@@ -1,23 +1,42 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "Walling" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfWallingByMaterial" << (C,#ccccff) building:ClassOfWalling >> #34a5eb;text:000000
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package classification {
-class "MasonryWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
-class "ConcreteWalling" << (2,#ccccff) classification:MasonryWalling >> #ebe134;text:000000
-note bottom of "ConcreteWalling": 'label:\nConcrete Walling'
+class "ConcreteWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "MasonryWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "ConcreteWalling": 'comment:\nA walling that is made of blocks or panels of concrete'
+note bottom of "ConcreteWalling": 'label:\nConcrete Walling'
 }
-package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"MasonryWalling" -[#blue]up-|> "Walling"
-"ConcreteWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
+package building {
+class "Walling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfWallingByMaterial" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
 "ConcreteWalling" -[#blue]up-|> "MasonryWalling"
+"MasonryWalling" -[#blue]up-|> "Walling"
+"LocationState" -[#blue]up-|> "State"
 "Walling" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "Entity"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "LocationState"
+"State" -[#blue]up-|> "Element"
+"ConcreteWalling" -[#red]up-> "ClassOfWallingByMaterial" : <<rdfType>>
+"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

@@ -2,24 +2,33 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "HeatingSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
-class "GasPortableHeater" << (C,#ccccff) building:PortableHeater >> #ebe134;text:000000
-class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
-class "PortableHeater" << (C,#ccccff) building:HeatingSystem >> #ebe134;text:000000
-class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "PortableHeater" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "HeatingSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "GasPortableHeater" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 note bottom of "GasPortableHeater": 'label:\nGas portable Heater'
 note bottom of "GasPortableHeater": 'comment:\nA `building:PortableHeater` that operates by burning gas'
 }
 package ies {
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
-class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
-"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
-"TechnicalSystem" -[#blue]up-|> "Entity"
-"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
-"PortableHeater" -[#blue]up-|> "HeatingSystem"
-"TechnicalSystemState" -[#blue]up-|> "State"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "GasPortableHeater" -[#blue]up-|> "PortableHeater"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"Element" -[#blue]up-|> "Thing"
+"Entity" -[#blue]up-|> "Element"
+"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
+"State" -[#blue]up-|> "Element"
+"PortableHeater" -[#blue]up-|> "HeatingSystem"
+"Thing" -[#blue]up-|> "Resource"
+"TechnicalSystem" -[#blue]up-|> "Entity"
 
 hide members
 @enduml

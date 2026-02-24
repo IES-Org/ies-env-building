@@ -1,16 +1,35 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "Crypt" << (C,#ccccff) building:Sepulchre >> #ebe134;text:000000
-class "Sepulchre" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-note bottom of "Crypt": 'comment:\nA `building:Sepulchre` that is an underground or partly\nunderground chamber used to inter the dead.'
-note bottom of "Crypt": 'label:\nCrypt'
-}
 package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
+package building {
+class "Sepulchre" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Crypt" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "Crypt": 'label:\nCrypt'
+note bottom of "Crypt": 'comment:\nA `building:Sepulchre` that is an underground or partly\nunderground chamber used to inter the dead.'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "Entity"
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
 "Crypt" -[#blue]up-|> "Sepulchre"
+"State" -[#blue]up-|> "Element"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Feature"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "LocationState"
 "Sepulchre" -[#blue]up-|> "ArtificialFeature"
 
 hide members

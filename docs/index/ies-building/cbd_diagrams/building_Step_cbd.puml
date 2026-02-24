@@ -1,19 +1,38 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package https {
-class "IfcStairFlight" << (I,#ccccff) >> #eeeeee;text:000000
-}
 package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package building {
-class "Step" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+class "Step" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "Step": 'comment:\nAn `ies:ArtificialFeature` that forms part of a stair or\nother structure, intended for ascending or descending\nbetween different elevations.'
 note bottom of "Step": 'label:\nStep'
 }
-"Step" --> "IfcStairFlight" : "seeAlso"
+package https {
+class "IfcStairFlight" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Entity" -[#blue]up-|> "Element"
 "Step" -[#blue]up-|> "ArtificialFeature"
+"State" -[#blue]up-|> "Element"
+"Step" -[#black]up-> "IfcStairFlight" : ""rdfs:seeAlso""
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "LocationState"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Feature"
+"LocationState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

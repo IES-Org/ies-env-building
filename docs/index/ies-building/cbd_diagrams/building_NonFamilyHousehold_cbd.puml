@@ -1,17 +1,37 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "NonFamilyHousehold" << (C,#ccccff) building:Household >> #ebe134;text:000000
-class "Household" << (C,#ccccff) ies:ResponsibleActor >> #ebe134;text:000000
-note bottom of "NonFamilyHousehold": 'comment:\nA household that is not a family unit Note: despite not\nbeing identical to a family unit, a non-family household can\nhave one or more family units as parts; for example, a\nnon-family household can either consist of multiple\nunrelated members, or of multiple family units, or of one or\nmore family units and some unrelated member; for example, a\nfamily unit and a lodger residing at the same building or\nbuilding unit constitute one non-family household'
-note bottom of "NonFamilyHousehold": 'label:\nNon-Family Household'
-}
 package ies {
-class "ResponsibleActor" << (I,#ccccff) >> #ebe134;text:000000
+class "ResponsibleActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ResponsibleActor" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Actor" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
-"NonFamilyHousehold" -[#blue]up-|> "Household"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package building {
+class "Household" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "NonFamilyHousehold" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "NonFamilyHousehold": 'label:\nNon-Family Household'
+note bottom of "NonFamilyHousehold": 'comment:\nA household that is not a family unit Note: despite not\nbeing identical to a family unit, a non-family household can\nhave one or more family units as parts; for example, a\nnon-family household can either consist of multiple\nunrelated members, or of multiple family units, or of one or\nmore family units and some unrelated member; for example, a\nfamily unit and a lodger residing at the same building or\nbuilding unit constitute one non-family household'
+}
+"ResponsibleActorState" -[#blue]up-|> "ActorState"
+"ResponsibleActor" -[#blue]up-|> "Actor"
+"Thing" -[#blue]up-|> "Resource"
 "Household" -[#blue]up-|> "ResponsibleActor"
+"ResponsibleActor" -[#blue]up-|> "ResponsibleActorState"
+"Actor" -[#blue]up-|> "ActorState"
+"State" -[#blue]up-|> "Element"
+"Entity" -[#blue]up-|> "Element"
+"Actor" -[#blue]up-|> "Entity"
+"Element" -[#blue]up-|> "Thing"
+"NonFamilyHousehold" -[#blue]up-|> "Household"
+"ActorState" -[#blue]up-|> "State"
 
 hide members
 @enduml

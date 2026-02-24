@@ -1,15 +1,27 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "QuantityValue" << (I,#ccccff) >> #34a5eb;text:000000
-}
 package building {
-class "NumberOfOccupants" << (C,#ccccff) ies:QuantityValue >> #34a5eb;text:000000
-note bottom of "NumberOfOccupants": 'comment:\nAn `ies:QuantityValue` that is the number of occupants in a\n`building:BuildingUnit`.'
+class "NumberOfOccupants" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "NumberOfOccupants": 'label:\nNumber of Occupants'
+note bottom of "NumberOfOccupants": 'comment:\nAn `ies:QuantityValue` that is the number of occupants in a\n`building:BuildingUnit`.'
 }
+package ies {
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Quantity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Characteristic" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "QuantityValue" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Quantity" -[#blue]up-|> "Characteristic"
+"Characteristic" -[#blue]up-|> "ClassOfElement"
+"QuantityValue" -[#blue]up-|> "Quantity"
 "NumberOfOccupants" -[#blue]up-|> "QuantityValue"
+"ClassOfElement" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

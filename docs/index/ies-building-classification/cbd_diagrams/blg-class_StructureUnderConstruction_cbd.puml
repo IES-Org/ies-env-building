@@ -1,18 +1,33 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Structure" << (I,#ccccff) >> #ebe134;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package building {
-class "ClassOfStructureByPhysicalState" << (C,#ccccff) ies:ClassOfStructure >> #34a5eb;text:000000
+package ies {
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Structure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "StructureState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
 package classification {
-class "StructureUnderConstruction" << (2,#ccccff) ies:Structure >> #ebe134;text:000000
+class "StructureUnderConstruction" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "StructureUnderConstruction": 'comment:\nAn `ies:Structure` that is currently under construction'
 note bottom of "StructureUnderConstruction": 'label:\nStructure Under Construction'
 }
-"StructureUnderConstruction" -[#red,dashed]up-> "ClassOfStructureByPhysicalState"
+package building {
+class "ClassOfStructureByPhysicalState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+"StructureUnderConstruction" -[#red]up-> "ClassOfStructureByPhysicalState" : <<rdfType>>
+"Structure" -[#blue]up-|> "Entity"
+"StructureState" -[#blue]up-|> "State"
+"Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"Structure" -[#blue]up-|> "StructureState"
 "StructureUnderConstruction" -[#blue]up-|> "Structure"
 
 hide members

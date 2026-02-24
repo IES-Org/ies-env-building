@@ -1,17 +1,36 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "GeographicFeature" << (I,#ccccff) >> #ebe134;text:000000
-}
 package building {
-class "NonTidalWaterbody" << (C,#ccccff) building:Waterbody >> #ebe134;text:000000
-class "Waterbody" << (C,#ccccff) ies:GeographicFeature >> #ebe134;text:000000
-note bottom of "NonTidalWaterbody": 'comment:\nA `building:Waterbody` that is not affected by tides'
+class "Waterbody" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "NonTidalWaterbody" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "NonTidalWaterbody": 'label:\nNon-Tidal Water Body'
+note bottom of "NonTidalWaterbody": 'comment:\nA `building:Waterbody` that is not affected by tides'
 }
+package ies {
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "GeographicFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Location" -[#blue]up-|> "Feature"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "Entity"
 "NonTidalWaterbody" -[#blue]up-|> "Waterbody"
+"LocationState" -[#blue]up-|> "State"
+"GeographicFeature" -[#blue]up-|> "Location"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
 "Waterbody" -[#blue]up-|> "GeographicFeature"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

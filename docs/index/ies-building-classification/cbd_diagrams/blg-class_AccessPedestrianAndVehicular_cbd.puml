@@ -1,21 +1,38 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "ClassOfAccessPointByAccessMode" << (C,#ccccff) building:ClassOfAccessPoint >> #34a5eb;text:000000
-class "AccessPoint" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package building {
+class "ClassOfAccessPointByAccessMode" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "AccessPoint" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package classification {
-class "AccessPedestrianAndVehicular" << (2,#ccccff) building:AccessPoint >> #ebe134;text:000000
-note bottom of "AccessPedestrianAndVehicular": "comment:\nAn instance of `building:ClassOfAccessPointByAccessMode`\ncorresponding to OS NGD `accessmodevalue` 'Pedestrian And\nVehicular' — an entrance/exit location for both pedestrians\nand vehicles."
+class "AccessPedestrianAndVehicular" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "AccessPedestrianAndVehicular": 'label:\nAccess Pedestrian And Vehicular'
+note bottom of "AccessPedestrianAndVehicular": "comment:\nAn instance of `building:ClassOfAccessPointByAccessMode`\ncorresponding to OS NGD `accessmodevalue` 'Pedestrian And\nVehicular' — an entrance/exit location for both pedestrians\nand vehicles."
 }
-"AccessPedestrianAndVehicular" -[#blue]up-|> "AccessPoint"
-"AccessPedestrianAndVehicular" -[#red,dashed]up-> "ClassOfAccessPointByAccessMode"
+"Thing" -[#blue]up-|> "Resource"
+"LocationState" -[#blue]up-|> "State"
 "AccessPoint" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "LocationState"
+"State" -[#blue]up-|> "Element"
+"AccessPedestrianAndVehicular" -[#red]up-> "ClassOfAccessPointByAccessMode" : <<rdfType>>
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"AccessPedestrianAndVehicular" -[#blue]up-|> "AccessPoint"
+"Location" -[#blue]up-|> "Feature"
 
 hide members
 @enduml

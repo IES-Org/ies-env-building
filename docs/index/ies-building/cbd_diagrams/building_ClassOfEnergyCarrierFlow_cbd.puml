@@ -2,16 +2,22 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "ClassOfEnergyCarrierFlow" << (2,#ccccff) ies:ClassOfElement >> #34a5eb;text:000000
-note bottom of "ClassOfEnergyCarrierFlow": 'label:\nClass Of Energy Carrier Flow'
+class "ClassOfEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "ClassOfEnergyCarrierFlow": 'comment:\nThe powertype of `building:EnergyCarrierFlow`'
+note bottom of "ClassOfEnergyCarrierFlow": 'label:\nClass Of Energy Carrier Flow'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies {
-class "ClassOfElement" << (I,#ccccff) >> #34a5eb;text:000000
-class "ClassOfClassOfElement" << (I,#ccccff) >> #34ebd6;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfClassOfElement" << (C,#ccccff) rdfsClass >> #34ebd6;text:000000
 }
-"ClassOfEnergyCarrierFlow" -[#red,dashed]up-> "ClassOfClassOfElement"
+"ClassOfEnergyCarrierFlow" -[#red]up-> "ClassOfClassOfElement" : <<rdfType>>
 "ClassOfEnergyCarrierFlow" -[#blue]up-|> "ClassOfElement"
+"ClassOfElement" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

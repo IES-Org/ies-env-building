@@ -1,20 +1,39 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package classification {
-class "EndOfTerraceBuildingUnit" << (2,#ccccff) building:BuildingUnit >> #ebe134;text:000000
-note bottom of "EndOfTerraceBuildingUnit": 'comment:\nA Building Unit that is a residence located at the end of a\nrow of connected residences, sharing one common wall with\nanother residence.'
-note bottom of "EndOfTerraceBuildingUnit": 'label:\nEnd Of Terrace Building Unit'
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
 package building {
-class "BuildingUnit" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfBuildingUnitByBuiltForm" << (C,#ccccff) building:ClassOfBuildingUnit >> #34a5eb;text:000000
+class "BuildingUnit" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfBuildingUnitByBuiltForm" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
-"EndOfTerraceBuildingUnit" -[#red,dashed]up-> "ClassOfBuildingUnitByBuiltForm"
+package classification {
+class "EndOfTerraceBuildingUnit" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "EndOfTerraceBuildingUnit": 'label:\nEnd Of Terrace Building Unit'
+note bottom of "EndOfTerraceBuildingUnit": 'comment:\nA Building Unit that is a residence located at the end of a\nrow of connected residences, sharing one common wall with\nanother residence.'
+}
+"Element" -[#blue]up-|> "Thing"
+"Entity" -[#blue]up-|> "Element"
+"LocationState" -[#blue]up-|> "State"
+"EndOfTerraceBuildingUnit" -[#red]up-> "ClassOfBuildingUnitByBuiltForm" : <<rdfType>>
+"Location" -[#blue]up-|> "Feature"
 "EndOfTerraceBuildingUnit" -[#blue]up-|> "BuildingUnit"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "LocationState"
 "BuildingUnit" -[#blue]up-|> "ArtificialFeature"
 
 hide members

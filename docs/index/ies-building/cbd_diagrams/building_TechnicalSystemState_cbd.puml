@@ -2,13 +2,21 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-note bottom of "TechnicalSystemState": 'label:\nTechnical System State'
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 note bottom of "TechnicalSystemState": 'comment:\nAn `ies:State` that is a temporal state of\n`building:TechnicalSystem`.'
+note bottom of "TechnicalSystemState": 'label:\nTechnical System State'
 }
 package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
 "TechnicalSystemState" -[#blue]up-|> "State"
 
 hide members

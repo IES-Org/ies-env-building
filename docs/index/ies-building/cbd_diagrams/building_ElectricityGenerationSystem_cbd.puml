@@ -1,21 +1,30 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 package building {
-class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
-class "ElectricityGenerationSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
-class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-note bottom of "ElectricityGenerationSystem": 'comment:\nA `building:TechnicalSystem` that is designed to generate\nelectricity.'
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ElectricityGenerationSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "ElectricityGenerationSystem": 'label:\nElectricity Generation System'
+note bottom of "ElectricityGenerationSystem": 'comment:\nA `building:TechnicalSystem` that is designed to generate\nelectricity.'
 }
 package ies {
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
-class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
-"TechnicalSystem" -[#blue]up-|> "Entity"
 "TechnicalSystemState" -[#blue]up-|> "State"
+"State" -[#blue]up-|> "Element"
 "ElectricityGenerationSystem" -[#blue]up-|> "TechnicalSystem"
+"Element" -[#blue]up-|> "Thing"
+"Entity" -[#blue]up-|> "Element"
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

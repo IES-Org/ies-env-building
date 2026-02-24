@@ -1,18 +1,33 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 package classification {
-class "RoadTrackOrPathTransportStructure" << (2,#ccccff) ies:Structure >> #ebe134;text:000000
+class "RoadTrackOrPathTransportStructure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "RoadTrackOrPathTransportStructure": 'comment:\nA `ies:Structure` that is primarily used for road, track, or\npath transport purposes, such as roads, bridges, or tunnels.'
 note bottom of "RoadTrackOrPathTransportStructure": 'label:\nRoad Track Or Path Transport Structure'
 }
 package ies {
-class "Structure" << (I,#ccccff) >> #ebe134;text:000000
+class "StructureState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Structure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package building {
-class "ClassOfStructureByUse" << (C,#ccccff) ies:ClassOfStructure >> #34a5eb;text:000000
+class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
-"RoadTrackOrPathTransportStructure" -[#red,dashed]up-> "ClassOfStructureByUse"
+"State" -[#blue]up-|> "Element"
+"Entity" -[#blue]up-|> "Element"
+"Structure" -[#blue]up-|> "Entity"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"StructureState" -[#blue]up-|> "State"
+"RoadTrackOrPathTransportStructure" -[#red]up-> "ClassOfStructureByUse" : <<rdfType>>
+"Structure" -[#blue]up-|> "StructureState"
 "RoadTrackOrPathTransportStructure" -[#blue]up-|> "Structure"
 
 hide members

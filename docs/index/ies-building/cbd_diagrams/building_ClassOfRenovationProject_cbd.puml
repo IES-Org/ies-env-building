@@ -1,15 +1,23 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 package ies {
-class "ClassOfEvent" << (I,#ccccff) >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfEvent" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
 package building {
-class "ClassOfRenovationProject" << (C,#ccccff) ies:ClassOfEvent >> #34a5eb;text:000000
-note bottom of "ClassOfRenovationProject": 'comment:\nThe powertype of `building:RenovationProject`.'
+class "ClassOfRenovationProject" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "ClassOfRenovationProject": 'label:\nClass Of Renovation Project'
+note bottom of "ClassOfRenovationProject": 'comment:\nThe powertype of `building:RenovationProject`.'
 }
 "ClassOfRenovationProject" -[#blue]up-|> "ClassOfEvent"
+"ClassOfEvent" -[#blue]up-|> "ClassOfElement"
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfElement" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

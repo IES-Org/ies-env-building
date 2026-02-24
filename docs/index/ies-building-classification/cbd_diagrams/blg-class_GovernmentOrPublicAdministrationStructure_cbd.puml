@@ -1,19 +1,34 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Structure" << (I,#ccccff) >> #ebe134;text:000000
-}
 package classification {
-class "GovernmentOrPublicAdministrationStructure" << (2,#ccccff) ies:Structure >> #ebe134;text:000000
+class "GovernmentOrPublicAdministrationStructure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "GovernmentOrPublicAdministrationStructure": 'comment:\nA `ies:Structure` that is primarily used for government or\npublic administration purposes, such as government offices,\ncourthouses, or municipal buildings.'
 note bottom of "GovernmentOrPublicAdministrationStructure": 'label:\nGovernment Or Public Administration Structure'
 }
-package building {
-class "ClassOfStructureByUse" << (C,#ccccff) ies:ClassOfStructure >> #34a5eb;text:000000
+package ies {
+class "Structure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "StructureState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
-"GovernmentOrPublicAdministrationStructure" -[#red,dashed]up-> "ClassOfStructureByUse"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package building {
+class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+"Thing" -[#blue]up-|> "Resource"
+"Structure" -[#blue]up-|> "StructureState"
+"Element" -[#blue]up-|> "Thing"
 "GovernmentOrPublicAdministrationStructure" -[#blue]up-|> "Structure"
+"Entity" -[#blue]up-|> "Element"
+"Structure" -[#blue]up-|> "Entity"
+"GovernmentOrPublicAdministrationStructure" -[#red]up-> "ClassOfStructureByUse" : <<rdfType>>
+"StructureState" -[#blue]up-|> "State"
+"State" -[#blue]up-|> "Element"
 
 hide members
 @enduml

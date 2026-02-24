@@ -1,22 +1,30 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
 package building {
-class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
-class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
-class "ImproveLoftInsulation" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
-class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
+class "ImproveLoftInsulation" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "RenovationProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "ConstructionProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "EnergyEfficiencyProject" << (I,#ccccff) >> #FFC0CB;text:000000
+note bottom of "ImproveLoftInsulation": 'label:\nImprove loft insulation'
 note bottom of "ImproveLoftInsulation": 'note:\nCoverage: Both. PAS/TM: Roof/Loft insulation; RdSAP: Loft\ninsulation.'
 note bottom of "ImproveLoftInsulation": 'comment:\nA `building:EnergyEfficiencyProject` to enhance the thermal\ninsulation of lofts/roof spaces in a building.'
-note bottom of "ImproveLoftInsulation": 'label:\nImprove loft insulation'
 }
-package ies {
-class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
+"Thing" -[#blue]up-|> "Resource"
 "RenovationProject" -[#blue]up-|> "ConstructionProject"
-"ConstructionProject" -[#blue]up-|> "Event"
+"Element" -[#blue]up-|> "Thing"
 "ImproveLoftInsulation" -[#blue]up-|> "EnergyEfficiencyProject"
 "EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
+"ConstructionProject" -[#blue]up-|> "Event"
+"Event" -[#blue]up-|> "Element"
 
 hide members
 @enduml

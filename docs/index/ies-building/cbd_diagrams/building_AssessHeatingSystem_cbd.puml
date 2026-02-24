@@ -2,16 +2,26 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 }
 package building {
-class "AssessHeatingSystem" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
-class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "AssessHeatingSystem" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 note bottom of "AssessHeatingSystem": 'comment:\nA `building:EnergyPerformanceAssessment` which assesses the\nenergy performance of the heating system.'
 note bottom of "AssessHeatingSystem": 'label:\nAssessHeatingSystems'
 }
-"AssessHeatingSystem" -[#blue]up-|> "EnergyPerformanceAssessment"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Event" -[#blue]up-|> "Element"
 "EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"Thing" -[#blue]up-|> "Resource"
+"AssessHeatingSystem" -[#blue]up-|> "EnergyPerformanceAssessment"
+"Assessment" -[#blue]up-|> "Event"
+"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

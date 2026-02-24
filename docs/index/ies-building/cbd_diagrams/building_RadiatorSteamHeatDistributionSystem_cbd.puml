@@ -2,24 +2,33 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
-class "RadiatorSteamHeatDistributionSystem" << (C,#ccccff) building:SteamHeatDistributionSystem >> #ebe134;text:000000
-class "HeatDistributionSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
-class "SteamHeatDistributionSystem" << (C,#ccccff) building:HeatDistributionSystem >> #ebe134;text:000000
-class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "RadiatorSteamHeatDistributionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "SteamHeatDistributionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "HeatDistributionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "RadiatorSteamHeatDistributionSystem": 'comment:\nA `building:SteamHeatDistributionSystem` that operates by\ncirculating hot water steam through a network of pipes and\nradiators'
 note bottom of "RadiatorSteamHeatDistributionSystem": 'label:\nRadiator Steam Heat Distribution System'
 }
 package ies {
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
-class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
-"RadiatorSteamHeatDistributionSystem" -[#blue]up-|> "SteamHeatDistributionSystem"
-"SteamHeatDistributionSystem" -[#blue]up-|> "HeatDistributionSystem"
-"TechnicalSystemState" -[#blue]up-|> "State"
-"TechnicalSystem" -[#blue]up-|> "Entity"
-"HeatDistributionSystem" -[#blue]up-|> "TechnicalSystem"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"State" -[#blue]up-|> "Element"
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"Element" -[#blue]up-|> "Thing"
+"RadiatorSteamHeatDistributionSystem" -[#blue]up-|> "SteamHeatDistributionSystem"
+"Entity" -[#blue]up-|> "Element"
+"SteamHeatDistributionSystem" -[#blue]up-|> "HeatDistributionSystem"
+"HeatDistributionSystem" -[#blue]up-|> "TechnicalSystem"
+"Thing" -[#blue]up-|> "Resource"
+"TechnicalSystem" -[#blue]up-|> "Entity"
 
 hide members
 @enduml

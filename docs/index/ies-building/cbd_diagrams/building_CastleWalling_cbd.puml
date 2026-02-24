@@ -1,16 +1,35 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
-}
 package building {
-class "Walling" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-class "CastleWalling" << (C,#ccccff) building:Walling >> #ebe134;text:000000
-note bottom of "CastleWalling": 'comment:\nA `building:Walling` that forms part of a castle or\nfortified complex.'
+class "CastleWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Walling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "CastleWalling": 'label:\nCastle Wall'
+note bottom of "CastleWalling": 'comment:\nA `building:Walling` that forms part of a castle or\nfortified complex.'
 }
+package ies {
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Location" -[#blue]up-|> "Feature"
 "CastleWalling" -[#blue]up-|> "Walling"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"LocationState" -[#blue]up-|> "State"
+"State" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "Entity"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"Element" -[#blue]up-|> "Thing"
 "Walling" -[#blue]up-|> "ArtificialFeature"
 
 hide members

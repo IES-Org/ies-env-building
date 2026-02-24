@@ -2,20 +2,39 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "Walling" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfWallingByMaterial" << (C,#ccccff) building:ClassOfWalling >> #34a5eb;text:000000
+class "ClassOfWallingByMaterial" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Walling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package classification {
-class "BrickCladWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
+class "BrickCladWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "BrickCladWalling": 'label:\nBrick-Cladded Walling'
 note bottom of "BrickCladWalling": 'comment:\nA walling that is cladded with bricks'
 }
-"Walling" -[#blue]up-|> "ArtificialFeature"
-"BrickCladWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "BrickCladWalling" -[#blue]up-|> "Walling"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "LocationState"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Feature"
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
+"Walling" -[#blue]up-|> "ArtificialFeature"
+"BrickCladWalling" -[#red]up-> "ClassOfWallingByMaterial" : <<rdfType>>
+"LocationState" -[#blue]up-|> "State"
 
 hide members
 @enduml

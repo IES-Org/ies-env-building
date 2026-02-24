@@ -2,14 +2,33 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "ConstituencyRegion" << (C,#ccccff) ies:RegionOfCountry >> #ebe134;text:000000
+class "ConstituencyRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "ConstituencyRegion": 'comment:\nAn `ies:RegionOfCountry` of An `ies:Country` that is\ninstituted for enabling the residing voters to elect their\nrepresentatives in either the central government of the\ncountry or in some local administration'
 note bottom of "ConstituencyRegion": 'label:\nConstituency Region'
 }
 package ies {
-class "RegionOfCountry" << (I,#ccccff) >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"RegionOfCountry" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "LocationState"
+"Element" -[#blue]up-|> "Thing"
 "ConstituencyRegion" -[#blue]up-|> "RegionOfCountry"
+"LocationState" -[#blue]up-|> "State"
+"Entity" -[#blue]up-|> "Element"
 
 hide members
 @enduml

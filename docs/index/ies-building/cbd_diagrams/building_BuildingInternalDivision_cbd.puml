@@ -1,18 +1,40 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package https {
-class "buildinglinedescriptionvalue" << (I,#ccccff) >> #eeeeee;text:000000
+package ies {
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ArbitraryOverlap" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Crossing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
 package building {
-class "BuildingInternalDivision" << (C,#ccccff) ies:Crossing >> #ebe134;text:000000
-note bottom of "BuildingInternalDivision": 'label:\nBuilding Internal Division'
+class "BuildingInternalDivision" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "BuildingInternalDivision": 'comment:\nAn `ies:Location` that denotes the alignment of a division\ninternal to a building complex—either between two buildings\nwith the same occupier, between individual garages within a\nblock, or between buildings that have an overhanging outline\nor a shared occupation.'
+note bottom of "BuildingInternalDivision": 'label:\nBuilding Internal Division'
 }
-package ies {
-class "Crossing" << (I,#ccccff) >> #ebe134;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"BuildingInternalDivision" --> "buildinglinedescriptionvalue" : "source"
+package https {
+class "buildinglinedescriptionvalue" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"BuildingInternalDivision" -[#black]up-> "buildinglinedescriptionvalue" : ""dcterms:source""
+"ArbitraryOverlap" -[#blue]up-|> "Element"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"Crossing" -[#blue]up-|> "Location"
+"Crossing" -[#blue]up-|> "ArbitraryOverlap"
+"Location" -[#blue]up-|> "Entity"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "LocationState"
+"Element" -[#blue]up-|> "Thing"
+"LocationState" -[#blue]up-|> "State"
+"Entity" -[#blue]up-|> "Element"
 "BuildingInternalDivision" -[#blue]up-|> "Crossing"
 
 hide members

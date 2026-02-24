@@ -2,16 +2,35 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "Pagoda" << (C,#ccccff) building:Building >> #ebe134;text:000000
-class "Building" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+class "Pagoda" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Building" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "Pagoda": 'comment:\nA `building:Building` that is a multi‑storey structure with\nornamental roofs at each level, stylistically derived from\nfrom East and South East Asia temple forms.'
 note bottom of "Pagoda": 'label:\nPagoda'
 }
 package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
-"Pagoda" -[#blue]up-|> "Building"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Element" -[#blue]up-|> "Thing"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
 "Building" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "Feature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Pagoda" -[#blue]up-|> "Building"
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
+"LocationState" -[#blue]up-|> "State"
 
 hide members
 @enduml

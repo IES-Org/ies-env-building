@@ -1,21 +1,40 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package building {
+class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfRoofingByInsulationLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
 package classification {
-class "LoftInsulation" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
+class "LoftInsulation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "LoftInsulation": 'label:\nLoft Insulation'
 note bottom of "LoftInsulation": 'comment:\nA Roofing specification in which insulation is located\nwithin the loft space'
 }
-package building {
-class "Roofing" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfRoofingByInsulationLocation" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
-}
-package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
-}
-"Roofing" -[#blue]up-|> "ArtificialFeature"
-"LoftInsulation" -[#red,dashed]up-> "ClassOfRoofingByInsulationLocation"
 "LoftInsulation" -[#blue]up-|> "Roofing"
+"Location" -[#blue]up-|> "Entity"
+"LoftInsulation" -[#red]up-> "ClassOfRoofingByInsulationLocation" : <<rdfType>>
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"LocationState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "LocationState"
 
 hide members
 @enduml

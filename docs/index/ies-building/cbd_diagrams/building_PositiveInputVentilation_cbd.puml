@@ -1,24 +1,33 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
-}
 package building {
-class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
-class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-class "PositiveInputVentilation" << (C,#ccccff) building:VentilationSystem >> #ebe134;text:000000
-class "VentilationSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+class "PositiveInputVentilation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "VentilationSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 note bottom of "PositiveInputVentilation": 'comment:\nA `building:VentilationSystem` that uses a small, low-energy\nfan to push filtered fresh air into a building.'
 note bottom of "PositiveInputVentilation": 'label:\nPositive Input Ventilation'
 note bottom of "PositiveInputVentilation": 'altLabel:\nPIV'
 }
-"TechnicalSystem" -[#blue]up-|> "Entity"
-"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
-"PositiveInputVentilation" -[#blue]up-|> "VentilationSystem"
-"VentilationSystem" -[#blue]up-|> "TechnicalSystem"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
 "TechnicalSystemState" -[#blue]up-|> "State"
+"VentilationSystem" -[#blue]up-|> "TechnicalSystem"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"PositiveInputVentilation" -[#blue]up-|> "VentilationSystem"
+"Entity" -[#blue]up-|> "Element"
+"State" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

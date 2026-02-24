@@ -1,15 +1,29 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "Identifier" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Representation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Name" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
 package building {
-class "EPC_Lodgement_Identifier" << (C,#ccccff) ies:Identifier >> #34a5eb;text:000000
+class "EPC_Lodgement_Identifier" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "EPC_Lodgement_Identifier": 'comment:\nA system-assigned unique identifier for an Energy\nPerformance Certificate lodgement in the England and Wales\nEPC register, used to identify a specific lodged EPC record\nin official datasets and APIs.'
 note bottom of "EPC_Lodgement_Identifier": 'label:\nEPC Lodgement Identifier'
 }
-package ies {
-class "Identifier" << (I,#ccccff) >> #34a5eb;text:000000
-}
+"Thing" -[#blue]up-|> "Resource"
+"Representation" -[#blue]up-|> "ClassOfEntity"
+"Identifier" -[#blue]up-|> "Name"
+"ClassOfElement" -[#blue]up-|> "Thing"
+"Name" -[#blue]up-|> "Representation"
 "EPC_Lodgement_Identifier" -[#blue]up-|> "Identifier"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
 
 hide members
 @enduml

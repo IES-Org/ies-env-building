@@ -1,21 +1,38 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "ClassOfAccessPointByAccessPurpose" << (C,#ccccff) building:ClassOfAccessPoint >> #34a5eb;text:000000
-class "AccessPoint" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package building {
+class "AccessPoint" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfAccessPointByAccessPurpose" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
 package classification {
-class "EmergencyAccess" << (2,#ccccff) building:AccessPoint >> #ebe134;text:000000
-note bottom of "EmergencyAccess": "comment:\nAn instance of `building:ClassOfAccessPointByAccessPurpose`\ncorresponding to OS NGD `accesspurposevalue` 'Emergency' —\nan entrance/exit location that is solely intended for use in\nemergencies."
+class "EmergencyAccess" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "EmergencyAccess": 'label:\nEmergency Access'
+note bottom of "EmergencyAccess": "comment:\nAn instance of `building:ClassOfAccessPointByAccessPurpose`\ncorresponding to OS NGD `accesspurposevalue` 'Emergency' —\nan entrance/exit location that is solely intended for use in\nemergencies."
 }
+"EmergencyAccess" -[#red]up-> "ClassOfAccessPointByAccessPurpose" : <<rdfType>>
+"Element" -[#blue]up-|> "Thing"
 "AccessPoint" -[#blue]up-|> "Location"
 "EmergencyAccess" -[#blue]up-|> "AccessPoint"
-"EmergencyAccess" -[#red,dashed]up-> "ClassOfAccessPointByAccessPurpose"
+"Location" -[#blue]up-|> "LocationState"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Entity"
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
 
 hide members
 @enduml

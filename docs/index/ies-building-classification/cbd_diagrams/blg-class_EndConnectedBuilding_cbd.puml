@@ -2,20 +2,39 @@
 skinparam linetype ortho
 top to bottom direction 
 package classification {
-class "EndConnectedBuilding" << (2,#ccccff) building:Building >> #ebe134;text:000000
+class "EndConnectedBuilding" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "EndConnectedBuilding": 'comment:\nA Building that is connected to one or more of its\nneighbours at its end'
 note bottom of "EndConnectedBuilding": 'label:\nEnd Connected Building'
 }
 package building {
-class "ClassOfBuildingByConnectivity" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
-class "Building" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfBuildingByConnectivity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Building" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
-"EndConnectedBuilding" -[#red,dashed]up-> "ClassOfBuildingByConnectivity"
-"EndConnectedBuilding" -[#blue]up-|> "Building"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"State" -[#blue]up-|> "Element"
+"EndConnectedBuilding" -[#red]up-> "ClassOfBuildingByConnectivity" : <<rdfType>>
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Feature"
 "Building" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"EndConnectedBuilding" -[#blue]up-|> "Building"
+"Location" -[#blue]up-|> "Entity"
+"Element" -[#blue]up-|> "Thing"
+"LocationState" -[#blue]up-|> "State"
+"Entity" -[#blue]up-|> "Element"
 
 hide members
 @enduml

@@ -2,21 +2,29 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
-class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
-class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
-class "InstallAirSourceHeatPump" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
-note bottom of "InstallAirSourceHeatPump": 'comment:\nA `building:EnergyEfficiencyProject` to install an air\nsource heat pump (ASHP) in a building.'
-note bottom of "InstallAirSourceHeatPump": 'label:\nInstall air source heat pump (ASHP)'
+class "EnergyEfficiencyProject" << (I,#ccccff) >> #FFC0CB;text:000000
+class "RenovationProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "ConstructionProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "InstallAirSourceHeatPump" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 note bottom of "InstallAirSourceHeatPump": 'note:\nCoverage: Both. PAS/TM: Other Heating/Microgeneration; RdSAP\n10: Heat pumps supported.'
+note bottom of "InstallAirSourceHeatPump": 'label:\nInstall air source heat pump (ASHP)'
+note bottom of "InstallAirSourceHeatPump": 'comment:\nA `building:EnergyEfficiencyProject` to install an air\nsource heat pump (ASHP) in a building.'
 }
 package ies {
-class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 "EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
 "ConstructionProject" -[#blue]up-|> "Event"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
 "InstallAirSourceHeatPump" -[#blue]up-|> "EnergyEfficiencyProject"
 "RenovationProject" -[#blue]up-|> "ConstructionProject"
+"Event" -[#blue]up-|> "Element"
 
 hide members
 @enduml

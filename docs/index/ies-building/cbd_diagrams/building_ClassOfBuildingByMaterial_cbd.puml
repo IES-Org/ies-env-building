@@ -1,17 +1,32 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "ClassOfBuildingByMaterial" << (C,#ccccff) building:ClassOfWalling >> #34a5eb;text:000000
-class "ClassOfWalling" << (C,#ccccff) ies:ClassOfArtificialFeature >> #34a5eb;text:000000
-note bottom of "ClassOfBuildingByMaterial": 'label:\nClass Of Building By Material'
-note bottom of "ClassOfBuildingByMaterial": 'comment:\nThe powertype of `building:Walling` by the primary material.'
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies {
-class "ClassOfArtificialFeature" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
-"ClassOfWalling" -[#blue]up-|> "ClassOfArtificialFeature"
+package building {
+class "ClassOfBuildingByMaterial" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfWalling" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+note bottom of "ClassOfBuildingByMaterial": 'comment:\nThe powertype of `building:Walling` by the primary material.'
+note bottom of "ClassOfBuildingByMaterial": 'label:\nClass Of Building By Material'
+}
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
 "ClassOfBuildingByMaterial" -[#blue]up-|> "ClassOfWalling"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"ClassOfElement" -[#blue]up-|> "Thing"
+"ClassOfWalling" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+"ClassOfState" -[#blue]up-|> "ClassOfElement"
 
 hide members
 @enduml

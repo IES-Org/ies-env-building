@@ -2,14 +2,26 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Supplier" << (I,#ccccff) >> #f5c720;text:000000
+class "EventParticipant" << (C,#ccccff) rdfsClass >> #8800ff;text:ffffff
+class "Supplier" << (C,#ccccff) rdfsClass >> #daafff;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package building {
-class "EnergySupplier" << (C,#ccccff) ies:Supplier >> #f5c720;text:000000
+class "EnergySupplier" << (C,#ccccff) rdfsClass >> #daafff;text:000000
 note bottom of "EnergySupplier": 'comment:\nAn `ies:Supplier` that is a business supplying energy to a\n`building:Structure`.'
 note bottom of "EnergySupplier": 'label:\nEnergy Supplier'
 }
+"State" -[#blue]up-|> "Element"
+"EventParticipant" -[#blue]up-|> "State"
+"Supplier" -[#blue]up-|> "EventParticipant"
 "EnergySupplier" -[#blue]up-|> "Supplier"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

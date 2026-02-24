@@ -2,15 +2,34 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "Building" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
-class "Kiln" << (C,#ccccff) building:Building >> #ebe134;text:000000
-note bottom of "Kiln": 'comment:\nA `building:Building` that contains a furnace or oven for\nburning, baking, or drying materials.'
+class "Kiln" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Building" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "Kiln": 'label:\nKiln'
+note bottom of "Kiln": 'comment:\nA `building:Building` that contains a furnace or oven for\nburning, baking, or drying materials.'
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
+"Location" -[#blue]up-|> "Entity"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "LocationState"
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
 "Building" -[#blue]up-|> "ArtificialFeature"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"LocationState" -[#blue]up-|> "State"
 "Kiln" -[#blue]up-|> "Building"
 
 hide members

@@ -1,23 +1,42 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package classification {
-class "ConcreteOrWaterproofMembraneRoofing" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
-class "WaterproofMembraneRoofing" << (2,#ccccff) classification:ConcreteOrWaterproofMembraneRoofing >> #ebe134;text:000000
-note bottom of "WaterproofMembraneRoofing": 'comment:\nA roofing that consists of solid surface covered with a\ncontinuous watertight barrier'
-note bottom of "WaterproofMembraneRoofing": 'label:\nWaterproof Membrane Roofing'
-}
 package building {
-class "ClassOfRoofingByMaterial" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
-class "Roofing" << (C,#ccccff) ies:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfRoofingByMaterial" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies {
-class "ArtificialFeature" << (I,#ccccff) >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
-"WaterproofMembraneRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
-"ConcreteOrWaterproofMembraneRoofing" -[#blue]up-|> "Roofing"
+package classification {
+class "ConcreteOrWaterproofMembraneRoofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "WaterproofMembraneRoofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "WaterproofMembraneRoofing": 'label:\nWaterproof Membrane Roofing'
+note bottom of "WaterproofMembraneRoofing": 'comment:\nA roofing that consists of solid surface covered with a\ncontinuous watertight barrier'
+}
+"WaterproofMembraneRoofing" -[#red]up-> "ClassOfRoofingByMaterial" : <<rdfType>>
+"ArtificialFeature" -[#blue]up-|> "Location"
 "WaterproofMembraneRoofing" -[#blue]up-|> "ConcreteOrWaterproofMembraneRoofing"
 "Roofing" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "LocationState"
+"LocationState" -[#blue]up-|> "State"
+"Element" -[#blue]up-|> "Thing"
+"ConcreteOrWaterproofMembraneRoofing" -[#blue]up-|> "Roofing"
+"Location" -[#blue]up-|> "Feature"
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
 
 hide members
 @enduml

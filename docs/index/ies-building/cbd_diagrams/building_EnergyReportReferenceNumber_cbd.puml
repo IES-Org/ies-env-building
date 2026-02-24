@@ -1,19 +1,33 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "EnergyReportReferenceNumber" << (C,#ccccff) ies:Identifier >> #34a5eb;text:000000
-note bottom of "EnergyReportReferenceNumber": 'comment:\nAn `ies:Identifier` that is the report reference number\n(RRN) for Energy Performance Certificates & Recommendations\nreports, Action Plans, Display Energy Certificates &\nAdvisory Reports held on the Scottish Energy Performance\nCertificate Register.'
-note bottom of "EnergyReportReferenceNumber": 'label:\nEnergy Report Reference Number'
-}
 package ies {
-class "Identifier" << (I,#ccccff) >> #34a5eb;text:000000
+class "Representation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Identifier" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Name" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package https {
-class "" << (I,#ccccff) >> #eeeeee;text:000000
+class "" << (?,#ccccff) >> #eeeeee;text:000000
 }
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package building {
+class "EnergyReportReferenceNumber" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+note bottom of "EnergyReportReferenceNumber": 'label:\nEnergy Report Reference Number'
+note bottom of "EnergyReportReferenceNumber": 'comment:\nAn `ies:Identifier` that is the report reference number\n(RRN) for Energy Performance Certificates & Recommendations\nreports, Action Plans, Display Energy Certificates &\nAdvisory Reports held on the Scottish Energy Performance\nCertificate Register.'
+}
+"Name" -[#blue]up-|> "Representation"
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfElement" -[#blue]up-|> "Thing"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
 "EnergyReportReferenceNumber" -[#blue]up-|> "Identifier"
-"EnergyReportReferenceNumber" --> "" : "seeAlso"
+"EnergyReportReferenceNumber" -[#black]up-> "" : ""rdfs:seeAlso""
+"Identifier" -[#blue]up-|> "Name"
+"Representation" -[#blue]up-|> "ClassOfEntity"
 
 hide members
 @enduml

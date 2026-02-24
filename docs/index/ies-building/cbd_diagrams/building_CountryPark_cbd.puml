@@ -1,15 +1,34 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "CountryPark" << (C,#ccccff) ies:GeographicFeature >> #ebe134;text:000000
-note bottom of "CountryPark": 'comment:\nAn `ies:GeographicFeature` that is a designated area of\ncountryside for recreational use, typically featuring\nnatural landscapes, walking trails, and visitor facilities.'
-note bottom of "CountryPark": 'label:\nCountry Park'
-}
 package ies {
-class "GeographicFeature" << (I,#ccccff) >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "GeographicFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package building {
+class "CountryPark" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "CountryPark": 'label:\nCountry Park'
+note bottom of "CountryPark": 'comment:\nAn `ies:GeographicFeature` that is a designated area of\ncountryside for recreational use, typically featuring\nnatural landscapes, walking trails, and visitor facilities.'
 }
 "CountryPark" -[#blue]up-|> "GeographicFeature"
+"Location" -[#blue]up-|> "LocationState"
+"LocationState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"GeographicFeature" -[#blue]up-|> "Location"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "Entity"
 
 hide members
 @enduml
