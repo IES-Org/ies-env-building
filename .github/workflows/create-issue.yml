@@ -168,7 +168,7 @@ jobs:
           ISSUE_ID: ${{ fromJSON(steps.create_issue.outputs.result).issueNumber }}
         uses: actions/github-script@v7
         with:
-          github-token: ${{ secrets.IES_ONTOLOGIES_PAT }}
+          github-token: ${{ secrets.IES_ORGANIZATION_PAT_20260727 }}
           script: |
             try {
               const getIssueId = await github.graphql(`

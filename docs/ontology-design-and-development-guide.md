@@ -204,7 +204,7 @@ This PAT, 'IES-Ontologies-PAT', must be added to the [IES Ontology Template repo
 - Go to [IES Ontology Template][ont-template] > Settings > Personal access tokens
 - Click on 'Manage Organizations'- this will take you to the Organization-level secrets page
 - Click on 'New organization secret'
-- Enter the name `IES_ONTOLOGIES_PAT` and copy the secret PAT value you created above.
+- Enter the name `IES_ORGANIZATION_PAT_20260727` and copy the secret PAT value you created above.
 - Change 'Repository access' to 'Private repositories' (note this requires a paid plan on GitHub.com)
 - Click on 'Add secret'
 

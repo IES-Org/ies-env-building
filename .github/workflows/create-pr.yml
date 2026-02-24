@@ -184,7 +184,7 @@ jobs:
         id: create_pr
         uses: actions/github-script@v7
         with:
-          github-token: ${{ secrets.IES_ONTOLOGIES_PAT }}
+          github-token: ${{ secrets.IES_ORGANIZATION_PAT_20260727 }}
           script: |
             const sourceType = '${{ steps.get_source.outputs.type }}';
             const prType = '${{ inputs.pr_type }}'.toUpperCase();
