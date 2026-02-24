@@ -2,27 +2,27 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 class "ClassOfStructure" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package building {
+class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+note bottom of "ClassOfStructureByUse": 'label:\nClass Of Structure By Use'
+note bottom of "ClassOfStructureByUse": 'comment:\nThe powertype of `ies:Structure` by its primary functional\nuse.'
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package building {
-class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-note bottom of "ClassOfStructureByUse": 'comment:\nThe powertype of `ies:Structure` by its primary functional\nuse.'
-note bottom of "ClassOfStructureByUse": 'label:\nClass Of Structure By Use'
-}
-"ClassOfStructure" -[#blue]up-|> "ClassOfEntity"
 "ClassOfState" -[#blue]up-|> "ClassOfElement"
-"ClassOfElement" -[#blue]up-|> "Thing"
+"ClassOfStructure" -[#blue]up-|> "ClassOfEntity"
 "ClassOfStructureByUse" -[#blue]up-|> "ClassOfStructure"
-"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
 "ClassOfStructure" -[#blue]up-|> "ClassOfState"
 "Thing" -[#blue]up-|> "Resource"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+"ClassOfElement" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

@@ -3,11 +3,11 @@ skinparam linetype ortho
 top to bottom direction 
 package ies {
 class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package http {
@@ -19,16 +19,16 @@ class "Sepulchre" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "Sepulchre": 'comment:\nAn `ies:ArtificialFeature` that is built to receive and\nenclose the body of the dead, serving as a place of burial\nand remembrance.'
 note bottom of "Sepulchre": 'label:\nSepulchre'
 }
-"Element" -[#blue]up-|> "Thing"
 "Entity" -[#blue]up-|> "Element"
-"Sepulchre" -[#blue]up-|> "ArtificialFeature"
-"Thing" -[#blue]up-|> "Resource"
-"Location" -[#blue]up-|> "Entity"
 "Location" -[#blue]up-|> "LocationState"
-"State" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
 "ArtificialFeature" -[#blue]up-|> "Location"
 "LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
 "Location" -[#blue]up-|> "Feature"
+"Sepulchre" -[#blue]up-|> "ArtificialFeature"
+"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

@@ -2,17 +2,17 @@
 skinparam linetype ortho
 top to bottom direction 
 package http {
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies {
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
 package building {
 class "FurtherEducationCollege" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
@@ -20,15 +20,15 @@ note bottom of "FurtherEducationCollege": 'label:\nFurther Education College'
 note bottom of "FurtherEducationCollege": 'comment:\nAn `ies:ArtificialFeature` that is a facility for post-16\neducation and vocational training.'
 }
 "Element" -[#blue]up-|> "Thing"
-"State" -[#blue]up-|> "Element"
-"Location" -[#blue]up-|> "LocationState"
 "LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Entity"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Feature"
+"State" -[#blue]up-|> "Element"
 "Thing" -[#blue]up-|> "Resource"
 "FurtherEducationCollege" -[#blue]up-|> "ArtificialFeature"
-"Location" -[#blue]up-|> "Entity"
 "Entity" -[#blue]up-|> "Element"
-"Location" -[#blue]up-|> "Feature"
-"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

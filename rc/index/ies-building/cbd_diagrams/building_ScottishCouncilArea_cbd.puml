@@ -1,40 +1,40 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package http {
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
-}
 package building {
+class "ScottishCouncilArea" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "UpperTierLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "UKLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "UnitaryAuthorityRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ScottishCouncilArea" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "ScottishCouncilArea": 'label:\nScottish Council Area'
 note bottom of "ScottishCouncilArea": 'comment:\nA `building:UpperTierLocalAdministrativeRegion` that is a\ndirect administrative division of Scotland; all Scottish\ncouncil areas are unitary authority regions'
+note bottom of "ScottishCouncilArea": 'label:\nScottish Council Area'
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies {
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
-"ScottishCouncilArea" -[#blue]up-|> "UnitaryAuthorityRegion"
-"UnitaryAuthorityRegion" -[#blue]up-|> "UpperTierLocalAdministrativeRegion"
-"UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
-"Element" -[#blue]up-|> "Thing"
-"Location" -[#blue]up-|> "Feature"
-"Location" -[#blue]up-|> "LocationState"
-"Thing" -[#blue]up-|> "Resource"
 "LocationState" -[#blue]up-|> "State"
-"UpperTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
-"State" -[#blue]up-|> "Element"
 "Location" -[#blue]up-|> "Entity"
-"Entity" -[#blue]up-|> "Element"
+"ScottishCouncilArea" -[#blue]up-|> "UnitaryAuthorityRegion"
 "RegionOfCountry" -[#blue]up-|> "Location"
+"Thing" -[#blue]up-|> "Resource"
+"UnitaryAuthorityRegion" -[#blue]up-|> "UpperTierLocalAdministrativeRegion"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
+"UpperTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
+"Location" -[#blue]up-|> "Feature"
+"Element" -[#blue]up-|> "Thing"
+"Entity" -[#blue]up-|> "Element"
 
 hide members
 @enduml

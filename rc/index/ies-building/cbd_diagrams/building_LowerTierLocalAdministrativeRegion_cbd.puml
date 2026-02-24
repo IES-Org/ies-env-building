@@ -1,18 +1,18 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-}
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package building {
 class "LowerTierLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
@@ -20,17 +20,17 @@ class "UKLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000
 note bottom of "LowerTierLocalAdministrativeRegion": 'comment:\nA `building:UKLocalAdministrativeRegion` that is not a\ndirect administrative division of one of the constituent\ncountries of the United Kingdom; the councils of lower-tier\nlocal administrative regions are only responsible for\nlocalized services like housing, waste collection, and\nleisure'
 note bottom of "LowerTierLocalAdministrativeRegion": 'label:\nLower-Tier Local Administrative Region'
 }
-"LowerTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
-"Location" -[#blue]up-|> "Entity"
-"UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
-"Location" -[#blue]up-|> "Feature"
-"Location" -[#blue]up-|> "LocationState"
-"RegionOfCountry" -[#blue]up-|> "Location"
-"Thing" -[#blue]up-|> "Resource"
-"State" -[#blue]up-|> "Element"
-"Entity" -[#blue]up-|> "Element"
-"LocationState" -[#blue]up-|> "State"
 "Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
+"RegionOfCountry" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Entity"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"LocationState" -[#blue]up-|> "State"
+"UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
+"LowerTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

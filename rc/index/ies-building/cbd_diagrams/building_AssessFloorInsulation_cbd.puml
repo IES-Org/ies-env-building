@@ -1,28 +1,28 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-}
-package building {
-class "AssessFloorInsulation" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "AssessPerformanceOfInsulation" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-note bottom of "AssessFloorInsulation": 'comment:\nA `building:AssessPerformanceOfInsulation` that assesses the\nnature of floor insulation of a `building:BuildingUnit'
-note bottom of "AssessFloorInsulation": 'label:\nAssess Floor Insulation'
-}
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
+package ies {
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+}
+package building {
+class "AssessFloorInsulation" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "AssessPerformanceOfInsulation" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+note bottom of "AssessFloorInsulation": 'comment:\nA `building:AssessPerformanceOfInsulation` that assesses the\nnature of floor insulation of a `building:BuildingUnit'
+note bottom of "AssessFloorInsulation": 'label:\nAssess Floor Insulation'
+}
 "Assessment" -[#blue]up-|> "Event"
-"Element" -[#blue]up-|> "Thing"
-"Thing" -[#blue]up-|> "Resource"
 "AssessFloorInsulation" -[#blue]up-|> "AssessPerformanceOfInsulation"
-"Event" -[#blue]up-|> "Element"
 "EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"Element" -[#blue]up-|> "Thing"
+"Event" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
 "AssessPerformanceOfInsulation" -[#blue]up-|> "EnergyPerformanceAssessment"
 
 hide members

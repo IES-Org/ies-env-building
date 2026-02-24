@@ -1,28 +1,28 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "AssessConstructionMethod" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "AssessWallConstruction" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-note bottom of "AssessWallConstruction": 'comment:\nA `building:AssessConstructionMethod` that assesses the\nmethod of construction of the `building:Wall` of a\n`building:BuildingUnit`'
-note bottom of "AssessWallConstruction": 'label:\nAssess Wall Construction'
-}
 package ies {
 class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package building {
+class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "AssessConstructionMethod" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "AssessWallConstruction" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+note bottom of "AssessWallConstruction": 'comment:\nA `building:AssessConstructionMethod` that assesses the\nmethod of construction of the `building:Wall` of a\n`building:BuildingUnit`'
+note bottom of "AssessWallConstruction": 'label:\nAssess Wall Construction'
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Element" -[#blue]up-|> "Thing"
-"Assessment" -[#blue]up-|> "Event"
-"Event" -[#blue]up-|> "Element"
-"AssessWallConstruction" -[#blue]up-|> "AssessConstructionMethod"
-"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
 "AssessConstructionMethod" -[#blue]up-|> "EnergyPerformanceAssessment"
+"Assessment" -[#blue]up-|> "Event"
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"Element" -[#blue]up-|> "Thing"
+"AssessWallConstruction" -[#blue]up-|> "AssessConstructionMethod"
+"Event" -[#blue]up-|> "Element"
 "Thing" -[#blue]up-|> "Resource"
 
 hide members

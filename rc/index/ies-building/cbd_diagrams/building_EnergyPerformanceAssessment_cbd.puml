@@ -2,24 +2,24 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-}
-package http {
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package building {
 class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 note bottom of "EnergyPerformanceAssessment": 'comment:\nAn `ies:Assessment` that is the assessment of the energy\nperformance of a `building:StructureState` or\n`building:BuildingUnitState`'
 note bottom of "EnergyPerformanceAssessment": 'label:\nEnergy Performance Assessment'
 }
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "Element" -[#blue]up-|> "Thing"
-"Thing" -[#blue]up-|> "Resource"
-"Event" -[#blue]up-|> "Element"
 "EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
 "Assessment" -[#blue]up-|> "Event"
+"Event" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

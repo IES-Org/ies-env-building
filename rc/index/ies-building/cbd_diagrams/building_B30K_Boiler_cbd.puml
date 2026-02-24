@@ -2,33 +2,33 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "B30K_Boiler" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "BoilerHeatProductionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "HeatProductionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "B30K_Boiler": 'comment:\nA `building:BoilerHeatProductionSystem` that is compatible\nwith B30K fuel, a blend of kerosene and FAME biofuel.'
+class "BoilerHeatProductionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 note bottom of "B30K_Boiler": 'label:\nB30K Boiler'
+note bottom of "B30K_Boiler": 'comment:\nA `building:BoilerHeatProductionSystem` that is compatible\nwith B30K fuel, a blend of kerosene and FAME biofuel.'
 }
 package ies {
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
-"HeatProductionSystem" -[#blue]up-|> "TechnicalSystem"
-"Element" -[#blue]up-|> "Thing"
-"Entity" -[#blue]up-|> "Element"
 "B30K_Boiler" -[#blue]up-|> "BoilerHeatProductionSystem"
-"TechnicalSystemState" -[#blue]up-|> "State"
-"State" -[#blue]up-|> "Element"
-"TechnicalSystem" -[#blue]up-|> "Entity"
 "Thing" -[#blue]up-|> "Resource"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"Entity" -[#blue]up-|> "Element"
+"HeatProductionSystem" -[#blue]up-|> "TechnicalSystem"
+"TechnicalSystemState" -[#blue]up-|> "State"
 "BoilerHeatProductionSystem" -[#blue]up-|> "HeatProductionSystem"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"TechnicalSystem" -[#blue]up-|> "Entity"
 
 hide members
 @enduml

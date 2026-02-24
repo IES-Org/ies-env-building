@@ -1,0 +1,23 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "hasDomicileIn" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
+class "residesIn" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
+note bottom of "residesIn": 'comment:\nA `building:hasDomicileIn` connecting a `ies:PersonState` to\nan `ies:Location` in which they live.'
+note bottom of "residesIn": 'label:\nResides In'
+}
+package ies {
+class "PersonState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "ObjectProperty" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"residesIn" -[#black]up-> "hasDomicileIn" : ""rdfs:subPropertyOf""
+"residesIn" -[#black]up-> "Location" : "<<rdfsRange>>"
+"residesIn" -[#red]up-> "ObjectProperty" : <<rdfType>>
+"residesIn" -[#black]up-> "PersonState" : "<<rdfsDomain>>"
+
+hide members
+@enduml

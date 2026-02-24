@@ -2,11 +2,11 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
+class "Asset" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "AssetState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Asset" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "IndividualDocument" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
@@ -18,15 +18,15 @@ class "EnergyPerformanceCertificate" << (C,#ccccff) rdfsClass >> #ebe134;text:00
 note bottom of "EnergyPerformanceCertificate": 'comment:\nA `ies:IndividualDocument` that is a certificate issued in\nthe UK to provide evidence of a `building:EPCAssessment`.'
 note bottom of "EnergyPerformanceCertificate": 'label:\nEnergy Performance Certificate'
 }
-"Asset" -[#blue]up-|> "Entity"
-"EnergyPerformanceCertificate" -[#blue]up-|> "IndividualDocument"
 "Element" -[#blue]up-|> "Thing"
+"Asset" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
 "Entity" -[#blue]up-|> "Element"
-"Thing" -[#blue]up-|> "Resource"
 "IndividualDocument" -[#blue]up-|> "Asset"
 "AssetState" -[#blue]up-|> "State"
-"State" -[#blue]up-|> "Element"
+"EnergyPerformanceCertificate" -[#blue]up-|> "IndividualDocument"
 "Asset" -[#blue]up-|> "AssetState"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

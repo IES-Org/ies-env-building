@@ -1,32 +1,32 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 package building {
 class "IntermittentExtractVentilation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "VentilationSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "IntermittentExtractVentilation": 'comment:\nA `building:VentilationSystem` where the mechanical systems\nthat extract air operate intermittently.'
 note bottom of "IntermittentExtractVentilation": 'altLabel:\nIEV'
+note bottom of "IntermittentExtractVentilation": 'comment:\nA `building:VentilationSystem` where the mechanical systems\nthat extract air operate intermittently.'
 note bottom of "IntermittentExtractVentilation": 'label:\nIntermittent Extract Ventilation'
 }
 package ies {
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
-package http {
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
-}
 "VentilationSystem" -[#blue]up-|> "TechnicalSystem"
-"IntermittentExtractVentilation" -[#blue]up-|> "VentilationSystem"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"State" -[#blue]up-|> "Element"
 "Thing" -[#blue]up-|> "Resource"
 "TechnicalSystem" -[#blue]up-|> "Entity"
 "Element" -[#blue]up-|> "Thing"
-"State" -[#blue]up-|> "Element"
-"TechnicalSystemState" -[#blue]up-|> "State"
 "Entity" -[#blue]up-|> "Element"
+"IntermittentExtractVentilation" -[#blue]up-|> "VentilationSystem"
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
 
 hide members

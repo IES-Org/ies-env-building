@@ -2,18 +2,18 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package building {
-class "UKLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "UpperTierLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "EnglishAdministrativeCounty" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "UpperTierLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "UKLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "EnglishAdministrativeCounty": 'label:\nEnglish Administrative County'
 note bottom of "EnglishAdministrativeCounty": 'comment:\nA `building:UpperTierLocalAdministrativeRegion` that (i) is\na direct administrative division of England, and (ii) is\nfurther divided into districts; county councils are\nresponsible for strategic, higher cost services like\neducation, social services, and transport, whereas more\nlocalized services are responsibility of district councils'
 }
@@ -21,17 +21,17 @@ package http {
 class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Location" -[#blue]up-|> "Entity"
-"Entity" -[#blue]up-|> "Element"
-"Location" -[#blue]up-|> "LocationState"
-"UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
-"State" -[#blue]up-|> "Element"
-"UpperTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
+"RegionOfCountry" -[#blue]up-|> "Location"
 "Location" -[#blue]up-|> "Feature"
+"UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
 "LocationState" -[#blue]up-|> "State"
 "Element" -[#blue]up-|> "Thing"
+"UpperTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
+"Location" -[#blue]up-|> "LocationState"
 "Thing" -[#blue]up-|> "Resource"
-"RegionOfCountry" -[#blue]up-|> "Location"
+"Entity" -[#blue]up-|> "Element"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
 "EnglishAdministrativeCounty" -[#blue]up-|> "UpperTierLocalAdministrativeRegion"
 
 hide members

@@ -3,32 +3,32 @@ skinparam linetype ortho
 top to bottom direction 
 package ies {
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package building {
+class "Hospital" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "Hospital": 'comment:\nAn `ies:ArtificialFeature` that is a healthcare facility\nproviding medical treatment, emergency care, surgical\nprocedures, and related health services.'
+note bottom of "Hospital": 'label:\nHospital'
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package building {
-class "Hospital" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "Hospital": 'label:\nHospital'
-note bottom of "Hospital": 'comment:\nAn `ies:ArtificialFeature` that is a healthcare facility\nproviding medical treatment, emergency care, surgical\nprocedures, and related health services.'
-}
-"Location" -[#blue]up-|> "LocationState"
 "ArtificialFeature" -[#blue]up-|> "Location"
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
 "Hospital" -[#blue]up-|> "ArtificialFeature"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Feature"
 "Location" -[#blue]up-|> "Entity"
 "LocationState" -[#blue]up-|> "State"
-"Thing" -[#blue]up-|> "Resource"
-"State" -[#blue]up-|> "Element"
-"Entity" -[#blue]up-|> "Element"
-"Location" -[#blue]up-|> "Feature"
-"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

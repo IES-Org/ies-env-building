@@ -1,30 +1,30 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package building {
-class "RenovationProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 class "ConstructionProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 class "EnergyEfficiencyProject" << (I,#ccccff) >> #FFC0CB;text:000000
 class "UpgradeLightingLowEnergy" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "RenovationProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 note bottom of "UpgradeLightingLowEnergy": 'note:\nCoverage: Both. PAS/TM: Lighting; RdSAP: Low energy lighting\nimprovement.'
 note bottom of "UpgradeLightingLowEnergy": 'label:\nUpgrade lighting (low-energy lamps/fixtures)'
 note bottom of "UpgradeLightingLowEnergy": 'comment:\nA `building:EnergyEfficiencyProject` to upgrade the lighting\nin a building by installing low-energy lamps and fixtures.'
 }
-package http {
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 "Thing" -[#blue]up-|> "Resource"
 "EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
+"UpgradeLightingLowEnergy" -[#blue]up-|> "EnergyEfficiencyProject"
+"ConstructionProject" -[#blue]up-|> "Event"
 "RenovationProject" -[#blue]up-|> "ConstructionProject"
 "Event" -[#blue]up-|> "Element"
 "Element" -[#blue]up-|> "Thing"
-"UpgradeLightingLowEnergy" -[#blue]up-|> "EnergyEfficiencyProject"
-"ConstructionProject" -[#blue]up-|> "Event"
 
 hide members
 @enduml

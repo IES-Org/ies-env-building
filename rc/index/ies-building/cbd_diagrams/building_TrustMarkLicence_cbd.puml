@@ -1,31 +1,31 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package building {
+class "TrustMarkLicence" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "TrustMarkLicence": 'comment:\nA `ies:IndividualDocument` certifying the competency and\nquality workmanship of a TrustMark Registered Business.'
+note bottom of "TrustMarkLicence": 'label:\nTrustMark Licence'
+}
+package ies {
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "AssetState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "IndividualDocument" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Asset" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package building {
-class "TrustMarkLicence" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "TrustMarkLicence": 'label:\nTrustMark Licence'
-note bottom of "TrustMarkLicence": 'comment:\nA `ies:IndividualDocument` certifying the competency and\nquality workmanship of a TrustMark Registered Business.'
-}
-package ies {
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Asset" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "IndividualDocument" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "AssetState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-}
-"Entity" -[#blue]up-|> "Element"
-"Element" -[#blue]up-|> "Thing"
-"IndividualDocument" -[#blue]up-|> "Asset"
-"Asset" -[#blue]up-|> "AssetState"
-"Thing" -[#blue]up-|> "Resource"
-"State" -[#blue]up-|> "Element"
 "Asset" -[#blue]up-|> "Entity"
+"Asset" -[#blue]up-|> "AssetState"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
 "TrustMarkLicence" -[#blue]up-|> "IndividualDocument"
+"IndividualDocument" -[#blue]up-|> "Asset"
+"State" -[#blue]up-|> "Element"
 "AssetState" -[#blue]up-|> "State"
 
 hide members

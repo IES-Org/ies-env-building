@@ -2,41 +2,41 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
+class "OrganisationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Organisation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Actor" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ResponsibleActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "ResponsibleActor" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "ActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Organisation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ResponsibleActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "OrganisationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-}
-package building {
-class "Couple" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "CivilPartnership" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "CivilPartnership": 'comment:\nA couple whose members are legally registered together as\ncivil partners'
-note bottom of "CivilPartnership": 'label:\nCivil Partnership'
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Couple" -[#blue]up-|> "Organisation"
-"ResponsibleActor" -[#blue]up-|> "ResponsibleActorState"
-"Entity" -[#blue]up-|> "Element"
-"Organisation" -[#blue]up-|> "OrganisationState"
-"ActorState" -[#blue]up-|> "State"
-"ResponsibleActor" -[#blue]up-|> "Actor"
-"Thing" -[#blue]up-|> "Resource"
-"Actor" -[#blue]up-|> "Entity"
-"Organisation" -[#blue]up-|> "ResponsibleActor"
-"ResponsibleActorState" -[#blue]up-|> "ActorState"
-"OrganisationState" -[#blue]up-|> "ResponsibleActorState"
+package building {
+class "Couple" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "CivilPartnership" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "CivilPartnership": 'label:\nCivil Partnership'
+note bottom of "CivilPartnership": 'comment:\nA couple whose members are legally registered together as\ncivil partners'
+}
 "Actor" -[#blue]up-|> "ActorState"
+"Entity" -[#blue]up-|> "Element"
+"CivilPartnership" -[#blue]up-|> "Couple"
+"Organisation" -[#blue]up-|> "OrganisationState"
+"ResponsibleActor" -[#blue]up-|> "ResponsibleActorState"
+"OrganisationState" -[#blue]up-|> "ResponsibleActorState"
+"Actor" -[#blue]up-|> "Entity"
 "Element" -[#blue]up-|> "Thing"
 "State" -[#blue]up-|> "Element"
-"CivilPartnership" -[#blue]up-|> "Couple"
+"Thing" -[#blue]up-|> "Resource"
+"Couple" -[#blue]up-|> "Organisation"
+"Organisation" -[#blue]up-|> "ResponsibleActor"
+"ActorState" -[#blue]up-|> "State"
+"ResponsibleActor" -[#blue]up-|> "Actor"
+"ResponsibleActorState" -[#blue]up-|> "ActorState"
 
 hide members
 @enduml

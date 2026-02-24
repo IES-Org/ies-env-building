@@ -2,35 +2,35 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-}
-package building {
-class "MinorSubstation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ElectricitySubStation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "MinorSubstation": 'comment:\nA `building:ElectricitySubStation` that is a small\nelectrical substation for local power distribution, often\npole-mounted or in a small enclosure.'
-note bottom of "MinorSubstation": 'label:\nMinor Substation'
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package http {
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"ArtificialFeature" -[#blue]up-|> "Location"
-"Element" -[#blue]up-|> "Thing"
-"ElectricitySubStation" -[#blue]up-|> "ArtificialFeature"
-"MinorSubstation" -[#blue]up-|> "ElectricitySubStation"
-"Entity" -[#blue]up-|> "Element"
-"Location" -[#blue]up-|> "Entity"
-"Location" -[#blue]up-|> "Feature"
+package building {
+class "ElectricitySubStation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "MinorSubstation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "MinorSubstation": 'label:\nMinor Substation'
+note bottom of "MinorSubstation": 'comment:\nA `building:ElectricitySubStation` that is a small\nelectrical substation for local power distribution, often\npole-mounted or in a small enclosure.'
+}
 "State" -[#blue]up-|> "Element"
-"Location" -[#blue]up-|> "LocationState"
+"ElectricitySubStation" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "Entity"
+"Element" -[#blue]up-|> "Thing"
+"MinorSubstation" -[#blue]up-|> "ElectricitySubStation"
 "Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "LocationState"
+"ArtificialFeature" -[#blue]up-|> "Location"
 "LocationState" -[#blue]up-|> "State"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
 
 hide members
 @enduml

@@ -1,29 +1,29 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "UK_EPC_Identifier" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-note bottom of "UK_EPC_Identifier": 'comment:\nAn `ies:Identifier` that is used to identify a\n`building:UKEnergyPerformanceCertificate`'
-note bottom of "UK_EPC_Identifier": 'label:\nUK EPC Identifier'
-}
 package ies {
 class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "Name" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Representation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Representation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Name" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 class "Identifier" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
-"Thing" -[#blue]up-|> "Resource"
-"Identifier" -[#blue]up-|> "Name"
-"UK_EPC_Identifier" -[#blue]up-|> "Identifier"
-"Representation" -[#blue]up-|> "ClassOfEntity"
-"Name" -[#blue]up-|> "Representation"
+package building {
+class "UK_EPC_Identifier" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+note bottom of "UK_EPC_Identifier": 'label:\nUK EPC Identifier'
+note bottom of "UK_EPC_Identifier": 'comment:\nAn `ies:Identifier` that is used to identify a\n`building:UKEnergyPerformanceCertificate`'
+}
 "ClassOfElement" -[#blue]up-|> "Thing"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+"Representation" -[#blue]up-|> "ClassOfEntity"
+"Identifier" -[#blue]up-|> "Name"
+"Name" -[#blue]up-|> "Representation"
+"UK_EPC_Identifier" -[#blue]up-|> "Identifier"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

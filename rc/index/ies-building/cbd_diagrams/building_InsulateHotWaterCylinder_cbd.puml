@@ -2,29 +2,29 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "EnergyEfficiencyProject" << (I,#ccccff) >> #FFC0CB;text:000000
-class "RenovationProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "ConstructionProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 class "InsulateHotWaterCylinder" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "RenovationProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "EnergyEfficiencyProject" << (I,#ccccff) >> #FFC0CB;text:000000
+class "ConstructionProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+note bottom of "InsulateHotWaterCylinder": 'note:\nCoverage: Both. PAS/TM: Hot water; RdSAP: Cylinder\ninsulation improvement.'
 note bottom of "InsulateHotWaterCylinder": 'label:\nInsulate hot water cylinder'
 note bottom of "InsulateHotWaterCylinder": 'comment:\nA `building:EnergyEfficiencyProject` to improve the thermal\ninsulation of hot water cylinders in a building.'
-note bottom of "InsulateHotWaterCylinder": 'note:\nCoverage: Both. PAS/TM: Hot water; RdSAP: Cylinder\ninsulation improvement.'
+}
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package ies {
-class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-}
-"RenovationProject" -[#blue]up-|> "ConstructionProject"
 "InsulateHotWaterCylinder" -[#blue]up-|> "EnergyEfficiencyProject"
-"Element" -[#blue]up-|> "Thing"
 "EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
-"Event" -[#blue]up-|> "Element"
-"Thing" -[#blue]up-|> "Resource"
+"RenovationProject" -[#blue]up-|> "ConstructionProject"
 "ConstructionProject" -[#blue]up-|> "Event"
+"Event" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

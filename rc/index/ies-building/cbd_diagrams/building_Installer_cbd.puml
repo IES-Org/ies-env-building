@@ -1,25 +1,25 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "Installer" << (C,#ccccff) rdfsClass >> #daafff;text:000000
-note bottom of "Installer": 'label:\nInstaller'
-note bottom of "Installer": 'comment:\nAn `ies:EventParticipant` where a `ies:ResponsibleActor` has\na role in a `building:ConstructionProject`.'
-}
-package ies {
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "EventParticipant" << (C,#ccccff) rdfsClass >> #8800ff;text:ffffff
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-}
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Installer" -[#blue]up-|> "EventParticipant"
-"Element" -[#blue]up-|> "Thing"
-"State" -[#blue]up-|> "Element"
-"EventParticipant" -[#blue]up-|> "State"
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "EventParticipant" << (C,#ccccff) rdfsClass >> #8800ff;text:ffffff
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package building {
+class "Installer" << (C,#ccccff) rdfsClass >> #daafff;text:000000
+note bottom of "Installer": 'comment:\nAn `ies:EventParticipant` where a `ies:ResponsibleActor` has\na role in a `building:ConstructionProject`.'
+note bottom of "Installer": 'label:\nInstaller'
+}
 "Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"EventParticipant" -[#blue]up-|> "State"
+"Installer" -[#blue]up-|> "EventParticipant"
 
 hide members
 @enduml

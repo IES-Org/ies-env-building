@@ -7,28 +7,28 @@ note bottom of "Underpass": "comment:\nAn `ies:ArtificialFeature` that provides 
 note bottom of "Underpass": 'label:\nUnderpass'
 }
 package ies {
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package http {
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
 "Entity" -[#blue]up-|> "Element"
-"Location" -[#blue]up-|> "Feature"
 "State" -[#blue]up-|> "Element"
-"Location" -[#blue]up-|> "LocationState"
 "ArtificialFeature" -[#blue]up-|> "Location"
 "LocationState" -[#blue]up-|> "State"
-"Underpass" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "LocationState"
 "Element" -[#blue]up-|> "Thing"
-"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "Feature"
 "Thing" -[#blue]up-|> "Resource"
+"Underpass" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "Entity"
 
 hide members
 @enduml
