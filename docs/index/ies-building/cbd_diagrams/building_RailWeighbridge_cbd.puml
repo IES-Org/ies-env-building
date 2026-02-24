@@ -2,13 +2,13 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
@@ -17,19 +17,19 @@ class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 package building {
 class "RailWeighbridge" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Weighbridge" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "RailWeighbridge": 'comment:\nA `building:Weighbridge` for weighing rail vehicles.'
 note bottom of "RailWeighbridge": 'label:\nRail Weighbridge'
+note bottom of "RailWeighbridge": 'comment:\nA `building:Weighbridge` for weighing rail vehicles.'
 }
-"Element" -[#blue]up-|> "Thing"
-"LocationState" -[#blue]up-|> "State"
-"RailWeighbridge" -[#blue]up-|> "Weighbridge"
-"ArtificialFeature" -[#blue]up-|> "Location"
-"Location" -[#blue]up-|> "Feature"
-"Thing" -[#blue]up-|> "Resource"
 "Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"ArtificialFeature" -[#blue]up-|> "Location"
 "Location" -[#blue]up-|> "LocationState"
-"Weighbridge" -[#blue]up-|> "ArtificialFeature"
 "State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"RailWeighbridge" -[#blue]up-|> "Weighbridge"
+"Element" -[#blue]up-|> "Thing"
+"Weighbridge" -[#blue]up-|> "ArtificialFeature"
+"LocationState" -[#blue]up-|> "State"
 "Location" -[#blue]up-|> "Entity"
 
 hide members

@@ -2,32 +2,32 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "PositiveInputVentilation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "VentilationSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-note bottom of "PositiveInputVentilation": 'comment:\nA `building:VentilationSystem` that uses a small, low-energy\nfan to push filtered fresh air into a building.'
+class "VentilationSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "PositiveInputVentilation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "PositiveInputVentilation": 'label:\nPositive Input Ventilation'
+note bottom of "PositiveInputVentilation": 'comment:\nA `building:VentilationSystem` that uses a small, low-energy\nfan to push filtered fresh air into a building.'
 note bottom of "PositiveInputVentilation": 'altLabel:\nPIV'
+}
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package ies {
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-}
-"TechnicalSystemState" -[#blue]up-|> "State"
-"VentilationSystem" -[#blue]up-|> "TechnicalSystem"
 "TechnicalSystem" -[#blue]up-|> "Entity"
+"Element" -[#blue]up-|> "Thing"
 "PositiveInputVentilation" -[#blue]up-|> "VentilationSystem"
 "Entity" -[#blue]up-|> "Element"
 "State" -[#blue]up-|> "Element"
-"Thing" -[#blue]up-|> "Resource"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"VentilationSystem" -[#blue]up-|> "TechnicalSystem"
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
-"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

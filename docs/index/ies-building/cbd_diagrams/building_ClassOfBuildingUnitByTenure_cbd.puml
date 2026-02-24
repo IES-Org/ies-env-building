@@ -1,32 +1,32 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package http {
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
-}
 package ies {
-class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "ClassOfLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "ClassOfArtificialFeature" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
 package building {
 class "ClassOfBuildingUnitByTenure" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 class "ClassOfBuildingUnit" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-note bottom of "ClassOfBuildingUnitByTenure": 'comment:\nThe powertype of `building:BuildingUnit` by its tenure or\nownership status.'
 note bottom of "ClassOfBuildingUnitByTenure": 'label:\nClass Of Building Unit By Tenure'
+note bottom of "ClassOfBuildingUnitByTenure": 'comment:\nThe powertype of `building:BuildingUnit` by its tenure or\nownership status.'
 }
-"ClassOfState" -[#blue]up-|> "ClassOfElement"
-"ClassOfBuildingUnit" -[#blue]up-|> "ClassOfArtificialFeature"
-"ClassOfLocation" -[#blue]up-|> "ClassOfState"
-"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
-"ClassOfElement" -[#blue]up-|> "Thing"
-"Thing" -[#blue]up-|> "Resource"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "ClassOfBuildingUnitByTenure" -[#blue]up-|> "ClassOfBuildingUnit"
-"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+"ClassOfState" -[#blue]up-|> "ClassOfElement"
+"ClassOfElement" -[#blue]up-|> "Thing"
 "ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+"ClassOfBuildingUnit" -[#blue]up-|> "ClassOfArtificialFeature"
 
 hide members
 @enduml

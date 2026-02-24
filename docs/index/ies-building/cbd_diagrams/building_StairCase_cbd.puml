@@ -1,38 +1,38 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
 package ies {
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package https {
+class "IfcStair" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package building {
 class "StairCase" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "StairCase": 'label:\nStaircase'
 note bottom of "StairCase": 'comment:\nAn `ies:ArtificialFeature` consisting of a flight or series\nof flights of steps, with or without landings, designed to\nallow passage between different elevations within or between\nstructures.'
 }
-package http {
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
-}
-package https {
-class "IfcStair" << (?,#ccccff) >> #eeeeee;text:000000
-}
-"ArtificialFeature" -[#blue]up-|> "Location"
-"Element" -[#blue]up-|> "Thing"
 "StairCase" -[#black]up-> "IfcStair" : ""rdfs:seeAlso""
-"Entity" -[#blue]up-|> "Element"
-"StairCase" -[#blue]up-|> "ArtificialFeature"
-"Location" -[#blue]up-|> "LocationState"
-"State" -[#blue]up-|> "Element"
-"Location" -[#blue]up-|> "Entity"
-"Thing" -[#blue]up-|> "Resource"
 "Location" -[#blue]up-|> "Feature"
 "LocationState" -[#blue]up-|> "State"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"StairCase" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

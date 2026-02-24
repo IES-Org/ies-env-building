@@ -1,36 +1,36 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-}
 package building {
-class "DevolvedParliamentConstituencyRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "ConstituencyRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "DevolvedParliamentConstituencyRegion": 'comment:\nA `building:ConstituencyRegion` that is instituted for\nelecting members of one of the three devolved parliaments of\nthe United Kingdom; the devolved parliaments of the United\nKingdom are the Scottish Parliament, the Welsh Parliament\n(aka Senedd Cymru), and the Northern Ireland Assembly'
+class "DevolvedParliamentConstituencyRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "DevolvedParliamentConstituencyRegion": 'label:\nDevolved Parliament Constituency Region'
+note bottom of "DevolvedParliamentConstituencyRegion": 'comment:\nA `building:ConstituencyRegion` that is instituted for\nelecting members of one of the three devolved parliaments of\nthe United Kingdom; the devolved parliaments of the United\nKingdom are the Scottish Parliament, the Welsh Parliament\n(aka Senedd Cymru), and the Northern Ireland Assembly'
+}
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "LocationState"
+"RegionOfCountry" -[#blue]up-|> "Location"
+"Element" -[#blue]up-|> "Thing"
+"ConstituencyRegion" -[#blue]up-|> "RegionOfCountry"
+"Thing" -[#blue]up-|> "Resource"
+"DevolvedParliamentConstituencyRegion" -[#blue]up-|> "ConstituencyRegion"
+"State" -[#blue]up-|> "Element"
+"LocationState" -[#blue]up-|> "State"
 "Entity" -[#blue]up-|> "Element"
 "Location" -[#blue]up-|> "Feature"
-"Location" -[#blue]up-|> "LocationState"
-"Location" -[#blue]up-|> "Entity"
-"RegionOfCountry" -[#blue]up-|> "Location"
-"DevolvedParliamentConstituencyRegion" -[#blue]up-|> "ConstituencyRegion"
-"Thing" -[#blue]up-|> "Resource"
-"LocationState" -[#blue]up-|> "State"
-"ConstituencyRegion" -[#blue]up-|> "RegionOfCountry"
-"Element" -[#blue]up-|> "Thing"
-"State" -[#blue]up-|> "Element"
 
 hide members
 @enduml

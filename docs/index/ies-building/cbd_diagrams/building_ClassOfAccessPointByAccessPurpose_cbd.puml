@@ -1,30 +1,30 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
 package building {
-class "ClassOfAccessPoint" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 class "ClassOfAccessPointByAccessPurpose" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfAccessPoint" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "ClassOfAccessPointByAccessPurpose": 'label:\nAccess Point by Access Purpose'
 note bottom of "ClassOfAccessPointByAccessPurpose": 'comment:\nThe powertype of `building:AccessPoint` by the principal\nfunction of the access location (Emergency, Primary Public,\nPrivate, or Public), aligned to OS NGD `accesspurposevalue`.'
-}
-package ies {
-class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "ClassOfLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 "Thing" -[#blue]up-|> "Resource"
-"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
-"ClassOfAccessPointByAccessPurpose" -[#blue]up-|> "ClassOfAccessPoint"
-"ClassOfLocation" -[#blue]up-|> "ClassOfState"
-"ClassOfState" -[#blue]up-|> "ClassOfElement"
 "ClassOfElement" -[#blue]up-|> "Thing"
+"ClassOfState" -[#blue]up-|> "ClassOfElement"
+"ClassOfAccessPointByAccessPurpose" -[#blue]up-|> "ClassOfAccessPoint"
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
 "ClassOfAccessPoint" -[#blue]up-|> "ClassOfLocation"
 "ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
 
 hide members
 @enduml

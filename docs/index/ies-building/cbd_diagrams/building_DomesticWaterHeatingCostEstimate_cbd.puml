@@ -2,30 +2,30 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "DomesticEnergyRelatedCosts" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "DomesticWaterHeatingCostEstimate" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 class "CostEstimate" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "DomesticEnergyRelatedCosts" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "DomesticWaterHeatingCostEstimate" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 note bottom of "DomesticWaterHeatingCostEstimate": 'label:\nDomestic Water Heating Cost Estimate'
 note bottom of "DomesticWaterHeatingCostEstimate": 'comment:\nA `building:DomesticEnergyRelatedCosts` that is an estimate\nof the cost of heating the water supply of a domestic\n`building:BuildingUnit`.'
-}
-package ies {
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"DomesticWaterHeatingCostEstimate" -[#blue]up-|> "DomesticEnergyRelatedCosts"
-"Element" -[#blue]up-|> "Thing"
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
 "Thing" -[#blue]up-|> "Resource"
-"DomesticEnergyRelatedCosts" -[#blue]up-|> "CostEstimate"
 "CostEstimate" -[#blue]up-|> "EnergyPerformanceAssessment"
 "EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
 "Event" -[#blue]up-|> "Element"
 "Assessment" -[#blue]up-|> "Event"
+"DomesticEnergyRelatedCosts" -[#blue]up-|> "CostEstimate"
+"Element" -[#blue]up-|> "Thing"
+"DomesticWaterHeatingCostEstimate" -[#blue]up-|> "DomesticEnergyRelatedCosts"
 
 hide members
 @enduml

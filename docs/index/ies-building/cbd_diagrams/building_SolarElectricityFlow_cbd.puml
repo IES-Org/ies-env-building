@@ -3,9 +3,9 @@ skinparam linetype ortho
 top to bottom direction 
 package building {
 class "RenewableEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "ElectricityFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "SolarElectricityFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "EnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "ClassOfEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "SolarElectricityFlow": 'label:\nSolar Electricity Flow'
 note bottom of "SolarElectricityFlow": "comment:\nA `building:ElectricityFlow` that is generated using the\nenergy derived from sun's radiations"
@@ -13,21 +13,21 @@ note bottom of "SolarElectricityFlow": "comment:\nA `building:ElectricityFlow` t
 package ies {
 class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
+"ElectricityFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"SolarElectricityFlow" -[#blue]up-|> "ElectricityFlow"
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
+"Element" -[#blue]up-|> "Thing"
+"SolarElectricityFlow" -[#red]up-> "ClassOfEnergyCarrierFlow" : <<rdfType>>
+"Flow" -[#blue]up-|> "State"
+"RenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
 "SolarElectricityFlow" -[#blue]up-|> "RenewableEnergyCarrierFlow"
 "State" -[#blue]up-|> "Element"
-"SolarElectricityFlow" -[#red]up-> "ClassOfEnergyCarrierFlow" : <<rdfType>>
-"RenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
-"EnergyCarrierFlow" -[#blue]up-|> "Flow"
-"SolarElectricityFlow" -[#blue]up-|> "ElectricityFlow"
-"Element" -[#blue]up-|> "Thing"
-"ElectricityFlow" -[#blue]up-|> "EnergyCarrierFlow"
-"Flow" -[#blue]up-|> "State"
 "Thing" -[#blue]up-|> "Resource"
 
 hide members

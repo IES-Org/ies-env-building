@@ -1,0 +1,20 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package building {
+class "HeatingSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "isHeatedBy" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
+class "isSecondarilyHeatedBy" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
+note bottom of "isSecondarilyHeatedBy": 'comment:\nA `building:isHeatedBy` relationship that obtains between a\nstate of a structure unit or space and a heating system that\nis considered a secondary source of heating.'
+note bottom of "isSecondarilyHeatedBy": 'note:\nfrom RC1 rdfs:domain building:StructureUnitOrSpaceState'
+note bottom of "isSecondarilyHeatedBy": 'label:\nis Secondarily Heated By'
+}
+package http {
+class "ObjectProperty" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"isSecondarilyHeatedBy" -[#black]up-> "HeatingSystem" : "<<rdfsRange>>"
+"isSecondarilyHeatedBy" -[#black]up-> "isHeatedBy" : ""rdfs:subPropertyOf""
+"isSecondarilyHeatedBy" -[#red]up-> "ObjectProperty" : <<rdfType>>
+
+hide members
+@enduml

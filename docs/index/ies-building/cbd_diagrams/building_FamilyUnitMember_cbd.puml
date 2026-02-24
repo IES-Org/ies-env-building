@@ -1,32 +1,32 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "FamilyUnitMember" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-note bottom of "FamilyUnitMember": 'label:\nFamily Unit Member'
-note bottom of "FamilyUnitMember": 'comment:\nA person state who is member of a family unit'
-}
 package ies {
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "PersonState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "ResponsibleActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Member" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "ActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Member" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "PersonState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Thing" -[#blue]up-|> "Resource"
-"State" -[#blue]up-|> "Element"
+package building {
+class "FamilyUnitMember" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+note bottom of "FamilyUnitMember": 'comment:\nA person state who is member of a family unit'
+note bottom of "FamilyUnitMember": 'label:\nFamily Unit Member'
+}
 "Member" -[#blue]up-|> "ResponsibleActorState"
-"FamilyUnitMember" -[#blue]up-|> "PersonState"
 "PersonState" -[#blue]up-|> "ResponsibleActorState"
-"FamilyUnitMember" -[#blue]up-|> "Member"
-"Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
 "ActorState" -[#blue]up-|> "State"
+"FamilyUnitMember" -[#blue]up-|> "Member"
+"Thing" -[#blue]up-|> "Resource"
+"FamilyUnitMember" -[#blue]up-|> "PersonState"
 "ResponsibleActorState" -[#blue]up-|> "ActorState"
+"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

@@ -1,34 +1,34 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "Stadium" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "Stadium": 'label:\nStadium'
-note bottom of "Stadium": 'comment:\nAn `ies:ArtificialFeature` that is a large sports venue with\ntiered seating for spectators.'
-}
 package ies {
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Location" -[#blue]up-|> "Feature"
+package building {
+class "Stadium" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "Stadium": 'label:\nStadium'
+note bottom of "Stadium": 'comment:\nAn `ies:ArtificialFeature` that is a large sports venue with\ntiered seating for spectators.'
+}
+"Entity" -[#blue]up-|> "Element"
 "Location" -[#blue]up-|> "LocationState"
+"LocationState" -[#blue]up-|> "State"
+"Stadium" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
 "Location" -[#blue]up-|> "Entity"
 "State" -[#blue]up-|> "Element"
 "Element" -[#blue]up-|> "Thing"
-"LocationState" -[#blue]up-|> "State"
-"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Feature"
 "Thing" -[#blue]up-|> "Resource"
-"Entity" -[#blue]up-|> "Element"
-"Stadium" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

@@ -1,29 +1,29 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-}
 package building {
+class "ClassOfEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "WoodFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "EnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "RenewableEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "WoodFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "ClassOfEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-note bottom of "WoodFlow": 'comment:\nA `building:RenewableEnergyCarrierFlow` that consists of\nwood, that is, the strengthening and nutrient-conducting\ntissues of trees, lianas, and shrubs'
 note bottom of "WoodFlow": 'label:\nWood Flow'
+note bottom of "WoodFlow": 'comment:\nA `building:RenewableEnergyCarrierFlow` that consists of\nwood, that is, the strengthening and nutrient-conducting\ntissues of trees, lianas, and shrubs'
+}
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"RenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
 "Element" -[#blue]up-|> "Thing"
-"State" -[#blue]up-|> "Element"
-"Thing" -[#blue]up-|> "Resource"
-"WoodFlow" -[#red]up-> "ClassOfEnergyCarrierFlow" : <<rdfType>>
+"RenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
 "Flow" -[#blue]up-|> "State"
+"WoodFlow" -[#red]up-> "ClassOfEnergyCarrierFlow" : <<rdfType>>
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
 "WoodFlow" -[#blue]up-|> "RenewableEnergyCarrierFlow"
 "EnergyCarrierFlow" -[#blue]up-|> "Flow"
 

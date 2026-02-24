@@ -1,29 +1,29 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-}
 package building {
 class "DomesticEnergyRelatedCosts" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "CostEstimate" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "CostEstimate" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 note bottom of "DomesticEnergyRelatedCosts": 'comment:\nA `building:CostEstimate` that is an estimate of the\nenergy-related costs for a domestic `building:BuildingUnit`.'
 note bottom of "DomesticEnergyRelatedCosts": 'label:\nDomestic Energy Related Costs'
+}
+package ies {
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
-"Assessment" -[#blue]up-|> "Event"
-"CostEstimate" -[#blue]up-|> "EnergyPerformanceAssessment"
 "DomesticEnergyRelatedCosts" -[#blue]up-|> "CostEstimate"
-"Thing" -[#blue]up-|> "Resource"
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
 "Event" -[#blue]up-|> "Element"
+"Assessment" -[#blue]up-|> "Event"
+"Thing" -[#blue]up-|> "Resource"
 "Element" -[#blue]up-|> "Thing"
+"CostEstimate" -[#blue]up-|> "EnergyPerformanceAssessment"
 
 hide members
 @enduml

@@ -1,36 +1,36 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+package building {
+class "Tower" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "WindPump" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "WindPump": 'comment:\nAn `ies:ArtificialFeature` that is a tower or mast\nsupporting wind‑driven blades used to pump water.'
+note bottom of "WindPump": 'label:\nWind Pump'
 }
 package http {
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package building {
-class "WindPump" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Tower" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "WindPump": 'label:\nWind Pump'
-note bottom of "WindPump": 'comment:\nAn `ies:ArtificialFeature` that is a tower or mast\nsupporting wind‑driven blades used to pump water.'
+package ies {
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 "Thing" -[#blue]up-|> "Resource"
-"Element" -[#blue]up-|> "Thing"
-"ArtificialFeature" -[#blue]up-|> "Location"
-"LocationState" -[#blue]up-|> "State"
-"Entity" -[#blue]up-|> "Element"
-"Location" -[#blue]up-|> "Feature"
 "Location" -[#blue]up-|> "LocationState"
-"Tower" -[#blue]up-|> "ArtificialFeature"
-"WindPump" -[#blue]up-|> "Tower"
-"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
 "Location" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"WindPump" -[#blue]up-|> "Tower"
+"LocationState" -[#blue]up-|> "State"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Element" -[#blue]up-|> "Thing"
+"Tower" -[#blue]up-|> "ArtificialFeature"
+"Entity" -[#blue]up-|> "Element"
 
 hide members
 @enduml

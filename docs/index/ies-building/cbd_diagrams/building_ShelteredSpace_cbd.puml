@@ -2,13 +2,13 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Space" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package building {
 class "ShelteredSpace" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
@@ -16,19 +16,19 @@ note bottom of "ShelteredSpace": 'label:\nSheltered Space'
 note bottom of "ShelteredSpace": 'comment:\nA `ies:Space` that is primarily defined by overhead cover\nproviding protection from environmental agents (for example\na canopy, undercroft, or covered entrance) while potentially\nremaining open at the sides.'
 }
 package http {
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Location" -[#blue]up-|> "Entity"
-"Entity" -[#blue]up-|> "Element"
-"Location" -[#blue]up-|> "LocationState"
-"Location" -[#blue]up-|> "Feature"
-"Thing" -[#blue]up-|> "Resource"
-"Element" -[#blue]up-|> "Thing"
 "State" -[#blue]up-|> "Element"
-"Space" -[#blue]up-|> "Location"
+"Element" -[#blue]up-|> "Thing"
 "LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Entity"
+"Space" -[#blue]up-|> "Location"
 "ShelteredSpace" -[#blue]up-|> "Space"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "LocationState"
+"Entity" -[#blue]up-|> "Element"
 
 hide members
 @enduml

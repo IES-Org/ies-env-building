@@ -15,9 +15,9 @@ package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 "Thing" -[#blue]up-|> "Resource"
+"TechnicalSystemOperation" -[#blue]up-|> "Event"
 "Element" -[#blue]up-|> "Thing"
 "Event" -[#blue]up-|> "Element"
-"TechnicalSystemOperation" -[#blue]up-|> "Event"
 
 hide members
 @enduml

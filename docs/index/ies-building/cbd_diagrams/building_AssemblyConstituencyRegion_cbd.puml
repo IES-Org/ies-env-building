@@ -2,37 +2,37 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package building {
-class "DevolvedParliamentConstituencyRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "ConstituencyRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "AssemblyConstituencyRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "AssemblyConstituencyRegion": 'label:\nAssembly Constituency Region'
+class "DevolvedParliamentConstituencyRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "AssemblyConstituencyRegion": 'comment:\nA `building:ConstituencyRegion` that is instituted for\nelecting one member of the Northern Ireland Assembly in each\nNorthern Ireland Assembly election'
+note bottom of "AssemblyConstituencyRegion": 'label:\nAssembly Constituency Region'
 }
 package http {
 class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"AssemblyConstituencyRegion" -[#blue]up-|> "DevolvedParliamentConstituencyRegion"
 "DevolvedParliamentConstituencyRegion" -[#blue]up-|> "ConstituencyRegion"
-"State" -[#blue]up-|> "Element"
-"LocationState" -[#blue]up-|> "State"
-"RegionOfCountry" -[#blue]up-|> "Location"
-"Thing" -[#blue]up-|> "Resource"
-"Location" -[#blue]up-|> "Entity"
-"Entity" -[#blue]up-|> "Element"
-"Element" -[#blue]up-|> "Thing"
 "Location" -[#blue]up-|> "Feature"
-"Location" -[#blue]up-|> "LocationState"
+"Entity" -[#blue]up-|> "Element"
+"RegionOfCountry" -[#blue]up-|> "Location"
+"LocationState" -[#blue]up-|> "State"
+"AssemblyConstituencyRegion" -[#blue]up-|> "DevolvedParliamentConstituencyRegion"
 "ConstituencyRegion" -[#blue]up-|> "RegionOfCountry"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Entity"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

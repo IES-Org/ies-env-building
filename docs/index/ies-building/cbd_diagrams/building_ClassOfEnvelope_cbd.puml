@@ -2,29 +2,29 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 class "ClassOfArtificialFeature" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 class "ClassOfLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-}
-package building {
-class "ClassOfEnvelope" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-note bottom of "ClassOfEnvelope": 'comment:\nThe powertype of `building:Envelope`.'
-note bottom of "ClassOfEnvelope": 'label:\nClass Of Envelope'
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Thing" -[#blue]up-|> "Resource"
-"ClassOfEnvelope" -[#blue]up-|> "ClassOfArtificialFeature"
-"ClassOfLocation" -[#blue]up-|> "ClassOfState"
-"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
-"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+package building {
+class "ClassOfEnvelope" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+note bottom of "ClassOfEnvelope": 'label:\nClass Of Envelope'
+note bottom of "ClassOfEnvelope": 'comment:\nThe powertype of `building:Envelope`.'
+}
 "ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+"ClassOfEnvelope" -[#blue]up-|> "ClassOfArtificialFeature"
 "ClassOfElement" -[#blue]up-|> "Thing"
 "ClassOfState" -[#blue]up-|> "ClassOfElement"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
 
 hide members
 @enduml

@@ -3,32 +3,32 @@ skinparam linetype ortho
 top to bottom direction 
 package ies {
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package building {
-class "HeatDistributionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "HydronicHeatDistributionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "UnderfloorHydronicHeatDistributionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "UnderfloorHydronicHeatDistributionSystem": 'comment:\nA `building:HydronicHeatDistributionSystem` that operates by\ncirculating hot liquid water through a network of pipes that\nare positioned beneath the floor'
+class "HeatDistributionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "UnderfloorHydronicHeatDistributionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "HydronicHeatDistributionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "UnderfloorHydronicHeatDistributionSystem": 'label:\nUnderfloor Hydronic Heat Distribution System'
+note bottom of "UnderfloorHydronicHeatDistributionSystem": 'comment:\nA `building:HydronicHeatDistributionSystem` that operates by\ncirculating hot liquid water through a network of pipes that\nare positioned beneath the floor'
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 "Entity" -[#blue]up-|> "Element"
-"TechnicalSystemState" -[#blue]up-|> "State"
-"HydronicHeatDistributionSystem" -[#blue]up-|> "HeatDistributionSystem"
-"UnderfloorHydronicHeatDistributionSystem" -[#blue]up-|> "HydronicHeatDistributionSystem"
-"Thing" -[#blue]up-|> "Resource"
-"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
-"State" -[#blue]up-|> "Element"
 "TechnicalSystem" -[#blue]up-|> "Entity"
-"Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"UnderfloorHydronicHeatDistributionSystem" -[#blue]up-|> "HydronicHeatDistributionSystem"
 "HeatDistributionSystem" -[#blue]up-|> "TechnicalSystem"
+"Element" -[#blue]up-|> "Thing"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"HydronicHeatDistributionSystem" -[#blue]up-|> "HeatDistributionSystem"
 
 hide members
 @enduml

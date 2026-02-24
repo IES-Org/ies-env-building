@@ -2,31 +2,31 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "WindTurbine" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ElectricityGenerationSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "WindTurbine": 'label:\nWind Turbine'
+class "WindTurbine" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ElectricityGenerationSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "WindTurbine": 'comment:\nA `building:ElectricityGenerationSystem` that converts wind\nenergy into electricity.'
+note bottom of "WindTurbine": 'label:\nWind Turbine'
 }
 package ies {
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Entity" -[#blue]up-|> "Element"
-"ElectricityGenerationSystem" -[#blue]up-|> "TechnicalSystem"
-"TechnicalSystem" -[#blue]up-|> "Entity"
-"WindTurbine" -[#blue]up-|> "ElectricityGenerationSystem"
-"TechnicalSystemState" -[#blue]up-|> "State"
-"Thing" -[#blue]up-|> "Resource"
-"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
 "State" -[#blue]up-|> "Element"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"ElectricityGenerationSystem" -[#blue]up-|> "TechnicalSystem"
+"Thing" -[#blue]up-|> "Resource"
 "Element" -[#blue]up-|> "Thing"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"Entity" -[#blue]up-|> "Element"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"WindTurbine" -[#blue]up-|> "ElectricityGenerationSystem"
 
 hide members
 @enduml

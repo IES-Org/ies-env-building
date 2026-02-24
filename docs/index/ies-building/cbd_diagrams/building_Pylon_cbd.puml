@@ -2,33 +2,33 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
 package http {
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package building {
 class "Pylon" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "Pylon": 'label:\nPylon'
 note bottom of "Pylon": "comment:\nAn `ies:ArtificialFeature` that is a tall lattice tower used\nto support overhead electricity transmission lines. Part of\nthe electricity transmission network infrastructure.\nCorresponds to OS NGD 'Electricity Pylon' classification in\nthe str-fts-structure-3 collection."
+note bottom of "Pylon": 'label:\nPylon'
 }
+"State" -[#blue]up-|> "Element"
 "Location" -[#blue]up-|> "LocationState"
-"Entity" -[#blue]up-|> "Element"
 "Pylon" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "Entity"
+"Element" -[#blue]up-|> "Thing"
 "Thing" -[#blue]up-|> "Resource"
 "Location" -[#blue]up-|> "Feature"
-"ArtificialFeature" -[#blue]up-|> "Location"
 "LocationState" -[#blue]up-|> "State"
-"Location" -[#blue]up-|> "Entity"
-"State" -[#blue]up-|> "Element"
-"Element" -[#blue]up-|> "Thing"
+"Entity" -[#blue]up-|> "Element"
+"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

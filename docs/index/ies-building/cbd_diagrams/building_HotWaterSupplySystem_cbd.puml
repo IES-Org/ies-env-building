@@ -2,11 +2,11 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "HotWaterSupplySystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "HotWaterSupplySystem": 'comment:\nA `building:TechnicalSystem` for the supply of hot water to\na building.'
 note bottom of "HotWaterSupplySystem": 'label:\nHot Water Supply System'
+note bottom of "HotWaterSupplySystem": 'comment:\nA `building:TechnicalSystem` for the supply of hot water to\na building.'
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
@@ -14,16 +14,16 @@ class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 package ies {
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
-"State" -[#blue]up-|> "Element"
-"Element" -[#blue]up-|> "Thing"
 "TechnicalSystem" -[#blue]up-|> "Entity"
-"TechnicalSystemState" -[#blue]up-|> "State"
-"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"Element" -[#blue]up-|> "Thing"
 "Entity" -[#blue]up-|> "Element"
+"TechnicalSystemState" -[#blue]up-|> "State"
 "Thing" -[#blue]up-|> "Resource"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"State" -[#blue]up-|> "Element"
 "HotWaterSupplySystem" -[#blue]up-|> "TechnicalSystem"
 
 hide members

@@ -1,25 +1,25 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "ClassOfEvent" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
 package building {
 class "RdSAPWorkType" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 class "ClassOfRenovationProject" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "RdSAPWorkType": 'label:\nRdSAP Work Type'
 note bottom of "RdSAPWorkType": 'comment:\nA `building:ClassOfRenovationProject` that meet the\nconditions for RdSAP.'
 }
-package ies {
-class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "ClassOfEvent" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-}
-package http {
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
-}
-"ClassOfRenovationProject" -[#blue]up-|> "ClassOfEvent"
-"ClassOfElement" -[#blue]up-|> "Thing"
-"ClassOfEvent" -[#blue]up-|> "ClassOfElement"
-"RdSAPWorkType" -[#blue]up-|> "ClassOfRenovationProject"
 "Thing" -[#blue]up-|> "Resource"
+"ClassOfElement" -[#blue]up-|> "Thing"
+"RdSAPWorkType" -[#blue]up-|> "ClassOfRenovationProject"
+"ClassOfEvent" -[#blue]up-|> "ClassOfElement"
+"ClassOfRenovationProject" -[#blue]up-|> "ClassOfEvent"
 
 hide members
 @enduml
