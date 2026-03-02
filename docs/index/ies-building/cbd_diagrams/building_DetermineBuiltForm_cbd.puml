@@ -1,17 +1,27 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "DetermineBuiltForm" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
-class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
-note bottom of "DetermineBuiltForm": 'label:\nDetermine Built Form'
-note bottom of "DetermineBuiltForm": 'comment:\nA `building:EnergyPerformanceAssessment` to establish the\nbuilt form of the `building:BuildingUnit`.'
-}
 package ies {
-class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+}
+package building {
+class "DetermineBuiltForm" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+note bottom of "DetermineBuiltForm": 'comment:\nA `building:EnergyPerformanceAssessment` to establish the\nbuilt form of the `building:BuildingUnit`.'
+note bottom of "DetermineBuiltForm": 'label:\nDetermine Built Form'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 "EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"Thing" -[#blue]up-|> "Resource"
+"Event" -[#blue]up-|> "Element"
+"Assessment" -[#blue]up-|> "Event"
 "DetermineBuiltForm" -[#blue]up-|> "EnergyPerformanceAssessment"
+"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

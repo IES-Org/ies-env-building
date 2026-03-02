@@ -1,25 +1,40 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+package ies {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package building {
-class "Flooring" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfFlooringByInsulation" << (C,#ccccff) building:ClassOfFlooring >> #34a5eb;text:000000
+class "ClassOfFlooringByInsulation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Flooring" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package classification {
-class "LimitedFlooringInsulation" << (2,#ccccff) building:Flooring >> #ebe134;text:000000
+class "LimitedFlooringInsulation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "LimitedFlooringInsulation": 'comment:\nA Flooring specification with only limited insulation\npresent'
 note bottom of "LimitedFlooringInsulation": 'label:\nLimited Flooring Insulation'
 }
-"ArtificialFeature" -[#blue]up-|> "Location"
-"LimitedFlooringInsulation" -[#red,dashed]up-> "ClassOfFlooringByInsulation"
-"LimitedFlooringInsulation" -[#blue]up-|> "Flooring"
+"Location" -[#blue]up-|> "Feature"
+"LocationState" -[#blue]up-|> "State"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "LocationState"
+"LimitedFlooringInsulation" -[#red]up-> "ClassOfFlooringByInsulation" : <<rdfType>>
 "Flooring" -[#blue]up-|> "ArtificialFeature"
+"Thing" -[#blue]up-|> "Resource"
+"LimitedFlooringInsulation" -[#blue]up-|> "Flooring"
+"Location" -[#blue]up-|> "Entity"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Entity" -[#blue]up-|> "Element"
+"State" -[#blue]up-|> "Element"
 
 hide members
 @enduml

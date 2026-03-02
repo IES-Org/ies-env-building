@@ -2,18 +2,28 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "DomesticEnergyRelatedCosts" << (C,#ccccff) building:CostEstimate >> #FFC0CB;text:000000
-class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
-class "CostEstimate" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
+class "DomesticEnergyRelatedCosts" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "CostEstimate" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 note bottom of "DomesticEnergyRelatedCosts": 'comment:\nA `building:CostEstimate` that is an estimate of the\nenergy-related costs for a domestic `building:BuildingUnit`.'
 note bottom of "DomesticEnergyRelatedCosts": 'label:\nDomestic Energy Related Costs'
 }
 package ies {
-class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
-"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
-"CostEstimate" -[#blue]up-|> "EnergyPerformanceAssessment"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "DomesticEnergyRelatedCosts" -[#blue]up-|> "CostEstimate"
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"Event" -[#blue]up-|> "Element"
+"Assessment" -[#blue]up-|> "Event"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"CostEstimate" -[#blue]up-|> "EnergyPerformanceAssessment"
 
 hide members
 @enduml

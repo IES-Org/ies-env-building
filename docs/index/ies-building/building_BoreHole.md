@@ -3,7 +3,7 @@
 **Label(s):** Bore Hole
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that encloses a drilled hole used to extract substances such as water, oil, or gas.
+- An `ies:ArtificialFeature` that encloses a drilled hole used to extract substances such as water, oil, or gas.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_BoreHole_cbd.png)
 

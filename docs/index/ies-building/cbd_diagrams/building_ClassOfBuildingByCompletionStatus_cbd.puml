@@ -1,25 +1,32 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-ext {
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
-class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
-}
 package ies {
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
-class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package building {
-class "ClassOfBuildingByCompletionStatus" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
-class "ClassOfBuilding" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
-note bottom of "ClassOfBuildingByCompletionStatus": 'label:\nClass Of Building By Completion Status'
+class "ClassOfBuildingByCompletionStatus" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfBuilding" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "ClassOfBuildingByCompletionStatus": 'comment:\nThe powertype of `building:Building` by its stage of\nconstruction or completion.'
+note bottom of "ClassOfBuildingByCompletionStatus": 'label:\nClass Of Building By Completion Status'
 }
-"ClassOfBuilding" -[#blue]up-|> "ClassOfArtificialFeature"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"ClassOfElement" -[#blue]up-|> "Thing"
+"ClassOfState" -[#blue]up-|> "ClassOfElement"
 "ClassOfBuildingByCompletionStatus" -[#blue]up-|> "ClassOfBuilding"
 "ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
-"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+"Thing" -[#blue]up-|> "Resource"
 "ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"ClassOfBuilding" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
 
 hide members
 @enduml

@@ -3,7 +3,7 @@
 **Label(s):** Electricity Support Pole
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that is a pole used to support overhead electricity distribution lines, typically at lower voltages than pylons. Corresponds to OS NGD 'Electricity Support Pole' and 'Electricity Support Poles' classifications in the str-fts-structurepoint-1 collection.
+- An `ies:ArtificialFeature` that is a pole used to support overhead electricity distribution lines, typically at lower voltages than pylons. Corresponds to OS NGD 'Electricity Support Pole' and 'Electricity Support Poles' classifications in the str-fts-structurepoint-1 collection.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ## skos:altLabel
 

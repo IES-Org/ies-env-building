@@ -3,7 +3,7 @@
 **Label(s):** Structure Under Construction
 
 **Comment(s):**
-- An `ies-ext:Structure` that is currently under construction
+- An `ies:Structure` that is currently under construction
 
 ## rdf:type
 
@@ -12,7 +12,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:Structure
+- ies:Structure
 
 ![Generated Diagram](cbd_diagrams/blg-class_StructureUnderConstruction_cbd.png)
 

@@ -1,14 +1,30 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 package building {
-class "UDPRN" << (C,#ccccff) ies:GeoIdentity >> #34a5eb;text:000000
-note bottom of "UDPRN": 'label:\nUDPRN'
+class "UDPRN" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "UDPRN": 'comment:\nAn `ies:GeoIdentity` that is the UK Royal Mail’s Unique\nDelivery Point Reference Number (UDPRN).'
+note bottom of "UDPRN": 'label:\nUDPRN'
 }
 package ies {
-class "GeoIdentity" << (I,#ccccff) >> #34a5eb;text:000000
+class "GeoIdentity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Representation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Identifier" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Name" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
+"GeoIdentity" -[#blue]up-|> "Identifier"
+"Representation" -[#blue]up-|> "ClassOfEntity"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+"Name" -[#blue]up-|> "Representation"
+"Thing" -[#blue]up-|> "Resource"
+"Identifier" -[#blue]up-|> "Name"
+"ClassOfElement" -[#blue]up-|> "Thing"
 "UDPRN" -[#blue]up-|> "GeoIdentity"
 
 hide members

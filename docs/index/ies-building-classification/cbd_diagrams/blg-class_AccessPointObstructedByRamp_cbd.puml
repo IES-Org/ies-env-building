@@ -1,21 +1,38 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "AccessPoint" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-class "ClassOfAccessPointByObstruction" << (C,#ccccff) building:ClassOfAccessPoint >> #34a5eb;text:000000
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package classification {
-class "AccessPointObstructedByRamp" << (2,#ccccff) building:AccessPoint >> #ebe134;text:000000
-note bottom of "AccessPointObstructedByRamp": 'label:\nAccess Point Obstructed By Ramp'
+class "AccessPointObstructedByRamp" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "AccessPointObstructedByRamp": "comment:\nAn instance of `building:ClassOfAccessPointByObstruction`\ncorresponding to OS NGD `accessobstructionvalue` 'Ramp' — an\nentrance/exit location that is partially or fully blocked by\na ramp."
+note bottom of "AccessPointObstructedByRamp": 'label:\nAccess Point Obstructed By Ramp'
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+package building {
+class "ClassOfAccessPointByObstruction" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "AccessPoint" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
 "AccessPointObstructedByRamp" -[#blue]up-|> "AccessPoint"
+"Element" -[#blue]up-|> "Thing"
+"AccessPointObstructedByRamp" -[#red]up-> "ClassOfAccessPointByObstruction" : <<rdfType>>
+"LocationState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
 "AccessPoint" -[#blue]up-|> "Location"
-"AccessPointObstructedByRamp" -[#red,dashed]up-> "ClassOfAccessPointByObstruction"
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "LocationState"
 
 hide members
 @enduml

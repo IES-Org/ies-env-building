@@ -18,7 +18,7 @@
 
 ## rdfs:subClassOf
 
-- [blg-class:StoneWalling](./blg-class_StoneWalling.md)
+- building:Walling
 
 ![Generated Diagram](cbd_diagrams/blg-class_StoneOrLimestoneWalling_cbd.png)
 

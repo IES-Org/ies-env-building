@@ -2,21 +2,29 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "InstallOrUpgradeElectricStorageHeating" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
-class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
-class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
-class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
+class "EnergyEfficiencyProject" << (I,#ccccff) >> #FFC0CB;text:000000
+class "ConstructionProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "InstallOrUpgradeElectricStorageHeating" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "RenovationProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 note bottom of "InstallOrUpgradeElectricStorageHeating": 'label:\nInstall or upgrade electric storage heating (incl. high heat\nretention)'
-note bottom of "InstallOrUpgradeElectricStorageHeating": 'note:\nCoverage: Both. PAS/TM: Electric Storage Heating; RdSAP:\nElectric storage heating options.'
 note bottom of "InstallOrUpgradeElectricStorageHeating": 'comment:\nA `building:EnergyEfficiencyProject` to install or upgrade\nelectric storage heating systems in a building, including\nhigh heat retention models.'
+note bottom of "InstallOrUpgradeElectricStorageHeating": 'note:\nCoverage: Both. PAS/TM: Electric Storage Heating; RdSAP:\nElectric storage heating options.'
 }
 package ies {
-class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 }
-"InstallOrUpgradeElectricStorageHeating" -[#blue]up-|> "EnergyEfficiencyProject"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Event" -[#blue]up-|> "Element"
 "RenovationProject" -[#blue]up-|> "ConstructionProject"
+"InstallOrUpgradeElectricStorageHeating" -[#blue]up-|> "EnergyEfficiencyProject"
 "EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
+"Element" -[#blue]up-|> "Thing"
 "ConstructionProject" -[#blue]up-|> "Event"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

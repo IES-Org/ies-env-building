@@ -3,7 +3,7 @@
 **Label(s):** Ramp
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that provides an inclined surface for pedestrian or vehicular movement between different elevations, facilitating accessibility or transport.
+- An `ies:ArtificialFeature` that provides an inclined surface for pedestrian or vehicular movement between different elevations, facilitating accessibility or transport.
 
 ## rdf:type
 
@@ -15,7 +15,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_Ramp_cbd.png)
 

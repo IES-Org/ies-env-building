@@ -1,19 +1,34 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
 package building {
-class "Farmyard" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "Farmyard": 'comment:\nAn `ies-ext:ArtificialFeature` that is the central working\narea of a farm, typically containing agricultural buildings,\nstorage facilities, and livestock enclosures.'
+class "Farmyard" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "Farmyard": 'comment:\nAn `ies:ArtificialFeature` that is the central working area\nof a farm, typically containing agricultural buildings,\nstorage facilities, and livestock enclosures.'
 note bottom of "Farmyard": 'label:\nFarmyard'
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
+"Location" -[#blue]up-|> "Feature"
 "Farmyard" -[#blue]up-|> "ArtificialFeature"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
 "ArtificialFeature" -[#blue]up-|> "Location"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "LocationState"
 
 hide members
 @enduml

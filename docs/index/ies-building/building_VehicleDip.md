@@ -3,7 +3,7 @@
 **Label(s):** Vehicle Dip
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that contains a sunken basin used for immersing vehicles in disinfectant solution.
+- An `ies:ArtificialFeature` that contains a sunken basin used for immersing vehicles in disinfectant solution.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_VehicleDip_cbd.png)
 

@@ -3,7 +3,7 @@
 **Label(s):** Travelling Crane
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that moves horizontally while lifting and lowering loads. Instead of being fixed in one spot, it travels along a defined path—typically rails, beams, or a runway—so it can serve a wide working area.
+- An `ies:ArtificialFeature` that moves horizontally while lifting and lowering loads. Instead of being fixed in one spot, it travels along a defined path—typically rails, beams, or a runway—so it can serve a wide working area.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_TravellingCrane_cbd.png)
 

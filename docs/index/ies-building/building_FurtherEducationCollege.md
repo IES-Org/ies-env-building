@@ -3,7 +3,7 @@
 **Label(s):** Further Education College
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that is a facility for post-16 education and vocational training.
+- An `ies:ArtificialFeature` that is a facility for post-16 education and vocational training.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_FurtherEducationCollege_cbd.png)
 

@@ -1,21 +1,28 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
-class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
-}
-package ies-ext {
-class "ClassOfStructure" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
-}
 package building {
-class "ClassOfStructureByPhysicalState" << (C,#ccccff) ies-ext:ClassOfStructure >> #34a5eb;text:000000
-note bottom of "ClassOfStructureByPhysicalState": 'label:\nClass Of Structure By Physical State'
+class "ClassOfStructureByPhysicalState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "ClassOfStructureByPhysicalState": 'comment:\nThe powertype of `ies:Structure` by its physical state.'
+note bottom of "ClassOfStructureByPhysicalState": 'label:\nClass Of Structure By Physical State'
 }
-"ClassOfStructure" -[#blue]up-|> "ClassOfEntity"
-"ClassOfStructureByPhysicalState" -[#blue]up-|> "ClassOfStructure"
+package ies {
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfStructure" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "ClassOfStructure" -[#blue]up-|> "ClassOfState"
+"ClassOfState" -[#blue]up-|> "ClassOfElement"
+"ClassOfStructureByPhysicalState" -[#blue]up-|> "ClassOfStructure"
+"ClassOfStructure" -[#blue]up-|> "ClassOfEntity"
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+"ClassOfElement" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

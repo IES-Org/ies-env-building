@@ -3,7 +3,7 @@
 **Label(s):** Waterwheel
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that is a large wheel driven by flowing water to transmit mechanical power.
+- An `ies:ArtificialFeature` that is a large wheel driven by flowing water to transmit mechanical power.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_Waterwheel_cbd.png)
 

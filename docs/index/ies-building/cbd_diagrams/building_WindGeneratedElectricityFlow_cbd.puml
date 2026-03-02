@@ -1,28 +1,34 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
 package building {
-class "WindGeneratedElectricityFlow" << (2,#ccccff) building:ElectricityFlow >> #f5c720;text:000000
-class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
-class "ElectricityFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
-class "RenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
-class "ClassOfEnergyCarrierFlow" << (2,#ccccff) ies:ClassOfElement >> #34a5eb;text:000000
+class "ElectricityFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "WindGeneratedElectricityFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "RenewableEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ClassOfEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "WindGeneratedElectricityFlow": 'comment:\nA `building:ElectricityFlow` that is generated using the\nenergy derived from the movement of air'
 note bottom of "WindGeneratedElectricityFlow": 'label:\nWind-Generated Electricity Flow'
 }
-package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package ies-ext {
-class "Flow" << (C,#ccccff) ies:State >> #f5c720;text:000000
-}
+"Flow" -[#blue]up-|> "State"
+"WindGeneratedElectricityFlow" -[#blue]up-|> "RenewableEnergyCarrierFlow"
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
 "EnergyCarrierFlow" -[#blue]up-|> "Flow"
-"WindGeneratedElectricityFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
+"RenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"WindGeneratedElectricityFlow" -[#red]up-> "ClassOfEnergyCarrierFlow" : <<rdfType>>
 "ElectricityFlow" -[#blue]up-|> "EnergyCarrierFlow"
 "WindGeneratedElectricityFlow" -[#blue]up-|> "ElectricityFlow"
-"WindGeneratedElectricityFlow" -[#blue]up-|> "RenewableEnergyCarrierFlow"
-"RenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
-"Flow" -[#blue]up-|> "State"
+"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

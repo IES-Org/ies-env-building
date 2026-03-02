@@ -3,7 +3,7 @@
 **Label(s):** Bus Station
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that contains facilities for bus services including bays, waiting areas, and passenger amenities.
+- An `ies:ArtificialFeature` that contains facilities for bus services including bays, waiting areas, and passenger amenities.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_BusStation_cbd.png)
 

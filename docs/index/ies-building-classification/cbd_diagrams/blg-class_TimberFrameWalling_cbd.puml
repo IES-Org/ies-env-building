@@ -1,25 +1,40 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
 package building {
-class "ClassOfWallingByMaterial" << (C,#ccccff) building:ClassOfWalling >> #34a5eb;text:000000
-class "Walling" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "ClassOfWallingByMaterial" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Walling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package classification {
-class "TimberFrameWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
+class "TimberFrameWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "TimberFrameWalling": 'comment:\nA walling that consists of a frame of timber studs cladded\nwith various materials'
 note bottom of "TimberFrameWalling": 'label:\nTimber Frame Walling'
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-"Walling" -[#blue]up-|> "ArtificialFeature"
-"TimberFrameWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
 "ArtificialFeature" -[#blue]up-|> "Location"
+"Walling" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "LocationState"
+"Element" -[#blue]up-|> "Thing"
 "TimberFrameWalling" -[#blue]up-|> "Walling"
+"Location" -[#blue]up-|> "Entity"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"TimberFrameWalling" -[#red]up-> "ClassOfWallingByMaterial" : <<rdfType>>
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Feature"
+"State" -[#blue]up-|> "Element"
 
 hide members
 @enduml

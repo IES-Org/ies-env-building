@@ -2,20 +2,39 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "UKLocalAdministrativeRegion" << (C,#ccccff) ies:RegionOfCountry >> #ebe134;text:000000
-class "WelshCommunityArea" << (C,#ccccff) building:CivilParishOrCommunityArea >> #ebe134;text:000000
-class "CivilParishOrCommunityArea" << (C,#ccccff) building:LowerTierLocalAdministrativeRegion >> #ebe134;text:000000
-class "LowerTierLocalAdministrativeRegion" << (C,#ccccff) building:UKLocalAdministrativeRegion >> #ebe134;text:000000
-note bottom of "WelshCommunityArea": 'label:\nWelsh Community Area'
+class "CivilParishOrCommunityArea" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "WelshCommunityArea" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "UKLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LowerTierLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "WelshCommunityArea": 'comment:\nA `building:LowerTierLocalAdministrativeRegion` that is a\ndirect administrative division of a Welsh principal area;\ncommunity areas can be viewed as the Welsh analog of English\ncivil parishes and have similarly localized responsibilities'
+note bottom of "WelshCommunityArea": 'label:\nWelsh Community Area'
 }
 package ies {
-class "RegionOfCountry" << (I,#ccccff) >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"RegionOfCountry" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Entity"
 "LowerTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
+"Location" -[#blue]up-|> "Feature"
 "WelshCommunityArea" -[#blue]up-|> "CivilParishOrCommunityArea"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
 "UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
+"Element" -[#blue]up-|> "Thing"
 "CivilParishOrCommunityArea" -[#blue]up-|> "LowerTierLocalAdministrativeRegion"
+"LocationState" -[#blue]up-|> "State"
 
 hide members
 @enduml

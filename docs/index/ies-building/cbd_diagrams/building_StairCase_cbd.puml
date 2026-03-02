@@ -1,22 +1,37 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-package https {
-class "IfcStair" << (I,#ccccff) >> #eeeeee;text:000000
-}
-package building {
-class "StairCase" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "StairCase": 'label:\nStaircase'
-note bottom of "StairCase": 'comment:\nAn `ies-ext:ArtificialFeature` consisting of a flight or\nseries of flights of steps, with or without landings,\ndesigned to allow passage between different elevations\nwithin or between structures.'
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
-"StairCase" --> "IfcStair" : "seeAlso"
+package https {
+class "IfcStair" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package building {
+class "StairCase" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "StairCase": 'label:\nStaircase'
+note bottom of "StairCase": 'comment:\nAn `ies:ArtificialFeature` consisting of a flight or series\nof flights of steps, with or without landings, designed to\nallow passage between different elevations within or between\nstructures.'
+}
+"StairCase" -[#black]up-> "IfcStair" : ""rdfs:seeAlso""
+"Location" -[#blue]up-|> "Feature"
+"LocationState" -[#blue]up-|> "State"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
 "StairCase" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
 "ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members

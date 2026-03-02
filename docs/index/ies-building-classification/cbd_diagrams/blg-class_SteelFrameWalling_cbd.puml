@@ -2,24 +2,39 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "ClassOfWallingByMaterial" << (C,#ccccff) building:ClassOfWalling >> #34a5eb;text:000000
-class "Walling" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "Walling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfWallingByMaterial" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package classification {
-class "SteelFrameWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
+class "SteelFrameWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "SteelFrameWalling": 'comment:\nA walling that consists of a frame of steel studs cladded\nwith various materials'
 note bottom of "SteelFrameWalling": 'label:\nSteel Frame Walling'
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-"ArtificialFeature" -[#blue]up-|> "Location"
-"SteelFrameWalling" -[#blue]up-|> "Walling"
-"SteelFrameWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"SteelFrameWalling" -[#red]up-> "ClassOfWallingByMaterial" : <<rdfType>>
 "Walling" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "Entity"
+"SteelFrameWalling" -[#blue]up-|> "Walling"
+"State" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Feature"
 
 hide members
 @enduml

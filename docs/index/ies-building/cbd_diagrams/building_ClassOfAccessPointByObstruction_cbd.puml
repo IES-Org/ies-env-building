@@ -1,23 +1,30 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
-}
 package building {
-class "ClassOfAccessPoint" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
-class "ClassOfAccessPointByObstruction" << (C,#ccccff) building:ClassOfAccessPoint >> #34a5eb;text:000000
-note bottom of "ClassOfAccessPointByObstruction": 'comment:\nThe powertype of `building:AccessPoint` by obstruction.'
+class "ClassOfAccessPoint" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfAccessPointByObstruction" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "ClassOfAccessPointByObstruction": 'label:\nAccess Point by Obstruction'
+note bottom of "ClassOfAccessPointByObstruction": 'comment:\nThe powertype of `building:AccessPoint` by obstruction.'
 }
-package ies-ext {
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
+package ies {
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"ClassOfState" -[#blue]up-|> "ClassOfElement"
 "ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+"Thing" -[#blue]up-|> "Resource"
 "ClassOfAccessPointByObstruction" -[#blue]up-|> "ClassOfAccessPoint"
-"ClassOfAccessPoint" -[#blue]up-|> "ClassOfLocation"
 "ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+"ClassOfAccessPoint" -[#blue]up-|> "ClassOfLocation"
+"ClassOfElement" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

@@ -1,19 +1,29 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
-}
 package building {
-class "AssessWindowInsulation" << (C,#ccccff) building:AssessPerformanceOfInsulation >> #FFC0CB;text:000000
-class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
-class "AssessPerformanceOfInsulation" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
-note bottom of "AssessWindowInsulation": 'label:\nAssess Window Insulation'
+class "AssessWindowInsulation" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "AssessPerformanceOfInsulation" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 note bottom of "AssessWindowInsulation": 'comment:\nA `building:AssessPerformanceOfInsulation` that assesses the\nglazing of a `building:BuildingUnit'
+note bottom of "AssessWindowInsulation": 'label:\nAssess Window Insulation'
 }
-"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
-"AssessPerformanceOfInsulation" -[#blue]up-|> "EnergyPerformanceAssessment"
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "AssessWindowInsulation" -[#blue]up-|> "AssessPerformanceOfInsulation"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"Event" -[#blue]up-|> "Element"
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"Assessment" -[#blue]up-|> "Event"
+"AssessPerformanceOfInsulation" -[#blue]up-|> "EnergyPerformanceAssessment"
 
 hide members
 @enduml

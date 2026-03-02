@@ -1,23 +1,38 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
 package building {
-class "Bedroom" << (C,#ccccff) building:Room >> #ebe134;text:000000
-class "EnclosedSpace" << (C,#ccccff) ies-ext:Space >> #ebe134;text:000000
-class "Room" << (C,#ccccff) building:EnclosedSpace >> #ebe134;text:000000
+class "Room" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "EnclosedSpace" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Bedroom" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "Bedroom": 'comment:\nA `building:Room` that is used primarily for sleeping.'
 note bottom of "Bedroom": 'label:\nBedroom'
 }
-package ies-ext {
-class "Space" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+package ies {
+class "Space" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
-"Space" -[#blue]up-|> "Location"
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "Bedroom" -[#blue]up-|> "Room"
-"Room" -[#blue]up-|> "EnclosedSpace"
+"Location" -[#blue]up-|> "LocationState"
 "EnclosedSpace" -[#blue]up-|> "Space"
+"Location" -[#blue]up-|> "Entity"
+"Room" -[#blue]up-|> "EnclosedSpace"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"Element" -[#blue]up-|> "Thing"
+"Space" -[#blue]up-|> "Location"
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+"LocationState" -[#blue]up-|> "State"
 
 hide members
 @enduml

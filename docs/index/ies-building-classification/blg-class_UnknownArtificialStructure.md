@@ -3,7 +3,7 @@
 **Label(s):** Unknown Artificial Structure
 
 **Comment(s):**
-- A `ies-ext:Structure` of human-made origin whose specific use or function is unknown.
+- A `ies:Structure` of human-made origin whose specific use or function is unknown.
 
 ## rdf:type
 
@@ -12,7 +12,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:Structure
+- ies:Structure
 
 ![Generated Diagram](cbd_diagrams/blg-class_UnknownArtificialStructure_cbd.png)
 

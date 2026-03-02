@@ -3,7 +3,7 @@
 **Label(s):** Agriculture And Aquaculture Structure
 
 **Comment(s):**
-- A `ies-ext:Structure` that is primarily used for agricultural or aquacultural purposes, such as farming, livestock rearing, or fish cultivation.
+- A `ies:Structure` that is primarily used for agricultural or aquacultural purposes, such as farming, livestock rearing, or fish cultivation.
 
 ## rdf:type
 
@@ -12,7 +12,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:Structure
+- ies:Structure
 
 ![Generated Diagram](cbd_diagrams/blg-class_AgricultureAndAquacultureStructure_cbd.png)
 

@@ -2,14 +2,24 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "EventParticipant" << (I,#ccccff) >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "EventParticipant" << (C,#ccccff) rdfsClass >> #8800ff;text:ffffff
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
 package building {
-class "RenovationProjectTarget" << (C,#ccccff) ies:EventParticipant >> #f5c720;text:000000
-note bottom of "RenovationProjectTarget": 'label:\nRenovation Project Intervention Target'
+class "RenovationProjectTarget" << (C,#ccccff) rdfsClass >> #daafff;text:000000
 note bottom of "RenovationProjectTarget": 'comment:\nAn `ies:EventParticipant` that is the expected target\n`ies:Entity` at which the `building:RenovationTarget` is\naimed.'
+note bottom of "RenovationProjectTarget": 'label:\nRenovation Project Intervention Target'
 }
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
 "RenovationProjectTarget" -[#blue]up-|> "EventParticipant"
+"State" -[#blue]up-|> "Element"
+"EventParticipant" -[#blue]up-|> "State"
 
 hide members
 @enduml

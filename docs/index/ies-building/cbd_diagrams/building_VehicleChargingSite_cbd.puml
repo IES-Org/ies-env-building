@@ -2,19 +2,34 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "VehicleChargingSite" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "VehicleChargingSite" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "VehicleChargingSite": 'comment:\nAn `ies:ArtificialFeature` that contains facilities for\ncharging electric vehicles.'
 note bottom of "VehicleChargingSite": 'altLabel:\nEV Charging Station'
 note bottom of "VehicleChargingSite": 'label:\nVehicle Charging Site'
-note bottom of "VehicleChargingSite": 'comment:\nAn `ies-ext:ArtificialFeature` that contains facilities for\ncharging electric vehicles.'
 }
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
+"State" -[#blue]up-|> "Element"
 "VehicleChargingSite" -[#blue]up-|> "ArtificialFeature"
 "ArtificialFeature" -[#blue]up-|> "Location"
+"Thing" -[#blue]up-|> "Resource"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "Entity"
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

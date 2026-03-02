@@ -3,7 +3,7 @@
 **Label(s):** Well
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that is a constructed shaft or hole for extracting water from the ground.
+- An `ies:ArtificialFeature` that is a constructed shaft or hole for extracting water from the ground.
 
 **Super Class Of:**
 
@@ -15,7 +15,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_Well_cbd.png)
 

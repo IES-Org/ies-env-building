@@ -1,25 +1,40 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "ClassOfFlooring-CeilingWorkByVerticalAdjacency" << (C,#ccccff) building:ClassOfFlooring-CeilingWork >> #34a5eb;text:000000
-class "Flooring-CeilingWork" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package building {
+class "ClassOfFlooring-CeilingWorkByVerticalAdjacency" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Flooring-CeilingWork" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package classification {
-class "OtherPremisesAbove" << (2,#ccccff) building:Flooring-CeilingWork >> #ebe134;text:000000
+class "OtherPremisesAbove" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "OtherPremisesAbove": 'comment:\nA Flooring–Ceiling adjacency condition where non-dwelling\npremises are located above'
 note bottom of "OtherPremisesAbove": 'label:\nOther Premises Above'
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-"OtherPremisesAbove" -[#red,dashed]up-> "ClassOfFlooring-CeilingWorkByVerticalAdjacency"
-"Flooring-CeilingWork" -[#blue]up-|> "ArtificialFeature"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "Entity"
+"OtherPremisesAbove" -[#red]up-> "ClassOfFlooring-CeilingWorkByVerticalAdjacency" : <<rdfType>>
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
 "ArtificialFeature" -[#blue]up-|> "Location"
 "OtherPremisesAbove" -[#blue]up-|> "Flooring-CeilingWork"
+"Flooring-CeilingWork" -[#blue]up-|> "ArtificialFeature"
+"State" -[#blue]up-|> "Element"
 
 hide members
 @enduml

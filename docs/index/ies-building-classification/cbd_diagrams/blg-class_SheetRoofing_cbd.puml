@@ -1,25 +1,40 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "ClassOfRoofingByMaterial" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
-class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-}
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
 package classification {
-class "SheetRoofing" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
+class "SheetRoofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "SheetRoofing": 'comment:\nA roofing that is made of sheets - that is, large panels;\nsheets can be of various materials, such as metal, concrete,\nor polycarbonate'
 note bottom of "SheetRoofing": 'label:\nSheet Roofing'
 }
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
-"SheetRoofing" -[#blue]up-|> "Roofing"
-"ArtificialFeature" -[#blue]up-|> "Location"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package building {
+class "ClassOfRoofingByMaterial" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+"Location" -[#blue]up-|> "LocationState"
+"State" -[#blue]up-|> "Element"
 "Roofing" -[#blue]up-|> "ArtificialFeature"
-"SheetRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
+"Element" -[#blue]up-|> "Thing"
+"LocationState" -[#blue]up-|> "State"
+"SheetRoofing" -[#red]up-> "ClassOfRoofingByMaterial" : <<rdfType>>
+"Location" -[#blue]up-|> "Entity"
+"SheetRoofing" -[#blue]up-|> "Roofing"
+"Location" -[#blue]up-|> "Feature"
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

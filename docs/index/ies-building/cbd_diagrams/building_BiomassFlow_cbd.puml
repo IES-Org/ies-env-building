@@ -1,27 +1,33 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-ext {
-class "Flow" << (C,#ccccff) ies:State >> #f5c720;text:000000
+package ies {
+class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package building {
-class "RenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
-class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
-class "BiomassFlow" << (2,#ccccff) building:BiofuelFlow >> #f5c720;text:000000
-class "BiofuelFlow" << (2,#ccccff) building:RenewableEnergyCarrierFlow >> #f5c720;text:000000
-class "ClassOfEnergyCarrierFlow" << (2,#ccccff) ies:ClassOfElement >> #34a5eb;text:000000
+class "BiomassFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "RenewableEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ClassOfEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "BiofuelFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 note bottom of "BiomassFlow": 'comment:\nA `building:BiofuelFlow` that comes in a solid aggregation\nstate'
 note bottom of "BiomassFlow": 'label:\nBiomass Flow'
 }
-package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"RenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
-"EnergyCarrierFlow" -[#blue]up-|> "Flow"
-"BiomassFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
-"BiofuelFlow" -[#blue]up-|> "RenewableEnergyCarrierFlow"
-"BiomassFlow" -[#blue]up-|> "BiofuelFlow"
 "Flow" -[#blue]up-|> "State"
+"BiomassFlow" -[#blue]up-|> "BiofuelFlow"
+"BiofuelFlow" -[#blue]up-|> "RenewableEnergyCarrierFlow"
+"State" -[#blue]up-|> "Element"
+"RenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"Element" -[#blue]up-|> "Thing"
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
+"BiomassFlow" -[#red]up-> "ClassOfEnergyCarrierFlow" : <<rdfType>>
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

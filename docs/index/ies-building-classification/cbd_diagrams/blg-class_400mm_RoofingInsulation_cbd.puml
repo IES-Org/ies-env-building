@@ -1,25 +1,40 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfRoofingByInsulationThickness" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
-}
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package building {
+class "ClassOfRoofingByInsulationThickness" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package classification {
-class "400mm_RoofingInsulation" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
+class "400mm_RoofingInsulation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "400mm_RoofingInsulation": 'label:\n400mm Roofing Insulation'
 note bottom of "400mm_RoofingInsulation": 'comment:\nA Roofing specification that has 400mm of insulation\nthickness'
 }
-"400mm_RoofingInsulation" -[#blue]up-|> "Roofing"
-"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
 "Roofing" -[#blue]up-|> "ArtificialFeature"
-"400mm_RoofingInsulation" -[#red,dashed]up-> "ClassOfRoofingByInsulationThickness"
+"Thing" -[#blue]up-|> "Resource"
+"LocationState" -[#blue]up-|> "State"
+"400mm_RoofingInsulation" -[#red]up-> "ClassOfRoofingByInsulationThickness" : <<rdfType>>
+"Entity" -[#blue]up-|> "Element"
+"400mm_RoofingInsulation" -[#blue]up-|> "Roofing"
+"Location" -[#blue]up-|> "Feature"
+"Element" -[#blue]up-|> "Thing"
+"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

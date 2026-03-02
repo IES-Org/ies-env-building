@@ -1,21 +1,28 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "ClassOfStructureByUse" << (C,#ccccff) ies-ext:ClassOfStructure >> #34a5eb;text:000000
-note bottom of "ClassOfStructureByUse": 'comment:\nThe powertype of `ies:Structure` by its primary functional\nuse.'
-note bottom of "ClassOfStructureByUse": 'label:\nClass Of Structure By Use'
-}
 package ies {
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
-class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfStructure" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
-package ies-ext {
-class "ClassOfStructure" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
+package building {
+class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+note bottom of "ClassOfStructureByUse": 'label:\nClass Of Structure By Use'
+note bottom of "ClassOfStructureByUse": 'comment:\nThe powertype of `ies:Structure` by its primary functional\nuse.'
 }
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"ClassOfState" -[#blue]up-|> "ClassOfElement"
+"ClassOfStructure" -[#blue]up-|> "ClassOfEntity"
 "ClassOfStructureByUse" -[#blue]up-|> "ClassOfStructure"
 "ClassOfStructure" -[#blue]up-|> "ClassOfState"
-"ClassOfStructure" -[#blue]up-|> "ClassOfEntity"
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+"ClassOfElement" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

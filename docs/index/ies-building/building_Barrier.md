@@ -3,7 +3,7 @@
 **Label(s):** Barrier
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that obstructs, directs, or controls movement of people, vehicles, or animals.
+- An `ies:ArtificialFeature` that obstructs, directs, or controls movement of people, vehicles, or animals.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_Barrier_cbd.png)
 

@@ -1,21 +1,36 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "ClassOfGlazing" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
-class "Glazing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "Glazing": 'label:\nGlazing'
-note bottom of "Glazing": 'comment:\nAn `ies-ext:ArtificialFeature` that is an arrangement of\nbuilding materials, usually discontinuous, where\ntransparency or translucency is the primary functional\ncharacteristic. Glazing admits natural light into enclosed\nSpaces while providing protection from the external\nenvironment. This includes windows, glazed doors, skylights,\nand glazed curtain walls. The distinction between Glazing\nand Walling is determined by primary function: where the\ndominant purpose is light transmission, the extent is\nGlazing; where the dominant purpose is enclosure with\nincidental glazed openings, the extent is Walling. Glazed\ndoors are classified as DoorWork (not Glazing) because their\nprimary function is access control. Examples include:\ndouble-glazed windows throughout a residential dwelling; a\nglazed curtain wall façade on an office building; roof\nlights and skylights in a warehouse.'
-}
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
-"Glazing" -[#red,thickness=2]up-> "ClassOfGlazing"
-"Glazing" -[#blue]up-|> "ArtificialFeature"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package building {
+class "Glazing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfGlazing" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+note bottom of "Glazing": 'comment:\nAn `ies:ArtificialFeature` that is an arrangement of\nbuilding materials, usually discontinuous, where\ntransparency or translucency is the primary functional\ncharacteristic. Glazing admits natural light into enclosed\nSpaces while providing protection from the external\nenvironment. This includes windows, glazed doors, skylights,\nand glazed curtain walls. The distinction between Glazing\nand Walling is determined by primary function: where the\ndominant purpose is light transmission, the extent is\nGlazing; where the dominant purpose is enclosure with\nincidental glazed openings, the extent is Walling. Glazed\ndoors are classified as DoorWork (not Glazing) because their\nprimary function is access control. Examples include:\ndouble-glazed windows throughout a residential dwelling; a\nglazed curtain wall façade on an office building; roof\nlights and skylights in a warehouse.'
+note bottom of "Glazing": 'label:\nGlazing'
+}
+"Location" -[#blue]up-|> "LocationState"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
 "ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Entity"
+"Glazing" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "Feature"
+"Entity" -[#blue]up-|> "Element"
+"LocationState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"Glazing" -[#red,thickness=2]up-> "ClassOfGlazing"
 
 hide members
 @enduml

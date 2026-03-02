@@ -3,7 +3,7 @@
 **Label(s):** Air Tightness Test Value
 
 **Comment(s):**
-- An `ies-ext:QuantityValue` that is the result of an air tightness test of a `building:Envelope`.
+- An `ies:QuantityValue` that is the result of an air tightness test of a `building:Envelope`.
 
 **Super Class Of:**
 
@@ -17,7 +17,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:QuantityValue
+- ies:QuantityValue
 
 ![Generated Diagram](cbd_diagrams/building_AirTightnessTestValue_cbd.png)
 

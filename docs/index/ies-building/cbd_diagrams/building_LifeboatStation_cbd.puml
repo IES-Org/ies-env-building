@@ -2,17 +2,32 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package building {
-class "LifeboatStation" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "LifeboatStation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "LifeboatStation": 'comment:\nAn `ies:ArtificialFeature` that contains facilities for\nlaunching and maintaining lifeboats for maritime rescue\noperations.'
 note bottom of "LifeboatStation": 'label:\nLifeboat Station'
-note bottom of "LifeboatStation": 'comment:\nAn `ies-ext:ArtificialFeature` that contains facilities for\nlaunching and maintaining lifeboats for maritime rescue\noperations.'
 }
 "ArtificialFeature" -[#blue]up-|> "Location"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "LocationState"
 "LifeboatStation" -[#blue]up-|> "ArtificialFeature"
 
 hide members

@@ -2,26 +2,33 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
-class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Structure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "StructureState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
-package ies-ext {
-class "Structure" << (C,#ccccff) ies-ext:StructureState >> #ebe134;text:000000
-class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-}
-package classification {
-class "WaterTransportStructure" << (2,#ccccff) ies-ext:Structure >> #ebe134;text:000000
-note bottom of "WaterTransportStructure": 'label:\nWater Transport Structure'
-note bottom of "WaterTransportStructure": 'comment:\nA `ies-ext:Structure` that is primarily used for water\ntransport purposes, such as ports, docks, or marinas.'
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package building {
-class "ClassOfStructureByUse" << (C,#ccccff) ies-ext:ClassOfStructure >> #34a5eb;text:000000
+class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
-"StructureState" -[#blue]up-|> "State"
-"Structure" -[#blue]up-|> "StructureState"
-"WaterTransportStructure" -[#red,dashed]up-> "ClassOfStructureByUse"
+package classification {
+class "WaterTransportStructure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "WaterTransportStructure": 'comment:\nA `ies:Structure` that is primarily used for water transport\npurposes, such as ports, docks, or marinas.'
+note bottom of "WaterTransportStructure": 'label:\nWater Transport Structure'
+}
+"State" -[#blue]up-|> "Element"
 "WaterTransportStructure" -[#blue]up-|> "Structure"
+"Thing" -[#blue]up-|> "Resource"
+"Structure" -[#blue]up-|> "StructureState"
 "Structure" -[#blue]up-|> "Entity"
+"WaterTransportStructure" -[#red]up-> "ClassOfStructureByUse" : <<rdfType>>
+"Entity" -[#blue]up-|> "Element"
+"StructureState" -[#blue]up-|> "State"
+"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

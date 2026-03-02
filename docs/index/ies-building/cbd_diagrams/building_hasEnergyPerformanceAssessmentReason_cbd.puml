@@ -1,0 +1,23 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package http {
+class "string" << (?,#ccccff) >> #eeeeee;text:000000
+class "DatatypeProperty" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package building {
+class "EPCAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "hasEnergyPerformanceAssessmentReason" << (D,#ccccff) owlDatatypeProperty >> #eeeeee;text:000000
+note bottom of "hasEnergyPerformanceAssessmentReason": 'label:\nhas Energy Performance Assessment Reason'
+note bottom of "hasEnergyPerformanceAssessmentReason": 'comment:\nAn `ies:relationship` that relates a\n`building:EPCAssessment` to a\n`building:EnergyPerformanceAssessmentReason` that indicates\nthe reason for conducting the energy performance assessment.'
+}
+package ies {
+class "relationship" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
+}
+"hasEnergyPerformanceAssessmentReason" -[#black]up-> "string" : "<<rdfsRange>>"
+"hasEnergyPerformanceAssessmentReason" -[#red]up-> "DatatypeProperty" : <<rdfType>>
+"hasEnergyPerformanceAssessmentReason" -[#black]up-> "EPCAssessment" : "<<rdfsDomain>>"
+"hasEnergyPerformanceAssessmentReason" -[#black]up-> "relationship" : ""rdfs:subPropertyOf""
+
+hide members
+@enduml

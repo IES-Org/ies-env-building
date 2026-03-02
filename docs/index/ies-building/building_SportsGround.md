@@ -3,7 +3,7 @@
 **Label(s):** Sports Ground
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that contains facilities for outdoor sports activities including playing fields, pitches, and associated amenities.
+- An `ies:ArtificialFeature` that contains facilities for outdoor sports activities including playing fields, pitches, and associated amenities.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_SportsGround_cbd.png)
 

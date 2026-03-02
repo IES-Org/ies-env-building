@@ -1,25 +1,40 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package building {
-class "ClassOfBuildingUnitByTenure" << (C,#ccccff) building:ClassOfBuildingUnit >> #34a5eb;text:000000
-class "BuildingUnit" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ClassOfBuildingUnitByTenure" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "BuildingUnit" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package classification {
-class "SocialHousingBuildingUnit" << (2,#ccccff) building:BuildingUnit >> #ebe134;text:000000
-note bottom of "SocialHousingBuildingUnit": 'comment:\nA Building Unit that is provided by government or non-profit\norganizations to individuals or families in need of\naffordable housing.'
+class "SocialHousingBuildingUnit" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "SocialHousingBuildingUnit": 'label:\nSocial Housing Building Unit'
+note bottom of "SocialHousingBuildingUnit": 'comment:\nA Building Unit that is provided by government or non-profit\norganizations to individuals or families in need of\naffordable housing.'
 }
-"ArtificialFeature" -[#blue]up-|> "Location"
-"SocialHousingBuildingUnit" -[#red,dashed]up-> "ClassOfBuildingUnitByTenure"
-"SocialHousingBuildingUnit" -[#blue]up-|> "BuildingUnit"
+"Location" -[#blue]up-|> "Entity"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "LocationState"
 "BuildingUnit" -[#blue]up-|> "ArtificialFeature"
+"SocialHousingBuildingUnit" -[#blue]up-|> "BuildingUnit"
+"Location" -[#blue]up-|> "Feature"
+"LocationState" -[#blue]up-|> "State"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"SocialHousingBuildingUnit" -[#red]up-> "ClassOfBuildingUnitByTenure" : <<rdfType>>
+"Entity" -[#blue]up-|> "Element"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

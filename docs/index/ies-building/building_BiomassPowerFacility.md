@@ -3,7 +3,7 @@
 **Label(s):** Biomass Power Facility
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that contains facilities for generating electricity from biomass materials such as wood, agricultural residues, or organic waste.
+- An `ies:ArtificialFeature` that contains facilities for generating electricity from biomass materials such as wood, agricultural residues, or organic waste.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ## skos:altLabel
 

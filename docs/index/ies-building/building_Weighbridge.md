@@ -3,7 +3,7 @@
 **Label(s):** Weighbridge
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that houses apparatus for weighing vehicles and their loads.
+- An `ies:ArtificialFeature` that houses apparatus for weighing vehicles and their loads.
 
 **Super Class Of:**
 
@@ -21,7 +21,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_Weighbridge_cbd.png)
 

@@ -3,7 +3,7 @@
 **Label(s):** Commercial Industrial Or Manufacturing Structure
 
 **Comment(s):**
-- A `ies-ext:Structure` that is primarily used for commercial industrial or manufacturing purposes, such as factories, production facilities, or industrial plants.
+- A `ies:Structure` that is primarily used for commercial industrial or manufacturing purposes, such as factories, production facilities, or industrial plants.
 
 ## rdf:type
 
@@ -12,7 +12,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:Structure
+- ies:Structure
 
 ![Generated Diagram](cbd_diagrams/blg-class_CommercialIndustrialOrManufacturingStructure_cbd.png)
 

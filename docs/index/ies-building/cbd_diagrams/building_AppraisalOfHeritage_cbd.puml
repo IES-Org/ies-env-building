@@ -2,16 +2,26 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "AppraisalOfHeritage" << (C,#ccccff) building:TrustMarkAssessment >> #FFC0CB;text:000000
-class "TrustMarkAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
-note bottom of "AppraisalOfHeritage": 'label:\nAppraisal of Heritage'
+class "TrustMarkAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "AppraisalOfHeritage" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 note bottom of "AppraisalOfHeritage": "comment:\nA `building:TrustMarkAssessment` asserting the appraisal of\nthe dwelling's heritage, architectural features, structure,\nconstruction and condition and the installed building\nservices (ventilation, heating, hot water and lighting) in\nsufficient detail to establish the suitability of the\ndwelling for improvement"
+note bottom of "AppraisalOfHeritage": 'label:\nAppraisal of Heritage'
 }
 package ies {
-class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
-"TrustMarkAssessment" -[#blue]up-|> "Assessment"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "AppraisalOfHeritage" -[#blue]up-|> "TrustMarkAssessment"
+"Element" -[#blue]up-|> "Thing"
+"Event" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"Assessment" -[#blue]up-|> "Event"
+"TrustMarkAssessment" -[#blue]up-|> "Assessment"
 
 hide members
 @enduml

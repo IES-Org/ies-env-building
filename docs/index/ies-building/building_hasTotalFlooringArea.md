@@ -15,7 +15,7 @@
 
 ## rdfs:range
 
-- ies-ext:Area
+- ies:Area
 
 ## rdfs:subPropertyOf
 

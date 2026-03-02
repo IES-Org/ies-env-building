@@ -2,28 +2,43 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-package building {
-class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfRoofingByMaterial" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
-}
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package classification {
-class "GreenRoofing" << (2,#ccccff) classification:WaterproofMembraneRoofing >> #ebe134;text:000000
-class "WaterproofMembraneRoofing" << (2,#ccccff) classification:ConcreteOrWaterproofMembraneRoofing >> #ebe134;text:000000
-class "ConcreteOrWaterproofMembraneRoofing" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
-note bottom of "GreenRoofing": 'label:\nGreen Roofing'
+class "ConcreteOrWaterproofMembraneRoofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "WaterproofMembraneRoofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "GreenRoofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "GreenRoofing": 'comment:\nA waterproof membrane roofing whose waterproof membrane that\nis partly or completely covered with vegetation and a\ngrowing medium'
+note bottom of "GreenRoofing": 'label:\nGreen Roofing'
 }
-"ConcreteOrWaterproofMembraneRoofing" -[#blue]up-|> "Roofing"
-"GreenRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
-"ArtificialFeature" -[#blue]up-|> "Location"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package building {
+class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfRoofingByMaterial" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+"Location" -[#blue]up-|> "Feature"
+"Thing" -[#blue]up-|> "Resource"
+"GreenRoofing" -[#red]up-> "ClassOfRoofingByMaterial" : <<rdfType>>
 "GreenRoofing" -[#blue]up-|> "WaterproofMembraneRoofing"
+"Entity" -[#blue]up-|> "Element"
+"State" -[#blue]up-|> "Element"
+"LocationState" -[#blue]up-|> "State"
 "WaterproofMembraneRoofing" -[#blue]up-|> "ConcreteOrWaterproofMembraneRoofing"
+"Element" -[#blue]up-|> "Thing"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"ConcreteOrWaterproofMembraneRoofing" -[#blue]up-|> "Roofing"
+"Location" -[#blue]up-|> "Entity"
 "Roofing" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "LocationState"
 
 hide members
 @enduml

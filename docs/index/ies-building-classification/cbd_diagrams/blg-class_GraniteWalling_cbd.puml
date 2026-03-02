@@ -1,34 +1,49 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package classification {
-class "StoneOrLimestoneWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
-class "MasonryWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
-class "GraniteOrWhinstoneWalling" << (2,#ccccff) classification:StoneWalling >> #ebe134;text:000000
-class "StoneWalling" << (2,#ccccff) classification:StoneOrLimestoneWalling >> #ebe134;text:000000
-class "GraniteWalling" << (2,#ccccff) classification:GraniteOrWhinstoneWalling >> #ebe134;text:000000
-note bottom of "GraniteWalling": 'label:\nGranite Walling'
-note bottom of "GraniteWalling": 'comment:\nA stone walling that is made of blocks of granite glued\ntogether with mortar'
-}
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package classification {
+class "MasonryWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "GraniteWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "StoneWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "GraniteOrWhinstoneWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "StoneOrLimestoneWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "GraniteWalling": 'comment:\nA stone walling that is made of blocks of granite glued\ntogether with mortar'
+note bottom of "GraniteWalling": 'label:\nGranite Walling'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package building {
-class "Walling" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfWallingByMaterial" << (C,#ccccff) building:ClassOfWalling >> #34a5eb;text:000000
+class "Walling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfWallingByMaterial" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-"StoneOrLimestoneWalling" -[#blue]up-|> "Walling"
-"StoneWalling" -[#blue]up-|> "MasonryWalling"
-"GraniteWalling" -[#blue]up-|> "GraniteOrWhinstoneWalling"
 "StoneWalling" -[#blue]up-|> "StoneOrLimestoneWalling"
-"MasonryWalling" -[#blue]up-|> "Walling"
-"GraniteWalling" -[#red,dashed]up-> "ClassOfWallingByMaterial"
 "Walling" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
+"GraniteWalling" -[#blue]up-|> "GraniteOrWhinstoneWalling"
+"LocationState" -[#blue]up-|> "State"
+"StoneWalling" -[#blue]up-|> "MasonryWalling"
 "GraniteOrWhinstoneWalling" -[#blue]up-|> "StoneWalling"
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Feature"
+"Entity" -[#blue]up-|> "Element"
+"GraniteWalling" -[#red]up-> "ClassOfWallingByMaterial" : <<rdfType>>
+"StoneOrLimestoneWalling" -[#blue]up-|> "Walling"
+"MasonryWalling" -[#blue]up-|> "Walling"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
 
 hide members
 @enduml

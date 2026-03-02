@@ -4,7 +4,7 @@
 
 **Comment(s):**
 - 
-    An `ies-ext:ArtificialFeature` that is a vertical or near-vertical arrangement of building materials, possibly discontinuous,
+    An `ies:ArtificialFeature` that is a vertical or near-vertical arrangement of building materials, possibly discontinuous,
     that forms the lateral boundaries of enclosed Spaces. Walling serves to enclose, divide, or protect internal spaces
     from the external environment or from adjacent spaces. Unlike Glazing, walling is primarily opaque, though it may
     incorporate openings or glazed sections.
@@ -27,7 +27,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_Walling_cbd.png)
 

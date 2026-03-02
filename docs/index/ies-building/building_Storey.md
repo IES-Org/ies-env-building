@@ -3,7 +3,7 @@
 **Label(s):** Storey
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that is a (primarily) horizontal slice of a `building:Building` vertically delimited by structural boundaries such as floors and ceilings.
+- An `ies:ArtificialFeature` that is a (primarily) horizontal slice of a `building:Building` vertically delimited by structural boundaries such as floors and ceilings.
 
 **Super Class Of:**
 
@@ -19,7 +19,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_Storey_cbd.png)
 

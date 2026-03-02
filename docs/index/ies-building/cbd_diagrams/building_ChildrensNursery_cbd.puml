@@ -1,20 +1,35 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "ChildrensNursery" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "ChildrensNursery": 'comment:\nAn `ies-ext:ArtificialFeature` that is a nursery or early\nyears educational facility for children below primary school\nage.'
-note bottom of "ChildrensNursery": 'altLabel:\nPre-School'
-note bottom of "ChildrensNursery": "label:\nChildren's Nursery"
-}
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+package building {
+class "ChildrensNursery" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "ChildrensNursery": "label:\nChildren's Nursery"
+note bottom of "ChildrensNursery": 'altLabel:\nPre-School'
+note bottom of "ChildrensNursery": 'comment:\nAn `ies:ArtificialFeature` that is a nursery or early years\neducational facility for children below primary school age.'
 }
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "LocationState"
 "ArtificialFeature" -[#blue]up-|> "Location"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
 "ChildrensNursery" -[#blue]up-|> "ArtificialFeature"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Feature"
 
 hide members
 @enduml

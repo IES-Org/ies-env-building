@@ -3,7 +3,7 @@
 **Label(s):** Tertiary College
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that is a facility for higher education and university-level programmes.
+- An `ies:ArtificialFeature` that is a facility for higher education and university-level programmes.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_TertiaryCollege_cbd.png)
 

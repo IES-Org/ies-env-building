@@ -1,17 +1,27 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "DetermineTotalFloorArea" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
-class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
-note bottom of "DetermineTotalFloorArea": 'label:\nDetermine Total Floor Area'
-note bottom of "DetermineTotalFloorArea": 'comment:\nA `building:EnergyPerformanceAssessment` which measures or\nestimates the area of flooring of a `building:BuildingUnit`'
-}
 package ies {
-class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
-"DetermineTotalFloorArea" -[#blue]up-|> "EnergyPerformanceAssessment"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package building {
+class "DetermineTotalFloorArea" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+note bottom of "DetermineTotalFloorArea": 'comment:\nA `building:EnergyPerformanceAssessment` which measures or\nestimates the area of flooring of a `building:BuildingUnit`'
+note bottom of "DetermineTotalFloorArea": 'label:\nDetermine Total Floor Area'
+}
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"Assessment" -[#blue]up-|> "Event"
 "EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"DetermineTotalFloorArea" -[#blue]up-|> "EnergyPerformanceAssessment"
+"Event" -[#blue]up-|> "Element"
 
 hide members
 @enduml

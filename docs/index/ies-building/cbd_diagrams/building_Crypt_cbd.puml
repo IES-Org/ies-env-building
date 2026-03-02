@@ -1,21 +1,36 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package building {
-class "Sepulchre" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-class "Crypt" << (C,#ccccff) building:Sepulchre >> #ebe134;text:000000
+class "Crypt" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Sepulchre" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "Crypt": 'comment:\nA `building:Sepulchre` that is an underground or partly\nunderground chamber used to inter the dead.'
 note bottom of "Crypt": 'label:\nCrypt'
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-"Crypt" -[#blue]up-|> "Sepulchre"
-"Sepulchre" -[#blue]up-|> "ArtificialFeature"
 "ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"LocationState" -[#blue]up-|> "State"
+"Sepulchre" -[#blue]up-|> "ArtificialFeature"
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Feature"
+"Thing" -[#blue]up-|> "Resource"
+"Crypt" -[#blue]up-|> "Sepulchre"
 
 hide members
 @enduml

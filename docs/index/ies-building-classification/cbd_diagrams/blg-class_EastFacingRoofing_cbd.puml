@@ -1,25 +1,40 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package classification {
-class "EastFacingRoofing" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
-note bottom of "EastFacingRoofing": 'label:\nEast Facing Roofing'
-note bottom of "EastFacingRoofing": 'comment:\nRoofing that faces east.'
-}
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package building {
-class "ClassOfRoofingByCompassOrientation" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
-class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfRoofingByCompassOrientation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"ArtificialFeature" -[#blue]up-|> "Location"
-"EastFacingRoofing" -[#red,dashed]up-> "ClassOfRoofingByCompassOrientation"
+package classification {
+class "EastFacingRoofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "EastFacingRoofing": 'comment:\nRoofing that faces east.'
+note bottom of "EastFacingRoofing": 'label:\nEast Facing Roofing'
+}
+"Location" -[#blue]up-|> "Entity"
+"EastFacingRoofing" -[#red]up-> "ClassOfRoofingByCompassOrientation" : <<rdfType>>
 "Roofing" -[#blue]up-|> "ArtificialFeature"
+"LocationState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
 "EastFacingRoofing" -[#blue]up-|> "Roofing"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "LocationState"
 
 hide members
 @enduml

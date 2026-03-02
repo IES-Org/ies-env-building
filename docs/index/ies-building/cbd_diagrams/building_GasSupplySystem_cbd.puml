@@ -1,22 +1,31 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
-class "State" << (I,#ccccff) >> #f5c720;text:000000
-}
 package building {
-class "TechnicalSystem" << (C,#ccccff) ies:Entity >> #ebe134;text:000000
-class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-class "GasSupplySystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "GasSupplySystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "GasSupplySystem": 'label:\nGas Supply System'
 note bottom of "GasSupplySystem": 'altLabel:\nGas Services'
 note bottom of "GasSupplySystem": 'comment:\nA `building:TechnicalSystem` for the supply of gas to a\nbuilding.'
-note bottom of "GasSupplySystem": 'label:\nGas Supply System'
 }
-"TechnicalSystem" -[#blue]up-|> "Entity"
-"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
-"GasSupplySystem" -[#blue]up-|> "TechnicalSystem"
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "TechnicalSystemState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+"GasSupplySystem" -[#blue]up-|> "TechnicalSystem"
+"State" -[#blue]up-|> "Element"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"Element" -[#blue]up-|> "Thing"
+"TechnicalSystem" -[#blue]up-|> "Entity"
 
 hide members
 @enduml

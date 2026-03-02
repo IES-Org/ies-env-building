@@ -1,19 +1,29 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
 package building {
-class "AssessRoofConstruction" << (C,#ccccff) building:AssessConstructionMethod >> #FFC0CB;text:000000
-class "AssessConstructionMethod" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
-class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
+class "AssessConstructionMethod" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "AssessRoofConstruction" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 note bottom of "AssessRoofConstruction": 'label:\nAssess Roof Construction'
 note bottom of "AssessRoofConstruction": 'comment:\nA `building:AssessConstructionMethod` that assesses the\nmethod of construction of the `building:Roof` of a\n`building:StructureOrBuildingUnit`'
 }
-package ies {
-class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
 "AssessConstructionMethod" -[#blue]up-|> "EnergyPerformanceAssessment"
 "AssessRoofConstruction" -[#blue]up-|> "AssessConstructionMethod"
+"Event" -[#blue]up-|> "Element"
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"Assessment" -[#blue]up-|> "Event"
 
 hide members
 @enduml

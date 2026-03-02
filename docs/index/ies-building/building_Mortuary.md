@@ -3,7 +3,7 @@
 **Label(s):** Mortuary
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that contains facilities for the temporary storage and preparation of deceased persons prior to burial or cremation.
+- An `ies:ArtificialFeature` that contains facilities for the temporary storage and preparation of deceased persons prior to burial or cremation.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_Mortuary_cbd.png)
 

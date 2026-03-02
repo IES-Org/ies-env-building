@@ -3,7 +3,7 @@
 **Label(s):** Archway
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that is a roofed passage opening formed within a Structure allowing vehicular passage.
+- An `ies:ArtificialFeature` that is a roofed passage opening formed within a Structure allowing vehicular passage.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_Archway_cbd.png)
 

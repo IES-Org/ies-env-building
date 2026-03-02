@@ -3,7 +3,7 @@
 **Label(s):** Pergola
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that is a colonnaded passage supporting a trellised roof intended for planting.
+- An `ies:ArtificialFeature` that is a colonnaded passage supporting a trellised roof intended for planting.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_Pergola_cbd.png)
 

@@ -3,7 +3,7 @@
 **Label(s):** Roofed Chimney
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that is a flue or chimney provided with a protective roof or capping.
+- An `ies:ArtificialFeature` that is a flue or chimney provided with a protective roof or capping.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_RoofedChimney_cbd.png)
 

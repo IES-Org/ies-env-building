@@ -3,7 +3,7 @@
 **Label(s):** Residential Structure
 
 **Comment(s):**
-- A `ies-ext:Structure` that is primarily used for residential purposes, providing living accommodations for individuals or families.
+- A `ies:Structure` that is primarily used for residential purposes, providing living accommodations for individuals or families.
 
 ## rdf:type
 
@@ -12,7 +12,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:Structure
+- ies:Structure
 
 ![Generated Diagram](cbd_diagrams/blg-class_ResidentialStructure_cbd.png)
 

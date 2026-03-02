@@ -1,21 +1,45 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "Household" << (C,#ccccff) ies:ResponsibleActor >> #ebe134;text:000000
-class "FamilyUnit" << (C,#ccccff) ies:Organisation >> #ebe134;text:000000
-class "FamilyHousehold" << (C,#ccccff) building:FamilyUnit >> #ebe134;text:000000
-note bottom of "FamilyHousehold": 'comment:\nA household that is also a family unit'
-note bottom of "FamilyHousehold": 'label:\nFamily Household'
-}
 package ies {
-class "Organisation" << (I,#ccccff) >> #ebe134;text:000000
-class "ResponsibleActor" << (I,#ccccff) >> #ebe134;text:000000
+class "ResponsibleActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Actor" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Organisation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "OrganisationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ResponsibleActor" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
+package building {
+class "FamilyUnit" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Household" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "FamilyHousehold" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "FamilyHousehold": 'label:\nFamily Household'
+note bottom of "FamilyHousehold": 'comment:\nA household that is also a family unit'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"OrganisationState" -[#blue]up-|> "ResponsibleActorState"
+"Organisation" -[#blue]up-|> "OrganisationState"
+"Entity" -[#blue]up-|> "Element"
+"ResponsibleActorState" -[#blue]up-|> "ActorState"
 "Household" -[#blue]up-|> "ResponsibleActor"
-"FamilyUnit" -[#blue]up-|> "Organisation"
-"FamilyHousehold" -[#blue]up-|> "FamilyUnit"
+"Actor" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"ResponsibleActor" -[#blue]up-|> "ResponsibleActorState"
 "FamilyHousehold" -[#blue]up-|> "Household"
+"FamilyUnit" -[#blue]up-|> "Organisation"
+"ResponsibleActor" -[#blue]up-|> "Actor"
+"Actor" -[#blue]up-|> "ActorState"
+"FamilyHousehold" -[#blue]up-|> "FamilyUnit"
+"ActorState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"Organisation" -[#blue]up-|> "ResponsibleActor"
 
 hide members
 @enduml

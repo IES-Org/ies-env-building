@@ -1,25 +1,40 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfRoofingByMaterial" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
-}
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package building {
+class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfRoofingByMaterial" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
 package classification {
-class "FabricRoofing" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
-note bottom of "FabricRoofing": 'comment:\nA roofing that consists of a fabric - such as PVC or canvas\n- usually stretched over a steel frame; fabric roofing is\ncommonly used in stadium construction'
+class "FabricRoofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "FabricRoofing": 'label:\nFabric Roofing'
+note bottom of "FabricRoofing": 'comment:\nA roofing that consists of a fabric - such as PVC or canvas\n- usually stretched over a steel frame; fabric roofing is\ncommonly used in stadium construction'
 }
+"Location" -[#blue]up-|> "Entity"
+"Element" -[#blue]up-|> "Thing"
+"LocationState" -[#blue]up-|> "State"
+"FabricRoofing" -[#red]up-> "ClassOfRoofingByMaterial" : <<rdfType>>
+"Entity" -[#blue]up-|> "Element"
 "FabricRoofing" -[#blue]up-|> "Roofing"
-"FabricRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
 "ArtificialFeature" -[#blue]up-|> "Location"
 "Roofing" -[#blue]up-|> "ArtificialFeature"
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "LocationState"
 
 hide members
 @enduml

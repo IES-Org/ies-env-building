@@ -1,26 +1,32 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
 package building {
-class "CarbonEmission" << (C,#ccccff) building:Emission >> #f5c720;text:000000
-class "GreenhouseGasEmission" << (C,#ccccff) building:Emission >> #f5c720;text:000000
-class "Emission" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
-class "MethaneEmission" << (C,#ccccff) building:CarbonEmission >> #f5c720;text:000000
+class "MethaneEmission" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "GreenhouseGasEmission" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "CarbonEmission" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Emission" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 note bottom of "MethaneEmission": 'comment:\nA `building:CarbonEmission` that consists of methane (CH4)'
 note bottom of "MethaneEmission": 'label:\nMethane Emission'
 }
-package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package ies-ext {
-class "Flow" << (C,#ccccff) ies:State >> #f5c720;text:000000
-}
-"Flow" -[#blue]up-|> "State"
 "MethaneEmission" -[#blue]up-|> "CarbonEmission"
-"CarbonEmission" -[#blue]up-|> "Emission"
-"Emission" -[#blue]up-|> "Flow"
-"GreenhouseGasEmission" -[#blue]up-|> "Emission"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
 "MethaneEmission" -[#blue]up-|> "GreenhouseGasEmission"
+"CarbonEmission" -[#blue]up-|> "Emission"
+"Flow" -[#blue]up-|> "State"
+"State" -[#blue]up-|> "Element"
+"GreenhouseGasEmission" -[#blue]up-|> "Emission"
+"Emission" -[#blue]up-|> "Flow"
 
 hide members
 @enduml

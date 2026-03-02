@@ -3,7 +3,7 @@
 **Label(s):** Stadium
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that is a large sports venue with tiered seating for spectators.
+- An `ies:ArtificialFeature` that is a large sports venue with tiered seating for spectators.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_Stadium_cbd.png)
 

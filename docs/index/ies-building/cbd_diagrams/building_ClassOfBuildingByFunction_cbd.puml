@@ -1,25 +1,32 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
 package building {
-class "ClassOfBuilding" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
-class "ClassOfBuildingByFunction" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
+class "ClassOfBuildingByFunction" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfBuilding" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "ClassOfBuildingByFunction": 'comment:\nThe powertype of `building:Building` by its primary function\nor use.'
 note bottom of "ClassOfBuildingByFunction": 'label:\nClass Of Building By Function'
 }
-package ies {
-class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package ies-ext {
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
-class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
-}
+"ClassOfElement" -[#blue]up-|> "Thing"
+"ClassOfBuildingByFunction" -[#blue]up-|> "ClassOfBuilding"
+"ClassOfState" -[#blue]up-|> "ClassOfElement"
 "ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
 "ClassOfBuilding" -[#blue]up-|> "ClassOfArtificialFeature"
 "ClassOfLocation" -[#blue]up-|> "ClassOfState"
-"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
-"ClassOfBuildingByFunction" -[#blue]up-|> "ClassOfBuilding"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
 
 hide members
 @enduml

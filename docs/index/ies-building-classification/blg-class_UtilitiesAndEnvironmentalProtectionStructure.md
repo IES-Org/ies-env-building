@@ -3,7 +3,7 @@
 **Label(s):** Utilities And Environmental Protection Structure
 
 **Comment(s):**
-- A `ies-ext:Structure` that is primarily used for utilities or environmental protection purposes, such as water treatment plants, power stations, or waste management facilities.
+- A `ies:Structure` that is primarily used for utilities or environmental protection purposes, such as water treatment plants, power stations, or waste management facilities.
 
 ## rdf:type
 
@@ -12,7 +12,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:Structure
+- ies:Structure
 
 ![Generated Diagram](cbd_diagrams/blg-class_UtilitiesAndEnvironmentalProtectionStructure_cbd.png)
 

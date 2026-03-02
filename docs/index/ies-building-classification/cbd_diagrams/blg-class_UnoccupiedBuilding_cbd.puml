@@ -1,24 +1,39 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "ClassOfBuildingByBuiltStatus" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
-class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-}
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+package ies {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package classification {
-class "UnoccupiedBuilding" << (2,#ccccff) building:Building >> #ebe134;text:000000
+class "UnoccupiedBuilding" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "UnoccupiedBuilding": 'label:\nUnoccupied Building'
 note bottom of "UnoccupiedBuilding": 'comment:\nA Building that currently has no occupants'
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
+package building {
+class "Building" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfBuildingByBuiltStatus" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
 "ArtificialFeature" -[#blue]up-|> "Location"
-"UnoccupiedBuilding" -[#red,dashed]up-> "ClassOfBuildingByBuiltStatus"
+"Location" -[#blue]up-|> "LocationState"
 "UnoccupiedBuilding" -[#blue]up-|> "Building"
+"UnoccupiedBuilding" -[#red]up-> "ClassOfBuildingByBuiltStatus" : <<rdfType>>
+"Thing" -[#blue]up-|> "Resource"
+"LocationState" -[#blue]up-|> "State"
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
 "Building" -[#blue]up-|> "ArtificialFeature"
 
 hide members

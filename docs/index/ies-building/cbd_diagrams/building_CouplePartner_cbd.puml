@@ -1,21 +1,32 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "CouplePartner" << (C,#ccccff) ies-ext:Member >> #f5c720;text:000000
-note bottom of "CouplePartner": 'label:\nCouple Partner'
-note bottom of "CouplePartner": 'comment:\nA person state who is member of a couple'
-}
-package ies-ext {
-class "Member" << (2,#ccccff) ies:ResponsibleActorState >> #f5c720;text:000000
-}
 package ies {
-class "PersonState" << (I,#ccccff) >> #f5c720;text:000000
-class "ResponsibleActorState" << (I,#ccccff) >> #f5c720;text:000000
+class "ResponsibleActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Member" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "PersonState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package building {
+class "CouplePartner" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+note bottom of "CouplePartner": 'comment:\nA person state who is member of a couple'
+note bottom of "CouplePartner": 'label:\nCouple Partner'
+}
+"Element" -[#blue]up-|> "Thing"
 "Member" -[#blue]up-|> "ResponsibleActorState"
-"CouplePartner" -[#blue]up-|> "PersonState"
 "CouplePartner" -[#blue]up-|> "Member"
+"State" -[#blue]up-|> "Element"
+"ResponsibleActorState" -[#blue]up-|> "ActorState"
+"ActorState" -[#blue]up-|> "State"
+"CouplePartner" -[#blue]up-|> "PersonState"
+"Thing" -[#blue]up-|> "Resource"
+"PersonState" -[#blue]up-|> "ResponsibleActorState"
 
 hide members
 @enduml

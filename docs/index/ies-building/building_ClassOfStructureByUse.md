@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ClassOfStructure
+- ies:ClassOfStructure
 
 ![Generated Diagram](cbd_diagrams/building_ClassOfStructureByUse_cbd.png)
 

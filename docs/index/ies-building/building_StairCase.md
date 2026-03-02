@@ -3,7 +3,7 @@
 **Label(s):** Staircase
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` consisting of a flight or series of flights of steps, with or without landings, designed to allow passage between different elevations within or between structures.
+- An `ies:ArtificialFeature` consisting of a flight or series of flights of steps, with or without landings, designed to allow passage between different elevations within or between structures.
 
 ## rdf:type
 
@@ -15,7 +15,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_StairCase_cbd.png)
 

@@ -13,7 +13,7 @@ Note: in the United Kingdom, lodging is regulated by lodger agreements, which ar
 
 ## rdfs:subClassOf
 
-- ies-ext:Member
+- ies:Member
 - ies:PersonState
 
 ![Generated Diagram](cbd_diagrams/building_Lodger_cbd.png)

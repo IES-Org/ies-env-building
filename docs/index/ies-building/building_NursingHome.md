@@ -3,7 +3,7 @@
 **Label(s):** Nursing Home
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that is a residential care facility providing accommodation and nursing care for elderly or infirm persons.
+- An `ies:ArtificialFeature` that is a residential care facility providing accommodation and nursing care for elderly or infirm persons.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_NursingHome_cbd.png)
 

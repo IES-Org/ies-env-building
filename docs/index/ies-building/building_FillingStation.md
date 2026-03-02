@@ -3,7 +3,7 @@
 **Label(s):** Filling Station
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that contains facilities for dispensing motor vehicle fuels such as petrol or diesel.
+- An `ies:ArtificialFeature` that contains facilities for dispensing motor vehicle fuels such as petrol or diesel.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ## skos:altLabel
 

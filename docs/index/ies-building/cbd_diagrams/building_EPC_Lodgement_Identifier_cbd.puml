@@ -1,15 +1,29 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "EPC_Lodgement_Identifier" << (C,#ccccff) ies:Identifier >> #34a5eb;text:000000
-note bottom of "EPC_Lodgement_Identifier": 'comment:\nA system-assigned unique identifier for an Energy\nPerformance Certificate lodgement in the England and Wales\nEPC register, used to identify a specific lodged EPC record\nin official datasets and APIs.'
-note bottom of "EPC_Lodgement_Identifier": 'label:\nEPC Lodgement Identifier'
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies {
-class "Identifier" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Representation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Name" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Identifier" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
+package building {
+class "EPC_Lodgement_Identifier" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+note bottom of "EPC_Lodgement_Identifier": 'label:\nEPC Lodgement Identifier'
+note bottom of "EPC_Lodgement_Identifier": 'comment:\nA system-assigned unique identifier for an Energy\nPerformance Certificate lodgement in the England and Wales\nEPC register, used to identify a specific lodged EPC record\nin official datasets and APIs.'
+}
+"Representation" -[#blue]up-|> "ClassOfEntity"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+"Name" -[#blue]up-|> "Representation"
+"Identifier" -[#blue]up-|> "Name"
 "EPC_Lodgement_Identifier" -[#blue]up-|> "Identifier"
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfElement" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

@@ -3,7 +3,7 @@
 **Label(s):** Construction Transitional Structure
 
 **Comment(s):**
-- A `ies-ext:Structure` that is temporarily used during the construction phase, serving as a transitional facility before the final structure is completed.
+- A `ies:Structure` that is temporarily used during the construction phase, serving as a transitional facility before the final structure is completed.
 
 ## rdf:type
 
@@ -12,7 +12,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:Structure
+- ies:Structure
 
 ![Generated Diagram](cbd_diagrams/blg-class_ConstructionTransitionalStructure_cbd.png)
 

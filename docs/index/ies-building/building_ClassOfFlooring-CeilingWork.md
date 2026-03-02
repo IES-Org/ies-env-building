@@ -18,7 +18,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ClassOfArtificialFeature
+- ies:ClassOfArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_ClassOfFlooring-CeilingWork_cbd.png)
 

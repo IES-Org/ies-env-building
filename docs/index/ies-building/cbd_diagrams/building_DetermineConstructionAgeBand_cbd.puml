@@ -1,17 +1,27 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "DetermineConstructionAgeBand" << (C,#ccccff) building:EnergyPerformanceAssessment >> #FFC0CB;text:000000
-class "EnergyPerformanceAssessment" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
-note bottom of "DetermineConstructionAgeBand": 'comment:\nA `building:EnergyPerformanceAssessment` to establish the\napproximate age of the `building:StructureOrBuildingUnit`'
-note bottom of "DetermineConstructionAgeBand": 'label:\nDetermine Construction Age Band'
-}
 package ies {
-class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 }
-"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+package building {
+class "DetermineConstructionAgeBand" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+note bottom of "DetermineConstructionAgeBand": 'label:\nDetermine Construction Age Band'
+note bottom of "DetermineConstructionAgeBand": 'comment:\nA `building:EnergyPerformanceAssessment` to establish the\napproximate age of the `building:StructureOrBuildingUnit`'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Element" -[#blue]up-|> "Thing"
+"Event" -[#blue]up-|> "Element"
+"Assessment" -[#blue]up-|> "Event"
+"Thing" -[#blue]up-|> "Resource"
 "DetermineConstructionAgeBand" -[#blue]up-|> "EnergyPerformanceAssessment"
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
 
 hide members
 @enduml

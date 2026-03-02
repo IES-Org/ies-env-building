@@ -3,7 +3,7 @@
 **Label(s):** Fishery
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that contains facilities for fish farming, aquaculture, or commercial fishing operations.
+- An `ies:ArtificialFeature` that contains facilities for fish farming, aquaculture, or commercial fishing operations.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_Fishery_cbd.png)
 

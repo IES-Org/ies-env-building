@@ -3,7 +3,7 @@
 **Label(s):** Children's Nursery
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that is a nursery or early years educational facility for children below primary school age.
+- An `ies:ArtificialFeature` that is a nursery or early years educational facility for children below primary school age.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ## skos:altLabel
 

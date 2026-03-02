@@ -1,11 +1,10 @@
 @prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
 @prefix ex: <http://example.com/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
-@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
 
-ex:Station a ies-ext:Structure .
+ex:Station a ies:Structure .
 
-ex:Station_Now a ies-ext:StructureState ;
+ex:Station_Now a ies:StructureState ;
     ies:isStateOf ex:Station .
 
 ex:Stair_Access a building:AccessPoint ;

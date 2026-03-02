@@ -1,25 +1,40 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
 package building {
-class "Walling" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfWallingByInsulation" << (C,#ccccff) building:ClassOfWalling >> #34a5eb;text:000000
+class "ClassOfWallingByInsulation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Walling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package classification {
-class "NoInsulationInWalling" << (2,#ccccff) building:Walling >> #ebe134;text:000000
-note bottom of "NoInsulationInWalling": 'comment:\nA Walling specification in which no insulation is present in\nthe wall'
+class "NoInsulationInWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "NoInsulationInWalling": 'label:\nNo Insulation In Walling'
+note bottom of "NoInsulationInWalling": 'comment:\nA Walling specification in which no insulation is present in\nthe wall'
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-"NoInsulationInWalling" -[#blue]up-|> "Walling"
-"NoInsulationInWalling" -[#red,dashed]up-> "ClassOfWallingByInsulation"
-"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Entity"
 "Walling" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "Feature"
+"NoInsulationInWalling" -[#blue]up-|> "Walling"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "LocationState"
+"Thing" -[#blue]up-|> "Resource"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"NoInsulationInWalling" -[#red]up-> "ClassOfWallingByInsulation" : <<rdfType>>
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
 
 hide members
 @enduml

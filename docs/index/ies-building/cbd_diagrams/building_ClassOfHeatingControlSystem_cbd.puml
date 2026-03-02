@@ -1,17 +1,25 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 package building {
-class "ClassOfTechnicalSystem" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
-class "ClassOfHeatingControlSystem" << (C,#ccccff) building:ClassOfTechnicalSystem >> #34a5eb;text:000000
+class "ClassOfHeatingControlSystem" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfTechnicalSystem" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "ClassOfHeatingControlSystem": 'label:\nClass Of Heating Control System'
 note bottom of "ClassOfHeatingControlSystem": 'comment:\nThe powertype of `building:HeatingControlSystems'
 }
-package ies {
-class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
-}
+"Thing" -[#blue]up-|> "Resource"
 "ClassOfTechnicalSystem" -[#blue]up-|> "ClassOfEntity"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
 "ClassOfHeatingControlSystem" -[#blue]up-|> "ClassOfTechnicalSystem"
+"ClassOfElement" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

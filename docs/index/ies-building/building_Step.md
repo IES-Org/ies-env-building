@@ -3,7 +3,7 @@
 **Label(s):** Step
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that forms part of a stair or other structure, intended for ascending or descending between different elevations.
+- An `ies:ArtificialFeature` that forms part of a stair or other structure, intended for ascending or descending between different elevations.
 
 ## rdf:type
 
@@ -15,7 +15,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_Step_cbd.png)
 

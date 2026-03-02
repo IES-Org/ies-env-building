@@ -1,25 +1,32 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-ext {
-class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfEntity >> #34a5eb;text:000000
-}
 package ies {
-class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
 package building {
-class "ClassOfBuilding" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
-class "ClassOfBuildingByRiskGrade" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
-note bottom of "ClassOfBuildingByRiskGrade": 'comment:\nThe powertype of `building:Building` by its assessed risk\ngrade, reflecting factors such as high rise, conventional,\nprotected, or system-built construction.'
+class "ClassOfBuilding" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfBuildingByRiskGrade" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "ClassOfBuildingByRiskGrade": 'label:\nClass Of Building By Risk Grade'
+note bottom of "ClassOfBuildingByRiskGrade": 'comment:\nThe powertype of `building:Building` by its assessed risk\ngrade, reflecting factors such as high rise, conventional,\nprotected, or system-built construction.'
 }
-"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
-"ClassOfBuildingByRiskGrade" -[#blue]up-|> "ClassOfBuilding"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"ClassOfState" -[#blue]up-|> "ClassOfElement"
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
 "ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
 "ClassOfBuilding" -[#blue]up-|> "ClassOfArtificialFeature"
 "ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+"ClassOfBuildingByRiskGrade" -[#blue]up-|> "ClassOfBuilding"
+"ClassOfElement" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

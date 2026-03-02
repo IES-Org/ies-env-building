@@ -2,20 +2,29 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
-class "HeatProductionSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
-note bottom of "HeatProductionSystem": 'comment:\nA `building:TechnicalSystem` that is designed to be the\nsub-system of a central heating system that produces the\nheat to heat up a structure unit or a group of structure\nunits'
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "HeatProductionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 note bottom of "HeatProductionSystem": 'label:\nHeat Production System'
+note bottom of "HeatProductionSystem": 'comment:\nA `building:TechnicalSystem` that is designed to be the\nsub-system of a central heating system that produces the\nheat to heat up a structure unit or a group of structure\nunits'
 }
 package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
-"HeatProductionSystem" -[#blue]up-|> "TechnicalSystem"
-"TechnicalSystem" -[#blue]up-|> "Entity"
-"TechnicalSystemState" -[#blue]up-|> "State"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"Element" -[#blue]up-|> "Thing"
+"HeatProductionSystem" -[#blue]up-|> "TechnicalSystem"
+"Entity" -[#blue]up-|> "Element"
+"State" -[#blue]up-|> "Element"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

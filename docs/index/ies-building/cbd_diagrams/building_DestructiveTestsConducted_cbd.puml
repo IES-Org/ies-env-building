@@ -2,13 +2,23 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Assessment" << (I,#ccccff) >> #FFC0CB;text:000000
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package building {
-class "DestructiveTestsConducted" << (C,#ccccff) ies:Assessment >> #FFC0CB;text:000000
+class "DestructiveTestsConducted" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 note bottom of "DestructiveTestsConducted": 'comment:\nAn `ies:Assessment` using destructive methods to investigate\nthe state of a building.'
 note bottom of "DestructiveTestsConducted": 'label:\nDestructive Tests Conducted'
 }
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Assessment" -[#blue]up-|> "Event"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"Event" -[#blue]up-|> "Element"
 "DestructiveTestsConducted" -[#blue]up-|> "Assessment"
 
 hide members

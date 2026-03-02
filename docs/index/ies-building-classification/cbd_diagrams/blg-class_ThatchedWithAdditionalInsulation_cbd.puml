@@ -1,25 +1,40 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "ClassOfRoofingByInsulationLocation" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
-class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-}
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package classification {
-class "ThatchedWithAdditionalInsulation" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
+class "ThatchedWithAdditionalInsulation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "ThatchedWithAdditionalInsulation": 'comment:\nA Roofing specification where thatching is supplemented with\nadditional insulation'
 note bottom of "ThatchedWithAdditionalInsulation": 'label:\nThatched With Additional Insulation'
 }
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"ArtificialFeature" -[#blue]up-|> "Location"
+package building {
+class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfRoofingByInsulationLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+"State" -[#blue]up-|> "Element"
 "Roofing" -[#blue]up-|> "ArtificialFeature"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "Feature"
+"LocationState" -[#blue]up-|> "State"
+"Entity" -[#blue]up-|> "Element"
+"ArtificialFeature" -[#blue]up-|> "Location"
 "ThatchedWithAdditionalInsulation" -[#blue]up-|> "Roofing"
-"ThatchedWithAdditionalInsulation" -[#red,dashed]up-> "ClassOfRoofingByInsulationLocation"
+"ThatchedWithAdditionalInsulation" -[#red]up-> "ClassOfRoofingByInsulationLocation" : <<rdfType>>
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "LocationState"
 
 hide members
 @enduml

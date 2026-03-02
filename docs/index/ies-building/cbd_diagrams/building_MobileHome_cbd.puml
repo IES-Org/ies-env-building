@@ -1,25 +1,40 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
 package https {
-class "contents" << (I,#ccccff) >> #eeeeee;text:000000
+class "contents" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package building {
-class "MobileHome" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "MobileHome": 'comment:\nAn `ies-ext:ArtificialFeature` that, in UK law, is a\nprefabricated structure that is capable of being moved and\nis used as a residence. To be legally classed as a mobile\nhome, it must meet specific requirements under the Caravan\nSites and Control of Development Act 1960 and the Mobile\nHomes Act 1983.'
+class "MobileHome" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "MobileHome": 'altLabel:\nStatic Caravan'
 note bottom of "MobileHome": 'label:\nMobile Home'
 note bottom of "MobileHome": 'altLabel:\nPark Home'
+note bottom of "MobileHome": 'comment:\nAn `ies:ArtificialFeature` that, in UK law, is a\nprefabricated structure that is capable of being moved and\nis used as a residence. To be legally classed as a mobile\nhome, it must meet specific requirements under the Caravan\nSites and Control of Development Act 1960 and the Mobile\nHomes Act 1983.'
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
-}
-"MobileHome" --> "contents" : "seeAlso"
+"Entity" -[#blue]up-|> "Element"
+"State" -[#blue]up-|> "Element"
 "MobileHome" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "LocationState"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "Entity"
+"MobileHome" -[#black]up-> "contents" : ""rdfs:seeAlso""
+"LocationState" -[#blue]up-|> "State"
 "ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Feature"
+"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

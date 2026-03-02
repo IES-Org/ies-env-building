@@ -1,24 +1,33 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "CommunityHeatPump" << (C,#ccccff) building:HeatPump >> #ebe134;text:000000
-class "TechnicalSystemState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-class "TechnicalSystem" << (C,#ccccff) building:TechnicalSystemState >> #ebe134;text:000000
-class "HeatPump" << (C,#ccccff) building:HeatProductionSystem >> #ebe134;text:000000
-class "HeatProductionSystem" << (C,#ccccff) building:TechnicalSystem >> #ebe134;text:000000
-note bottom of "CommunityHeatPump": 'label:\nCommunity Heat Pump'
-note bottom of "CommunityHeatPump": 'comment:\nA `building:HeatPump` that is designed for heating a group\nof structure units'
-}
 package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
-"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
-"TechnicalSystem" -[#blue]up-|> "Entity"
-"HeatPump" -[#blue]up-|> "HeatProductionSystem"
-"TechnicalSystemState" -[#blue]up-|> "State"
+package building {
+class "CommunityHeatPump" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "HeatProductionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "HeatPump" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "CommunityHeatPump": 'comment:\nA `building:HeatPump` that is designed for heating a group\nof structure units'
+note bottom of "CommunityHeatPump": 'label:\nCommunity Heat Pump'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "CommunityHeatPump" -[#blue]up-|> "HeatPump"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+"HeatPump" -[#blue]up-|> "HeatProductionSystem"
 "HeatProductionSystem" -[#blue]up-|> "TechnicalSystem"
 
 hide members

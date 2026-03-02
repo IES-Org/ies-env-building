@@ -1,25 +1,32 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "ClassOfFlooringByConstruction" << (C,#ccccff) building:ClassOfFlooring >> #34a5eb;text:000000
-class "ClassOfFlooring" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
-note bottom of "ClassOfFlooringByConstruction": 'label:\nClass Of Flooring By Construction'
-note bottom of "ClassOfFlooringByConstruction": 'comment:\nThe powertype of `building:Roofing` By Construction.'
-}
-package ies-ext {
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
-class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
-}
 package ies {
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
-class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
-"ClassOfFlooring" -[#blue]up-|> "ClassOfArtificialFeature"
-"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+package building {
+class "ClassOfFlooring" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfFlooringByConstruction" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+note bottom of "ClassOfFlooringByConstruction": 'comment:\nThe powertype of `building:Roofing` By Construction.'
+note bottom of "ClassOfFlooringByConstruction": 'label:\nClass Of Flooring By Construction'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"ClassOfElement" -[#blue]up-|> "Thing"
+"ClassOfState" -[#blue]up-|> "ClassOfElement"
 "ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
-"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
 "ClassOfFlooringByConstruction" -[#blue]up-|> "ClassOfFlooring"
+"ClassOfFlooring" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

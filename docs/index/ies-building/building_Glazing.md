@@ -4,7 +4,7 @@
 
 **Comment(s):**
 - 
-    An `ies-ext:ArtificialFeature` that is an arrangement of building materials, usually discontinuous, where transparency or
+    An `ies:ArtificialFeature` that is an arrangement of building materials, usually discontinuous, where transparency or
     translucency is the primary functional characteristic. Glazing admits natural light into enclosed Spaces while
     providing protection from the external environment. This includes windows, glazed doors, skylights, and glazed
     curtain walls.
@@ -28,7 +28,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_Glazing_cbd.png)
 

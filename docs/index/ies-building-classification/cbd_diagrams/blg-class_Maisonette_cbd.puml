@@ -2,24 +2,39 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package building {
+class "ClassOfBuildingUnitByDwellingType" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "BuildingUnit" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package classification {
-class "Maisonette" << (2,#ccccff) building:BuildingUnit >> #ebe134;text:000000
+class "Maisonette" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "Maisonette": 'label:\nMaisonette'
 note bottom of "Maisonette": 'comment:\nA `building:BuildingUnit` that is a self-contained\nresidential dwelling that occupies part of a larger\n`building:Building` and typically spans two or more floors.\nMaisonettes often have their own private entrance from the\noutside, rather than a shared hallway or lobby. It combines\nelements of both a house and an apartment, often featuring\ninternal stairs and sometimes a small outdoor space like a\nbalcony or garden.'
 }
-package building {
-class "BuildingUnit" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfBuildingUnitByDwellingType" << (C,#ccccff) building:ClassOfBuildingUnit >> #34a5eb;text:000000
-}
-"Maisonette" -[#red,dashed]up-> "ClassOfBuildingUnitByDwellingType"
-"BuildingUnit" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
 "Maisonette" -[#blue]up-|> "BuildingUnit"
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Feature"
+"BuildingUnit" -[#blue]up-|> "ArtificialFeature"
+"Maisonette" -[#red]up-> "ClassOfBuildingUnitByDwellingType" : <<rdfType>>
+"Entity" -[#blue]up-|> "Element"
+"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

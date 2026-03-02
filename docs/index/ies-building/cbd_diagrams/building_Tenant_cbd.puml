@@ -2,13 +2,27 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "PersonState" << (I,#ccccff) >> #f5c720;text:000000
+class "ActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "PersonState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ResponsibleActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package building {
-class "Tenant" << (C,#ccccff) ies:PersonState >> #f5c720;text:000000
+class "Tenant" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 note bottom of "Tenant": "comment:\nA person state who resides at a dwelling that they don't own\nby paying a rent, while none of the owners resides at the\ndwelling in question Note: in the United Kingdom, tenancy is\nregulated by a contract between the tenant and the owner(s)\nof the dwelling, known as tenancy agreement"
 note bottom of "Tenant": 'label:\nTenant'
 }
+"PersonState" -[#blue]up-|> "ResponsibleActorState"
+"ResponsibleActorState" -[#blue]up-|> "ActorState"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"ActorState" -[#blue]up-|> "State"
 "Tenant" -[#blue]up-|> "PersonState"
 
 hide members

@@ -2,21 +2,29 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
-class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
-class "InstallSolarPhotovoltaics" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
-class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
-note bottom of "InstallSolarPhotovoltaics": 'note:\nCoverage: Both. PAS/TM: Micro-Generation; RdSAP: Solar PV\nimprovement.'
+class "ConstructionProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "InstallSolarPhotovoltaics" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "EnergyEfficiencyProject" << (I,#ccccff) >> #FFC0CB;text:000000
+class "RenovationProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 note bottom of "InstallSolarPhotovoltaics": 'comment:\nA `building:EnergyEfficiencyProject` to install solar\nphotovoltaic (PV) panels in a building.'
 note bottom of "InstallSolarPhotovoltaics": 'label:\nInstall solar photovoltaics (PV)'
+note bottom of "InstallSolarPhotovoltaics": 'note:\nCoverage: Both. PAS/TM: Micro-Generation; RdSAP: Solar PV\nimprovement.'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies {
-class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
-"RenovationProject" -[#blue]up-|> "ConstructionProject"
-"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
+"Event" -[#blue]up-|> "Element"
 "ConstructionProject" -[#blue]up-|> "Event"
+"RenovationProject" -[#blue]up-|> "ConstructionProject"
 "InstallSolarPhotovoltaics" -[#blue]up-|> "EnergyEfficiencyProject"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
 
 hide members
 @enduml

@@ -3,7 +3,7 @@
 **Label(s):** Defence Structure
 
 **Comment(s):**
-- A `ies-ext:Structure` that is primarily used for defence or military purposes, such as forts, bunkers, or military bases.
+- A `ies:Structure` that is primarily used for defence or military purposes, such as forts, bunkers, or military bases.
 
 ## rdf:type
 
@@ -12,7 +12,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:Structure
+- ies:Structure
 
 ![Generated Diagram](cbd_diagrams/blg-class_DefenceStructure_cbd.png)
 

@@ -3,7 +3,7 @@
 **Label(s):** Tower
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that is tall and vertically oriented, typically rising significantly above its surroundings, often serving purposes such as observation, defence, habitation, or communication.
+- An `ies:ArtificialFeature` that is tall and vertically oriented, typically rising significantly above its surroundings, often serving purposes such as observation, defence, habitation, or communication.
 
 **Super Class Of:**
 
@@ -31,7 +31,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_Tower_cbd.png)
 

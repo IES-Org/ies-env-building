@@ -1,19 +1,38 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
 package building {
-class "UKLocalAdministrativeRegion" << (C,#ccccff) ies:RegionOfCountry >> #ebe134;text:000000
-class "LowerTierLocalAdministrativeRegion" << (C,#ccccff) building:UKLocalAdministrativeRegion >> #ebe134;text:000000
-class "CivilParishOrCommunityArea" << (C,#ccccff) building:LowerTierLocalAdministrativeRegion >> #ebe134;text:000000
+class "LowerTierLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "CivilParishOrCommunityArea" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "UKLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "CivilParishOrCommunityArea": 'comment:\nA `building:LowerTierLocalAdministrativeRegion` that is\neither an English civil parish or a Welsh community area'
 note bottom of "CivilParishOrCommunityArea": 'label:\nCivil Parish Or Community Area'
 }
-package ies {
-class "RegionOfCountry" << (I,#ccccff) >> #ebe134;text:000000
-}
-"CivilParishOrCommunityArea" -[#blue]up-|> "LowerTierLocalAdministrativeRegion"
-"LowerTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
 "UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
+"RegionOfCountry" -[#blue]up-|> "Location"
+"State" -[#blue]up-|> "Element"
+"CivilParishOrCommunityArea" -[#blue]up-|> "LowerTierLocalAdministrativeRegion"
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "Entity"
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+"LocationState" -[#blue]up-|> "State"
+"Element" -[#blue]up-|> "Thing"
+"LowerTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
+"Location" -[#blue]up-|> "LocationState"
 
 hide members
 @enduml

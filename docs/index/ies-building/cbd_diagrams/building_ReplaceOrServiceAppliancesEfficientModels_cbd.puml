@@ -2,20 +2,28 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "ConstructionProject" << (C,#ccccff) ies:Event >> #FFC0CB;text:000000
-class "EnergyEfficiencyProject" << (I,#ccccff) building:RenovationProject >> #FFC0CB;text:000000
-class "RenovationProject" << (C,#ccccff) building:ConstructionProject >> #FFC0CB;text:000000
-class "ReplaceOrServiceAppliancesEfficientModels" << (C,#ccccff) building:EnergyEfficiencyProject >> #FFC0CB;text:000000
-note bottom of "ReplaceOrServiceAppliancesEfficientModels": 'note:\nCoverage: TM-only. PAS/TM: Appliance intervention area;\nRdSAP: Appliances not modelled.'
+class "EnergyEfficiencyProject" << (I,#ccccff) >> #FFC0CB;text:000000
+class "ConstructionProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "ReplaceOrServiceAppliancesEfficientModels" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "RenovationProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 note bottom of "ReplaceOrServiceAppliancesEfficientModels": 'label:\nReplace or service appliances (efficient models)'
 note bottom of "ReplaceOrServiceAppliancesEfficientModels": 'comment:\nA `building:EnergyEfficiencyProject` to replace or service\nappliances in a building with more efficient models.'
+note bottom of "ReplaceOrServiceAppliancesEfficientModels": 'note:\nCoverage: TM-only. PAS/TM: Appliance intervention area;\nRdSAP: Appliances not modelled.'
 }
 package ies {
-class "Event" << (I,#ccccff) >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
-"ConstructionProject" -[#blue]up-|> "Event"
-"ReplaceOrServiceAppliancesEfficientModels" -[#blue]up-|> "EnergyEfficiencyProject"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Event" -[#blue]up-|> "Element"
 "RenovationProject" -[#blue]up-|> "ConstructionProject"
+"ConstructionProject" -[#blue]up-|> "Event"
+"Thing" -[#blue]up-|> "Resource"
+"ReplaceOrServiceAppliancesEfficientModels" -[#blue]up-|> "EnergyEfficiencyProject"
+"Element" -[#blue]up-|> "Thing"
 "EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
 
 hide members

@@ -3,7 +3,7 @@
 **Label(s):** Quay
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that is a solid wharf or platform along a waterfront for loading and unloading vessels.
+- An `ies:ArtificialFeature` that is a solid wharf or platform along a waterfront for loading and unloading vessels.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_Quay_cbd.png)
 

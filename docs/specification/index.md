@@ -26,7 +26,7 @@ All original ontologies are found in {RepoRoot}/specification/ontology. All docu
 
 The ontology consists of 3 files:
 
-[ies-extension](ies-extension-alpha.ttl): Some extension to ies classes and properties that are seen as spanning multiple domains and are likely to be proposed for future versions of ies.
+[iesension](iesension-alpha.ttl): Some extension to ies classes and properties that are seen as spanning multiple domains and are likely to be proposed for future versions of ies.
 
 [ies-building](ies-building-alpha.ttl): The main domain ontology
 
@@ -36,13 +36,13 @@ The ontology consists of 3 files:
 
 ## Available Formats
 
-### ies-extension
+### iesension
 
-- [turtle](./ies-extension-alpha.ttl)
-- [json-ld](./ies-extension.json-ld)
-- [n3](./ies-extension.n3)
-- [nt](./ies-extension.nt)
-- [xml](./ies-extension.xml)
+- [turtle](./iesension-alpha.ttl)
+- [json-ld](./iesension.json-ld)
+- [n3](./iesension.n3)
+- [nt](./iesension.nt)
+- [xml](./iesension.xml)
 
 ### ies-building
 

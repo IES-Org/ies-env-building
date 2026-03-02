@@ -2,24 +2,31 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "ClassOfRoofingByInsulationThickness" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
-class "ClassOfRoofing" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
+class "ClassOfRoofingByInsulationThickness" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfRoofing" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "ClassOfRoofingByInsulationThickness": 'label:\nClass Of Roofing By Insulation Thickness'
 note bottom of "ClassOfRoofingByInsulationThickness": 'comment:\nThe powertype of `building:Roofing` By Insulation Thickness'
 }
-package ies-ext {
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
-class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
-}
 package ies {
-class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 "ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
-"ClassOfRoofing" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfRoofingByInsulationThickness" -[#blue]up-|> "ClassOfRoofing"
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+"ClassOfState" -[#blue]up-|> "ClassOfElement"
 "ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
 "ClassOfLocation" -[#blue]up-|> "ClassOfState"
-"ClassOfRoofingByInsulationThickness" -[#blue]up-|> "ClassOfRoofing"
+"ClassOfRoofing" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfElement" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

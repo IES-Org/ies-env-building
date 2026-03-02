@@ -1,25 +1,40 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
 package building {
-class "ClassOfBuildingByRiskGrade" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
-class "Building" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
+class "Building" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfBuildingByRiskGrade" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package classification {
-class "ProtectedBuilding" << (2,#ccccff) building:Building >> #ebe134;text:000000
-note bottom of "ProtectedBuilding": 'comment:\nA Building that is classified as protected in terms of its\nrisk grade, often denoting structures that are legally\nsafeguarded due to their historical, architectural, or\ncultural significance, which may impose restrictions on\nmodifications and require specialized maintenance.'
+class "ProtectedBuilding" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "ProtectedBuilding": 'label:\nProtected Building'
+note bottom of "ProtectedBuilding": 'comment:\nA Building that is classified as protected in terms of its\nrisk grade, often denoting structures that are legally\nsafeguarded due to their historical, architectural, or\ncultural significance, which may impose restrictions on\nmodifications and require specialized maintenance.'
 }
-"ProtectedBuilding" -[#red,dashed]up-> "ClassOfBuildingByRiskGrade"
+"Location" -[#blue]up-|> "LocationState"
 "Building" -[#blue]up-|> "ArtificialFeature"
-"ProtectedBuilding" -[#blue]up-|> "Building"
+"Thing" -[#blue]up-|> "Resource"
+"LocationState" -[#blue]up-|> "State"
 "ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "Feature"
+"ProtectedBuilding" -[#blue]up-|> "Building"
+"State" -[#blue]up-|> "Element"
+"ProtectedBuilding" -[#red]up-> "ClassOfBuildingByRiskGrade" : <<rdfType>>
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

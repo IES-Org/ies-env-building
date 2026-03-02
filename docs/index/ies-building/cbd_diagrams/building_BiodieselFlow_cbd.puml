@@ -2,28 +2,34 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "BiodieselFlow" << (2,#ccccff) building:LiquidBiofuelFlow >> #f5c720;text:000000
-class "ClassOfEnergyCarrierFlow" << (2,#ccccff) ies:ClassOfElement >> #34a5eb;text:000000
-class "BiofuelFlow" << (2,#ccccff) building:RenewableEnergyCarrierFlow >> #f5c720;text:000000
-class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
-class "LiquidBiofuelFlow" << (2,#ccccff) building:BiofuelFlow >> #f5c720;text:000000
-class "RenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
+class "LiquidBiofuelFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "RenewableEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "BiofuelFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "BiodieselFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ClassOfEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "BiodieselFlow": 'comment:\nA `building:LiquidBiofuelFlow` that derives from oily plants\nand algae or waste cooking oil'
 note bottom of "BiodieselFlow": 'label:\nBiodiesel Flow'
 }
 package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
-package ies-ext {
-class "Flow" << (C,#ccccff) ies:State >> #f5c720;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Flow" -[#blue]up-|> "State"
+"BiodieselFlow" -[#blue]up-|> "LiquidBiofuelFlow"
 "RenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
 "BiofuelFlow" -[#blue]up-|> "RenewableEnergyCarrierFlow"
-"BiodieselFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
+"Flow" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
 "LiquidBiofuelFlow" -[#blue]up-|> "BiofuelFlow"
+"BiodieselFlow" -[#red]up-> "ClassOfEnergyCarrierFlow" : <<rdfType>>
 "EnergyCarrierFlow" -[#blue]up-|> "Flow"
-"BiodieselFlow" -[#blue]up-|> "LiquidBiofuelFlow"
+"Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
 
 hide members
 @enduml

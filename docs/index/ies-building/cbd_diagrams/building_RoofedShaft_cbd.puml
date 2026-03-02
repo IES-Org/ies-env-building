@@ -1,18 +1,33 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
-}
-package building {
-class "RoofedShaft" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-note bottom of "RoofedShaft": 'label:\nRoofed Shaft'
-note bottom of "RoofedShaft": 'comment:\nAn `ies-ext:ArtificialFeature` that encloses the vertical or\nnear‑vertical entrance to a mine.'
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
+package building {
+class "RoofedShaft" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "RoofedShaft": 'comment:\nAn `ies:ArtificialFeature` that encloses the vertical or\nnear‑vertical entrance to a mine.'
+note bottom of "RoofedShaft": 'label:\nRoofed Shaft'
+}
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Entity"
 "ArtificialFeature" -[#blue]up-|> "Location"
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Feature"
+"Element" -[#blue]up-|> "Thing"
 "RoofedShaft" -[#blue]up-|> "ArtificialFeature"
 
 hide members

@@ -3,7 +3,7 @@
 **Label(s):** Telephone Exchange
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that contains telecommunications switching and routing equipment.
+- An `ies:ArtificialFeature` that contains telecommunications switching and routing equipment.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_TelephoneExchange_cbd.png)
 

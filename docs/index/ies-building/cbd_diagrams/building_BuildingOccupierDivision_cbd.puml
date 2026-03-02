@@ -2,18 +2,40 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Crossing" << (I,#ccccff) >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ArbitraryOverlap" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Crossing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package building {
-class "BuildingOccupierDivision" << (C,#ccccff) ies:Crossing >> #ebe134;text:000000
+class "BuildingOccupierDivision" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "BuildingOccupierDivision": 'label:\nBuilding Occupier Division'
 note bottom of "BuildingOccupierDivision": 'comment:\nAn `ies:Location` that denotes the alignment of the division\nbetween two buildings that have different occupiers.'
 }
 package https {
-class "buildinglinedescriptionvalue" << (I,#ccccff) >> #eeeeee;text:000000
+class "buildinglinedescriptionvalue" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"BuildingOccupierDivision" --> "buildinglinedescriptionvalue" : "source"
+"Entity" -[#blue]up-|> "Element"
+"Crossing" -[#blue]up-|> "ArbitraryOverlap"
+"Location" -[#blue]up-|> "Entity"
+"Crossing" -[#blue]up-|> "Location"
+"BuildingOccupierDivision" -[#black]up-> "buildinglinedescriptionvalue" : ""dcterms:source""
+"Location" -[#blue]up-|> "Feature"
+"Element" -[#blue]up-|> "Thing"
+"ArbitraryOverlap" -[#blue]up-|> "Element"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "LocationState"
+"State" -[#blue]up-|> "Element"
 "BuildingOccupierDivision" -[#blue]up-|> "Crossing"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

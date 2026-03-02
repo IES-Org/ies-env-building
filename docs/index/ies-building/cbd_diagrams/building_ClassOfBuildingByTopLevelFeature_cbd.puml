@@ -1,25 +1,32 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-ext {
-class "ClassOfLocation" << (C,#ccccff) ies:ClassOfState >> #34a5eb;text:000000
-class "ClassOfArtificialFeature" << (C,#ccccff) ies-ext:ClassOfLocation >> #34a5eb;text:000000
-}
 package building {
-class "ClassOfBuildingByTopLevelFeature" << (C,#ccccff) building:ClassOfBuilding >> #34a5eb;text:000000
-class "ClassOfBuilding" << (C,#ccccff) ies-ext:ClassOfArtificialFeature >> #34a5eb;text:000000
-note bottom of "ClassOfBuildingByTopLevelFeature": 'label:\nClass Of Building By Top Level Feature'
+class "ClassOfBuilding" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfBuildingByTopLevelFeature" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "ClassOfBuildingByTopLevelFeature": 'comment:\nThe powertype of `building:Building` by its most prominent\nphysical or structural feature observable via satellite\nimaging.'
+note bottom of "ClassOfBuildingByTopLevelFeature": 'label:\nClass Of Building By Top Level Feature'
 }
 package ies {
-class "ClassOfEntity" << (I,#ccccff) >> #34a5eb;text:000000
-class "ClassOfState" << (I,#ccccff) >> #34a5eb;text:000000
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
-"ClassOfBuilding" -[#blue]up-|> "ClassOfArtificialFeature"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "ClassOfLocation" -[#blue]up-|> "ClassOfState"
 "ClassOfBuildingByTopLevelFeature" -[#blue]up-|> "ClassOfBuilding"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
 "ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
 "ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+"ClassOfElement" -[#blue]up-|> "Thing"
+"ClassOfState" -[#blue]up-|> "ClassOfElement"
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfBuilding" -[#blue]up-|> "ClassOfArtificialFeature"
 
 hide members
 @enduml

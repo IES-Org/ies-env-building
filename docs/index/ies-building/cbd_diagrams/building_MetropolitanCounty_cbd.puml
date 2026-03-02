@@ -1,21 +1,40 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 package building {
-class "EnglishAdministrativeCounty" << (C,#ccccff) building:UpperTierLocalAdministrativeRegion >> #ebe134;text:000000
-class "UpperTierLocalAdministrativeRegion" << (C,#ccccff) building:UKLocalAdministrativeRegion >> #ebe134;text:000000
-class "MetropolitanCounty" << (C,#ccccff) building:EnglishAdministrativeCounty >> #ebe134;text:000000
-class "UKLocalAdministrativeRegion" << (C,#ccccff) ies:RegionOfCountry >> #ebe134;text:000000
+class "UpperTierLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "UKLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "MetropolitanCounty" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "EnglishAdministrativeCounty" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "MetropolitanCounty": 'comment:\nA `building:EnglishAdministrativeCounty` county that\napproximately corresponds to one large town or city'
 note bottom of "MetropolitanCounty": 'label:\nMetropolitan County'
 }
-package ies {
-class "RegionOfCountry" << (I,#ccccff) >> #ebe134;text:000000
-}
 "EnglishAdministrativeCounty" -[#blue]up-|> "UpperTierLocalAdministrativeRegion"
-"MetropolitanCounty" -[#blue]up-|> "EnglishAdministrativeCounty"
-"UpperTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
+"Location" -[#blue]up-|> "LocationState"
 "UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
+"UpperTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
+"LocationState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"MetropolitanCounty" -[#blue]up-|> "EnglishAdministrativeCounty"
+"Location" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"RegionOfCountry" -[#blue]up-|> "Location"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "Feature"
+"Entity" -[#blue]up-|> "Element"
 
 hide members
 @enduml

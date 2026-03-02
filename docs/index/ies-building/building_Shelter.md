@@ -3,7 +3,7 @@
 **Label(s):** Shelter
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that provides cover for people against weather or adverse conditions.
+- An `ies:ArtificialFeature` that provides cover for people against weather or adverse conditions.
 
 **Super Class Of:**
 
@@ -15,7 +15,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_Shelter_cbd.png)
 

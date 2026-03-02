@@ -1,6 +1,6 @@
 # Phase 1A Primary Types
 
-This document describes the Site and Facility types added in Phase 1A to support OS NGD compatibility for VISTA. These are now modelled as **primary types** (subclasses of `ies-ext:ArtificialFeature` or `ies:GeographicFeature`) rather than orthogonal classifications.
+This document describes the Site and Facility types added in Phase 1A to support OS NGD compatibility for VISTA. These are now modelled as **primary types** (subclasses of `ies:ArtificialFeature` or `ies:GeographicFeature`) rather than orthogonal classifications.
 
 ## Naming Conventions
 
@@ -21,7 +21,7 @@ In earlier versions, site and facility types were modelled as orthogonal classif
 
 ## Site and Facility Types
 
-All site and facility types are now defined in `ies-building.ttl` as direct subclasses of `ies-ext:ArtificialFeature`.
+All site and facility types are now defined in `ies-building.ttl` as direct subclasses of `ies:ArtificialFeature`.
 
 ### Healthcare
 
@@ -122,7 +122,7 @@ All site and facility types are now defined in `ies-building.ttl` as direct subc
 
 ## Natural Features
 
-Natural geographic features are modelled as subclasses of `ies:GeographicFeature` rather than `ies-ext:ArtificialFeature`:
+Natural geographic features are modelled as subclasses of `ies:GeographicFeature` rather than `ies:ArtificialFeature`:
 
 | IES Type | OS NGD Description | Collection | Notes |
 |----------|-------------------|------------|-------|
@@ -132,7 +132,7 @@ Natural geographic features are modelled as subclasses of `ies:GeographicFeature
 
 ## Physical Structure Types
 
-Physical structure types describe **what something physically IS**. They are defined in `ies-building.ttl` as direct subclasses of `ies-ext:ArtificialFeature`, following the same pattern as existing types like `building:Bridge`, `building:Tower`, and `building:Gate`.
+Physical structure types describe **what something physically IS**. They are defined in `ies-building.ttl` as direct subclasses of `ies:ArtificialFeature`, following the same pattern as existing types like `building:Bridge`, `building:Tower`, and `building:Gate`.
 
 ### Pattern
 
@@ -141,8 +141,8 @@ Each physical structure type follows this pattern:
 ```turtle
 building:Pylon a rdfs:Class ;
     rdfs:label "Pylon"@en-gb ;
-    rdfs:comment "An `ies-ext:ArtificialFeature` that is..."@en-gb ;
-    rdfs:subClassOf ies-ext:ArtificialFeature .
+    rdfs:comment "An `ies:ArtificialFeature` that is..."@en-gb ;
+    rdfs:subClassOf ies:ArtificialFeature .
 ```
 
 ### Pre-existing Structure Types (in ies-building.ttl / ies-extension.ttl)
@@ -150,7 +150,7 @@ building:Pylon a rdfs:Class ;
 | IES Class | OS NGD Description | Collection | Location |
 |-----------|-------------------|------------|----------|
 | `building:Bridge` | Bridge | str-fts-compoundstructure-2 | ies-building.ttl |
-| `ies-ext:Pier` | Leisure Pier | str-fts-compoundstructure-2 | ies-extension.ttl |
+| `ies:Pier` | Leisure Pier | str-fts-compoundstructure-2 | ies-extension.ttl |
 
 ### Phase 1A Physical Structure Types (in ies-building.ttl)
 
@@ -246,7 +246,7 @@ The following table summarises how OS NGD collections map to IES concepts:
 ## Type Hierarchy Summary
 
 ```
-ies-ext:ArtificialFeature (in ies-extension.ttl)
+ies:ArtificialFeature (in ies-extension.ttl)
     └── building:Bridge         (primary type - physical structure)
     └── building:Tower          (primary type - physical structure)
     └── building:Gate           (primary type - physical structure)
@@ -268,7 +268,7 @@ ies:GeographicFeature (in ies-common.ttl)
     └── building:CountryPark           (primary type - natural feature)
     └── building:NatureReserve         (primary type - natural feature)
 
-ies-ext:Structure (orthogonal classifications in ies-building-classification.ttl)
+ies:Structure (orthogonal classifications in ies-building-classification.ttl)
     └── blg-class:ResidentialStructure     (orthogonal - how it's USED)
     └── blg-class:EducationStructure       (orthogonal - how it's USED)
     └── blg-class:CompletedStructure       (orthogonal - what STATE it's in)

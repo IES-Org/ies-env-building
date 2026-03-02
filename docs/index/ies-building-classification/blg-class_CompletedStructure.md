@@ -3,7 +3,7 @@
 **Label(s):** Completed Structure
 
 **Comment(s):**
-- An `ies-ext:Structure` whose construction is complete
+- An `ies:Structure` whose construction is complete
 
 ## rdf:type
 
@@ -12,7 +12,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:Structure
+- ies:Structure
 
 ![Generated Diagram](cbd_diagrams/blg-class_CompletedStructure_cbd.png)
 

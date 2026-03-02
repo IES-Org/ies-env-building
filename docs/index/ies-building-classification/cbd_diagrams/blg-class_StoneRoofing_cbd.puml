@@ -1,27 +1,42 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package building {
-class "Roofing" << (C,#ccccff) ies-ext:ArtificialFeature >> #ebe134;text:000000
-class "ClassOfRoofingByMaterial" << (C,#ccccff) building:ClassOfRoofing >> #34a5eb;text:000000
-}
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package building {
+class "ClassOfRoofingByMaterial" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package classification {
-class "ClayOrStoneRoofing" << (2,#ccccff) building:Roofing >> #ebe134;text:000000
-class "StoneRoofing" << (2,#ccccff) classification:ClayOrStoneRoofing >> #ebe134;text:000000
+class "StoneRoofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClayOrStoneRoofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "StoneRoofing": 'comment:\nA roofing that is made of tiles or sheets of stone'
 note bottom of "StoneRoofing": 'label:\nStone Roofing'
 }
-package ies-ext {
-class "ArtificialFeature" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Roofing" -[#blue]up-|> "ArtificialFeature"
-"StoneRoofing" -[#red,dashed]up-> "ClassOfRoofingByMaterial"
-"ClayOrStoneRoofing" -[#blue]up-|> "Roofing"
-"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "Feature"
 "StoneRoofing" -[#blue]up-|> "ClayOrStoneRoofing"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "LocationState"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+"StoneRoofing" -[#red]up-> "ClassOfRoofingByMaterial" : <<rdfType>>
+"ArtificialFeature" -[#blue]up-|> "Location"
+"LocationState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
+"ClayOrStoneRoofing" -[#blue]up-|> "Roofing"
+"Entity" -[#blue]up-|> "Element"
 
 hide members
 @enduml

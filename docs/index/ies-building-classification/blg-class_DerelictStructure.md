@@ -3,7 +3,7 @@
 **Label(s):** Derelict Structure
 
 **Comment(s):**
-- An `ies-ext:Structure` that is in a derelict or severely neglected condition
+- An `ies:Structure` that is in a derelict or severely neglected condition
 
 ## rdf:type
 
@@ -12,7 +12,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:Structure
+- ies:Structure
 
 ![Generated Diagram](cbd_diagrams/blg-class_DerelictStructure_cbd.png)
 

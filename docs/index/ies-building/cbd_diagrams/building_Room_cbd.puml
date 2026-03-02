@@ -2,20 +2,35 @@
 skinparam linetype ortho
 top to bottom direction 
 package building {
-class "EnclosedSpace" << (C,#ccccff) ies-ext:Space >> #ebe134;text:000000
-class "Room" << (C,#ccccff) building:EnclosedSpace >> #ebe134;text:000000
-note bottom of "Room": 'label:\nRoom'
+class "Room" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "EnclosedSpace" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "Room": 'comment:\nA `building:EnclosedSpace` that is typically designated for\na specific function such as sleeping, cooking, or working.'
-}
-package ies-ext {
-class "Space" << (C,#ccccff) ies:Location >> #ebe134;text:000000
+note bottom of "Room": 'label:\nRoom'
 }
 package ies {
-class "Location" << (I,#ccccff) >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Space" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
-"EnclosedSpace" -[#blue]up-|> "Space"
-"Room" -[#blue]up-|> "EnclosedSpace"
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "Space" -[#blue]up-|> "Location"
+"LocationState" -[#blue]up-|> "State"
+"State" -[#blue]up-|> "Element"
+"Entity" -[#blue]up-|> "Element"
+"Room" -[#blue]up-|> "EnclosedSpace"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "LocationState"
+"EnclosedSpace" -[#blue]up-|> "Space"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "Feature"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

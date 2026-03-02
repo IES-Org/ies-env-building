@@ -1,25 +1,31 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "State" << (I,#ccccff) >> #f5c720;text:000000
-}
-package ies-ext {
-class "Flow" << (C,#ccccff) ies:State >> #f5c720;text:000000
-}
 package building {
-class "ClassOfEnergyCarrierFlow" << (2,#ccccff) ies:ClassOfElement >> #34a5eb;text:000000
-class "EnergyCarrierFlow" << (C,#ccccff) ies-ext:Flow >> #f5c720;text:000000
-class "B30KFlow" << (2,#ccccff) building:PartlyRenewableEnergyCarrierFlow >> #f5c720;text:000000
-class "PartlyRenewableEnergyCarrierFlow" << (2,#ccccff) building:EnergyCarrierFlow >> #f5c720;text:000000
-note bottom of "B30KFlow": 'comment:\nA `building:EnergyCarrierFlow` that consists of a mixture of\n30% FAME and 70% kerosene by volume.'
+class "EnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "B30KFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "PartlyRenewableEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ClassOfEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "B30KFlow": 'label:\nB30K Flow'
+note bottom of "B30KFlow": 'comment:\nA `building:EnergyCarrierFlow` that consists of a mixture of\n30% FAME and 70% kerosene by volume.'
 }
-"PartlyRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
-"B30KFlow" -[#red,dashed]up-> "ClassOfEnergyCarrierFlow"
-"Flow" -[#blue]up-|> "State"
-"B30KFlow" -[#blue]up-|> "PartlyRenewableEnergyCarrierFlow"
+package ies {
+class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"B30KFlow" -[#red]up-> "ClassOfEnergyCarrierFlow" : <<rdfType>>
+"Element" -[#blue]up-|> "Thing"
 "EnergyCarrierFlow" -[#blue]up-|> "Flow"
+"PartlyRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"Thing" -[#blue]up-|> "Resource"
+"B30KFlow" -[#blue]up-|> "PartlyRenewableEnergyCarrierFlow"
+"State" -[#blue]up-|> "Element"
+"Flow" -[#blue]up-|> "State"
 
 hide members
 @enduml

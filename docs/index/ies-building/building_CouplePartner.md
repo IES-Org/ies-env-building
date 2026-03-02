@@ -19,7 +19,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:Member
+- ies:Member
 - ies:PersonState
 
 ![Generated Diagram](cbd_diagrams/building_CouplePartner_cbd.png)

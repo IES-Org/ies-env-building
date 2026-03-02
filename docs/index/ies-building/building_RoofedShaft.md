@@ -3,7 +3,7 @@
 **Label(s):** Roofed Shaft
 
 **Comment(s):**
-- An `ies-ext:ArtificialFeature` that encloses the vertical or near‑vertical entrance to a mine.
+- An `ies:ArtificialFeature` that encloses the vertical or near‑vertical entrance to a mine.
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies-ext:ArtificialFeature
+- ies:ArtificialFeature
 
 ![Generated Diagram](cbd_diagrams/building_RoofedShaft_cbd.png)
 

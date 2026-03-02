@@ -1,27 +1,34 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-ext {
-class "StructureState" << (C,#ccccff) ies:State >> #f5c720;text:000000
-class "Structure" << (C,#ccccff) ies-ext:StructureState >> #ebe134;text:000000
-}
-package building {
-class "ClassOfStructureByUse" << (C,#ccccff) ies-ext:ClassOfStructure >> #34a5eb;text:000000
-}
 package ies {
-class "Entity" << (I,#ccccff) >> #ebe134;text:000000
-class "State" << (I,#ccccff) >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "StructureState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Structure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package classification {
-class "UtilitiesAndEnvironmentalProtectionStructure" << (2,#ccccff) ies-ext:Structure >> #ebe134;text:000000
-note bottom of "UtilitiesAndEnvironmentalProtectionStructure": 'comment:\nA `ies-ext:Structure` that is primarily used for utilities\nor environmental protection purposes, such as water\ntreatment plants, power stations, or waste management\nfacilities.'
+class "UtilitiesAndEnvironmentalProtectionStructure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "UtilitiesAndEnvironmentalProtectionStructure": 'label:\nUtilities And Environmental Protection Structure'
+note bottom of "UtilitiesAndEnvironmentalProtectionStructure": 'comment:\nA `ies:Structure` that is primarily used for utilities or\nenvironmental protection purposes, such as water treatment\nplants, power stations, or waste management facilities.'
 }
-"Structure" -[#blue]up-|> "StructureState"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package building {
+class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+"State" -[#blue]up-|> "Element"
 "UtilitiesAndEnvironmentalProtectionStructure" -[#blue]up-|> "Structure"
-"Structure" -[#blue]up-|> "Entity"
-"UtilitiesAndEnvironmentalProtectionStructure" -[#red,dashed]up-> "ClassOfStructureByUse"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"Structure" -[#blue]up-|> "StructureState"
+"Entity" -[#blue]up-|> "Element"
 "StructureState" -[#blue]up-|> "State"
+"UtilitiesAndEnvironmentalProtectionStructure" -[#red]up-> "ClassOfStructureByUse" : <<rdfType>>
+"Structure" -[#blue]up-|> "Entity"
 
 hide members
 @enduml

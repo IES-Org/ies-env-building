@@ -76,11 +76,11 @@ In `ies-building` we extend the concept of location in a few specific ways.  The
 
 ![artificial features basic](../diagrams/rendered/artificial_feature_basic.png)
 
-We add a few classes using the `ies-ext` namespace as we expect these to be suggested for inclusion into `ies-common`.  First, we add `ies-ext:ArtificialFeature` as a complement to `ies:GeographicFeature`, the distinction being that `ies:GeographicFeature` consists of naturally occurring features, while `ies-ext:ArtificialFeature` consists of human-made features. We define it as: "An `ies:Location` that is human-made and is substantially at rest with respect to some frame of reference, usually the earth."  To this we add `ies-ext:Site` and `ies-ext:Space` as sibling classes.
+We add a few classes to `ies-common`.  First, we add `ies:ArtificialFeature` as a complement to `ies:GeographicFeature`, the distinction being that `ies:GeographicFeature` consists of naturally occurring features, while `ies:ArtificialFeature` consists of human-made features. We define it as: "An `ies:Location` that is human-made and is substantially at rest with respect to some frame of reference, usually the earth."  To this we add `ies:Site` and `ies:Space` as sibling classes.
 
 ## Sites
 
-We introduce `ies-ext:Site` as "An `ies:Location`that is the total extent of a defined property, parcel, or facility".
+We introduce `ies:Site` as "An `ies:Location`that is the total extent of a defined property, parcel, or facility".
 
 ### Illustration 2
 
@@ -99,7 +99,7 @@ In illustration 2 below we show an approximate Buckingham Palace Site [^3] which
 
 ## Space
 
-An `ies-ext:Space` is defined as "An `ies:Location` that is a region of space-time providing functions within, or associated with, a `Building` or `Site`.  In illustration 2a we highlight how we would assert that the Buckingham Palace Garden is part of the Buckingham Palace Site.
+An `ies:Space` is defined as "An `ies:Location` that is a region of space-time providing functions within, or associated with, a `Building` or `Site`.  In illustration 2a we highlight how we would assert that the Buckingham Palace Garden is part of the Buckingham Palace Site.
 
 ### Illustration 2a
 
@@ -114,11 +114,11 @@ An `ies-ext:Space` is defined as "An `ies:Location` that is a region of space-ti
 
 The real-world is messy and doesn't always fit into neat boxes.  In `ies-building` we provide classes and properties that when mixed and matched appropriately will provide sufficient semantic flexibility to meet most needs.
 
-`ies-ext:ArtificialFeature` introduced earlier is the main class for expressing these ideas.  Here we mainly concern ourselves with buildings, building units, and the envelopes that enclose them.  This basic arrangement is shown in the diagram below.
+`ies:ArtificialFeature` introduced earlier is the main class for expressing these ideas.  Here we mainly concern ourselves with buildings, building units, and the envelopes that enclose them.  This basic arrangement is shown in the diagram below.
 
 ![Building Basic](../diagrams/rendered/building_basic.png)
 
-There are many other sub classes of `ies-ext:ArtificialFeature` that are not shown here and discussed in later sections.
+There are many other sub classes of `ies:ArtificialFeature` that are not shown here and discussed in later sections.
 
 ## Buildings
 
@@ -239,9 +239,9 @@ Notice that the shared wall is part of each unit's envelope and the larger wall 
 
 ## Structure
 
-We define `ies-ext:Structure` as "An `ies:Entity` that maintains coherent form and exhibits structural integrity".  There are a number of situations where even an `ies:GeographicFeature` will also be an `ies-ext:Structure`, for example a hillside that we rely on to provide protection from weather conditions.  In particular, various `ies-ext:StructureStates` need the same or similar risk classifications as `ies-ext:ArtificialFeature`s.
+We define `ies:Structure` as "An `ies:Entity` that maintains coherent form and exhibits structural integrity".  There are a number of situations where even an `ies:GeographicFeature` will also be an `ies:Structure`, for example a hillside that we rely on to provide protection from weather conditions.  In particular, various `ies:StructureStates` need the same or similar risk classifications as `ies:ArtificialFeature`s.
 
-The diagram below shows the basic layout of `ies-ext:Structure`.
+The diagram below shows the basic layout of `ies:Structure`.
 
 ![Structure](../diagrams/rendered/structure_basic.png)
 
