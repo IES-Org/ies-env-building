@@ -1,0 +1,13 @@
+@prefix : <http://informationexchangestandard.org/ont/ies/mygraph/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/building-classification/> .
+@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix econ: <http://informationexchangestandard.org/ont/ies/economy/> .
+@prefix health: <file://health-conditions.ttl> .
+
+:graph01 a owl:Ontology ;
+    rdfs:label "Test graph where several ontologies are loaded." ;
+    owl:imports ies:, ies-ext:, building:, econ:, health: .
