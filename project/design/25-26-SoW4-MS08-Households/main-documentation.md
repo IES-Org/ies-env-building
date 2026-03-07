@@ -4,6 +4,29 @@ The Energy Company Obligation (ECO4) scheme is an initiative back by the UK gove
 
 Besides individual persons, the other social unit of interest when it comes to grants and benefits is the *household*. In particular, there are two reasons why we need to regiment the concept of a household: first, some grants and benefits – such as those for improving a dwelling’s energy efficiency – are allocated to households, rather than to individual persons. Second, even in those cases in which a benefit is granted to a person, the means and conditions of the whole household are typically tested. Besides households, a cognate social category that it is desirable to regiment is that of a *couple*: in fact, ECO4 Flex divides claimants into couples and single claimants, so the distinctions needs to be addressed. In addition to modelling these types of social units and their members, we also need to devise a pattern for linking them to their dwelling of residency.
 
+---
+
+## Table of Contents
+
+- [1 Introduction](#1-introduction)
+- [2 What is a Household](#2-what-is-a-household)
+  - [2.1 Types of Households](#21-types-of-households)
+  - [2.2 Identity and Persistence Conditions of Households](#22-identity-and-persistence-conditions-of-households)
+- [3 Households and Couples](#3-households-and-couples)
+- [4 Organisations and Their Members](#4-organisations-and-their-members)
+  - [4.1 Children and Adults](#41-children-and-adults)
+  - [4.2 Changing Members](#42-changing-members)
+  - [4.3 Counting Members](#43-counting-members)
+- [5 Residency and Ownership](#5-residency-and-ownership)
+  - [5.1 Residency](#51-residency)
+  - [5.2 Property Ownership](#52-property-ownership)
+- [Appendix](#appendix)
+  - [A. Organisations and Groups](#a-organisations-and-groups)
+  - [B. Children as Responsible Actors](#b-children-as-responsible-actors)
+  - [C. Unstable Counting Patterns](#c-unstable-counting-patterns)
+  - [Conclusion](#conclusion)
+
+---
 
 ## 1. Introduction
 
@@ -41,13 +64,14 @@ WHERE {
    ?household_type a building:ClassOfHousehold .
 }
 ```
+
 The diagram below illustrates the position of `building:Household`, `ies:Family`, `building:FamilyUnit`, and their respective powertypes within IES's hierarchy:
 
 ![alt text](household_and_its_cognates.png)
 
 ### 2.2 Identity and Persistence Conditions of Households
 
-Now that we have located the category of households within IES's taxonomy of persons and organisations, we need to analyse their ontology more in-depth, by addressing a number of difficult questions: how do we individuate distinct households? When does a given household start and end? What type of events bring a new household into existence? What type of change can make a household pass away? 
+Now that we have located the category of households within IES's taxonomy of persons and organisations, we need to analyse their ontology more in-depth, by addressing a number of difficult questions: how do we individuate distinct households? When does a given household start and end? What type of events bring a new household into existence? What type of change can make a household pass away?
 
 We have seen that a household is either an individual person state living on their own or a group of person states who live at a dwelling sharing common areas and kitchen facilities. Therefore, it seems intuitively plausible that there is a household whenever these conditions are satisfied: whenever a person lives on their own for a given period, there is a household consisting of a state of that person; likewise, whenever two or more people live together for a given period, the respective person states consistute one household. Now we need to assess the identity and persistence conditions of households in greater detail. For example, let's suppose that a couple of parents and their children live at a given dwelling for four years, then they move and live at another address for six years: is that the same household or a new household altogether - despite having as members states of the same persons? And what if one of the persons in question leaves the household? Does that mark the end of one household and the creation of another one? Or does the household remain in existence, with its members changing over time?
 
@@ -80,6 +104,7 @@ WHERE {
    ?couple_type a building:ClassOfCouple .
 }
 ```
+
 The diagram below illustrates our taxonomies of couples and couple partners:
 
 ![alt text](couple_in_its_hierarchy.png)
@@ -88,11 +113,11 @@ The diagram below illustrates our taxonomies of couples and couple partners:
 
 In the previous sections, have been talking of groups like households and couples as organisations (`ies:Organisation`). For referring to the people who participate or fill some role in those groups, we have been talking informally of "members". In this section, we are going to analyse and regiment the concept of an organisation's member more rigorously.
 
-We propose to define a specialised class `ies:Member`, which given its generality is best added under the `ies:` namespace. Since organisations typically have persons - in IES's terms, person states - as members, one might think of modelling `ies:Member` as a direct subclass of `ies:PersonState`. However, it is worth considering that there are also organisations that have as members other organisations: for example, international organisations like the United Nations or the European Union have as members governments or states, which are themselves organisations. Since `ies:Member` is going to be a top-level concept, we propose to stay as broad and future-proof as possible, treating it as a direct subclass of `ies:ResponsibleActor`: this leaves open the possibility that an organisation or organisation state is member of another organisation. 
+We propose to define a specialised class `ies:Member`, which given its generality is best added under the `ies:` namespace. Since organisations typically have persons - in IES's terms, person states - as members, one might think of modelling `ies:Member` as a direct subclass of `ies:PersonState`. However, it is worth considering that there are also organisations that have as members other organisations: for example, international organisations like the United Nations or the European Union have as members governments or states, which are themselves organisations. Since `ies:Member` is going to be a top-level concept, we propose to stay as broad and future-proof as possible, treating it as a direct subclass of `ies:ResponsibleActor`: this leaves open the possibility that an organisation or organisation state is member of another organisation.
 
 In addition to these core concepts, we also propose to define a few subclasses of `ies:Member`, like `building:CoupleMember`; this will have further subclasses, such as `building:Spouse`, `building:CivilPartner`, and `building:CohabitingPartner`, which group couple members depending on the type of commitment that they have entered. Another subclass that is useful to add is `building:Lodger`, which is going to encompass those person states who reside at a dwelling sharing common areas and kitchen facilities with the dwelling's owner(s). All of these will be subclasses of `ies:Member` as well as `ies:PersonState`.
 
-### 4.1 Members and Other Parts 
+### 4.1 Members and Other Parts
 
 Ontologically, the main gain brought by the addition of the class `ies:Member` is that it enables us to represent the structure of an organisation making up the shortcomings of parthood. In IES, the constitution of compound elements (`ies:Element`) is analysed using the relation `ies:isPartOf`: consequently, an organisation will have persons or person states as parts. Since parthood is a transitive relation, if a person is part of an organisation then the parts of that person - for example, their bodily organs - are also parts of the organisation in question. However, even if John Doe is member of an organisation, it does not follow that his liver and his heart are members of that organisation. The class `ies:Member` comes to our aid, preventing us from putting on the same level organisation members and their parts. Suppose that Jack Smith is part of a household: since parthood is transitive, his liver and his heart will also be parts of the household; the difference is that Jack will also be an instance of `ies:Member`, whereas his liver and his heart will not. This formalism allows us to regiment the platitude that persons are members of organisations, but their bodily parts are not.
 
@@ -133,14 +158,13 @@ ex:Bob_Wells_2010-2012 a building:Lodger ;
     ies:inPeriod ex:2010-2012 .
 ```
 
-
 ### 4.1 Children and Adults
 
 The criteria for the allocation of ECO4 grants take into account, among the other things, the age of the household's members - in particular, whether there are underage members. In this context, underage household or family members are generally called *children*, encompassing teenagers as well. With this in mind, we need to model the distinction between children - in this broad sense - and adults.
 
 From IES's standpoint, both children and adults are person states: a child is the state of a person that last up to the end of the 18th year from the birth; the adult is the state that is successor to that (`ies:successorTo`). Therefore, both `ies:Child` and `ies:Adult` will both be subclasses of `ies:PersonState`; given their generality, we propose to add them under the `ies` namespace.
 
-It is important to keep in mind that often the member of a household will not be, strictly speaking, a child or an adult, but rather a narrower state of a child or adult. For example, let's suppose that Emma and his family lived at 158 Constable Avenue for four years, from the time Emma was 3 to the time he was 7; in such a scenario, the child is a state of Emma that exists for 18 years, whereas the member of the household is a state of that child that only exists for four years. Similar considerations apply to adults. 
+It is important to keep in mind that often the member of a household will not be, strictly speaking, a child or an adult, but rather a narrower state of a child or adult. For example, let's suppose that Emma and his family lived at 158 Constable Avenue for four years, from the time Emma was 3 to the time he was 7; in such a scenario, the child is a state of Emma that exists for 18 years, whereas the member of the household is a state of that child that only exists for four years. Similar considerations apply to adults.
 
 ```
 ex:Emma_Smith a ies:Person .
@@ -174,6 +198,7 @@ ex:StoreysOfNapoleonsLandingIn2010 a rdfs:Class, ies:FiniteClassOfElement ;
     ies:eachMemberIsPartOf ex:NapoleonsLandingIn2010 ;
     rdfs:subClassOf building:Storey .
 ```
+
 Since the relation `ies:finiteMembershipCount` ascribes a number of members to a class, we cannot apply it directly to a household: in fact, according to our proposed ontology a household is an element, not a class. Therefore, for saying that a household has a certain number of members, we need to first create a class and then link it to the household using the relation `ies:eachMemberIsPartOf`:
 
 ```
@@ -192,12 +217,12 @@ ex:All158ConstableAvenueHouseholdChildMembers a rdfs:Class, ies:FiniteClassOfEle
     ies:finiteMembershipCount "2"^^xsd:integer ;
     rdfs:subClassOf ex:All158ConstableAvenueHouseholdMembers, ies:Child .
 ```
-These triples define another class that is a subclass of `ex:All158ConstableAvenueHouseholdMembers`, as well as a subclass of `ies:Child`, and then ascribe to it a cardinality. It is worth noticing that classes like `ex:All158ConstableAvenueHouseholdMembers` and `ex:All158ConstableAvenueHouseholdChildMembers` will be added to the data layer, rather than to the ontology.
 
+These triples define another class that is a subclass of `ex:All158ConstableAvenueHouseholdMembers`, as well as a subclass of `ies:Child`, and then ascribe to it a cardinality. It is worth noticing that classes like `ex:All158ConstableAvenueHouseholdMembers` and `ex:All158ConstableAvenueHouseholdChildMembers` will be added to the data layer, rather than to the ontology.
 
 ## 5. Residency and Ownership
 
-Once we have modelled the main types of entities that reside at dwelling, we need some relations for stating that a person or group of persons resides at a given dwelling or own a given dwelling. 
+Once we have modelled the main types of entities that reside at dwelling, we need some relations for stating that a person or group of persons resides at a given dwelling or own a given dwelling.
 
 ### 5.1 Residency
 
@@ -245,11 +270,11 @@ ex:David_2020_2024 ies:Member ;
 ex:158_Constable_Avenue_Smith_Household ies:residesIn ex:158_Constable_Avenue_2020_2024 .
 ```
 
-This second pattern is more complex, but also conveys additional information, since it says that Jack, Jill, Emma, and David have been living at 158 Constable Avenue as members of the same household; by contrast, the previous pattern only says that they have been living at the same dwelling over the same period. 
+This second pattern is more complex, but also conveys additional information, since it says that Jack, Jill, Emma, and David have been living at 158 Constable Avenue as members of the same household; by contrast, the previous pattern only says that they have been living at the same dwelling over the same period.
 
 As a stipulation, one might even decide to restrict the domain of `ies:residesIn`, or alternatively to introduce a sub-relation with as narrower domain; however, we propose to stay flexible by using `ies:residesIn` with `ies:ResponsibleActorState` as domain. As a result, ontology users will be left free to model residency in the way that they find most convenient, depending on the available data; this flexibility is true to the general tenets of IES.
 
-### 5.3 Property Ownership
+### 5.2 Property Ownership
 
 IES also contains a relation for representing ownership, namely `ies:owns`, which has `ies:ResponsibleActorState` as domain and `ies:Asset` as range. To say that a person or an organisation owns a building, we will first say that the building is an instance of `ies:Asset` and then we will apply the relation `ies:owns`:
 
@@ -268,7 +293,7 @@ ex:John_Doe_2020_2024 a ies:PersonState ;
 
 In this document, we have devised ontology solutions for modelling households, couples, and individual dwellers; the requirements have been based on the ECO4 use case. Despite being serviceable, the proposed solutions also raise certain issues, which we are going to discuss in this appendix: the first issue pertains to the modelling of organisations and groups; the second issue pertains to the modelling of children and adults. These two issues will have to be addressed in the future work on IES and its domain extensions.
 
-### 1. Organisations and Groups
+### A. Organisations and Groups
 
 We have proposed to model couples and households of more than one person as organisations: this solution has enabled us to easily link this ontology extension to IES, which already contains the class `ies:Organisation`. However, in this section we will see that treating households and couples as organisations stretchs the boundaries of both the ordinary concept of an organisation and the class `ies:Organisation` as it is currently defined in IES.
 
@@ -280,20 +305,19 @@ Overall, it seems that households, families, and couples don't qualify as proper
 
 Once we have the general concept of a group, couples, families, and households of more than one person will both be groups. Since `ies:Group` is not a subclass of `ies:ResponsibleActor`, `building:Household` would be a direct subclass of `ies:Actor`; by contrast, `building:Couple` and `building:Family` would both be a direct subclass of `ies:Group`.
 
-
-### 2. Children as Responsible Actors
+### B. Children as Responsible Actors
 
 In this document, we have identified children with states of persons (`ies:Person`). Currently, `ies:Person` is a subclass of `ies:ResponsibleActor`, and `ies:PersonState` is a subclass of `ies:ResponsibleActorState`; consequently, our ontological analysis of children entails that they are responsible actor states.
 
-Responsibility can be addressed from either a moral or a legal perspective; the two types of responsibility are related, but not coincident. However, from both perspectives it is very problematic to assume that children are responsible actors *tout court*. Morally, philosophers tend to agree that there is a fundamental connection between responsibility and the appropriateness of praise and blame: an actor is responsible if and only if they can be appropriately praised or blamed for their actions. Legally, an actor is responsible in so far as they are legally accountable for their actions; whether they are legally accountable simply depends on the laws of the relevant country or jurisdiction. 
+Responsibility can be addressed from either a moral or a legal perspective; the two types of responsibility are related, but not coincident. However, from both perspectives it is very problematic to assume that children are responsible actors *tout court*. Morally, philosophers tend to agree that there is a fundamental connection between responsibility and the appropriateness of praise and blame: an actor is responsible if and only if they can be appropriately praised or blamed for their actions. Legally, an actor is responsible in so far as they are legally accountable for their actions; whether they are legally accountable simply depends on the laws of the relevant country or jurisdiction.
 
 In the case of children, both the ascription of legal responsibility and the ascription of moral responsibility are problematic. In the UK, underage persons have fewer legal responsibilities than adults, and those who are less than 10 years old cannot be legally prosecuted at all. Philosophically, children are not responsible for their actions to same degree as adults, because their typically lower level of cognitive and emotional development limits the autonomy and awareness of their decisions; in the case of little children, one might even argue that they have no responsibilities at all for their actions.
 
 For solving this issue, we would need to revise IES in such a way that a state of a responsible actor is not a responsible actor themself. In the case of persons, the revision would enable us to say that a child is not a responsible actor, despite being a temporal state of a responsible actor. Another option is to reject the concept of a responsible actor altogether. Instead, we might endorse the view that only a state of an actor can be responsible, whereas the actor themself - as a whole-life entity - is never responsible *per se*. For example, we won't say that Immanuel Kant *per se* is a responsible actor; instead, we will say that some of his states are responsible, whereas others are not.
 
-### 3. Unstable Counting Patterns
+### C. Unstable Counting Patterns
 
-In section 4.3, we have proposed a pattern for representing the number of members of households - and organisations more generally - based on a pre-existent pattern from the ontology of buildings. However, problems with the current IES ontology of measure (`ies:Measure`) and measure values (`ies:MeasureValue`) has been raised, with special regard to their integration with the QUDT standard. As a result, that pattern - which relies on the class `ies:MeasureValue` - is likely to be unstable and might be revised or replaced soon. If it is, the pattern that we have proposed here will need to be revised or replaced accordingly. 
+In section 4.3, we have proposed a pattern for representing the number of members of households - and organisations more generally - based on a pre-existent pattern from the ontology of buildings. However, problems with the current IES ontology of measure (`ies:Measure`) and measure values (`ies:MeasureValue`) has been raised, with special regard to their integration with the QUDT standard. As a result, that pattern - which relies on the class `ies:MeasureValue` - is likely to be unstable and might be revised or replaced soon. If it is, the pattern that we have proposed here will need to be revised or replaced accordingly.
 
 To summarise, the pattern that we have proposed for representing the number of the members of a household is serviceable and aligned with pre-existing IES patterns, but it might have to be changed in case the pre-existing patterns are also changed.
 

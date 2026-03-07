@@ -2,6 +2,39 @@
 
 This document describes the Site and Facility types added in Phase 1A to support OS NGD compatibility for VISTA. These are now modelled as **primary types** (subclasses of `ies:ArtificialFeature` or `ies:GeographicFeature`) rather than orthogonal classifications.
 
+---
+
+## Table of Contents
+- [Naming Conventions](#naming-conventions)
+- [Design Decision: Primary Types vs Classifications](#design-decision-primary-types-vs-classifications)
+- [Site and Facility Types](#site-and-facility-types)
+    - [Healthcare](#healthcare)
+    - [Education](#education)
+    - [Utility Infrastructure](#utility-infrastructure)
+    - [Energy Generation](#energy-generation)
+    - [Emergency Services](#emergency-services)
+    - [Community and Leisure](#community-and-leisure)
+    - [Transport](#transport)
+    - [Agriculture](#agriculture)
+    - [Commercial/Industrial](#commercialindustrial)
+    - [Maritime](#maritime)
+- [Natural Features](#natural-features)
+- [Physical Structure Types](#physical-structure-types)
+    - [Pattern](#pattern)
+    - [Pre-existing Structure Types (in ies-building.ttl / ies-extension.ttl)](#pre-existing-structure-types-in-ies-buildingttl--ies-extensionttl)
+    - [Phase 1A Physical Structure Types (in ies-building.ttl)](#phase-1a-physical-structure-types-in-ies-buildingttl)
+        - [Utility Infrastructure](#utility-infrastructure)
+        - [Storage Structures](#storage-structures)
+        - [Transport Infrastructure](#transport-infrastructure)
+- [Instance Pattern](#instance-pattern)
+- [Orthogonal Structure Classifications](#orthogonal-structure-classifications)
+    - [By Use](#by-use)
+    - [By Physical State](#by-physical-state)
+- [OS NGD Feature Collection Mapping](#os-ngd-feature-collection-mapping)
+- [Type Hierarchy Summary](#type-hierarchy-summary)
+- [VISTA Integration](#vista-integration)
+
+---
 ## Naming Conventions
 
 The following conventions apply to Phase 1A types:

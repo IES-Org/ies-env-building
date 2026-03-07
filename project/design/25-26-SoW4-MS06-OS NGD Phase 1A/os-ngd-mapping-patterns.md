@@ -2,15 +2,43 @@
 
 This guide documents the patterns established in Phase 1A for mapping Ordnance Survey National Geographic Database (OS NGD) features to the IES Building ontology.
 
+---
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Site and Facility: When to Use Each](#site-and-facility-when-to-use-each)
+  - [Relationship](#relationship)
+  - [Key Distinctions](#key-distinctions)
+  - [Inheritance Path](#inheritance-path)
+  - [When to Use Site vs Facility](#when-to-use-site-vs-facility)
+  - [Pattern for OS NGD Mapping](#pattern-for-os-ngd-mapping)
+  - [SPARQL Query Implications](#sparql-query-implications)
+- [Core Pattern: ClassOfElement + Powertype](#core-pattern-classofelement--powertype)
+  - [Pattern Structure](#pattern-structure)
+  - [Example: Site Classification](#example-site-classification)
+  - [Dual-Typing Pattern](#dual-typing-pattern)
+- [Mapping OS NGD to IES](#mapping-os-ngd-to-ies)
+  - [Site Mappings](#site-mappings)
+  - [Structure Mappings](#structure-mappings)
+  - [Building Mappings](#building-mappings)
+- [Instance Data Pattern](#instance-data-pattern)
+- [Address Linkage via UPRN](#address-linkage-via-uprn)
+- [Primary Type + Orthogonal Classification](#primary-type--orthogonal-classification)
+- [Geometry Representation](#geometry-representation)
+- [Related Documentation](#related-documentation)
+
+---
+
 ## Overview
 
 Phase 1A addresses three OS NGD Feature Collections:
 
-| OS NGD Collection | IES Mapping Target | Pattern Focus |
-|-------------------|-------------------|---------------|
-| **Building** | `building:Building`, `building:BuildingUnit` | Classification by use, state, connectivity |
-| **Site** | `ies:Site` | Classification by function |
-| **Structure** | `ies:ArtificialFeature` | Primary types + orthogonal classifications |
+| OS NGD Collection   | IES Mapping Target                               | Pattern Focus                              |
+| ------------------- | ------------------------------------------------ | ------------------------------------------ |
+| **Building**  | `building:Building`, `building:BuildingUnit` | Classification by use, state, connectivity |
+| **Site**      | `ies:Site`                                     | Classification by function                 |
+| **Structure** | `ies:ArtificialFeature`                        | Primary types + orthogonal classifications |
 
 ## Site and Facility: When to Use Each
 
@@ -28,10 +56,10 @@ This means every Facility IS a Site, but not every Site is a Facility.
 
 ### Key Distinctions
 
-| Concept | Emphasises | Carries Asset Semantics | Man-made Required |
-|---------|------------|------------------------|-------------------|
-| **ies:Site** | Spatial extent/land boundary | No (pure Location) | No |
-| **ies:Facility** | Operational function | Yes (via RealEstate → Asset) | Yes |
+| Concept                | Emphasises                   | Carries Asset Semantics       | Man-made Required |
+| ---------------------- | ---------------------------- | ----------------------------- | ----------------- |
+| **ies:Site**     | Spatial extent/land boundary | No (pure Location)            | No                |
+| **ies:Facility** | Operational function         | Yes (via RealEstate → Asset) | Yes               |
 
 ### Inheritance Path
 
@@ -48,16 +76,16 @@ Because `ies:Facility` inherits from both `ies:Site` and `ies:RealEstate`, Facil
 
 ### When to Use Site vs Facility
 
-| Real-world thing | Recommended class | Rationale |
-|------------------|-------------------|-----------|
-| Hospital campus | `ies:Facility` | Man-made, operational, ownable |
-| School grounds | `ies:Facility` | Man-made, operational, ownable |
-| Industrial estate | `ies:Facility` | Man-made, operational, ownable |
-| Wind farm | `ies:Facility` | Man-made, operational, ownable |
-| Beach | `ies:Site` + classifier | Natural feature, not man-made |
-| Conservation area | `ies:Site` + classifier | Designated boundary, may include natural land |
-| Woodland | `ies:Site` + classifier | Natural feature |
-| Undeveloped land parcel | `ies:Site` | No operational function |
+| Real-world thing        | Recommended class         | Rationale                                     |
+| ----------------------- | ------------------------- | --------------------------------------------- |
+| Hospital campus         | `ies:Facility`          | Man-made, operational, ownable                |
+| School grounds          | `ies:Facility`          | Man-made, operational, ownable                |
+| Industrial estate       | `ies:Facility`          | Man-made, operational, ownable                |
+| Wind farm               | `ies:Facility`          | Man-made, operational, ownable                |
+| Beach                   | `ies:Site` + classifier | Natural feature, not man-made                 |
+| Conservation area       | `ies:Site` + classifier | Designated boundary, may include natural land |
+| Woodland                | `ies:Site` + classifier | Natural feature                               |
+| Undeveloped land parcel | `ies:Site`              | No operational function                       |
 
 ### Pattern for OS NGD Mapping
 
@@ -68,6 +96,7 @@ For OS NGD Sites, we use `ies:Site` with orthogonal `ClassOfSiteByFunction` clas
 3. **Enables consistent classification** — All Sites can be queried together regardless of whether they're also Facilities
 
 If your use case requires Asset semantics (e.g., property ownership, valuation), consider:
+
 - Using `ies:Facility` (or a subclass like `ies:IncarcerationFacility`) directly for man-made operational locations
 - Or creating a dual-typed instance: `a blg-class:Hospital, ies:Facility` — where `blg-class:Hospital rdfs:subClassOf ies:Site` provides the classification, and `ies:Facility` provides Asset semantics
 
@@ -101,7 +130,7 @@ The IES uses a consistent pattern for multi-faceted classification. Rather than 
                                       │ (via intermediate classes)
                                       ▼
 ┌─────────────────┐    ies:powertype  ┌─────────────────────────┐
-│   ies:Site  │ ───────────────► │ ies:ClassOfSiteBy   │
+│   ies:Site      │ ───────────────►  │ ies:ClassOfSiteBy       │
 │   (the class)   │                   │       Function          │
 └─────────────────┘                   └───────────┬─────────────┘
                                                   │ rdf:type
@@ -144,33 +173,34 @@ This enables queries like "find all function-based site classifications" while a
 
 OS NGD Site features map to `ies:Site` with appropriate `ClassOfSiteByFunction` classifications:
 
-| OS NGD Description | IES Classification | Notes |
-|--------------------|-------------------|-------|
-| Hospital | `blg-class:Hospital` | Healthcare facilities |
-| Animal Treatment Site | `blg-class:AnimalTreatmentSite` | Veterinary care |
-| Children's Nursery | `blg-class:ChildrensNursery` | Early years education |
-| Electricity Sub Station | `blg-class:ElectricitySubStation` | Power distribution |
+| OS NGD Description            | IES Classification                        | Notes                   |
+| ----------------------------- | ----------------------------------------- | ----------------------- |
+| Hospital                      | `blg-class:Hospital`                    | Healthcare facilities   |
+| Animal Treatment Site         | `blg-class:AnimalTreatmentSite`         | Veterinary care         |
+| Children's Nursery            | `blg-class:ChildrensNursery`            | Early years education   |
+| Electricity Sub Station       | `blg-class:ElectricitySubStation`       | Power distribution      |
 | Electricity Distribution Site | `blg-class:ElectricityDistributionSite` | Low voltage substations |
-| Solar Power Facility | `blg-class:SolarPowerFacility` | Photovoltaic generation |
-| Telephone Exchange | `blg-class:TelephoneExchange` | Telecoms switching |
-| Waste Water Treatment Works | `blg-class:WasteWaterTreatmentWorks` | Sewage treatment |
-| Fire Station | `blg-class:FireStation` | Emergency services |
-| Public Car Park | `blg-class:PublicCarPark` | Vehicle parking |
-| Filling Station | `blg-class:FillingStation` | Fuel dispensing |
+| Solar Power Facility          | `blg-class:SolarPowerFacility`          | Photovoltaic generation |
+| Telephone Exchange            | `blg-class:TelephoneExchange`           | Telecoms switching      |
+| Waste Water Treatment Works   | `blg-class:WasteWaterTreatmentWorks`    | Sewage treatment        |
+| Fire Station                  | `blg-class:FireStation`                 | Emergency services      |
+| Public Car Park               | `blg-class:PublicCarPark`               | Vehicle parking         |
+| Filling Station               | `blg-class:FillingStation`              | Fuel dispensing         |
 
 ### Structure Mappings
 
 OS NGD Structure features map to either:
+
 - **Primary types** in `ies-building.ttl` (e.g., `building:Bridge`, `building:Pylon`) — for fundamental physical structure types that describe **what something IS**
 - **Orthogonal classifications** in `ies-building-classification.ttl` (e.g., `blg-class:DerelictStructure`) — for categorisations by **use** or **state** that can be applied to any structure
 
-| OS NGD Description | IES Type | Location | Collection |
-|--------------------|----------|----------|------------|
-| Electricity Pylon | `building:Pylon` | ies-building.ttl | str-fts-structure-3 |
-| Electricity Support Pole(s) | `building:ElectricitySupportPole` | ies-building.ttl | str-fts-structurepoint-1 |
-| Electricity Transmission Lines | `building:ElectricityTransmissionLine` | ies-building.ttl | str-fts-structureline-1 |
-| Bridge | `building:Bridge` | ies-building.ttl | str-fts-compoundstructure-2 |
-| Leisure Pier | `ies:Pier` | ies-extension.ttl | str-fts-compoundstructure-2 |
+| OS NGD Description             | IES Type                                 | Location          | Collection                  |
+| ------------------------------ | ---------------------------------------- | ----------------- | --------------------------- |
+| Electricity Pylon              | `building:Pylon`                       | ies-building.ttl  | str-fts-structure-3         |
+| Electricity Support Pole(s)    | `building:ElectricitySupportPole`      | ies-building.ttl  | str-fts-structurepoint-1    |
+| Electricity Transmission Lines | `building:ElectricityTransmissionLine` | ies-building.ttl  | str-fts-structureline-1     |
+| Bridge                         | `building:Bridge`                      | ies-building.ttl  | str-fts-compoundstructure-2 |
+| Leisure Pier                   | `ies:Pier`                             | ies-extension.ttl | str-fts-compoundstructure-2 |
 
 **Note on Geometry Collections**: OS NGD provides the same conceptual type (e.g., a pylon) across different geometry collections (structure-3 for polygons, structurepoint-1 for points). These map to the **same** IES class — the geometry is recorded separately via `ies:hasGeometry`.
 
@@ -200,6 +230,7 @@ data:site-abc123-osid a building:OSID ;
 ```
 
 **Key points:**
+
 - Type instances with the **specific classification only** (e.g., `blg-class:Hospital`), not also the parent class (`ies:Site`). The latter is implied through inheritance.
 - Use `building:OSID` for OS NGD identifiers (a subclass of `ies:GeoIdentity`).
 
@@ -220,6 +251,7 @@ data:building-xyz789-uprn a building:UPRN ;
 ## Primary Type + Orthogonal Classification
 
 Structure instances typically have:
+
 1. A **primary type** (what it physically IS) — e.g., `building:Pylon`
 2. One or more **orthogonal classifications** (how it's used or what state it's in) — e.g., `blg-class:CompletedStructure`
 
