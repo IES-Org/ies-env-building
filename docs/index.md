@@ -5,11 +5,12 @@ This section provides user guides for implementing and utilising the IES Buildin
 ---
 
 ## Table of Contents
+
 - [Table of Contents](#table-of-contents)
 - [Overview](#overview)
 - [Getting started](#getting-started)
 - [RDF Serializations](#rdf-serializations)
-    - [When You Don’t Serialize to RDF](#when-you-dont-serialize-to-rdf)
+  - [When You Don’t Serialize to RDF](#when-you-dont-serialize-to-rdf)
 
 ---
 
@@ -67,3 +68,7 @@ Not every system needs to handle RDF directly. If your applications don’t cons
 * For mappings: Align your existing schema (e.g., relational tables, JSON APIs) to ontology terms, even if you continue storing data in non-RDF formats.
 * For validation: Use SHACL or other constraint languages against transformed extracts of your data, without storing the full dataset in RDF.
 * As documentation: Treat the ontology as the “semantic contract” between systems. Even if data is exchanged in CSV, XML, or JSON, grounding it in ontology terms ensures interoperability.
+
+---
+
+*© Crown Copyright 2020-2026*

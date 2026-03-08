@@ -4,6 +4,18 @@ This section provides a **statement of scope** and **practical guidance** on how
 
 ---
 
+## Table of Contents
+- [1. What Phase 1A Covers](#1-what-phase-1a-covers)
+- [2. What Phase 1A Is For](#2-what-phase-1a-is-for)
+- [3. How to Use Phase 1A with Real-World Data](#3-how-to-use-phase-1a-with-real-world-data)
+- [4. Typical Usage Pattern](#4-typical-usage-pattern)
+- [5. Worked Examples (Informative)](#5-worked-examples-informative)
+  - [Bridge – single physical structure](#bridge--single-physical-structure)
+  - [Hotel – building with deferred meaning](#hotel--building-with-deferred-meaning)
+  - [Country park – site without buildings](#country-park--site-without-buildings)
+  - [Electrical substation – facility distinct from buildings](#electrical-substation--facility-distinct-from-buildings)
+---
+
 ## 1. What Phase 1A Covers
 
 Phase 1A covers the **baseline physical features** required to represent the built environment in a consistent and interoperable way.
@@ -21,8 +33,6 @@ Phase 1A is intentionally limited to **what exists physically**. It does not cov
 - Legal, administrative, or planning status
 - Operational use, service provision, or organisational responsibility
 
----
-
 ## 2. What Phase 1A Is For
 
 Phase 1A provides a **stable structural layer** that other datasets and domains can safely attach to.
@@ -33,8 +43,6 @@ It is designed to:
 - Provide a common reference model for buildings, sites, and facilities
 - Support joining with non-geospatial datasets (e.g. housing, energy, health, infrastructure)
 - Act as the foundation for later phases that introduce additional classifications
-
----
 
 ## 3. How to Use Phase 1A with Real-World Data
 
@@ -56,7 +64,7 @@ When mapping real-world data:
 5. **Defer all functional, legal, or social meaning**
    - Add these later using states, roles, assessments, or domain extensions
 
----
+
 
 ## 4. Typical Usage Pattern
 
@@ -72,8 +80,6 @@ Downstream systems should assume:
 - Semantics such as "hospital", "school", or "residential" are added elsewhere
 - Absence of a relationship does not imply absence in the real world
 
----
-
 ## 5. Worked Examples (Informative)
 
 The following embedded examples illustrate how Phase 1A is applied to typical OS NGD features when working with real-world data. These examples are **informative**, not exhaustive.
@@ -86,8 +92,6 @@ The following embedded examples illustrate how Phase 1A is applied to typical OS
 
 [Link](../examples/ex-osngd-bridge.ttl)
 
----
-
 ### Hotel – building with deferred meaning
 
 ```
@@ -96,8 +100,6 @@ The following embedded examples illustrate how Phase 1A is applied to typical OS
 
 [Link](../examples/ex-osngd-hotel.ttl)
 
----
-
 ### Country park – site without buildings
 
 ```
@@ -105,8 +107,6 @@ The following embedded examples illustrate how Phase 1A is applied to typical OS
 ```
 
 [Link](../examples/ex-osngd-country-park.ttl)
-
----
 
 ### Electrical substation – facility distinct from buildings
 

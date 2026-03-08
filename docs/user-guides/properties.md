@@ -4,6 +4,18 @@
 
 In other cases we establish relationships and utilise `qudt` for units and quantities.
 
+---
+
+## Table of Contents
+
+- [Counting Things](#counting-things)
+  - [Number of Storeys](#number-of-storeys)
+- [Measuring Things](#measuring-things)
+  - [Roof Area](#roof-area)
+- [Object Properties](#object-properties)
+
+---
+
 ## Counting Things
 
 The `ies-building` original requirements set out two properties that were a count of some kind: Number Of Storeys (of a Building), and Number of Open Fireplaces.  We illustrate here the IES approach using `ies:FiniteClassOfElement` and the IES property `ies:finiteMembershipCount` to counting things.  More details can be found in the IES documentation.
@@ -55,4 +67,3 @@ For example, consider a building unit that has a mains gas boiler.  The rdf snip
 [Link](../examples/illustration11.ttl)
 
 ![Illustration 11](../diagrams/rendered/illustration11_diagram.png)
-

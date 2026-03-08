@@ -1,15 +1,15 @@
----
-title: IES Building Specification
-description: Detailed specification of the Information Exchange Standard Building Domain Ontology
----
-
-*Version: 1.0.0*  
-*Last Updated: 2026-02-09*  
-*© Crown Copyright 2020-2026*
-
 # IES Building Specification
 
 This section contains the complete specification of the Information Exchange Standard (IES) Building ontology, including all class and property definitions, diagrams, and explanatory material.
+
+---
+## Table of contents
+- [Background](#background)
+- [Source Ontologies](#source-ontologies)
+- [Available Formats](#available-formats)
+  - [ies-building](#ies-building)
+- [Related Documentation](#related-documentation)
+---
 
 ## Background
 
@@ -24,25 +24,13 @@ The ontology caters for:
 
 All original ontologies are found in {RepoRoot}/specification/ontology. All documentation is derived from this source of truth.
 
-The ontology consists of 3 files:
-
-[iesension](iesension-alpha.ttl): Some extension to ies classes and properties that are seen as spanning multiple domains and are likely to be proposed for future versions of ies.
+The ontology consists of 2 files:
 
 [ies-building](ies-building-alpha.ttl): The main domain ontology
 
 [ies-building-classification](ies-building-classification-alpha.ttl): A classification layer that follows the `ies:powertype` pattern.  It can be though of as "built-in" classifications.  This file can be modified or replaced in settings that require different classification schemes.
 
----
-
 ## Available Formats
-
-### iesension
-
-- [turtle](./iesension-alpha.ttl)
-- [json-ld](./iesension.json-ld)
-- [n3](./iesension.n3)
-- [nt](./iesension.nt)
-- [xml](./iesension.xml)
 
 ### ies-building
 
@@ -51,14 +39,6 @@ The ontology consists of 3 files:
 - [n3](./ies-building.n3)
 - [nt](./ies-building.nt)
 - [xml](./ies-building.xml)
-
-### ies-building-extension
-
-- [turtle](./ies-building-classification-alpha.ttl)
-- [json-ld](./ies-building-classification.json-ld)
-- [n3](./ies-building-classification.n3)
-- [nt](./ies-building-classification.nt)
-- [xml](./ies-building-classification.xml)
 
 ## Related Documentation
 
