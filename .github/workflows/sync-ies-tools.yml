@@ -27,6 +27,7 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    if: github.event.repository.name != 'ies-ontology-template'
     env:
       GH_TOKEN: ${{ secrets.IES_ORGANIZATION_PAT_20260727 }}
     steps:

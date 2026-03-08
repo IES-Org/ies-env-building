@@ -9,21 +9,21 @@ This README describes the development workflows for IES projects. The workflows 
 The workflows support the following core branch structure:
 
 - `main` - Production branch containing released versions
-- `qa-ready/*` - Integration branch for development submitted for QA
-   - Example: `qa-ready/abc` contains the EPC related changes ready for QA review
-   - PR target `rc-ready/*` branch
-- `rc-ready/*` - Release candidate branch for final release approval
-   - Example: `rc-ready/def` contains the EPC related changes for customer review
+- `qa/*` - Integration branch for development submitted for QA
+   - Example: `qa/abc` contains the EPC related changes ready for QA review
+   - PR target `rc/*` branch
+- `rc/*` - Release candidate branch for final release approval
+   - Example: `rc/def` contains the EPC related changes for customer review
    - PR target `main` branch
 
 ## Working Branches
 
-- `develop/*` - Proposed changes to classes and relations
-   - Example: `develop/epc` contains proposed changes around the concept of an Energy Performance Certificate (EPC)
-   - PR target `qa-ready/epc` branch
+- `dev/*` - Proposed changes to classes and relations
+   - Example: `dev/epc` contains proposed changes around the concept of an Energy Performance Certificate (EPC)
+   - PR target `qa/epc` branch
 - `bugfix/*` - Non-critical bug fixes
    - Example: `bugfix/epc` contains a fix for a non-critical bug in the EPC related concepts and relations
-   - PR target `qa-ready/epc` branch
+   - PR target `qa/epc` branch
 - `hotfix/*` - Critical production fixes (merges to `main`)
    - Example: `hotfix/epc` contains a critical fix for the EPC related concepts and relations
    - PR target `main` branch
@@ -68,7 +68,7 @@ Switch to the new develop branch:
 
 ```bash
 # Replace `abc` with the actual branch name
-git switch develop/[abc]
+git switch dev/[abc]
 ```
 
 **GitHub Web Usage:**
@@ -154,15 +154,15 @@ The system uses the following label categories:
 
 2. **Starting Development:**
 
-- Create `develop/*` or `bugfix/*` branch from `qa-ready/*`
-- Branch name should follow `develop/*` or `bugfix/*` pattern
+- Create `dev/*` or `bugfix/*` branch from `qa/*`
+- Branch name should follow `dev/*` or `bugfix/*` pattern
 - Reference issue in commit messages
 
 3. **Pull Request:**
 
 *Note: to support early feedback during development, create a draft PR at the start of development.*
 
-- Create PR targeting the `qa-ready/*` branch
+- Create PR targeting the `qa/*` branch
 - Link to original issue using "Closes #[issue number]"
 - A draft PR will give QA reviewers access to WIP changes early for informal reviews
 
