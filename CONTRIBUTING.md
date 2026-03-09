@@ -1,6 +1,6 @@
 # Contribution Guidelines
 
-**Repository:** `Information Exchange Standard (IES) Building)`  
+**Repository:** `Information Exchange Standard (IES) Building`  
 **Description:** `Guidelines for issue reporting, documentation suggestions, and the IES controlled contribution model.`
 
 Thank you for your interest in this repository.

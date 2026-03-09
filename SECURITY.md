@@ -1,6 +1,6 @@
 # Security Policy
 
-**Repository:** `Information Exchange Standard (IES)`  
+**Repository:** `Information Exchange Standard (IES) Building`  
 **Description:** `Details the responsible disclosure process for security vulnerabilities.`
 
 ## Responsible Disclosure

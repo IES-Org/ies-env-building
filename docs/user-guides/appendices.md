@@ -9,7 +9,6 @@
 - [Archway](./../index/ies-building/building_Archway.md)
 - [Barrier](./../index/ies-building/building_Barrier.md)
 - [BuildingWithMadeSurface](./../index/ies-building-classification/blg-class_BuildingWithMadeSurface.md)
-- BuiltEntitySection
 - [Elevator](./../index/ies-building/building_Elevator.md)
 - [Floor](./../index/ies-building/building_Flooring.md)
 - [Gate](./../index/ies-building/building_Gate.md)
@@ -26,6 +25,5 @@
 - [VentilationShaft](./../index/ies-building/building_VentilationShaft.md)
 - [Wall](./../index/ies-building/building_Walling.md)
 - [Waterwheel](./../index/ies-building/building_Waterwheel.md)
-- Window
 
 ---
