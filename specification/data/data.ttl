@@ -1,106 +1,82 @@
-# NDTP InnerSource License
-#
-# Repository: `private-ospo-resources`
-# Description: `Defines the licensing terms for the source code in this repository.`
-#
-# Version
-#
-# NDTP InnerSource License – Version 1.0
-# Issued by: National Digital Twin Programme (NDTP)
-# Effective Date: 9 July 2025
-#
-# Copyright
-#
-# © Crown Copyright 2025.
-# This work has been developed by the **National Digital Twin Programme (NDTP)** and is legally attributed to the **Department for Business and Trade (UK)** as the governing entity.
-#
-# This repository is **not open source**.
-# Its contents are licensed under the terms of this **NDTP InnerSource License**, unless and until it is formally published under an approved open source licence by the NDTP Management Team.
-#
-# 1. Purpose
-#
-# This repository supports InnerSource development practices within the NDTP. It enables collaborative development by internal teams and authorised suppliers, in a controlled and non-public environment.
-#
-# 2. Licensing Status
-#
-# This work is **not licensed under an open source licence**.
-# It must not be published, distributed, sublicensed, or shared externally without the **explicit, written approval** of the NDTP Management Team.
-#
-# The NDTP InnerSource Licence permits internal collaboration only. No part of this repository may be used or disclosed beyond the authorised delivery context.
-#
-# 3. Intellectual Property
-#
-# All rights, including intellectual property rights in this code and associated materials, are owned by the NDTP.
-#
-# Where contributions are made by suppliers or delivery partners, those contributions are accepted on the basis that **full intellectual property rights** belong to the Crown under the terms of their contract.
-#
-# 4. Permitted Use
-#
-# You may:
-#
-# - View, use, and modify the code as required to fulfil your responsibilities under the NDTP.
-# - Collaborate within authorised NDTP teams and with approved suppliers under existing contracts.
-#
-# You may not:
-#
-# - Share, publish, or release this repository publicly.
-# - Fork, clone, or redistribute this code outside approved NDTP channels.
-# - Apply any license other than the NDTP InnerSource License to this repository or its contents, unless instructed by the NDTP Management Team.
-#
-# 5. Future Publication
-#
-# At the discretion of the NDTP Management Team, this repository may later be designated for release under an approved open source licence.
-#
-# Any such designation must follow NDTP's internal governance processes.
-#
-# Until such designation is explicitly made and executed, this repository remains **confidential and proprietary**.
-#
-# 6. Enforcement
-#
-# Any unauthorised disclosure, publication, or redistribution of this repository or its contents may:
-#
-# - Constitute a breach of contract
-# - Trigger formal investigation
-# - Result in legal, disciplinary, or commercial action, including revocation of access rights
-#
-# All actions will be escalated to the NDTP Management Team for appropriate handling.
-#
-# Contact
-#
-# For all enquiries regarding licensing, publication status, or contributor rights, please contact:
-#
-# NDTP Management Team
-# Department for Business and Trade (UK)
-# NDTP@BUSINESSANDTRADE.GOV.UK
-#
-# End of NDTP InnerSource Licence – Version 1.0
-#----------------------------------------------------------------------------------------------------
-
-
-# NOTE: THIS IS AN EXAMPLE FILE ONLY. IT IS NOT MEANT TO BE USED IN PRODUCTION.
-# YOU SHOULD PROVIDE YOUR OWN VALIDATION QUERIES.
-
-@prefix ies: <http://ies.data.gov.uk/ontology/ies#> .
-@prefix domain: <http://ies.data.gov.uk/ontology/ies-domain#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix void: <http://rdfs.org/ns/void#> .
+@prefix eco: <http://www.ebusiness-unibw.org/ontologies/eclass/5.1.4/#> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# Dataset Metadata
-[] a void:Dataset ;
-    dcterms:title "IES Building Sample Data"@en-GB ;
-    dcterms:description "Instance data for the IES Building ontology module"@en-GB ;
-    dcterms:created "20XX-XX-XX"^^xsd:date ;
-    dcterms:modified "20XX-XX-XX"^^xsd:date ;
-    dcterms:publisher "UK Department for Business and Trade"@en-GB ;
-    dcterms:rights "Crown Copyright"@en-GB ;
-    dcterms:dateCopyrighted "20XX"^^xsd:gYear ;
-    dcterms:language "en-GB" ;
-    #dcterms:conformsTo  [insert URI] .
+ex:158_Constable_Avenue a building:Building ;
+    ies:inLocation ex:Saffron_Walden .
 
-# Example Individuals
-# domain:exampleInstance a domain:ExampleClass ;
-#     rdfs:label "Example Instance"@en-GB ;
-#     domain:hasValue "Some value" ;
-#     domain:hasRelation domain:otherInstance .
+ex:160_Russell_Way a building:Building ;
+    ies:inLocation ex:Saffron_Walden .
+
+ex:Saffron_Walden a building:CivilParish .
+
+ex:158_Constable_Avenue_2025 a building:Building, ies:State ;
+    rdfs:comment "The state of 158 Constable Avenue that exists during 2025" ;
+    ies:isStateOf ex:158_Constable_Avenue ;
+    ies:inPeriod ex:year_2025 .
+
+ex:160_Russell_Way_2025 a building:Building, ies:State ;
+    rdfs:comment "The state of 160 Russell Way that exists during 2025" ;
+    ies:isStateOf ex:160_Russell_Way ;
+    ies:inPeriod ex:year_2025 .
+
+ex:158_Constable_Avenue_Household a building:FamilyHousehold ;
+    rdfs:comment "The household that consists of the Smiths in the period during which they reside at 158 Constable Avenue" .
+
+ex:160_Russell_Way_Household a building:FamilyHousehold ;
+    rdfs:comment "The household that consists of Bob and Helena Russell in the period during which they reside at 160 Russell Way" .
+
+ex:158_Constable_Avenue_Household_2025 a ies:OrganisationState ;
+    rdfs:comment "The state of the 158 Constable Avenue Smith household that exists during 2025" ;
+    ies:isState ex:158_Constable_Avenue_Household ;
+    ies:inPeriod ex:year_2025 ;
+    ies:residesIn ex:158_Constable_Avenue_2025 .
+
+ex:160_Russell_Way_Household_2025 a ies:OrganisationState ;
+    rdfs:comment "The state of the 160 Russell Way household that exists during 2025" ;
+    ies:isState ex:160_Russell_Way_Household ;
+    ies:inPeriod ex:year_2025 ;
+    ies:residesIn ex:160_Russell_Way_2025 .
+
+ex:Jack_Smith a ies:Person .
+
+ex:Jill_Smith a ies:Person .
+
+ex:year_2025 a ies:PeriodOfTime .
+
+ex:Jack_2025 a building:PersonStateWithRespiratoryDisease ;
+    rdfs:comment "The state of Jack that exists in 2025" ;
+    ies:isPartOf ex:158_Constable_Avenue_Household_2025 ;
+    ies:isState ex:Jack_Smith ;
+    ies:inPeriod ex:year_2025 .
+
+ex:Jill_2025 a ies:PersonState ;
+    rdfs:comment "The state of Jill that exists in 2025" ;
+    ies:isPartOf ex:158_Constable_Avenue_Household_2025 ;
+    ies:isState ex:Jill_Smith ;
+    ies:inPeriod ex:year_2025 .
+
+ex:Bob_Carpenter a ies:Person .
+
+ex:Bob_Carpenter_2025 a ies-ext:Member ;
+    rdfs:comment "The state of Bob Carpenter that exists during 2025" ;
+    ies:isStateOf ex:Bob_Carpenter ;
+    ies:isPartOf ex:160_Carpenter_Way_Household_2025 .
+
+ex:Helena_Carpenter a ies:Person .
+
+ex:Helena_Carpenter_2025 a ies-ext:Member, building:PersonStateSensitiveToColdSpaces ;
+    rdfs:comment "The state of Helena Carpenter that exists during 2025" ;
+    ies:isStateOf ex:Helena_Carpenter ;
+    ies:isPartOf ex:160_Russell_Way_Household_2025 ;
+    ies:isPartOf ex:Helena_Russell_Salary_2025 .
