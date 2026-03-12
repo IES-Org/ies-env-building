@@ -7,96 +7,38 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix econ: <http://informationexchangestandard.org/ont/ies/economy/> .
 
-# It should be defined in ies-ext. Review by a medical professional advised.
-building:PersonStateByHealthCondition a rdfs:Class ;
-   rdfs:label "Person State By Health Condition" ;
-   rdfs:comment "A ClassOfPersonState indicating the physical state of a person at a particular moment in their life. A health condition refers to the condition of the body due to the presence of an illness, which may be originated by a disease, exposure to ambient factors, genetic profile, injury, aging, or a combination of the above." ;
+#####################
+# Health Conditions #
+#####################
+
+building:ClassOfPersonStateByHealthCondition a rdfs:Class, ies:ClassOfClassOfElement ;
+   rdfs:label "Class Of Person State By Health Condition" ;
+   rdfs:comment "A class of person states that groups person states based on their health conditions, including physical or mental diseases, disorders, impairments, injuries, traumas, and risk states" ;
    rdfs:subClassOf ies:ClassOfPersonState .
 
-building:CardiovascularCondition
-   a rdfs:Class, building:PersonStateByHealthCondition ;
-   rdfs:label "Cardiovascular Condition" ;
-   rdfs:comment "A health condition caused by any disease affecting the heart or blood vessels." ;
-   # building:hasFlexEligibility building:MedicalReferralRoute ;
-   ies:isParticipantIn [
-      a econ:HousingBenefit
-   ] ;
-   econ:eligibleFor [
-      a building:MedicalReferralRoute
-   ];
+building:PersonStateSensitiveToColdSpaces a rdfs:Class, building:ClassOfPersonStateByHealthCondition ;
+   rdfs:label "Person State Sensitive To Cold Spaces" ;
+   rdfs:comment "A person state who is disposed to be adversely affected by living in cold spaces" ;
    rdfs:subClassOf ies:PersonState .
 
-building:RespiratoryDisease a rdfs:Class, building:PersonStateByHealthCondition ;
-   rdfs:label "Respiratory Disease" ;
-   rdfs:comment "A health condition caused by any disease affecting the organs and tissues that make breathing difficult." ;
-   ies:isParticipantIn [
-      a econ:HousingBenefit
-   ] ;
-   econ:eligibleFor [
-      a building:MedicalReferralRoute
-   ];
-   rdfs:subClassOf ies:PersonState .
+building:PersonStateWithCardiovascularCondition a rdfs:Class, building:ClassOfPersonStateByHealthCondition ;
+   rdfs:label "Person State With Cardiovascular Condition" ;
+   rdfs:comment "A person state who has a disease, a disorder, or a risk state that affects the functioning of their heart and/or their blood vessels" ;
+   rdfs:subClassOf building:PersonStateSensitiveToColdSpaces .
 
-building:LimitedMobility a rdfs:Class, building:PersonStateByHealthCondition ;
-   rdfs:label "Limited Mobility" ;
-   rdfs:comment "A health condition characterised by upper or lower limb loss or impairment, poor manual dexterity, and damage to one or multiple organs of the body." ;
-   ies:isParticipantIn [
-      a econ:HousingBenefit
-   ] ;
-   econ:eligibleFor [
-      a building:MedicalReferralRoute
-   ];
-   rdfs:subClassOf ies:PersonState .
+building:PersonStateWithRespiratoryDisease a rdfs:Class, building:ClassOfPersonStateByHealthCondition ;
+   rdfs:label "Person State With Respiratory Disease" ;
+   rdfs:comment "A person state who has a disease that affects their respiratory system, making their respiration difficult" ;
+   rdfs:subClassOf building:PersonStateSensitiveToColdSpaces .
 
-building:Immunosuppression a rdfs:Class, building:PersonStateByHealthCondition ;
-   rdfs:label "Immunosuppression" ;
-   rdfs:comment "A health condition characterised by a reduction of the activation or efficacy of the immune system." ;
-   ies:isParticipantIn [
-      a econ:HousingBenefit
-   ] ;
-   econ:eligibleFor [
-      a building:MedicalReferralRoute
-   ];
-   rdfs:subClassOf ies:PersonState .
+building:PersonStateWithLimitedMobility a rdfs:Class, building:ClassOfPersonStateByHealthCondition ;
+   rdfs:label "Person State With Limited Mobility" ;
+   rdfs:comment "A person state who has a reduced ability to move their body or parts of their body in the context of every-day activities" ;
+   rdfs:subClassOf building:PersonStateSensitiveToColdSpaces .
 
-building:Allergy a rdfs:Class, building:PersonStateByHealthCondition ;
-   rdfs:label "Allergy" ;
-   rdfs:comment "A health condition characterised by a mistaken and exaggerated immune response to a harmless allergen." ;
-   rdfs:subClassOf ies:PersonState .
-
-building:hasHealthCondition
-   a owl:ObjectProperty ;
-   rdfs:label "has Health Condition" ;
-   rdfs:comment "The physical condition by the respective Person at a stage (PersonState) in their life." ;
-   rdfs:domain ies:PersonState ;
-   rdfs:range building:PersonStateByHealthCondition ;
-   rdfs:subPropertyOf rdf:type .
-
-# This class should be a subclass of a more specific class covering and classifying policy, rule, law, etc.
-# This class was originally defined as a subclass of ies:EndToEndAgreement, but it
-# has been reclassified as a class of Economic Assistance.
-building:FlexEligibility a rdfs:Class ;
-   rdfs:label "Flex Eligibility" ;
-   rdfs:comment "The flexible eligibility (Flex) component of a scheme, allowing to identify and refer eligible consumers.";
-   rdfs:subClassOf econ:EconomicAssistanceCategory .
-
-building:HouseholdIncomeRoute a rdfs:Class ;
-   rdfs:label "Household Income Route" ;
-   rdfs:comment "An eligibility criterium for households based on a gross annual income.";
-   rdfs:subClassOf building:FlexEligibility .
-
-building:ProxyTargetingRoute a rdfs:Class ;
-   rdfs:label "Proxy Targeting Route" ;
-   rdfs:comment "An eligibility criterium for households that requires the customer to meet at least two of the proxies. The list of proxies is specified in the ECO4 Local Authority Administration Guidance.";
-   rdfs:subClassOf building:FlexEligibility .
-
-building:MedicalReferralRoute a rdfs:Class ;
-   rdfs:label "Medical Referral Route" ;
-   rdfs:comment "An eligibility criterium for households with a person suffering from a severe or long-term health condition, which is adversely affected by living in a cold home.";
-   rdfs:subClassOf building:FlexEligibility .
-
-building:BespokeTargetingRoute a rdfs:Class ;
-   rdfs:label "Bespoke Targeting Route" ;
-   rdfs:comment "A bespoke eligibility criterium for households, which gives local authorities the opportunity to propose new methods for identifying low-income and vulnerable consumers.";
-   rdfs:subClassOf building:FlexEligibility .
-
+building:PersonStateWithImmunosuppression a rdfs:Class, building:ClassOfPersonStateByHealthCondition ;
+   rdfs:label "Person State With Immunosuppression" ;
+   rdfs:comment """A person state whose immune system is characterised by a reduced activity or efficacy
+   
+Note: immunosuppression can be due either to natural causes - e.g. immunodeficiency disorders, aging - or to the use of immunosuppressive medications""" ;
+   rdfs:subClassOf building:PersonStateSensitiveToColdSpaces .
