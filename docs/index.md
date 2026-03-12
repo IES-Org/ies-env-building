@@ -16,19 +16,19 @@ This section provides user guides for implementing and utilising the IES Buildin
 
 ## Overview
 
-`ies-building` is a domain ontology within the Information Exchange Standard, `ies`, suite of ontologies.  The Information Exchange Standard (IES) is a UK Government initiative to support consistent, open, and interoperable data exchange. It provides a shared semantic foundation that enables public sector organisations to collaborate and integrate systems more effectively.
+`ies-env-building` is a domain ontology within the Information Exchange Standard, `ies`, suite of ontologies.  The Information Exchange Standard (IES) is a UK Government initiative to support consistent, open, and interoperable data exchange. It provides a shared semantic foundation that enables public sector organisations to collaborate and integrate systems more effectively.
 
 The standard is designed to be modular and extensible, with support for evolving domain-specific extensions led by diverse teams across government.
 
 ## Getting started
 
-By using `ies-building`, public sector teams can describe buildings and related assets in a way that is unambiguous, machine-readable, and aligned with other IES domains. This common semantic foundation helps reduce duplication, improves integration, and ensures that information about the built environment can be exchanged and reused reliably across departments and projects.
+By using `ies-env-building`, public sector teams can describe buildings and related assets in a way that is unambiguous, machine-readable, and aligned with other IES domains. This common semantic foundation helps reduce duplication, improves integration, and ensures that information about the built environment can be exchanged and reused reliably across departments and projects.
 
-To begin using the `ies-building` ontology:
+To begin using the `ies-env-building` ontology:
 
 **1.	Obtain the ontology files**
 
-* Download the latest release in [Turtle](./specification/ies-building.ttl), [RDF/XML](./specification/ies-building.xml), or [JSON-LD](./specification/ies-building.json-ld) format.
+* Download the latest release in [Turtle](./specification/ies-env-building.ttl), [RDF/XML](./specification/ies-env-building.xml), or [JSON-LD](./specification/ies-env-building.json-ld) format.
 
 **2.	Explore the core concepts**
 
@@ -52,7 +52,7 @@ By following these steps, you can start modelling building-related information i
 
 ## RDF Serializations
 
-The `ies-building` ontology is available in several RDF serialization formats, which can be found [here](./specification/index.md):
+The `ies-env-building` ontology is available in several RDF serialization formats, which can be found [here](./specification/index.md):
 
 * Turtle (.ttl): human-readable, compact, and easy for development or inspection.
 * RDF/XML (.rdf): more verbose, but widely supported by legacy tools.

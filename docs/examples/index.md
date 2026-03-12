@@ -4,7 +4,7 @@ This section provides practical examples demonstrating how to utilise the IES Bu
 
 ## Table of Contents
 
-- [IES Building Ontology Examples](#ies-building-ontology-examples)
+- [IES Building Ontology Examples](#ies-env-building-ontology-examples)
   - [Location identified by UK Postal Code with Geosparql geometry](#location-identified-by-uk-postal-code-with-geosparql-geometry)
   - [Site with geometry](#site-with-geometry)
   - [Space as part of a Site](#space-as-part-of-a-site)

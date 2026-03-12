@@ -14,7 +14,7 @@ In IES events play an important role in bringing various participants together. 
 
 ## Construction Projects
 
-`ies-building` provides a number of construction and improvement projects [^1] which are based on `ies:Event`.  The taxonomy of these are shown below:
+`ies-env-building` provides a number of construction and improvement projects [^1] which are based on `ies:Event`.  The taxonomy of these are shown below:
 
 - building:ConstructionProject
   - building:NewBuild
@@ -62,7 +62,7 @@ Notice how MyNewBoiler is the successor to MyOldBoiler and the states of MyMaiso
 
 ## Energy Performance Assessment
 
-IES provides `ies:Assessment` which is "An Event where an actor makes a subjective judgement against a thing.".  In `ies-building` we extend `ies:Assessment` with the following specialisations based on [UK Standard Assessment Procedure (SAP)](https://www.gov.uk/guidance/standard-assessment-procedure#:~:text=SAP%20was%20developed%20by%20the,The%20Home%20Energy%20Model):
+IES provides `ies:Assessment` which is "An Event where an actor makes a subjective judgement against a thing.".  In `ies-env-building` we extend `ies:Assessment` with the following specialisations based on [UK Standard Assessment Procedure (SAP)](https://www.gov.uk/guidance/standard-assessment-procedure#:~:text=SAP%20was%20developed%20by%20the,The%20Home%20Energy%20Model):
 
 - building:EnergyPerformanceAssessment
   - building:AssessConstructionMethod
@@ -112,7 +112,7 @@ These assertions are set out in the diagram below:
 
 When considering the energy performance of building units, the consumption of fuel to drive heating and lighting, and the subsequent emissions that result are important.
 
-`ies-building` introduces the `building:HeatingSystemOperation` event.  It is defined as "A technical system operation that consists in a heating system ...; the core participants of a heating system operation are the heating system ... itself and the energy carrier flow powering it".
+`ies-env-building` introduces the `building:HeatingSystemOperation` event.  It is defined as "A technical system operation that consists in a heating system ...; the core participants of a heating system operation are the heating system ... itself and the energy carrier flow powering it".
 
 Illustration 12 shows the operation of a heating system over a period of a year.
 

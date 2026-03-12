@@ -10,7 +10,7 @@ This repository contains the development artifacts for the IES Building ontology
 
 ## Table of Contents
 
-- [IES Building Ontology Module](#ies-building-ontology-module)
+- [IES Building Ontology Module](#ies-env-building-ontology-module)
 - [Repository Structure](#repository-structure)
 - [Licensing](#licensing)
 - [Attribution](#attribution)
@@ -40,7 +40,7 @@ This repository contains the development artifacts for the IES Building ontology
   - [sample-data](project/sample-data/) — Sample data in .json format.
 - [specification](specification/) — Complete specification.
   - [competencies](specification/competencies/) — Competency questions / use cases for IES Building Ontology.
-  - [ontology](specification/ontology/) — Location of the `ies-building.ttl` ontology.
+  - [ontology](specification/ontology/) — Location of the `ies-env-building.ttl` ontology.
 
 ## Licensing
 

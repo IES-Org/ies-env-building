@@ -1,6 +1,6 @@
 # Core Concepts
 
-`ies-building` extends the main `ies-common` ontology with concepts specific to human-made structures placed on earth.  The initial use case was Energy Performance Certificates (EPC) for private dwellings. This has been extended to cover commercial EPCs and ongoing development will extend the ontology for additional use cases, e.g. Emergency Planning.  Importantly every concept (class or property) is grounded in a higher-level `ies-common` class or property.  This ensures interoperability at the higher levels across *all* domain ontologies.
+`ies-env-building` extends the main `ies-common` ontology with concepts specific to human-made structures placed on earth.  The initial use case was Energy Performance Certificates (EPC) for private dwellings. This has been extended to cover commercial EPCs and ongoing development will extend the ontology for additional use cases, e.g. Emergency Planning.  Importantly every concept (class or property) is grounded in a higher-level `ies-common` class or property.  This ensures interoperability at the higher levels across *all* domain ontologies.
 
 Where it makes sense, some of the sample data can be directly expressed in `ies-common` classes or properties.  It is therefore essential to have a good working knowledge of `ies-common` itself, before continuing here.  See [Introduction to IES](https://github.com/IES-Org/ont-ies/blob/main/docs/user-guides/introduction.md).
 
@@ -36,7 +36,7 @@ Where it makes sense, some of the sample data can be directly expressed in `ies-
 
 IES is a four dimensional (4D) extensional ontology; meaning that the primary identity of a thing is its extent in spacetime; if two named things occupy the same physical space at the same time, then they are the same thing. See [Introduction to IES - pg 18](https://github.com/IES-Org/ont-ies/blob/main/docs/user-guides/introduction.md#space--time).  Detailed examples of 4D modelling can be found in the Introduction document above.
 
-In `ies-building` we follow IES patterns.  This means that most things we come across will be an element that exists in space and time, or a classification of an element.
+In `ies-env-building` we follow IES patterns.  This means that most things we come across will be an element that exists in space and time, or a classification of an element.
 
 ## Location
 
@@ -101,7 +101,7 @@ Notice how we include in the WKT string the reference to the appropriate coordin
 
 ## Extending `ies:Location`
 
-In `ies-building` we extend the concept of location in a few specific ways.  These are introduced in the diagram below:
+In `ies-env-building` we extend the concept of location in a few specific ways.  These are introduced in the diagram below:
 
 ![artificial features basic](../diagrams/rendered/artificial_feature_basic.png)
 
@@ -143,7 +143,7 @@ An `ies:Space` is defined as "An `ies:Location` that is a region of space-time p
 
 ![The real world is messy](../diagrams/rendered/real-world.jpeg)
 
-The real-world is messy and doesn't always fit into neat boxes.  In `ies-building` we provide classes and properties that when mixed and matched appropriately will provide sufficient semantic flexibility to meet most needs.
+The real-world is messy and doesn't always fit into neat boxes.  In `ies-env-building` we provide classes and properties that when mixed and matched appropriately will provide sufficient semantic flexibility to meet most needs.
 
 `ies:ArtificialFeature` introduced earlier is the main class for expressing these ideas.  Here we mainly concern ourselves with buildings, building units, and the envelopes that enclose them.  This basic arrangement is shown in the diagram below.
 
@@ -191,7 +191,7 @@ Notice that were this data in a rdf triple-store with a `geosparql` engine, we c
 
 ## Building Units
 
-Many buildings are sub-divided into smaller units.  In residential, each unit typically houses a single household, in commercial each unit typically houses a single company.  The term we use in `ies-building` for this is `building:BuildingUnit`: "An `ies:ArtificialFeature` that is a discrete, functionally independent subdivision of a `building:Building` capable of separate occupation or use".
+Many buildings are sub-divided into smaller units.  In residential, each unit typically houses a single household, in commercial each unit typically houses a single company.  The term we use in `ies-env-building` for this is `building:BuildingUnit`: "An `ies:ArtificialFeature` that is a discrete, functionally independent subdivision of a `building:Building` capable of separate occupation or use".
 
 The simplest way to understand this is that it is the unit that is rented or sold in real estate transactions.  This gives us a mechanism to split and recombine different units typical of the flexibility required for the changing needs within a single structure.  For example, a large house that is converted into four residential units and then subsequently two of them are recombined. [^5]
 
@@ -239,7 +239,7 @@ The envelope of The ground floor flat is different from the envelope of the whol
 
 ![Illustration 6a](../diagrams/rendered/illustration6a_diagram.png)
 
-In `ies-building` we define `building:Envelope` as "An `ies:ArtificialFeature` that is the physical boundary separating the internal Spaces of a Building or BuildingUnit from the external environment or from adjacent spaces. An Envelope is composed of various built elements including Walling, Roofing, Flooring, Flooring-CeilingWork, Glazing, and DoorWork[^6], which are related to the Envelope using `ies:isPartOf`".
+In `ies-env-building` we define `building:Envelope` as "An `ies:ArtificialFeature` that is the physical boundary separating the internal Spaces of a Building or BuildingUnit from the external environment or from adjacent spaces. An Envelope is composed of various built elements including Walling, Roofing, Flooring, Flooring-CeilingWork, Glazing, and DoorWork[^6], which are related to the Envelope using `ies:isPartOf`".
 
 [^6]: We prefer the terms walling, roofing, etc to wall, roof, etc because these classes represent envelope components in aggregate, where the number and arrangement of individual walls, roofs, or floors is unknown. This allows us to describe properties at this aggregate level (e.g., "the walling has cavity insulation") rather than for specific walls.
     

@@ -14,8 +14,8 @@ In order to reproduce the results here you need to get the following files into 
 
 **Ontology files**
 
-- [ies-building-classification.ttl](../specification/ies-building-classification.ttl)
-- [ies-building.ttl](../specification/ies-building.ttl)
+- [ies-env-building-classification.ttl](../specification/ies-env-building-classification.ttl)
+- [ies-env-building.ttl](../specification/ies-env-building.ttl)
 
 **Sample data files**
 

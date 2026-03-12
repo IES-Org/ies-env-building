@@ -151,7 +151,7 @@ ies:ClassOfSiteByFunction a rdfs:Class ;
 
 ies:Site ies:powertype ies:ClassOfSiteByFunction .
 
-# Classification level (in ies-building-classification.ttl)
+# Classification level (in ies-env-building-classification.ttl)
 blg-class:Hospital a rdfs:Class, ies:ClassOfSiteByFunction ;
     rdfs:label "Hospital"@en-gb ;
     rdfs:comment "A `ies:Site` that contains healthcare facilities..."@en-gb ;
@@ -191,15 +191,15 @@ OS NGD Site features map to `ies:Site` with appropriate `ClassOfSiteByFunction` 
 
 OS NGD Structure features map to either:
 
-- **Primary types** in `ies-building.ttl` (e.g., `building:Bridge`, `building:Pylon`) — for fundamental physical structure types that describe **what something IS**
-- **Orthogonal classifications** in `ies-building-classification.ttl` (e.g., `blg-class:DerelictStructure`) — for categorisations by **use** or **state** that can be applied to any structure
+- **Primary types** in `ies-env-building.ttl` (e.g., `building:Bridge`, `building:Pylon`) — for fundamental physical structure types that describe **what something IS**
+- **Orthogonal classifications** in `ies-env-building-classification.ttl` (e.g., `blg-class:DerelictStructure`) — for categorisations by **use** or **state** that can be applied to any structure
 
 | OS NGD Description             | IES Type                                 | Location          | Collection                  |
 | ------------------------------ | ---------------------------------------- | ----------------- | --------------------------- |
-| Electricity Pylon              | `building:Pylon`                       | ies-building.ttl  | str-fts-structure-3         |
-| Electricity Support Pole(s)    | `building:ElectricitySupportPole`      | ies-building.ttl  | str-fts-structurepoint-1    |
-| Electricity Transmission Lines | `building:ElectricityTransmissionLine` | ies-building.ttl  | str-fts-structureline-1     |
-| Bridge                         | `building:Bridge`                      | ies-building.ttl  | str-fts-compoundstructure-2 |
+| Electricity Pylon              | `building:Pylon`                       | ies-env-building.ttl  | str-fts-structure-3         |
+| Electricity Support Pole(s)    | `building:ElectricitySupportPole`      | ies-env-building.ttl  | str-fts-structurepoint-1    |
+| Electricity Transmission Lines | `building:ElectricityTransmissionLine` | ies-env-building.ttl  | str-fts-structureline-1     |
+| Bridge                         | `building:Bridge`                      | ies-env-building.ttl  | str-fts-compoundstructure-2 |
 | Leisure Pier                   | `ies:Pier`                             | ies-extension.ttl | str-fts-compoundstructure-2 |
 
 **Note on Geometry Collections**: OS NGD provides the same conceptual type (e.g., a pylon) across different geometry collections (structure-3 for polygons, structurepoint-1 for points). These map to the **same** IES class — the geometry is recorded separately via `ies:hasGeometry`.

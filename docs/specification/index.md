@@ -3,12 +3,15 @@
 This section contains the complete specification of the Information Exchange Standard (IES) Building ontology, including all class and property definitions, diagrams, and explanatory material.
 
 ---
+
 ## Table of contents
+
 - [Background](#background)
 - [Source Ontologies](#source-ontologies)
 - [Available Formats](#available-formats)
-  - [ies-building](#ies-building)
+  - [ies-env-building](#ies-env-building)
 - [Related Documentation](#related-documentation)
+
 ---
 
 ## Background
@@ -26,19 +29,19 @@ All original ontologies are found in {RepoRoot}/specification/ontology. All docu
 
 The ontology consists of 2 files:
 
-[ies-building](ies-building-alpha.ttl): The main domain ontology
+[ies-env-building](ies-env-building-alpha.ttl): The main domain ontology
 
-[ies-building-classification](ies-building-classification-alpha.ttl): A classification layer that follows the `ies:powertype` pattern.  It can be though of as "built-in" classifications.  This file can be modified or replaced in settings that require different classification schemes.
+[ies-env-building-classification](ies-env-building-classification-alpha.ttl): A classification layer that follows the `ies:powertype` pattern.  It can be though of as "built-in" classifications.  This file can be modified or replaced in settings that require different classification schemes.
 
 ## Available Formats
 
-### ies-building
+### ies-env-building
 
-- [turtle](./ies-building-alpha.ttl)
-- [json-ld](./ies-building.json-ld)
-- [n3](./ies-building.n3)
-- [nt](./ies-building.nt)
-- [xml](./ies-building.xml)
+- [turtle](./ies-env-building-alpha.ttl)
+- [json-ld](./ies-env-building.json-ld)
+- [n3](./ies-env-building.n3)
+- [nt](./ies-env-building.nt)
+- [xml](./ies-env-building.xml)
 
 ## Related Documentation
 

@@ -6,7 +6,7 @@ Consider the following diagram from [properties.md](properties.md) which shows a
 
 ![illustration 11](../diagrams/rendered/illustration11_diagram.png)
 
-All diagrams have containers for each namespace.  Here you see all four containers: `ies-common`,  `ies-building`- this ontology, `classification` in this domain, and sample `data`.
+All diagrams have containers for each namespace.  Here you see all four containers: `ies-common`,  `ies-env-building`- this ontology, `classification` in this domain, and sample `data`.
 
 The legend below highlights the way in which the diagram can be interpreted:
 

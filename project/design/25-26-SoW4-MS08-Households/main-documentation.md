@@ -190,7 +190,7 @@ It is important to stress that these solutions do not constitute yet a comprehen
 
 ### 4.3 Counting Members
 
-There are various purposes for which users might need to say how many members an organisation has; furthemore, they might need to say how many members of a certain category an organisation has. An antecedent is offered by a pattern that has already been used in `ies-building` for representing the number of parts of a bulding that belong to a given type - for example, the number of storeys of a building. This pattern relies on the class `ies:FiniteClassOfElement` and the relation `ies:finiteMembershipCount`:
+There are various purposes for which users might need to say how many members an organisation has; furthemore, they might need to say how many members of a certain category an organisation has. An antecedent is offered by a pattern that has already been used in `ies-env-building` for representing the number of parts of a bulding that belong to a given type - for example, the number of storeys of a building. This pattern relies on the class `ies:FiniteClassOfElement` and the relation `ies:finiteMembershipCount`:
 
 ```
 ex:StoreysOfNapoleonsLandingIn2010 a rdfs:Class, ies:FiniteClassOfElement ;

@@ -4,9 +4,9 @@ This section contains the complete specification of the Information Exchange Sta
 
 ---
 
-Please follow this [link](./ies-building/INDEX.md) to see a complete list of classes and object properties defined in the ontology.
+Please follow this [link](./ies-env-building/INDEX.md) to see a complete list of classes and object properties defined in the ontology.
 
-Please follow this [link](./ies-building-classification/INDEX.md) to see a complete list of classifications defined in the ontology.
+Please follow this [link](./ies-env-building-classification/INDEX.md) to see a complete list of classifications defined in the ontology.
 
 
 ---
