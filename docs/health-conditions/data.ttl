@@ -54,13 +54,13 @@ ex:Jill_Smith a ies:Person .
 
 ex:year_2025 a ies:PeriodOfTime .
 
-ex:Jack_2025 a building:PersonStateWithRespiratoryDisease ;
+ex:Jack_2025 a ies-ext:Member, building:PersonStateWithRespiratoryDisease ;
     rdfs:comment "The state of Jack that exists in 2025" ;
     ies:isPartOf ex:158_Constable_Avenue_Household_2025 ;
     ies:isState ex:Jack_Smith ;
     ies:inPeriod ex:year_2025 .
 
-ex:Jill_2025 a ies:PersonState ;
+ex:Jill_2025 a ies-ext:Member ;
     rdfs:comment "The state of Jill that exists in 2025" ;
     ies:isPartOf ex:158_Constable_Avenue_Household_2025 ;
     ies:isState ex:Jill_Smith ;
