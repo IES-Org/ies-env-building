@@ -22,12 +22,12 @@ As usual in IES extensions, having a meta-class will be useful for constructing 
 ```
 SELECT ?resident ?health_condition
 WHERE {
-   ?resident a ies:PersonState .
-   ?resident ies:isPartOf ?household .
-   ?household ies:residesIn ?building_unit .
+   ?resident a ies:Person .
+   ?state ies:residesIn ?resident .
+   ?state ies:isPartOf ?household_state .
+   ?household_state ies:residesIn ?building_unit .
    ?building_unit ies:isStateOf ex:158_Constable_Avenue .
    ?building_unit ies:inPeriod ex:year_2025 .
-   ?state ies:isStateOf ?resident .
    ?state a ?health_condition .
    ?health_condition a building:ClassOfPersonStateByHealthCondition .
 }
