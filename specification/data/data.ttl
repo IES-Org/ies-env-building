@@ -54,13 +54,13 @@ ex:Jill_Smith a ies:Person .
 
 ex:year_2025 a ies:PeriodOfTime .
 
-ex:Jack_2025 a building:PersonStateWithRespiratoryDisease ;
+ex:Jack_2025 a ies-ext:Member, building:PersonStateWithRespiratoryDisease ;
     rdfs:comment "The state of Jack that exists in 2025" ;
     ies:isPartOf ex:158_Constable_Avenue_Household_2025 ;
     ies:isState ex:Jack_Smith ;
     ies:inPeriod ex:year_2025 .
 
-ex:Jill_2025 a ies:PersonState ;
+ex:Jill_2025 a ies-ext:Member ;
     rdfs:comment "The state of Jill that exists in 2025" ;
     ies:isPartOf ex:158_Constable_Avenue_Household_2025 ;
     ies:isState ex:Jill_Smith ;
@@ -75,8 +75,7 @@ ex:Bob_Carpenter_2025 a ies-ext:Member ;
 
 ex:Helena_Carpenter a ies:Person .
 
-ex:Helena_Carpenter_2025 a ies-ext:Member, building:PersonStateSensitiveToColdSpaces ;
+ex:Helena_2025 a ies-ext:Member, building:PersonStateSensitiveToColdSpaces ;
     rdfs:comment "The state of Helena Carpenter that exists during 2025" ;
     ies:isStateOf ex:Helena_Carpenter ;
-    ies:isPartOf ex:160_Russell_Way_Household_2025 ;
-    ies:isPartOf ex:Helena_Russell_Salary_2025 .
+    ies:isPartOf ex:160_Russell_Way_Household_2025 .
