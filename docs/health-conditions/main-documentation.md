@@ -59,6 +59,10 @@ The triple above says that the state of Jack that exists in 2025 has a respirato
 
 We have seen the main requirement for this ontology development is to enable us to represent residents who are sensitive to living in a cold home: therefore, this concept needs to be addressed directly. In the context of IES and its domain extensions, it's preferable to avoid talking of *homes*, since there is no such class as `building:Home` in the ontology of buildings. To rely as much as possible on pre-existing classes, we propose rather to talk of *spaces*: in the ontology of buildings, the class `building:Space` encompasses - among the others - all the interiors of dwellings. Like for other health conditions, we propose to use the a nomenclature that reminds users that it's a class of person states: with this in mind, we propose to define the class `building:PersonStateSensitiveToColdSpaces`; since it groups person states based on their health conditions, this class will also be an instance of the meta-class `building:ClassOfPersonStateByHealthCondition`. 
 
+![alt text](health_conditions_taxonomy.png)
+
+![alt text](health_conditions_with_metaclasses.png)
+
 For the sake of phrasing an adequate definition, it's important to observe that a person (state) being sensitive to living in a cold home does not consist in them being actually affected by living in a cold home; in fact, if they are lucky, they will be spared from that. Sensitivity and vulnerability are not manifest qualities but rather *dispositions*: a person (state) being sensitive to live in cold spaces consists in them being disposed to be adversely affected by living in cold spaces.
 
 The ECO4 Guidance lists four "umbrella conditions" that make people sensitive to living in a cold home, which are the conditions that we have modelled as classes in the previous section. Since *every* person state who has one of those four conditions is sensitive to living in cold spaces, we propose to treat each of those four classes as a subclass of `building:PersonStateSensitiveToColdSpaces`. It's important to notice that the guidance documents says that the health conditions making people sensitive to cold homes "may fall" under one of those four umbrella conditions; this phrasing suggests that the list is not meant to be exhaustive. To stay on the cautious side, we should (i) stay open to the addition of further subclasses of `building:PersonStateSensitiveToColdSpaces`, and (ii) acknowledging that we might be told that a person (state) is adversely affected by cold spaces without being given any more specific information about their conditions. 
@@ -74,3 +78,5 @@ ex:Helena_2025 a building:PersonStateSensitiveToColdSpaces .
 ```
 
 The first triple say that the state of Jack that exists in 2025 has a respiratory disease; since `building:PersonStateWithRespiratoryDisease` is a subclass of `building:PersonStateSensitiveToColdSpaces`, the triple entails that the state of Jack is also sensitive to living in cold spaces. By contrast, the second triple only says the state of Helena that exists in 2025 is sensitive to living in cold spaces, without ascribing her any more specific health condition. Both patterns are legit and can be appropriate, depending on the information that we have on this or that particular case.
+
+![alt text](jack_and_helena_health_conditions.png)
