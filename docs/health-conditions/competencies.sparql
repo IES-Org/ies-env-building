@@ -1,3 +1,4 @@
+PREFIX : <workspace:/specification/competencies/competency.sparql#>
 PREFIX building: <http://informationexchangestandard.org/ont/ies/building/>
 PREFIX dct: <http://purl.org/dc/terms/>
 PREFIX dcterms: <http://purl.org/dc/terms/>
@@ -17,12 +18,12 @@ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 SELECT ?resident ?health_condition
 WHERE {
-   ?resident a ies:PersonState .
-   ?resident ies:isPartOf ?household .
-   ?household ies:residesIn ?building_unit .
+   ?resident a ies:Person .
+   ?state ies:residesIn ?resident .
+   ?state ies:isPartOf ?household_state .
+   ?household_state ies:residesIn ?building_unit .
    ?building_unit ies:isStateOf ex:158_Constable_Avenue .
    ?building_unit ies:inPeriod ex:year_2025 .
-   ?state ies:isStateOf ?resident .
    ?state a ?health_condition .
    ?health_condition a building:ClassOfPersonStateByHealthCondition .
 }
@@ -31,9 +32,10 @@ WHERE {
 
 SELECT ?resident
 WHERE {
-   ?resident a ies:PersonState .
-   ?resident ies:isPartOf ?household .
-   ?household ies:residesIn ?building_unit .
+   ?resident a ies:Person .
+   ?state ies:isStateOf ?resident .
+   ?state ies:isPartOf ?household_state .
+   ?household_state ies:residesIn ?building_unit .
    ?building_unit ies:isStateOf ex:160_Russell_Way .
    ?building_unit ies:inPeriod ex:year_2025 .
    ?state a building:PersonStateSensitiveToColdSpaces .
@@ -44,12 +46,12 @@ WHERE {
 
 SELECT ?resident ?health_condition
 WHERE {
-   ?resident a ies:PersonState .
-   ?resident ies:isPartOf ?household .
-   ?household ies:residesIn ?building_unit .
+   ?resident a ies:Person .
+   ?state ies:isStateOf ?resident .
+   ?state ies:isPartOf ?household_state .
+   ?household_state ies:residesIn ?building_unit .
    ?building_unit ies:isStateOf ex:158_Constable_Avenue .
    ?building_unit ies:inPeriod ex:year_2025 .
-   ?state ies:isStateOf ?resident .
    ?state a ?health_condition .
    ?health_condition a building:ClassOfPersonStateByHealthCondition .
    ?health_condition rdfs:subClassOf building:PersonStateSensitiveToColdSpaces .
