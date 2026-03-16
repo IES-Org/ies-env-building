@@ -469,3 +469,8 @@
 - [building:isSecondarilyOperableWith](./building_isSecondarilyOperableWith.md)
 - [building:isServicedBy](./building_isServicedBy.md)
 - [building:residesIn](./building_residesIn.md)
+
+
+---
+
+*© Crown Copyright 2020-2026*

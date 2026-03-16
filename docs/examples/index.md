@@ -2,6 +2,42 @@
 
 This section provides practical examples demonstrating how to utilise the IES Building Ontology for various applications in building management, energy analysis, and smart building systems.
 
+## Table of Contents
+
+- [IES Building Ontology Examples](#ies-env-building-ontology-examples)
+  - [Location identified by UK Postal Code with Geosparql geometry](#location-identified-by-uk-postal-code-with-geosparql-geometry)
+  - [Site with geometry](#site-with-geometry)
+  - [Space as part of a Site](#space-as-part-of-a-site)
+  - [A Building as part of the Site and Postal Code](#a-building-as-part-of-the-site-and-postal-code)
+  - [A Building&#39;s 2d representation (footprint)](#a-buildings-2d-representation-footprint)
+  - [An enclosed space that is part of a building](#an-enclosed-space-that-is-part-of-a-building)
+  - [A building changing to have four residential apartments](#a-building-changing-to-have-four-residential-apartments)
+  - [The envelope of a building and the envelope of an apartment](#the-envelope-of-a-building-and-the-envelope-of-an-apartment)
+  - [Shared walling between two building units](#shared-walling-between-two-building-units)
+  - [Access to a structure](#access-to-a-structure)
+  - [Adding a new storey to a building](#adding-a-new-storey-to-a-building)
+  - [Size and type of roofing material](#size-and-type-of-roofing-material)
+  - [A gas boiler at a maisonette](#a-gas-boiler-at-a-maisonette)
+  - [Measuring carbon emissions](#measuring-carbon-emissions)
+  - [Replacing a boiler](#replacing-a-boiler)
+  - [A pitched roof with 200mm loft insulation](#a-pitched-roof-with-200mm-loft-insulation)
+  - [A domestic UK Energy Performance Certificate of Class C with an 73 Environmental Impact](#a-domestic-uk-energy-performance-certificate-of-class-c-with-an-73-environmental-impact)
+- [OS National Geographic Database (OS NGD) Integration Examples](#os-national-geographic-database-os-ngd-integration-examples)
+  - [Phase 1A: Structure and Building Patterns](#phase-1a-structure-and-building-patterns)
+    - [Site Classification Examples](#site-classification-examples)
+      - [Hotel Site (Old Park Hotel)](#hotel-site-old-park-hotel)
+      - [Public Park (Puckpool Park)](#public-park-puckpool-park)
+      - [Country Park (Fort Victoria Country Park)](#country-park-fort-victoria-country-park)
+      - [Industrial Park (Langbridge Business Centre)](#industrial-park-langbridge-business-centre)
+      - [Fire Station (Freshwater Fire Station)](#fire-station-freshwater-fire-station)
+      - [Electricity Substation (Shanklin Minor Substation)](#electricity-substation-shanklin-minor-substation)
+      - [Solar Power Facility (Newtown Solar Farm)](#solar-power-facility-newtown-solar-farm)
+      - [Wastewater Treatment Works (Sandown)](#wastewater-treatment-works-sandown)
+    - [Physical Structure Examples](#physical-structure-examples)
+      - [Transmission Pylon (Wootton)](#transmission-pylon-wootton)
+      - [Bridge (Newtown Bridge)](#bridge-newtown-bridge)
+      - [Pier (Ryde Pier)](#pier-ryde-pier)
+
 ## Location identified by UK Postal Code with Geosparql geometry
 
 ```
@@ -247,4 +283,7 @@ These examples demonstrate the pattern where a feature is typed directly as a ph
 
 [Link](../examples/ex-osngd-pier.ttl)
 
+
 ---
+
+*© Crown Copyright 2020-2026*

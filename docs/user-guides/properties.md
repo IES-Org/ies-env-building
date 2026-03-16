@@ -1,12 +1,24 @@
-# Various properties in ies-building
+# Various properties in ies-env-building
 
-`ies-building` follows the IES pattern of using class instances instead of properties for properties that are at the intrinsic of the Element; like Mass or Volume.  Instead of saying "Bob hasHairColour 'red'", we prefer: "There is a state of Bob's hair when it is an instance of RedThings".
+`ies-env-building` follows the IES pattern of using class instances instead of properties for properties that are at the intrinsic of the Element; like Mass or Volume.  Instead of saying "Bob hasHairColour 'red'", we prefer: "There is a state of Bob's hair when it is an instance of RedThings".
 
 In other cases we establish relationships and utilise `qudt` for units and quantities.
 
+---
+
+## Table of Contents
+
+- [Counting Things](#counting-things)
+  - [Number of Storeys](#number-of-storeys)
+- [Measuring Things](#measuring-things)
+  - [Roof Area](#roof-area)
+- [Object Properties](#object-properties)
+
+---
+
 ## Counting Things
 
-The `ies-building` original requirements set out two properties that were a count of some kind: Number Of Storeys (of a Building), and Number of Open Fireplaces.  We illustrate here the IES approach using `ies:FiniteClassOfElement` and the IES property `ies:finiteMembershipCount` to counting things.  More details can be found in the IES documentation.
+The `ies-env-building` original requirements set out two properties that were a count of some kind: Number Of Storeys (of a Building), and Number of Open Fireplaces.  We illustrate here the IES approach using `ies:FiniteClassOfElement` and the IES property `ies:finiteMembershipCount` to counting things.  More details can be found in the IES documentation.
 
 ### Number of Storeys
 
@@ -55,4 +67,3 @@ For example, consider a building unit that has a mains gas boiler.  The rdf snip
 [Link](../examples/illustration11.ttl)
 
 ![Illustration 11](../diagrams/rendered/illustration11_diagram.png)
-

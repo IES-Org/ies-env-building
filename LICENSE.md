@@ -1,24 +1,22 @@
 # NDTP InnerSource License
 
-**Repository:** `IES Building Ontology Module`   
-**Description:** `Defines the licensing terms for the code and documentation in this repository.`  
-
----
+**Repository:** `Information Exchange Standard (IES) Building`  
+**Description:** `Defines the licensing terms for the code and documentation in this repository.`
 
 ## Version
 
-**NDTP InnerSource License – Version 1.0**  
-**Issued by:** National Digital Twin Programme (NDTP)  
+**NDTP InnerSource License – Version 1.0**
+**Issued by:** National Digital Twin Programme (NDTP)
 **Effective Date:** 9 July 2025
 
 ---
 
 ## Copyright
 
-© Crown Copyright 2025.  
+© Crown Copyright 2025.
 This work has been developed by the **National Digital Twin Programme (NDTP)** and is legally attributed to the **Department for Business and Trade (UK)** as the governing entity.
 
-This repository is **not open source**.  
+This repository is **not open source**.
 Its contents are licensed under the terms of this **NDTP InnerSource License**, unless and until it is formally published under an approved open source licence by the NDTP Management Team.
 
 ---
@@ -31,8 +29,7 @@ This repository supports InnerSource development practices within the NDTP. It e
 
 ## 2. Licensing Status
 
-This work is **not licensed under an open source licence**.  
-It must not be published, distributed, sublicensed, or shared externally without the **explicit, written approval** of the NDTP Management Team.
+This work is **not licensed under an open source licence**.It must not be published, distributed, sublicensed, or shared externally without the **explicit, written approval** of the NDTP Management Team.
 
 > The NDTP InnerSource Licence permits internal collaboration only. No part of this repository may be used or disclosed beyond the authorised delivery context.
 
@@ -87,8 +84,8 @@ All actions will be escalated to the NDTP Management Team for appropriate handli
 
 For all enquiries regarding licensing, publication status, or contributor rights, please contact:
 
-**NDTP Management Team**  
-Department for Business and Trade (UK)  
+**NDTP Management Team**
+Department for Business and Trade (UK)
 NDTP@BUSINESSANDTRADE.GOV.UK
 
 ---

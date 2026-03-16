@@ -2,6 +2,39 @@
 
 This document describes the Site and Facility types added in Phase 1A to support OS NGD compatibility for VISTA. These are now modelled as **primary types** (subclasses of `ies:ArtificialFeature` or `ies:GeographicFeature`) rather than orthogonal classifications.
 
+---
+
+## Table of Contents
+- [Naming Conventions](#naming-conventions)
+- [Design Decision: Primary Types vs Classifications](#design-decision-primary-types-vs-classifications)
+- [Site and Facility Types](#site-and-facility-types)
+    - [Healthcare](#healthcare)
+    - [Education](#education)
+    - [Utility Infrastructure](#utility-infrastructure)
+    - [Energy Generation](#energy-generation)
+    - [Emergency Services](#emergency-services)
+    - [Community and Leisure](#community-and-leisure)
+    - [Transport](#transport)
+    - [Agriculture](#agriculture)
+    - [Commercial/Industrial](#commercialindustrial)
+    - [Maritime](#maritime)
+- [Natural Features](#natural-features)
+- [Physical Structure Types](#physical-structure-types)
+    - [Pattern](#pattern)
+    - [Pre-existing Structure Types (in ies-env-building.ttl / ies-extension.ttl)](#pre-existing-structure-types-in-ies-env-buildingttl--ies-extensionttl)
+    - [Phase 1A Physical Structure Types (in ies-env-building.ttl)](#phase-1a-physical-structure-types-in-ies-env-buildingttl)
+        - [Utility Infrastructure](#utility-infrastructure)
+        - [Storage Structures](#storage-structures)
+        - [Transport Infrastructure](#transport-infrastructure)
+- [Instance Pattern](#instance-pattern)
+- [Orthogonal Structure Classifications](#orthogonal-structure-classifications)
+    - [By Use](#by-use)
+    - [By Physical State](#by-physical-state)
+- [OS NGD Feature Collection Mapping](#os-ngd-feature-collection-mapping)
+- [Type Hierarchy Summary](#type-hierarchy-summary)
+- [VISTA Integration](#vista-integration)
+
+---
 ## Naming Conventions
 
 The following conventions apply to Phase 1A types:
@@ -21,7 +54,7 @@ In earlier versions, site and facility types were modelled as orthogonal classif
 
 ## Site and Facility Types
 
-All site and facility types are now defined in `ies-building.ttl` as direct subclasses of `ies:ArtificialFeature`.
+All site and facility types are now defined in `ies-env-building.ttl` as direct subclasses of `ies:ArtificialFeature`.
 
 ### Healthcare
 
@@ -132,7 +165,7 @@ Natural geographic features are modelled as subclasses of `ies:GeographicFeature
 
 ## Physical Structure Types
 
-Physical structure types describe **what something physically IS**. They are defined in `ies-building.ttl` as direct subclasses of `ies:ArtificialFeature`, following the same pattern as existing types like `building:Bridge`, `building:Tower`, and `building:Gate`.
+Physical structure types describe **what something physically IS**. They are defined in `ies-env-building.ttl` as direct subclasses of `ies:ArtificialFeature`, following the same pattern as existing types like `building:Bridge`, `building:Tower`, and `building:Gate`.
 
 ### Pattern
 
@@ -145,14 +178,14 @@ building:Pylon a rdfs:Class ;
     rdfs:subClassOf ies:ArtificialFeature .
 ```
 
-### Pre-existing Structure Types (in ies-building.ttl / ies-extension.ttl)
+### Pre-existing Structure Types (in ies-env-building.ttl / ies-extension.ttl)
 
 | IES Class | OS NGD Description | Collection | Location |
 |-----------|-------------------|------------|----------|
-| `building:Bridge` | Bridge | str-fts-compoundstructure-2 | ies-building.ttl |
+| `building:Bridge` | Bridge | str-fts-compoundstructure-2 | ies-env-building.ttl |
 | `ies:Pier` | Leisure Pier | str-fts-compoundstructure-2 | ies-extension.ttl |
 
-### Phase 1A Physical Structure Types (in ies-building.ttl)
+### Phase 1A Physical Structure Types (in ies-env-building.ttl)
 
 These types were added in Phase 1A to support VISTA's OS NGD integration requirements.
 
@@ -209,7 +242,7 @@ ex:Fairwinds a building:Building,            # Primary type: WHAT it is
 
 ## Orthogonal Structure Classifications
 
-Orthogonal classifications describe **how a structure is USED** or **what STATE it is in**. They remain in `ies-building-classification.ttl` using the `building:ClassOfStructureByUse` and `building:ClassOfStructureByPhysicalState` dimensions.
+Orthogonal classifications describe **how a structure is USED** or **what STATE it is in**. They remain in `ies-env-building-classification.ttl` using the `building:ClassOfStructureByUse` and `building:ClassOfStructureByPhysicalState` dimensions.
 
 ### By Use
 
@@ -218,7 +251,7 @@ Orthogonal classifications describe **how a structure is USED** or **what STATE 
 | `blg-class:ResidentialStructure` | Structures used for residential purposes |
 | `blg-class:EducationStructure` | Structures used for educational purposes |
 | `blg-class:UtilitiesAndEnvironmentalProtectionStructure` | Structures used for utilities or environmental protection |
-| ... | (see ies-building-classification.ttl for full list) |
+| ... | (see ies-env-building-classification.ttl for full list) |
 
 ### By Physical State
 
@@ -268,7 +301,7 @@ ies:GeographicFeature (in ies-common.ttl)
     └── building:CountryPark           (primary type - natural feature)
     └── building:NatureReserve         (primary type - natural feature)
 
-ies:Structure (orthogonal classifications in ies-building-classification.ttl)
+ies:Structure (orthogonal classifications in ies-env-building-classification.ttl)
     └── blg-class:ResidentialStructure     (orthogonal - how it's USED)
     └── blg-class:EducationStructure       (orthogonal - how it's USED)
     └── blg-class:CompletedStructure       (orthogonal - what STATE it's in)
