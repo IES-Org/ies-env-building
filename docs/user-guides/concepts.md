@@ -216,7 +216,7 @@ Notice the use of `ies:successorTo` to give the order of the states of the build
 In this illustration we do not work with classes like "care home" or "residential dwelling".  These details are provided later in the section on classification.  This means that in the example above, the triples
 
 ```
-@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/env/building/> .
 @prefix ex: <http://example.com/> .
 
 ex:DuryCareHome a building:Building .

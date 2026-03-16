@@ -214,10 +214,10 @@ When creating instance data from OS NGD, follow this pattern:
 
 ```turtle
 @prefix data: <http://example.org/data/> .
-@prefix blg-class: <http://informationexchangestandard.org/ont/ies/building-classification/> .
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/env/building-classification/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies/extension/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
-@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/env/building/> .
 
 # Site instance from OS NGD
 # Note: Only type as the specific class, not also the parent class
