@@ -1,0 +1,23 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "EnergyPerformanceBand" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "EnergyPerformanceAssessmentResult" << (C,#ccccff) rdfsClass >> #daafff;text:000000
+class "assessedInEnergyPerformanceBand" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
+note bottom of "assessedInEnergyPerformanceBand": 'label:\nassessed In Energy Performance Band'
+note bottom of "assessedInEnergyPerformanceBand": 'comment:\nAn `ies:relationship` that relates a\n`building:EnergyPerformanceAssessmentResult` to the\n`building:EnergyPerformanceBand` which was allocated as\nduring the `building:EnergyPerformanceAssessment`'
+}
+package ies {
+class "relationship" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
+}
+package http {
+class "ObjectProperty" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"assessedInEnergyPerformanceBand" -[#black]up-> "EnergyPerformanceBand" : "<<rdfsRange>>"
+"assessedInEnergyPerformanceBand" -[#black]up-> "relationship" : ""rdfs:subPropertyOf""
+"assessedInEnergyPerformanceBand" -[#black]up-> "EnergyPerformanceAssessmentResult" : "<<rdfsDomain>>"
+"assessedInEnergyPerformanceBand" -[#red]up-> "ObjectProperty" : <<rdfType>>
+
+hide members
+@enduml

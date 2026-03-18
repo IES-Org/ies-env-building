@@ -1,0 +1,36 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "Tower" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "WaterTower" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "WaterTower": 'comment:\nA `building:Tower` that is a tall tower supporting a water\ntank to provide pressure and regulate supply.'
+note bottom of "WaterTower": 'label:\nWater Tower'
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+"WaterTower" -[#blue]up-|> "Tower"
+"Location" -[#blue]up-|> "LocationState"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"Tower" -[#blue]up-|> "ArtificialFeature"
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Feature"
+
+hide members
+@enduml

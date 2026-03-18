@@ -1,0 +1,34 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-building {
+class "CommunityCentre" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "CommunityCentre": 'comment:\nAn `ies:ArtificialFeature` that contains facilities for\ncommunity gatherings, meetings, and activities.'
+note bottom of "CommunityCentre": 'label:\nCommunity Centre'
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Element" -[#blue]up-|> "Thing"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"CommunityCentre" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Feature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"State" -[#blue]up-|> "Element"
+"LocationState" -[#blue]up-|> "State"
+
+hide members
+@enduml

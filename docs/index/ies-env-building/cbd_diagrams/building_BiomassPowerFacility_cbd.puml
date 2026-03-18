@@ -1,0 +1,35 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-building {
+class "BiomassPowerFacility" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "BiomassPowerFacility": 'altLabel:\nBiomass Power Station'
+note bottom of "BiomassPowerFacility": 'label:\nBiomass Power Facility'
+note bottom of "BiomassPowerFacility": 'comment:\nAn `ies:ArtificialFeature` that contains facilities for\ngenerating electricity from biomass materials such as wood,\nagricultural residues, or organic waste.'
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Entity"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Feature"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"BiomassPowerFacility" -[#blue]up-|> "ArtificialFeature"
+
+hide members
+@enduml

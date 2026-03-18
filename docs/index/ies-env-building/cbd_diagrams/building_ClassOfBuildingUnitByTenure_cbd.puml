@@ -1,0 +1,32 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "ClassOfArtificialFeature" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package ies-env-building {
+class "ClassOfBuildingUnitByTenure" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfBuildingUnit" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+note bottom of "ClassOfBuildingUnitByTenure": 'comment:\nThe powertype of `building:BuildingUnit` by its tenure or\nownership status.'
+note bottom of "ClassOfBuildingUnitByTenure": 'label:\nClass Of Building Unit By Tenure'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+"ClassOfState" -[#blue]up-|> "ClassOfElement"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"ClassOfElement" -[#blue]up-|> "Thing"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+"ClassOfBuildingUnitByTenure" -[#blue]up-|> "ClassOfBuildingUnit"
+"ClassOfBuildingUnit" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+"Thing" -[#blue]up-|> "Resource"
+
+hide members
+@enduml

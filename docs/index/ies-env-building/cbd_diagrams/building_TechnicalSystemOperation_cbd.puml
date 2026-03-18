@@ -1,0 +1,23 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "TechnicalSystemOperation" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+note bottom of "TechnicalSystemOperation": 'comment:\nAn `ies:Event` that consists in a technical system state\nfunctioning; one of the core participants of a technical\nsystem operation is the technical system itself or a state\nof it'
+note bottom of "TechnicalSystemOperation": 'label:\nTechnical System Operation'
+}
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"Event" -[#blue]up-|> "Element"
+"TechnicalSystemOperation" -[#blue]up-|> "Event"
+
+hide members
+@enduml

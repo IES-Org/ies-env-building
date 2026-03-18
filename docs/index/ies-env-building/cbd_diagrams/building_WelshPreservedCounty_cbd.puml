@@ -1,0 +1,36 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "CeremonialCounty" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "WelshPreservedCounty" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "WelshPreservedCounty": 'label:\nWelsh Preserved County'
+note bottom of "WelshPreservedCounty": 'comment:\nA `building:CeremonialCounty` that is part of Wales; each\nWelsh Preserved County has one Lord Lieutenant and one High\nSheriff'
+}
+"Location" -[#blue]up-|> "Entity"
+"WelshPreservedCounty" -[#blue]up-|> "CeremonialCounty"
+"CeremonialCounty" -[#blue]up-|> "RegionOfCountry"
+"LocationState" -[#blue]up-|> "State"
+"RegionOfCountry" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Feature"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+
+hide members
+@enduml

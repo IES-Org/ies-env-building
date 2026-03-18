@@ -1,0 +1,36 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package ies-env-building {
+class "CeremonialCounty" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "NorthernIrelandLieutenancyArea" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "NorthernIrelandLieutenancyArea": 'comment:\nA `building:CeremonialCounty` that is part of Northern\nIreland; each Northern Ireland Lieutenancy Area has one Lord\nLieutenant, but no High Sheriff'
+note bottom of "NorthernIrelandLieutenancyArea": 'label:\nNorthern Ireland Lieutenancy Area'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Feature"
+"RegionOfCountry" -[#blue]up-|> "Location"
+"CeremonialCounty" -[#blue]up-|> "RegionOfCountry"
+"NorthernIrelandLieutenancyArea" -[#blue]up-|> "CeremonialCounty"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"LocationState" -[#blue]up-|> "State"
+
+hide members
+@enduml

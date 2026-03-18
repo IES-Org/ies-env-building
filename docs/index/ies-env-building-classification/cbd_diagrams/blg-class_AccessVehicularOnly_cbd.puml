@@ -1,0 +1,38 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "AccessPoint" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfAccessPointByAccessMode" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package ies {
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package ies-env-classification {
+class "AccessVehicularOnly" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "AccessVehicularOnly": 'label:\nAccess Vehicular Only'
+note bottom of "AccessVehicularOnly": "comment:\nAn instance of `building:ClassOfAccessPointByAccessMode`\ncorresponding to OS NGD `accessmodevalue` 'Vehicular' — an\nentrance/exit location for vehicles only."
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Element" -[#blue]up-|> "Thing"
+"AccessVehicularOnly" -[#red]up-> "ClassOfAccessPointByAccessMode" : <<rdfType>>
+"Location" -[#blue]up-|> "Feature"
+"AccessVehicularOnly" -[#blue]up-|> "AccessPoint"
+"Location" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"Entity" -[#blue]up-|> "Element"
+"LocationState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"AccessPoint" -[#blue]up-|> "Location"
+
+hide members
+@enduml

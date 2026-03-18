@@ -1,0 +1,40 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-building {
+class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfRoofingByConstruction" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package ies-env-classification {
+class "FlatRoofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "FlatRoofing": 'comment:\nRoofing that is predominantly comprised of faces with a\npitch value of ≤ 15° (OS NGD Roof Shape: Flat).'
+note bottom of "FlatRoofing": 'label:\nFlat Roofing'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Location" -[#blue]up-|> "LocationState"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"FlatRoofing" -[#red]up-> "ClassOfRoofingByConstruction" : <<rdfType>>
+"ArtificialFeature" -[#blue]up-|> "Location"
+"LocationState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"FlatRoofing" -[#blue]up-|> "Roofing"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"Element" -[#blue]up-|> "Thing"
+
+hide members
+@enduml

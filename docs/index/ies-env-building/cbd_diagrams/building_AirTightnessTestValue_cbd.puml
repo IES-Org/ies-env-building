@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "AirTightnessTestValue" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+note bottom of "AirTightnessTestValue": 'comment:\nAn `ies:QuantityValue` that is the result of an air\ntightness test of a `building:Envelope`.'
+note bottom of "AirTightnessTestValue": 'label:\nAir Tightness Test Value'
+}
+package ies {
+class "QuantityValue" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"AirTightnessTestValue" -[#blue]up-|> "QuantityValue"
+
+hide members
+@enduml

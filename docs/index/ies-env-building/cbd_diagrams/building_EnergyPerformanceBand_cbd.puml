@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "QuantityRange" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "EnergyPerformanceBand" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+note bottom of "EnergyPerformanceBand": 'comment:\nAn `ies:QuantityRange` that is the assessed energy\nperformance band of a `building:BuildingUnit`'
+note bottom of "EnergyPerformanceBand": 'label:\nEnergy Performance Band'
+}
+"EnergyPerformanceBand" -[#blue]up-|> "QuantityRange"
+
+hide members
+@enduml

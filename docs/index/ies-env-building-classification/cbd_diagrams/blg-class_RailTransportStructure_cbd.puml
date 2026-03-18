@@ -1,0 +1,34 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Structure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "StructureState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package ies-env-classification {
+class "RailTransportStructure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "RailTransportStructure": 'label:\nRail Transport Structure'
+note bottom of "RailTransportStructure": 'comment:\nA `ies:Structure` that is primarily used for rail transport\npurposes, such as railway stations, rail yards, or\nmaintenance depots.'
+}
+"RailTransportStructure" -[#blue]up-|> "Structure"
+"Thing" -[#blue]up-|> "Resource"
+"Structure" -[#blue]up-|> "StructureState"
+"StructureState" -[#blue]up-|> "State"
+"RailTransportStructure" -[#red]up-> "ClassOfStructureByUse" : <<rdfType>>
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Structure" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+
+hide members
+@enduml

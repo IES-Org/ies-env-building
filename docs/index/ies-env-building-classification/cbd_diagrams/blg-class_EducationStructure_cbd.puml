@@ -1,0 +1,34 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-classification {
+class "EducationStructure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "EducationStructure": 'comment:\nA `ies:Structure` that is primarily used for educational\npurposes, such as schools, colleges, or universities.'
+note bottom of "EducationStructure": 'label:\nEducation Structure'
+}
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "StructureState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Structure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-building {
+class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"EducationStructure" -[#blue]up-|> "Structure"
+"State" -[#blue]up-|> "Element"
+"Structure" -[#blue]up-|> "Entity"
+"Structure" -[#blue]up-|> "StructureState"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"StructureState" -[#blue]up-|> "State"
+"EducationStructure" -[#red]up-> "ClassOfStructureByUse" : <<rdfType>>
+"Element" -[#blue]up-|> "Thing"
+
+hide members
+@enduml

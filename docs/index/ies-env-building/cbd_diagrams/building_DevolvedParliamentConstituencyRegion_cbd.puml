@@ -1,0 +1,36 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package ies-env-building {
+class "ConstituencyRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "DevolvedParliamentConstituencyRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "DevolvedParliamentConstituencyRegion": 'label:\nDevolved Parliament Constituency Region'
+note bottom of "DevolvedParliamentConstituencyRegion": 'comment:\nA `building:ConstituencyRegion` that is instituted for\nelecting members of one of the three devolved parliaments of\nthe United Kingdom; the devolved parliaments of the United\nKingdom are the Scottish Parliament, the Welsh Parliament\n(aka Senedd Cymru), and the Northern Ireland Assembly'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"ConstituencyRegion" -[#blue]up-|> "RegionOfCountry"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "Entity"
+"Entity" -[#blue]up-|> "Element"
+"DevolvedParliamentConstituencyRegion" -[#blue]up-|> "ConstituencyRegion"
+"Location" -[#blue]up-|> "LocationState"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"LocationState" -[#blue]up-|> "State"
+"Element" -[#blue]up-|> "Thing"
+"RegionOfCountry" -[#blue]up-|> "Location"
+
+hide members
+@enduml

@@ -1,0 +1,40 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "UpperTierLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "UKLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "WelshPrincipalArea" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "UnitaryAuthorityRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "WelshPrincipalArea": 'comment:\nA `building:UpperTierLocalAdministrativeRegion` that is a\ndirect administrative division of Wales; all Welsh principal\nareas are unitary authority regions'
+note bottom of "WelshPrincipalArea": 'label:\nWelsh Principal Area'
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "LocationState"
+"Entity" -[#blue]up-|> "Element"
+"UpperTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
+"RegionOfCountry" -[#blue]up-|> "Location"
+"UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
+"WelshPrincipalArea" -[#blue]up-|> "UnitaryAuthorityRegion"
+"Element" -[#blue]up-|> "Thing"
+"UnitaryAuthorityRegion" -[#blue]up-|> "UpperTierLocalAdministrativeRegion"
+
+hide members
+@enduml

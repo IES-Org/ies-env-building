@@ -1,0 +1,31 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "DomesticEnergyRelatedCosts" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "DomesticHeatingCostEstimate" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "CostEstimate" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+note bottom of "DomesticHeatingCostEstimate": 'label:\nDomestic Heating Cost Estimate'
+note bottom of "DomesticHeatingCostEstimate": 'comment:\nA `building:DomesticEnergyRelatedCosts` that is an estimate\nof the cost of heating a domestic `building:BuildingUnit`.'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+"DomesticHeatingCostEstimate" -[#blue]up-|> "DomesticEnergyRelatedCosts"
+"DomesticEnergyRelatedCosts" -[#blue]up-|> "CostEstimate"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"CostEstimate" -[#blue]up-|> "EnergyPerformanceAssessment"
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"Event" -[#blue]up-|> "Element"
+"Assessment" -[#blue]up-|> "Event"
+
+hide members
+@enduml

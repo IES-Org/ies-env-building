@@ -1,0 +1,33 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "EnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ClassOfEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "MineralFuelFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "HeatingOilFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "NonRenewableEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+note bottom of "HeatingOilFlow": 'label:\nHeating Oil Flow'
+note bottom of "HeatingOilFlow": 'comment:\nA `building:MineralFuelFlow` that consists of some\npetroleum-based oil that is typically used for fuelling\nheating systems'
+}
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"HeatingOilFlow" -[#blue]up-|> "MineralFuelFlow"
+"State" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"Flow" -[#blue]up-|> "State"
+"NonRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"MineralFuelFlow" -[#blue]up-|> "NonRenewableEnergyCarrierFlow"
+"HeatingOilFlow" -[#red]up-> "ClassOfEnergyCarrierFlow" : <<rdfType>>
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
+
+hide members
+@enduml
