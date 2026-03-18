@@ -1,0 +1,32 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "ClassOfBuilding" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfBuildingByFunction" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+note bottom of "ClassOfBuildingByFunction": 'label:\nClass Of Building By Function'
+note bottom of "ClassOfBuildingByFunction": 'comment:\nThe powertype of `building:Building` by its primary function\nor use.'
+}
+package ies {
+class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+"ClassOfElement" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfBuildingByFunction" -[#blue]up-|> "ClassOfBuilding"
+"ClassOfState" -[#blue]up-|> "ClassOfElement"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+"ClassOfBuilding" -[#blue]up-|> "ClassOfArtificialFeature"
+
+hide members
+@enduml

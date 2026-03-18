@@ -1,0 +1,38 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-building {
+class "DevolvedParliamentConstituencyRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "AssemblyConstituencyRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ConstituencyRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "AssemblyConstituencyRegion": 'comment:\nA `building:ConstituencyRegion` that is instituted for\nelecting one member of the Northern Ireland Assembly in each\nNorthern Ireland Assembly election'
+note bottom of "AssemblyConstituencyRegion": 'label:\nAssembly Constituency Region'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"State" -[#blue]up-|> "Element"
+"ConstituencyRegion" -[#blue]up-|> "RegionOfCountry"
+"AssemblyConstituencyRegion" -[#blue]up-|> "DevolvedParliamentConstituencyRegion"
+"LocationState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"RegionOfCountry" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "LocationState"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "Entity"
+"DevolvedParliamentConstituencyRegion" -[#blue]up-|> "ConstituencyRegion"
+
+hide members
+@enduml

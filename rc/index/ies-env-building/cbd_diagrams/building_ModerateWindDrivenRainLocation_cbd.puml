@@ -1,0 +1,34 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "ExposureZoneLocation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ModerateWindDrivenRainLocation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "ModerateWindDrivenRainLocation": 'label:\nExposure Zone 2 (moderate)'
+note bottom of "ModerateWindDrivenRainLocation": 'comment:\nA `buildingExposureZoneLocation` that is characterised by\nMODERATE wind-driven rain exposure, commonly in reasonably\nopen inland contexts without pronounced coastal or ridge\nexposure; contrasted with Zone 1 by greater façade wetting\nand with Zone 3–4 by absence of persistent severe exposure.\nRetrofit implication: CWI typically suitable subject to\nsound walls, verified cavities/ties, and compliant\ndetailing/QA.'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "Feature"
+"ExposureZoneLocation" -[#blue]up-|> "Location"
+"ModerateWindDrivenRainLocation" -[#blue]up-|> "ExposureZoneLocation"
+"Location" -[#blue]up-|> "LocationState"
+"Entity" -[#blue]up-|> "Element"
+"LocationState" -[#blue]up-|> "State"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+
+hide members
+@enduml

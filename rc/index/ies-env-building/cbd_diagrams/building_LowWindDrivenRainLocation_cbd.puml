@@ -1,0 +1,34 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-building {
+class "LowWindDrivenRainLocation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ExposureZoneLocation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "LowWindDrivenRainLocation": 'comment:\nA `buildingExposureZoneLocation` that is characterised by\nLOW wind-driven rain exposure, typically inland, sheltered\nby surrounding terrain/urban form, and away from\nprevailing-wind coasts; contrasted with Zone 2–4 by\nmaterially lower façade wetting risk. Retrofit implication:\nfabric measures (including CWI) generally suitable where\nsubstrate and detailing comply with specification.'
+note bottom of "LowWindDrivenRainLocation": 'label:\nExposure Zone 1 (sheltered/low)'
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "LocationState"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "Feature"
+"State" -[#blue]up-|> "Element"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"LowWindDrivenRainLocation" -[#blue]up-|> "ExposureZoneLocation"
+"ExposureZoneLocation" -[#blue]up-|> "Location"
+
+hide members
+@enduml

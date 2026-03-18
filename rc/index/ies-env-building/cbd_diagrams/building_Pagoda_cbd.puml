@@ -1,0 +1,36 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "Pagoda" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Building" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "Pagoda": 'label:\nPagoda'
+note bottom of "Pagoda": 'comment:\nA `building:Building` that is a multi‑storey structure with\nornamental roofs at each level, stylistically derived from\nfrom East and South East Asia temple forms.'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"Building" -[#blue]up-|> "ArtificialFeature"
+"Pagoda" -[#blue]up-|> "Building"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "LocationState"
+
+hide members
+@enduml

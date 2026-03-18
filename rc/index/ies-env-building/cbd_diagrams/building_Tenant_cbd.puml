@@ -1,0 +1,29 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "ResponsibleActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "PersonState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "Tenant" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+note bottom of "Tenant": 'label:\nTenant'
+note bottom of "Tenant": "comment:\nA person state who resides at a dwelling that they don't own\nby paying a rent, while none of the owners resides at the\ndwelling in question Note: in the United Kingdom, tenancy is\nregulated by a contract between the tenant and the owner(s)\nof the dwelling, known as tenancy agreement"
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Tenant" -[#blue]up-|> "PersonState"
+"ResponsibleActorState" -[#blue]up-|> "ActorState"
+"Thing" -[#blue]up-|> "Resource"
+"PersonState" -[#blue]up-|> "ResponsibleActorState"
+"ActorState" -[#blue]up-|> "State"
+"Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
+
+hide members
+@enduml

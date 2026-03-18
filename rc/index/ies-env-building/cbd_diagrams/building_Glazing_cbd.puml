@@ -1,0 +1,36 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "ClassOfGlazing" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Glazing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "Glazing": 'comment:\nAn `ies:ArtificialFeature` that is an arrangement of\nbuilding materials, usually discontinuous, where\ntransparency or translucency is the primary functional\ncharacteristic. Glazing admits natural light into enclosed\nSpaces while providing protection from the external\nenvironment. This includes windows, glazed doors, skylights,\nand glazed curtain walls. The distinction between Glazing\nand Walling is determined by primary function: where the\ndominant purpose is light transmission, the extent is\nGlazing; where the dominant purpose is enclosure with\nincidental glazed openings, the extent is Walling. Glazed\ndoors are classified as DoorWork (not Glazing) because their\nprimary function is access control. Examples include:\ndouble-glazed windows throughout a residential dwelling; a\nglazed curtain wall façade on an office building; roof\nlights and skylights in a warehouse.'
+note bottom of "Glazing": 'label:\nGlazing'
+}
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Glazing" -[#blue]up-|> "ArtificialFeature"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Feature"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "LocationState"
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Glazing" -[#red,thickness=2]up-> "ClassOfGlazing"
+
+hide members
+@enduml

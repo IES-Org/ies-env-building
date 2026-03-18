@@ -1,0 +1,34 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "Slipway" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "Slipway": "comment:\nAn `ies:ArtificialFeature` that is a sloping surface leading\ndown to water, used for launching and retrieving boats or\nships. Corresponds to OS NGD 'Slipway' classification in the\nlnd-fts-land-3 collection."
+note bottom of "Slipway": 'label:\nSlipway'
+}
+"Location" -[#blue]up-|> "Entity"
+"LocationState" -[#blue]up-|> "State"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "LocationState"
+"Slipway" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "Feature"
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
+
+hide members
+@enduml

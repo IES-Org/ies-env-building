@@ -1,0 +1,62 @@
+@prefix : <http://ies.data.gov.uk/diagram-specification/> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/env/building/> .
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/env/building-classification/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sparx: <http://data.sparxsystems.com#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+[] a :DiagramSpecification ;
+    rdfs:label "building:CarbonEmission" ;              # ← updated: label shows QName
+    :diagramDirection "TB" ;
+    :defaultColour "#f75d59" ;
+    :defaultShape "box" ;
+    :defaultStyle "" ;
+    :defaultTextAlignment "left" ;
+    :defaultTextColour "#000000" ;
+    :diagramReification [
+        ies:associationType ies:InformationContentRepresentation ;
+        ies:reifiedClass building:InformationExchange
+    ] ;
+    :subDiagram [
+        :diagramTitle "building:CarbonEmission" ;        # also makes sense to show QName
+        :linkedTo building:CarbonEmission
+    ] ;
+    :outputTo "building_CarbonEmission_cbd" ;               # ← updated: filename stem for puml/svg/png
+    :thickness "3"^^xsd:integer .
+
+:rootIes a :DiagramContainer ;
+    :basedOnNamespace ies: ;
+    rdfs:label "ies" ;
+    :containerColour "#eeffff" .
+
+:rootBuilding a :DiagramContainer ;
+    :basedOnNamespace building: ;
+    rdfs:label "ies-env-building" ;
+    :containerColour "#eeffff" .
+
+:unit a :DiagramContainer ;
+    :basedOnNamespace unit: ;
+    rdfs:label "unit" ;
+    :containerColour "#eeffff" .
+
+:sparx a :DiagramContainer ;
+    :basedOnNamespace sparx: ;
+    rdfs:label "sparx" ;
+    :containerColour "#eeffff" .
+
+:clayer a :DiagramContainer ;
+    :basedOnNamespace blg-class: ;
+    rdfs:label "ies-env-classification" ;
+    :containerColour "#eeffff" .
+
+[] a :HierarchySpecification ;
+    :focusNode building:CarbonEmission ;
+    :direction "up" .
+
+[] a :NodeDetailSpecification ;
+    :focusNode building:CarbonEmission .

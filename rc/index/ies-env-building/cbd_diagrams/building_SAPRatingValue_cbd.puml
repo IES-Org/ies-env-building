@@ -1,0 +1,16 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "QuantityValue" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "SAPRatingValue" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+note bottom of "SAPRatingValue": 'comment:\nA `ies:QuantityValue` that is the result of the SAP Rating\nCalculation'
+note bottom of "SAPRatingValue": 'altLabel:\nCurrent SAP Score'
+note bottom of "SAPRatingValue": 'label:\nSAP Rating Value'
+}
+"SAPRatingValue" -[#blue]up-|> "QuantityValue"
+
+hide members
+@enduml

@@ -1,0 +1,32 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "TrustMarkLicence" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "TrustMarkLicence": 'comment:\nA `ies:IndividualDocument` certifying the competency and\nquality workmanship of a TrustMark Registered Business.'
+note bottom of "TrustMarkLicence": 'label:\nTrustMark Licence'
+}
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "AssetState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "IndividualDocument" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Asset" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"AssetState" -[#blue]up-|> "State"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"Asset" -[#blue]up-|> "AssetState"
+"IndividualDocument" -[#blue]up-|> "Asset"
+"State" -[#blue]up-|> "Element"
+"TrustMarkLicence" -[#blue]up-|> "IndividualDocument"
+"Entity" -[#blue]up-|> "Element"
+"Asset" -[#blue]up-|> "Entity"
+
+hide members
+@enduml

@@ -1,0 +1,36 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "AssetState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "IndividualDocument" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Asset" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package ies-env-building {
+class "UKEnergyPerformanceCertificate" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "UKDomesticEPC" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "EnergyPerformanceCertificate" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "UKDomesticEPC": 'label:\nUK Domestic Energy Performance Certificate (EPC)'
+note bottom of "UKDomesticEPC": 'comment:\nAn `ies:ClassOfIndividualDocument` that is the Energy\nPerformance Certificate (EPC) for a domestic building in the\nUnited Kingdom, which provides information about the energy\nefficiency of the building and recommendations for\nimprovement.'
+}
+"Asset" -[#blue]up-|> "AssetState"
+"AssetState" -[#blue]up-|> "State"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"EnergyPerformanceCertificate" -[#blue]up-|> "IndividualDocument"
+"State" -[#blue]up-|> "Element"
+"Asset" -[#blue]up-|> "Entity"
+"UKEnergyPerformanceCertificate" -[#blue]up-|> "EnergyPerformanceCertificate"
+"Element" -[#blue]up-|> "Thing"
+"UKDomesticEPC" -[#blue]up-|> "UKEnergyPerformanceCertificate"
+"IndividualDocument" -[#blue]up-|> "Asset"
+
+hide members
+@enduml

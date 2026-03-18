@@ -1,0 +1,34 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "UKLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "UKLocalAdministrativeRegion": 'comment:\nAn `ies:RegionOfCountry` of the UK that is an administrative\ndivision of one of its four constituent countries; local\nadministrative regions have different names depending on the\nconstituent countries in which they are located'
+note bottom of "UKLocalAdministrativeRegion": 'label:\nUK Local Administrative Region'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"RegionOfCountry" -[#blue]up-|> "Location"
+"UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
+"Location" -[#blue]up-|> "Feature"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "LocationState"
+"Element" -[#blue]up-|> "Thing"
+
+hide members
+@enduml

@@ -1,0 +1,40 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-classification {
+class "InsulatedFlooring" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "InsulatedFlooring": 'label:\nInsulated Flooring'
+note bottom of "InsulatedFlooring": 'comment:\nA Flooring specification in which insulation is present'
+}
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "Flooring" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfFlooringByInsulation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+"State" -[#blue]up-|> "Element"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"Flooring" -[#blue]up-|> "ArtificialFeature"
+"InsulatedFlooring" -[#blue]up-|> "Flooring"
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "Feature"
+"InsulatedFlooring" -[#red]up-> "ClassOfFlooringByInsulation" : <<rdfType>>
+"Entity" -[#blue]up-|> "Element"
+"LocationState" -[#blue]up-|> "State"
+
+hide members
+@enduml

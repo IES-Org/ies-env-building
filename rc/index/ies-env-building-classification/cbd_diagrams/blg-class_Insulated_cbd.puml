@@ -1,0 +1,40 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-classification {
+class "Insulated" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "Insulated": 'comment:\nA Roofing specification that includes insulation without\nspecifying its precise location'
+note bottom of "Insulated": 'label:\nInsulated'
+}
+package ies-env-building {
+class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfRoofingByInsulationLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+"Thing" -[#blue]up-|> "Resource"
+"Insulated" -[#blue]up-|> "Roofing"
+"Location" -[#blue]up-|> "Feature"
+"Insulated" -[#red]up-> "ClassOfRoofingByInsulationLocation" : <<rdfType>>
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+"Element" -[#blue]up-|> "Thing"
+"LocationState" -[#blue]up-|> "State"
+"ArtificialFeature" -[#blue]up-|> "Location"
+
+hide members
+@enduml

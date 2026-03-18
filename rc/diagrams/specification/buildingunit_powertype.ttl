@@ -1,6 +1,6 @@
 @prefix : <http://ies.data.gov.uk/diagram-specification/> .
-@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
-@prefix blg-class: <http://informationexchangestandard.org/ont/ies/building-classification/> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/env/building/> .
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/env/building-classification/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
@@ -37,12 +37,12 @@
 
 :ies_building a :DiagramContainer ;
     :basedOnNamespace building: ;
-    rdfs:label "building" ;
+    rdfs:label "ies-env-building" ;
     :containerColour "#eeffff" .
 
 :clayer a :DiagramContainer ;
     :basedOnNamespace blg-class: ;
-    rdfs:label "classification" ;
+    rdfs:label "ies-env-building-classification" ;
     :containerColour "#eeffff" .
 
 [] a :HierarchySpecification ;

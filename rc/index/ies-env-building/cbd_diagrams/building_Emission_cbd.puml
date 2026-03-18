@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "Emission" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+note bottom of "Emission": 'label:\nEmission'
+note bottom of "Emission": 'comment:\nAn `ies:Flow` that consists of matter released into the\natmosphere as a by-product of some event - in our domain of\ninterest, primarily of technical system operations'
+}
+package ies {
+class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Emission" -[#blue]up-|> "Flow"
+"Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"Flow" -[#blue]up-|> "State"
+
+hide members
+@enduml
