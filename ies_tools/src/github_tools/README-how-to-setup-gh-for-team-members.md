@@ -1,6 +1,26 @@
 # GitHub Tools
 
 A command-line tool for managing GitHub issues, project boards, and development workflows. This tool integrates with your GitHub repository to automate common development tasks.
+## Table of Contents
+
+- [Development](#development)
+- [Prerequisites](#prerequisites)
+  - [GitHub CLI Setup](#github-cli-setup)
+- [Organization Setup](#organization-setup)
+  - [Admin Configuration](#admin-configuration)
+  - [Repository Setup](#repository-setup)
+- [Installation](#installation)
+- [Usage](#usage)
+  - [Creating a Feature Request](#creating-a-feature-request)
+  - [Syncing Branches](#syncing-branches)
+  - [Creating Pull Requests](#creating-pull-requests)
+- [Branch Strategy](#branch-strategy)
+- [Troubleshooting](#troubleshooting)
+  - [Authentication Issues](#authentication-issues)
+  - [Project Board Issues](#project-board-issues)
+  - [Branch Sync Issues](#branch-sync-issues)
+- [Contributing](#contributing)
+- [License](#license)
 
 ## Development
 

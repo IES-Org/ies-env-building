@@ -2,6 +2,17 @@
 
 This test suite provides comprehensive testing for the Click application that manages GitHub workflows and issues.
 
+## Table of Contents
+- [Overview](#overview)
+- [Getting Started](#getting-started)
+  - [Installation](#installation)
+  - [Directory Structure](#directory-structure)
+- [Key Features](#key-features)
+- [Running Specific Tests](#running-specific-tests)
+- [Mocking Strategy](#mocking-strategy)
+- [Maintainer Guidelines](#maintainer-guidelines)
+- [Test Isolation](#test-isolation)
+
 ## Overview
 
 The test suite includes:

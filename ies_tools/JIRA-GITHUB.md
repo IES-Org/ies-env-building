@@ -1,49 +1,81 @@
 # Jira-GitHub Integration Specification
 
 ## Overview
+
 This document outlines the integration between Jira tickets and GitHub issues/PRs across multiple repositories. The integration maintains a hierarchical structure in Jira (Epic → Story → Feature) while automatically creating and managing corresponding GitHub issues based on ticket assignment.
+
+---
+
+## Table of Contents
+
+- [Overview](#overview)
+- [System Structure](#system-structure)
+  - [Ticket Hierarchy](#ticket-hierarchy)
+  - [Workflow](#workflow)
+- [Ticket Structure](#ticket-structure)
+  - [Epic](#epic)
+  - [Story](#story)
+  - [Feature](#feature)
+- [Field Dependencies](#field-dependencies)
+- [Issue Creation Trigger](#issue-creation-trigger)
+- [Synchronization Rules](#synchronization-rules)
+  - [Jira → GitHub (One-time)](#jira--github-one-time)
+  - [GitHub → Jira (On completion)](#github--jira-on-completion)
+- [Implementation Notes](#implementation-notes)
+  - [Components](#components)
+  - [Security Requirements](#security-requirements)
+- [Monitoring](#monitoring)
+- [Future Enhancements](#future-enhancements)
+- [Appendix A: Outline Implementation Files](#appendix-a-outline-implementation-files)
+  - [GitHub Actions Workflow](#github-actions-workflow)
+  - [Python Implementation](#python-implementation)
+  - [FastAPI Endpoint](#fastapi-endpoint)
+
+---
 
 ## System Structure
 
 ### Ticket Hierarchy
+
 ```mermaid
 graph TD
     E[Epic: Authentication Update] --> S1[Story: API Auth - Repo A]
     E --> S2[Story: Frontend Auth - Repo B]
-    
+  
     S1 --> F1[Feature: Token Validation]
     S1 --> F2[Feature: Rate Limiting]
     S2 --> F3[Feature: Login UI]
     S2 --> F4[Feature: Session Management]
-    
+  
     F1 --> G1[GitHub Issue Repo A]
     F2 --> G2[GitHub Issue Repo A]
     F3 --> G3[GitHub Issue Repo B]
     F4 --> G4[GitHub Issue Repo B]
-    
+  
     G1 --> P1[Draft PR Repo A]
     G2 --> P2[Draft PR Repo A]
     G3 --> P3[Draft PR Repo B]
     G4 --> P4[Draft PR Repo B]
-    
+  
     subgraph Repo Inheritance
         S1 -.- F1
         S1 -.- F2
         S2 -.- F3
         S2 -.- F4
     end
-    
+  
     classDef jira fill:#0052CC,color:#fff
     classDef github fill:#24292E,color:#fff
     classDef pr fill:#238636,color:#fff
     classDef inherit stroke-dasharray: 5 5
-    
+  
     class E,S1,S2,F1,F2,F3,F4 jira
     class G1,G2,G3,G4 github
     class P1,P2,P3,P4 pr
 ```
 
 ### Workflow
+
 ```mermaid
 sequenceDiagram
     participant M as Manager
@@ -56,15 +88,15 @@ sequenceDiagram
     M->>J: Create Features
     M->>J: Assign Feature to developer
     Note over J: Status: "In Progress"
-    
+  
     J-->>GHA: Webhook: Status Change
     GHA->>G: Create Issue
     GHA->>G: Create Draft PR
     GHA->>G: Add to Project Board
     GHA->>G: Apply Labels
-    
+  
     Note over G: Development Work...
-    
+  
     G-->>GHA: Webhook: Issue/PR Closed
     GHA->>J: Update Feature Status
     Note over J: Status: "Done"
@@ -73,6 +105,7 @@ sequenceDiagram
 ## Ticket Structure
 
 ### Epic
+
 - **Purpose**: Represents a large body of work that spans multiple repositories
 - **Custom Fields**: None specific to GitHub integration
 - **Validation Rules**:
@@ -80,6 +113,7 @@ sequenceDiagram
   - Cannot be directly linked to a GitHub issue
 
 ### Story
+
 - **Purpose**: Represents all work needed for a single repository
 - **Custom Fields**:
   - `github_repo` (Required)
@@ -93,6 +127,7 @@ sequenceDiagram
   - Must have a unique repository within its parent Epic's scope
 
 ### Feature
+
 - **Purpose**: Represents a specific unit of work that maps to a single GitHub issue
 - **Custom Fields**:
   - `github_issue_url` (System-managed)
@@ -122,6 +157,7 @@ graph TD
 ```
 
 ## Issue Creation Trigger
+
 - Feature ticket assignment triggers GitHub issue creation when:
   1. Status changes to "In Progress"
   2. Assignee is set
@@ -130,12 +166,14 @@ graph TD
 ## Synchronization Rules
 
 ### Jira → GitHub (One-time)
+
 - Feature title → Issue title
 - Feature description → Issue body
 - Feature labels → Issue labels
 - Assignee → Issue assignee
 
 ### GitHub → Jira (On completion)
+
 - Issue/PR closure with success → Feature marked "Done"
 - Issue/PR closure as invalid → Feature marked "Won't Do"
 - No other status synchronization needed
@@ -143,33 +181,38 @@ graph TD
 ## Implementation Notes
 
 ### Components
+
 1. **Jira Webhook Listener**
+
    - Monitors Feature ticket status changes
    - Triggers GitHub Actions workflow on assignment
-
 2. **GitHub Actions Workflows**
+
    - Handles issue/PR creation
    - Manages project board placement
    - Updates Jira status on completion
-
 3. **Python Service**
+
    - Processes webhooks
    - Manages issue creation
    - Handles synchronization logic
 
 ### Security Requirements
+
 - GitHub API tokens with repo scope
 - Jira API tokens for status updates
 - Webhook secret validation
 - Rate limiting implementation
 
 ## Monitoring
+
 - Track issue creation success rate
 - Monitor completion synchronization
 - Alert on webhook delivery failures
 - Track average time-to-completion
 
 ## Future Enhancements
+
 - Support for additional issue types
 - Custom field mapping extensions
 - Advanced GitHub project board integration
@@ -180,6 +223,7 @@ graph TD
 **Note: these outline implementations need to be developed and customised to the extant IES repositories**
 
 ### GitHub Actions Workflow
+
 ```yaml
 # .github/workflows/jira-to-github.yml
 name: Create GitHub Issue from Jira
@@ -196,7 +240,7 @@ jobs:
         with:
           python-version: '3.10'
           cache: 'poetry'
-      
+  
       - name: Create Issue and PR
         run: poetry run jira-github-sync create-issue ${{ github.event.client_payload.jira_key }}
         env:
@@ -221,6 +265,7 @@ jobs:
 ```
 
 ### Python Implementation
+
 ```python
 # jira_github/webhook_handler.py
 from fastapi import FastAPI, Request, HTTPException
@@ -264,7 +309,7 @@ class JiraIssue(BaseModel):
     assignee: Optional[str]
     github_repo: str
     github_issue_url: Optional[str]
-    
+  
     @classmethod
     def from_webhook(cls, payload: Dict):
         """Create JiraIssue from webhook payload."""
@@ -280,6 +325,7 @@ class JiraIssue(BaseModel):
 ```
 
 ### FastAPI Endpoint
+
 ```python
 # app.py
 from fastapi import FastAPI

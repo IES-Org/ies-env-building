@@ -1,17 +1,29 @@
 # IES Tools
 
 ## Important
+
 These common tools are maintained in the [IES Ontology Template][ont-template] repository. The tools are automatically updated daily in the domain ontology repositories using the `sync-tools.yml` GitHub workflow.
 
 **DO NOT MODIFY THE TOOLS IN THIS REPOSITORY DIRECTLY. RATHER MAKE CHANGES IN [IES Ontology Template][ont-template]**
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Directory Structure](#directory-structure)
+- [Usage](#usage)
+  - [Build Tools](#build-tools)
+  - [GitHub Tools](#github-tools)
+- [Contributing](#contributingr)
+
 ## Overview
+
 A collection of automation tools for IES projects. Currently, includes:
+
 - GitHub automation tools for managing issues and workflows
 - Build tools for diagrams, ontology formats, and validation
-- Just script automation for common tasks
 
 ## Directory Structure
+
 ```ascii
 .
 ├── ies-tools/
@@ -28,7 +40,9 @@ A collection of automation tools for IES projects. Currently, includes:
 ```
 
 ## Usage
+
 ### Build Tools
+
 The build package provides tools for generating diagrams, SHACL SHAPEs, and alternative RDF formats:
 
 ```bash
@@ -45,8 +59,9 @@ poetry run ies-build build-ontology /path/to/ontology.ttl -f xml -f n3  # specif
 ```
 
 ### GitHub Tools
+
 The github-tools package provides a CLI for managing GitHub issues and workflows:
-    
+
 ```bash
 # Create a new feature request
 poetry run gh-tools create-issue
@@ -60,17 +75,11 @@ poetry run gh-tools sync
 
 Run `poetry run gh-tool --help` or `poetry run ies-build --help` to see all available commands.
 
-### Justfile
-The Justfile provides a set of common tasks for IES projects. To see all available tasks, run:
-
-```bash
-just --list
-```
-
 ## Contributing
-  1. Make changes in [IES Ontology Template repository][ont-template]
-  2. Add tests for new features
-  3. Test in a "consumer" domain ontology repository created from the template
-  4. Once verified, create a PR on the `main` branch. The updated IES tools will be automatically synced to all domain ontology repositories.
+
+1. Make changes in [IES Ontology Template repository][ont-template]
+2. Add tests for new features
+3. Test in a "consumer" domain ontology repository created from the template
+4. Once verified, create a PR on the `main` branch. The updated IES tools will be automatically synced to all domain ontology repositories.
 
 [ont-template]: http://github.com/IES-Org/ies-ontology-template

@@ -2,6 +2,21 @@
 
 A toolkit for IES Ontology development providing diagram generation, format conversion, and validation capabilities.
 
+## Table of Contents
+
+- [Features](#features)
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+- [Usage](#usage)
+  - [Diagram Generation](#diagram-generation)
+  - [SHACL Shape Generation](#shacl-shape-generation)
+  - [RDF Format Conversion](#rdf-format-conversion)
+  - [Directory Structure](#directory-structure)
+  - [SHACL Shape Generation Details](#shacl-shape-generation-details)
+- [Troubleshooting](#troubleshooting)
+- [Contributing](#contributing)
+- [License](#license)
+
 ## Features
 
 - Diagram generation from source files
@@ -20,6 +35,7 @@ A toolkit for IES Ontology development providing diagram generation, format conv
 1. Python 3.9+
 2. Poetry
 3. Node.js and NPM (for Mermaid):
+
    ```bash
    # Ubuntu/Debian
    curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
@@ -31,13 +47,13 @@ A toolkit for IES Ontology development providing diagram generation, format conv
    # Windows
    winget install OpenJS.NodeJS
    ```
-
 4. Mermaid CLI:
+
    ```bash
    npm install -g @mermaid-js/mermaid-cli
    ```
-
 5. Graphviz:
+
    ```bash
    # Ubuntu/Debian
    sudo apt-get install graphviz
@@ -111,10 +127,12 @@ ontology-repo/
 ### SHACL Shape Generation Details
 
 Generates SHACL shapes including:
+
 - `sh:targetClass` for classes
 - `sh:targetSubjectsOf` and `sh:targetObjectsOf` for properties
 
 Example:
+
 ```ttl
 # Input ontology.ttl
 @prefix ies-common: <http://ies.data.gov.uk/ontology/ies-common#> .
@@ -145,20 +163,23 @@ ies-common:aCopyOfRangeShape a sh:NodeShape ;
 ## Troubleshooting
 
 1. **Dependency Issues**
+
    - Verify installations: `node --version`, `mmdc --version`, `dot -V`
    - Reinstall if needed using package manager
-
 2. **Build Issues**
+
    - Check directory structure matches expected layout
    - Verify write permissions in build directory
    - Check file locks
 
 ## Contributing
 
-1. Navigate to [IES Common repository][ies-common-repo]
+1. Navigate to [IES Common repository](https://github.com/IES-Org/ies-common)
 2. Add new features in `build.py`
 3. Add tests under `tests/unit/`
 4. Update documentation
 5. Submit PR
 
-[ies-common-repo]: https://github.com/IES-Org/ies-common
+## License
+
+MIT - see [LICENCE](../../../LICENCE)
