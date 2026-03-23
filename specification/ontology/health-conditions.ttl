@@ -13,7 +13,9 @@
 
 building:ClassOfPersonStateByHealthCondition a rdfs:Class, ies:ClassOfClassOfElement ;
    rdfs:label "Class Of Person State By Health Condition" ;
-   rdfs:comment "A class of person states that groups person states based on their health conditions, including physical or mental diseases, disorders, impairments, injuries, traumas, and risk states" ;
+   rdfs:comment """A class of person states that groups person states based on their health conditions
+
+Note: health conditions include physical or mental diseases, disorders, impairments, injuries, traumas, and risk states""" ;
    rdfs:subClassOf ies:ClassOfPersonState .
 
 building:PersonStateSensitiveToColdSpaces a rdfs:Class, building:ClassOfPersonStateByHealthCondition ;
