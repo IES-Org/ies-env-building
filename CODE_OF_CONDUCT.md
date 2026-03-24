@@ -1,6 +1,6 @@
 # Code of Conduct
 
-**Repository:** `Information Exchange Standard (IES) Building`  
+**Repository:** `Information Exchange Standard (IES) Environment Building`  
 **Description:** `Defines expected behaviors, rules, and the enforcement process to ensure professional engagement.`
 
 ## Introduction

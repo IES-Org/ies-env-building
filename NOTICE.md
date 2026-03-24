@@ -1,6 +1,6 @@
 # NOTICE
 
-**Repository:** `Information Exchange Standard (IES) Building`  
+**Repository:** `Information Exchange Standard (IES) Environment Building`  
 **Description:** `Attribution and legal notices related to the use of this repository, including acknowledgments of external contributions.`
 
 This repository contains software and documentation developed as part of the

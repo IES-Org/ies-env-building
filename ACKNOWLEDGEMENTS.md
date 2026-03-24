@@ -1,6 +1,6 @@
 # Acknowledgements
 
-**Repository:** `Information Exchange Standard (IES) Building`  
+**Repository:** `Information Exchange Standard (IES) Environment Building`  
 **Description:** `Recognises suppliers, partner organisations, and other contributors to the repository’s development.`
 
 The Information Exchange Standard (IES) initiative would like to acknowledge the contributions of various organisations and individuals who have supported the development of this repository.
@@ -13,7 +13,6 @@ Over time, the following organisations have provided technical expertise, develo
 - Belay Ltd
 - CAESAR Systems Limited
 - Semantic Partners Ltd
-- Telicent Ltd
 
 We are grateful for the collaboration that has helped shape this repository.
 

@@ -1,6 +1,6 @@
 # Maintainers
 
-**Repository:** `Information Exchange Standard (IES) Building`  
+**Repository:** `Information Exchange Standard (IES) Environment Building`  
 **Description:** `Lists maintainers responsible for reviewing issues, security, and documentation updates.`
 
 ## Introduction
