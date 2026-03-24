@@ -23,9 +23,6 @@ This repository contains the development artifacts for the IES Building ontology
     - specification
     - user-guides
 - hooks - CI/CD Helpers
-- ies_tools - General Tools
-    - src
-    - tests
 - imports
 - project_history 
     - design - Design choices in narrative form

@@ -84,7 +84,7 @@ To manually trigger the sync:
 
    - Verify repository paths
    - Check repository access permissions
-   - Ensure specified content (e.g. `.github/`, `ies_tools/`) exists in `ies-ontology-template` repository.
+   - Ensure specified content (e.g. `.github/`) exists in `ies-ontology-template` repository.
 
 3. Push/PR failures:
 

@@ -26,19 +26,17 @@ This ontology template repository includes definitions for common GitHub workflo
 
 ## Usage
 
-[Use this template][ont-template] to create a new repository by running the `create-ontology-repo.yml` workflow.
+This repository has been created from the [IES Ontology template][ont-template].
 
-This will create a new ontology development repository with the workflows and issue templates from this template repository.
+To keep the GitHub workflows in sync, the `sync-ies-tools.yaml` workflow is scheduled to run weekly. If there are updates to the workflows, a PR is created in the domain ontology repository. This enables the updated workflows to be merged into the repository.
 
-To keep the GitHub workflows and IES tools in sync, the `sync-ies-tools.yaml` workflow is scheduled to run weekly. If there are updates to the workflows or IES tools, a PR is created in the domain ontology repository. This enables the updated tools to be merged into the repository.
-
-The GitHub workflows and IES tools can be used as they would be in any other repository.
+The GitHub workflows can be used as they would be in any other repository.
 
 ## Contents
 
 ### Workflows
 
-  - `sync-ies-tools.yml` - Syncs workflows and IES tools from the [ies-ontology-template][ont-template] repository to the domain ontology repository
+  - `sync-ies-tools.yml` - Syncs workflows from the [ies-ontology-template][ont-template] repository to the domain ontology repository
   - `setup-labels.yml` - Sets up standard repository labels for issue tracking
   - `create-ontology-repo.yml` - Workflow to create a new ontology repository from this template
   - `create-issue.yml` - Creates a new issue and associated branch for either a `develop` or `bugfix` issue
