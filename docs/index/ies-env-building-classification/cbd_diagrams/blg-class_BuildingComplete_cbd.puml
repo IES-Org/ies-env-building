@@ -1,0 +1,40 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-classification {
+class "BuildingComplete" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "BuildingComplete": 'label:\nBuilding Complete'
+note bottom of "BuildingComplete": 'comment:\nA Building whose construction is complete'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "Building" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfBuildingByBuiltStatus" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+"BuildingComplete" -[#blue]up-|> "Building"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"LocationState" -[#blue]up-|> "State"
+"Element" -[#blue]up-|> "Thing"
+"BuildingComplete" -[#red]up-> "ClassOfBuildingByBuiltStatus" : <<rdfType>>
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "LocationState"
+"Building" -[#blue]up-|> "ArtificialFeature"
+"Entity" -[#blue]up-|> "Element"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "Entity"
+
+hide members
+@enduml

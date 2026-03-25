@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "ClassOfHousehold" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+note bottom of "ClassOfHousehold": 'comment:\nA class of households - that is, a subclass of\nbuilding:Household'
+note bottom of "ClassOfHousehold": 'label:\nClass Of Household'
+}
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfElement" -[#blue]up-|> "Thing"
+"ClassOfHousehold" -[#blue]up-|> "ClassOfElement"
+
+hide members
+@enduml

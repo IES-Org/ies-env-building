@@ -1,0 +1,36 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "Tower" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "MartelloTower" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "MartelloTower": 'label:\nMartello Tower'
+note bottom of "MartelloTower": 'comment:\nA `building:Tower` that is a low, round coastal defence\ntower historically designed to carry artillery.'
+}
+package ies {
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "Feature"
+"State" -[#blue]up-|> "Element"
+"MartelloTower" -[#blue]up-|> "Tower"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"Tower" -[#blue]up-|> "ArtificialFeature"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Entity"
+
+hide members
+@enduml

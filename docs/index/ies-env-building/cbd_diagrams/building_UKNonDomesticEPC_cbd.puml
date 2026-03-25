@@ -1,0 +1,36 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "IndividualDocument" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Asset" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "AssetState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-building {
+class "EnergyPerformanceCertificate" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "UKEnergyPerformanceCertificate" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "UKNonDomesticEPC" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "UKNonDomesticEPC": 'comment:\nA `building:UK_EPC` that is for commercial properties, such\nas offices, shops, or industrial buildings. If a commercial\nproperty is being sold, rented, or built, a Non-Domestic EPC\nis usually required.'
+note bottom of "UKNonDomesticEPC": 'label:\nUK Non-Domestic EPC'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Entity" -[#blue]up-|> "Element"
+"Asset" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"EnergyPerformanceCertificate" -[#blue]up-|> "IndividualDocument"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"IndividualDocument" -[#blue]up-|> "Asset"
+"AssetState" -[#blue]up-|> "State"
+"Asset" -[#blue]up-|> "AssetState"
+"UKNonDomesticEPC" -[#blue]up-|> "UKEnergyPerformanceCertificate"
+"UKEnergyPerformanceCertificate" -[#blue]up-|> "EnergyPerformanceCertificate"
+
+hide members
+@enduml

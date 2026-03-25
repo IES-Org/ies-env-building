@@ -1,0 +1,36 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Name" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "GeoIdentity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Identifier" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Representation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package ies-env-building {
+class "UPRN" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+note bottom of "UPRN": 'label:\nUPRN'
+note bottom of "UPRN": 'comment:\nAn `ies: GeoIdentity` that is a unique numeric identifier\nfor every addressable location in Great Britain. The UPRN is\nthe persistent identifier providing consistency across the\nAddressBase product range. Each address record has a UPRN,\nassigned by Local Authorities in England, Wales and Scotland\nor Ordnance Survey depending on the type of address. This is\nthe primary key of the AddressBase product. Throughout its\nlifecycle, information on the address of a property can\nchange. This may be due to a change of name, change of use,\nor the eventual demolition of the property. Independent of\nany changes being made the UPRN associated to an address is\nnever changed, meaning the unique identifier remains\npersistent and reliable'
+note bottom of "UPRN": "note:\nUPRN can regarded an identifier of a whole-life Entity.\n'UPRNs provide every property or object with a unique\nidentifier throughout its lifecycle, from planning through\nto demolition.'"
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package https {
+class "so-what-are-these-uprns-and-usrns-that-everyone-is-talking-about" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"ClassOfElement" -[#blue]up-|> "Thing"
+"UPRN" -[#blue]up-|> "GeoIdentity"
+"Identifier" -[#blue]up-|> "Name"
+"UPRN" -[#black]up-> "so-what-are-these-uprns-and-usrns-that-everyone-is-talking-about" : ""skos:seeAlso""
+"Thing" -[#blue]up-|> "Resource"
+"Name" -[#blue]up-|> "Representation"
+"GeoIdentity" -[#blue]up-|> "Identifier"
+"Representation" -[#blue]up-|> "ClassOfEntity"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+
+hide members
+@enduml

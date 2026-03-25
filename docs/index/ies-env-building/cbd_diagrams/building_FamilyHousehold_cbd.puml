@@ -1,0 +1,45 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ResponsibleActor" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ResponsibleActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "OrganisationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Actor" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Organisation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-building {
+class "FamilyUnit" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "FamilyHousehold" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Household" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "FamilyHousehold": 'comment:\nA household that is also a family unit'
+note bottom of "FamilyHousehold": 'label:\nFamily Household'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"FamilyUnit" -[#blue]up-|> "Organisation"
+"ResponsibleActorState" -[#blue]up-|> "ActorState"
+"Thing" -[#blue]up-|> "Resource"
+"ResponsibleActor" -[#blue]up-|> "ResponsibleActorState"
+"Actor" -[#blue]up-|> "ActorState"
+"State" -[#blue]up-|> "Element"
+"FamilyHousehold" -[#blue]up-|> "Household"
+"ActorState" -[#blue]up-|> "State"
+"Entity" -[#blue]up-|> "Element"
+"Organisation" -[#blue]up-|> "ResponsibleActor"
+"Element" -[#blue]up-|> "Thing"
+"ResponsibleActor" -[#blue]up-|> "Actor"
+"Household" -[#blue]up-|> "ResponsibleActor"
+"OrganisationState" -[#blue]up-|> "ResponsibleActorState"
+"Actor" -[#blue]up-|> "Entity"
+"Organisation" -[#blue]up-|> "OrganisationState"
+"FamilyHousehold" -[#blue]up-|> "FamilyUnit"
+
+hide members
+@enduml

@@ -1,7 +1,6 @@
-@prefix building:  <http://informationexchangestandard.org/ont/ies/building/> .
-@prefix blg-class: <http://informationexchangestandard.org/ont/ies/building/classification/> .
+@prefix building:  <http://informationexchangestandard.org/ont/ies/env/building/> .
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/env/building/classification/> .
 @prefix ies:       <http://informationexchangestandard.org/ont/ies/> .
-@prefix ies-ext:   <http://informationexchangestandard.org/ont/ies/extension/> .
 @prefix geo:       <http://www.opengis.net/ont/geosparql#> .
 @prefix sf:        <http://www.opengis.net/ont/sf#> .
 @prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
@@ -17,7 +16,7 @@
 #
 # PATTERN: Primary Type
 # =====================
-# building:WasteWaterTreatmentWorks is a direct subclass of ies-ext:ArtificialFeature.
+# building:WasteWaterTreatmentWorks is a direct subclass of ies:ArtificialFeature.
 # This pattern is used because wastewater treatment facilities are a distinct
 # type of facility, not merely a classification applied to a generic site.
 #

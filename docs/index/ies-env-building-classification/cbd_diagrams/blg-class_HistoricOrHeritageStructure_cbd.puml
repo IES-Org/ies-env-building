@@ -1,0 +1,34 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package ies {
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "StructureState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Structure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env-classification {
+class "HistoricOrHeritageStructure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "HistoricOrHeritageStructure": 'comment:\nA `ies:Structure` that holds historical or heritage\nsignificance, often preserved for its cultural,\narchitectural, or historical value.'
+note bottom of "HistoricOrHeritageStructure": 'label:\nHistoric Or Heritage Structure'
+}
+"HistoricOrHeritageStructure" -[#blue]up-|> "Structure"
+"HistoricOrHeritageStructure" -[#red]up-> "ClassOfStructureByUse" : <<rdfType>>
+"Entity" -[#blue]up-|> "Element"
+"Structure" -[#blue]up-|> "StructureState"
+"StructureState" -[#blue]up-|> "State"
+"Structure" -[#blue]up-|> "Entity"
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+
+hide members
+@enduml

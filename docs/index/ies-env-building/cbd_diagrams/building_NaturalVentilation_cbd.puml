@@ -1,0 +1,32 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "NaturalVentilation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "VentilationSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "NaturalVentilation": 'comment:\nA `building:VentilationSystem` that allows for the natural\nmovement of air.'
+note bottom of "NaturalVentilation": 'label:\nNatural Ventilation'
+}
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Thing" -[#blue]up-|> "Resource"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"Element" -[#blue]up-|> "Thing"
+"NaturalVentilation" -[#blue]up-|> "VentilationSystem"
+"Entity" -[#blue]up-|> "Element"
+"State" -[#blue]up-|> "Element"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"VentilationSystem" -[#blue]up-|> "TechnicalSystem"
+
+hide members
+@enduml

@@ -1,0 +1,40 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "ClassOfRoofingByInsulationThickness" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-classification {
+class "75mm_RoofingInsulation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "75mm_RoofingInsulation": 'comment:\nA Roofing specification that has 75mm of insulation\nthickness'
+note bottom of "75mm_RoofingInsulation": 'label:\n75mm Roofing Insulation'
+}
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "LocationState"
+"LocationState" -[#blue]up-|> "State"
+"75mm_RoofingInsulation" -[#red]up-> "ClassOfRoofingByInsulationThickness" : <<rdfType>>
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"75mm_RoofingInsulation" -[#blue]up-|> "Roofing"
+"Element" -[#blue]up-|> "Thing"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+
+hide members
+@enduml

@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog][keep-change-log]
 and this project adheres to [Semantic Versioning][semver].
 
+## [V1.0.0] (unreleased at 2026-03-18)
+
+### Renamed repo and all associated content to ies-env-building
+
+`ies-env` domain working group requested all environment domains follow the naming pattern of `ies-env-xxx`.
+
+### Removed ies-extension.ttl
+
+IES Steering group suggested removing `ies-extension.ttl` preferring to use git to control and use controlled branches to handle extensions.
+
 ## [V1.0.0-RC3] (unreleased at 2026-02-05)
 
 ### Added

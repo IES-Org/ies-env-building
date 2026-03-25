@@ -1,0 +1,27 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "DetermineBuildingUnitType" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+note bottom of "DetermineBuildingUnitType": 'label:\nDetermine Structure Unit Type'
+note bottom of "DetermineBuildingUnitType": 'comment:\nA `building:EnergyPerformanceAssessment` to establish the\ntype of the `building:BuildingUnit`.'
+}
+package ies {
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Assessment" -[#blue]up-|> "Event"
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"Thing" -[#blue]up-|> "Resource"
+"DetermineBuildingUnitType" -[#blue]up-|> "EnergyPerformanceAssessment"
+"Event" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+
+hide members
+@enduml

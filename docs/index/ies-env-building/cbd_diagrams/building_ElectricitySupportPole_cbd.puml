@@ -1,0 +1,35 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-building {
+class "ElectricitySupportPole" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "ElectricitySupportPole": "comment:\nAn `ies:ArtificialFeature` that is a pole used to support\noverhead electricity distribution lines, typically at lower\nvoltages than pylons. Corresponds to OS NGD 'Electricity\nSupport Pole' and 'Electricity Support Poles'\nclassifications in the str-fts-structurepoint-1 collection."
+note bottom of "ElectricitySupportPole": 'altLabel:\nElectricity Pole'
+note bottom of "ElectricitySupportPole": 'label:\nElectricity Support Pole'
+}
+"ElectricitySupportPole" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "Feature"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "LocationState"
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"LocationState" -[#blue]up-|> "State"
+
+hide members
+@enduml

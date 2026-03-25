@@ -1,0 +1,40 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-building {
+class "Walling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfWallingByMaterial" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package ies-env-classification {
+class "MasonryWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "MasonryWalling": 'comment:\nA walling that is made of bricks or stones or concrete\nblocks bound together with mortar'
+note bottom of "MasonryWalling": 'label:\nBrick Or Concrete Or Stone Walling'
+}
+"Walling" -[#blue]up-|> "ArtificialFeature"
+"State" -[#blue]up-|> "Element"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"MasonryWalling" -[#blue]up-|> "Walling"
+"Location" -[#blue]up-|> "Feature"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "Entity"
+"MasonryWalling" -[#red]up-> "ClassOfWallingByMaterial" : <<rdfType>>
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "LocationState"
+"Entity" -[#blue]up-|> "Element"
+"LocationState" -[#blue]up-|> "State"
+
+hide members
+@enduml

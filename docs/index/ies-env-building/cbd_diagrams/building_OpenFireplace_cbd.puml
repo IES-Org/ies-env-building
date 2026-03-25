@@ -1,0 +1,36 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "OpenFireplace" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Fireplace" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "RadiantHeatingSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "HeatingSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "OpenFireplace": 'comment:\nA `building:Fireplace` where the combustible material is\nexposed to the space being heated by it.'
+note bottom of "OpenFireplace": 'label:\nOpen Fireplaces'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"OpenFireplace" -[#blue]up-|> "Fireplace"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"Fireplace" -[#blue]up-|> "RadiantHeatingSystem"
+"RadiantHeatingSystem" -[#blue]up-|> "HeatingSystem"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+
+hide members
+@enduml

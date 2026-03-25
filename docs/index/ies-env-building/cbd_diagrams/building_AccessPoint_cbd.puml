@@ -1,0 +1,34 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "ClassOfAccessPoint" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "AccessPoint" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "AccessPoint": "comment:\nAn `ies:Location` that allows pedestrian or vehicular access\nto or from a site, consistent with Ordnance Survey's 'Site\nAccess Location' concept."
+note bottom of "AccessPoint": 'label:\nAccess Point'
+}
+"Location" -[#blue]up-|> "Feature"
+"AccessPoint" -[#blue]up-|> "Location"
+"AccessPoint" -[#red,thickness=2]up-> "ClassOfAccessPoint"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "LocationState"
+"Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+
+hide members
+@enduml

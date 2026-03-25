@@ -1,0 +1,32 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package ies-env-building {
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "CentralHeatingSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "HeatingSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "CentralHeatingSystem": 'comment:\nA `building:HeatingSystem`that is designed for producing\nheat and distributing it across a structure unit or a group\nof structure units in order to heat them up; it has as\nsub-systems a heat production system and a heat distribution\nsystem'
+note bottom of "CentralHeatingSystem": 'label:\nCentral Heating System'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Thing" -[#blue]up-|> "Resource"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
+"Entity" -[#blue]up-|> "Element"
+"CentralHeatingSystem" -[#blue]up-|> "HeatingSystem"
+"Element" -[#blue]up-|> "Thing"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"State" -[#blue]up-|> "Element"
+
+hide members
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfRoofingByMaterial" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package ies-env-classification {
+class "ClayOrStoneRoofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClayRoofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "ClayRoofing": 'label:\nClay Roofing'
+note bottom of "ClayRoofing": 'comment:\nA roofing that is made of clay tiles'
+}
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "Entity"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "LocationState"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"ClayRoofing" -[#blue]up-|> "ClayOrStoneRoofing"
+"LocationState" -[#blue]up-|> "State"
+"ClayOrStoneRoofing" -[#blue]up-|> "Roofing"
+"Entity" -[#blue]up-|> "Element"
+"State" -[#blue]up-|> "Element"
+"ClayRoofing" -[#red]up-> "ClassOfRoofingByMaterial" : <<rdfType>>
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+
+hide members
+@enduml

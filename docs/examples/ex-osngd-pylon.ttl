@@ -1,7 +1,6 @@
-@prefix building:  <http://informationexchangestandard.org/ont/ies/building/> .
-@prefix blg-class: <http://informationexchangestandard.org/ont/ies/building/classification/> .
+@prefix building:  <http://informationexchangestandard.org/ont/ies/env/building/> .
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/env/building/classification/> .
 @prefix ies:       <http://informationexchangestandard.org/ont/ies/> .
-@prefix ies-ext:   <http://informationexchangestandard.org/ont/ies/extension/> .
 @prefix geo:       <http://www.opengis.net/ont/geosparql#> .
 @prefix sf:        <http://www.opengis.net/ont/sf#> .
 @prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
@@ -14,12 +13,12 @@
 #
 # This example demonstrates the PRIMARY TYPE pattern for physical structures.
 # Unlike sites which use orthogonal classification, physical infrastructure
-# uses direct subclasses of ies-ext:ArtificialFeature.
+# uses direct subclasses of ies:ArtificialFeature.
 #
 # PATTERN: Physical Structure as Primary Type
 # ===========================================
 # 1. Typed DIRECTLY as building:Pylon (not as Site + classifier)
-# 2. building:Pylon is a subclass of ies-ext:ArtificialFeature
+# 2. building:Pylon is a subclass of ies:ArtificialFeature
 #
 # This distinction is important:
 # - Sites are AREAS where activities occur → use classifier pattern

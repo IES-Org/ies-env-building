@@ -1,0 +1,32 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "WindTurbine" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ElectricityGenerationSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "WindTurbine": 'comment:\nA `building:ElectricityGenerationSystem` that converts wind\nenergy into electricity.'
+note bottom of "WindTurbine": 'label:\nWind Turbine'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"Entity" -[#blue]up-|> "Element"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"ElectricityGenerationSystem" -[#blue]up-|> "TechnicalSystem"
+"Thing" -[#blue]up-|> "Resource"
+"WindTurbine" -[#blue]up-|> "ElectricityGenerationSystem"
+
+hide members
+@enduml

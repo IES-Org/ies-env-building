@@ -1,8 +1,7 @@
 @prefix : <http://ies.data.gov.uk/diagram-specification/> .
-@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
-@prefix blg-class: <http://informationexchangestandard.org/ont/ies/building-classification/> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/env/building/> .
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/env/building-classification/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
-@prefix ies-ext: <http://informationexchangestandard.org/ont/ies/extension/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -20,19 +19,14 @@
     rdfs:label "ies-common" ;
     :containerColour "#eeffff" .
 
-:ies_extention_container a :DiagramContainer ;
-    :basedOnNamespace ies-ext: ;
-    rdfs:label "ies-extension" ;
-    :containerColour "#eeffff" .
-
 :ies_building a :DiagramContainer ;
     :basedOnNamespace building: ;
-    rdfs:label "building" ;
+    rdfs:label "ies-env-building" ;
     :containerColour "#eeffff" .
 
 :clayer a :DiagramContainer ;
     :basedOnNamespace blg-class: ;
-    rdfs:label "classification" ;
+    rdfs:label "ies-env-building-classification" ;
     :containerColour "#eeffff" .
 
 :common_exclusions a :EdgeExclusionList ;
@@ -54,7 +48,7 @@
     :focusNode building:Glazing .
 
 [] a :NodeDetailSpecification ;
-    :focusNode ies-ext:ArtificialFeature ;
+    :focusNode ies:ArtificialFeature ;
     :excludes :common_exclusions .
 
 [] a :HierarchySpecification ;

@@ -1,0 +1,35 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "EnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ClassOfEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "BiodieselFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "BiofuelFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "RenewableEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LiquidBiofuelFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+note bottom of "BiodieselFlow": 'comment:\nA `building:LiquidBiofuelFlow` that derives from oily plants\nand algae or waste cooking oil'
+note bottom of "BiodieselFlow": 'label:\nBiodiesel Flow'
+}
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"RenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
+"Thing" -[#blue]up-|> "Resource"
+"LiquidBiofuelFlow" -[#blue]up-|> "BiofuelFlow"
+"BiodieselFlow" -[#red]up-> "ClassOfEnergyCarrierFlow" : <<rdfType>>
+"State" -[#blue]up-|> "Element"
+"Flow" -[#blue]up-|> "State"
+"BiodieselFlow" -[#blue]up-|> "LiquidBiofuelFlow"
+"BiofuelFlow" -[#blue]up-|> "RenewableEnergyCarrierFlow"
+"Element" -[#blue]up-|> "Thing"
+
+hide members
+@enduml

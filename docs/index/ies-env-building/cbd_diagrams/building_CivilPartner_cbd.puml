@@ -1,0 +1,33 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "Member" << (?,#ccccff) >> #eeeeee;text:000000
+class "ResponsibleActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "PersonState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "CouplePartner" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "CivilPartner" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+note bottom of "CivilPartner": 'label:\nCivil Partner'
+note bottom of "CivilPartner": 'comment:\nA couple partner who is member of a civil partnership'
+}
+"Thing" -[#blue]up-|> "Resource"
+"CivilPartner" -[#blue]up-|> "CouplePartner"
+"ResponsibleActorState" -[#blue]up-|> "ActorState"
+"Element" -[#blue]up-|> "Thing"
+"ActorState" -[#blue]up-|> "State"
+"State" -[#blue]up-|> "Element"
+"CouplePartner" -[#blue]up-|> "PersonState"
+"PersonState" -[#blue]up-|> "ResponsibleActorState"
+"CouplePartner" -[#blue]up-|> "Member"
+
+hide members
+@enduml

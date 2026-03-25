@@ -1,0 +1,49 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-classification {
+class "StoneWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "MasonryWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "StoneOrLimestoneWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "GraniteOrWhinstoneWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "GraniteWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "GraniteWalling": 'comment:\nA stone walling that is made of blocks of granite glued\ntogether with mortar'
+note bottom of "GraniteWalling": 'label:\nGranite Walling'
+}
+package ies {
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "ClassOfWallingByMaterial" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Walling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Location" -[#blue]up-|> "Feature"
+"Thing" -[#blue]up-|> "Resource"
+"Walling" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "LocationState"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"GraniteWalling" -[#blue]up-|> "GraniteOrWhinstoneWalling"
+"GraniteWalling" -[#red]up-> "ClassOfWallingByMaterial" : <<rdfType>>
+"StoneWalling" -[#blue]up-|> "MasonryWalling"
+"StoneOrLimestoneWalling" -[#blue]up-|> "Walling"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"MasonryWalling" -[#blue]up-|> "Walling"
+"State" -[#blue]up-|> "Element"
+"GraniteOrWhinstoneWalling" -[#blue]up-|> "StoneWalling"
+"Element" -[#blue]up-|> "Thing"
+"StoneWalling" -[#blue]up-|> "StoneOrLimestoneWalling"
+"LocationState" -[#blue]up-|> "State"
+
+hide members
+@enduml

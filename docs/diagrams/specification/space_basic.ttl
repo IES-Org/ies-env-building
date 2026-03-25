@@ -1,5 +1,5 @@
 @prefix : <http://ies.data.gov.uk/diagram-specification/> .
-@prefix building: <http://informationexchangestandard.org/ont/ies/building/> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/env/building/> .
 @prefix clayer: <http://informationexchangestandard.org/ont/ies-classification#> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -21,7 +21,7 @@
 
 :ies_building a :DiagramContainer ;
     :basedOnNamespace building: ;
-    rdfs:label "building" ;
+    rdfs:label "ies-env-building" ;
     :containerColour "#eeffff" .
 
 [] a :HierarchySpecification ;
