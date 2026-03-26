@@ -1,10 +1,11 @@
 @prefix building: <http://informationexchangestandard.org/ont/ies/env/building/> .
+@prefix env: <http://informationexchangestandard.org/ont/ies/env/> .
 @prefix ex: <http://example.com/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
 
-ex:Station a ies:Structure .
+ex:Station a env:Structure  .
 
-ex:Station_Now a ies:StructureState ;
+ex:Station_Now a env:StructureState  ;
     ies:isStateOf ex:Station .
 
 ex:Stair_Access a building:AccessPoint ;

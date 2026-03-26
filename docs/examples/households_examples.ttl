@@ -1,4 +1,5 @@
 @prefix : <workspace:/docs/households/data.ttl#> .
+@prefix env: <http://informationexchangestandard.org/ont/ies/env/> .
 @prefix building: <http://informationexchangestandard.org/ont/ies/env/building/> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -39,12 +40,12 @@ ex:married_Jill a building:Spouse ;
     ies:isPartOf ex:Jack_and_Jill_Smith ;
     ies:isStateOf ex:Jill_Smith .
 
-ex:child_Emma a ies:Child ;
+ex:child_Emma a env:Child  ;
     rdfs:label "child Emma" ;
     rdfs:comment "The state of Emma that is a child" ;
     ies:isStateOf ex:Emma_Smith .
 
-ex:child_David a ies:Child ;
+ex:child_David a env:Child  ;
     rdfs:label "child David" ;
     rdfs:comment "The state of David that is a child" ;
     ies:isStateOf ex:David_Smith .
@@ -115,13 +116,13 @@ ex:All158ConstableAvenueHouseholdMembers a rdfs:Class, ies:FiniteClassOfElement 
     rdfs:comment "The class of all the members of the 158 Constable Avenue household" ;
     ies:finiteMembershipCount "4"^^xsd:integer ;
     ies:eachMemberIsPartOf ex:158_Constable_Avenue_Smith_Household ;
-    rdfs:subClassOf ies:Member .
+    rdfs:subClassOf env:Member  .
 
 ex:All158ConstableAvenueHouseholdChildrenMembers a rdfs:Class, ies:FiniteClassOfElement ;
     rdfs:label "All 158 Constable Avenue Household Child Members" ;
     rdfs:comment "The class of all the children members of the 158 Constable Avenue household" ;
     ies:finiteMembershipCount "2"^^xsd:integer ;
-    rdfs:subClassOf ex:All158ConstableAvenueHouseholdMembers, ies:Child .
+    rdfs:subClassOf ex:All158ConstableAvenueHouseholdMembers, env:Child  .
 
 ex:John_Doe a ies:Person ;
     rdfs:label "John Doe" .
