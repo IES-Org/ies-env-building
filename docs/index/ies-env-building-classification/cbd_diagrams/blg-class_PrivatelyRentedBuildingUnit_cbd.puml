@@ -1,40 +1,42 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package http {
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
-}
 package ies {
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies-env-building {
 class "BuildingUnit" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ClassOfBuildingUnitByTenure" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfBuildingUnitByTenure" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package ies-env-classification {
 class "PrivatelyRentedBuildingUnit" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "PrivatelyRentedBuildingUnit": 'comment:\nA Building Unit that is rented out by a private landlord to\ntenants.'
 note bottom of "PrivatelyRentedBuildingUnit": 'label:\nPrivately Rented Building Unit'
 }
-"Location" -[#blue]up-|> "Feature"
-"PrivatelyRentedBuildingUnit" -[#blue]up-|> "BuildingUnit"
-"State" -[#blue]up-|> "Element"
-"Entity" -[#blue]up-|> "Element"
-"Element" -[#blue]up-|> "Thing"
-"PrivatelyRentedBuildingUnit" -[#red]up-> "ClassOfBuildingUnitByTenure" : <<rdfType>>
-"Location" -[#blue]up-|> "Entity"
-"BuildingUnit" -[#blue]up-|> "ArtificialFeature"
-"Location" -[#blue]up-|> "LocationState"
 "LocationState" -[#blue]up-|> "State"
+"BuildingUnit" -[#blue]up-|> "ArtificialFeature"
+"Entity" -[#blue]up-|> "Element"
+"PrivatelyRentedBuildingUnit" -[#blue]up-|> "BuildingUnit"
 "Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "LocationState"
 "ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Entity"
+"PrivatelyRentedBuildingUnit" -[#red]up-> "ClassOfBuildingUnitByTenure" : <<rdfType>>
+"Location" -[#blue]up-|> "Feature"
+"State" -[#blue]up-|> "Element"
 
 hide members
 @enduml

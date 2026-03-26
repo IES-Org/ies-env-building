@@ -1,40 +1,42 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
 package ies {
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package ies-env-building {
+class "ClassOfRoofingByCompassOrientation" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ClassOfRoofingByCompassOrientation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-}
-package http {
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies-env-classification {
 class "SouthEastFacingRoofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "SouthEastFacingRoofing": 'comment:\nRoofing that faces southeast.'
 note bottom of "SouthEastFacingRoofing": 'label:\nSoutheast Facing Roofing'
+note bottom of "SouthEastFacingRoofing": 'comment:\nRoofing that faces southeast.'
 }
-"Entity" -[#blue]up-|> "Element"
 "ArtificialFeature" -[#blue]up-|> "Location"
-"SouthEastFacingRoofing" -[#red]up-> "ClassOfRoofingByCompassOrientation" : <<rdfType>>
-"Location" -[#blue]up-|> "Entity"
-"Roofing" -[#blue]up-|> "ArtificialFeature"
-"Location" -[#blue]up-|> "Feature"
-"Location" -[#blue]up-|> "LocationState"
 "SouthEastFacingRoofing" -[#blue]up-|> "Roofing"
 "Element" -[#blue]up-|> "Thing"
-"State" -[#blue]up-|> "Element"
-"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Entity"
+"SouthEastFacingRoofing" -[#red]up-> "ClassOfRoofingByCompassOrientation" : <<rdfType>>
+"Entity" -[#blue]up-|> "Element"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
 "Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "Feature"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"LocationState" -[#blue]up-|> "State"
 
 hide members
 @enduml

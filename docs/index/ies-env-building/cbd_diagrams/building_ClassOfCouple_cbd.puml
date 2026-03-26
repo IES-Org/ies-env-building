@@ -2,13 +2,23 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "ClassOfOrganisation" << (?,#ccccff) >> #eeeeee;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfOrganisation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
 package ies-env-building {
-class "ClassOfCouple" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-note bottom of "ClassOfCouple": 'comment:\nA class of couples - that is, a subclass of building:Couple'
+class "ClassOfCouple" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "ClassOfCouple": 'label:\nClass Of Couple'
+note bottom of "ClassOfCouple": 'comment:\nA class of couples - that is, a subclass of building:Couple'
 }
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"ClassOfElement" -[#blue]up-|> "Thing"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfOrganisation" -[#blue]up-|> "ClassOfEntity"
 "ClassOfCouple" -[#blue]up-|> "ClassOfOrganisation"
 
 hide members

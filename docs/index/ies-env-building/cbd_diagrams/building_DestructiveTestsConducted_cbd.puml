@@ -2,21 +2,21 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-}
-package ies-env-building {
-class "DestructiveTestsConducted" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-note bottom of "DestructiveTestsConducted": 'comment:\nAn `ies:Assessment` using destructive methods to investigate\nthe state of a building.'
-note bottom of "DestructiveTestsConducted": 'label:\nDestructive Tests Conducted'
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Event" -[#blue]up-|> "Element"
+package ies-env-building {
+class "DestructiveTestsConducted" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+note bottom of "DestructiveTestsConducted": 'label:\nDestructive Tests Conducted'
+note bottom of "DestructiveTestsConducted": 'comment:\nAn `ies:Assessment` using destructive methods to investigate\nthe state of a building.'
+}
 "Thing" -[#blue]up-|> "Resource"
+"Event" -[#blue]up-|> "Element"
 "DestructiveTestsConducted" -[#blue]up-|> "Assessment"
 "Element" -[#blue]up-|> "Thing"
 "Assessment" -[#blue]up-|> "Event"

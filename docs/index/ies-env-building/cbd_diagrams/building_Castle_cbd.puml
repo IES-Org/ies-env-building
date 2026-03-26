@@ -2,35 +2,37 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
 package ies-env-building {
-class "Castle" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Building" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "Castle": 'label:\nCastle'
+class "Castle" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "Castle": 'comment:\nA `building:Building` that is a medieval or early-modern\nfortification or a pseudo-fortified stately house.'
+note bottom of "Castle": 'label:\nCastle'
 }
 package http {
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Castle" -[#blue]up-|> "Building"
-"Location" -[#blue]up-|> "Feature"
-"State" -[#blue]up-|> "Element"
-"Location" -[#blue]up-|> "LocationState"
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
 "LocationState" -[#blue]up-|> "State"
 "ArtificialFeature" -[#blue]up-|> "Location"
-"Building" -[#blue]up-|> "ArtificialFeature"
-"Element" -[#blue]up-|> "Thing"
-"Location" -[#blue]up-|> "Entity"
-"Entity" -[#blue]up-|> "Element"
 "Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "Entity"
+"Castle" -[#blue]up-|> "Building"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"Element" -[#blue]up-|> "Thing"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"Building" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

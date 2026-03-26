@@ -1,36 +1,21 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package http {
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
-}
-package ies {
-class "ClassOfLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "ClassOfArtificialFeature" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-}
 package ies-env-building {
-class "ClassOfBuildingUnit" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "ClassOfBuildingUnitByDwellingType" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfBuildingUnitByDwellingType" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfBuildingUnit" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+note bottom of "ClassOfBuildingUnitByDwellingType": 'label:\nDwelling Type'
+note bottom of "ClassOfBuildingUnitByDwellingType": 'comment:\nThe powertype of `building:BuildingUnit` that defines the\ndwelling type of a Building Unit.'
+note bottom of "ClassOfBuildingUnitByDwellingType": 'example:\nHouse'
+note bottom of "ClassOfBuildingUnitByDwellingType": 'label:\nAccommodation Type'
 note bottom of "ClassOfBuildingUnitByDwellingType": 'example:\nFlat'
 note bottom of "ClassOfBuildingUnitByDwellingType": 'example:\nMaisonette'
-note bottom of "ClassOfBuildingUnitByDwellingType": 'label:\nAccommodation Type'
-note bottom of "ClassOfBuildingUnitByDwellingType": 'comment:\nThe powertype of `building:BuildingUnit` that defines the\ndwelling type of a Building Unit.'
-note bottom of "ClassOfBuildingUnitByDwellingType": 'label:\nDwelling Type'
-note bottom of "ClassOfBuildingUnitByDwellingType": 'example:\nHouse'
 }
-"ClassOfBuildingUnitByDwellingType" -[#blue]up-|> "ClassOfBuildingUnit"
-"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
-"ClassOfElement" -[#blue]up-|> "Thing"
-"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
-"ClassOfState" -[#blue]up-|> "ClassOfElement"
-"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+package ies {
+class "ClassOfArtificialFeature" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "ClassOfBuildingUnit" -[#blue]up-|> "ClassOfArtificialFeature"
-"ClassOfLocation" -[#blue]up-|> "ClassOfState"
-"Thing" -[#blue]up-|> "Resource"
+"ClassOfBuildingUnitByDwellingType" -[#blue]up-|> "ClassOfBuildingUnit"
 
 hide members
 @enduml

@@ -3,38 +3,40 @@ skinparam linetype ortho
 top to bottom direction 
 package ies {
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies-env-building {
-class "ClassOfBuildingByConnectivity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 class "Building" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfBuildingByConnectivity" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package ies-env-classification {
 class "EndConnectedBuilding" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "EndConnectedBuilding": 'comment:\nA Building that is connected to one or more of its\nneighbours at its end'
 note bottom of "EndConnectedBuilding": 'label:\nEnd Connected Building'
+note bottom of "EndConnectedBuilding": 'comment:\nA Building that is connected to one or more of its\nneighbours at its end'
 }
-package http {
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
-"Thing" -[#blue]up-|> "Resource"
-"State" -[#blue]up-|> "Element"
-"Location" -[#blue]up-|> "Entity"
-"Location" -[#blue]up-|> "Feature"
-"LocationState" -[#blue]up-|> "State"
 "Element" -[#blue]up-|> "Thing"
-"Location" -[#blue]up-|> "LocationState"
-"EndConnectedBuilding" -[#blue]up-|> "Building"
-"ArtificialFeature" -[#blue]up-|> "Location"
-"EndConnectedBuilding" -[#red]up-> "ClassOfBuildingByConnectivity" : <<rdfType>>
-"Building" -[#blue]up-|> "ArtificialFeature"
 "Entity" -[#blue]up-|> "Element"
+"Building" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "Feature"
+"State" -[#blue]up-|> "Element"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Entity"
+"LocationState" -[#blue]up-|> "State"
+"EndConnectedBuilding" -[#blue]up-|> "Building"
+"Thing" -[#blue]up-|> "Resource"
+"EndConnectedBuilding" -[#red]up-> "ClassOfBuildingByConnectivity" : <<rdfType>>
+"Location" -[#blue]up-|> "LocationState"
 
 hide members
 @enduml

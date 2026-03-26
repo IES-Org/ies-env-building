@@ -2,33 +2,33 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "GeographicFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies-env-building {
 class "OpenGrassland" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "OpenGrassland": 'comment:\nAn `ies:GeographicFeature` that is an area of land covered\npredominantly with grasses and herbaceous plants, with few\nor no trees. Includes meadows, pastures, and natural\ngrassland areas.'
 note bottom of "OpenGrassland": 'label:\nOpen Grassland'
 }
-package http {
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
-}
-"Location" -[#blue]up-|> "LocationState"
-"Element" -[#blue]up-|> "Thing"
-"GeographicFeature" -[#blue]up-|> "Location"
 "LocationState" -[#blue]up-|> "State"
-"Entity" -[#blue]up-|> "Element"
-"OpenGrassland" -[#blue]up-|> "GeographicFeature"
-"State" -[#blue]up-|> "Element"
 "Location" -[#blue]up-|> "Feature"
-"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
+"GeographicFeature" -[#blue]up-|> "Location"
 "Location" -[#blue]up-|> "Entity"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "LocationState"
+"OpenGrassland" -[#blue]up-|> "GeographicFeature"
+"Entity" -[#blue]up-|> "Element"
 
 hide members
 @enduml

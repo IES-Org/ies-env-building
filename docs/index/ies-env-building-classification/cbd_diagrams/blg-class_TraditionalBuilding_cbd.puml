@@ -2,39 +2,41 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "ClassOfBuildingByRiskGrade" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Building" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package http {
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies-env-classification {
 class "TraditionalBuilding" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "TraditionalBuilding": 'label:\nTraditional Building'
 note bottom of "TraditionalBuilding": 'comment:\nA Building that is classified as traditional in terms of its\nrisk grade, typically reflecting historical construction\ntechniques and materials that may present unique\npreservation and safety challenges.'
 }
-package ies-env-building {
-class "Building" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ClassOfBuildingByRiskGrade" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-}
-"Building" -[#blue]up-|> "ArtificialFeature"
-"TraditionalBuilding" -[#blue]up-|> "Building"
-"Entity" -[#blue]up-|> "Element"
-"Location" -[#blue]up-|> "LocationState"
-"Thing" -[#blue]up-|> "Resource"
-"TraditionalBuilding" -[#red]up-> "ClassOfBuildingByRiskGrade" : <<rdfType>>
 "Location" -[#blue]up-|> "Feature"
+"Entity" -[#blue]up-|> "Element"
+"TraditionalBuilding" -[#red]up-> "ClassOfBuildingByRiskGrade" : <<rdfType>>
 "State" -[#blue]up-|> "Element"
 "Element" -[#blue]up-|> "Thing"
-"Location" -[#blue]up-|> "Entity"
+"Thing" -[#blue]up-|> "Resource"
 "ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Entity"
+"TraditionalBuilding" -[#blue]up-|> "Building"
+"Location" -[#blue]up-|> "LocationState"
 "LocationState" -[#blue]up-|> "State"
+"Building" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

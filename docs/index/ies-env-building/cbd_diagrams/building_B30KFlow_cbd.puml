@@ -1,31 +1,31 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-env-building {
-class "B30KFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "EnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "ClassOfEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "PartlyRenewableEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-note bottom of "B30KFlow": 'label:\nB30K Flow'
-note bottom of "B30KFlow": 'comment:\nA `building:EnergyCarrierFlow` that consists of a mixture of\n30% FAME and 70% kerosene by volume.'
-}
 package ies {
-class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package ies-env-building {
+class "PartlyRenewableEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "B30KFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ClassOfEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+note bottom of "B30KFlow": 'label:\nB30K Flow'
+note bottom of "B30KFlow": 'comment:\nA `building:EnergyCarrierFlow` that consists of a mixture of\n30% FAME and 70% kerosene by volume.'
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"PartlyRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
-"EnergyCarrierFlow" -[#blue]up-|> "Flow"
-"Flow" -[#blue]up-|> "State"
-"Element" -[#blue]up-|> "Thing"
 "B30KFlow" -[#blue]up-|> "PartlyRenewableEnergyCarrierFlow"
 "State" -[#blue]up-|> "Element"
-"Thing" -[#blue]up-|> "Resource"
+"PartlyRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
 "B30KFlow" -[#red]up-> "ClassOfEnergyCarrierFlow" : <<rdfType>>
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"Flow" -[#blue]up-|> "State"
 
 hide members
 @enduml

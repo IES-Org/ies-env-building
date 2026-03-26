@@ -1,35 +1,35 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-}
-package ies-env-building {
-class "NonRenewableEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "MineralFuelFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "EnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "CoalFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "BituminousCoalFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "ClassOfEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-note bottom of "BituminousCoalFlow": 'comment:\nA `building:CoalFlow` that consists of a relatively soft\ncoal containing a tar-like substance like bitumen or asphalt'
-note bottom of "BituminousCoalFlow": 'label:\nBituminous Coal Flow'
-}
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"EnergyCarrierFlow" -[#blue]up-|> "Flow"
-"BituminousCoalFlow" -[#blue]up-|> "CoalFlow"
-"State" -[#blue]up-|> "Element"
-"Flow" -[#blue]up-|> "State"
-"Element" -[#blue]up-|> "Thing"
-"NonRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
-"BituminousCoalFlow" -[#red]up-> "ClassOfEnergyCarrierFlow" : <<rdfType>>
-"CoalFlow" -[#blue]up-|> "MineralFuelFlow"
-"Thing" -[#blue]up-|> "Resource"
+package ies-env-building {
+class "MineralFuelFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "NonRenewableEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "BituminousCoalFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ClassOfEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "CoalFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+note bottom of "BituminousCoalFlow": 'label:\nBituminous Coal Flow'
+note bottom of "BituminousCoalFlow": 'comment:\nA `building:CoalFlow` that consists of a relatively soft\ncoal containing a tar-like substance like bitumen or asphalt'
+}
+package ies {
+class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
 "MineralFuelFlow" -[#blue]up-|> "NonRenewableEnergyCarrierFlow"
+"NonRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"Element" -[#blue]up-|> "Thing"
+"Flow" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"CoalFlow" -[#blue]up-|> "MineralFuelFlow"
+"State" -[#blue]up-|> "Element"
+"BituminousCoalFlow" -[#blue]up-|> "CoalFlow"
+"BituminousCoalFlow" -[#red]up-> "ClassOfEnergyCarrierFlow" : <<rdfType>>
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
 
 hide members
 @enduml

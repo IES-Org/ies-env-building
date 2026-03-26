@@ -1,34 +1,34 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package http {
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
-}
-package ies {
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "GeographicFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-}
 package ies-env-building {
 class "NatureReserve" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "NatureReserve": 'comment:\nAn `ies:GeographicFeature` that is an area of land managed\nprimarily for the conservation of wildlife, habitats, and\nnatural features.'
 note bottom of "NatureReserve": 'label:\nNature Reserve'
 }
-"GeographicFeature" -[#blue]up-|> "Location"
-"LocationState" -[#blue]up-|> "State"
-"Entity" -[#blue]up-|> "Element"
-"Element" -[#blue]up-|> "Thing"
-"Location" -[#blue]up-|> "LocationState"
-"Location" -[#blue]up-|> "Feature"
-"Location" -[#blue]up-|> "Entity"
-"State" -[#blue]up-|> "Element"
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "GeographicFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "NatureReserve" -[#blue]up-|> "GeographicFeature"
+"LocationState" -[#blue]up-|> "State"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "Feature"
 "Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"GeographicFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

@@ -1,32 +1,32 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package http {
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
-}
 package ies-env-building {
-class "HeatPump" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "HeatProductionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "HeatPump" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "HeatProductionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "HeatPump": 'comment:\nA `building:HeatProductionSystem`that operates by absorbing\nheat from the external environment'
 note bottom of "HeatPump": 'label:\nHeat Pump'
 }
 package ies {
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 "TechnicalSystemState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"Element" -[#blue]up-|> "Thing"
 "HeatPump" -[#blue]up-|> "HeatProductionSystem"
 "Entity" -[#blue]up-|> "Element"
-"Element" -[#blue]up-|> "Thing"
-"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
-"HeatProductionSystem" -[#blue]up-|> "TechnicalSystem"
-"Thing" -[#blue]up-|> "Resource"
 "State" -[#blue]up-|> "Element"
 "TechnicalSystem" -[#blue]up-|> "Entity"
+"HeatProductionSystem" -[#blue]up-|> "TechnicalSystem"
 
 hide members
 @enduml

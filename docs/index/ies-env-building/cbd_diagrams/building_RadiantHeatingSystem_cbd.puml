@@ -2,31 +2,31 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
 package ies-env-building {
-class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "HeatingSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "RadiantHeatingSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "RadiantHeatingSystem": 'label:\nRadiant Heating System'
+class "HeatingSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "RadiantHeatingSystem": 'comment:\nA `building:HeatingSystem`that radiates heat directly into\none or more spaces of a structure unit to heat them up,\nwithout employing a dedicated heat distribution sub-system\nfor circulating a warm fluid'
+note bottom of "RadiantHeatingSystem": 'label:\nRadiant Heating System'
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Element" -[#blue]up-|> "Thing"
-"Entity" -[#blue]up-|> "Element"
-"Thing" -[#blue]up-|> "Resource"
-"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
-"TechnicalSystemState" -[#blue]up-|> "State"
 "TechnicalSystem" -[#blue]up-|> "Entity"
-"State" -[#blue]up-|> "Element"
-"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
 "RadiantHeatingSystem" -[#blue]up-|> "HeatingSystem"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"State" -[#blue]up-|> "Element"
 
 hide members
 @enduml

@@ -1,35 +1,35 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
 package ies-env-building {
-class "ClassOfEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 class "CoalFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "SmokelessCoalFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "MineralFuelFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "NonRenewableEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "EnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "SmokelessCoalFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "NonRenewableEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ClassOfEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "SmokelessCoalFlow": 'label:\nSmokeless Coal Flow'
 note bottom of "SmokelessCoalFlow": 'comment:\nA `building:CoalFlow` that consists of coal that tends to\nemit little or no smoke during combustion'
-}
-package ies {
-class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"State" -[#blue]up-|> "Element"
-"Flow" -[#blue]up-|> "State"
+"Element" -[#blue]up-|> "Thing"
 "Thing" -[#blue]up-|> "Resource"
+"SmokelessCoalFlow" -[#red]up-> "ClassOfEnergyCarrierFlow" : <<rdfType>>
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
+"Flow" -[#blue]up-|> "State"
+"State" -[#blue]up-|> "Element"
+"NonRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
 "SmokelessCoalFlow" -[#blue]up-|> "CoalFlow"
 "CoalFlow" -[#blue]up-|> "MineralFuelFlow"
-"NonRenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
-"EnergyCarrierFlow" -[#blue]up-|> "Flow"
-"SmokelessCoalFlow" -[#red]up-> "ClassOfEnergyCarrierFlow" : <<rdfType>>
 "MineralFuelFlow" -[#blue]up-|> "NonRenewableEnergyCarrierFlow"
-"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

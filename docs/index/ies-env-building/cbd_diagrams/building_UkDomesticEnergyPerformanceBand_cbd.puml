@@ -1,17 +1,31 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies-env {
+class "Quantity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "QuantityRange" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 package ies-env-building {
-class "EnergyPerformanceBand" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "UkDomesticEnergyPerformanceBand" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "UkDomesticEnergyPerformanceBand" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "EnergyPerformanceBand" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 note bottom of "UkDomesticEnergyPerformanceBand": 'label:\nA `building:EnergyPerformanceBand'
 note bottom of "UkDomesticEnergyPerformanceBand": 'comment:\nA `building:EnergyPerformanceBand` according to UK Domestic\nSAP. Note that values tested are rounded before being tested\nagainst the band.'
 }
 package ies {
-class "QuantityRange" << (?,#ccccff) >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Characteristic" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
+"QuantityRange" -[#blue]up-|> "Quantity"
 "EnergyPerformanceBand" -[#blue]up-|> "QuantityRange"
 "UkDomesticEnergyPerformanceBand" -[#blue]up-|> "EnergyPerformanceBand"
+"ClassOfElement" -[#blue]up-|> "Thing"
+"Quantity" -[#blue]up-|> "Characteristic"
+"Thing" -[#blue]up-|> "Resource"
+"Characteristic" -[#blue]up-|> "ClassOfElement"
 
 hide members
 @enduml

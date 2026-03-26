@@ -1,18 +1,20 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+package ies-env {
 class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies {
 class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package ies-env-building {
+class "ClassOfBuildingByCompletionStatus" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Building" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ClassOfBuildingByCompletionStatus" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
 package http {
 class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
@@ -20,20 +22,20 @@ class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies-env-classification {
 class "BuildingUnderConstruction" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "BuildingUnderConstruction": 'label:\nBuilding Under Construction'
 note bottom of "BuildingUnderConstruction": 'comment:\nA Building that is the temporal condition of a Building\nwhile construction is in progress and completion has not yet\noccurred.'
+note bottom of "BuildingUnderConstruction": 'label:\nBuilding Under Construction'
 }
-"LocationState" -[#blue]up-|> "State"
-"Location" -[#blue]up-|> "LocationState"
-"ArtificialFeature" -[#blue]up-|> "Location"
-"State" -[#blue]up-|> "Element"
-"BuildingUnderConstruction" -[#red]up-> "ClassOfBuildingByCompletionStatus" : <<rdfType>>
-"Location" -[#blue]up-|> "Feature"
-"Thing" -[#blue]up-|> "Resource"
-"Element" -[#blue]up-|> "Thing"
-"BuildingUnderConstruction" -[#blue]up-|> "Building"
 "Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "Feature"
+"LocationState" -[#blue]up-|> "State"
+"State" -[#blue]up-|> "Element"
 "Location" -[#blue]up-|> "Entity"
+"BuildingUnderConstruction" -[#blue]up-|> "Building"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Element" -[#blue]up-|> "Thing"
+"BuildingUnderConstruction" -[#red]up-> "ClassOfBuildingByCompletionStatus" : <<rdfType>>
 "Building" -[#blue]up-|> "ArtificialFeature"
 
 hide members

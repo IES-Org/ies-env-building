@@ -1,18 +1,17 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
-}
-package ies {
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
 package https {
 class "IfcRamp" << (?,#ccccff) >> #eeeeee;text:000000
@@ -22,17 +21,20 @@ class "Ramp" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "Ramp": 'comment:\nAn `ies:ArtificialFeature` that provides an inclined surface\nfor pedestrian or vehicular movement between different\nelevations, facilitating accessibility or transport.'
 note bottom of "Ramp": 'label:\nRamp'
 }
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
 "Ramp" -[#black]up-> "IfcRamp" : ""rdfs:seeAlso""
+"State" -[#blue]up-|> "Element"
+"Entity" -[#blue]up-|> "Element"
 "Element" -[#blue]up-|> "Thing"
-"Location" -[#blue]up-|> "Feature"
-"Ramp" -[#blue]up-|> "ArtificialFeature"
 "Thing" -[#blue]up-|> "Resource"
 "ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "Entity"
+"Ramp" -[#blue]up-|> "ArtificialFeature"
 "LocationState" -[#blue]up-|> "State"
 "Location" -[#blue]up-|> "LocationState"
-"State" -[#blue]up-|> "Element"
-"Location" -[#blue]up-|> "Entity"
-"Entity" -[#blue]up-|> "Element"
 
 hide members
 @enduml

@@ -1,34 +1,36 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies-env-building {
+class "LychGate" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "LychGate": 'comment:\nAn `ies:ArtificialFeature` that is a roofed gateway\ntypically at the entrance to a churchyard.'
+note bottom of "LychGate": 'label:\nLych Gate'
+}
 package ies {
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package http {
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package ies-env-building {
-class "LychGate" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "LychGate": 'label:\nLych Gate'
-note bottom of "LychGate": 'comment:\nAn `ies:ArtificialFeature` that is a roofed gateway\ntypically at the entrance to a churchyard.'
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
-"Location" -[#blue]up-|> "Feature"
+"ArtificialFeature" -[#blue]up-|> "Location"
 "Location" -[#blue]up-|> "LocationState"
-"LocationState" -[#blue]up-|> "State"
 "Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"Thing" -[#blue]up-|> "Resource"
+"LocationState" -[#blue]up-|> "State"
+"LychGate" -[#blue]up-|> "ArtificialFeature"
 "Location" -[#blue]up-|> "Entity"
 "Entity" -[#blue]up-|> "Element"
-"ArtificialFeature" -[#blue]up-|> "Location"
-"Thing" -[#blue]up-|> "Resource"
-"State" -[#blue]up-|> "Element"
-"LychGate" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

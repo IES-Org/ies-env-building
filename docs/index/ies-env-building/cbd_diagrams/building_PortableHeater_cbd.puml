@@ -2,31 +2,31 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies-env-building {
+class "HeatingSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "HeatingSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "PortableHeater" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "PortableHeater": 'comment:\nA `building:HeatingSystem`that is designed to be easily\nmoved and is typically used for heating a space of a\nstructure unit'
 note bottom of "PortableHeater": 'label:\nPortable Heater'
-}
-package ies {
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+note bottom of "PortableHeater": 'comment:\nA `building:HeatingSystem`that is designed to be easily\nmoved and is typically used for heating a space of a\nstructure unit'
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Entity" -[#blue]up-|> "Element"
-"PortableHeater" -[#blue]up-|> "HeatingSystem"
-"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
-"State" -[#blue]up-|> "Element"
-"TechnicalSystemState" -[#blue]up-|> "State"
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
 "HeatingSystem" -[#blue]up-|> "TechnicalSystem"
 "Element" -[#blue]up-|> "Thing"
-"TechnicalSystem" -[#blue]up-|> "Entity"
+"TechnicalSystemState" -[#blue]up-|> "State"
 "Thing" -[#blue]up-|> "Resource"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"PortableHeater" -[#blue]up-|> "HeatingSystem"
+"State" -[#blue]up-|> "Element"
+"Entity" -[#blue]up-|> "Element"
 
 hide members
 @enduml

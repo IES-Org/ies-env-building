@@ -2,39 +2,41 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
 package http {
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package ies-env-building {
-class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ClassOfRoofingByMaterial" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package ies-env-classification {
 class "FabricRoofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "FabricRoofing": 'comment:\nA roofing that consists of a fabric - such as PVC or canvas\n- usually stretched over a steel frame; fabric roofing is\ncommonly used in stadium construction'
 note bottom of "FabricRoofing": 'label:\nFabric Roofing'
 }
-"Location" -[#blue]up-|> "Entity"
+package ies-env-building {
+class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfRoofingByMaterial" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
 "FabricRoofing" -[#red]up-> "ClassOfRoofingByMaterial" : <<rdfType>>
-"Thing" -[#blue]up-|> "Resource"
-"Location" -[#blue]up-|> "Feature"
-"LocationState" -[#blue]up-|> "State"
-"ArtificialFeature" -[#blue]up-|> "Location"
-"Entity" -[#blue]up-|> "Element"
-"State" -[#blue]up-|> "Element"
-"Element" -[#blue]up-|> "Thing"
-"FabricRoofing" -[#blue]up-|> "Roofing"
 "Roofing" -[#blue]up-|> "ArtificialFeature"
+"FabricRoofing" -[#blue]up-|> "Roofing"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Entity"
 "Location" -[#blue]up-|> "LocationState"
+"LocationState" -[#blue]up-|> "State"
 
 hide members
 @enduml

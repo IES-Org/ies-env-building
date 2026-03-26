@@ -3,31 +3,33 @@ skinparam linetype ortho
 top to bottom direction 
 package ies {
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-}
-package http {
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package ies-env-building {
 class "SecondarySchool" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "SecondarySchool": 'comment:\nAn `ies:ArtificialFeature` that is an educational facility\nfor secondary education, typically for students aged 11-18\nyears.'
 note bottom of "SecondarySchool": 'label:\nSecondary School'
 }
-"Entity" -[#blue]up-|> "Element"
-"State" -[#blue]up-|> "Element"
-"LocationState" -[#blue]up-|> "State"
-"Element" -[#blue]up-|> "Thing"
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+"Location" -[#blue]up-|> "Entity"
 "Location" -[#blue]up-|> "Feature"
-"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"LocationState" -[#blue]up-|> "State"
 "SecondarySchool" -[#blue]up-|> "ArtificialFeature"
 "ArtificialFeature" -[#blue]up-|> "Location"
-"Location" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
 "Location" -[#blue]up-|> "LocationState"
 
 hide members

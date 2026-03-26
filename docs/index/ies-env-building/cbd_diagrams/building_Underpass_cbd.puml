@@ -7,28 +7,30 @@ note bottom of "Underpass": 'label:\nUnderpass'
 note bottom of "Underpass": "comment:\nAn `ies:ArtificialFeature` that provides a passage\nunderneath a road, railway, or other obstacle. Corresponds\nto OS NGD 'Underpass' classification in the\nstr-fts-compoundstructure-2 collection."
 }
 package ies {
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Underpass" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "Entity"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "Feature"
 "State" -[#blue]up-|> "Element"
 "LocationState" -[#blue]up-|> "State"
-"Element" -[#blue]up-|> "Thing"
-"Location" -[#blue]up-|> "Feature"
-"Underpass" -[#blue]up-|> "ArtificialFeature"
-"Thing" -[#blue]up-|> "Resource"
-"Entity" -[#blue]up-|> "Element"
-"ArtificialFeature" -[#blue]up-|> "Location"
-"Location" -[#blue]up-|> "LocationState"
-"Location" -[#blue]up-|> "Entity"
 
 hide members
 @enduml

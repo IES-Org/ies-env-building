@@ -1,0 +1,27 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "MeasureRange" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Characteristic" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package ies-env {
+class "Quantity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "QuantityRange" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+note bottom of "QuantityRange": 'label:\nQuantity Range'
+note bottom of "QuantityRange": 'comment:\n`Quantity` that is the a connected range of magnitudes IES\ndefinition: An `ies:Measure` specified by upper and lower\nbound `ies:Measures`.'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"ClassOfElement" -[#blue]up-|> "Thing"
+"Quantity" -[#blue]up-|> "Characteristic"
+"Thing" -[#blue]up-|> "Resource"
+"Characteristic" -[#blue]up-|> "ClassOfElement"
+"QuantityRange" -[#black]up-> "MeasureRange" : ""owl:sameAs""
+"QuantityRange" -[#blue]up-|> "Quantity"
+
+hide members
+@enduml

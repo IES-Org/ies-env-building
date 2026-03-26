@@ -2,17 +2,19 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
 package ies-env-building {
-class "ClassOfBuildingUnitByPresenceOfHeating" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 class "BuildingUnit" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfBuildingUnitByPresenceOfHeating" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
@@ -20,21 +22,21 @@ class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies-env-classification {
 class "BuildingUnitServicedWithHeating" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "BuildingUnitServicedWithHeating": 'comment:\nA Building Unit that has a heating system installed or\nprovided.'
 note bottom of "BuildingUnitServicedWithHeating": 'label:\nBuilding Unit Serviced With Heating'
+note bottom of "BuildingUnitServicedWithHeating": 'comment:\nA Building Unit that has a heating system installed or\nprovided.'
 }
-"Element" -[#blue]up-|> "Thing"
-"Thing" -[#blue]up-|> "Resource"
-"ArtificialFeature" -[#blue]up-|> "Location"
-"BuildingUnitServicedWithHeating" -[#blue]up-|> "BuildingUnit"
-"Location" -[#blue]up-|> "Feature"
-"BuildingUnit" -[#blue]up-|> "ArtificialFeature"
-"BuildingUnitServicedWithHeating" -[#red]up-> "ClassOfBuildingUnitByPresenceOfHeating" : <<rdfType>>
-"State" -[#blue]up-|> "Element"
-"LocationState" -[#blue]up-|> "State"
-"Location" -[#blue]up-|> "LocationState"
-"Location" -[#blue]up-|> "Entity"
 "Entity" -[#blue]up-|> "Element"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Entity"
+"BuildingUnitServicedWithHeating" -[#red]up-> "ClassOfBuildingUnitByPresenceOfHeating" : <<rdfType>>
+"BuildingUnitServicedWithHeating" -[#blue]up-|> "BuildingUnit"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "LocationState"
+"BuildingUnit" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml
