@@ -105,11 +105,11 @@ In `ies-env-building` we extend the concept of location in a few specific ways. 
 
 ![artificial features basic](../diagrams/rendered/artificial_feature_basic.png)
 
-We add a few classes to `ies-common`.  First, we add `ies:ArtificialFeature` as a complement to `ies:GeographicFeature`, the distinction being that `ies:GeographicFeature` consists of naturally occurring features, while `ies:ArtificialFeature` consists of human-made features. We define it as: "An `ies:Location` that is human-made and is substantially at rest with respect to some frame of reference, usually the earth."  To this we add `ies:Site` and `ies:Space` as sibling classes.
+We add a few classes to `env`.  First, we add `env:ArtificialFeature` as a complement to `ies:GeographicFeature`, the distinction being that `ies:GeographicFeature` consists of naturally occurring features, while `env:ArtificialFeature` consists of human-made features. We define it as: "An `ies:Location` that is human-made and is substantially at rest with respect to some frame of reference, usually the earth."  To this we add `env:Site` and `env:Space` as sibling classes.
 
 ## Sites
 
-We introduce `ies:Site` as "An `ies:Location`that is the total extent of a defined property, parcel, or facility".
+We introduce `env:Site` as "An `ies:Location`that is the total extent of a defined property, parcel, or facility".
 
 ### Illustration 2
 
@@ -129,7 +129,7 @@ In illustration 2 below we show an approximate Buckingham Palace Site [^3] which
 
 ## Space
 
-An `ies:Space` is defined as "An `ies:Location` that is a region of space-time providing functions within, or associated with, a `Building` or `Site`.  In illustration 2a we highlight how we would assert that the Buckingham Palace Garden is part of the Buckingham Palace Site.
+An `env:Space` is defined as "An `ies:Location` that is a region of space-time providing functions within, or associated with, a `Building` or `Site`.  In illustration 2a we highlight how we would assert that the Buckingham Palace Garden is part of the Buckingham Palace Site.
 
 ### Illustration 2a
 
@@ -145,15 +145,15 @@ An `ies:Space` is defined as "An `ies:Location` that is a region of space-time p
 
 The real-world is messy and doesn't always fit into neat boxes.  In `ies-env-building` we provide classes and properties that when mixed and matched appropriately will provide sufficient semantic flexibility to meet most needs.
 
-`ies:ArtificialFeature` introduced earlier is the main class for expressing these ideas.  Here we mainly concern ourselves with buildings, building units, and the envelopes that enclose them.  This basic arrangement is shown in the diagram below.
+`env:ArtificialFeature` introduced earlier is the main class for expressing these ideas.  Here we mainly concern ourselves with buildings, building units, and the envelopes that enclose them.  This basic arrangement is shown in the diagram below.
 
 ![Building Basic](../diagrams/rendered/building_basic.png)
 
-There are many other sub classes of `ies:ArtificialFeature` that are not shown here and discussed in later sections.
+There are many other sub classes of `env:ArtificialFeature` that are not shown here and discussed in later sections.
 
 ## Buildings
 
-We define a `building:Building` as "An `ies:ArtificialFeature` that is a permanent or semi-permanent construction with walls and a roof, intended for human occupation, use, or shelter".
+We define a `building:Building` as "An `env:ArtificialFeature` that is a permanent or semi-permanent construction with walls and a roof, intended for human occupation, use, or shelter".
 
 ### Illustration 3
 
@@ -191,7 +191,7 @@ Notice that were this data in a rdf triple-store with a `geosparql` engine, we c
 
 ## Building Units
 
-Many buildings are sub-divided into smaller units.  In residential, each unit typically houses a single household, in commercial each unit typically houses a single company.  The term we use in `ies-env-building` for this is `building:BuildingUnit`: "An `ies:ArtificialFeature` that is a discrete, functionally independent subdivision of a `building:Building` capable of separate occupation or use".
+Many buildings are sub-divided into smaller units.  In residential, each unit typically houses a single household, in commercial each unit typically houses a single company.  The term we use in `ies-env-building` for this is `building:BuildingUnit`: "An `env:ArtificialFeature` that is a discrete, functionally independent subdivision of a `building:Building` capable of separate occupation or use".
 
 The simplest way to understand this is that it is the unit that is rented or sold in real estate transactions.  This gives us a mechanism to split and recombine different units typical of the flexibility required for the changing needs within a single structure.  For example, a large house that is converted into four residential units and then subsequently two of them are recombined. [^5]
 
@@ -239,7 +239,7 @@ The envelope of The ground floor flat is different from the envelope of the whol
 
 ![Illustration 6a](../diagrams/rendered/illustration6a_diagram.png)
 
-In `ies-env-building` we define `building:Envelope` as "An `ies:ArtificialFeature` that is the physical boundary separating the internal Spaces of a Building or BuildingUnit from the external environment or from adjacent spaces. An Envelope is composed of various built elements including Walling, Roofing, Flooring, Flooring-CeilingWork, Glazing, and DoorWork[^6], which are related to the Envelope using `ies:isPartOf`".
+In `ies-env-building` we define `building:Envelope` as "An `env:ArtificialFeature` that is the physical boundary separating the internal Spaces of a Building or BuildingUnit from the external environment or from adjacent spaces. An Envelope is composed of various built elements including Walling, Roofing, Flooring, Flooring-CeilingWork, Glazing, and DoorWork[^6], which are related to the Envelope using `ies:isPartOf`".
 
 [^6]: We prefer the terms walling, roofing, etc to wall, roof, etc because these classes represent envelope components in aggregate, where the number and arrangement of individual walls, roofs, or floors is unknown. This allows us to describe properties at this aggregate level (e.g., "the walling has cavity insulation") rather than for specific walls.
     
@@ -275,9 +275,9 @@ Notice that the shared wall is part of each unit's envelope and the larger wall 
 
 ## Structure
 
-We define `ies:Structure` as "An `ies:Entity` that maintains coherent form and exhibits structural integrity".  There are a number of situations where even an `ies:GeographicFeature` will also be an `ies:Structure`, for example a hillside that we rely on to provide protection from weather conditions.  In particular, various `ies:StructureStates` need the same or similar risk classifications as `ies:ArtificialFeature`s.
+We define `env:Structure` as "An `ies:Entity` that maintains coherent form and exhibits structural integrity".  There are a number of situations where even an `ies:GeographicFeature` will also be an `ies:Structure`, for example a hillside that we rely on to provide protection from weather conditions.  In particular, various `env:StructureStates` need the same or similar risk classifications as `env:ArtificialFeature`s.
 
-The diagram below shows the basic layout of `ies:Structure`.
+The diagram below shows the basic layout of `env:Structure`.
 
 ![Structure](../diagrams/rendered/structure_basic.png)
 

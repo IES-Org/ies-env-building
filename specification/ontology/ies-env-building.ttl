@@ -271,7 +271,7 @@ env:ClassOfFlow a rdfs:Class ;
 env:Scenario rdf:type rdfs:Class ;
    rdfs:label "Scenario"@en-gb ;
    rdfs:subClassOf ies:ClassOfEvent ;
-   rdfs:comment """A `ies:ClassOfEvent` which can occur and requires consideration.""" .
+   rdfs:comment """A sub-class of `ies:ClassOfEvent` being something which can occur and requires consideration.""" .
 
 env:AssetState
    ies:powertype env:ClassOfAssetState .
@@ -284,9 +284,14 @@ env:ClassOfAssetState
 env:AssetInScenario rdf:type rdfs:Class ;
    rdfs:label "Asset In Scenario"@en-gb ;
    rdfs:subClassOf env:ClassOfAssetState ;
-   rdfs:comment """A `ies:ClassOfAssetState` are possible states of the same `ies:AssetState` in the same `ies:Scenario`.""" .
+   rdfs:comment """A `env:ClassOfAssetState` are possible states of the same `env:AssetState` in the same `env:Scenario`.""" .
 
 ###################### Defined from households ################################
+
+env:ClassOfOrganisation a rdfs:Class ;
+    rdfs:comment "The powertype of Organisation."@en-gb ;
+    rdfs:label "Class Of Organisation"@en-GB ;
+    rdfs:subClassOf ies:ClassOfResponsibleActor .
 
 env:Family a rdfs:Class, ies:ClassOfOrganisation ;
    rdfs:label "Family"@en-gb ;
@@ -2878,16 +2883,16 @@ building:NatureReserve a rdfs:Class ;
 
 building:hasRoofingArea a owl:ObjectProperty ;
     rdfs:label "has Roofing Area"@en-gb ;
-    rdfs:comment "An `ies:relationship` that relates `building:Roofing` to a `ies:Area` that is the surface area of the `building:Roofing`."@en-gb ;
+    rdfs:comment "An `ies:relationship` that relates `building:Roofing` to a `env:Area` that is the surface area of the `building:Roofing`."@en-gb ;
     rdfs:domain building:Roofing ;
-    rdfs:range ies:Area ;
+    rdfs:range env:Area ;
     rdfs:subPropertyOf ies:relationship .
 
 building:hasTotalFlooringArea a owl:ObjectProperty ;
     rdfs:label "has Flooring Area"@en-gb ;
     rdfs:comment "An `ies:relationship` that relates `building:BuildingUnit` to a `qudt:Area` that is the total area of all usable flooring in a `building:BuildingUnit`."@en-gb ;
     rdfs:domain building:BuildingUnit ;
-    rdfs:range ies:Area ;
+    rdfs:range env:Area ;
     rdfs:subPropertyOf ies:relationship .
 
 ##############################################################
