@@ -14,37 +14,21 @@ For full terms, see [OGL_LICENSE.md](OGL_LICENSE.md).
 
 ## Table of Contents
 
-- [IES Environment Building](#ies-environment-building)
-- [Repository Structure](#repository-structure)
-- [Licensing](#licensing)
-- [Attribution](#attribution)
-- [Acknowledgements](#acknowledgements)
-- [Third Party Components](#third-party-components)
-- [Changelog](#changelog)
-- [Version](#version)
-- [Vulnerability Disclosure](#vulnerability-disclosure)
-
-## Repository Structure
-
-- [docs](docs/) — Documentation
-  - [assets](docs/assets/) — Static resources (images, fonts, scripts, stylesheets) used in documentation and presentations.
-  - [competencies](docs/competencies/) — SPARQL queries and related files for competency questions and ontology validation.
-  - [diagrams](docs/diagrams/) — Rendered diagrams and their specification illustrating ontology structure and concepts.
-  - [index](docs/index/) — Complete specification of the ontology module, including all class and property definitions.
-  - [examples](docs/examples/) — Sample instance data and worked examples demonstrating ontology usage in Turtle format.
-  - [specification](docs/specification/) — Ontology files in different serialisations.
-  - [user-guides](docs/user-guides/) — Explanatory guides, appendices, and conceptual documentation for ontology users.
-- [hooks](hooks/) — CI/CD helpers.
-- [ies_tools](ies_tools/) — General tools.
-  - [src](ies_tools/src/) — Tools related to the development workflow.
-  - [tests](ies_tools/tests/) — GitHub CLI workflow test suite.
-- [imports](imports/) — Imported ontologies and other files.
-- [project](project/) — Describes the project history.
-  - [design](project/design/) — Design choices in narrative form.
-  - [sample-data](project/sample-data/) — Sample data in .json format.
-- [specification](specification/) — Complete specification.
-  - [competencies](specification/competencies/) — Competency questions / use cases for IES Building Ontology.
-  - [ontology](specification/ontology/) — Location of the `ies-env-building.ttl` ontology.
+- docs - Documentation
+    -  assets
+    -  diagrams
+    - examples
+    - sparql
+    - specification
+    - user-guides
+- hooks - CI/CD Helpers
+- imports
+- project_history 
+    - design - Design choices in narrative form
+- specification - Complete specification
+    - competencies
+    - data
+    - ontology
 
 ## Licensing
 
