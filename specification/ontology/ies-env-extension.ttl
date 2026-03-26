@@ -1,0 +1,298 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix env-ext: <http://informationexchangestandard.org/ont/ies/env-ext/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+env-ext: a owl:Ontology ;
+   owl:versionInfo "1.0.0-rc2" ;
+   owl:versionIRI <http://informationexchangestandard.org/ont/ies/extension/1.0.0-rc2> ;
+   dcterms:title "IES Domain Ontology - extensions to IES common to support building and other NDT domains"@en-gb ;
+   dcterms:modified "2026-01-29"^^xsd:date ;
+   vann:preferredNamespacePrefix "ies-ext" ;
+   vann:preferredNamespaceUri "http://informationexchangestandard.org/ont/ies/extension/" .
+
+##############################################################################################
+##                                                                                          ##
+##  Classes which are extensions to ies-common and which may be added to it in the future.  ##
+##                                                                                          ##
+##############################################################################################
+
+##############################################################################################
+##                                                                                          ##
+##  Renaming of IES Measure and related classes for compatibility with the VIM and QUDT.    ##
+##                                                                                          ##
+##  Definitions are also modified for compatibility with the VIM.                             ##
+##                                                                                          ##
+##############################################################################################
+
+env-ext:Quantity a rdfs:Class ;
+    rdfs:label "Quantity"@en-gb ;
+    rdfs:comment """IES definition:  An `ies:Characteristic` which is measurable on a scale.
+
+VIM definition:  property of a phenomenon, body, or substance, where the property has a magnitude that can be expressed as a number and a reference"""@en-gb ;
+    owl:sameAs ies:Measure ;
+    ies:powertype ies:ClassOfQuantity ;
+    rdfs:subClassOf ies:Characteristic .
+
+env-ext:Ratio a rdfs:Class ;
+    rdfs:label "Ratio"@en-gb ;
+    rdfs:comment """`Quantity` that is a ratio"""@en-gb ;
+    rdfs:subClassOf ies:Characteristic .
+
+env-ext:QuantityValue a rdfs:Class ;
+    rdfs:label "Quantity Value"@en-gb ;
+    rdfs:comment """`Quantity` that is a single magnitude"""@en-gb ;
+    rdfs:subClassOf env-ext:Quantity .
+
+env-ext:QuantityRange a rdfs:Class ;
+    rdfs:label "Quantity Range"@en-gb ;
+    rdfs:comment """`Quantity` that is the a connected range of magnitudes
+
+IES definition:  An `ies:Measure` specified by upper and lower bound `ies:Measures`."""@en-gb ;
+    owl:sameAs ies:MeasureRange ;
+    rdfs:subClassOf env-ext:Quantity .
+
+env-ext:ClassOfQuantity a rdfs:Class ;
+   rdfs:label "Class Of Quantity"@en-gb ;
+   rdfs:comment "The set of all subclasses of `Quantity`."@en-gb ;
+   rdfs:subClassOf env-ext:ClassOfCharacteristic .
+
+env-ext:ClassOfCharacteristic a rdfs:Class ;
+   rdfs:label "Class Of Characteristic"@en-gb ;
+   rdfs:comment "The set of all subclasses of `Characteristic`."@en-gb ;
+   rdfs:subClassOf ies:ClassOfClassOfElement .
+
+ies:Characteristic ies:powertype env-ext:ClassOfCharacteristic .
+
+env-ext:KindOfQuantity a rdfs:Class ;
+   rdfs:label "Kind Of Quantity"@en-gb ;
+   rdfs:comment """`ClassOfQuantity` that consists of mutually comparable `Quantities`
+VIM definition: aspect common to mutually comparable quantities
+VIM example 1: The quantities diameter, circumference, and wavelength are generally considered to be quantities of the same kind, namely of the kind of quantity called length.
+VIM example 2: The quantities heat, kinetic energy, and potential energy are generally considered to be quantities of the same kind, namely of the kind of quantity called energy."""@en-gb ;
+   rdfs:subClassOf env-ext:ClassOfQuantity .
+
+env-ext:CountableKindOfQuantity a rdfs:Class ;
+    rdfs:label "Countable Kind Of Quantity"@en-gb ;
+    rdfs:comment """`Kind Of Quantity` that has countable magnitudes
+
+Note Members of a `Countable Kind Of Quantity` can be identified by integers."""@en-gb ;
+    rdfs:subClassOf env-ext:KindOfQuantity .
+
+env-ext:hasRank a owl:DatatypeProperty ;
+    rdfs:label "has Rank"@en-gb ;
+    rdfs:comment """Integer that identifies a member of a CountableKindOfQuantity
+
+Example `Resilience` is a `Countable Kind Of Quantity`.  A member of a `Resilience` and `QuantityValue` is assigned an integer by a `has Rank`."""@en-gb ;
+    rdfs:domain env-ext:QuantityValue ;
+    rdfs:range xsd:integer .
+
+env-ext:ratioAsNumber a owl:DatatypeProperty ;
+    rdfs:label "ratio As Number"@en-gb ;
+    rdfs:comment """Real that identifies a Ratio"""@en-gb ;
+    rdfs:domain env-ext:Ratio ;
+    rdfs:range xsd:float .
+
+env-ext:Area a env-ext:KindOfQuantity ;
+   rdfs:label "Area"@en-gb ;
+   rdfs:subClassOf env-ext:Quantity .
+
+ies:AmountOfSubstance a env-ext:KindOfQuantity ;
+   rdfs:subClassOf env-ext:Quantity .
+
+ies:Duration a env-ext:KindOfQuantity ;
+   rdfs:subClassOf env-ext:Quantity .
+
+ies:ElectricCurrent a env-ext:KindOfQuantity ;
+   rdfs:subClassOf env-ext:Quantity .
+
+ies:Length a env-ext:KindOfQuantity ;
+   rdfs:subClassOf env-ext:Quantity .
+
+ies:LuminousIntensity a env-ext:KindOfQuantity ;
+   rdfs:subClassOf env-ext:Quantity .
+
+ies:Mass a env-ext:KindOfQuantity ;
+   rdfs:subClassOf env-ext:Quantity .
+
+ies:Temperature a env-ext:KindOfQuantity ;
+   rdfs:subClassOf env-ext:Quantity .
+
+##############################################################################################
+##                                                                                          ##
+##  Classes which extend IES for Site, Artificial Feature, and Structure.                   ##
+##                                                                                          ##
+##############################################################################################
+
+ies:Location ies:powertype env-ext:ClassOfLocation .
+
+env-ext:ClassOfLocation a rdfs:Class ;
+   rdfs:label "Class Of Location"@en-gb ;
+   rdfs:comment "A `ies:ClassOfClassOfElement` that classifies `ies:Location`."@en-gb ;
+   rdfs:subClassOf ies:ClassOfState, ies:ClassOfEntity .
+
+env-ext:Site a rdfs:Class ;
+   rdfs:label "Site"@en-gb ;
+   rdfs:comment "An `ies:Location`that is the total extent of a defined property, parcel, or facility."@en-gb ;
+   rdfs:subClassOf ies:Location .
+
+##############################################################################################
+##                                                                                          ##
+##  Alignment with IES Common: Facility as a subclass of Site                               ##
+##                                                                                          ##
+##  ies:Facility is defined in IES Common as "A Location that is man-made, but is typically ##
+##  larger than an Address (i.e. it may have more than one postal address)".                ##
+##                                                                                          ##
+##  Since every Facility occupies a defined spatial extent, and env-ext:Site represents     ##
+##  "the total extent of a defined property, parcel, or facility", all Facilities are       ##
+##  Sites. The converse is NOT true: not every Site is a Facility (e.g., natural features,  ##
+##  conservation areas, undeveloped land).                                                  ##
+##                                                                                          ##
+##  Key distinction:                                                                        ##
+##    - Site: emphasises spatial extent/land boundary (pure Location)                       ##
+##    - Facility: emphasises man-made, operational function (carries Asset semantics        ##
+##      via RealEstate)                                                                     ##
+##                                                                                          ##
+##  Usage guidance:                                                                         ##
+##    - Use env-ext:Site with ClassOfSite classifiers for natural features, conservation    ##
+##      areas, or designated boundaries where Asset semantics are not required              ##
+##    - Use ies:Facility (or subclasses) for man-made operational locations where           ##
+##      ownership/value semantics are appropriate                                           ##
+##                                                                                          ##
+##############################################################################################
+
+ies:Facility rdfs:subClassOf env-ext:Site .
+
+env-ext:Space a rdfs:Class ;
+   rdfs:label "Space"@en-gb ;
+   rdfs:comment """An `ies:Location` that is region of space-time providing functions within, or associated with, a `Building` or `Site`.
+
+Note  A `Space` can be enclosed by a `Building` or `BuildingUnit`, but the `Space` is not part of the `Building` or `BuildingUnit`.  Furniture within a `Space` is part of the `Space` but not part of the enclosing `Building` or `BuildingUnit`.
+
+IFC definition: A space represents an area or volume bounded actually or theoretically. Spaces are areas or volumes that provide for certain functions within a building."""@en-gb ;
+   rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> ;
+   rdfs:subClassOf ies:Location .
+
+env-ext:ArtificialFeature a rdfs:Class ;
+   rdfs:label "Artificial Feature"@en-gb ;
+   rdfs:comment "An `ies:Location` that is human-made and is substantially at rest with respect to some frame of reference, usually the earth."@en-gb ;
+   ies:powertype env-ext:ClassOfArtificialFeature ;
+   rdfs:subClassOf ies:Location .
+
+env-ext:ClassOfArtificialFeature a rdfs:Class ;
+   rdfs:label "Class Of Artificial Feature"@en-gb ;
+   rdfs:comment "A `ies:ClassOClassOfLocation` that classifies `env-ext:ArtificialFeature`."@en-gb ;
+   rdfs:subClassOf env-ext:ClassOfLocation .
+
+env-ext:Structure a rdfs:Class ;
+   rdfs:label "Structure"@en-gb ;
+   rdfs:comment "An `ies:Entity` that maintains coherent form and exhibits structural integrity."@en-gb ;
+   ies:powertype env-ext:ClassOfStructure ;
+   skos:note "Definition adapted from ISO 13824:2020 Bases for design of structures - General principles on risk assessment of systems involving structures."@en-gb ;
+   rdfs:subClassOf env-ext:StructureState, ies:Entity .
+
+env-ext:StructureState a rdfs:Class ;
+   rdfs:label "Structure State"@en-gb ;
+   rdfs:comment "An `ies:State` that describes the condition of a `env-ext:Structure`."@en-gb ;
+   rdfs:subClassOf ies:State .
+
+env-ext:ClassOfStructure a rdfs:Class ;
+   rdfs:label "Class Of Structure"@en-gb ;
+   rdfs:comment "A `ies:ClassOfClassOfElement` that classifies `env-ext:Structure`."@en-gb ;
+   rdfs:subClassOf ies:ClassOfState, ies:ClassOfEntity .
+
+################################ Classes brought back from ersatz restriction proposals ###############
+
+env-ext:eachMemberIsPartOf a owl:ObjectProperty ;
+   rdfs:label "each member is part of"@en-gb ;
+   rdfs:comment "A relationship that asserts the every instance of the domain is part of an instance of the range"@en-gb ;
+   rdfs:domain ies:ClassOfElement ;
+   rdfs:range ies:Element .
+
+env-ext:eachIsAStateOf a owl:ObjectProperty ;
+   rdfs:label "each Is A State Of"@en-gb ;
+   rdfs:comment "A relationship between a `ies:ClassOfState` and a `ies:State` that assets that the `ies:ClassOfState` consists of substates of the `ies:State`."@en-gb ;
+   rdfs:domain ies:ClassOfState ;
+   rdfs:range ies:State ;
+   rdfs:subPropertyOf env-ext:eachMemberIsPartOf .
+
+env-ext:eachIsAParticipantInAMemberOf a owl:ObjectProperty ;
+   rdfs:label "each Is A Participant In A Member Of"@en-gb ;
+   rdfs:comment "A relationship between a `ies:ClassOfState` and a `ies:ClassOfEvent` that assets that the `ies:ClassOfState` consists of participants in members of the `ies:ClassOfEvent`."@en-gb ;
+   rdfs:domain ies:ClassOfState ;
+   rdfs:range ies:ClassOfEvent .
+
+################################ Temporarily pending common v5.1
+
+env-ext:Flow rdf:type rdfs:Class ;
+   rdfs:label "Flow"@en-gb ;
+   rdfs:subClassOf ies:State ;
+   ies:powertype env-ext:ClassOfFlow ;
+   rdfs:comment """A State that is the matter, energy or signal that crosses a surface or passes along path.
+
+Note 1: Flows can be connected together to form a Network.
+
+Note 2: A Flow can be called a 'stream'.""" .
+
+env-ext:ClassOfFlow a rdfs:Class ;
+   rdfs:label "Class of Flow"@en-gb ;
+   rdfs:comment "A classifier of Flows."@en-gb ;
+   rdfs:subClassOf ies:ClassOfState .
+
+##############################################################################################
+##                                                                                          ##
+##  Classes related to Scenario - required for VISTA but probably of general use            ##
+##                                                                                          ##
+##############################################################################################
+
+env-ext:Scenario rdf:type rdfs:Class ;
+   rdfs:label "Scenario"@en-gb ;
+   rdfs:subClassOf ies:ClassOfEvent ;
+   rdfs:comment """A `ies:ClassOfEvent` which can occur and requires consideration.""" .
+
+env-ext:AssetState
+   ies:powertype env-ext:ClassOfAssetState .
+
+env-ext:ClassOfAssetState
+   rdfs:label "ClassOfAssetState"@en-gb ;
+   rdfs:subClassOf ies:ClassOfState ;
+   rdfs:comment """A subclass of `ies:AssetState`.""" .
+
+env-ext:AssetInScenario rdf:type rdfs:Class ;
+   rdfs:label "Asset In Scenario"@en-gb ;
+   rdfs:subClassOf env-ext:ClassOfAssetState ;
+   rdfs:comment """A `ies:ClassOfAssetState` are possible states of the same `ies:AssetState` in the same `ies:Scenario`.""" .
+
+###################### Defined from households ################################
+
+env-ext:Family a rdfs:Class, ies:ClassOfOrganisation ;
+   rdfs:label "Family"@en-gb ;
+   rdfs:comment "An organisation of persons or person states who are related to each other by blood kinship, legal bonds (such as marriage, civil partnership, and adoption), step-relationship, or committed long-term relationships"@en-gb ;
+   rdfs:subClassOf ies:Organisation .
+
+env-ext:Member a rdfs:Class, ies:ClassOfResponsibleActorState ;
+   rdfs:label "Member"@en-gb ;
+   rdfs:comment """A responsible actor state who is part of an organisation or an organisation state and contributes to the operations and activities of the organisation or organisation state in question
+   
+Note: a member of an organisation can be either a person state or another organisation state: for example, the members of international organisations are states or governments, which are organisations themselves"""@en-gb ;
+   rdfs:subClassOf ies:ResponsibleActorState .
+
+env-ext:ClassOfPersonStateByAge a rdfs:Class, ies:ClassOfClassOfElement ;
+   rdfs:label "Class Of Person State By Age"@en-gb ;
+   rdfs:comment "A class of person states that groups person states according to their age"@en-gb ;
+   rdfs:subClassOf ies:ClassOfPersonState .
+
+env-ext:Adult a rdfs:Class, env-ext:ClassOfPersonStateByAge ;
+   rdfs:label "Adult"@en-gb ;
+   rdfs:comment "A person state who is at least 18 years old"@en-gb ;
+   rdfs:subClassOf ies:PersonState .
+
+env-ext:Child a rdfs:Class, env-ext:ClassOfPersonStateByAge ;
+   rdfs:label "Child"@en-gb ;
+   rdfs:comment "A person state who is less than 18 years old"@en-gb ;
+   rdfs:subClassOf ies:PersonState .
