@@ -271,7 +271,7 @@ env:ClassOfFlow a rdfs:Class ;
 env:Scenario rdf:type rdfs:Class ;
    rdfs:label "Scenario"@en-gb ;
    rdfs:subClassOf ies:ClassOfEvent ;
-   rdfs:comment """A `ies:ClassOfEvent` which can occur and requires consideration.""" .
+   rdfs:comment """A sub-class of `ies:ClassOfEvent` being something which can occur and requires consideration.""" .
 
 env:AssetState
    ies:powertype env:ClassOfAssetState .
@@ -284,7 +284,7 @@ env:ClassOfAssetState
 env:AssetInScenario rdf:type rdfs:Class ;
    rdfs:label "Asset In Scenario"@en-gb ;
    rdfs:subClassOf env:ClassOfAssetState ;
-   rdfs:comment """A `ies:ClassOfAssetState` are possible states of the same `ies:AssetState` in the same `ies:Scenario`.""" .
+   rdfs:comment """A `env:ClassOfAssetState` are possible states of the same `env:AssetState` in the same `env:Scenario`.""" .
 
 ###################### Defined from households ################################
 

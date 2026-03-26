@@ -151,7 +151,7 @@ We further, place all of these classification instances into their own file `ies
 
 We have included a number of useful classifiers.  These classifiers were built from two major sources: Ordnance Survey National Geographic Data (NGD - buildings theme) and the UK Reduced Data SAP for Energy Performance Certificates and extended where appropriate by PAS 2023 which mandates full SAP in retrofit projects.
 
-The NGD classifiers generally applies at the level of `building:Site` and `building:Building` as they are usually sourced from satellite imaging and analysis, while the balance are applicable to `building:BuildingUnit`, `building:Envelope`, or envelope components like `building:Walling`, `building:Roofing`, etc.
+The NGD classifiers generally applies at the level of `env:Site` and `building:Building` as they are usually sourced from satellite imaging and analysis, while the balance are applicable to `building:BuildingUnit`, `building:Envelope`, or envelope components like `building:Walling`, `building:Roofing`, etc.
 
 
 ## building:BiofuelFlow
@@ -482,7 +482,7 @@ We provide the following built-in values:
 
 **label:** Renovation Project
 
-**comment:** A `building:ConstructionProject` covering the modification of existing `building:structure`s.
+**comment:** A `building:ConstructionProject` covering the modification of existing `env:Structure`s.
 
 
 
