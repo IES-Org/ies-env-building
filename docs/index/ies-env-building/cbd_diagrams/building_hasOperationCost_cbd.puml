@@ -1,0 +1,23 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "transferValue" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
+class "AmountOfMoney" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-building {
+class "hasOperationCost" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
+class "TechnicalSystemOperation" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+note bottom of "hasOperationCost": 'comment:\nAn `ies:transferValue` relation connecting a\n`building:TechnicalSystemOperation` to an\n`ies:AmountOfMoney` as the cost of its operation.'
+note bottom of "hasOperationCost": 'label:\nhas Operation Cost'
+}
+package http {
+class "ObjectProperty" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"hasOperationCost" -[#black]up-> "AmountOfMoney" : "<<rdfsRange>>"
+"hasOperationCost" -[#black]up-> "transferValue" : ""rdfs:subPropertyOf""
+"hasOperationCost" -[#black]up-> "TechnicalSystemOperation" : "<<rdfsDomain>>"
+"hasOperationCost" -[#red]up-> "ObjectProperty" : <<rdfType>>
+
+hide members
+@enduml

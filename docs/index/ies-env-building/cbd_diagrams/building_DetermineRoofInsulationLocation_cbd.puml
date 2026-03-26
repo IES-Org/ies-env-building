@@ -1,0 +1,29 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "DetermineRoofInsulationLocation" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "AssessPerformanceOfInsulation" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+note bottom of "DetermineRoofInsulationLocation": 'label:\nDetermine Roof Insulation Location'
+note bottom of "DetermineRoofInsulationLocation": 'comment:\nA `building:AssessPerformanceOfInsulation` that assesses the\nthe location of roof insulation of a\n`building:StructureOrBuildingUnit'
+}
+package ies {
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Assessment" -[#blue]up-|> "Event"
+"AssessPerformanceOfInsulation" -[#blue]up-|> "EnergyPerformanceAssessment"
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"DetermineRoofInsulationLocation" -[#blue]up-|> "AssessPerformanceOfInsulation"
+"Thing" -[#blue]up-|> "Resource"
+"Event" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+
+hide members
+@enduml

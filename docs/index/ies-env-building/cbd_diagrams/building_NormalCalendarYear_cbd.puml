@@ -1,0 +1,29 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Characteristic" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Duration" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Measure" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "StandardMeasure" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "NormalCalendarYear" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+note bottom of "NormalCalendarYear": 'label:\nNormal Calendar Year'
+note bottom of "NormalCalendarYear": 'comment:\nAn `ies:Duration` that is 365 days long'
+}
+"Characteristic" -[#blue]up-|> "ClassOfElement"
+"ClassOfElement" -[#blue]up-|> "Thing"
+"Duration" -[#blue]up-|> "StandardMeasure"
+"StandardMeasure" -[#blue]up-|> "Measure"
+"NormalCalendarYear" -[#blue]up-|> "Duration"
+"Thing" -[#blue]up-|> "Resource"
+"Measure" -[#blue]up-|> "Characteristic"
+
+hide members
+@enduml

@@ -1,0 +1,36 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "BoatHouse" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Building" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "BoatHouse": 'label:\nBoat House'
+note bottom of "BoatHouse": 'comment:\nA `building:Building` that is positioned by water and\ndesigned for the shelter and storage of boats, often with\ndirect water access.'
+}
+package ies {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"BoatHouse" -[#blue]up-|> "Building"
+"Element" -[#blue]up-|> "Thing"
+"Building" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Entity"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "Feature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"State" -[#blue]up-|> "Element"
+"LocationState" -[#blue]up-|> "State"
+
+hide members
+@enduml

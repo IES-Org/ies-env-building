@@ -1,0 +1,34 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-building {
+class "Well" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "Well": 'label:\nWell'
+note bottom of "Well": 'comment:\nAn `ies:ArtificialFeature` that is a constructed shaft or\nhole for extracting water from the ground.'
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "Feature"
+"LocationState" -[#blue]up-|> "State"
+"State" -[#blue]up-|> "Element"
+"Well" -[#blue]up-|> "ArtificialFeature"
+"Entity" -[#blue]up-|> "Element"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "LocationState"
+
+hide members
+@enduml

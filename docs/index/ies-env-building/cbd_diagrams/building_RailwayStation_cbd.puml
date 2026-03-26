@@ -1,0 +1,34 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package ies-env-building {
+class "RailwayStation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "RailwayStation": 'comment:\nAn `ies:ArtificialFeature` that contains facilities for\npassenger rail services including platforms, ticket offices,\nand waiting areas.'
+note bottom of "RailwayStation": 'label:\nRailway Station'
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"RailwayStation" -[#blue]up-|> "ArtificialFeature"
+"Thing" -[#blue]up-|> "Resource"
+"LocationState" -[#blue]up-|> "State"
+"Entity" -[#blue]up-|> "Element"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "Entity"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "LocationState"
+
+hide members
+@enduml

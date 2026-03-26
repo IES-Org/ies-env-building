@@ -1,0 +1,36 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-building {
+class "WheelHouse" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Building" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "WheelHouse": 'comment:\nA `building:Building` that houses the lifting gear\nassociated with mining operations.'
+note bottom of "WheelHouse": 'label:\nWheel House'
+}
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"Building" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "LocationState"
+"WheelHouse" -[#blue]up-|> "Building"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Feature"
+
+hide members
+@enduml

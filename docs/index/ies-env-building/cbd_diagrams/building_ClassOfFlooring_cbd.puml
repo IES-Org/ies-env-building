@@ -1,0 +1,30 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfArtificialFeature" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "ClassOfFlooring" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+note bottom of "ClassOfFlooring": 'label:\nClass Of Flooring'
+note bottom of "ClassOfFlooring": 'comment:\nThe powertype of `building:Flooring`. Instances of this\nclass provide orthogonal categorisations of flooring\nextents, such as by construction method, insulation status,\nor situation.'
+}
+"ClassOfFlooring" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfElement" -[#blue]up-|> "Thing"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfState" -[#blue]up-|> "ClassOfElement"
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+
+hide members
+@enduml

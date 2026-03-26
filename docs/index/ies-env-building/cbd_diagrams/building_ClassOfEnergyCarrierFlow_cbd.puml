@@ -1,0 +1,23 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "ClassOfClassOfElement" << (C,#ccccff) rdfsClass >> #34ebd6;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package ies-env-building {
+class "ClassOfEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+note bottom of "ClassOfEnergyCarrierFlow": 'label:\nClass Of Energy Carrier Flow'
+note bottom of "ClassOfEnergyCarrierFlow": 'comment:\nThe powertype of `building:EnergyCarrierFlow`'
+}
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfEnergyCarrierFlow" -[#blue]up-|> "ClassOfElement"
+"ClassOfElement" -[#blue]up-|> "Thing"
+"ClassOfEnergyCarrierFlow" -[#red]up-> "ClassOfClassOfElement" : <<rdfType>>
+
+hide members
+@enduml

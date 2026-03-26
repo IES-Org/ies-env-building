@@ -1,0 +1,32 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "HeatDistributionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "WarmAirHeatDistributionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "WarmAirHeatDistributionSystem": 'comment:\nA `building:HeatDistributionSystem`that operates by\ncirculating warm air through a network of ducts'
+note bottom of "WarmAirHeatDistributionSystem": 'label:\nWarm Air Heat Distribution System'
+}
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+"State" -[#blue]up-|> "Element"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"Entity" -[#blue]up-|> "Element"
+"HeatDistributionSystem" -[#blue]up-|> "TechnicalSystem"
+"WarmAirHeatDistributionSystem" -[#blue]up-|> "HeatDistributionSystem"
+
+hide members
+@enduml

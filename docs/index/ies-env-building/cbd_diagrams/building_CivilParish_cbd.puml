@@ -1,0 +1,40 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "CivilParishOrCommunityArea" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "CivilParish" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "UKLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LowerTierLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "CivilParish": 'comment:\nA `building:LowerTierLocalAdministrativeRegion` that is a\ndirect administrative division of either a unitary authority\nor an English district; civil parishes are the lowest-level\nadministrative divisions of England, since they have no\nsmaller administrative divisions; civil parishes are\ntypically - but not exclusively - found in rural areas'
+note bottom of "CivilParish": 'label:\nCivil Parish'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+"Location" -[#blue]up-|> "Entity"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"LocationState" -[#blue]up-|> "State"
+"UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
+"CivilParish" -[#blue]up-|> "CivilParishOrCommunityArea"
+"RegionOfCountry" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Feature"
+"CivilParishOrCommunityArea" -[#blue]up-|> "LowerTierLocalAdministrativeRegion"
+"LowerTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+
+hide members
+@enduml

@@ -1,0 +1,32 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "HeatingSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "PortableHeater" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "PortableHeater": 'comment:\nA `building:HeatingSystem`that is designed to be easily\nmoved and is typically used for heating a space of a\nstructure unit'
+note bottom of "PortableHeater": 'label:\nPortable Heater'
+}
+package ies {
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Entity" -[#blue]up-|> "Element"
+"PortableHeater" -[#blue]up-|> "HeatingSystem"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"State" -[#blue]up-|> "Element"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
+"Element" -[#blue]up-|> "Thing"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"Thing" -[#blue]up-|> "Resource"
+
+hide members
+@enduml

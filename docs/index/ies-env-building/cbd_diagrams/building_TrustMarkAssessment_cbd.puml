@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "TrustMarkAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+note bottom of "TrustMarkAssessment": 'label:\nTrustMark Assessment'
+note bottom of "TrustMarkAssessment": 'comment:\nAn `ies:Assessment` that assesses the state of a building in\nthe UK using the TrustMark quality scheme for home\nimprovements.'
+}
+package ies {
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Event" -[#blue]up-|> "Element"
+"Assessment" -[#blue]up-|> "Event"
+"Element" -[#blue]up-|> "Thing"
+"TrustMarkAssessment" -[#blue]up-|> "Assessment"
+"Thing" -[#blue]up-|> "Resource"
+
+hide members
+@enduml

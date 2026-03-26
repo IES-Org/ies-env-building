@@ -1,0 +1,36 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "RoofedClockTower" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Tower" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "RoofedClockTower": 'comment:\nA `building:Tower` that is a tower incorporating a clock and\ncovered by a roofed superstructure.'
+note bottom of "RoofedClockTower": 'label:\nRoofed Clock Tower'
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Tower" -[#blue]up-|> "ArtificialFeature"
+"State" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "LocationState"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Feature"
+"RoofedClockTower" -[#blue]up-|> "Tower"
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "Entity"
+
+hide members
+@enduml

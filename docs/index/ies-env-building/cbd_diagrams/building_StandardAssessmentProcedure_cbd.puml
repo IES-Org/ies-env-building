@@ -1,0 +1,27 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "StandardAssessmentProcedure" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+note bottom of "StandardAssessmentProcedure": 'label:\nStandard Assessment Procedure'
+note bottom of "StandardAssessmentProcedure": "comment:\nA `building:EnergyPerformanceAssessment` that uses the\nStandard Assessment Procedure (SAP) which is the UK\nGovernment's recommended method for measuring the energy\nrating of residential properties."
+}
+"Thing" -[#blue]up-|> "Resource"
+"Event" -[#blue]up-|> "Element"
+"Assessment" -[#blue]up-|> "Event"
+"Element" -[#blue]up-|> "Thing"
+"StandardAssessmentProcedure" -[#blue]up-|> "EnergyPerformanceAssessment"
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+
+hide members
+@enduml

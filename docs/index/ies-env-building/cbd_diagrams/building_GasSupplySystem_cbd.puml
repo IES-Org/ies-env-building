@@ -1,0 +1,31 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "GasSupplySystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "GasSupplySystem": 'altLabel:\nGas Services'
+note bottom of "GasSupplySystem": 'comment:\nA `building:TechnicalSystem` for the supply of gas to a\nbuilding.'
+note bottom of "GasSupplySystem": 'label:\nGas Supply System'
+}
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"TechnicalSystemState" -[#blue]up-|> "State"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"Element" -[#blue]up-|> "Thing"
+"GasSupplySystem" -[#blue]up-|> "TechnicalSystem"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+"State" -[#blue]up-|> "Element"
+
+hide members
+@enduml

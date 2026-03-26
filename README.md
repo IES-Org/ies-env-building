@@ -1,19 +1,18 @@
 [![IES Logo](docs/assets/images/logos/IES-logo-dark.png)](docs/assets/images/logos/IES-logo-dark.png)
 
-**Repository:** `IES Building Ontology Module`  
-**Description:** `This repository contains the development artifacts for the IES Building ontology module.`  
-**Repository Status:** `Private – NDTP IES-Org InnerSource`  
+## IES Environment Building
 
-## Overview
+This repository contains the development artifacts for the IES Environment Building ontology module. It follows the standard IES ontology development repository structure and incorporates shared IES tools and GitHub workflows.
 
-This repository contains the development artifacts for the IES Building ontology module. It follows the standard IES ontology development repository structure and incorporates shared IES tools and GitHub workflows.
+> This repository is public and forms part of the Information Exchange Standard initiative and is currently under the custodianship of the Department for Business and Trade (UK), acting on behalf of a cross-government group of stakeholders.
 
-> **This repository is private and governed by the NDTP InnerSource Licence – Version 1.0.**  
-> It is intended solely for collaboration among IES-Org teams and authorised suppliers.  
-> It is **not open source** and must not be disclosed, redistributed, or published externally.
+This code is licensed under the MIT License (see [LICENSE.md](LICENSE.md)).
 
-## Repository Structure
+**Note:** All documentation in this repository is licensed under the Open Government Licence v3.0 (OGL-3.0).
 
+For full terms, see [OGL_LICENSE.md](OGL_LICENSE.md).
+
+## Table of Contents
 
 - docs - Documentation
     -  assets
@@ -33,42 +32,35 @@ This repository contains the development artifacts for the IES Building ontology
 
 ## Licensing
 
-This repository, including all source code, documentation, configuration files, and related materials, is licensed under the:
+This repository contains **both source code and documentation**, each covered by different licences:
 
-**NDTP InnerSource Licence – Version 1.0**  
-See [LICENSE.md](LICENSE.md) for the full licence text.
+- **Code**: Licensed under the **[MIT License](LICENSE.md)**
+- **Documentation**: Licensed under the **[Open Government Licence v3.0 (OGL-UK-3.0)](OGL_LICENSE.md)**
 
-> ⚠️ This repository is **not open source**.  
-> Redistribution, disclosure, or publication of any part of this repository is prohibited without the **explicit, written approval** of the IES-Org Management Team.
+By contributing to this repository, you agree that your contributions will be licensed under these terms.
 
-All intellectual property rights are held by the **Department for Business and Trade (UK)** as the governing entity for the National Digital Twin Programme (NDTP).
+© Crown copyright (2020–2026)
 
-### Attribution
+## Attribution
 
-When using this ontology, you must include the attribution: [© Crown Copyright 2024-2026 (Department for Business and Trade)][copyright].
+When using this ontology, you must include the attribution: [© Crown Copyright 2024-2026 (Department for Business and Trade)](https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/).
 
-## Acknowledgements  
-This repository has benefited from collaboration with various organisations. For a list of acknowledgments, see [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md).  
+## Acknowledgements
 
-### Third Party Components
+This repository has benefited from collaboration with various organisations. For a list of acknowledgments, see [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md).
+
+## Third Party Components
 
 This project includes third party software and tools under different licenses. See individual dependency documentation for details.
 
 ## Changelog
 
-See [CHANGELOG.md][CHANGELOG] for a list of changes in each release.
+See [CHANGELOG.md](CHANGELOG.md) for a list of changes in each release.
 
 ## Version
 
-Current version information is maintained in the [VERSION][VERSION] file.
+Current version information is maintained in the [VERSION](VERSION) file.
 
 ## Vulnerability Disclosure
 
-GOV.UK Pay aims to stay secure for everyone. If you are a security researcher and have discovered a security vulnerability in this repository, we appreciate your help in disclosing it to us in a responsible manner. Please refer to our [vulnerability disclosure policy][vul] and our [security.txt][sec] file for details.
-
-[CHANGELOG]: CHANGELOG.md
-[copyright]: https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/
-[docs]: docs/index.md
-[sec]: https://vdp.cabinetoffice.gov.uk/.well-known/security.txt
-[VERSION]: VERSION
-[vul]: https://www.gov.uk/help/report-vulnerability
+GOV.UK Pay aims to stay secure for everyone. If you are a security researcher and have discovered a security vulnerability in this repository, we appreciate your help in disclosing it to us in a responsible manner. Please refer to our [vulnerability disclosure policy](https://www.gov.uk/help/report-vulnerability) and our [security.txt](https://vdp.cabinetoffice.gov.uk/.well-known/security.txt) file for details.

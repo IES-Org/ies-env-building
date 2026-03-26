@@ -1,0 +1,40 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "CivilParishOrCommunityArea" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LowerTierLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "UKLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "WelshCommunityArea" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "WelshCommunityArea": 'label:\nWelsh Community Area'
+note bottom of "WelshCommunityArea": 'comment:\nA `building:LowerTierLocalAdministrativeRegion` that is a\ndirect administrative division of a Welsh principal area;\ncommunity areas can be viewed as the Welsh analog of English\ncivil parishes and have similarly localized responsibilities'
+}
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"CivilParishOrCommunityArea" -[#blue]up-|> "LowerTierLocalAdministrativeRegion"
+"RegionOfCountry" -[#blue]up-|> "Location"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
+"WelshCommunityArea" -[#blue]up-|> "CivilParishOrCommunityArea"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "LocationState"
+"LowerTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "Feature"
+"Thing" -[#blue]up-|> "Resource"
+
+hide members
+@enduml

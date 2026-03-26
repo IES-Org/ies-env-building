@@ -1,0 +1,31 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "GeoIdentity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Representation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Identifier" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Name" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package ies-env-building {
+class "LevelInStructure" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+note bottom of "LevelInStructure": 'label:\nLevel In Structure'
+note bottom of "LevelInStructure": 'comment:\nAn `ies:GeoIdentity` used to identify the level of a\n`building:Storey` in a `building:Structure`.'
+}
+"GeoIdentity" -[#blue]up-|> "Identifier"
+"Representation" -[#blue]up-|> "ClassOfEntity"
+"LevelInStructure" -[#blue]up-|> "GeoIdentity"
+"Identifier" -[#blue]up-|> "Name"
+"Name" -[#blue]up-|> "Representation"
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfElement" -[#blue]up-|> "Thing"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+
+hide members
+@enduml

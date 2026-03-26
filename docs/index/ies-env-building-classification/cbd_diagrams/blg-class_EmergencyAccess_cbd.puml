@@ -1,0 +1,38 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "AccessPoint" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfAccessPointByAccessPurpose" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-classification {
+class "EmergencyAccess" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "EmergencyAccess": "comment:\nAn instance of `building:ClassOfAccessPointByAccessPurpose`\ncorresponding to OS NGD `accesspurposevalue` 'Emergency' —\nan entrance/exit location that is solely intended for use in\nemergencies."
+note bottom of "EmergencyAccess": 'label:\nEmergency Access'
+}
+"EmergencyAccess" -[#red]up-> "ClassOfAccessPointByAccessPurpose" : <<rdfType>>
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "Feature"
+"AccessPoint" -[#blue]up-|> "Location"
+"Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "LocationState"
+"LocationState" -[#blue]up-|> "State"
+"EmergencyAccess" -[#blue]up-|> "AccessPoint"
+
+hide members
+@enduml

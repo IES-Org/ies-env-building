@@ -1,0 +1,32 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "GreenhouseGasEmission" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Emission" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "MethaneEmission" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "CarbonEmission" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+note bottom of "MethaneEmission": 'label:\nMethane Emission'
+note bottom of "MethaneEmission": 'comment:\nA `building:CarbonEmission` that consists of methane (CH4)'
+}
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Element" -[#blue]up-|> "Thing"
+"GreenhouseGasEmission" -[#blue]up-|> "Emission"
+"CarbonEmission" -[#blue]up-|> "Emission"
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
+"MethaneEmission" -[#blue]up-|> "GreenhouseGasEmission"
+"Flow" -[#blue]up-|> "State"
+"Emission" -[#blue]up-|> "Flow"
+"MethaneEmission" -[#blue]up-|> "CarbonEmission"
+
+hide members
+@enduml

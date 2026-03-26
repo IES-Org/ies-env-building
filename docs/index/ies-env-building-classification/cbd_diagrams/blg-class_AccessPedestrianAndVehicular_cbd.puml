@@ -1,0 +1,38 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-classification {
+class "AccessPedestrianAndVehicular" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "AccessPedestrianAndVehicular": 'label:\nAccess Pedestrian And Vehicular'
+note bottom of "AccessPedestrianAndVehicular": "comment:\nAn instance of `building:ClassOfAccessPointByAccessMode`\ncorresponding to OS NGD `accessmodevalue` 'Pedestrian And\nVehicular' — an entrance/exit location for both pedestrians\nand vehicles."
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "AccessPoint" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfAccessPointByAccessMode" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+"AccessPedestrianAndVehicular" -[#blue]up-|> "AccessPoint"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "LocationState"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"AccessPoint" -[#blue]up-|> "Location"
+"Thing" -[#blue]up-|> "Resource"
+"AccessPedestrianAndVehicular" -[#red]up-> "ClassOfAccessPointByAccessMode" : <<rdfType>>
+
+hide members
+@enduml

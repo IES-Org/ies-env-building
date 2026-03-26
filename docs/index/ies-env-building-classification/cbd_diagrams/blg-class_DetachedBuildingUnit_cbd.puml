@@ -1,0 +1,40 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "ClassOfBuildingUnitByBuiltForm" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "BuildingUnit" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies {
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package ies-env-classification {
+class "DetachedBuildingUnit" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "DetachedBuildingUnit": 'comment:\nA Building Unit that is a self-contained residence that does\nnot share any walls with another residence.'
+note bottom of "DetachedBuildingUnit": 'label:\nDetached Building Unit'
+}
+"ArtificialFeature" -[#blue]up-|> "Location"
+"LocationState" -[#blue]up-|> "State"
+"State" -[#blue]up-|> "Element"
+"DetachedBuildingUnit" -[#red]up-> "ClassOfBuildingUnitByBuiltForm" : <<rdfType>>
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "Feature"
+"BuildingUnit" -[#blue]up-|> "ArtificialFeature"
+"Entity" -[#blue]up-|> "Element"
+"DetachedBuildingUnit" -[#blue]up-|> "BuildingUnit"
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Entity"
+
+hide members
+@enduml

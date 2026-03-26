@@ -1,0 +1,38 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-classification {
+class "PrimaryPublicAccess" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "PrimaryPublicAccess": "comment:\nAn instance of `building:ClassOfAccessPointByAccessPurpose`\ncorresponding to OS NGD `accesspurposevalue` 'Primary\nPublic' — a principal entrance/exit location that is\nintended for public use, usually referred to as the ‘Main\nEntrance’. A given Site/Building may have more than one\nprimary public access location, especially for larger\nfeatures."
+note bottom of "PrimaryPublicAccess": 'label:\nPrimary Public Access'
+}
+package ies-env-building {
+class "ClassOfAccessPointByAccessPurpose" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "AccessPoint" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Thing" -[#blue]up-|> "Resource"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Entity"
+"AccessPoint" -[#blue]up-|> "Location"
+"Element" -[#blue]up-|> "Thing"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"State" -[#blue]up-|> "Element"
+"PrimaryPublicAccess" -[#red]up-> "ClassOfAccessPointByAccessPurpose" : <<rdfType>>
+"Location" -[#blue]up-|> "LocationState"
+"PrimaryPublicAccess" -[#blue]up-|> "AccessPoint"
+
+hide members
+@enduml

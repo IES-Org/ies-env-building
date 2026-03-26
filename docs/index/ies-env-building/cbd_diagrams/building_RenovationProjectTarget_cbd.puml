@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "EventParticipant" << (C,#ccccff) rdfsClass >> #8800ff;text:ffffff
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "RenovationProjectTarget" << (C,#ccccff) rdfsClass >> #daafff;text:000000
+note bottom of "RenovationProjectTarget": 'comment:\nAn `ies:EventParticipant` that is the expected target\n`ies:Entity` at which the `building:RenovationTarget` is\naimed.'
+note bottom of "RenovationProjectTarget": 'label:\nRenovation Project Intervention Target'
+}
+"RenovationProjectTarget" -[#blue]up-|> "EventParticipant"
+"Element" -[#blue]up-|> "Thing"
+"EventParticipant" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
+
+hide members
+@enduml

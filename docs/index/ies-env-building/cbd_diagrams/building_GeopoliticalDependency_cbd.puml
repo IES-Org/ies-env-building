@@ -1,0 +1,32 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "GeopoliticalDependency" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "GeopoliticalDependency": 'comment:\nAn `ies:Location` that (i) is not part of a sovereign\ncountry, and (ii) is in some respects under the jurisdiction\nof the institutions of a sovereign country; examples include\nPuerto Rico (which is a dependency of the USA), the Cook\nIslands (which are a dependency of New Zealand), and the\nBritish Overseas Territories - and the Falklands - which are\ndependencies of the United Kingdom'
+note bottom of "GeopoliticalDependency": 'label:\nGeopolitical Dependency'
+}
+"Location" -[#blue]up-|> "Feature"
+"Thing" -[#blue]up-|> "Resource"
+"LocationState" -[#blue]up-|> "State"
+"State" -[#blue]up-|> "Element"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"GeopoliticalDependency" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "LocationState"
+"Element" -[#blue]up-|> "Thing"
+
+hide members
+@enduml

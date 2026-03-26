@@ -1,0 +1,34 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-building {
+class "ExposureZoneLocation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "HighWindDrivenRainLocation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "HighWindDrivenRainLocation": 'label:\nExposure Zone 3 (high)'
+note bottom of "HighWindDrivenRainLocation": 'comment:\nA `buildingExposureZoneLocation` that is characterised by\nHIGH wind-driven rain exposure, often near windward coasts,\nelevated/open sites, or large unobstructed façades;\ncontrasted with Zones 1–2 by sustained higher façade wetting\nand with Zone 4 by less extreme conditions. Retrofit\nimplication: CWI only with specifically suitable systems and\nenhanced detailing/QA (e.g., appropriate beads/binders,\nclosers/vents, verified cavity condition) and robust\naftercare.'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"State" -[#blue]up-|> "Element"
+"LocationState" -[#blue]up-|> "State"
+"HighWindDrivenRainLocation" -[#blue]up-|> "ExposureZoneLocation"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "Entity"
+"Element" -[#blue]up-|> "Thing"
+"ExposureZoneLocation" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "LocationState"
+"Entity" -[#blue]up-|> "Element"
+
+hide members
+@enduml

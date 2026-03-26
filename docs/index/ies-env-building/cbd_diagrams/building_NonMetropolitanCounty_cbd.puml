@@ -1,0 +1,40 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package ies-env-building {
+class "UpperTierLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "NonMetropolitanCounty" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "UKLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "EnglishAdministrativeCounty" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "NonMetropolitanCounty": 'comment:\nA `building:EnglishAdministrativeCounty` county that does\nnot correspond to one large town or city, and typically\nencompasses various settlements and rural areas'
+note bottom of "NonMetropolitanCounty": 'label:\nNon-Metropolitan County'
+}
+"EnglishAdministrativeCounty" -[#blue]up-|> "UpperTierLocalAdministrativeRegion"
+"Thing" -[#blue]up-|> "Resource"
+"UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "LocationState"
+"NonMetropolitanCounty" -[#blue]up-|> "EnglishAdministrativeCounty"
+"UpperTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
+"LocationState" -[#blue]up-|> "State"
+"RegionOfCountry" -[#blue]up-|> "Location"
+
+hide members
+@enduml

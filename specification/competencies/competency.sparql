@@ -87,7 +87,7 @@
 
 # ToDo - replace [domain] with the actual domain name
 
-PREFIX building: <http://informationexchangestandard.org/ont/ies/building/>
+PREFIX building: <http://informationexchangestandard.org/ont/ies/env/building/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?entity ?label
@@ -97,7 +97,7 @@ WHERE {
 }
 
 # CQ2: Find relationships between entities
-PREFIX building: <http://informationexchangestandard.org/ont/ies/building/>
+PREFIX building: <http://informationexchangestandard.org/ont/ies/env/building/>
 
 SELECT ?entity1 ?entity2
 WHERE {
@@ -105,7 +105,7 @@ WHERE {
 }
 
 # CQ3: Complex path query example
-PREFIX building: <http://informationexchangestandard.org/ont/ies/building/>
+PREFIX building: <http://informationexchangestandard.org/ont/ies/env/building/>
 
 SELECT ?start ?middle ?end
 WHERE {
