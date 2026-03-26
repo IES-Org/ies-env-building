@@ -3,7 +3,7 @@
 **Label(s):** SAP Rating Value
 
 **Comment(s):**
-- A `ies:QuantityValue` that is the result of the SAP Rating Calculation
+- A `env:QuantityValue` that is the result of the SAP Rating Calculation
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies:QuantityValue
+- [env:QuantityValue](./env_QuantityValue.md)
 
 ## skos:altLabel
 

@@ -19,7 +19,7 @@ requirements under the Caravan Sites and Control of Development Act 1960 and the
 
 ## rdfs:subClassOf
 
-- ies:ArtificialFeature
+- [env:ArtificialFeature](./env_ArtificialFeature.md)
 
 ## skos:altLabel
 

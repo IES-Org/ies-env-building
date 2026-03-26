@@ -15,7 +15,7 @@
 
 ## rdfs:subClassOf
 
-- ies:QuantityRange
+- [env:QuantityRange](./env_QuantityRange.md)
 
 ![Generated Diagram](cbd_diagrams/building_EnergyPerformanceBand_cbd.png)
 
