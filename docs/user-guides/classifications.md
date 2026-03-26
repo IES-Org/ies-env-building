@@ -84,7 +84,7 @@
 - [ies:Organisation](#iesorganisation)
 
 
-  - [ies:ClassOfOrganisation](#iesclassoforganisation)
+  - [env:ClassOfOrganisation](#envclassoforganisation)
 
 
 - [ies:PersonState](#iespersonstate)
@@ -248,7 +248,7 @@ We provide the following built-in values:
 
 **label:** Energy Carrier Flow
 
-**comment:** An `ies:Flow` that consists of some energy carrier participating in an event
+**comment:** An `env:Flow` that consists of some energy carrier participating in an event
 
 
 
@@ -546,7 +546,7 @@ We provide the following built-in values:
 
 
 
-### ies:ClassOfOrganisation
+### env:ClassOfOrganisation
 
 
 **label:** Class Of Organisation

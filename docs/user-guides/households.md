@@ -18,7 +18,7 @@ This document explains **how to represent households, couples, members, residenc
   - [3.1 What counts as a couple](#31-what-counts-as-a-couple)
   - [3.2 How to model couples](#32-how-to-model-couples)
 - [4. Members](#4-members)
-  - [4.1 Use `ies:Member`](#41-use-iesmember)
+  - [4.1 Use `env:Member`](#41-use-envmember)
   - [4.2 Changing membership](#42-changing-membership)
 - [5. Children and adults](#5-children-and-adults)
   - [5.1 Age categories](#51-age-categories)
@@ -149,7 +149,7 @@ Model age categories as person states:
 - `env:Adult`
 
 ```turtle
-ex:Emma_Child a ies:Child ;
+ex:Emma_Child a env:Child ;
   ies:isStateOf ex:Emma .
 ```
 
@@ -161,7 +161,7 @@ ex:Emma_Child a ies:Child ;
 ex:SmithHouseholdMembers a rdfs:Class, ies:FiniteClassOfElement ;
   ies:finiteMembershipCount "4"^^xsd:integer ;
   env:eachMemberIsPartOf ex:Smith_Household ;
-  rdfs:subClassOf ies:Member .
+  rdfs:subClassOf env:Member .
 ```
 
 ### 6.2 Counting children
@@ -170,7 +170,7 @@ ex:SmithHouseholdMembers a rdfs:Class, ies:FiniteClassOfElement ;
 ex:SmithHouseholdChildren a rdfs:Class, ies:FiniteClassOfElement ;
   ies:finiteMembershipCount "2"^^xsd:integer ;
   env:eachMemberIsPartOf ex:Smith_Household ;
-  rdfs:subClassOf ies:Child, ies:Member .
+  rdfs:subClassOf env:Child, env:Member .
 ```
 
 All other types of household members, like Old Age Pensioners, can be handled in a similar way.

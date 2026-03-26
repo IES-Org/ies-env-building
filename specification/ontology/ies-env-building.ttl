@@ -288,6 +288,11 @@ env:AssetInScenario rdf:type rdfs:Class ;
 
 ###################### Defined from households ################################
 
+env:ClassOfOrganisation a rdfs:Class ;
+    rdfs:comment "The powertype of Organisation."@en-gb ;
+    rdfs:label "Class Of Organisation"@en-GB ;
+    rdfs:subClassOf ies:ClassOfResponsibleActor .
+
 env:Family a rdfs:Class, ies:ClassOfOrganisation ;
    rdfs:label "Family"@en-gb ;
    rdfs:comment "An organisation of persons or person states who are related to each other by blood kinship, legal bonds (such as marriage, civil partnership, and adoption), step-relationship, or committed long-term relationships"@en-gb ;
@@ -2878,16 +2883,16 @@ building:NatureReserve a rdfs:Class ;
 
 building:hasRoofingArea a owl:ObjectProperty ;
     rdfs:label "has Roofing Area"@en-gb ;
-    rdfs:comment "An `ies:relationship` that relates `building:Roofing` to a `ies:Area` that is the surface area of the `building:Roofing`."@en-gb ;
+    rdfs:comment "An `ies:relationship` that relates `building:Roofing` to a `env:Area` that is the surface area of the `building:Roofing`."@en-gb ;
     rdfs:domain building:Roofing ;
-    rdfs:range ies:Area ;
+    rdfs:range env:Area ;
     rdfs:subPropertyOf ies:relationship .
 
 building:hasTotalFlooringArea a owl:ObjectProperty ;
     rdfs:label "has Flooring Area"@en-gb ;
     rdfs:comment "An `ies:relationship` that relates `building:BuildingUnit` to a `qudt:Area` that is the total area of all usable flooring in a `building:BuildingUnit`."@en-gb ;
     rdfs:domain building:BuildingUnit ;
-    rdfs:range ies:Area ;
+    rdfs:range env:Area ;
     rdfs:subPropertyOf ies:relationship .
 
 ##############################################################
