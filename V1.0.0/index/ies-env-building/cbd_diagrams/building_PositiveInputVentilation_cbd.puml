@@ -1,0 +1,33 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "PositiveInputVentilation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "VentilationSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "PositiveInputVentilation": 'altLabel:\nPIV'
+note bottom of "PositiveInputVentilation": 'label:\nPositive Input Ventilation'
+note bottom of "PositiveInputVentilation": 'comment:\nA `building:VentilationSystem` that uses a small, low-energy\nfan to push filtered fresh air into a building.'
+}
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Entity" -[#blue]up-|> "Element"
+"PositiveInputVentilation" -[#blue]up-|> "VentilationSystem"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"VentilationSystem" -[#blue]up-|> "TechnicalSystem"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"Element" -[#blue]up-|> "Thing"
+
+hide members
+@enduml

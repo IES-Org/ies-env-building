@@ -1,0 +1,42 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env-classification {
+class "AnotherDwellingAbove" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "AnotherDwellingAbove": 'comment:\nA Flooring–Ceiling adjacency condition where another\ndwelling is located above'
+note bottom of "AnotherDwellingAbove": 'label:\nAnother Dwelling Above'
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "ClassOfFlooring-CeilingWorkByVerticalAdjacency" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Flooring-CeilingWork" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+"Thing" -[#blue]up-|> "Resource"
+"Flooring-CeilingWork" -[#blue]up-|> "ArtificialFeature"
+"Element" -[#blue]up-|> "Thing"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"AnotherDwellingAbove" -[#blue]up-|> "Flooring-CeilingWork"
+"AnotherDwellingAbove" -[#red]up-> "ClassOfFlooring-CeilingWorkByVerticalAdjacency" : <<rdfType>>
+"Location" -[#blue]up-|> "LocationState"
+"LocationState" -[#blue]up-|> "State"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "Feature"
+"Entity" -[#blue]up-|> "Element"
+
+hide members
+@enduml

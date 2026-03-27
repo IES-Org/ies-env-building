@@ -1,0 +1,34 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package ies-env-building {
+class "HeatProductionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "B30K_Boiler" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "BoilerHeatProductionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "B30K_Boiler": 'comment:\nA `building:BoilerHeatProductionSystem` that is compatible\nwith B30K fuel, a blend of kerosene and FAME biofuel.'
+note bottom of "B30K_Boiler": 'label:\nB30K Boiler'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Element" -[#blue]up-|> "Thing"
+"HeatProductionSystem" -[#blue]up-|> "TechnicalSystem"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"BoilerHeatProductionSystem" -[#blue]up-|> "HeatProductionSystem"
+"State" -[#blue]up-|> "Element"
+"B30K_Boiler" -[#blue]up-|> "BoilerHeatProductionSystem"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"TechnicalSystemState" -[#blue]up-|> "State"
+
+hide members
+@enduml

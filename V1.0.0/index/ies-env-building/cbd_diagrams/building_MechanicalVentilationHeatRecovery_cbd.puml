@@ -1,0 +1,33 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-building {
+class "VentilationSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "MechanicalVentilationHeatRecovery" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "MechanicalVentilationHeatRecovery": 'altLabel:\nMVHR'
+note bottom of "MechanicalVentilationHeatRecovery": 'comment:\nA `building:VentilationSystem` that recovers heat from the\nextracted air.'
+note bottom of "MechanicalVentilationHeatRecovery": 'label:\nMechanical Ventilation Heat Recovery'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"TechnicalSystemState" -[#blue]up-|> "State"
+"MechanicalVentilationHeatRecovery" -[#blue]up-|> "VentilationSystem"
+"VentilationSystem" -[#blue]up-|> "TechnicalSystem"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"Entity" -[#blue]up-|> "Element"
+"State" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"Element" -[#blue]up-|> "Thing"
+
+hide members
+@enduml

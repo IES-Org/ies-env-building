@@ -1,0 +1,38 @@
+@prefix building: <http://informationexchangestandard.org/ont/ies/env/building/> .
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/env/building-classification/> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+
+ex:MyMaisonette a blg-class:Maisonette .
+
+ex:MyMaisonette_2024 a blg-class:Maisonette ;
+    ies:isStateOf ex:MyMaisonette ;
+    building:isServicedBy ex:MyOldBoiler .
+
+ex:MyMaisonette_2025 a blg-class:Maisonette ;
+    building:isServicedBy ex:MyNewBoiler ;
+    ies:isStateOf ex:MyMaisonette ;
+    ies:isSuccessorTo ex:MyMaisonette_2024 .
+
+ex:MyDIYBoilerInstallation a building:ReplaceBoiler .
+
+ex:MyOldBoiler a building:BoilerHeatProductionSystem ;
+    building:isOperableWith building:NaturalGasFlow .
+
+ex:MyOldBoilerInstalledAtMyMaisonette a ies:State ;
+    ies:isStateOf ex:MyOldBoiler .
+
+ex:MyOldBoilerDuringDIY a ies:EventParticipant ;
+    ies:isStateOf ex:MyOldBoiler ;
+    ies:isParticipantIn ex:MyDIYBoilerInstallation .
+
+ex:MyNewBoilerDuringDIY a ies:EventParticipant ;
+    ies:isStateOf ex:MyNewBoiler ;
+    ies:isParticipantIn ex:MyDIYBoilerInstallation .
+
+ex:MyNewBoilerInstalledAtMyMaisonette a ies:State ;
+    ies:isStateOf ex:MyNewBoiler ;
+    ies:isSuccessorTo ex:MyOldBoilerInstalledAtMyMaisonette .
+
+ex:MyNewBoiler a building:BoilerHeatProductionSystem ;
+    building:isOperableWith building:ElectricityFlow .

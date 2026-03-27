@@ -1,0 +1,21 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "ClassOfBuildingUnitByDwellingType" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfBuildingUnit" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+note bottom of "ClassOfBuildingUnitByDwellingType": 'label:\nDwelling Type'
+note bottom of "ClassOfBuildingUnitByDwellingType": 'comment:\nThe powertype of `building:BuildingUnit` that defines the\ndwelling type of a Building Unit.'
+note bottom of "ClassOfBuildingUnitByDwellingType": 'example:\nHouse'
+note bottom of "ClassOfBuildingUnitByDwellingType": 'label:\nAccommodation Type'
+note bottom of "ClassOfBuildingUnitByDwellingType": 'example:\nFlat'
+note bottom of "ClassOfBuildingUnitByDwellingType": 'example:\nMaisonette'
+}
+package ies {
+class "ClassOfArtificialFeature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"ClassOfBuildingUnit" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfBuildingUnitByDwellingType" -[#blue]up-|> "ClassOfBuildingUnit"
+
+hide members
+@enduml

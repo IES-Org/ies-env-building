@@ -1,0 +1,32 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "BelowSurfaceLevel" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "BelowSurfaceLevel": 'label:\nAccess Below Surface Level'
+note bottom of "BelowSurfaceLevel": 'comment:\nAn `ies:Location` that is situated below the natural surface\nlevel, such as a basement entrance, underground tunnel, or\nsubway station access point.'
+}
+"BelowSurfaceLevel" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "LocationState"
+"LocationState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "Feature"
+"Element" -[#blue]up-|> "Thing"
+"Entity" -[#blue]up-|> "Element"
+"State" -[#blue]up-|> "Element"
+
+hide members
+@enduml

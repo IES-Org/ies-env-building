@@ -1,0 +1,36 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "TelephoneExchange" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "TelephoneExchange": 'comment:\nAn `ies:ArtificialFeature` that contains telecommunications\nswitching and routing equipment.'
+note bottom of "TelephoneExchange": 'label:\nTelephone Exchange'
+}
+"Element" -[#blue]up-|> "Thing"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "LocationState"
+"Thing" -[#blue]up-|> "Resource"
+"TelephoneExchange" -[#blue]up-|> "ArtificialFeature"
+
+hide members
+@enduml

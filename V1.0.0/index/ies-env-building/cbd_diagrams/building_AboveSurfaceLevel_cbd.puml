@@ -1,0 +1,32 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package ies-env-building {
+class "AboveSurfaceLevel" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "AboveSurfaceLevel": 'label:\nAccess Above Surface Level'
+note bottom of "AboveSurfaceLevel": 'comment:\nAn `ies:Location` that is situated above the natural surface\nlevel, such as an elevated walkway, footbridge, or raised\nplatform access point.'
+}
+"Element" -[#blue]up-|> "Thing"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "LocationState"
+"LocationState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
+"AboveSurfaceLevel" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Entity"
+
+hide members
+@enduml

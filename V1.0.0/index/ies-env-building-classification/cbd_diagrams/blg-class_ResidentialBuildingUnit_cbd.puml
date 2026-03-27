@@ -1,0 +1,42 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-classification {
+class "ResidentialBuildingUnit" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "ResidentialBuildingUnit": 'label:\nResidential Building Unit'
+note bottom of "ResidentialBuildingUnit": 'comment:\nA Building Unit that is designed and used primarily for\nresidential purposes, providing living accommodations for\nindividuals or families.'
+}
+package ies-env-building {
+class "BuildingUnit" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfBuildingUnitByFunctionalPurpose" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "Feature"
+"LocationState" -[#blue]up-|> "State"
+"ResidentialBuildingUnit" -[#blue]up-|> "BuildingUnit"
+"BuildingUnit" -[#blue]up-|> "ArtificialFeature"
+"Entity" -[#blue]up-|> "Element"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"ResidentialBuildingUnit" -[#red]up-> "ClassOfBuildingUnitByFunctionalPurpose" : <<rdfType>>
+"Location" -[#blue]up-|> "LocationState"
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+
+hide members
+@enduml

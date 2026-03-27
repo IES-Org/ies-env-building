@@ -1,0 +1,74 @@
+@prefix : <http://ies.data.gov.uk/diagram-specification/> .
+@prefix env: <http://informationexchangestandard.org/ont/ies/env/> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/env/building/> .
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/env/building-classification/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+[] a :DiagramSpecification ;
+    rdfs:label "Roofing Material Classifier" ;
+    :diagramDirection "TB" ;
+    :outputTo "roofing_material" .
+
+:ies_container a :DiagramContainer ;
+    :basedOnNamespace ies: ;
+    rdfs:label "ies-common" ;
+    :containerColour "#eeffff" .
+
+:env_container a :DiagramContainer ;
+    :basedOnNamespace env: ;
+    rdfs:label "ies-env" ;
+    :containerColour "#eeffff" .
+
+:ies_building a :DiagramContainer ;
+    :basedOnNamespace building: ;
+    rdfs:label "ies-env-building" ;
+    :containerColour "#eeffff" .
+
+:clayer a :DiagramContainer ;
+    :basedOnNamespace blg-class: ;
+    rdfs:label "ies-env-building-classification" ;
+    :containerColour "#eeffff" .
+
+:common_exclusions a :EdgeExclusionList ;
+    :consistsOf skos:note,
+            skos:example,
+            skos:scopeNote,
+            rdfs:comment,
+            rdfs:label,
+            rdfs:seeAlso ,
+            dcterms:identifier,
+            ies:inPeriod .
+
+[] a :HierarchySpecification ;
+    :focusNode building:Roofing ;
+    :direction "up" .
+
+[] a :NodeDetailSpecification ;
+    :excludes :common_exclusions ;
+    :focusNode building:Roofing .
+
+[] a :NodeDetailSpecification ;
+    :focusNode env:ArtificialFeature  ;
+    :excludes :common_exclusions .
+
+[] a :HierarchySpecification ;
+    :focusNode building:ClassOfRoofingByMaterial ;
+    :direction "both" .
+
+[] a :NodeDetailSpecification ;
+    :focusNode blg-class:ClayOrStoneRoofing ;
+    :excludes :common_exclusions .
+
+[] a :NodeDetailSpecification ;
+    :focusNode blg-class:ClayRoofing ;
+    :excludes :common_exclusions .
+
+[] a :NodeDetailSpecification ;
+    :focusNode blg-class:StoneRoofing ;
+    :excludes :common_exclusions .

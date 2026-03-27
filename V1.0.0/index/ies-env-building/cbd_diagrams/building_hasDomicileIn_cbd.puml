@@ -1,0 +1,23 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "hasDomicileIn" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
+note bottom of "hasDomicileIn": 'comment:\nAn `ies:inLocation` relationship that relates an\n`ies:PersonState` to an `ies:Location`.'
+note bottom of "hasDomicileIn": 'label:\nhas Domicile In'
+}
+package ies {
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "inLocation" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
+class "PersonState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package http {
+class "ObjectProperty" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"hasDomicileIn" -[#black]up-> "inLocation" : ""rdfs:subPropertyOf""
+"hasDomicileIn" -[#black]up-> "PersonState" : "<<rdfsDomain>>"
+"hasDomicileIn" -[#red]up-> "ObjectProperty" : <<rdfType>>
+"hasDomicileIn" -[#black]up-> "Location" : "<<rdfsRange>>"
+
+hide members
+@enduml

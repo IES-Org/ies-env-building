@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "NewBuild" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "ConstructionProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+note bottom of "NewBuild": 'label:\nNew Build'
+note bottom of "NewBuild": 'comment:\nA `building:ConstructionProject` that covers the\nconstruction of a new `building:structure`s.'
+}
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"NewBuild" -[#blue]up-|> "ConstructionProject"
+"ConstructionProject" -[#blue]up-|> "Event"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"Event" -[#blue]up-|> "Element"
+
+hide members
+@enduml

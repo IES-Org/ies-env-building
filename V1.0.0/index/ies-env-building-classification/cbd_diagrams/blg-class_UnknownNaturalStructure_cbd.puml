@@ -1,0 +1,36 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env {
+class "StructureState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Structure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-building {
+class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env-classification {
+class "UnknownNaturalStructure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "UnknownNaturalStructure": 'label:\nUnknown Natural Structure'
+note bottom of "UnknownNaturalStructure": 'comment:\nA `ies:Structure` of natural origin whose specific use or\nfunction is unknown.'
+}
+"State" -[#blue]up-|> "Element"
+"UnknownNaturalStructure" -[#blue]up-|> "Structure"
+"Element" -[#blue]up-|> "Thing"
+"Structure" -[#blue]up-|> "StructureState"
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+"Structure" -[#blue]up-|> "Entity"
+"UnknownNaturalStructure" -[#red]up-> "ClassOfStructureByUse" : <<rdfType>>
+"StructureState" -[#blue]up-|> "State"
+
+hide members
+@enduml

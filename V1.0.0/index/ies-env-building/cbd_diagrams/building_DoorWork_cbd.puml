@@ -1,0 +1,38 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "ClassOfDoorWork" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "DoorWork" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "DoorWork": 'comment:\nAn `ies:ArtificialFeature` that is an arrangement of\nbuilding materials, usually discontinuous, whose primary\nfunction is to provide controlled access (ingress and\negress) to and from enclosed Spaces. DoorWork includes door\nleaves, frames, and associated hardware that allow the\naccess point to be opened and closed. This includes external\ndoors (providing access from outside), internal doors\n(between spaces), and fire doors (providing\ncompartmentalisation). Glazed doors are classified as\nDoorWork (not Glazing) because their primary function is\naccess control rather than light transmission, though they\nmay also be classified by glazing properties using the\nClassOfDoorWork hierarchy. Examples include: the external\ndoors of a dwelling (front, back, side entrances); fire\ndoors on a commercial floor plate providing\ncompartmentalisation; internal doors throughout a\nresidential unit separating rooms.'
+note bottom of "DoorWork": 'label:\nDoor Work'
+}
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+"Location" -[#blue]up-|> "LocationState"
+"State" -[#blue]up-|> "Element"
+"DoorWork" -[#red,thickness=2]up-> "ClassOfDoorWork"
+"DoorWork" -[#blue]up-|> "ArtificialFeature"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Feature"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"ArtificialFeature" -[#blue]up-|> "Location"
+
+hide members
+@enduml

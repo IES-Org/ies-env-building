@@ -1,0 +1,34 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "HeatPump" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ExhaustAirHeatPump" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "HeatProductionSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "ExhaustAirHeatPump": 'label:\nExhaust Air Heat Pump'
+note bottom of "ExhaustAirHeatPump": 'comment:\nA `building:HeatPump` that operates by absorbing heat from\nthe exhaust air from a source.'
+}
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"State" -[#blue]up-|> "Element"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"Thing" -[#blue]up-|> "Resource"
+"HeatPump" -[#blue]up-|> "HeatProductionSystem"
+"Entity" -[#blue]up-|> "Element"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"Element" -[#blue]up-|> "Thing"
+"ExhaustAirHeatPump" -[#blue]up-|> "HeatPump"
+"HeatProductionSystem" -[#blue]up-|> "TechnicalSystem"
+"TechnicalSystemState" -[#blue]up-|> "State"
+
+hide members
+@enduml

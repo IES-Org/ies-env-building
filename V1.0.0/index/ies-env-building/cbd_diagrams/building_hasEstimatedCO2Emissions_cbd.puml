@@ -1,0 +1,23 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "hasEstimatedCO2Emissions" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
+class "EnergyPerformanceAssessmentResult" << (C,#ccccff) rdfsClass >> #daafff;text:000000
+note bottom of "hasEstimatedCO2Emissions": 'comment:\nAn `ies:relationship` that relates a\n`building:EnergyPerformanceCertificate` to an `ies:Mass`\nthat indicates the estimated annual CO2 emissions for the\nbuilding unit.'
+note bottom of "hasEstimatedCO2Emissions": 'label:\nhas Estimated CO2 Emissions'
+}
+package ies {
+class "relationship" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
+class "Mass" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package http {
+class "ObjectProperty" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"hasEstimatedCO2Emissions" -[#black]up-> "EnergyPerformanceAssessmentResult" : "<<rdfsDomain>>"
+"hasEstimatedCO2Emissions" -[#red]up-> "ObjectProperty" : <<rdfType>>
+"hasEstimatedCO2Emissions" -[#black]up-> "Mass" : "<<rdfsRange>>"
+"hasEstimatedCO2Emissions" -[#black]up-> "relationship" : ""rdfs:subPropertyOf""
+
+hide members
+@enduml

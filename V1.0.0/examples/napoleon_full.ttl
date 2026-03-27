@@ -1,0 +1,177 @@
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/env/building-classification/> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/env/building/> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix iso8601: <http://iso8601.iso.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:UPRN_10023713141 a building:UPRN ;
+    ies:representationValue "10003324766" .
+
+ex:PCODE_PO368JS a ies:PostalCode ;
+    ies:representationValue "PO36 8JS" .
+
+ex:LOC_PO368JS a ies:Location ;
+    ies:isIdentifiedBy ex:PCODE_PO368JS .
+
+ex:Napoleon_Line1 a ies:FirstLineOfAddress ;
+    ies:representationValue "12 Napoleons Landing" .
+
+ex:Unit12Napoleon a building:BuildingUnit ;
+    ies:isIdentifiedBy ex:UPRN_10023713141, ex:Napoleon_Line1, ex:PCODE_PO368JS ;
+    ies:inLocation ex:LOC_PO368JS, ex:Level2_NapoleonsLanding . 
+
+ex:Unit12NapoleonConstructed a ies:Created ;
+    ies:inPeriod ex:P_2003-2006 ;
+    ies:isStateOf ex:Unit12Napoleon .
+
+ex:Unit12NapoleonIn2010 a blg-class:Flat,
+                    blg-class:MidTerraceBuildingUnit ;
+    building:hasTotalFlooringArea [
+        a ies:Area ;
+        qudt:hasNumericValue "75.26"^^xsd:float ;
+        qudt:hasUnit unit:M2 ;
+    ] ;
+    ies:isStateOf ex:Unit12Napoleon .
+
+ex:MainsGasSupply_12Napoleon_2010 a building:MainsGasSupply ;
+    ies:isPartOf ex:Unit12NapoleonIn2010 .
+
+ex:EPCAssessment_12Napoleon_2010 a building:RdSAP ;
+    ies:assessed ex:Unit12NapoleonIn2010,
+                    ex:Unit12NapoleonConstructed .
+
+ex:Unit12NapoleonFlooringCeilingIn2010 a blg-class:AnotherDwellingAbove ;
+    ies:isPartOf ex:Unit12NapoleonIn2010 .
+
+ex:Unit12NapoleonWallingIn2010 a blg-class:SystemBuiltWalling ,
+                            blg-class:InsulatedWalling ;
+    ies:isPartOf ex:Unit12NapoleonIn2010 .
+
+ex:Unit12NapoleonFlooringCeilingIn2010 a blg-class:OtherPremisesBelow ;
+    ies:isPartOf ex:Unit12NapoleonIn2010 .
+
+ex:OpenFireplaces_12NapoleonIn2010 a rdfs:Class, ies:FiniteClassOfElement ;
+    ies:finiteMembershipCount "0"^^xsd:integer ;
+    ies:eachMemberIsPartOf ex:Unit12NapoleonIn2010 ;
+    rdfs:subClassOf building:OpenFireplace .
+
+ex:Unit12NapoleonGlazingIn2010 a blg-class:DoubleGlazedAfter2002 ;
+    ies:isPartOf ex:Unit12NapoleonIn2010 .
+
+iso8601:2010-01-05 a ies:ParticularPeriod ;
+    ies:isRepresentedAs [
+        a ies:Representation ;
+        ies:representationValue "2010-01-05"^^xsd:date
+    ] .
+
+iso8601:2020-01-04 a ies:ParticularPeriod ;
+    ies:isRepresentedAs [
+        a ies:Representation ;
+        ies:representationValue "2020-01-04" 
+    ] .
+
+iso8601:2006-12-31 a ies:ParticularPeriod ;
+    ies:isRepresentedAs [
+        a ies:Representation ;
+        ies:representationValue "2006-12-31"^^xsd:date
+    ] .
+
+iso8601:2003-01-01 a ies:ParticularPeriod ;
+    ies:isRepresentedAs [
+        a ies:Representation ;
+        ies:representationValue "2003-01-01"^^xsd:date
+    ] .
+
+ex:P_2003-2006 a ies:ArbitraryPeriod ;
+    rdfs:label "2003-2006" ;
+    ies:endsIn iso8601:2006-12-31 ;
+    ies:startsIn iso8601:2003-01-01 .
+
+ex:EPC_12Napoleon_2010 a building:EnergyPerformanceCertificate ;
+    ies:isIdentifiedBy [ a building:EPC_Lodgement_Identifier ;
+            ies:representationValue "416587093612010010509061691000575" ] ;
+    building:hasLodgementDate iso8601:2010-01-05 ;
+    building:epcValidFromDate iso8601:2010-01-05 ;
+    building:epcValidToDate iso8601:2020-01-04 .
+
+ex:EPCResult_12Napoleon_2010 a building:EnergyPerformanceAssessmentResult ;
+    ies:isPartOf ex:EPC_12Napoleon_2010 ;
+    ies:isParticipantIn ex:EPCAssessment_12Napoleon_2010 ;
+    building:assessedInEnergyPerformanceBand building:UKDomesticEPC_B ;
+    building:hasEnvironmentalImpactRating [
+        a building:EnvironmentalImpactRatingValue ;
+        qudt:numericValue "84.0"^^xsd:float
+    ] ;
+    building:assessedSAPRating [
+        a building:SAPRatingValue ;
+        qudt:numericValue "83.0"^^xsd:float
+    ] ;
+    building:hasEstimatedAnnualHeatingCost [
+        a ies:AmountOfMoney ;
+        ies:currencyAmount "193.0"^^xsd:decimal ;
+        ies:currencyDenomination ex:GBP ;
+        # qudt:hasUnit unit:GBP ;
+    ] ;
+    building:hasEstimatedAnnualWaterHeatingCost [
+        a ies:AmountOfMoney ;
+        ies:currencyAmount "101.0"^^xsd:decimal ;
+        ies:currencyDenomination ex:GBP ;
+        # qudt:hasUnit unit:GBP ;
+    ] ;
+    building:hasEstimatedAnnualLightingCost [
+        a ies:AmountOfMoney ;
+        ies:currencyAmount "83.0"^^xsd:decimal ;
+        ies:currencyDenomination ex:GBP ;
+        # qudt:hasUnit unit:GBP ;
+    ] ;
+    building:hasEstimatedCO2Emissions [
+        a ies:Mass ;
+        qudt:hasUnit unit:TONNE ;
+        qudt:hasNumericValue "1.5"^^xsd:float
+    ] .
+
+ex:EPC_AsParticipant_12Napoleon_2010 a ies:EventParticipant ;
+    ies:isStateOf ex:EPC_12Napoleon_2010 ;
+    ies:isParticipantIn ex:EPCAssessment_12Napoleon_2010 .
+
+ex:HeatingSystem_12Napoleon_2010 a building:HeatingSystem, ies:EventParticipant ;
+    ies:isPartOf ex:Unit12NapoleonIn2010 .
+
+ex:Boiler_HeatingSystem_12Napoleon_2010 a building:BoilerHeatProductionSystem ;
+    ies:isPartOf ex:HeatingSystem_12Napoleon_2010 ;
+    building:isOperableWith building:NaturalGasFlow .
+
+ex:Raditators_HeatingSystem_12Napoleon_2010 a building:RadiatorHydronicHeatDistributionSystem ;
+    ies:isPartOf ex:HeatingSystem_12Napoleon_2010 .
+
+ex:HeatingControl_12Napoleon_2010 a blg-class:UKCtrl_2106 ;
+    ies:isPartOf ex:HeatingSystem_12Napoleon_2010 .
+
+ex:VentilationSystem_12Napoleon_2010 a building:NaturalVentilation ;
+    ies:isPartOf ex:Unit12NapoleonIn2010 .
+
+ex:GBP a ies:Currency ;
+    owl:sameAs unit:GBP .
+
+ex:NapoleonsLanding a building:Building .
+
+ex:NapoleonsLandingIn2010 a building:Building ;
+    ies:isPartOf ex:NapoleonsLanding .
+
+ex:StoreysOfNapoleonsLandingIn2010 a rdfs:Class, ies:FiniteClassOfElement ;
+   ies:finiteMembershipCount "5"^^xsd:integer ;
+    ies:eachMemberIsPartOf ex:NapoleonsLandingIn2010 ;
+    rdfs:subClassOf building:Storey .
+
+ex:Level2_NapoleonsLanding a ex:StoreysOfNapoleonsLandingIn2010 ;
+    ies:isPartOf ex:NapoleonsLandingIn2010 ;
+    ies:isRepresentedAs [
+        a ies:Representation ;
+        ies:representationValue "2" ;
+    ] .
+

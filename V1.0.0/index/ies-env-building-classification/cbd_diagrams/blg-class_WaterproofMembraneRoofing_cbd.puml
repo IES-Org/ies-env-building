@@ -1,0 +1,44 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-classification {
+class "ConcreteOrWaterproofMembraneRoofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "WaterproofMembraneRoofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "WaterproofMembraneRoofing": 'comment:\nA roofing that consists of solid surface covered with a\ncontinuous watertight barrier'
+note bottom of "WaterproofMembraneRoofing": 'label:\nWaterproof Membrane Roofing'
+}
+package ies {
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "ClassOfRoofingByMaterial" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+"Location" -[#blue]up-|> "LocationState"
+"Entity" -[#blue]up-|> "Element"
+"WaterproofMembraneRoofing" -[#red]up-> "ClassOfRoofingByMaterial" : <<rdfType>>
+"Location" -[#blue]up-|> "Entity"
+"WaterproofMembraneRoofing" -[#blue]up-|> "ConcreteOrWaterproofMembraneRoofing"
+"Location" -[#blue]up-|> "Feature"
+"Thing" -[#blue]up-|> "Resource"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"State" -[#blue]up-|> "Element"
+"LocationState" -[#blue]up-|> "State"
+"ConcreteOrWaterproofMembraneRoofing" -[#blue]up-|> "Roofing"
+"Element" -[#blue]up-|> "Thing"
+
+hide members
+@enduml

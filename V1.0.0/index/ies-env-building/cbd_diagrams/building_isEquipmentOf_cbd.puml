@@ -1,0 +1,23 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "relationship" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "isEquipmentOf" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "isEquipmentOf": 'label:\nis Equipment Of'
+note bottom of "isEquipmentOf": "comment:\nAn `ies:relationship` that obtains between an element e and\na technical system t if and only if (i) e is not part of t,\nand (ii) e enhances or completes t's capabilities"
+}
+package http {
+class "ObjectProperty" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"isEquipmentOf" -[#black]up-> "Element" : "<<rdfsDomain>>"
+"isEquipmentOf" -[#black]up-> "TechnicalSystem" : "<<rdfsRange>>"
+"isEquipmentOf" -[#red]up-> "ObjectProperty" : <<rdfType>>
+"isEquipmentOf" -[#black]up-> "relationship" : ""rdfs:subPropertyOf""
+
+hide members
+@enduml

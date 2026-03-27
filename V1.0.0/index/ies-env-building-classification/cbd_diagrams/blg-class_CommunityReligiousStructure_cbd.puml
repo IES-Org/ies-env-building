@@ -1,0 +1,36 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env {
+class "StructureState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Structure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-building {
+class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-classification {
+class "CommunityReligiousStructure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "CommunityReligiousStructure": 'comment:\nA `ies:Structure` that is primarily used for religious\npurposes, such as churches, mosques, temples, or synagogues.'
+note bottom of "CommunityReligiousStructure": 'label:\nCommunity Religious Structure'
+}
+"StructureState" -[#blue]up-|> "State"
+"CommunityReligiousStructure" -[#blue]up-|> "Structure"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
+"Structure" -[#blue]up-|> "Entity"
+"Element" -[#blue]up-|> "Thing"
+"Structure" -[#blue]up-|> "StructureState"
+"CommunityReligiousStructure" -[#red]up-> "ClassOfStructureByUse" : <<rdfType>>
+
+hide members
+@enduml

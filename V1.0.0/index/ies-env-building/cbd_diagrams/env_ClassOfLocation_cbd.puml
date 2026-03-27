@@ -1,0 +1,26 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env {
+class "ClassOfLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+note bottom of "ClassOfLocation": 'label:\nClass Of Location'
+note bottom of "ClassOfLocation": 'comment:\nA `ies:ClassOfClassOfElement` that classifies\n`ies:Location`.'
+}
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
+"ClassOfLocation" -[#blue]up-|> "ClassOfState"
+"ClassOfState" -[#blue]up-|> "ClassOfElement"
+"ClassOfElement" -[#blue]up-|> "Thing"
+
+hide members
+@enduml

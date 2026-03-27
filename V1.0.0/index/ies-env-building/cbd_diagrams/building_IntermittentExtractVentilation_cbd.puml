@@ -1,0 +1,33 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "VentilationSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "IntermittentExtractVentilation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "IntermittentExtractVentilation": 'label:\nIntermittent Extract Ventilation'
+note bottom of "IntermittentExtractVentilation": 'comment:\nA `building:VentilationSystem` where the mechanical systems\nthat extract air operate intermittently.'
+note bottom of "IntermittentExtractVentilation": 'altLabel:\nIEV'
+}
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"IntermittentExtractVentilation" -[#blue]up-|> "VentilationSystem"
+"Element" -[#blue]up-|> "Thing"
+"VentilationSystem" -[#blue]up-|> "TechnicalSystem"
+"State" -[#blue]up-|> "Element"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+
+hide members
+@enduml

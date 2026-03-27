@@ -1,0 +1,38 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package ies-env-classification {
+class "AccessPointObstructedByStairs" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "AccessPointObstructedByStairs": "comment:\nAn instance of `building:ClassOfAccessPointByObstruction`\ncorresponding to OS NGD `accessobstructionvalue` 'Stairs' —\nan entrance/exit location that is partially or fully blocked\nby stairs."
+note bottom of "AccessPointObstructedByStairs": 'label:\nAccess Point Obstructed By Stairs'
+}
+package ies-env-building {
+class "ClassOfAccessPointByObstruction" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "AccessPoint" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+"AccessPoint" -[#blue]up-|> "Location"
+"Thing" -[#blue]up-|> "Resource"
+"AccessPointObstructedByStairs" -[#red]up-> "ClassOfAccessPointByObstruction" : <<rdfType>>
+"AccessPointObstructedByStairs" -[#blue]up-|> "AccessPoint"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "LocationState"
+"Element" -[#blue]up-|> "Thing"
+"LocationState" -[#blue]up-|> "State"
+
+hide members
+@enduml

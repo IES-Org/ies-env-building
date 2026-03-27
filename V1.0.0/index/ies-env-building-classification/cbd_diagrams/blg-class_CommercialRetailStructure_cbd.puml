@@ -1,0 +1,36 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env {
+class "Structure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "StructureState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package ies-env-building {
+class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package ies-env-classification {
+class "CommercialRetailStructure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "CommercialRetailStructure": 'label:\nCommercial Retail Structure'
+note bottom of "CommercialRetailStructure": 'comment:\nA `ies:Structure` that is primarily used for commercial\nretail purposes, such as shops, malls, or retail outlets.'
+}
+"StructureState" -[#blue]up-|> "State"
+"State" -[#blue]up-|> "Element"
+"CommercialRetailStructure" -[#blue]up-|> "Structure"
+"Structure" -[#blue]up-|> "Entity"
+"CommercialRetailStructure" -[#red]up-> "ClassOfStructureByUse" : <<rdfType>>
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"Structure" -[#blue]up-|> "StructureState"
+
+hide members
+@enduml

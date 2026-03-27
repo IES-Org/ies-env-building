@@ -1,0 +1,31 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "ClassOfEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "EnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "RenewableEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "WoodFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+note bottom of "WoodFlow": 'comment:\nA `building:RenewableEnergyCarrierFlow` that consists of\nwood, that is, the strengthening and nutrient-conducting\ntissues of trees, lianas, and shrubs'
+note bottom of "WoodFlow": 'label:\nWood Flow'
+}
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+"Element" -[#blue]up-|> "Thing"
+"RenewableEnergyCarrierFlow" -[#blue]up-|> "EnergyCarrierFlow"
+"Thing" -[#blue]up-|> "Resource"
+"Flow" -[#blue]up-|> "State"
+"State" -[#blue]up-|> "Element"
+"WoodFlow" -[#red]up-> "ClassOfEnergyCarrierFlow" : <<rdfType>>
+"WoodFlow" -[#blue]up-|> "RenewableEnergyCarrierFlow"
+"EnergyCarrierFlow" -[#blue]up-|> "Flow"
+
+hide members
+@enduml

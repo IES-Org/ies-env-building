@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "ClassOfEnvelope" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+note bottom of "ClassOfEnvelope": 'label:\nClass Of Envelope'
+note bottom of "ClassOfEnvelope": 'comment:\nThe powertype of `building:Envelope`.'
+}
+package ies {
+class "ClassOfArtificialFeature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"ClassOfEnvelope" -[#blue]up-|> "ClassOfArtificialFeature"
+
+hide members
+@enduml

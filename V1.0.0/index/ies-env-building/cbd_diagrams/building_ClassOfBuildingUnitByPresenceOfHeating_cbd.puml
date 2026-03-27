@@ -1,0 +1,17 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "ClassOfArtificialFeature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "ClassOfBuildingUnit" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfBuildingUnitByPresenceOfHeating" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+note bottom of "ClassOfBuildingUnitByPresenceOfHeating": 'label:\nClass Of Building Unit By Presence Of Heating'
+note bottom of "ClassOfBuildingUnitByPresenceOfHeating": 'comment:\nThe powertype of `building:BuildingUnit` by the presence or\nabsence of heating systems.'
+}
+"ClassOfBuildingUnitByPresenceOfHeating" -[#blue]up-|> "ClassOfBuildingUnit"
+"ClassOfBuildingUnit" -[#blue]up-|> "ClassOfArtificialFeature"
+
+hide members
+@enduml

@@ -1,0 +1,30 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "ConstructionProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "RenovationProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "EnergyEfficiencyProject" << (I,#ccccff) >> #FFC0CB;text:000000
+class "UpgradeHeatingControls" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+note bottom of "UpgradeHeatingControls": 'label:\nUpgrade heating controls (programmer/room\nstat/TRVs/zoning/compensation)'
+note bottom of "UpgradeHeatingControls": 'comment:\nA `building:EnergyEfficiencyProject` to improve the heating\ncontrols in a building, such as by installing a programmer,\nroom thermostat, thermostatic radiator valves (TRVs), zoning\ncontrols, or weather compensation controls.'
+note bottom of "UpgradeHeatingControls": 'note:\nCoverage: Both. PAS/TM: Controls under building services;\nRdSAP: Heating control improvements.'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+}
+"Thing" -[#blue]up-|> "Resource"
+"Event" -[#blue]up-|> "Element"
+"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
+"RenovationProject" -[#blue]up-|> "ConstructionProject"
+"UpgradeHeatingControls" -[#blue]up-|> "EnergyEfficiencyProject"
+"ConstructionProject" -[#blue]up-|> "Event"
+"Element" -[#blue]up-|> "Thing"
+
+hide members
+@enduml

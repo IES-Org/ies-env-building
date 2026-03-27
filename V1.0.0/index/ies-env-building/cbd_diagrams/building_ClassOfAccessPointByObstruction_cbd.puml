@@ -1,0 +1,17 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "ClassOfLocation" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "ClassOfAccessPointByObstruction" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfAccessPoint" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+note bottom of "ClassOfAccessPointByObstruction": 'label:\nAccess Point by Obstruction'
+note bottom of "ClassOfAccessPointByObstruction": 'comment:\nThe powertype of `building:AccessPoint` by obstruction.'
+}
+"ClassOfAccessPoint" -[#blue]up-|> "ClassOfLocation"
+"ClassOfAccessPointByObstruction" -[#blue]up-|> "ClassOfAccessPoint"
+
+hide members
+@enduml
