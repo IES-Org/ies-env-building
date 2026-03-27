@@ -1,9 +1,6 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package http {
-class "ObjectProperty" << (?,#ccccff) >> #eeeeee;text:000000
-}
 package ies-env-building {
 class "isSecondarilyHeatedBy" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
 class "HeatingSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
@@ -12,9 +9,12 @@ note bottom of "isSecondarilyHeatedBy": 'comment:\nA `building:isHeatedBy` relat
 note bottom of "isSecondarilyHeatedBy": 'label:\nis Secondarily Heated By'
 note bottom of "isSecondarilyHeatedBy": 'note:\nfrom RC1 rdfs:domain building:StructureUnitOrSpaceState'
 }
-"isSecondarilyHeatedBy" -[#red]up-> "ObjectProperty" : <<rdfType>>
+package http {
+class "ObjectProperty" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "isSecondarilyHeatedBy" -[#black]up-> "isHeatedBy" : ""rdfs:subPropertyOf""
 "isSecondarilyHeatedBy" -[#black]up-> "HeatingSystem" : "<<rdfsRange>>"
+"isSecondarilyHeatedBy" -[#red]up-> "ObjectProperty" : <<rdfType>>
 
 hide members
 @enduml

@@ -1,36 +1,36 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "GeographicFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
 package http {
 class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package ies {
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "GeographicFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-}
 package ies-env-building {
-class "NonTidalWaterbody" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Waterbody" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "NonTidalWaterbody": 'label:\nNon-Tidal Water Body'
+class "NonTidalWaterbody" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "NonTidalWaterbody": 'comment:\nA `building:Waterbody` that is not affected by tides'
+note bottom of "NonTidalWaterbody": 'label:\nNon-Tidal Water Body'
 }
-"Waterbody" -[#blue]up-|> "GeographicFeature"
-"Location" -[#blue]up-|> "LocationState"
-"Location" -[#blue]up-|> "Feature"
-"NonTidalWaterbody" -[#blue]up-|> "Waterbody"
-"Entity" -[#blue]up-|> "Element"
-"Thing" -[#blue]up-|> "Resource"
-"State" -[#blue]up-|> "Element"
 "LocationState" -[#blue]up-|> "State"
-"GeographicFeature" -[#blue]up-|> "Location"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"Thing" -[#blue]up-|> "Resource"
 "Element" -[#blue]up-|> "Thing"
 "Location" -[#blue]up-|> "Entity"
+"GeographicFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Feature"
+"NonTidalWaterbody" -[#blue]up-|> "Waterbody"
+"State" -[#blue]up-|> "Element"
+"Waterbody" -[#blue]up-|> "GeographicFeature"
 
 hide members
 @enduml

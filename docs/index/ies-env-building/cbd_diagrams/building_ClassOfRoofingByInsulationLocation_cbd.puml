@@ -1,32 +1,17 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "ClassOfArtificialFeature" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "ClassOfLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-}
 package ies-env-building {
-class "ClassOfRoofingByInsulationLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "ClassOfRoofing" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfRoofingByInsulationLocation" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfRoofing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 note bottom of "ClassOfRoofingByInsulationLocation": 'comment:\nThe powertype of `building:Roofing` By Insulation Location'
 note bottom of "ClassOfRoofingByInsulationLocation": 'label:\nClass Of Roofing By Insulation Location'
 }
-package http {
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+package ies {
+class "ClassOfArtificialFeature" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
-"ClassOfState" -[#blue]up-|> "ClassOfElement"
-"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
-"Thing" -[#blue]up-|> "Resource"
-"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
-"ClassOfElement" -[#blue]up-|> "Thing"
-"ClassOfLocation" -[#blue]up-|> "ClassOfState"
-"ClassOfRoofing" -[#blue]up-|> "ClassOfArtificialFeature"
 "ClassOfRoofingByInsulationLocation" -[#blue]up-|> "ClassOfRoofing"
+"ClassOfRoofing" -[#blue]up-|> "ClassOfArtificialFeature"
 
 hide members
 @enduml

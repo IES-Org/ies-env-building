@@ -1,34 +1,36 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies-env-classification {
+class "CommercialAnimalServicesStructure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "CommercialAnimalServicesStructure": 'label:\nCommercial Animal Services Structure'
+note bottom of "CommercialAnimalServicesStructure": 'comment:\nA `ies:Structure` that is primarily used for commercial\nanimal services, such as veterinary clinics, pet grooming\nsalons, or animal boarding facilities.'
+}
+package ies-env {
+class "Structure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "StructureState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
 package ies {
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "StructureState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Structure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-}
-package ies-env-classification {
-class "CommercialAnimalServicesStructure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "CommercialAnimalServicesStructure": 'comment:\nA `ies:Structure` that is primarily used for commercial\nanimal services, such as veterinary clinics, pet grooming\nsalons, or animal boarding facilities.'
-note bottom of "CommercialAnimalServicesStructure": 'label:\nCommercial Animal Services Structure'
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies-env-building {
-class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
-"Entity" -[#blue]up-|> "Element"
-"Element" -[#blue]up-|> "Thing"
-"State" -[#blue]up-|> "Element"
-"Thing" -[#blue]up-|> "Resource"
-"Structure" -[#blue]up-|> "StructureState"
-"StructureState" -[#blue]up-|> "State"
-"CommercialAnimalServicesStructure" -[#red]up-> "ClassOfStructureByUse" : <<rdfType>>
-"CommercialAnimalServicesStructure" -[#blue]up-|> "Structure"
 "Structure" -[#blue]up-|> "Entity"
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+"Structure" -[#blue]up-|> "StructureState"
+"Element" -[#blue]up-|> "Thing"
+"CommercialAnimalServicesStructure" -[#red]up-> "ClassOfStructureByUse" : <<rdfType>>
+"State" -[#blue]up-|> "Element"
+"StructureState" -[#blue]up-|> "State"
+"CommercialAnimalServicesStructure" -[#blue]up-|> "Structure"
 
 hide members
 @enduml

@@ -28,7 +28,7 @@ To begin using the `ies-env-building` ontology:
 
 **1.	Obtain the ontology files**
 
-* Download the latest release in [Turtle](./specification/ies-env-building.ttl), [RDF/XML](./specification/ies-env-building.xml), or [JSON-LD](./specification/ies-env-building.json-ld) format.
+* Download the latest release in [Turtle](./specification/ies-env-building.ttl), [RDF/XML](./specification/ies-env-building.rdf), or [JSON](./specification/ies-env-building.json) format.
 
 **2.	Explore the core concepts**
 
@@ -56,7 +56,7 @@ The `ies-env-building` ontology is available in several RDF serialization format
 
 * Turtle (.ttl): human-readable, compact, and easy for development or inspection.
 * RDF/XML (.rdf): more verbose, but widely supported by legacy tools.
-* JSON-LD (.jsonld): integrates easily with web APIs and JSON-based data pipelines.
+* JSON (.json): integrates easily with web APIs and JSON-based data pipelines.
 
 These formats all carry the same underlying model — only the syntax differs. Choose the format that best fits your tools and workflows. For example, use Turtle for editing, JSON-LD for exchanging data over APIs, or RDF/XML for compatibility with older software.
 

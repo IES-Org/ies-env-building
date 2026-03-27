@@ -1,34 +1,36 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-env-building {
-class "Turnstile" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "Turnstile": 'comment:\nAn `ies:ArtificialFeature` that permits controlled, usually\none-way, passage of individuals, typically for access\ncontrol or fare collection.'
-note bottom of "Turnstile": 'label:\nTurnstile'
-}
 package ies {
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package http {
 class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Location" -[#blue]up-|> "Entity"
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-building {
+class "Turnstile" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "Turnstile": 'comment:\nAn `ies:ArtificialFeature` that permits controlled, usually\none-way, passage of individuals, typically for access\ncontrol or fare collection.'
+note bottom of "Turnstile": 'label:\nTurnstile'
+}
 "Entity" -[#blue]up-|> "Element"
-"State" -[#blue]up-|> "Element"
-"ArtificialFeature" -[#blue]up-|> "Location"
 "Turnstile" -[#blue]up-|> "ArtificialFeature"
-"Element" -[#blue]up-|> "Thing"
-"Location" -[#blue]up-|> "Feature"
 "Location" -[#blue]up-|> "LocationState"
-"Thing" -[#blue]up-|> "Resource"
 "LocationState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Entity"
 
 hide members
 @enduml

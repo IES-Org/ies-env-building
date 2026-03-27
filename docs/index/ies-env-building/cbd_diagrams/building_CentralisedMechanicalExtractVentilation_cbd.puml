@@ -1,33 +1,33 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package ies {
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-}
 package ies-env-building {
-class "CentralisedMechanicalExtractVentilation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "VentilationSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "CentralisedMechanicalExtractVentilation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "CentralisedMechanicalExtractVentilation": 'comment:\nA `building:VentilationSystem` that has centralised the\nmechanical systems required to extract air.'
 note bottom of "CentralisedMechanicalExtractVentilation": 'label:\nCentralised Mechanical Extract Ventilation'
+note bottom of "CentralisedMechanicalExtractVentilation": 'comment:\nA `building:VentilationSystem` that has centralised the\nmechanical systems required to extract air.'
 note bottom of "CentralisedMechanicalExtractVentilation": 'altLabel:\nCentralised MEV'
 }
-"TechnicalSystemState" -[#blue]up-|> "State"
-"Entity" -[#blue]up-|> "Element"
-"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
-"CentralisedMechanicalExtractVentilation" -[#blue]up-|> "VentilationSystem"
-"TechnicalSystem" -[#blue]up-|> "Entity"
-"Element" -[#blue]up-|> "Thing"
-"State" -[#blue]up-|> "Element"
-"VentilationSystem" -[#blue]up-|> "TechnicalSystem"
 "Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"Entity" -[#blue]up-|> "Element"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"CentralisedMechanicalExtractVentilation" -[#blue]up-|> "VentilationSystem"
+"VentilationSystem" -[#blue]up-|> "TechnicalSystem"
 
 hide members
 @enduml

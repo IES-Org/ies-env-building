@@ -1,22 +1,22 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package http {
-class "ObjectProperty" << (?,#ccccff) >> #eeeeee;text:000000
-}
-package ies-env-building {
-class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "isServicedBy" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
-note bottom of "isServicedBy": 'note:\nfrom RC1 rdfs:domain building:StructureUnitOrSpaceState'
-note bottom of "isServicedBy": 'label:\nis Serviced By'
-note bottom of "isServicedBy": 'comment:\nAn `ies:relationship` that obtains between a state of a\nstructure unit or space s and a technical system t if and\nonly if t is put in place for enhancing the capabilities of\ns or benefiting the occupiers of s; examples of technical\nsystems that service structure units or space include\nheating systems, power supply systems, and plumbing systems'
-}
 package ies {
 class "relationship" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
 }
-"isServicedBy" -[#black]up-> "relationship" : ""rdfs:subPropertyOf""
-"isServicedBy" -[#black]up-> "TechnicalSystem" : "<<rdfsRange>>"
+package ies-env-building {
+class "isServicedBy" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "isServicedBy": 'comment:\nAn `ies:relationship` that obtains between a state of a\nstructure unit or space s and a technical system t if and\nonly if t is put in place for enhancing the capabilities of\ns or benefiting the occupiers of s; examples of technical\nsystems that service structure units or space include\nheating systems, power supply systems, and plumbing systems'
+note bottom of "isServicedBy": 'label:\nis Serviced By'
+note bottom of "isServicedBy": 'note:\nfrom RC1 rdfs:domain building:StructureUnitOrSpaceState'
+}
+package http {
+class "ObjectProperty" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "isServicedBy" -[#red]up-> "ObjectProperty" : <<rdfType>>
+"isServicedBy" -[#black]up-> "TechnicalSystem" : "<<rdfsRange>>"
+"isServicedBy" -[#black]up-> "relationship" : ""rdfs:subPropertyOf""
 
 hide members
 @enduml

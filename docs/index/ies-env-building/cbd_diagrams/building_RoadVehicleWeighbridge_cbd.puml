@@ -1,36 +1,38 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
 package ies-env-building {
 class "Weighbridge" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "RoadVehicleWeighbridge" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "RoadVehicleWeighbridge": 'label:\nRoad Vehicle Weighbridge'
 note bottom of "RoadVehicleWeighbridge": 'comment:\nA `building:Weighbridge` for weighing road vehicles.'
+note bottom of "RoadVehicleWeighbridge": 'label:\nRoad Vehicle Weighbridge'
 }
-package ies {
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+package ies-env {
 class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
-package http {
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
-}
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Feature"
+"Element" -[#blue]up-|> "Thing"
 "Location" -[#blue]up-|> "Entity"
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
 "Weighbridge" -[#blue]up-|> "ArtificialFeature"
 "ArtificialFeature" -[#blue]up-|> "Location"
-"Location" -[#blue]up-|> "Feature"
-"LocationState" -[#blue]up-|> "State"
 "RoadVehicleWeighbridge" -[#blue]up-|> "Weighbridge"
-"Entity" -[#blue]up-|> "Element"
-"Thing" -[#blue]up-|> "Resource"
-"Element" -[#blue]up-|> "Thing"
-"State" -[#blue]up-|> "Element"
-"Location" -[#blue]up-|> "LocationState"
 
 hide members
 @enduml

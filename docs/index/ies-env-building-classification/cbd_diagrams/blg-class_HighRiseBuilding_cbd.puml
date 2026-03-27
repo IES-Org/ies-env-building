@@ -1,40 +1,42 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-env-building {
-class "Building" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ClassOfBuildingByRiskGrade" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies {
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-}
-package http {
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package ies-env-classification {
 class "HighRiseBuilding" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "HighRiseBuilding": 'comment:\nA Building that is classified as high rise in terms of its\nrisk grade, generally defined as a building significantly\ntaller than the surrounding structures, often requiring\nspecial safety and evacuation measures.'
 note bottom of "HighRiseBuilding": 'label:\nHigh Rise Building'
+note bottom of "HighRiseBuilding": 'comment:\nA Building that is classified as high rise in terms of its\nrisk grade, generally defined as a building significantly\ntaller than the surrounding structures, often requiring\nspecial safety and evacuation measures.'
 }
-"ArtificialFeature" -[#blue]up-|> "Location"
-"Location" -[#blue]up-|> "LocationState"
-"LocationState" -[#blue]up-|> "State"
-"Entity" -[#blue]up-|> "Element"
+package ies-env-building {
+class "Building" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfBuildingByRiskGrade" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
 "Location" -[#blue]up-|> "Entity"
-"HighRiseBuilding" -[#red]up-> "ClassOfBuildingByRiskGrade" : <<rdfType>>
-"Element" -[#blue]up-|> "Thing"
-"Thing" -[#blue]up-|> "Resource"
-"Building" -[#blue]up-|> "ArtificialFeature"
 "State" -[#blue]up-|> "Element"
 "HighRiseBuilding" -[#blue]up-|> "Building"
+"HighRiseBuilding" -[#red]up-> "ClassOfBuildingByRiskGrade" : <<rdfType>>
+"Entity" -[#blue]up-|> "Element"
 "Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "LocationState"
+"LocationState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"Building" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

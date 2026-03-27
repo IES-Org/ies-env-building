@@ -1,40 +1,42 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies-env-classification {
+class "InsulatedWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "InsulatedWalling": 'label:\nInsulated Walling'
+note bottom of "InsulatedWalling": 'comment:\nA Walling specification in which insulation is present'
+}
+package ies-env-building {
+class "ClassOfWallingByInsulation" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Walling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
 package ies {
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package ies-env-classification {
-class "InsulatedWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "InsulatedWalling": 'comment:\nA Walling specification in which insulation is present'
-note bottom of "InsulatedWalling": 'label:\nInsulated Walling'
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
-package ies-env-building {
-class "ClassOfWallingByInsulation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "Walling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-}
-"State" -[#blue]up-|> "Element"
-"Thing" -[#blue]up-|> "Resource"
-"Location" -[#blue]up-|> "Entity"
-"Location" -[#blue]up-|> "Feature"
 "InsulatedWalling" -[#blue]up-|> "Walling"
-"Entity" -[#blue]up-|> "Element"
 "Element" -[#blue]up-|> "Thing"
-"InsulatedWalling" -[#red]up-> "ClassOfWallingByInsulation" : <<rdfType>>
 "Walling" -[#blue]up-|> "ArtificialFeature"
-"ArtificialFeature" -[#blue]up-|> "Location"
 "LocationState" -[#blue]up-|> "State"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"State" -[#blue]up-|> "Element"
+"InsulatedWalling" -[#red]up-> "ClassOfWallingByInsulation" : <<rdfType>>
+"Location" -[#blue]up-|> "Entity"
 "Location" -[#blue]up-|> "LocationState"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "Feature"
 
 hide members
 @enduml

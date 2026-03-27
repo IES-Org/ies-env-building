@@ -1,4 +1,5 @@
 @prefix : <http://ies.data.gov.uk/diagram-specification/> .
+@prefix env: <http://informationexchangestandard.org/ont/ies/env/> .
 @prefix blg-class: <http://informationexchangestandard.org/ont/ies/env/building-classification/> .
 @prefix building: <http://informationexchangestandard.org/ont/ies/env/building/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -18,6 +19,11 @@
 :ies_container a :DiagramContainer ;
     :basedOnNamespace ies: ;
     rdfs:label "ies-common" ;
+    :containerColour "#eeffff" .
+
+:env_container a :DiagramContainer ;
+    :basedOnNamespace env: ;
+    rdfs:label "ies-env" ;
     :containerColour "#eeffff" .
 
 :ies_building a :DiagramContainer ;

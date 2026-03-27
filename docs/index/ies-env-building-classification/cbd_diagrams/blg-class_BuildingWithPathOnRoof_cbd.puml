@@ -1,40 +1,42 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies-env-classification {
+class "BuildingWithPathOnRoof" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "BuildingWithPathOnRoof": 'comment:\nA `building:Building` that is the temporal condition of a\nBuilding whose roof provides a pedestrian pathway.'
+note bottom of "BuildingWithPathOnRoof": 'label:\nBuilding With Path On Roof'
+}
 package ies {
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package ies-env-building {
+class "Building" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfBuildingByTopLevelFeature" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package http {
 class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package ies-env-classification {
-class "BuildingWithPathOnRoof" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "BuildingWithPathOnRoof": 'label:\nBuilding With Path On Roof'
-note bottom of "BuildingWithPathOnRoof": 'comment:\nA `building:Building` that is the temporal condition of a\nBuilding whose roof provides a pedestrian pathway.'
-}
-package ies-env-building {
-class "ClassOfBuildingByTopLevelFeature" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "Building" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-}
-"ArtificialFeature" -[#blue]up-|> "Location"
-"Element" -[#blue]up-|> "Thing"
-"BuildingWithPathOnRoof" -[#blue]up-|> "Building"
-"Location" -[#blue]up-|> "Feature"
 "Building" -[#blue]up-|> "ArtificialFeature"
-"Location" -[#blue]up-|> "Entity"
 "State" -[#blue]up-|> "Element"
-"Thing" -[#blue]up-|> "Resource"
-"BuildingWithPathOnRoof" -[#red]up-> "ClassOfBuildingByTopLevelFeature" : <<rdfType>>
 "Entity" -[#blue]up-|> "Element"
-"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Feature"
+"BuildingWithPathOnRoof" -[#red]up-> "ClassOfBuildingByTopLevelFeature" : <<rdfType>>
+"Element" -[#blue]up-|> "Thing"
+"ArtificialFeature" -[#blue]up-|> "Location"
 "LocationState" -[#blue]up-|> "State"
+"BuildingWithPathOnRoof" -[#blue]up-|> "Building"
+"Location" -[#blue]up-|> "LocationState"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "Entity"
 
 hide members
 @enduml

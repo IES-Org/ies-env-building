@@ -38,10 +38,9 @@ The ontology consists of 2 files:
 ### ies-env-building
 
 - [turtle](./ies-env-building-alpha.ttl)
-- [json-ld](./ies-env-building.json-ld)
+- [json](./ies-env-building.json)
 - [n3](./ies-env-building.n3)
-- [nt](./ies-env-building.nt)
-- [xml](./ies-env-building.xml)
+- [rdf](./ies-env-building.rdf)
 
 ## Related Documentation
 

@@ -12,7 +12,7 @@
 
 ## rdfs:subClassOf
 
-- ies:Structure
+- env:Structure
 
 ![Generated Diagram](cbd_diagrams/blg-class_StructureUnderConstruction_cbd.png)
 

@@ -6,25 +6,25 @@ class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 package ies-env-building {
-class "InstallMechanicalVentilationWithHeatRecovery" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "RenovationProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 class "EnergyEfficiencyProject" << (I,#ccccff) >> #FFC0CB;text:000000
 class "ConstructionProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "RenovationProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "InstallMechanicalVentilationWithHeatRecovery" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 note bottom of "InstallMechanicalVentilationWithHeatRecovery": 'label:\nInstall mechanical ventilation with heat recovery (MVHR)'
 note bottom of "InstallMechanicalVentilationWithHeatRecovery": 'note:\nCoverage: TM-primary (RdSAP partial). PAS/TM: Heat\nrecovery/MVHR; RdSAP 10: Partial/indirect handling.'
 note bottom of "InstallMechanicalVentilationWithHeatRecovery": 'comment:\nA `building:EnergyEfficiencyProject` to install mechanical\nventilation with heat recovery (MVHR) systems in a building.'
 }
-package http {
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
-}
-"Element" -[#blue]up-|> "Thing"
-"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
-"Event" -[#blue]up-|> "Element"
-"RenovationProject" -[#blue]up-|> "ConstructionProject"
-"ConstructionProject" -[#blue]up-|> "Event"
-"InstallMechanicalVentilationWithHeatRecovery" -[#blue]up-|> "EnergyEfficiencyProject"
 "Thing" -[#blue]up-|> "Resource"
+"Event" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"RenovationProject" -[#blue]up-|> "ConstructionProject"
+"InstallMechanicalVentilationWithHeatRecovery" -[#blue]up-|> "EnergyEfficiencyProject"
+"ConstructionProject" -[#blue]up-|> "Event"
+"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
 
 hide members
 @enduml

@@ -2,13 +2,12 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
@@ -16,19 +15,22 @@ class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies-env-building {
 class "FloatingArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "FloatingArtificialFeature": 'label:\nFloating Structure'
 note bottom of "FloatingArtificialFeature": 'comment:\nAn `ies:ArtificialFeature` that is situated upon the surface\nof water.'
+note bottom of "FloatingArtificialFeature": 'label:\nFloating Structure'
 }
-"Location" -[#blue]up-|> "LocationState"
-"Location" -[#blue]up-|> "Feature"
-"ArtificialFeature" -[#blue]up-|> "Location"
-"LocationState" -[#blue]up-|> "State"
-"Entity" -[#blue]up-|> "Element"
-"Location" -[#blue]up-|> "Entity"
-"FloatingArtificialFeature" -[#blue]up-|> "ArtificialFeature"
-"Element" -[#blue]up-|> "Thing"
-"Thing" -[#blue]up-|> "Resource"
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
 "State" -[#blue]up-|> "Element"
+"FloatingArtificialFeature" -[#blue]up-|> "ArtificialFeature"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Entity"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Feature"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "LocationState"
 
 hide members
 @enduml

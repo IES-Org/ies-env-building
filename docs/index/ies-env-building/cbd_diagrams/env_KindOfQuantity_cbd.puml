@@ -1,0 +1,25 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env {
+class "ClassOfQuantity" << (C,#ccccff) rdfsClass >> #34ebd6;text:000000
+class "ClassOfCharacteristic" << (C,#ccccff) rdfsClass >> #34ebd6;text:000000
+class "KindOfQuantity" << (C,#ccccff) rdfsClass >> #34ebd6;text:000000
+note bottom of "KindOfQuantity": 'comment:\n`ClassOfQuantity` that consists of mutually comparable\n`Quantities` VIM definition: aspect common to mutually\ncomparable quantities VIM example 1: The quantities\ndiameter, circumference, and wavelength are generally\nconsidered to be quantities of the same kind, namely of the\nkind of quantity called length. VIM example 2: The\nquantities heat, kinetic energy, and potential energy are\ngenerally considered to be quantities of the same kind,\nnamely of the kind of quantity called energy.'
+note bottom of "KindOfQuantity": 'label:\nKind Of Quantity'
+}
+package ies {
+class "ClassOfClassOfElement" << (C,#ccccff) rdfsClass >> #34ebd6;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"ClassOfQuantity" -[#blue]up-|> "ClassOfCharacteristic"
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfCharacteristic" -[#blue]up-|> "ClassOfClassOfElement"
+"KindOfQuantity" -[#blue]up-|> "ClassOfQuantity"
+"ClassOfClassOfElement" -[#blue]up-|> "Thing"
+
+hide members
+@enduml

@@ -1,36 +1,38 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-env-building {
-class "Crypt" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Sepulchre" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "Crypt": 'label:\nCrypt'
-note bottom of "Crypt": 'comment:\nA `building:Sepulchre` that is an underground or partly\nunderground chamber used to inter the dead.'
-}
 package ies {
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package ies-env-building {
+class "Sepulchre" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Crypt" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "Crypt": 'label:\nCrypt'
+note bottom of "Crypt": 'comment:\nA `building:Sepulchre` that is an underground or partly\nunderground chamber used to inter the dead.'
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Element" -[#blue]up-|> "Thing"
-"Thing" -[#blue]up-|> "Resource"
-"LocationState" -[#blue]up-|> "State"
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
 "Location" -[#blue]up-|> "Feature"
-"State" -[#blue]up-|> "Element"
-"Sepulchre" -[#blue]up-|> "ArtificialFeature"
+"LocationState" -[#blue]up-|> "State"
 "Crypt" -[#blue]up-|> "Sepulchre"
+"State" -[#blue]up-|> "Element"
 "Location" -[#blue]up-|> "Entity"
 "Entity" -[#blue]up-|> "Element"
-"ArtificialFeature" -[#blue]up-|> "Location"
+"Sepulchre" -[#blue]up-|> "ArtificialFeature"
 "Location" -[#blue]up-|> "LocationState"
+"Thing" -[#blue]up-|> "Resource"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

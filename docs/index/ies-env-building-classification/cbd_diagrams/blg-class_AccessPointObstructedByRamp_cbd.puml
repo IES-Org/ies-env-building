@@ -1,17 +1,17 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
 package ies {
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-}
-package http {
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package ies-env-classification {
 class "AccessPointObstructedByRamp" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
@@ -19,20 +19,20 @@ note bottom of "AccessPointObstructedByRamp": "comment:\nAn instance of `buildin
 note bottom of "AccessPointObstructedByRamp": 'label:\nAccess Point Obstructed By Ramp'
 }
 package ies-env-building {
+class "ClassOfAccessPointByObstruction" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "AccessPoint" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ClassOfAccessPointByObstruction" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
+"LocationState" -[#blue]up-|> "State"
 "State" -[#blue]up-|> "Element"
+"AccessPoint" -[#blue]up-|> "Location"
 "AccessPointObstructedByRamp" -[#red]up-> "ClassOfAccessPointByObstruction" : <<rdfType>>
-"Thing" -[#blue]up-|> "Resource"
 "Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "Feature"
 "Element" -[#blue]up-|> "Thing"
 "AccessPointObstructedByRamp" -[#blue]up-|> "AccessPoint"
-"Location" -[#blue]up-|> "Entity"
-"LocationState" -[#blue]up-|> "State"
-"Location" -[#blue]up-|> "Feature"
-"AccessPoint" -[#blue]up-|> "Location"
 "Location" -[#blue]up-|> "LocationState"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

@@ -1,0 +1,23 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfClassOfElement" << (C,#ccccff) rdfsClass >> #34ebd6;text:000000
+}
+package ies-env {
+class "ClassOfCharacteristic" << (C,#ccccff) rdfsClass >> #34ebd6;text:000000
+class "ClassOfQuantity" << (C,#ccccff) rdfsClass >> #34ebd6;text:000000
+note bottom of "ClassOfQuantity": 'label:\nClass Of Quantity'
+note bottom of "ClassOfQuantity": 'comment:\nThe set of all subclasses of `Quantity`.'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfQuantity" -[#blue]up-|> "ClassOfCharacteristic"
+"ClassOfCharacteristic" -[#blue]up-|> "ClassOfClassOfElement"
+"ClassOfClassOfElement" -[#blue]up-|> "Thing"
+
+hide members
+@enduml

@@ -1,29 +1,29 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
 package ies-env-building {
-class "AssessHeatingSystem" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 class "CombustionVentilationAcceptable" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "AssessHeatingSystem" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 note bottom of "CombustionVentilationAcceptable": 'label:\nCombustion Ventilation Acceptable'
 note bottom of "CombustionVentilationAcceptable": 'comment:\nA `building:AssessHeatingSystem` establishing if the\nventilation for combustion processes is acceptable or not.'
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package ies {
-class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-}
+"CombustionVentilationAcceptable" -[#blue]up-|> "AssessHeatingSystem"
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
 "Thing" -[#blue]up-|> "Resource"
 "Assessment" -[#blue]up-|> "Event"
-"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
 "AssessHeatingSystem" -[#blue]up-|> "EnergyPerformanceAssessment"
-"Element" -[#blue]up-|> "Thing"
 "Event" -[#blue]up-|> "Element"
-"CombustionVentilationAcceptable" -[#blue]up-|> "AssessHeatingSystem"
+"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

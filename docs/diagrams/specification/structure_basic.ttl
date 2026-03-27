@@ -1,4 +1,5 @@
 @prefix : <http://ies.data.gov.uk/diagram-specification/> .
+@prefix env: <http://informationexchangestandard.org/ont/ies/env/> .
 @prefix building: <http://informationexchangestandard.org/ont/ies/env/building/> .
 @prefix blg-class: <http://informationexchangestandard.org/ont/ies/env/building-classification/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
@@ -18,6 +19,11 @@
 :ies_container a :DiagramContainer ;
     :basedOnNamespace ies: ;
     rdfs:label "ies-common" ;
+    :containerColour "#eeffff" .
+
+:env_container a :DiagramContainer ;
+    :basedOnNamespace env: ;
+    rdfs:label "ies-env" ;
     :containerColour "#eeffff" .
 
 :ies_building a :DiagramContainer ;
@@ -41,17 +47,17 @@
             ies:inPeriod .
 
 [] a :HierarchySpecification ;
-    :focusNode ies:Structure ;
+    :focusNode env:Structure  ;
     :direction "up" .
 
 [] a :NodeDetailSpecification ;
     :excludes :common_exclusions ;
-    :focusNode ies:Structure .
+    :focusNode env:Structure  .
 
 [] a :HierarchySpecification ;
-    :focusNode ies:StructureState ;
+    :focusNode env:StructureState  ;
     :direction "up" .
 
 [] a :HierarchySpecification ;
-    :focusNode ies:ClassOfStructure ;
+    :focusNode env:ClassOfStructure  ;
     :direction "up" .

@@ -1,29 +1,29 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
 package ies-env-building {
 class "EnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "ElectricityFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "ClassOfEnergyCarrierFlow" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-note bottom of "ElectricityFlow": 'label:\nElectricity Flow'
+class "ElectricityFlow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 note bottom of "ElectricityFlow": 'comment:\nA `building:EnergyCarrierFlow` that consists of electricity,\nthat is, electrons that move across a conductor; electricity\nper se is neither renewable nor non-renewable, but it can be\nrenewable or non-renewable depending on the primary energy\nsource that is used for its generation'
+note bottom of "ElectricityFlow": 'label:\nElectricity Flow'
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package ies {
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-}
-"ElectricityFlow" -[#blue]up-|> "EnergyCarrierFlow"
-"State" -[#blue]up-|> "Element"
 "ElectricityFlow" -[#red]up-> "ClassOfEnergyCarrierFlow" : <<rdfType>>
-"Element" -[#blue]up-|> "Thing"
+"ElectricityFlow" -[#blue]up-|> "EnergyCarrierFlow"
 "Flow" -[#blue]up-|> "State"
 "Thing" -[#blue]up-|> "Resource"
 "EnergyCarrierFlow" -[#blue]up-|> "Flow"
+"Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
 
 hide members
 @enduml

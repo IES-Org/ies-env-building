@@ -1,0 +1,23 @@
+# env:ClassOfLocation
+
+**Label(s):** Class Of Location
+
+**Comment(s):**
+- A `ies:ClassOfClassOfElement` that classifies `ies:Location`.
+
+**Super Class Of:**
+
+- [env:ClassOfArtificialFeature](../env_ClassOfArtificialFeature/)
+
+## rdf:type
+
+- rdfs:Class
+
+## rdfs:subClassOf
+
+- ies:ClassOfEntity
+- ies:ClassOfState
+
+![Generated Diagram](cbd_diagrams/env_ClassOfLocation_cbd.png)
+
+[Return to Index](INDEX.md)

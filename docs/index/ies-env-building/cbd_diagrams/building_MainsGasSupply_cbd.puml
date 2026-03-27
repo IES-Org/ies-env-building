@@ -1,25 +1,25 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
 package ies-env-building {
 class "EnergySupply" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 class "MainsGasSupply" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-note bottom of "MainsGasSupply": 'label:\nMains Gas Supply'
 note bottom of "MainsGasSupply": 'comment:\nA `building:EnergySupply` which is the direct supply of\n`building:FuelGas` to a `building:StructureUnitOrSpace`.'
-}
-package ies {
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+note bottom of "MainsGasSupply": 'label:\nMains Gas Supply'
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"EnergySupply" -[#blue]up-|> "Event"
-"Element" -[#blue]up-|> "Thing"
-"MainsGasSupply" -[#blue]up-|> "EnergySupply"
 "Event" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
 "Thing" -[#blue]up-|> "Resource"
+"EnergySupply" -[#blue]up-|> "Event"
+"MainsGasSupply" -[#blue]up-|> "EnergySupply"
 
 hide members
 @enduml

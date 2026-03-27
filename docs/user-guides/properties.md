@@ -32,7 +32,7 @@ Suppose we have a building the in 2024 consisted of 5 storey's, which during 202
 
 **Note:** This is simply the standard deployment of the `ies:FiniteClassOfElement` pattern.  It is included here for completeness and to highlight an additional requirement on data providers.
 
-`ies:eachIsPartOf` links Class to the state of the building in such a way that were we to come to know about a specific Storey of the building, we would expect it to be listed as `ies:isPartOf` the building state.
+`env:eachIsPartOf` links Class to the state of the building in such a way that were we to come to know about a specific Storey of the building, we would expect it to be listed as `ies:isPartOf` the building state.
 
 `rdfs:subClassOf building:Storey` indicates that all instances of this Class are indeed `building:Storey`s.
 

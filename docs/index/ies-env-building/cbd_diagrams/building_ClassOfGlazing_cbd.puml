@@ -1,30 +1,15 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "ClassOfArtificialFeature" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "ClassOfLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-}
-package http {
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
-}
 package ies-env-building {
-class "ClassOfGlazing" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfGlazing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 note bottom of "ClassOfGlazing": 'comment:\nThe powertype of `building:Glazing`. Instances of this class\nprovide orthogonal categorisations of glazing extents, such\nas by pane count (single, double, triple), frame material,\nor thermal performance.'
 note bottom of "ClassOfGlazing": 'label:\nClass Of Glazing'
 }
-"ClassOfElement" -[#blue]up-|> "Thing"
-"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+package ies {
+class "ClassOfArtificialFeature" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "ClassOfGlazing" -[#blue]up-|> "ClassOfArtificialFeature"
-"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
-"Thing" -[#blue]up-|> "Resource"
-"ClassOfState" -[#blue]up-|> "ClassOfElement"
-"ClassOfLocation" -[#blue]up-|> "ClassOfState"
-"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
 
 hide members
 @enduml

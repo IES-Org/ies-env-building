@@ -1,5 +1,6 @@
 PREFIX building: <http://informationexchangestandard.org/ont/ies/env/building/> 
 PREFIX ies: <http://informationexchangestandard.org/ont/ies/common/> 
+PREFIX env: <http://informationexchangestandard.org/ont/ies/env/>
 PREFIX ex: <http://example.com/> 
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> 
 
@@ -39,10 +40,10 @@ WHERE {
 SELECT ?child
 WHERE {
    ?child a building:Child .
-   ?child_member a ies:Member .
+   ?child_member a env:Member .
    ?child_member ies:isStateOf ?child .
    ?child_member ies:isPartOf ?household .
-   ?household a building::Household .
+   ?household a building:Household .
    ?household ies:residesIn ?building .
    ?building ies:isStateOf ex:158_Constable_Avenue .
    ?building ies:inPeriod ex:2020_2024 .
@@ -82,7 +83,7 @@ WHERE {
 
 SELECT ?member ?age_group
 WHERE {
-   ?member a ies:Member .
+   ?member a env:Member .
    ?member ies:isPartOf ?household .
    ?household a building:Household .
    ?household ies:residesIn ?building .
@@ -90,7 +91,7 @@ WHERE {
    ?building ies:inPeriod ex:2020_2024 .
    ?member ies:isStateOf ?person_state .
    ?person_state a ?age_group .
-   ?age_group a ies:ClassOfPersonStateByAge .
+   ?age_group a env:ClassOfPersonStateByAge .
 }
 
 # 8. How many members were in the household who resided at 158 Constable Avenue from 2020 to 2024?
@@ -98,7 +99,7 @@ WHERE {
 SELECT ?number_of_members
 WHERE {
    ?members_class a ies:FiniteClassOfElement .
-   ?members_class ies:eachMemberIsPartOf ?household .
+   ?members_class env:eachMemberIsPartOf ?household .
    ?household ies:inPeriod ex:2020_2024 .
    ?household ies:residesIn ?building .
    ?building ies:isStateOf ex:158_Constable_Avenue .
@@ -110,9 +111,9 @@ WHERE {
 SELECT ?number_of_children
 WHERE {
    ?children_class a ies:FiniteClassOfElement .
-   ?children_class rdfs:subClassOf ies:Child .
+   ?children_class rdfs:subClassOf env:Child .
    ?children_class rdfs:subClassOf ?members_class .
-   ?members_class ies:eachMemberIsPartOf ?household .
+   ?members_class env:eachMemberIsPartOf ?household .
    ?household ies:inPeriod ex:2020_2024 .
    ?household ies:residesIn ?building .
    ?building ies:isStateOf ex:158_Constable_Avenue .

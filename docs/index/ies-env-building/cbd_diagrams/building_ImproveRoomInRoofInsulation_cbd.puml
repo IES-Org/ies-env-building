@@ -1,30 +1,30 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
 package ies-env-building {
-class "ImproveRoomInRoofInsulation" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "EnergyEfficiencyProject" << (I,#ccccff) >> #FFC0CB;text:000000
 class "ConstructionProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "ImproveRoomInRoofInsulation" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 class "RenovationProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "EnergyEfficiencyProject" << (I,#ccccff) >> #FFC0CB;text:000000
 note bottom of "ImproveRoomInRoofInsulation": 'comment:\nA `building:EnergyEfficiencyProject` to enhance the thermal\ninsulation of rooms located within the roof space of a\nbuilding.'
-note bottom of "ImproveRoomInRoofInsulation": 'note:\nCoverage: Both. PAS/TM: Room-in-roof; RdSAP: Room-in-roof\ninsulation.'
 note bottom of "ImproveRoomInRoofInsulation": 'label:\nImprove room-in-roof insulation'
+note bottom of "ImproveRoomInRoofInsulation": 'note:\nCoverage: Both. PAS/TM: Room-in-roof; RdSAP: Room-in-roof\ninsulation.'
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package ies {
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-}
+"Element" -[#blue]up-|> "Thing"
+"RenovationProject" -[#blue]up-|> "ConstructionProject"
 "Thing" -[#blue]up-|> "Resource"
+"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
 "Event" -[#blue]up-|> "Element"
 "ConstructionProject" -[#blue]up-|> "Event"
-"RenovationProject" -[#blue]up-|> "ConstructionProject"
 "ImproveRoomInRoofInsulation" -[#blue]up-|> "EnergyEfficiencyProject"
-"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
-"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

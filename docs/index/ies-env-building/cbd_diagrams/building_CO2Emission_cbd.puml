@@ -2,15 +2,15 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
 package ies-env-building {
-class "CarbonEmission" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "GreenhouseGasEmission" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "CO2Emission" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "CarbonEmission" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Emission" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 note bottom of "CO2Emission": 'label:\nCO2 Emission'
 note bottom of "CO2Emission": 'comment:\nA `building:CarbonEmission` that consists of carbon dioxide\n(CO2)'
@@ -18,15 +18,15 @@ note bottom of "CO2Emission": 'comment:\nA `building:CarbonEmission` that consis
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"GreenhouseGasEmission" -[#blue]up-|> "Emission"
-"CO2Emission" -[#blue]up-|> "CarbonEmission"
 "CO2Emission" -[#blue]up-|> "GreenhouseGasEmission"
-"Flow" -[#blue]up-|> "State"
+"Element" -[#blue]up-|> "Thing"
+"CO2Emission" -[#blue]up-|> "CarbonEmission"
+"CarbonEmission" -[#blue]up-|> "Emission"
 "State" -[#blue]up-|> "Element"
+"Flow" -[#blue]up-|> "State"
+"GreenhouseGasEmission" -[#blue]up-|> "Emission"
 "Thing" -[#blue]up-|> "Resource"
 "Emission" -[#blue]up-|> "Flow"
-"CarbonEmission" -[#blue]up-|> "Emission"
-"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

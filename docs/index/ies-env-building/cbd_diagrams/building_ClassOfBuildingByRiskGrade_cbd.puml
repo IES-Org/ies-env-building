@@ -1,32 +1,17 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "ClassOfArtificialFeature" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "ClassOfLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "ClassOfState" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-}
 package ies-env-building {
-class "ClassOfBuilding" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "ClassOfBuildingByRiskGrade" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-note bottom of "ClassOfBuildingByRiskGrade": 'label:\nClass Of Building By Risk Grade'
+class "ClassOfBuilding" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfBuildingByRiskGrade" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 note bottom of "ClassOfBuildingByRiskGrade": 'comment:\nThe powertype of `building:Building` by its assessed risk\ngrade, reflecting factors such as high rise, conventional,\nprotected, or system-built construction.'
+note bottom of "ClassOfBuildingByRiskGrade": 'label:\nClass Of Building By Risk Grade'
 }
-package http {
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+package ies {
+class "ClassOfArtificialFeature" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Thing" -[#blue]up-|> "Resource"
-"ClassOfState" -[#blue]up-|> "ClassOfElement"
 "ClassOfBuilding" -[#blue]up-|> "ClassOfArtificialFeature"
-"ClassOfArtificialFeature" -[#blue]up-|> "ClassOfLocation"
-"ClassOfLocation" -[#blue]up-|> "ClassOfState"
-"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
-"ClassOfElement" -[#blue]up-|> "Thing"
 "ClassOfBuildingByRiskGrade" -[#blue]up-|> "ClassOfBuilding"
-"ClassOfLocation" -[#blue]up-|> "ClassOfEntity"
 
 hide members
 @enduml

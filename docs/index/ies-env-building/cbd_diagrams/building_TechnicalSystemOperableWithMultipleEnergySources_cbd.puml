@@ -2,9 +2,9 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package ies-env-building {
@@ -17,14 +17,14 @@ note bottom of "TechnicalSystemOperableWithMultipleEnergySources": 'comment:\nA 
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"TechnicalSystemOperableWithMultipleEnergySources" -[#blue]up-|> "TechnicalSystem"
-"Thing" -[#blue]up-|> "Resource"
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
-"Element" -[#blue]up-|> "Thing"
-"State" -[#blue]up-|> "Element"
 "TechnicalSystemState" -[#blue]up-|> "State"
-"TechnicalSystem" -[#blue]up-|> "Entity"
+"TechnicalSystemOperableWithMultipleEnergySources" -[#blue]up-|> "TechnicalSystem"
+"State" -[#blue]up-|> "Element"
 "Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"TechnicalSystem" -[#blue]up-|> "Entity"
 
 hide members
 @enduml

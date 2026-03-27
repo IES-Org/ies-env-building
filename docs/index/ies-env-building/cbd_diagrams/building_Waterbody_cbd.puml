@@ -1,18 +1,18 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "GeographicFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
-}
-package ies {
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "GeographicFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package ies-env-building {
 class "Waterbody" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
@@ -20,15 +20,15 @@ note bottom of "Waterbody": 'comment:\nAn `ies:GeographicFeature` geographic fea
 note bottom of "Waterbody": 'label:\nWater Body'
 }
 "GeographicFeature" -[#blue]up-|> "Location"
-"Waterbody" -[#blue]up-|> "GeographicFeature"
-"State" -[#blue]up-|> "Element"
-"Location" -[#blue]up-|> "LocationState"
-"Entity" -[#blue]up-|> "Element"
-"Thing" -[#blue]up-|> "Resource"
-"LocationState" -[#blue]up-|> "State"
 "Location" -[#blue]up-|> "Entity"
-"Element" -[#blue]up-|> "Thing"
 "Location" -[#blue]up-|> "Feature"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Waterbody" -[#blue]up-|> "GeographicFeature"
+"LocationState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
 
 hide members
 @enduml

@@ -2,46 +2,48 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-}
-package ies-env-classification {
-class "SandstoneWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "StoneWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "StoneOrLimestoneWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "MasonryWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "SandstoneWalling": 'label:\nSandstone Walling'
-note bottom of "SandstoneWalling": 'comment:\nA stone walling that is made of blocks of sandstone glued\ntogether with mortar'
-}
-package http {
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package ies-env-building {
 class "Walling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ClassOfWallingByMaterial" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfWallingByMaterial" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
-"Entity" -[#blue]up-|> "Element"
-"Element" -[#blue]up-|> "Thing"
-"LocationState" -[#blue]up-|> "State"
+package ies-env-classification {
+class "StoneWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "StoneOrLimestoneWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "MasonryWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "SandstoneWalling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "SandstoneWalling": 'comment:\nA stone walling that is made of blocks of sandstone glued\ntogether with mortar'
+note bottom of "SandstoneWalling": 'label:\nSandstone Walling'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
 "MasonryWalling" -[#blue]up-|> "Walling"
-"Location" -[#blue]up-|> "Feature"
-"StoneWalling" -[#blue]up-|> "StoneOrLimestoneWalling"
-"Thing" -[#blue]up-|> "Resource"
-"SandstoneWalling" -[#red]up-> "ClassOfWallingByMaterial" : <<rdfType>>
-"ArtificialFeature" -[#blue]up-|> "Location"
-"StoneWalling" -[#blue]up-|> "MasonryWalling"
-"SandstoneWalling" -[#blue]up-|> "StoneWalling"
-"StoneOrLimestoneWalling" -[#blue]up-|> "Walling"
-"Location" -[#blue]up-|> "LocationState"
+"Entity" -[#blue]up-|> "Element"
 "Location" -[#blue]up-|> "Entity"
+"SandstoneWalling" -[#blue]up-|> "StoneWalling"
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "LocationState"
+"StoneWalling" -[#blue]up-|> "MasonryWalling"
+"Thing" -[#blue]up-|> "Resource"
 "State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"SandstoneWalling" -[#red]up-> "ClassOfWallingByMaterial" : <<rdfType>>
 "Walling" -[#blue]up-|> "ArtificialFeature"
+"StoneWalling" -[#blue]up-|> "StoneOrLimestoneWalling"
+"LocationState" -[#blue]up-|> "State"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"StoneOrLimestoneWalling" -[#blue]up-|> "Walling"
 
 hide members
 @enduml

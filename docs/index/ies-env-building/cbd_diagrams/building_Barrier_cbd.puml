@@ -1,33 +1,35 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
 package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package http {
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies-env-building {
 class "Barrier" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "Barrier": 'label:\nBarrier'
 note bottom of "Barrier": 'comment:\nAn `ies:ArtificialFeature` that obstructs, directs, or\ncontrols movement of people, vehicles, or animals.'
 }
-"State" -[#blue]up-|> "Element"
-"Entity" -[#blue]up-|> "Element"
-"Barrier" -[#blue]up-|> "ArtificialFeature"
-"Location" -[#blue]up-|> "Feature"
-"Element" -[#blue]up-|> "Thing"
 "Location" -[#blue]up-|> "Entity"
-"LocationState" -[#blue]up-|> "State"
-"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
 "ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Feature"
+"Barrier" -[#blue]up-|> "ArtificialFeature"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"Entity" -[#blue]up-|> "Element"
+"LocationState" -[#blue]up-|> "State"
 "Location" -[#blue]up-|> "LocationState"
 
 hide members

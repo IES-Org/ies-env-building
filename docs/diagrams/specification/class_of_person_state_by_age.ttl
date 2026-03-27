@@ -1,4 +1,5 @@
 @prefix : <http://ies.data.gov.uk/diagram-specification/> .
+@prefix env: <http://informationexchangestandard.org/ont/ies/env/> .
 @prefix building: <http://informationexchangestandard.org/ont/ies/env/building/> .
 @prefix blg-class: <http://informationexchangestandard.org/ont/ies/env/building-classification/> .
 @prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
@@ -24,6 +25,11 @@
     rdfs:label "ies-env-building" ;
     :containerColour "#eeffff" .
 
+:env_container a :DiagramContainer ;
+    :basedOnNamespace env: ;
+    rdfs:label "ies-env" ;
+    :containerColour "#eeffff" .
+
 :clayer a :DiagramContainer ;
     :basedOnNamespace blg-class: ;
     rdfs:label "ies-env-building-classification" ;
@@ -39,11 +45,11 @@
             dcterms:identifier .
 
 [] a :HierarchySpecification ;
-    :focusNode ies:Adult ;
+    :focusNode env:Adult  ;
     :direction "up" .
 
 [] a :HierarchySpecification ;
-    :focusNode ies:Child ;
+    :focusNode env:Child  ;
     :direction "up" .
 
 [] a :HierarchySpecification ;
@@ -51,15 +57,15 @@
     :direction "up" .
 
 [] a :NodeDetailSpecification ;
-    :focusNode ies:ClassOfPersonStateByAge ;
+    :focusNode env:ClassOfPersonStateByAge  ;
     :excludes :common_exclusions .
 
 [] a :NodeDetailSpecification ;
-    :focusNode ies:Adult ;
+    :focusNode env:Adult  ;
     :excludes :common_exclusions .
 
 [] a :NodeDetailSpecification ;
-    :focusNode ies:Child ;
+    :focusNode env:Child  ;
     :excludes :common_exclusions .
 
 [] a :NodeDetailSpecification ;
