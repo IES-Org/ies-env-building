@@ -176,7 +176,7 @@ The system uses the following label categories:
 
 The workflows require the following secrets and variables to be configured:
 
-- `IES_ONTOLOGIES_PAT` - (secret) GitHub Personal Access Token with repo scope
+- `IES_ORGANIZATION_PAT_20260727` - (secret) GitHub Personal Access Token with repo scope
 - `PROJECT_ID` - (variable) ID of the GitHub Project board
 
 ## Customization

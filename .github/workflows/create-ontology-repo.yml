@@ -1,6 +1,6 @@
 # .github/workflows/create-ontology-repo.yml
 
-# Note: This workflow requires the Organization-level secret 'IES_ONTOLOGIES_PAT'
+# Note: This workflow requires the Organization-level secret 'IES_ORGANIZATION_PAT_20260727'
 # with the following permissions:
 # - read/write 'repo' for branch creation
 # - read/write 'project' for adding issues to projects
@@ -56,9 +56,9 @@ jobs:
         id: repo-setup
         uses: actions/github-script@v6
         env:
-          GH_TOKEN: ${{ secrets.IES_ONTOLOGIES_PAT }}
+          GH_TOKEN: ${{ secrets.IES_ORGANIZATION_PAT_20260727 }}
         with:
-          github-token: ${{ secrets.IES_ONTOLOGIES_PAT }}
+          github-token: ${{ secrets.IES_ORGANIZATION_PAT_20260727 }}
           script: |
             // Create repository from ies-ontology-template
             const repo = await github.rest.repos.createUsingTemplate({
@@ -162,7 +162,7 @@ jobs:
 
       - name: Create PROJECT_ID Variable
         env:
-          GH_TOKEN: ${{ secrets.IES_ONTOLOGIES_PAT }}
+          GH_TOKEN: ${{ secrets.IES_ORGANIZATION_PAT_20260727 }}
         run: |
           gh api --method POST /repos/${{ github.repository_owner }}/${{ github.event.inputs.repo_name }}/actions/variables \
             -f name='PROJECT_ID' \

@@ -24,7 +24,7 @@ The workflow can be triggered manually from the Actions tab of the `ies-ontology
 
 ### Organization-level PAT Requirements
 
-The `IES_ONTOLOGIES_PAT` (Personal Access Token) needs the following permissions:
+The `IES_ORGANIZATION_PAT_20260727` (Personal Access Token) needs the following permissions:
 
 - `repo` - Full control of private repositories
   - Needed for creating repositories and managing their settings
@@ -49,7 +49,7 @@ permissions:
 
 ### Token Management
 
-- Ensure the `IES_ONTOLOGIES_PAT` token expires, e.g. 366 days
+- Ensure the `IES_ORGANIZATION_PAT_20260727` token expires, e.g. 366 days
 - Regularly audit token permissions
 - Have a process for token rotation
 

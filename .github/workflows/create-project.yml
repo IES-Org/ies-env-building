@@ -26,7 +26,7 @@ jobs:
     steps:
       - name: Create and link project
         env:
-          GH_TOKEN: ${{ secrets.IES_ONTOLOGIES_PAT }}
+          GH_TOKEN: ${{ secrets.IES_ORGANIZATION_PAT_20260727 }}
           ORG_NAME: ${{ github.repository_owner }}
           PROJECT_NAME: ${{ inputs.project_name }}
           PROJECT_DESCRIPTION: ${{ inputs.project_description }}
