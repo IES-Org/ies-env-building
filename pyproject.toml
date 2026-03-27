@@ -1,15 +1,9 @@
 [tool.poetry]
-# ToDo - Update the name to match the new repository name, e.g. 'ies-building'
-name = "ies-[domain]"
-version = "0.0.0"
-# ToDo - Update the description to match the new repository name, e.g. 'IES building domain ontology'
-description = "IES [domain] ontology"
-# ToDo - Update the authors
-authors = ["aigora-de <23141680+aigora-de@users.noreply.github.com>"]
+name = "ies-building"
+version = "1.0.0"
+description = "IES Building ontology module in the IES Environment domain"
 readme = "README.md"
-packages = [{include = "ies_tools"}]
-# ToDo - Update the repository URL to refer to the new repository name, e.g. 'https://github.com/IES-Org/ies-building'
-repository = "https://github.com/IES-Org/ies-ontology-template"
+repository = "https://github.com/IES-Org/ies-env-building"
 
 [tool.poetry.dependencies]
 python = "^3.11"
@@ -18,12 +12,6 @@ rdflib = "^7.1.3"
 pyshacl = "^0.30.0"
 setuptools = "^68.0.0"
 wheel = "^0.40.0"
-
-[tool.poetry.scripts]
-ies-build = "ies_tools.src.build.build:cli"
-gh-tools = "ies_tools.src.github_tools.github:cli"
-domain-range-checker = "ies_tools.src.domain_range_checker.data_domain_range_use:main"
-kpi-runner = "ies_tools.src.kpi_runner.ontology_kpi_test_runner:main"
 
 [tool.poetry.group.dev.dependencies]
 pre-commit = "^4.0.1"

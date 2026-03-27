@@ -1,0 +1,36 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env {
+class "StructureState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Structure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-classification {
+class "CommunityFuneralServicesStructure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "CommunityFuneralServicesStructure": 'comment:\nA `ies:Structure` that is primarily used for community\nfuneral services, such as funeral homes, crematoriums, or\ncemeteries.'
+note bottom of "CommunityFuneralServicesStructure": 'label:\nCommunity Funeral Services Structure'
+}
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"Structure" -[#blue]up-|> "StructureState"
+"StructureState" -[#blue]up-|> "State"
+"Structure" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"CommunityFuneralServicesStructure" -[#blue]up-|> "Structure"
+"Element" -[#blue]up-|> "Thing"
+"CommunityFuneralServicesStructure" -[#red]up-> "ClassOfStructureByUse" : <<rdfType>>
+
+hide members
+@enduml

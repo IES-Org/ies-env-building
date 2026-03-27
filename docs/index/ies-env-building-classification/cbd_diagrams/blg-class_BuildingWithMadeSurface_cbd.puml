@@ -1,0 +1,42 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package ies-env-building {
+class "Building" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfBuildingByTopLevelFeature" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-classification {
+class "BuildingWithMadeSurface" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "BuildingWithMadeSurface": 'label:\nBuilding And Made Surface'
+note bottom of "BuildingWithMadeSurface": 'comment:\nA `building:Building` that is a man‑made surface which\nsimultaneously serves as the roof to a Building below.'
+}
+"Location" -[#blue]up-|> "Feature"
+"State" -[#blue]up-|> "Element"
+"Entity" -[#blue]up-|> "Element"
+"LocationState" -[#blue]up-|> "State"
+"BuildingWithMadeSurface" -[#red]up-> "ClassOfBuildingByTopLevelFeature" : <<rdfType>>
+"BuildingWithMadeSurface" -[#blue]up-|> "Building"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "Entity"
+"Building" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "LocationState"
+
+hide members
+@enduml

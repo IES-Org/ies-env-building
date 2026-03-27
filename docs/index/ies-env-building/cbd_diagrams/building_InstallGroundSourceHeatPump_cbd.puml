@@ -1,0 +1,30 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+}
+package ies-env-building {
+class "EnergyEfficiencyProject" << (I,#ccccff) >> #FFC0CB;text:000000
+class "InstallGroundSourceHeatPump" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "RenovationProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "ConstructionProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+note bottom of "InstallGroundSourceHeatPump": 'label:\nInstall ground source heat pump (GSHP)'
+note bottom of "InstallGroundSourceHeatPump": 'comment:\nA `building:EnergyEfficiencyProject` to install a ground\nsource heat pump (GSHP) in a building.'
+note bottom of "InstallGroundSourceHeatPump": 'note:\nCoverage: Both. PAS/TM: Other Heating/Microgeneration; RdSAP\n10: Heat pumps supported.'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"RenovationProject" -[#blue]up-|> "ConstructionProject"
+"Event" -[#blue]up-|> "Element"
+"ConstructionProject" -[#blue]up-|> "Event"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
+"InstallGroundSourceHeatPump" -[#blue]up-|> "EnergyEfficiencyProject"
+
+hide members
+@enduml

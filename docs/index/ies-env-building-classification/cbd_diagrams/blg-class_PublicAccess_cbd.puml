@@ -1,0 +1,38 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-building {
+class "AccessPoint" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfAccessPointByAccessPurpose" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-classification {
+class "PublicAccess" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "PublicAccess": 'label:\nPublic Access'
+note bottom of "PublicAccess": "comment:\nAn instance of `building:ClassOfAccessPointByAccessPurpose`\ncorresponding to OS NGD `accesspurposevalue` 'Public' — an\nentrance/exit location that is intended for public use."
+}
+"Entity" -[#blue]up-|> "Element"
+"LocationState" -[#blue]up-|> "State"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "LocationState"
+"PublicAccess" -[#blue]up-|> "AccessPoint"
+"AccessPoint" -[#blue]up-|> "Location"
+"PublicAccess" -[#red]up-> "ClassOfAccessPointByAccessPurpose" : <<rdfType>>
+"Location" -[#blue]up-|> "Entity"
+
+hide members
+@enduml

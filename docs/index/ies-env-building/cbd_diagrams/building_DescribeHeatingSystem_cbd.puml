@@ -1,0 +1,27 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+}
+package ies-env-building {
+class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "DescribeHeatingSystem" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+note bottom of "DescribeHeatingSystem": 'label:\nDescribe Heating System'
+note bottom of "DescribeHeatingSystem": 'comment:\nA `building:EnergyPerformanceAssessment` that describes the\ninstalled heating system.'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Thing" -[#blue]up-|> "Resource"
+"DescribeHeatingSystem" -[#blue]up-|> "EnergyPerformanceAssessment"
+"Element" -[#blue]up-|> "Thing"
+"Assessment" -[#blue]up-|> "Event"
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"Event" -[#blue]up-|> "Element"
+
+hide members
+@enduml

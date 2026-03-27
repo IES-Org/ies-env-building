@@ -1,0 +1,100 @@
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/env/building-classification/> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/env/building/> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix iso8601: <http://iso8601.iso.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<> dcterms:conformsTo <http://informationexchangestandard.org/ont/ies-building/1.0.0> .
+
+ex:Scotland a ies:Country ;
+    rdfs:label "Scotland" .
+
+ex:IV27TB a ies:PostalCode ;
+    rdfs:label "IV2 7TB" ;
+    ies:representationValue "IV2 7TB" .
+
+ex:Loc_IV27TB a ies:Location ;  
+    ies:isIdentifiedBy ex:IV27TB .
+
+ex:InvAP42 a ies:FirstLineOfAddress ;
+    rdfs:label "42 Alltan Place, Inverness" ;
+    ies:representationValue "42 Alltan Place, Inverness" .
+
+ex:FortyTwoAlltanPlace a building:Building ;
+    rdfs:label "The building known as 42 Alltan Place, Inverness" ;
+    ies:inLocation ex:Loc_IV27TB ;
+    ies:isIdentifiedBy ex:InvAP42, ex:IV27TB .
+
+ex:UPRN_130079282 a building:UPRN ;
+    rdfs:label "UPRN 130079282" ;
+    ies:representationValue "130079282" .
+
+ex:42AlltanPlace a building:BuildingUnit ;
+    rdfs:label "The bungalow at 42 Alltan Place, Inverness" ;
+    ies:inLocation ex:Loc_IV27TB ;
+    ies:isIdentifiedBy ex:UPRN_130079282, ex:InvAP42, ex:IV27TB ;
+    building:isHeatedBy ex:HS_42AP ;
+    building:isSecondarilyHeatedBy ex:SH_42AP_Secondary ;
+    ies:isPartOf ex:FortyTwoAlltanPlace .
+
+ex:Assessment_0382-1000 a building:EPCAssessment ;
+    rdfs:label "EPC assessment for 42 Alltan Place, Inverness" ;
+    ies:assessed ex:42AlltanPlace .
+
+ex:RES_EPC_0382-1000 a building:EnergyPerformanceAssessmentResult ;
+    rdfs:label "Energy performance assessment result for 42 Alltan Place, Inverness" ;
+    ies:isParticipantIn ex:Assessment_0382-1000 ;
+    building:assessedInEnergyPerformanceBand building:UKDomesticEPC_A ;
+    ies:isPartOf ex:EPC_0382-1000 .
+
+iso8601:2025-02-16 a ies:ParticularPeriod ;
+    ies:isRepresentedAs [
+        a ies:Representation ;
+        ies:representationValue "2025-02-16"^^xsd:date
+    ] .
+
+iso8601:2035-02-15 a ies:ParticularPeriod ;
+    ies:isRepresentedAs [
+        a ies:Representation ;
+        ies:representationValue "2035-02-15"^^xsd:date
+    ] .
+
+ex:EPC_0382-1000 a building:EnergyPerformanceCertificate ;
+    rdfs:label "Energy Performance Certificate for 42 Alltan Place, Inverness" ;
+    building:hasLodgementDate iso8601:2025-02-16 ;
+    building:epcValidFromDate iso8601:2025-02-16 ;
+    building:epcValidToDate iso8601:2035-02-15 ; 
+    ies:inLocation ex:Scotland ;
+    ies:isIdentifiedBy [
+        a building:UK_EPC_Identifier ;
+        rdfs:label "Scot EPC 0382-1000-9201-5364-0204" ;
+        ies:representationValue "0382-1000-9201-5364-0204"
+    ] .
+
+ex:HS_42AP a building:CentralHeatingSystem ;
+    ies:isPartOf ex:42AlltanPlace .
+
+ex:HP_42AP_Production a building:AirSourceHeatPump ;
+    ies:isPartOf ex:HS_42AP ;
+    building:isOperableWith building:ElectricityFlow .
+
+ex:RH_42AP_Distribution a building:RadiatorHydronicHeatDistributionSystem ;
+    ies:isPartOf ex:HS_42AP .
+
+ex:CTL_42AP_Control a blg-class:UKCtrl_2204 ;
+    ies:isPartOf ex:HS_42AP .
+
+ex:SH_42AP_Secondary a building:PortableHeater ;
+    building:isOperableWith building:ElectricityFlow .
+
+ex:PV_42AP a building:SolarPhotovoltaicSystem ;
+    ies:isPartOf ex:42AlltanPlace .
+
+ex:42AlltanPlace_Flooring a blg-class:SuspendedFlooring ;
+    ies:isPartOf ex:42AlltanPlace .

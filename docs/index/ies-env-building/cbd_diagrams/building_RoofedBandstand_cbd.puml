@@ -1,0 +1,38 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-building {
+class "RoofedBandstand" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Building" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "RoofedBandstand": 'comment:\nA `building:Building` that is a roofed performance platform,\ntypically open at the sides, for public musical events.'
+note bottom of "RoofedBandstand": 'label:\nRoofed Bandstand'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "Feature"
+"Entity" -[#blue]up-|> "Element"
+"Building" -[#blue]up-|> "ArtificialFeature"
+"State" -[#blue]up-|> "Element"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Element" -[#blue]up-|> "Thing"
+"LocationState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"RoofedBandstand" -[#blue]up-|> "Building"
+
+hide members
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "Building" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfBuildingByBuiltStatus" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-classification {
+class "Prebuilding" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "Prebuilding": 'label:\nPrebuild'
+note bottom of "Prebuilding": 'comment:\nA Building that is is under construction, reconstruction, or\nredevelopment.'
+}
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+"Prebuilding" -[#blue]up-|> "Building"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"Prebuilding" -[#red]up-> "ClassOfBuildingByBuiltStatus" : <<rdfType>>
+"Location" -[#blue]up-|> "Entity"
+"Element" -[#blue]up-|> "Thing"
+"LocationState" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"State" -[#blue]up-|> "Element"
+"Building" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "LocationState"
+
+hide members
+@enduml

@@ -1,0 +1,35 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "IndividualDocument" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "AssetState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Asset" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-building {
+class "UKEnergyPerformanceCertificate" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "EnergyPerformanceCertificate" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "UKEnergyPerformanceCertificate": 'label:\nUK Energy Performance Certificate (EPC)'
+note bottom of "UKEnergyPerformanceCertificate": "comment:\nA `building:EnergyPerformanceCertificate` that is a document\nin the UK that provides information about a property's\nenergy use and typical energy costs. It also offers\nrecommendations on how to reduce energy and save money.\nProperties are rated on a scale from A (most efficient) to G\n(least efficient), and the certificate is required when\nselling or renting a property. Since the same methodologies\n(SAP and RdSAP) are used, the EPC ratings and values\nassigned are comparable across all home nations. This means\nan EPC rating of 'A' in England represents the same level of\nenergy efficiency as an 'A' rating in Scotland, Wales, or\nNorthern Ireland."
+note bottom of "UKEnergyPerformanceCertificate": 'note:\nThe same methodologies (SAP and RdSAP) are used across the\nUK, the EPC ratings and values assigned are comparable.'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Entity" -[#blue]up-|> "Element"
+"EnergyPerformanceCertificate" -[#blue]up-|> "IndividualDocument"
+"Asset" -[#blue]up-|> "AssetState"
+"Element" -[#blue]up-|> "Thing"
+"AssetState" -[#blue]up-|> "State"
+"UKEnergyPerformanceCertificate" -[#blue]up-|> "EnergyPerformanceCertificate"
+"Asset" -[#blue]up-|> "Entity"
+"Thing" -[#blue]up-|> "Resource"
+"IndividualDocument" -[#blue]up-|> "Asset"
+"State" -[#blue]up-|> "Element"
+
+hide members
+@enduml

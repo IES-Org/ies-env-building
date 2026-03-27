@@ -1,0 +1,40 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-building {
+class "MetropolitanCounty" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "EnglishAdministrativeCounty" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "UpperTierLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "UKLocalAdministrativeRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "MetropolitanCounty": 'comment:\nA `building:EnglishAdministrativeCounty` county that\napproximately corresponds to one large town or city'
+note bottom of "MetropolitanCounty": 'label:\nMetropolitan County'
+}
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"EnglishAdministrativeCounty" -[#blue]up-|> "UpperTierLocalAdministrativeRegion"
+"UpperTierLocalAdministrativeRegion" -[#blue]up-|> "UKLocalAdministrativeRegion"
+"Location" -[#blue]up-|> "LocationState"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "Entity"
+"RegionOfCountry" -[#blue]up-|> "Location"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"LocationState" -[#blue]up-|> "State"
+"UKLocalAdministrativeRegion" -[#blue]up-|> "RegionOfCountry"
+"MetropolitanCounty" -[#blue]up-|> "EnglishAdministrativeCounty"
+
+hide members
+@enduml

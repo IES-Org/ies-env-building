@@ -1,0 +1,17 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "ClassOfAccessPoint" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfAccessPointByAccessMode" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+note bottom of "ClassOfAccessPointByAccessMode": 'comment:\nThe powertype of `building:AccessPoint` by the mode(s)\npermitted at the access point (pedestrian, vehicular, or\nboth), aligned to OS NGD `accessmodevalue`.'
+note bottom of "ClassOfAccessPointByAccessMode": 'label:\nClass of Access Point by Access Mode'
+}
+package ies {
+class "ClassOfLocation" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"ClassOfAccessPointByAccessMode" -[#blue]up-|> "ClassOfAccessPoint"
+"ClassOfAccessPoint" -[#blue]up-|> "ClassOfLocation"
+
+hide members
+@enduml

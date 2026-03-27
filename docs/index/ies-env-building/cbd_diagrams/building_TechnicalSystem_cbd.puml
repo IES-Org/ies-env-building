@@ -1,0 +1,30 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfTechnicalSystem" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+note bottom of "TechnicalSystem": 'comment:\nAn `ies:Entity` that is a human-made system (consisting of\nparts interacting with each other according to some rule or\npattern) that is intended to serve a certain function.'
+note bottom of "TechnicalSystem": 'label:\nTechnical System'
+}
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"TechnicalSystem" -[#red,thickness=2]up-> "ClassOfTechnicalSystem"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"Entity" -[#blue]up-|> "Element"
+"State" -[#blue]up-|> "Element"
+
+hide members
+@enduml

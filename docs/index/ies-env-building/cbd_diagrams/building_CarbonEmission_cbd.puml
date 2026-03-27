@@ -1,0 +1,27 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "CarbonEmission" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Emission" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+note bottom of "CarbonEmission": 'label:\nCarbon Emission'
+note bottom of "CarbonEmission": 'comment:\nA `building:Emission` that consists of carbon-based gases;\ncarbon emissions are among the main causes of the greenhouse\neffect and of anthropogenic climate change more generally,\nalthough not all carbon-based gases contribute to that;\namong carbon emissions, the most impactful on atmosphere are\ncarbon dioxide emissions and methane emissions'
+}
+package ies {
+class "Flow" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Emission" -[#blue]up-|> "Flow"
+"State" -[#blue]up-|> "Element"
+"CarbonEmission" -[#blue]up-|> "Emission"
+"Flow" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+
+hide members
+@enduml

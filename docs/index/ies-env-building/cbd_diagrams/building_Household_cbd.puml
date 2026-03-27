@@ -1,0 +1,37 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Actor" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ResponsibleActor" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ResponsibleActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package ies-env-building {
+class "ClassOfHousehold" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Household" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "Household": 'comment:\nA responsible actor that consists of all and only the person\nstates - possibly one - who resides at the same building\nunit and share the common areas and kitchen facilities; a\nhousehold that consists of only one person state is\nidentical to that person state, whereas a household that\nconsists of two or more person states is an organisation'
+note bottom of "Household": 'label:\nHousehold'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"ResponsibleActor" -[#blue]up-|> "Actor"
+"ResponsibleActor" -[#blue]up-|> "ResponsibleActorState"
+"Thing" -[#blue]up-|> "Resource"
+"Household" -[#red,thickness=2]up-> "ClassOfHousehold"
+"State" -[#blue]up-|> "Element"
+"ActorState" -[#blue]up-|> "State"
+"Actor" -[#blue]up-|> "Entity"
+"Actor" -[#blue]up-|> "ActorState"
+"Household" -[#blue]up-|> "ResponsibleActor"
+"ResponsibleActorState" -[#blue]up-|> "ActorState"
+
+hide members
+@enduml

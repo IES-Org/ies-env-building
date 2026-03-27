@@ -1,0 +1,17 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "ClassOfFlooring-CeilingWork" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfFlooring-CeilingWorkByVerticalAdjacency" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+note bottom of "ClassOfFlooring-CeilingWorkByVerticalAdjacency": 'comment:\nThe powertype of `building:Roofing-CeilingWork` that sets\nout the type of entity that occupies the space above or\nbelow the subject'
+note bottom of "ClassOfFlooring-CeilingWorkByVerticalAdjacency": 'label:\nClass Of Flooring-Ceiling Work By Vertical Adjacency'
+}
+package ies {
+class "ClassOfArtificialFeature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"ClassOfFlooring-CeilingWorkByVerticalAdjacency" -[#blue]up-|> "ClassOfFlooring-CeilingWork"
+"ClassOfFlooring-CeilingWork" -[#blue]up-|> "ClassOfArtificialFeature"
+
+hide members
+@enduml

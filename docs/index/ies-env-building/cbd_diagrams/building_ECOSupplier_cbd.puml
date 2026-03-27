@@ -1,0 +1,31 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "ECOSupplierReference" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ECOSupplier" << (C,#ccccff) rdfsClass >> #daafff;text:000000
+class "EnergySupplier" << (C,#ccccff) rdfsClass >> #daafff;text:000000
+note bottom of "ECOSupplier": 'label:\nECO Supplier'
+note bottom of "ECOSupplier": 'comment:\nA `building:EnergySupplier` that has an obligation under the\nEnergy Company Obligation (ECO) scheme.'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Supplier" << (C,#ccccff) rdfsClass >> #daafff;text:000000
+class "EventParticipant" << (C,#ccccff) rdfsClass >> #8800ff;text:ffffff
+}
+"ECOSupplier" -[#black]up-> "ECOSupplierReference" : ""rdfs:seeAlso""
+"ECOSupplier" -[#blue]up-|> "EnergySupplier"
+"EnergySupplier" -[#blue]up-|> "Supplier"
+"Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
+"EventParticipant" -[#blue]up-|> "State"
+"Thing" -[#blue]up-|> "Resource"
+"Supplier" -[#blue]up-|> "EventParticipant"
+
+hide members
+@enduml

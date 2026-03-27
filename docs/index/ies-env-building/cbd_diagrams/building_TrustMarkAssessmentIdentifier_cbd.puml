@@ -1,0 +1,29 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Representation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Name" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Identifier" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package ies-env-building {
+class "TrustMarkAssessmentIdentifier" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+note bottom of "TrustMarkAssessmentIdentifier": 'label:\nTrustMark Assessment Identifier'
+note bottom of "TrustMarkAssessmentIdentifier": 'comment:\nA `ies:Identifier` that is used to identify a\n`building:TrustMarkAssessment`.'
+}
+"Representation" -[#blue]up-|> "ClassOfEntity"
+"ClassOfElement" -[#blue]up-|> "Thing"
+"Name" -[#blue]up-|> "Representation"
+"Identifier" -[#blue]up-|> "Name"
+"TrustMarkAssessmentIdentifier" -[#blue]up-|> "Identifier"
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+
+hide members
+@enduml

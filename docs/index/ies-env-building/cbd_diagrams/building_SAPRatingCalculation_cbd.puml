@@ -1,0 +1,27 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+}
+package ies-env-building {
+class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "SAPRatingCalculation" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+note bottom of "SAPRatingCalculation": 'label:\nSAP Rating Calculation'
+note bottom of "SAPRatingCalculation": 'comment:\nA `building:EnergyPerformanceAssessment` that is the\ncalculation of the SAP Rating based on details provide\nduring the `building:EPCAssessment`.'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Assessment" -[#blue]up-|> "Event"
+"Thing" -[#blue]up-|> "Resource"
+"Event" -[#blue]up-|> "Element"
+"SAPRatingCalculation" -[#blue]up-|> "EnergyPerformanceAssessment"
+"Element" -[#blue]up-|> "Thing"
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+
+hide members
+@enduml

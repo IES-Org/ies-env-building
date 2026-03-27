@@ -1,0 +1,18 @@
+prefix blg-class: <http://informationexchangestandard.org/ont/ies/env/building-classification/>
+prefix building: <http://informationexchangestandard.org/ont/ies/env/building/>
+prefix ies: <http://informationexchangestandard.org/ont/ies/common/>
+prefix qudt: <http://qudt.org/schema/qudt/>
+prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+select distinct ?subj ?roofing ?r_type ?south_roofing ?sf_area_value ?sf_area_unit
+where {
+    ?subj a ?s_type .
+    ?s_type rdfs:subClassOf* building:Building .
+    ?roofing ies:isPartOf ?subj .
+    ?roofing a ?r_type .
+    ?r_type ies:subClassOf* building:Roofing .
+    ?south_roofing ies:isPartOf ?roofing .
+    ?south_roofing a blg-class:SouthFacingRoofing .
+    ?south_roofing building:hasRoofingArea/qudt:hasUnit ?sf_area_unit .
+    ?south_roofing building:hasRoofingArea/qudt:numericValue ?sf_area_value .
+} order by ?subj

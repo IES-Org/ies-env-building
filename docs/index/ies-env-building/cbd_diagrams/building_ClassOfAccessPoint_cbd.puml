@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "ClassOfAccessPoint" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+note bottom of "ClassOfAccessPoint": 'label:\nClass of Access Point Location'
+note bottom of "ClassOfAccessPoint": 'comment:\nThe powertype of `building:AccessPoint`, e.g.,\npedestrian-only access, vehicular access, or mixed-use\naccess points.'
+}
+package ies {
+class "ClassOfLocation" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"ClassOfAccessPoint" -[#blue]up-|> "ClassOfLocation"
+
+hide members
+@enduml

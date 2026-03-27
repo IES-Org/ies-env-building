@@ -1,0 +1,19 @@
+@prefix building: <http://informationexchangestandard.org/ont/ies/env/building/> .
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/env/building-classification/> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+
+ex:Unit53Woodbine a building:BuildingUnit . 
+
+ex:Unit53WoodbineIn2015 a blg-class:House,
+                    blg-class:MidTerraceBuildingUnit ;
+    ies:isStateOf ex:Unit53Woodbine .
+
+ex:EPCAssessment_53Woodbine_2015 a building:RdSAP ;
+    ies:assessed ex:Unit53WoodbineIn2015 .
+
+ex:Unit53WoodbineRoofingIn2015 a blg-class:PitchedRoof ,
+                            blg-class:200mm_RoofingInsulation,
+                            blg-class:LoftInsulation ;
+    ies:isPartOf ex:Unit53WoodbineIn2015 .
+

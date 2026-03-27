@@ -1,0 +1,34 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Country" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "SovereignCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "SovereignCountry": 'label:\nSovereign Country'
+note bottom of "SovereignCountry": 'comment:\nAn `ies:Country` that is the whole region ruled by a\nsovereign state, and is not An `ies:RegionOfCountry` of\nanother country; a few examples include the United Kingdom,\nItaly, Japan, Kenya, and the USA; England, Scotland, Wales,\nand Northern Ireland are not sovereign countries, but rather\nconstituent countries'
+}
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "Feature"
+"SovereignCountry" -[#blue]up-|> "Country"
+"Thing" -[#blue]up-|> "Resource"
+"LocationState" -[#blue]up-|> "State"
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
+"Country" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "LocationState"
+
+hide members
+@enduml

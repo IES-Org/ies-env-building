@@ -1,0 +1,36 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-classification {
+class "MixedUseStructure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "MixedUseStructure": 'label:\nMixed Use Structure'
+note bottom of "MixedUseStructure": 'comment:\nA `ies:Structure` that serves multiple functional purposes,\ncombining different uses such as residential, commercial,\nand recreational within the same structure.'
+}
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env {
+class "StructureState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Structure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+"StructureState" -[#blue]up-|> "State"
+"MixedUseStructure" -[#blue]up-|> "Structure"
+"Structure" -[#blue]up-|> "StructureState"
+"Entity" -[#blue]up-|> "Element"
+"Structure" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"MixedUseStructure" -[#red]up-> "ClassOfStructureByUse" : <<rdfType>>
+"Thing" -[#blue]up-|> "Resource"
+
+hide members
+@enduml

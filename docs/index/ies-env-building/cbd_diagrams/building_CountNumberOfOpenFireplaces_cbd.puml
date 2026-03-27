@@ -1,0 +1,29 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "AssessHeatingSystem" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "CountNumberOfOpenFireplaces" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+note bottom of "CountNumberOfOpenFireplaces": 'comment:\nA `building:AssessHeatingSystem` that counts the number of\nopen fireplaces.'
+note bottom of "CountNumberOfOpenFireplaces": 'label:\nCount Number Of Open Fireplaces'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Assessment" -[#blue]up-|> "Event"
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"Thing" -[#blue]up-|> "Resource"
+"AssessHeatingSystem" -[#blue]up-|> "EnergyPerformanceAssessment"
+"Event" -[#blue]up-|> "Element"
+"CountNumberOfOpenFireplaces" -[#blue]up-|> "AssessHeatingSystem"
+"Element" -[#blue]up-|> "Thing"
+
+hide members
+@enduml

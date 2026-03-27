@@ -1,0 +1,146 @@
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/env/building-classification/> .
+@prefix env: <http://informationexchangestandard.org/ont/ies/env/> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/env/building/> .
+@prefix ex: <http://example.com/> .
+@prefix geo: <http://ies.data.gov.uk/ontology/ies-geospatial1#> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix iso8601: <http://iso8601.iso.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:osid_53236cb8-9402-40ef-942d-f752df3dea11 a building:OSID ;
+    ies:hasRepresentationValue "53236cb8-9402-40ef-942d-f752df3dea11".
+
+ex:Fairwinds a building:Building,
+                blg-class:BuildingComplete,
+                blg-class:ResidentialStructure,
+                blg-class:StandaloneBuilding ;
+    rdfs:label "The multi-home building known as Fairwinds in Franklyn Drive; Exeter" ;
+    geo:hasGeometry [ 
+        a geo:Geometry;
+        geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/27700> POLYGON((290692.95 91519.05,290700.043 91523.487,290697.638 91527.335,290702.637 91530.459,290705.042 91526.611,290715.65 91533.2,290717.349 91530.472,290718.845 91531.404,290720.837 91528.206,290719.341 91527.274,290720.85 91524.85,290712.95 91519.9,290711.686 91521.965,290704.934 91517.696,290706.35 91515.45,290707.776 91513.168,290702.62 91509.946,290701.194 91512.227,290700.776 91511.966,290700.338 91511.692,290698.35 91510.45,290692.95 91519.05))" ;
+    ] ;
+    ies:isIdentifiedBy ex:osid_53236cb8-9402-40ef-942d-f752df3dea11 .
+
+ex:osid_2901170d a building:OSID ;
+    ies:hasRepresentationValue "2901170d-2243-411d-b1b5-1fb44d777ba7" .
+
+ex:Access_1_Fairwinds a blg-class:AccessPedestrianOnly, 
+                        blg-class:PublicAccess, 
+                        building:AtSurfaceLevel ;
+    rdfs:label "Access Point 1 at Fairwinds" ;
+    ies:isIdentifiedBy ex:osid_2901170d ;
+    ies:isPartOf ex:Fairwinds .
+
+ex:Ramp_On_Access_1_Fairwinds a building:Ramp ;
+    ies:isPartOf ex:Access_1_Fairwinds .
+
+ex:osid_53bbc04f-db04-45a9-8225-5efc2e4fb812 a building:OSID ;
+    ies:hasRepresentationValue "53bbc04f-db04-45a9-8225-5efc2e4fb812" .
+
+ex:Fairwinds_PrimarySite a env:Site ,
+                            blg-class:MedicalOrHealthStructure ;
+    rdfs:label "The primary site of Fairwinds" ;
+    ies:isIdentifiedBy ex:osid_53bbc04f-db04-45a9-8225-5efc2e4fb812 .
+
+ex:Fairwinds ies:isPartOf ex:Fairwinds_PrimarySite .
+
+ex:Fairwinds_Walling a blg-class:MasonryWalling ;
+    ies:isPartOf ex:Fairwinds .
+    
+# Instances for all 8 compass orientations using the provided areas (m²)
+
+ex:FairwindsRoofing a building:Roofing,
+                        blg-class:PitchedRoofing,
+                        blg-class:TileOrStoneOrSlateRoofing ;
+    rdfs:label "Fairwinds Roofing" ;
+    ies:isPartOf ex:Fairwinds .
+
+ex:FairwindsNorthFacingRoofing a blg-class:NorthFacingRoofing ;
+    ies:isPartOf ex:FairwindsRoofing ;
+    building:hasRoofingArea [
+        a ies:Area ;
+        qudt:hasUnit unit:M2 ;
+        qudt:numericValue "0.0"^^xsd:float 
+    ] .
+
+ex:FairwindsNorthEastFacingRoofing a blg-class:NorthEastFacingRoofing ;
+    ies:isPartOf ex:FairwindsRoofing ;
+    building:hasRoofingArea [
+        a ies:Area ;
+        qudt:hasUnit unit:M2 ;
+        qudt:numericValue "41.6"^^xsd:float 
+    ] .
+
+ex:FairwindsEastFacingRoofing a blg-class:EastFacingRoofing ;
+    ies:isPartOf ex:FairwindsRoofing ;
+    building:hasRoofingArea [
+        a ies:Area ;
+        qudt:hasUnit unit:M2 ;
+        qudt:numericValue "0.0"^^xsd:float 
+    ] .
+
+ex:FairwindsSouthEastFacingRoofing a blg-class:SouthEastFacingRoofing ;
+    ies:isPartOf ex:FairwindsRoofing ;
+    building:hasRoofingArea [
+        a ies:Area ;
+        qudt:hasUnit unit:M2 ;
+        qudt:numericValue "129.9"^^xsd:float 
+    ] .
+
+ex:FairwindsSouthFacingRoofing a blg-class:SouthFacingRoofing ;
+    ies:isPartOf ex:FairwindsRoofing ;
+    building:hasRoofingArea [
+        a ies:Area ;
+        qudt:hasUnit unit:M2 ;
+        qudt:numericValue "0.0"^^xsd:float 
+    ] .
+
+ex:FairwindsSouthWestFacingRoofing a blg-class:SouthWestFacingRoofing ;
+    ies:isPartOf ex:FairwindsRoofing ;
+    building:hasRoofingArea [
+        a ies:Area ;
+        qudt:hasUnit unit:M2 ;
+        qudt:numericValue "15.1"^^xsd:float 
+    ] .
+
+ex:FairwindsWestFacingRoofing a blg-class:WestFacingRoofing ;
+    ies:isPartOf ex:FairwindsRoofing ;
+    building:hasRoofingArea [
+        a ies:Area ;
+        qudt:hasUnit unit:M2 ;
+        qudt:numericValue "12.0"^^xsd:float 
+    ] .
+
+ex:FairwindsNorthWestFacingRoofing a blg-class:NorthWestFacingRoofing ;
+    ies:isPartOf ex:FairwindsRoofing ;
+    building:hasRoofingArea [
+        a ies:Area ;
+        qudt:hasUnit unit:M2 ;
+        qudt:numericValue "131.0"^^xsd:float 
+    ] .
+
+# #####################################  Age Period #########################
+iso8601:1979-12-31 a ies:ParticularPeriod ;
+    ies:isRepresentedAs [
+        a ies:Representation ;
+        ies:representationValue "1979-12-31"^^xsd:date
+    ] .
+
+iso8601:1960-01-01 a ies:ParticularPeriod ;
+    ies:isRepresentedAs [
+        a ies:Representation ;
+        ies:representationValue "1960-01-01"^^xsd:date
+    ] .
+
+ex:P_1960-1979 a ies:ArbitraryPeriod ;
+    rdfs:label "1960-1979" ;
+    ies:endsIn iso8601:1979-12-31 ;
+    ies:startsIn iso8601:1960-01-01 .
+
+ex:FairwindsConstructed a ies:Created ;
+    ies:inPeriod ex:P_1960-1979 ;
+    ies:isStateOf ex:Fairwinds .

@@ -1,0 +1,27 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "ClassOfClassOfElement" << (C,#ccccff) rdfsClass >> #34ebd6;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env {
+class "CountableKindOfQuantity" << (C,#ccccff) rdfsClass >> #34ebd6;text:000000
+class "ClassOfQuantity" << (C,#ccccff) rdfsClass >> #34ebd6;text:000000
+class "ClassOfCharacteristic" << (C,#ccccff) rdfsClass >> #34ebd6;text:000000
+class "KindOfQuantity" << (C,#ccccff) rdfsClass >> #34ebd6;text:000000
+note bottom of "CountableKindOfQuantity": 'label:\nCountable Kind Of Quantity'
+note bottom of "CountableKindOfQuantity": 'comment:\n`Kind Of Quantity` that has countable magnitudes Note\nMembers of a `Countable Kind Of Quantity` can be identified\nby integers.'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Thing" -[#blue]up-|> "Resource"
+"CountableKindOfQuantity" -[#blue]up-|> "KindOfQuantity"
+"ClassOfQuantity" -[#blue]up-|> "ClassOfCharacteristic"
+"ClassOfCharacteristic" -[#blue]up-|> "ClassOfClassOfElement"
+"ClassOfClassOfElement" -[#blue]up-|> "Thing"
+"KindOfQuantity" -[#blue]up-|> "ClassOfQuantity"
+
+hide members
+@enduml

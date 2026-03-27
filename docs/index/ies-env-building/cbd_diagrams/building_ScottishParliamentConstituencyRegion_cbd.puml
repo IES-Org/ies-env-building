@@ -1,0 +1,38 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "ConstituencyRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "DevolvedParliamentConstituencyRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ScottishParliamentConstituencyRegion" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "ScottishParliamentConstituencyRegion": 'label:\nScottish Parliament Constituency Region'
+note bottom of "ScottishParliamentConstituencyRegion": 'comment:\nA `building:ConstituencyRegion` that is instituting for\nelecting one member of the Scottish Parliament in each\nScottish Parliament election'
+}
+package ies {
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"RegionOfCountry" -[#blue]up-|> "Location"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "LocationState"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Entity"
+"DevolvedParliamentConstituencyRegion" -[#blue]up-|> "ConstituencyRegion"
+"ConstituencyRegion" -[#blue]up-|> "RegionOfCountry"
+"State" -[#blue]up-|> "Element"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"ScottishParliamentConstituencyRegion" -[#blue]up-|> "DevolvedParliamentConstituencyRegion"
+
+hide members
+@enduml

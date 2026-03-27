@@ -1,0 +1,36 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-classification {
+class "UtilitiesAndEnvironmentalProtectionStructure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "UtilitiesAndEnvironmentalProtectionStructure": 'comment:\nA `ies:Structure` that is primarily used for utilities or\nenvironmental protection purposes, such as water treatment\nplants, power stations, or waste management facilities.'
+note bottom of "UtilitiesAndEnvironmentalProtectionStructure": 'label:\nUtilities And Environmental Protection Structure'
+}
+package ies {
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env {
+class "Structure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "StructureState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+"UtilitiesAndEnvironmentalProtectionStructure" -[#red]up-> "ClassOfStructureByUse" : <<rdfType>>
+"UtilitiesAndEnvironmentalProtectionStructure" -[#blue]up-|> "Structure"
+"State" -[#blue]up-|> "Element"
+"Structure" -[#blue]up-|> "StructureState"
+"Thing" -[#blue]up-|> "Resource"
+"StructureState" -[#blue]up-|> "State"
+"Element" -[#blue]up-|> "Thing"
+"Entity" -[#blue]up-|> "Element"
+"Structure" -[#blue]up-|> "Entity"
+
+hide members
+@enduml
