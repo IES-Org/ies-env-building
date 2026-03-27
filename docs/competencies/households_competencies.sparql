@@ -91,7 +91,7 @@ WHERE {
    ?building ies:inPeriod ex:2020_2024 .
    ?member ies:isStateOf ?person_state .
    ?person_state a ?age_group .
-   ?age_group a ies:ClassOfPersonStateByAge .
+   ?age_group a env:ClassOfPersonStateByAge .
 }
 
 # 8. How many members were in the household who resided at 158 Constable Avenue from 2020 to 2024?
@@ -111,7 +111,7 @@ WHERE {
 SELECT ?number_of_children
 WHERE {
    ?children_class a ies:FiniteClassOfElement .
-   ?children_class rdfs:subClassOf ies:Child .
+   ?children_class rdfs:subClassOf env:Child .
    ?children_class rdfs:subClassOf ?members_class .
    ?members_class env:eachMemberIsPartOf ?household .
    ?household ies:inPeriod ex:2020_2024 .
