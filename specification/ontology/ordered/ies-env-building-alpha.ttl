@@ -1,13 +1,14 @@
-PREFIX building: <http://informationexchangestandard.org/ont/ies/env/building/>
-PREFIX dcterms: <http://purl.org/dc/terms/>
-PREFIX ies: <http://informationexchangestandard.org/ont/ies/common/>
-PREFIX owl: <http://www.w3.org/2002/07/owl#>
-PREFIX qudt: <http://qudt.org/schema/qudt/>
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
-PREFIX vann: <http://purl.org/vocab/vann/>
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+@PREFIX building: <http://informationexchangestandard.org/ont/ies/env/building/> .
+@PREFIX dcterms: <http://purl.org/dc/terms/> .
+@PREFIX env: <http://informationexchangestandard.org/ont/ies/env/> .
+@PREFIX ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@PREFIX owl: <http://www.w3.org/2002/07/owl#> .
+@PREFIX qudt: <http://qudt.org/schema/qudt/> .
+@PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@PREFIX skos: <http://www.w3.org/2004/02/skos/core#> .
+@PREFIX vann: <http://purl.org/vocab/vann/> .
+@PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <http://informationexchangestandard.org/ont/ies/env/building/>
     a owl:Ontology ;
@@ -17,6 +18,15 @@ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
     owl:versionInfo "1.0.0-rc2" ;
     vann:preferredNamespacePrefix "building" ;
     vann:preferredNamespaceUri "http://informationexchangestandard.org/ont/ies/env/building/" .
+
+<http://informationexchangestandard.org/ont/ies/env/>
+    a owl:Ontology ;
+    dcterms:modified "2026-01-29"^^xsd:date ;
+    dcterms:title "IES Domain Ontology - extensions to IES common to support building and other NDT domains"@en-gb ;
+    owl:versionIRI <http://informationexchangestandard.org/ont/ies/extension/1.0.0-rc2> ;
+    owl:versionInfo "1.0.0-rc2" ;
+    vann:preferredNamespacePrefix "ies-ext" ;
+    vann:preferredNamespaceUri "http://informationexchangestandard.org/ont/ies/extension/" .
 
 building:AboveSurfaceLevel
     a rdfs:Class ;
@@ -45,9 +55,9 @@ building:AirSourceHeatPump
 
 building:AirTightnessTestValue
     a rdfs:Class ;
-    rdfs:comment "An `ies:QuantityValue` that is the result of an air tightness test of a `building:Envelope`."@en-gb ;
+    rdfs:comment "An `env:QuantityValue` that is the result of an air tightness test of a `building:Envelope`."@en-gb ;
     rdfs:label "Air Tightness Test Value"@en-gb ;
-    rdfs:subClassOf ies:QuantityValue .
+    rdfs:subClassOf env:QuantityValue .
 
 building:AirTrafficControlTower
     a rdfs:Class ;
@@ -59,7 +69,7 @@ building:AnimalTreatmentSite
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a facility providing veterinary medical treatment and care for animals."@en-gb ;
     rdfs:label "Animal Treatment Site"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature ;
+    rdfs:subClassOf env:ArtificialFeature ;
     skos:altLabel "Veterinary Hospital"@en-gb .
 
 building:AnthraciteFlow
@@ -80,13 +90,13 @@ building:Arch
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a curved structural element spanning an opening and bearing load from above."@en-gb ;
     rdfs:label "Arch"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:Archway
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a roofed passage opening formed within a Structure allowing vehicular passage."@en-gb ;
     rdfs:label "Archway"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:AssemblyConstituencyRegion
     a rdfs:Class ;
@@ -178,7 +188,7 @@ building:Barrier
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that obstructs, directs, or controls movement of people, vehicles, or animals."@en-gb ;
     rdfs:label "Barrier"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:Basement
     a rdfs:Class ;
@@ -240,7 +250,7 @@ building:BiomassPowerFacility
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that contains facilities for generating electricity from biomass materials such as wood, agricultural residues, or organic waste."@en-gb ;
     rdfs:label "Biomass Power Facility"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature ;
+    rdfs:subClassOf env:ArtificialFeature ;
     skos:altLabel "Biomass Power Station"@en-gb .
 
 building:BituminousCoalFlow
@@ -267,13 +277,13 @@ building:BoreHole
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that encloses a drilled hole used to extract substances such as water, oil, or gas."@en-gb ;
     rdfs:label "Bore Hole"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:Bridge
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is built to span a physical obstacle, such as a river, valley, or road, providing a passage for pedestrians, vehicles, or utilities."@en-gb ;
     rdfs:label "Bridge"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:BritishOverseasTerritory
     a rdfs:Class ;
@@ -287,7 +297,7 @@ building:Building
     rdfs:comment "An `ies:ArtificialFeature` that is a permanent or semi-permanent construction with walls and a roof, intended for human occupation, use, or shelter. A Building is a coherent physical structure that exists independently, typically identified by a discrete footprint and address. A Building may contain one or more BuildingUnits (such as flats, offices, or retail units) and is bounded by an Envelope that separates its internal Spaces from the external environment. A Building persists through changes to its parts (renovation, extension, partial demolition) as long as continuity of identity is maintained. Examples include: a detached residential house; a Victorian terrace building containing multiple flats; a mixed-use building with retail and residential units."@en-gb ;
     rdfs:label "ies-env-building"@en-gb ;
     rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuilding> ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:BuildingInternalDivision
     a rdfs:Class ;
@@ -308,13 +318,13 @@ building:BuildingUnit
     ies:powertype building:ClassOfBuildingUnit ;
     rdfs:comment "An `ies:ArtificialFeature` that is a discrete, functionally independent subdivision of a Building capable of separate occupation or use. A BuildingUnit represents a distinct tenancy, ownership, or functional area within a larger Building structure. Each BuildingUnit has its own Envelope that defines its physical boundaries, which may intersect with the Building's Envelope and with the Envelopes of adjacent BuildingUnits. Common examples include residential flats, individual offices within an office building, retail units within a shopping centre, and hotel rooms. A BuildingUnit is distinguished from a Space by its functional independence - it typically has its own access, services, and can be separately let, sold, or occupied. Examples include: a first-floor flat with self-contained facilities; a ground-floor retail unit with separate street entrance; an office suite leased to a single tenant."@en-gb ;
     rdfs:label "Building Unit"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:BusStation
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that contains facilities for bus services including bays, waiting areas, and passenger amenities."@en-gb ;
     rdfs:label "Bus Station"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:CO2Emission
     a rdfs:Class ;
@@ -371,7 +381,7 @@ building:ChildrensNursery
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a nursery or early years educational facility for children below primary school age."@en-gb ;
     rdfs:label "Children's Nursery"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature ;
+    rdfs:subClassOf env:ArtificialFeature ;
     skos:altLabel "Pre-School"@en-gb .
 
 building:CivilParish
@@ -728,7 +738,7 @@ building:CommunityCentre
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that contains facilities for community gatherings, meetings, and activities."@en-gb ;
     rdfs:label "Community Centre"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:CommunityHeatPump
     a rdfs:Class ;
@@ -807,7 +817,7 @@ building:Crematorium
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that contains facilities for the cremation of human remains and associated memorial services."@en-gb ;
     rdfs:label "Crematorium"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:CrownDependency
     a rdfs:Class ;
@@ -916,7 +926,7 @@ building:DoorWork
     ies:powertype building:ClassOfDoorWork ;
     rdfs:comment "\n    An `ies:ArtificialFeature` that is an arrangement of building materials, usually discontinuous, whose primary function is to\n    provide controlled access (ingress and egress) to and from enclosed Spaces. DoorWork includes door leaves, frames,\n    and associated hardware that allow the access point to be opened and closed. This includes external doors\n    (providing access from outside), internal doors (between spaces), and fire doors (providing compartmentalisation).\n\n    Glazed doors are classified as DoorWork (not Glazing) because their primary function is access control rather than\n    light transmission, though they may also be classified by glazing properties using the ClassOfDoorWork hierarchy.\n\n    Examples include: the external doors of a dwelling (front, back, side entrances); fire doors on a commercial floor\n    plate providing compartmentalisation; internal doors throughout a residential unit separating rooms.\n    "@en-gb ;
     rdfs:label "Door Work"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:ECOSupplier
     a rdfs:Class ;
@@ -1003,7 +1013,7 @@ building:ElectricitySubStation
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that contains electrical infrastructure for transforming and distributing electrical power."@en-gb ;
     rdfs:label "Electricity Sub Station"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:ElectricitySupplySystem
     a rdfs:Class ;
@@ -1015,14 +1025,14 @@ building:ElectricitySupportPole
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a pole used to support overhead electricity distribution lines, typically at lower voltages than pylons. Corresponds to OS NGD 'Electricity Support Pole' and 'Electricity Support Poles' classifications in the str-fts-structurepoint-1 collection."@en-gb ;
     rdfs:label "Electricity Support Pole"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature ;
+    rdfs:subClassOf env:ArtificialFeature ;
     skos:altLabel "Electricity Pole"@en-gb .
 
 building:ElectricityTransmissionLine
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` comprising conductors and supporting infrastructure used for the bulk transmission of electrical power at high voltages over long distances. Corresponds to OS NGD 'Electricity Transmission Lines' classification in the str-fts-structureline-1 collection."@en-gb ;
     rdfs:label "Electricity Transmission Line"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:Elevator
     a rdfs:Class ;
@@ -1046,7 +1056,7 @@ building:EnclosedSpace
     a rdfs:Class ;
     rdfs:comment "An `ies:Space` that is completely bounded by physical elements (for example walls, floors, ceilings, roofs, doors, or windows) such that it is environmentally separated from surrounding spaces or the exterior."@en-gb ;
     rdfs:label "Enclosed Space"@en-gb ;
-    rdfs:subClassOf ies:Space .
+    rdfs:subClassOf env:Space .
 
 building:EnergyCarrierFlow
     a rdfs:Class ;
@@ -1071,7 +1081,7 @@ building:EnergyPerformanceBand
     a rdfs:Class ;
     rdfs:comment "An `ies:QuantityRange` that is the assessed energy performance band of a `building:BuildingUnit` "@en-gb ;
     rdfs:label "Energy Performance Band"@en-gb ;
-    rdfs:subClassOf ies:QuantityRange .
+    rdfs:subClassOf env:QuantityRange .
 
 building:EnergyPerformanceCertificate
     a rdfs:Class ;
@@ -1128,7 +1138,7 @@ building:Envelope
     ies:powertype building:ClassOfEnvelope ;
     rdfs:comment "An `ies:ArtificialFeature` that is the physical boundary separating the internal Spaces of a Building or BuildingUnit from the external environment or from adjacent spaces. An Envelope is composed of various built elements including Walling, Roofing, Flooring, Flooring-CeilingWork, Glazing, and DoorWork, which are related to the Envelope using `ies:isPartOf`. An Envelope defines the thermal, acoustic, and weather boundary of the enclosed space. Every Building has an Envelope; every BuildingUnit within a Building also has its own Envelope. These Envelopes may intersect (represented using ies:Crossing), particularly where BuildingUnits share party walls or where exterior walls of a BuildingUnit are also part of the Building's Envelope"@en-gb ;
     rdfs:label "Envelope"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:EnvironmentalImpactRatingCalculation
     a rdfs:Class ;
@@ -1138,9 +1148,9 @@ building:EnvironmentalImpactRatingCalculation
 
 building:EnvironmentalImpactRatingValue
     a rdfs:Class ;
-    rdfs:comment "An `ies:QuantityValue` that is the rating of the environmental impact assessed by the UK EPC assessment process."@en-gb ;
+    rdfs:comment "An `env:QuantityValue` that is the rating of the environmental impact assessed by the UK EPC assessment process."@en-gb ;
     rdfs:label "Environmental Impact Rating"@en-gb ;
-    rdfs:subClassOf ies:QuantityValue .
+    rdfs:subClassOf env:QuantityValue .
 
 building:EstimateCO2Emission
     a rdfs:Class ;
@@ -1200,20 +1210,20 @@ building:Farmyard
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is the central working area of a farm, typically containing agricultural buildings, storage facilities, and livestock enclosures."@en-gb ;
     rdfs:label "Farmyard"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:FillingStation
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that contains facilities for dispensing motor vehicle fuels such as petrol or diesel."@en-gb ;
     rdfs:label "Filling Station"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature ;
+    rdfs:subClassOf env:ArtificialFeature ;
     skos:altLabel "Petrol Station"@en-gb .
 
 building:FireStation
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that contains fire and rescue service facilities including vehicle storage, equipment, and crew accommodation."@en-gb ;
     rdfs:label "Fire Station"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:Fireplace
     a rdfs:Class ;
@@ -1225,33 +1235,33 @@ building:Fishery
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that contains facilities for fish farming, aquaculture, or commercial fishing operations."@en-gb ;
     rdfs:label "Fishery"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:FloatingArtificialFeature
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is situated upon the surface of water."@en-gb ;
     rdfs:label "Floating Structure"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:Flooring
     a rdfs:Class ;
     ies:powertype building:ClassOfFlooring ;
     rdfs:comment "\n    An `ies:ArtificialFeature` that is an arrangement of building materials, possibly discontinuous, that forms the lowermost\n    physical boundary of an Envelope, providing a surface to support loads and walk upon. Flooring separates and\n    protects the Spaces above from the ground, external air, or unoccupied voids below. Flooring is distinguished from\n    Flooring-CeilingWork in that there is no other occupied Building or BuildingUnit below it.\n\n    Examples include: solid concrete flooring laid directly on the ground; suspended timber flooring over a ventilated\n    crawl space; insulated flooring above an unheated garage or cellar.\n    "@en-gb ;
     rdfs:label "Flooring"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:Flooring-CeilingWork
     a rdfs:Class ;
     ies:powertype building:ClassOfFlooring-CeilingWork ;
     rdfs:comment "\n    An `ies:ArtificialFeature` that is an arrangement of building materials, possibly discontinuous, forming a shared physical\n    boundary between vertically adjacent Spaces. It provides both a floor surface (for the Space above) and a ceiling\n    surface (for the Space below). Unlike Flooring or Roofing, which bound an Envelope against the external\n    environment, Flooring-CeilingWork is simultaneously part of two or more Envelopes - those of the Building or\n    BuildingUnit above and those below.\n\n    Examples include: the reinforced concrete slab between a ground-floor shop and first-floor flat; timber joist\n    floor/ceiling between stacked flats in a converted house; acoustic-rated flooring-ceiling assembly separating\n    vertically adjacent apartments.\n    "@en-gb ;
     rdfs:label "Flooring-Ceiling Work"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:FogHorn
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that contains apparatus to emit loud warning sounds in conditions of reduced visibility near navigable waters."@en-gb ;
     rdfs:label "Fog Horn"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:FossilElectricityFlow
     a
@@ -1267,7 +1277,7 @@ building:FossilFuelPowerFacility
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that contains facilities for generating electricity from fossil fuels such as coal, oil, or natural gas."@en-gb ;
     rdfs:label "Fossil Fuel Power Facility"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature ;
+    rdfs:subClassOf env:ArtificialFeature ;
     skos:altLabel
         "Coal Power Station"@en-gb ,
         "Oil Fired Power Generation Complex"@en-gb .
@@ -1282,19 +1292,19 @@ building:FurtherEducationCollege
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a facility for post-16 education and vocational training."@en-gb ;
     rdfs:label "Further Education College"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:Gantry
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is an elevated framework supported on legs designed to carry loads or equipment such as signals, pipes or tackle."@en-gb ;
     rdfs:label "Gantry"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:GasDistributionFacility
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that contains infrastructure for the distribution of natural gas to consumers, including pressure reduction stations and metering equipment."@en-gb ;
     rdfs:label "Gas Distribution Facility"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature ;
+    rdfs:subClassOf env:ArtificialFeature ;
     skos:altLabel "Gas Distribution Complex"@en-gb .
 
 building:GasPortableHeater
@@ -1314,7 +1324,7 @@ building:Gate
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that provides a hinged, sliding, or otherwise movable closure to control passage through an opening in a fence, wall, or similar boundary."@en-gb ;
     rdfs:label "Gate"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:GeopoliticalDependency
     a rdfs:Class ;
@@ -1337,7 +1347,7 @@ building:Glazing
     ies:powertype building:ClassOfGlazing ;
     rdfs:comment "\n    An `ies:ArtificialFeature` that is an arrangement of building materials, usually discontinuous, where transparency or\n    translucency is the primary functional characteristic. Glazing admits natural light into enclosed Spaces while\n    providing protection from the external environment. This includes windows, glazed doors, skylights, and glazed\n    curtain walls.\n\n    The distinction between Glazing and Walling is determined by primary function: where the dominant purpose is light\n    transmission, the extent is Glazing; where the dominant purpose is enclosure with incidental glazed openings, the\n    extent is Walling. Glazed doors are classified as DoorWork (not Glazing) because their primary function is access\n    control.\n\n    Examples include: double-glazed windows throughout a residential dwelling; a glazed curtain wall façade on an\n    office building; roof lights and skylights in a warehouse.\n    "@en-gb ;
     rdfs:label "Glazing"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:GreenhouseGasEmission
     a rdfs:Class ;
@@ -1436,7 +1446,7 @@ building:Hospital
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a healthcare facility providing medical treatment, emergency care, surgical procedures, and related health services."@en-gb ;
     rdfs:label "Hospital"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:HotWaterSupplySystem
     a rdfs:Class ;
@@ -1448,7 +1458,7 @@ building:Hotel
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a commercial accommodation facility providing lodging and related hospitality services."@en-gb ;
     rdfs:label "Hotel"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:Household
     a rdfs:Class ;
@@ -1526,7 +1536,7 @@ building:IndustrialPark
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a designated area containing industrial and manufacturing facilities, typically with shared infrastructure and services."@en-gb ;
     rdfs:label "Industrial Park"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature ;
+    rdfs:subClassOf env:ArtificialFeature ;
     skos:altLabel "Industrial Estate"@en-gb .
 
 building:InstallAirSourceHeatPump
@@ -1645,7 +1655,7 @@ building:LifeboatStation
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that contains facilities for launching and maintaining lifeboats for maritime rescue operations."@en-gb ;
     rdfs:label "Lifeboat Station"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:Lighthouse
     a rdfs:Class ;
@@ -1685,7 +1695,7 @@ building:LychGate
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a roofed gateway typically at the entrance to a churchyard."@en-gb ;
     rdfs:label "Lych Gate"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:MainsGasSupply
     a rdfs:Class ;
@@ -1758,7 +1768,7 @@ building:MobileHome
     rdfs:comment "\nAn `ies:ArtificialFeature` that, in UK law, is a prefabricated structure that is capable of being\nmoved and is used as a residence. To be legally classed as a mobile home, it must meet specific\nrequirements under the Caravan Sites and Control of Development Act 1960 and the Mobile Homes Act 1983.\n"@en-gb ;
     rdfs:label "Mobile Home"@en-gb ;
     rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/1983/34/contents> ;
-    rdfs:subClassOf ies:ArtificialFeature ;
+    rdfs:subClassOf env:ArtificialFeature ;
     skos:altLabel
         "Park Home"@en-gb ,
         "Static Caravan"@en-gb .
@@ -1773,7 +1783,7 @@ building:Mortuary
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that contains facilities for the temporary storage and preparation of deceased persons prior to burial or cremation."@en-gb ;
     rdfs:label "Mortuary"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:MultistoreyCarPark
     a rdfs:Class ;
@@ -1863,15 +1873,15 @@ building:NuclearElectricityFlow
 
 building:NumberOfOccupants
     a rdfs:Class ;
-    rdfs:comment "An `ies:QuantityValue` that is the number of occupants in a `building:BuildingUnit`."@en-gb ;
+    rdfs:comment "An `env:QuantityValue` that is the number of occupants in a `building:BuildingUnit`."@en-gb ;
     rdfs:label "Number of Occupants"@en-gb ;
-    rdfs:subClassOf ies:QuantityValue .
+    rdfs:subClassOf env:QuantityValue .
 
 building:NursingHome
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a residential care facility providing accommodation and nursing care for elderly or infirm persons."@en-gb ;
     rdfs:label "Nursing Home"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:OSID
     a rdfs:Class ;
@@ -1901,9 +1911,9 @@ building:OpenGrassland
 
 building:OpenSpace
     a rdfs:Class ;
-    rdfs:comment "A `ies:Space` that is openly exposed to the environment (for example courtyards, external terraces, or open decks)."@en-gb ;
+    rdfs:comment "A `env:Space` that is openly exposed to the environment (for example courtyards, external terraces, or open decks)."@en-gb ;
     rdfs:label "Open Space"@en-gb ;
-    rdfs:subClassOf ies:Space .
+    rdfs:subClassOf env:Space .
 
 building:OverhangingBuildingEdge
     a rdfs:Class ;
@@ -1920,9 +1930,9 @@ building:Pagoda
 
 building:PartiallyEnclosedSpace
     a rdfs:Class ;
-    rdfs:comment "A `ies:Space` that is bounded or enclosed on some sides by physical elements but remains open on at least one significant side (for example verandas, carports, or arcades)."@en-gb ;
+    rdfs:comment "A `env:Space` that is bounded or enclosed on some sides by physical elements but remains open on at least one significant side (for example verandas, carports, or arcades)."@en-gb ;
     rdfs:label "Partially Enclosed Space"@en-gb ;
-    rdfs:subClassOf ies:Space .
+    rdfs:subClassOf env:Space .
 
 building:PartlyRenewableEnergyCarrierFlow
     a
@@ -1943,13 +1953,13 @@ building:Pergola
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a colonnaded passage supporting a trellised roof intended for planting."@en-gb ;
     rdfs:label "Pergola"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:Pier
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a raised platform structure extending from the shore over water, used for mooring boats, fishing, or as a promenade. Corresponds to OS NGD 'Pier' classification in the str-fts-compoundstructure-2 collection."@en-gb ;
     rdfs:label "Pier"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:PoliceCallBox
     a rdfs:Class ;
@@ -1986,13 +1996,13 @@ building:PrimarySchool
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is an educational facility for primary education, typically for children aged 4-11 years."@en-gb ;
     rdfs:label "Primary School"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:PublicCarPark
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that provides parking facilities for vehicles available to the public."@en-gb ;
     rdfs:label "Public Car Park"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature ;
+    rdfs:subClassOf env:ArtificialFeature ;
     skos:altLabel "Car Park"@en-gb .
 
 building:PublicParkOrGarden
@@ -2005,13 +2015,13 @@ building:Pylon
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a tall lattice tower used to support overhead electricity transmission lines. Part of the electricity transmission network infrastructure. Corresponds to OS NGD 'Electricity Pylon' classification in the str-fts-structure-3 collection."@en-gb ;
     rdfs:label "Pylon"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:Quay
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a solid wharf or platform along a waterfront for loading and unloading vessels."@en-gb ;
     rdfs:label "Quay"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:RadiantHeatingSystem
     a rdfs:Class ;
@@ -2041,14 +2051,14 @@ building:RailwayStation
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that contains facilities for passenger rail services including platforms, ticket offices, and waiting areas."@en-gb ;
     rdfs:label "Railway Station"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:Ramp
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that provides an inclined surface for pedestrian or vehicular movement between different elevations, facilitating accessibility or transport."@en-gb ;
     rdfs:label "Ramp"@en-gb ;
     rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcRamp> ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:RdSAP
     a rdfs:Class ;
@@ -2114,7 +2124,7 @@ building:RoofedChimney
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a flue or chimney provided with a protective roof or capping."@en-gb ;
     rdfs:label "Roofed Chimney"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:RoofedClockTower
     a rdfs:Class ;
@@ -2126,25 +2136,25 @@ building:RoofedLeat
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a watercourse enclosed by a conventional roof, conveying water for processes."@en-gb ;
     rdfs:label "Roofed Leat"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:RoofedOutfall
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a roofed channel or structure used to discharge liquids to a receiving water body."@en-gb ;
     rdfs:label "Roofed Outfall"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:RoofedShaft
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that encloses the vertical or near‑vertical entrance to a mine."@en-gb ;
     rdfs:label "Roofed Shaft"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:RoofedStorageTank
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a tank with a roof or cover used for storing liquids or other materials. Corresponds to OS NGD 'Roofed Storage Tank' classification in the str-fts-structure-3 collection."@en-gb ;
     rdfs:label "Roofed Storage Tank"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:RoofedTower
     a rdfs:Class ;
@@ -2163,7 +2173,7 @@ building:Roofing
     ies:powertype building:ClassOfRoofing ;
     rdfs:comment "\n    An `ies:ArtificialFeature` that is an arrangement of building materials, possibly discontinuous, that forms the uppermost\n    physical boundary of an Envelope, covering the Spaces below and protecting them from the external environment\n    (atmospheric agents, precipitation, solar radiation, etc.). Roofing is distinguished from Flooring-CeilingWork in\n    that it is directly exposed to the external environment above, rather than forming a shared boundary with another\n    Building or BuildingUnit.\n\n    Examples include: the pitched, tiled roofing of a detached house; flat roofing with waterproof membrane on a\n    commercial building; thatched roofing of a traditional cottage.\n    "@en-gb ;
     rdfs:label "Roofing"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:Room
     a rdfs:Class ;
@@ -2179,9 +2189,9 @@ building:SAPRatingCalculation
 
 building:SAPRatingValue
     a rdfs:Class ;
-    rdfs:comment "A `ies:QuantityValue` that is the result of the SAP Rating Calculation"@en-gb ;
+    rdfs:comment "A `env:QuantityValue` that is the result of the SAP Rating Calculation"@en-gb ;
     rdfs:label "SAP Rating Value"@en-gb ;
-    rdfs:subClassOf ies:QuantityValue ;
+    rdfs:subClassOf env:QuantityValue ;
     skos:altLabel "Current SAP Score"@en-gb .
 
 building:ScottishCouncilArea
@@ -2206,7 +2216,7 @@ building:SecondarySchool
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is an educational facility for secondary education, typically for students aged 11-18 years."@en-gb ;
     rdfs:label "Secondary School"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:SeneddConstituencyRegion
     a rdfs:Class ;
@@ -2218,7 +2228,7 @@ building:Sepulchre
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is built to receive and enclose the body of the dead, serving as a place of burial and remembrance."@en-gb ;
     rdfs:label "Sepulchre"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:SevereWindDrivenRainLocation
     a rdfs:Class ;
@@ -2230,13 +2240,13 @@ building:Shelter
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that provides cover for people against weather or adverse conditions."@en-gb ;
     rdfs:label "Shelter"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:ShelteredSpace
     a rdfs:Class ;
-    rdfs:comment "A `ies:Space` that is primarily defined by overhead cover providing protection from environmental agents (for example a canopy, undercroft, or covered entrance) while potentially remaining open at the sides."@en-gb ;
+    rdfs:comment "A `env:Space` that is primarily defined by overhead cover providing protection from environmental agents (for example a canopy, undercroft, or covered entrance) while potentially remaining open at the sides."@en-gb ;
     rdfs:label "Sheltered Space"@en-gb ;
-    rdfs:subClassOf ies:Space .
+    rdfs:subClassOf env:Space .
 
 building:SignalBox
     a rdfs:Class ;
@@ -2254,7 +2264,7 @@ building:Slipway
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a sloping surface leading down to water, used for launching and retrieving boats or ships. Corresponds to OS NGD 'Slipway' classification in the lnd-fts-land-3 collection."@en-gb ;
     rdfs:label "Slipway"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:SmokelessCoalFlow
     a
@@ -2284,7 +2294,7 @@ building:SolarPowerFacility
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that contains photovoltaic arrays or solar thermal equipment for electricity generation."@en-gb ;
     rdfs:label "Solar Power Facility"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:SovereignCountry
     a rdfs:Class ;
@@ -2296,13 +2306,13 @@ building:SpectatorAccommodation
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that provides seating and/or standing space for spectators at events."@en-gb ;
     rdfs:label "Spectator Accommodation"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:SportsGround
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that contains facilities for outdoor sports activities including playing fields, pitches, and associated amenities."@en-gb ;
     rdfs:label "Sports Ground"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:Spouse
     a rdfs:Class ;
@@ -2314,14 +2324,14 @@ building:Stadium
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a large sports venue with tiered seating for spectators."@en-gb ;
     rdfs:label "Stadium"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:StairCase
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` consisting of a flight or series of flights of steps, with or without landings, designed to allow passage between different elevations within or between structures."@en-gb ;
     rdfs:label "Staircase"@en-gb ;
     rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcStair> ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:Stand
     a rdfs:Class ;
@@ -2346,20 +2356,20 @@ building:Step
     rdfs:comment "An `ies:ArtificialFeature` that forms part of a stair or other structure, intended for ascending or descending between different elevations."@en-gb ;
     rdfs:label "Step"@en-gb ;
     rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcStairFlight> ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:Storey
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a (primarily) horizontal slice of a `building:Building` vertically delimited by structural boundaries such as floors and ceilings."@en ;
     rdfs:label "Storey"@en ;
     rdfs:seeAlso <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuildingStorey> ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:SupportedRoofedConveyor
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is an elevated, roofed conveyor installation for transporting materials."@en-gb ;
     rdfs:label "Supported Roofed Conveyor"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:TechnicalSystem
     a rdfs:Class ;
@@ -2398,7 +2408,7 @@ building:TelecommunicationsFacility
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that contains telecommunications infrastructure and equipment."@en-gb ;
     rdfs:label "Telecommunications Facility"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:TelecommunicationsMast
     a rdfs:Class ;
@@ -2410,7 +2420,7 @@ building:TelephoneExchange
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that contains telecommunications switching and routing equipment."@en-gb ;
     rdfs:label "Telephone Exchange"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:Tenant
     a rdfs:Class ;
@@ -2428,7 +2438,7 @@ building:TertiaryCollege
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a facility for higher education and university-level programmes."@en-gb ;
     rdfs:label "Tertiary College"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:TidalWaterbody
     a rdfs:Class ;
@@ -2446,13 +2456,13 @@ building:Tower
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is tall and vertically oriented, typically rising significantly above its surroundings, often serving purposes such as observation, defence, habitation, or communication."@en-gb ;
     rdfs:label "Tower"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:TravellingCrane
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that moves horizontally while lifting and lowering loads. Instead of being fixed in one spot, it travels along a defined path—typically rails, beams, or a runway—so it can serve a wide working area."@en-gb ;
     rdfs:label "Travelling Crane"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:TrustMarkAssessment
     a rdfs:Class ;
@@ -2488,13 +2498,13 @@ building:Tunnel
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is an underground or underwater passage excavated or constructed through ground or rock, used for transportation or utility conduits. Corresponds to OS NGD roadstructure value 'In Tunnel' and railway structure types."@en-gb ;
     rdfs:label "Tunnel"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:Turnstile
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that permits controlled, usually one-way, passage of individuals, typically for access control or fare collection."@en-gb ;
     rdfs:label "Turnstile"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:UDPRN
     a rdfs:Class ;
@@ -2575,7 +2585,7 @@ building:Underpass
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that provides a passage underneath a road, railway, or other obstacle. Corresponds to OS NGD 'Underpass' classification in the str-fts-compoundstructure-2 collection."@en-gb ;
     rdfs:label "Underpass"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:UnitaryAuthorityRegion
     a rdfs:Class ;
@@ -2635,20 +2645,20 @@ building:VehicleChargingSite
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that contains facilities for charging electric vehicles."@en-gb ;
     rdfs:label "Vehicle Charging Site"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature ;
+    rdfs:subClassOf env:ArtificialFeature ;
     skos:altLabel "EV Charging Station"@en-gb .
 
 building:VehicleDip
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that contains a sunken basin used for immersing vehicles in disinfectant solution."@en-gb ;
     rdfs:label "Vehicle Dip"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:VentilationShaft
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a vertical passage constructed to allow air flow to or from tunnels or underground spaces."@en-gb ;
     rdfs:label "Ventilation Shaft"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:VentilationSystem
     a rdfs:Class ;
@@ -2661,7 +2671,7 @@ building:Walling
     ies:powertype building:ClassOfWalling ;
     rdfs:comment "\n    An `ies:ArtificialFeature` that is a vertical or near-vertical arrangement of building materials, possibly discontinuous,\n    that forms the lateral boundaries of enclosed Spaces. Walling serves to enclose, divide, or protect internal spaces\n    from the external environment or from adjacent spaces. Unlike Glazing, walling is primarily opaque, though it may\n    incorporate openings or glazed sections.\n\n    Examples include: the exterior brick walling of a Victorian terrace; party walling shared between semi-detached\n    houses; internal partition walling dividing office spaces.\n    "@en-gb ;
     rdfs:label "Walling"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:Ward
     a rdfs:Class ;
@@ -2679,28 +2689,28 @@ building:WasteDisposal
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that contains facilities for the disposal or processing of waste materials."@en-gb ;
     rdfs:label "Waste Disposal"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature ;
+    rdfs:subClassOf env:ArtificialFeature ;
     skos:altLabel "Waste Disposal Site"@en-gb .
 
 building:WasteWaterTreatmentWorks
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that contains facilities for the treatment of wastewater and sewage."@en-gb ;
     rdfs:label "Waste Water Treatment Works"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature ;
+    rdfs:subClassOf env:ArtificialFeature ;
     skos:altLabel "Wastewater Treatment Site"@en-gb .
 
 building:WaterDistribution
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that contains infrastructure for the distribution of potable water."@en-gb ;
     rdfs:label "Water Distribution"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature ;
+    rdfs:subClassOf env:ArtificialFeature ;
     skos:altLabel "Water Distribution Site"@en-gb .
 
 building:WaterPumpingChamber
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that contains a void or chamber from which fresh water is pumped to regulate supply."@en-gb ;
     rdfs:label "Water Pumping Chamber"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:WaterSourceHeatPump
     a rdfs:Class ;
@@ -2718,7 +2728,7 @@ building:WaterTreatment
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that contains facilities for the extraction and treatment of water for potable supply."@en-gb ;
     rdfs:label "Water Treatment"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature ;
+    rdfs:subClassOf env:ArtificialFeature ;
     skos:altLabel "Water Treatment Site"@en-gb .
 
 building:Waterbody
@@ -2731,26 +2741,26 @@ building:Waterwheel
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a large wheel driven by flowing water to transmit mechanical power."@en-gb ;
     rdfs:label "Waterwheel"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:Weighbridge
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that houses apparatus for weighing vehicles and their loads."@en-gb ;
     rdfs:label "Weighbridge"@en-gb ;
     rdfs:seeAlso <https://www.gov.uk/find-licences/weighbridge-operator-certificate> ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:Weir
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a barrier built across a watercourse to control or divert flow."@en-gb ;
     rdfs:label "Weir"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:Well
     a rdfs:Class ;
     rdfs:comment "An `ies:ArtificialFeature` that is a constructed shaft or hole for extracting water from the ground."@en-gb ;
     rdfs:label "Well"@en-gb ;
-    rdfs:subClassOf ies:ArtificialFeature .
+    rdfs:subClassOf env:ArtificialFeature .
 
 building:WelshCommunityArea
     a rdfs:Class ;
@@ -2844,9 +2854,189 @@ building:Woodland
 
 building:Zone
     a rdfs:Class ;
-    rdfs:comment "A `ies:Space` identified for a particular analytical, regulatory, or management purpose (for example a thermal zone, fire zone, or occupancy zone). A building:Zone may coincide with one ies:Space, with part of a ies:Space, or with multiple ies:Spaces."@en-gb ;
+    rdfs:comment "A `env:Space` identified for a particular analytical, regulatory, or management purpose (for example a thermal zone, fire zone, or occupancy zone). A building:Zone may coincide with one ies:Space, with part of a ies:Space, or with multiple ies:Spaces."@en-gb ;
     rdfs:label "Zone"@en-gb ;
-    rdfs:subClassOf ies:Space .
+    rdfs:subClassOf env:Space .
+
+env:Adult
+    a
+        env:ClassOfPersonStateByAge ,
+        rdfs:Class ;
+    rdfs:comment "A person state who is at least 18 years old"@en-gb ;
+    rdfs:label "Adult"@en-gb ;
+    rdfs:subClassOf ies:PersonState .
+
+env:ArtificialFeature
+    a rdfs:Class ;
+    ies:powertype env:ClassOfArtificialFeature ;
+    rdfs:comment "An `ies:Location` that is human-made and is substantially at rest with respect to some frame of reference, usually the earth."@en-gb ;
+    rdfs:label "Artificial Feature"@en-gb ;
+    rdfs:subClassOf ies:Location .
+
+env:AssetInScenario
+    a rdfs:Class ;
+    rdfs:comment "A `env:ClassOfAssetState` are possible states of the same `env:AssetState` in the same `env:Scenario`." ;
+    rdfs:label "Asset In Scenario"@en-gb ;
+    rdfs:subClassOf env:ClassOfAssetState .
+
+env:Child
+    a
+        env:ClassOfPersonStateByAge ,
+        rdfs:Class ;
+    rdfs:comment "A person state who is less than 18 years old"@en-gb ;
+    rdfs:label "Child"@en-gb ;
+    rdfs:subClassOf ies:PersonState .
+
+env:ClassOfArtificialFeature
+    a rdfs:Class ;
+    rdfs:comment "A `ies:ClassOClassOfLocation` that classifies `env:ArtificialFeature`."@en-gb ;
+    rdfs:label "Class Of Artificial Feature"@en-gb ;
+    rdfs:subClassOf env:ClassOfLocation .
+
+env:ClassOfCharacteristic
+    a rdfs:Class ;
+    rdfs:comment "The set of all subclasses of `Characteristic`."@en-gb ;
+    rdfs:label "Class Of Characteristic"@en-gb ;
+    rdfs:subClassOf ies:ClassOfClassOfElement .
+
+env:ClassOfFlow
+    a rdfs:Class ;
+    rdfs:comment "A classifier of Flows."@en-gb ;
+    rdfs:label "Class of Flow"@en-gb ;
+    rdfs:subClassOf ies:ClassOfState .
+
+env:ClassOfLocation
+    a rdfs:Class ;
+    rdfs:comment "A `ies:ClassOfClassOfElement` that classifies `ies:Location`."@en-gb ;
+    rdfs:label "Class Of Location"@en-gb ;
+    rdfs:subClassOf
+        ies:ClassOfEntity ,
+        ies:ClassOfState .
+
+env:ClassOfOrganisation
+    a rdfs:Class ;
+    rdfs:comment "The powertype of Organisation."@en-gb ;
+    rdfs:label "Class Of Organisation"@en-GB ;
+    rdfs:subClassOf ies:ClassOfResponsibleActor .
+
+env:ClassOfPersonStateByAge
+    a
+        ies:ClassOfClassOfElement ,
+        rdfs:Class ;
+    rdfs:comment "A class of person states that groups person states according to their age"@en-gb ;
+    rdfs:label "Class Of Person State By Age"@en-gb ;
+    rdfs:subClassOf ies:ClassOfPersonState .
+
+env:ClassOfQuantity
+    a rdfs:Class ;
+    rdfs:comment "The set of all subclasses of `Quantity`."@en-gb ;
+    rdfs:label "Class Of Quantity"@en-gb ;
+    rdfs:subClassOf env:ClassOfCharacteristic .
+
+env:ClassOfStructure
+    a rdfs:Class ;
+    rdfs:comment "A `ies:ClassOfClassOfElement` that classifies `env:Structure`."@en-gb ;
+    rdfs:label "Class Of Structure"@en-gb ;
+    rdfs:subClassOf
+        ies:ClassOfEntity ,
+        ies:ClassOfState .
+
+env:CountableKindOfQuantity
+    a rdfs:Class ;
+    rdfs:comment "`Kind Of Quantity` that has countable magnitudes\n\nNote Members of a `Countable Kind Of Quantity` can be identified by integers."@en-gb ;
+    rdfs:label "Countable Kind Of Quantity"@en-gb ;
+    rdfs:subClassOf env:KindOfQuantity .
+
+env:Family
+    a
+        ies:ClassOfOrganisation ,
+        rdfs:Class ;
+    rdfs:comment "An organisation of persons or person states who are related to each other by blood kinship, legal bonds (such as marriage, civil partnership, and adoption), step-relationship, or committed long-term relationships"@en-gb ;
+    rdfs:label "Family"@en-gb ;
+    rdfs:subClassOf ies:Organisation .
+
+env:Flow
+    a rdfs:Class ;
+    ies:powertype env:ClassOfFlow ;
+    rdfs:comment "A State that is the matter, energy or signal that crosses a surface or passes along path.\n\nNote 1: Flows can be connected together to form a Network.\n\nNote 2: A Flow can be called a 'stream'." ;
+    rdfs:label "Flow"@en-gb ;
+    rdfs:subClassOf ies:State .
+
+env:KindOfQuantity
+    a rdfs:Class ;
+    rdfs:comment "`ClassOfQuantity` that consists of mutually comparable `Quantities`\nVIM definition: aspect common to mutually comparable quantities\nVIM example 1: The quantities diameter, circumference, and wavelength are generally considered to be quantities of the same kind, namely of the kind of quantity called length.\nVIM example 2: The quantities heat, kinetic energy, and potential energy are generally considered to be quantities of the same kind, namely of the kind of quantity called energy."@en-gb ;
+    rdfs:label "Kind Of Quantity"@en-gb ;
+    rdfs:subClassOf env:ClassOfQuantity .
+
+env:Member
+    a
+        ies:ClassOfResponsibleActorState ,
+        rdfs:Class ;
+    rdfs:comment "A responsible actor state who is part of an organisation or an organisation state and contributes to the operations and activities of the organisation or organisation state in question\n   \nNote: a member of an organisation can be either a person state or another organisation state: for example, the members of international organisations are states or governments, which are organisations themselves"@en-gb ;
+    rdfs:label "Member"@en-gb ;
+    rdfs:subClassOf ies:ResponsibleActorState .
+
+env:Quantity
+    a rdfs:Class ;
+    ies:powertype ies:ClassOfQuantity ;
+    owl:sameAs ies:Measure ;
+    rdfs:comment "IES definition:  An `ies:Characteristic` which is measurable on a scale.\n\nVIM definition:  property of a phenomenon, body, or substance, where the property has a magnitude that can be expressed as a number and a reference"@en-gb ;
+    rdfs:label "Quantity"@en-gb ;
+    rdfs:subClassOf ies:Characteristic .
+
+env:QuantityRange
+    a rdfs:Class ;
+    owl:sameAs ies:MeasureRange ;
+    rdfs:comment "`Quantity` that is the a connected range of magnitudes\n\nIES definition:  An `ies:Measure` specified by upper and lower bound `ies:Measures`."@en-gb ;
+    rdfs:label "Quantity Range"@en-gb ;
+    rdfs:subClassOf env:Quantity .
+
+env:QuantityValue
+    a rdfs:Class ;
+    rdfs:comment "`Quantity` that is a single magnitude"@en-gb ;
+    rdfs:label "Quantity Value"@en-gb ;
+    rdfs:subClassOf env:Quantity .
+
+env:Ratio
+    a rdfs:Class ;
+    rdfs:comment "`Quantity` that is a ratio"@en-gb ;
+    rdfs:label "Ratio"@en-gb ;
+    rdfs:subClassOf ies:Characteristic .
+
+env:Scenario
+    a rdfs:Class ;
+    rdfs:comment "A sub-class of `ies:ClassOfEvent` being something which can occur and requires consideration." ;
+    rdfs:label "Scenario"@en-gb ;
+    rdfs:subClassOf ies:ClassOfEvent .
+
+env:Site
+    a rdfs:Class ;
+    rdfs:comment "An `ies:Location`that is the total extent of a defined property, parcel, or facility."@en-gb ;
+    rdfs:label "Site"@en-gb ;
+    rdfs:subClassOf ies:Location .
+
+env:Space
+    a rdfs:Class ;
+    rdfs:comment "An `ies:Location` that is region of space-time providing functions within, or associated with, a `Building` or `Site`.\n\nNote  A `Space` can be enclosed by a `Building` or `BuildingUnit`, but the `Space` is not part of the `Building` or `BuildingUnit`.  Furniture within a `Space` is part of the `Space` but not part of the enclosing `Building` or `BuildingUnit`.\n\nIFC definition: A space represents an area or volume bounded actually or theoretically. Spaces are areas or volumes that provide for certain functions within a building."@en-gb ;
+    rdfs:label "Space"@en-gb ;
+    rdfs:seeAlso <https://search.bsdd.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> ;
+    rdfs:subClassOf ies:Location .
+
+env:Structure
+    a rdfs:Class ;
+    ies:powertype env:ClassOfStructure ;
+    rdfs:comment "An `ies:Entity` that maintains coherent form and exhibits structural integrity."@en-gb ;
+    rdfs:label "Structure"@en-gb ;
+    rdfs:subClassOf
+        env:StructureState ,
+        ies:Entity ;
+    skos:note "Definition adapted from ISO 13824:2020 Bases for design of structures - General principles on risk assessment of systems involving structures."@en-gb .
+
+env:StructureState
+    a rdfs:Class ;
+    rdfs:comment "An `ies:State` that describes the condition of a `env:Structure`."@en-gb ;
+    rdfs:label "Structure State"@en-gb ;
+    rdfs:subClassOf ies:State .
 
 building:assessedInEnergyPerformanceBand
     a owl:ObjectProperty ;
@@ -2962,10 +3152,10 @@ building:hasOperationCost
 
 building:hasRoofingArea
     a owl:ObjectProperty ;
-    rdfs:comment "An `ies:relationship` that relates `building:Roofing` to a `ies:Area` that is the surface area of the `building:Roofing`."@en-gb ;
+    rdfs:comment "An `ies:relationship` that relates `building:Roofing` to a `env:Area` that is the surface area of the `building:Roofing`."@en-gb ;
     rdfs:domain building:Roofing ;
     rdfs:label "has Roofing Area"@en-gb ;
-    rdfs:range ies:Area ;
+    rdfs:range env:Area ;
     rdfs:subPropertyOf ies:relationship .
 
 building:hasTMLicence
@@ -2981,7 +3171,7 @@ building:hasTotalFlooringArea
     rdfs:comment "An `ies:relationship` that relates `building:BuildingUnit` to a `qudt:Area` that is the total area of all usable flooring in a `building:BuildingUnit`."@en-gb ;
     rdfs:domain building:BuildingUnit ;
     rdfs:label "has Flooring Area"@en-gb ;
-    rdfs:range ies:Area ;
+    rdfs:range env:Area ;
     rdfs:subPropertyOf ies:relationship .
 
 building:isEquipmentOf
@@ -3072,6 +3262,28 @@ building:residesIn
     rdfs:range ies:Location ;
     rdfs:subPropertyOf building:hasDomicileIn .
 
+env:eachIsAParticipantInAMemberOf
+    a owl:ObjectProperty ;
+    rdfs:comment "A relationship between a `ies:ClassOfState` and a `ies:ClassOfEvent` that assets that the `ies:ClassOfState` consists of participants in members of the `ies:ClassOfEvent`."@en-gb ;
+    rdfs:domain ies:ClassOfState ;
+    rdfs:label "each Is A Participant In A Member Of"@en-gb ;
+    rdfs:range ies:ClassOfEvent .
+
+env:eachIsAStateOf
+    a owl:ObjectProperty ;
+    rdfs:comment "A relationship between a `ies:ClassOfState` and a `ies:State` that assets that the `ies:ClassOfState` consists of substates of the `ies:State`."@en-gb ;
+    rdfs:domain ies:ClassOfState ;
+    rdfs:label "each Is A State Of"@en-gb ;
+    rdfs:range ies:State ;
+    rdfs:subPropertyOf env:eachMemberIsPartOf .
+
+env:eachMemberIsPartOf
+    a owl:ObjectProperty ;
+    rdfs:comment "A relationship that asserts the every instance of the domain is part of an instance of the range"@en-gb ;
+    rdfs:domain ies:ClassOfElement ;
+    rdfs:label "each member is part of"@en-gb ;
+    rdfs:range ies:Element .
+
 building:hasEnergyPerformanceAssessmentReason
     a owl:DatatypeProperty ;
     rdfs:comment "An `ies:relationship` that relates a `building:EPCAssessment` to a `building:EnergyPerformanceAssessmentReason` that indicates the reason for conducting the energy performance assessment."@en-gb ;
@@ -3087,6 +3299,20 @@ building:heatingControlDescription
     rdfs:label "Heating Control Description"@en-gb ;
     rdfs:range xsd:string ;
     rdfs:subPropertyOf ies:attribute .
+
+env:hasRank
+    a owl:DatatypeProperty ;
+    rdfs:comment "Integer that identifies a member of a CountableKindOfQuantity\n\nExample `Resilience` is a `Countable Kind Of Quantity`.  A member of a `Resilience` and `QuantityValue` is assigned an integer by a `has Rank`."@en-gb ;
+    rdfs:domain env:QuantityValue ;
+    rdfs:label "has Rank"@en-gb ;
+    rdfs:range xsd:integer .
+
+env:ratioAsNumber
+    a owl:DatatypeProperty ;
+    rdfs:comment "Real that identifies a Ratio"@en-gb ;
+    rdfs:domain env:Ratio ;
+    rdfs:label "ratio As Number"@en-gb ;
+    rdfs:range xsd:float .
 
 building:EnergyEfficiencyProject
     a building:RdSAPWorkType ;
@@ -3224,3 +3450,53 @@ building:UKDomesticEPC_G
     ] ;
     rdfs:comment "A `building:UkDomesticEnergyPerformanceBand` that is the result of a `building:EPCAssessment` assessed as grade G, corresponding to a `building:SAPRating` of between 1 and 20.  "@en-gb ;
     rdfs:label "UK Domestic EPC G"@en-gb .
+
+env:Area
+    a env:KindOfQuantity ;
+    rdfs:label "Area"@en-gb ;
+    rdfs:subClassOf env:Quantity .
+
+env:AssetState
+    ies:powertype env:ClassOfAssetState .
+
+env:ClassOfAssetState
+    rdfs:comment "A subclass of `ies:AssetState`." ;
+    rdfs:label "ClassOfAssetState"@en-gb ;
+    rdfs:subClassOf ies:ClassOfState .
+
+ies:AmountOfSubstance
+    a env:KindOfQuantity ;
+    rdfs:subClassOf env:Quantity .
+
+ies:Characteristic
+    ies:powertype env:ClassOfCharacteristic .
+
+ies:Duration
+    a env:KindOfQuantity ;
+    rdfs:subClassOf env:Quantity .
+
+ies:ElectricCurrent
+    a env:KindOfQuantity ;
+    rdfs:subClassOf env:Quantity .
+
+ies:Facility
+    rdfs:subClassOf env:Site .
+
+ies:Length
+    a env:KindOfQuantity ;
+    rdfs:subClassOf env:Quantity .
+
+ies:Location
+    ies:powertype env:ClassOfLocation .
+
+ies:LuminousIntensity
+    a env:KindOfQuantity ;
+    rdfs:subClassOf env:Quantity .
+
+ies:Mass
+    a env:KindOfQuantity ;
+    rdfs:subClassOf env:Quantity .
+
+ies:Temperature
+    a env:KindOfQuantity ;
+    rdfs:subClassOf env:Quantity .

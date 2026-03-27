@@ -1,13 +1,14 @@
-PREFIX blg-class: <http://informationexchangestandard.org/ont/ies/env/building-classification/>
-PREFIX building: <http://informationexchangestandard.org/ont/ies/env/building/>
-PREFIX dcterms: <http://purl.org/dc/terms/>
-PREFIX ies: <http://informationexchangestandard.org/ont/ies/common/>
-PREFIX owl: <http://www.w3.org/2002/07/owl#>
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
-PREFIX vann: <http://purl.org/vocab/vann/>
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/env/building-classification/> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/env/building/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix env: <http://informationexchangestandard.org/ont/ies/env/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <http://informationexchangestandard.org/ont/ies/env/building-classification/>
     a owl:Ontology ;
@@ -192,7 +193,7 @@ blg-class:AgricultureAndAquacultureStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that is primarily used for agricultural or aquacultural purposes, such as farming, livestock rearing, or fish cultivation."@en-gb ;
     rdfs:label "Agriculture And Aquaculture Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:AirTransportStructure
     a
@@ -200,7 +201,7 @@ blg-class:AirTransportStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that is primarily used for air transport purposes, such as airports, hangars, or air traffic control towers."@en-gb ;
     rdfs:label "Air Transport Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:AnotherDwellingAbove
     a
@@ -232,7 +233,7 @@ blg-class:AttractionOrActivityStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that is primarily used for attractions or activities, such as amusement parks, museums, or entertainment venues."@en-gb ;
     rdfs:label "Attraction Or Activity Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:BitumenRoofing
     a
@@ -376,7 +377,7 @@ blg-class:CommercialAnimalServicesStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that is primarily used for commercial animal services, such as veterinary clinics, pet grooming salons, or animal boarding facilities."@en-gb ;
     rdfs:label "Commercial Animal Services Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:CommercialBuildingUnit
     a
@@ -392,7 +393,7 @@ blg-class:CommercialDistributionOrStorageStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that is primarily used for commercial distribution or storage purposes, such as warehouses, distribution centers, or logistics hubs."@en-gb ;
     rdfs:label "Commercial Distribution Or Storage Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:CommercialIndustrialOrManufacturingStructure
     a
@@ -400,7 +401,7 @@ blg-class:CommercialIndustrialOrManufacturingStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that is primarily used for commercial industrial or manufacturing purposes, such as factories, production facilities, or industrial plants."@en-gb ;
     rdfs:label "Commercial Industrial Or Manufacturing Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:CommercialOtherStructure
     a
@@ -408,7 +409,7 @@ blg-class:CommercialOtherStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that is used for commercial purposes not specifically classified under other categories."@en-gb ;
     rdfs:label "Commercial Other Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:CommercialRetailStructure
     a
@@ -416,7 +417,7 @@ blg-class:CommercialRetailStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that is primarily used for commercial retail purposes, such as shops, malls, or retail outlets."@en-gb ;
     rdfs:label "Commercial Retail Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:CommunityEmergencyServicesStructure
     a
@@ -424,7 +425,7 @@ blg-class:CommunityEmergencyServicesStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that is primarily used for community emergency services, such as fire stations, police stations, or emergency response centers."@en-gb ;
     rdfs:label "Community Emergency Services Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:CommunityFuneralServicesStructure
     a
@@ -432,7 +433,7 @@ blg-class:CommunityFuneralServicesStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that is primarily used for community funeral services, such as funeral homes, crematoriums, or cemeteries."@en-gb ;
     rdfs:label "Community Funeral Services Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:CommunityOtherStructure
     a
@@ -440,7 +441,7 @@ blg-class:CommunityOtherStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that is used for community purposes not specifically classified under other categories."@en-gb ;
     rdfs:label "Community Other Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:CommunityReligiousStructure
     a
@@ -448,7 +449,7 @@ blg-class:CommunityReligiousStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that is primarily used for religious purposes, such as churches, mosques, temples, or synagogues."@en-gb ;
     rdfs:label "Community Religious Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:CompletedStructure
     a
@@ -456,7 +457,7 @@ blg-class:CompletedStructure
         rdfs:Class ;
     rdfs:comment "An `ies:Structure` whose construction is complete"@en-gb ;
     rdfs:label "Completed Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:ConcreteOrWaterproofMembraneRoofing
     a
@@ -488,7 +489,7 @@ blg-class:ConstructionStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that is actively involved in the construction process, such as scaffolding, cranes, or temporary buildings used on construction sites."@en-gb ;
     rdfs:label "Construction Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:ConstructionTransitionalStructure
     a
@@ -496,7 +497,7 @@ blg-class:ConstructionTransitionalStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that is temporarily used during the construction phase, serving as a transitional facility before the final structure is completed."@en-gb ;
     rdfs:label "Construction Transitional Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:ConventionalBuilding
     a
@@ -512,7 +513,7 @@ blg-class:DefenceStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that is primarily used for defence or military purposes, such as forts, bunkers, or military bases."@en-gb ;
     rdfs:label "Defence Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:DerelictStructure
     a
@@ -520,7 +521,7 @@ blg-class:DerelictStructure
         rdfs:Class ;
     rdfs:comment "An `ies:Structure` that is in a derelict or severely neglected condition"@en-gb ;
     rdfs:label "Derelict Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:DetachedBuildingUnit
     a
@@ -568,7 +569,7 @@ blg-class:EducationStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that is primarily used for educational purposes, such as schools, colleges, or universities."@en-gb ;
     rdfs:label "Education Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:EmergencyAccess
     a
@@ -704,7 +705,7 @@ blg-class:GovernmentOrPublicAdministrationStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that is primarily used for government or public administration purposes, such as government offices, courthouses, or municipal buildings."@en-gb ;
     rdfs:label "Government Or Public Administration Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:GraniteOrWhinstoneWalling
     a
@@ -752,7 +753,7 @@ blg-class:HistoricOrHeritageStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that holds historical or heritage significance, often preserved for its cultural, architectural, or historical value."@en-gb ;
     rdfs:label "Historic Or Heritage Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:HospitalityAndTemporaryStayStructure
     a
@@ -760,7 +761,7 @@ blg-class:HospitalityAndTemporaryStayStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that is primarily used for hospitality or temporary accommodation purposes, such as hotels, motels, or guesthouses."@en-gb ;
     rdfs:label "Hospitality And Temporary Stay Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:House
     a
@@ -880,7 +881,7 @@ blg-class:MedicalOrHealthStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that is primarily used for medical or health-related purposes, such as hospitals, clinics, or healthcare facilities."@en-gb ;
     rdfs:label "Medical Or Health Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:MetalCladWalling
     a
@@ -920,7 +921,7 @@ blg-class:MixedUseStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that serves multiple functional purposes, combining different uses such as residential, commercial, and recreational within the same structure."@en-gb ;
     rdfs:label "Mixed Use Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:MoreThan300mm_RoofingInsulation
     a
@@ -1128,7 +1129,7 @@ blg-class:RailTransportStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that is primarily used for rail transport purposes, such as railway stations, rail yards, or maintenance depots."@en-gb ;
     rdfs:label "Rail Transport Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:ResidentialBuildingUnit
     a
@@ -1144,7 +1145,7 @@ blg-class:ResidentialStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that is primarily used for residential purposes, providing living accommodations for individuals or families."@en-gb ;
     rdfs:label "Residential Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:RoadTrackOrPathTransportStructure
     a
@@ -1152,7 +1153,7 @@ blg-class:RoadTrackOrPathTransportStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that is primarily used for road, track, or path transport purposes, such as roads, bridges, or tunnels."@en-gb ;
     rdfs:label "Road Track Or Path Transport Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:RoofRooms
     a
@@ -1280,7 +1281,7 @@ blg-class:SportsAndRecreationStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that is primarily used for sports or recreational activities, such as stadiums, gyms, or recreational centers."@en-gb ;
     rdfs:label "Sports And Recreation Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:StandaloneBuilding
     a
@@ -1330,7 +1331,7 @@ blg-class:StructureUnderConstruction
         rdfs:Class ;
     rdfs:comment "An `ies:Structure` that is currently under construction"@en-gb ;
     rdfs:label "Structure Under Construction"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:SuspendedFlooring
     a
@@ -1434,7 +1435,7 @@ blg-class:UnknownArtificialStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` of human-made origin whose specific use or function is unknown."@en-gb ;
     rdfs:label "Unknown Artificial Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:UnknownNaturalStructure
     a
@@ -1442,7 +1443,7 @@ blg-class:UnknownNaturalStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` of natural origin whose specific use or function is unknown."@en-gb ;
     rdfs:label "Unknown Natural Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:UnobstructedAccessPoint
     a
@@ -1466,7 +1467,7 @@ blg-class:UtilitiesAndEnvironmentalProtectionStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that is primarily used for utilities or environmental protection purposes, such as water treatment plants, power stations, or waste management facilities."@en-gb ;
     rdfs:label "Utilities And Environmental Protection Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:WaterTransportStructure
     a
@@ -1474,7 +1475,7 @@ blg-class:WaterTransportStructure
         rdfs:Class ;
     rdfs:comment "A `ies:Structure` that is primarily used for water transport purposes, such as ports, docks, or marinas."@en-gb ;
     rdfs:label "Water Transport Structure"@en-gb ;
-    rdfs:subClassOf ies:Structure .
+    rdfs:subClassOf env:Structure .
 
 blg-class:WaterproofMembraneRoofing
     a
