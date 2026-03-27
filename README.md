@@ -1,81 +1,66 @@
-# IES Built Environment Ontology
+[![IES Logo](docs/assets/images/logos/IES-logo-dark.png)](docs/assets/images/logos/IES-logo-dark.png)
 
-![IES Logo](assets/images/IES-logo-dark.png)
+## IES Environment Building
 
-**Repository:** `IES Built Environment Ontology`
-**Description:** `This repository contains the development artifacts for the IES Built Environment domain ontology. It follows the standard IES ontology development repository structure and incorporates shared IES tools and GitHub workflows.`  
-**Repository Status:** `Private – NDTP InnerSource`  
+This repository contains the development artifacts for the IES Environment Building ontology module. It follows the standard IES ontology development repository structure and incorporates shared IES tools and GitHub workflows.
 
----
+> This repository is public and forms part of the Information Exchange Standard initiative and is currently under the custodianship of the Department for Business and Trade (UK), acting on behalf of a cross-government group of stakeholders.
 
-## Overview
+This code is licensed under the MIT License (see [LICENSE.md](LICENSE.md)).
 
-This repository is part of the **National Digital Twin Programme (NDTP)**. It supports the development of secure, modular, and standards-based ontologies for internal use across NDTP projects.
+**Note:** All documentation in this repository is licensed under the Open Government Licence v3.0 (OGL-3.0).
 
-> **This repository is private and governed by the NDTP InnerSource Licence – Version 1.0.**  
-> It is intended solely for collaboration among NDTP teams and authorised suppliers.  
-> It is **not open source** and must not be disclosed, redistributed, or published externally.
+For full terms, see [OGL_LICENSE.md](OGL_LICENSE.md).
 
-This repository contains the development artifacts for the IES Built Environment domain ontology. It follows the standard IES ontology development repository structure and incorporates shared IES tools and GitHub workflows.
+## Table of Contents
 
-As IES Built Environment is in the first release candidate, the `main` branch of this repository has no ontology content and you should use the branch [rc/1.0.0 RC1](https://github.com/IES-Org/ies-building/tree/rc/1.0.0-rc1)
-
---- 
-
-## Contributing
-Please see [Contributing Guide][docs-contrib] for guidelines on how to contribute to this ontology project.
+- docs - Documentation
+    -  assets
+    -  diagrams
+    - examples
+    - sparql
+    - specification
+    - user-guides
+- hooks - CI/CD Helpers
+- imports
+- project_history 
+    - design - Design choices in narrative form
+- specification - Complete specification
+    - competencies
+    - data
+    - ontology
 
 ## Licensing
 
-See [LICENSE.md][license] for full details.
+This repository contains **both source code and documentation**, each covered by different licences:
 
-> ⚠️ This repository is **not open source**.  
-> Redistribution, disclosure, or publication of any part of this repository is prohibited without the **explicit, written approval** of the NDTP Management Team.
+- **Code**: Licensed under the **[MIT License](LICENSE.md)**
+- **Documentation**: Licensed under the **[Open Government Licence v3.0 (OGL-UK-3.0)](OGL_LICENSE.md)**
 
-All intellectual property rights are held by the **Department for Business and Trade (UK)** as the governing entity for the National Digital Twin Programme (NDTP).
+By contributing to this repository, you agree that your contributions will be licensed under these terms.
 
-### Attribution
-When using this ontology, you must include the attribution: [© Crown Copyright 2020-2024 (Department for Business and Trade)][copyright].
+© Crown copyright (2020–2026)
 
-### Third Party Components
+## Attribution
+
+When using this ontology, you must include the attribution: [© Crown Copyright 2024-2026 (Department for Business and Trade)](https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/).
+
+## Acknowledgements
+
+This repository has benefited from collaboration with various organisations. For a list of acknowledgments, see [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md).
+
+## Third Party Components
+
 This project includes third party software and tools under different licenses. See individual dependency documentation for details.
 
-## Acknowledgements  
-This repository has benefited from collaboration with various organisations. For a list of acknowledgments, see [ACKNOWLEDGEMENTS.md][ack].  
-
-## Support and Contact  
-For questions or support, check our Issues or contact the NDTP team on ndtp@businessandtrade.gov.uk.
-
-**Maintained by the National Digital Twin Programme (NDTP).**
-
 ## Changelog
-See [CHANGELOG][CHANGELOG] for a list of changes in each release.
+
+See [CHANGELOG.md](CHANGELOG.md) for a list of changes in each release.
 
 ## Version
-Current version information is maintained in the [VERSION][VERSION] file.
+
+Current version information is maintained in the [VERSION](VERSION) file.
 
 ## Vulnerability Disclosure
 
-GOV.UK Pay aims to stay secure for everyone. If you are a security researcher and have discovered a security vulnerability in this repository, we appreciate your help in disclosing it to us in a responsible manner. Please refer to our [vulnerability disclosure policy][vul] and our [security.txt][sec] file for details.
-
-© Crown Copyright 2025. This work has been developed by the National Digital Twin Programme and is legally attributed to the Department for Business and Trade (UK) as the governing entity.
-
-[ack]: ACKNOWLEDGEMENTS.md
-[build-readme]: build/README.md
-[build-tools-readme]: ies-tools/src/build/README.md
-[CHANGELOG]: CHANGELOG.md
-[commit-readme]: docs/COMMITIZEN.md
-[copyright]: https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/
-[docs]: docs/README.md
-[docs-contrib]: docs/CONTRIBUTING.md
-[docs-readme]: docs/README.md
-[gh-readme]: .github/github-README.md
-[ies-core]: core/README.md
-[ies-tools]: ies-tools/README.md
-[license]: LICENSE.md
-[ont-template]: https://github.com/IES-Org/ies-ontology-template
-[pyproject.toml]: pyproject.toml
-[sec]: https://vdp.cabinetoffice.gov.uk/.well-known/security.txt
-[src]: src/README.md
-[VERSION]: VERSION
-[vul]: https://www.gov.uk/help/report-vulnerability
+GOV.UK Pay aims to stay secure for everyone. If you are a security researcher and have discovered a security vulnerability in this repository, we appreciate your help in disclosing it to us in a responsible manner. Please refer to our [vulnerability disclosure policy](https://www.gov.uk/help/report-vulnerability) and our [security.txt](https://vdp.cabinetoffice.gov.uk/.well-known/security.txt) file for details.
