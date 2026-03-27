@@ -2622,22 +2622,22 @@ ies:Temperature a env:KindOfQuantity ;
     rdfs:subClassOf env:Quantity .
 
 env: a owl:Ontology ;
-    dcterms:modified "2026-01-29"^^xsd:date ;
+    dcterms:modified "2026-03-27"^^xsd:date ;
     dcterms:title "IES Domain Ontology - extensions to IES common to support building and other NDT domains"@en-gb ;
-    vann:preferredNamespacePrefix "ies-ext" ;
-    vann:preferredNamespaceUri "http://informationexchangestandard.org/ont/ies/extension/" ;
-    owl:versionIRI <http://informationexchangestandard.org/ont/ies/extension/1.0.0-rc2> ;
-    owl:versionInfo "1.0.0-rc2" .
+    vann:preferredNamespacePrefix "env" ;
+    vann:preferredNamespaceUri "http://informationexchangestandard.org/ont/ies/env/" ;
+    owl:versionIRI env:0.1.0-rc1 ;
+    owl:versionInfo "0.1.0-rc1" .
 
 env:AssetState ies:powertype env:ClassOfAssetState .
 
 building: a owl:Ontology ;
-    dcterms:modified "2026-01-09"^^xsd:date ;
+    dcterms:modified "2026-03-27"^^xsd:date ;
     dcterms:title "IES Domain Ontology - Building Ontology part of Built Environment"@en-gb ;
     vann:preferredNamespacePrefix "building" ;
     vann:preferredNamespaceUri "http://informationexchangestandard.org/ont/ies/env/building/" ;
-    owl:versionIRI <http://informationexchangestandard.org/ont/building/1.0.0-rc2> ;
-    owl:versionInfo "1.0.0-rc2" .
+    owl:versionIRI <http://informationexchangestandard.org/ont/building/1.0.0> ;
+    owl:versionInfo "1.0.0" .
 
 building:OtherProject a building:RdSAPWorkType ;
     rdfs:label "Other Project"@en-gb ;

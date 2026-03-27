@@ -1,32 +1,32 @@
-@PREFIX building: <http://informationexchangestandard.org/ont/ies/env/building/> .
-@PREFIX dcterms: <http://purl.org/dc/terms/> .
-@PREFIX env: <http://informationexchangestandard.org/ont/ies/env/> .
-@PREFIX ies: <http://informationexchangestandard.org/ont/ies/common/> .
-@PREFIX owl: <http://www.w3.org/2002/07/owl#> .
-@PREFIX qudt: <http://qudt.org/schema/qudt/> .
-@PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@PREFIX skos: <http://www.w3.org/2004/02/skos/core#> .
-@PREFIX vann: <http://purl.org/vocab/vann/> .
-@PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> .
+PREFIX building: <http://informationexchangestandard.org/ont/ies/env/building/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX env: <http://informationexchangestandard.org/ont/ies/env/>
+PREFIX ies: <http://informationexchangestandard.org/ont/ies/common/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 <http://informationexchangestandard.org/ont/ies/env/building/>
     a owl:Ontology ;
-    dcterms:modified "2026-01-09"^^xsd:date ;
+    dcterms:modified "2026-03-27"^^xsd:date ;
     dcterms:title "IES Domain Ontology - Building Ontology part of Built Environment"@en-gb ;
-    owl:versionIRI <http://informationexchangestandard.org/ont/building/1.0.0-rc2> ;
-    owl:versionInfo "1.0.0-rc2" ;
+    owl:versionIRI <http://informationexchangestandard.org/ont/building/1.0.0> ;
+    owl:versionInfo "1.0.0" ;
     vann:preferredNamespacePrefix "building" ;
     vann:preferredNamespaceUri "http://informationexchangestandard.org/ont/ies/env/building/" .
 
 <http://informationexchangestandard.org/ont/ies/env/>
     a owl:Ontology ;
-    dcterms:modified "2026-01-29"^^xsd:date ;
+    dcterms:modified "2026-03-27"^^xsd:date ;
     dcterms:title "IES Domain Ontology - extensions to IES common to support building and other NDT domains"@en-gb ;
-    owl:versionIRI <http://informationexchangestandard.org/ont/ies/extension/1.0.0-rc2> ;
-    owl:versionInfo "1.0.0-rc2" ;
-    vann:preferredNamespacePrefix "ies-ext" ;
-    vann:preferredNamespaceUri "http://informationexchangestandard.org/ont/ies/extension/" .
+    owl:versionIRI env:0.1.0-rc1 ;
+    owl:versionInfo "0.1.0-rc1" ;
+    vann:preferredNamespacePrefix "env" ;
+    vann:preferredNamespaceUri "http://informationexchangestandard.org/ont/ies/env/" .
 
 building:AboveSurfaceLevel
     a rdfs:Class ;
