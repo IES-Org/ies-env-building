@@ -1,4 +1,5 @@
 @prefix blg-class: <http://informationexchangestandard.org/ont/ies/env/building-classification/> .
+@prefix env: <http://informationexchangestandard.org/ont/ies/env/> .
 @prefix building: <http://informationexchangestandard.org/ont/ies/env/building/> .
 @prefix ex: <http://example.com/> .
 @prefix geo: <http://ies.data.gov.uk/ontology/ies-geospatial1#> .
@@ -45,7 +46,7 @@ ex:Access_3cea02f6 a building:AtSurfaceLevel,
 ex:osid_6a22b43f-75b5-48ca-a24e-2a643956b2f7 a building:OSID ;
     ies:hasRepresentationValue "6a22b43f-75b5-48ca-a24e-2a643956b2f7" .
 
-ex:RDEHospital_PrimarySite a ies:Site ;
+ex:RDEHospital_PrimarySite a env:Site  ;
     rdfs:label "The primary site of RDE Hospital" ;
     ies:isIdentifiedBy ex:osid_6a22b43f-75b5-48ca-a24e-2a643956b2f7 .
 

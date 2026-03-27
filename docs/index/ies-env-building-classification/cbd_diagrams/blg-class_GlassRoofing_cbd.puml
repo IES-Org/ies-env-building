@@ -1,14 +1,21 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 package ies {
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "ClassOfRoofingByMaterial" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package ies-env-classification {
 class "GlassRoofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
@@ -16,27 +23,22 @@ class "GlassOrPolycarbonateRoofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000
 note bottom of "GlassRoofing": 'label:\nGlass Roofing'
 note bottom of "GlassRoofing": 'comment:\nA roofing that is made of sheets of glass, usually supported\nby a metal or UPVC frame'
 }
-package http {
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
-package ies-env-building {
-class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ClassOfRoofingByMaterial" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-}
-"Thing" -[#blue]up-|> "Resource"
-"Entity" -[#blue]up-|> "Element"
 "Location" -[#blue]up-|> "Feature"
 "Element" -[#blue]up-|> "Thing"
-"State" -[#blue]up-|> "Element"
-"ArtificialFeature" -[#blue]up-|> "Location"
-"GlassOrPolycarbonateRoofing" -[#blue]up-|> "Roofing"
-"Location" -[#blue]up-|> "LocationState"
+"Thing" -[#blue]up-|> "Resource"
 "GlassRoofing" -[#blue]up-|> "GlassOrPolycarbonateRoofing"
-"GlassRoofing" -[#red]up-> "ClassOfRoofingByMaterial" : <<rdfType>>
 "Location" -[#blue]up-|> "Entity"
+"GlassOrPolycarbonateRoofing" -[#blue]up-|> "Roofing"
 "Roofing" -[#blue]up-|> "ArtificialFeature"
+"ArtificialFeature" -[#blue]up-|> "Location"
 "LocationState" -[#blue]up-|> "State"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"Entity" -[#blue]up-|> "Element"
+"GlassRoofing" -[#red]up-> "ClassOfRoofingByMaterial" : <<rdfType>>
 
 hide members
 @enduml

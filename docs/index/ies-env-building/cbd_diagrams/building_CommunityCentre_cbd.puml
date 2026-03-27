@@ -2,33 +2,35 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package ies-env-building {
 class "CommunityCentre" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "CommunityCentre": 'comment:\nAn `ies:ArtificialFeature` that contains facilities for\ncommunity gatherings, meetings, and activities.'
 note bottom of "CommunityCentre": 'label:\nCommunity Centre'
+note bottom of "CommunityCentre": 'comment:\nAn `ies:ArtificialFeature` that contains facilities for\ncommunity gatherings, meetings, and activities.'
+}
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package http {
 class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Element" -[#blue]up-|> "Thing"
-"Entity" -[#blue]up-|> "Element"
-"Thing" -[#blue]up-|> "Resource"
-"CommunityCentre" -[#blue]up-|> "ArtificialFeature"
-"Location" -[#blue]up-|> "Entity"
-"Location" -[#blue]up-|> "LocationState"
-"Location" -[#blue]up-|> "Feature"
+"LocationState" -[#blue]up-|> "State"
 "ArtificialFeature" -[#blue]up-|> "Location"
 "State" -[#blue]up-|> "Element"
-"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "Entity"
+"CommunityCentre" -[#blue]up-|> "ArtificialFeature"
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"Element" -[#blue]up-|> "Thing"
 
 hide members
 @enduml

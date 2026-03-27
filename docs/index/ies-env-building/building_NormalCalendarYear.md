@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies:Duration
+- [ies:Duration](./ies_Duration.md)
 
 ![Generated Diagram](cbd_diagrams/building_NormalCalendarYear_cbd.png)
 

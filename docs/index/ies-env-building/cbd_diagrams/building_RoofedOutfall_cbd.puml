@@ -1,34 +1,36 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
 package http {
 class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package ies {
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+package ies-env {
 class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package ies-env-building {
 class "RoofedOutfall" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "RoofedOutfall": 'comment:\nAn `ies:ArtificialFeature` that is a roofed channel or\nstructure used to discharge liquids to a receiving water\nbody.'
 note bottom of "RoofedOutfall": 'label:\nRoofed Outfall'
+note bottom of "RoofedOutfall": 'comment:\nAn `ies:ArtificialFeature` that is a roofed channel or\nstructure used to discharge liquids to a receiving water\nbody.'
 }
-"Location" -[#blue]up-|> "LocationState"
-"Location" -[#blue]up-|> "Entity"
-"Element" -[#blue]up-|> "Thing"
-"LocationState" -[#blue]up-|> "State"
-"Thing" -[#blue]up-|> "Resource"
 "ArtificialFeature" -[#blue]up-|> "Location"
-"RoofedOutfall" -[#blue]up-|> "ArtificialFeature"
-"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "LocationState"
+"Element" -[#blue]up-|> "Thing"
 "Entity" -[#blue]up-|> "Element"
+"RoofedOutfall" -[#blue]up-|> "ArtificialFeature"
 "State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Entity"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

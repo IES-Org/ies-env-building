@@ -6,25 +6,25 @@ class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 }
+package ies-env-building {
+class "EnergyEfficiencyProject" << (I,#ccccff) >> #FFC0CB;text:000000
+class "InstallMechanicalExtractVentilation" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "ConstructionProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "RenovationProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+note bottom of "InstallMechanicalExtractVentilation": 'comment:\nA `building:EnergyEfficiencyProject` to install mechanical\nextract ventilation (MEV) systems in a building.'
+note bottom of "InstallMechanicalExtractVentilation": 'label:\nInstall mechanical extract ventilation (MEV)'
+note bottom of "InstallMechanicalExtractVentilation": 'note:\nCoverage: TM-primary (RdSAP partial). PAS/TM: Ventilation\nsystems; RdSAP 10: Expanded inputs; improvement\nrecommendation may be indirect.'
+}
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package ies-env-building {
-class "ConstructionProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "InstallMechanicalExtractVentilation" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "RenovationProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "EnergyEfficiencyProject" << (I,#ccccff) >> #FFC0CB;text:000000
-note bottom of "InstallMechanicalExtractVentilation": 'label:\nInstall mechanical extract ventilation (MEV)'
-note bottom of "InstallMechanicalExtractVentilation": 'comment:\nA `building:EnergyEfficiencyProject` to install mechanical\nextract ventilation (MEV) systems in a building.'
-note bottom of "InstallMechanicalExtractVentilation": 'note:\nCoverage: TM-primary (RdSAP partial). PAS/TM: Ventilation\nsystems; RdSAP 10: Expanded inputs; improvement\nrecommendation may be indirect.'
-}
-"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
 "Event" -[#blue]up-|> "Element"
-"RenovationProject" -[#blue]up-|> "ConstructionProject"
-"Element" -[#blue]up-|> "Thing"
-"InstallMechanicalExtractVentilation" -[#blue]up-|> "EnergyEfficiencyProject"
 "ConstructionProject" -[#blue]up-|> "Event"
 "Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"RenovationProject" -[#blue]up-|> "ConstructionProject"
+"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
+"InstallMechanicalExtractVentilation" -[#blue]up-|> "EnergyEfficiencyProject"
 
 hide members
 @enduml

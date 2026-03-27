@@ -45,7 +45,7 @@
 
 ## rdfs:subClassOf
 
-- ies:ArtificialFeature
+- [env:ArtificialFeature](./env_ArtificialFeature.md)
 
 ![Generated Diagram](cbd_diagrams/building_Building_cbd.png)
 

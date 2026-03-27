@@ -3,7 +3,7 @@
 **Label(s):** Open Space
 
 **Comment(s):**
-- A `ies:Space` that is openly exposed to the environment (for example courtyards, external terraces, or open decks).
+- A `env:Space` that is openly exposed to the environment (for example courtyards, external terraces, or open decks).
 
 ## rdf:type
 
@@ -11,7 +11,7 @@
 
 ## rdfs:subClassOf
 
-- ies:Space
+- [env:Space](./env_Space.md)
 
 ![Generated Diagram](cbd_diagrams/building_OpenSpace_cbd.png)
 

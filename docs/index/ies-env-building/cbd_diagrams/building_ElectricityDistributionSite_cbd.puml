@@ -2,35 +2,37 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package http {
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies-env-building {
-class "ElectricityDistributionSite" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "ElectricitySubStation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ElectricityDistributionSite" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "ElectricityDistributionSite": 'label:\nElectricity Distribution Site'
 note bottom of "ElectricityDistributionSite": 'comment:\nA `building:ElectricitySubStation` containing electrical\ndistribution infrastructure, typically operating at lower\nvoltage levels than main substations.'
 }
-"ElectricitySubStation" -[#blue]up-|> "ArtificialFeature"
-"State" -[#blue]up-|> "Element"
-"Location" -[#blue]up-|> "Feature"
 "ArtificialFeature" -[#blue]up-|> "Location"
-"Location" -[#blue]up-|> "Entity"
 "Location" -[#blue]up-|> "LocationState"
-"ElectricityDistributionSite" -[#blue]up-|> "ElectricitySubStation"
-"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "Feature"
+"State" -[#blue]up-|> "Element"
 "Entity" -[#blue]up-|> "Element"
-"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
 "LocationState" -[#blue]up-|> "State"
+"Element" -[#blue]up-|> "Thing"
+"ElectricityDistributionSite" -[#blue]up-|> "ElectricitySubStation"
+"ElectricitySubStation" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

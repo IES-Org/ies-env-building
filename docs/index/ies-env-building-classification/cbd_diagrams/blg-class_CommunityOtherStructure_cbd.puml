@@ -1,34 +1,36 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies-env {
+class "Structure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "StructureState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
 package ies {
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "StructureState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Structure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package ies-env-building {
-class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-}
-package http {
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package ies-env-classification {
 class "CommunityOtherStructure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "CommunityOtherStructure": 'label:\nCommunity Other Structure'
 note bottom of "CommunityOtherStructure": 'comment:\nA `ies:Structure` that is used for community purposes not\nspecifically classified under other categories.'
 }
-"Element" -[#blue]up-|> "Thing"
-"Thing" -[#blue]up-|> "Resource"
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Structure" -[#blue]up-|> "Entity"
 "Structure" -[#blue]up-|> "StructureState"
+"CommunityOtherStructure" -[#red]up-> "ClassOfStructureByUse" : <<rdfType>>
+"CommunityOtherStructure" -[#blue]up-|> "Structure"
+"StructureState" -[#blue]up-|> "State"
 "State" -[#blue]up-|> "Element"
 "Entity" -[#blue]up-|> "Element"
-"Structure" -[#blue]up-|> "Entity"
-"CommunityOtherStructure" -[#blue]up-|> "Structure"
-"CommunityOtherStructure" -[#red]up-> "ClassOfStructureByUse" : <<rdfType>>
-"StructureState" -[#blue]up-|> "State"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

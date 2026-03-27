@@ -1,31 +1,31 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "ResponsibleActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "ActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "PersonState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Member" << (?,#ccccff) >> #eeeeee;text:000000
-}
-package http {
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
-}
 package ies-env-building {
 class "FamilyUnitMember" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 note bottom of "FamilyUnitMember": 'label:\nFamily Unit Member'
 note bottom of "FamilyUnitMember": 'comment:\nA person state who is member of a family unit'
 }
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "ResponsibleActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "PersonState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Member" << (?,#ccccff) >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
 "ResponsibleActorState" -[#blue]up-|> "ActorState"
-"FamilyUnitMember" -[#blue]up-|> "PersonState"
 "Thing" -[#blue]up-|> "Resource"
-"FamilyUnitMember" -[#blue]up-|> "Member"
-"PersonState" -[#blue]up-|> "ResponsibleActorState"
 "Element" -[#blue]up-|> "Thing"
-"ActorState" -[#blue]up-|> "State"
+"PersonState" -[#blue]up-|> "ResponsibleActorState"
 "State" -[#blue]up-|> "Element"
+"ActorState" -[#blue]up-|> "State"
+"FamilyUnitMember" -[#blue]up-|> "PersonState"
+"FamilyUnitMember" -[#blue]up-|> "Member"
 
 hide members
 @enduml

@@ -2,10 +2,10 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 }
 package ies-env-building {
 class "TrustMarkAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
@@ -16,10 +16,10 @@ note bottom of "AppraisalOfHeritage": "comment:\nA `building:TrustMarkAssessment
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Assessment" -[#blue]up-|> "Event"
 "TrustMarkAssessment" -[#blue]up-|> "Assessment"
 "AppraisalOfHeritage" -[#blue]up-|> "TrustMarkAssessment"
 "Event" -[#blue]up-|> "Element"
+"Assessment" -[#blue]up-|> "Event"
 "Element" -[#blue]up-|> "Thing"
 "Thing" -[#blue]up-|> "Resource"
 

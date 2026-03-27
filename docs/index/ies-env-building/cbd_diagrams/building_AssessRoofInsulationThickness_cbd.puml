@@ -1,29 +1,29 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies-env-building {
+class "AssessPerformanceOfInsulation" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "AssessRoofInsulationThickness" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+note bottom of "AssessRoofInsulationThickness": 'label:\nAssess Roof Insulation Thickness'
+note bottom of "AssessRoofInsulationThickness": 'comment:\nA `building:AssessPerformanceOfInsulation` that assesses the\nthe thickness of roof insulation of a\n`building:StructureOrBuildingUnit'
+}
 package ies {
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package ies-env-building {
-class "AssessPerformanceOfInsulation" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "AssessRoofInsulationThickness" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-note bottom of "AssessRoofInsulationThickness": 'comment:\nA `building:AssessPerformanceOfInsulation` that assesses the\nthe thickness of roof insulation of a\n`building:StructureOrBuildingUnit'
-note bottom of "AssessRoofInsulationThickness": 'label:\nAssess Roof Insulation Thickness'
-}
-"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
-"AssessRoofInsulationThickness" -[#blue]up-|> "AssessPerformanceOfInsulation"
 "AssessPerformanceOfInsulation" -[#blue]up-|> "EnergyPerformanceAssessment"
+"AssessRoofInsulationThickness" -[#blue]up-|> "AssessPerformanceOfInsulation"
+"Assessment" -[#blue]up-|> "Event"
+"Thing" -[#blue]up-|> "Resource"
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
 "Element" -[#blue]up-|> "Thing"
 "Event" -[#blue]up-|> "Element"
-"Thing" -[#blue]up-|> "Resource"
-"Assessment" -[#blue]up-|> "Event"
 
 hide members
 @enduml

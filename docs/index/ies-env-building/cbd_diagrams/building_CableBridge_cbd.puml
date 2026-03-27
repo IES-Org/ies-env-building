@@ -1,36 +1,38 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-env-building {
-class "Bridge" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "CableBridge" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "CableBridge": 'label:\nCable Bridge'
-note bottom of "CableBridge": 'comment:\nA `building:Bridge` that is built to carry cables over an\nobstacle such as a river or road.'
-}
 package ies {
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-building {
+class "CableBridge" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Bridge" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "CableBridge": 'comment:\nA `building:Bridge` that is built to carry cables over an\nobstacle such as a river or road.'
+note bottom of "CableBridge": 'label:\nCable Bridge'
 }
 package http {
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Location" -[#blue]up-|> "Feature"
-"Location" -[#blue]up-|> "LocationState"
-"Entity" -[#blue]up-|> "Element"
-"State" -[#blue]up-|> "Element"
-"Bridge" -[#blue]up-|> "ArtificialFeature"
-"Thing" -[#blue]up-|> "Resource"
 "LocationState" -[#blue]up-|> "State"
-"ArtificialFeature" -[#blue]up-|> "Location"
+"Entity" -[#blue]up-|> "Element"
 "Location" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
 "CableBridge" -[#blue]up-|> "Bridge"
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Feature"
+"ArtificialFeature" -[#blue]up-|> "Location"
 "Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"Bridge" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

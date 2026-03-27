@@ -81,6 +81,33 @@
   - [building:ClassOfEnergyCarrierFlow](#buildingclassofenergycarrierflow)
 
 
+- [ies:Organisation](#iesorganisation)
+
+
+  - [env:ClassOfOrganisation](#envclassoforganisation)
+
+
+- [ies:PersonState](#iespersonstate)
+
+
+  - [env:ClassOfPersonStateByAge](#envclassofpersonstatebyage)
+
+
+- [ies:ResponsibleActorState](#iesresponsibleactorstate)
+
+
+  - [ies:ClassOfResponsibleActorState](#iesclassofresponsibleactorstate)
+
+
+- [None](#none)
+
+
+  - [building:SAPRatingValue](#buildingsapratingvalue)
+
+
+  - [building:UkDomesticEnergyPerformanceBand](#buildingukdomesticenergyperformanceband)
+
+
 
 ## Introduction
 
@@ -124,7 +151,7 @@ We further, place all of these classification instances into their own file `ies
 
 We have included a number of useful classifiers.  These classifiers were built from two major sources: Ordnance Survey National Geographic Data (NGD - buildings theme) and the UK Reduced Data SAP for Energy Performance Certificates and extended where appropriate by PAS 2023 which mandates full SAP in retrofit projects.
 
-The NGD classifiers generally applies at the level of `building:Site` and `building:Building` as they are usually sourced from satellite imaging and analysis, while the balance are applicable to `building:BuildingUnit`, `building:Envelope`, or envelope components like `building:Walling`, `building:Roofing`, etc.
+The NGD classifiers generally applies at the level of `env:Site` and `building:Building` as they are usually sourced from satellite imaging and analysis, while the balance are applicable to `building:BuildingUnit`, `building:Envelope`, or envelope components like `building:Walling`, `building:Roofing`, etc.
 
 
 ## building:BiofuelFlow
@@ -210,7 +237,7 @@ We provide the following built-in values:
 
 - building:WindGeneratedElectricityFlow
 
-- building:NuclearElectricityFlow
+- building:HydroElectricityFlow
 
 
 
@@ -221,7 +248,7 @@ We provide the following built-in values:
 
 **label:** Energy Carrier Flow
 
-**comment:** An `ies:Flow` that consists of some energy carrier participating in an event
+**comment:** An `env:Flow` that consists of some energy carrier participating in an event
 
 
 
@@ -384,6 +411,8 @@ We provide the following built-in values:
 
 - building:MineralFuelFlow
 
+- building:NuclearElectricityFlow
+
 - building:FossilElectricityFlow
 
 
@@ -444,8 +473,6 @@ We provide the following built-in values:
 
 - building:GeothermalElectricityFlow
 
-- building:HydroElectricityFlow
-
 
 
 
@@ -455,7 +482,7 @@ We provide the following built-in values:
 
 **label:** Renovation Project
 
-**comment:** A `building:ConstructionProject` covering the modification of existing `building:structure`s.
+**comment:** A `building:ConstructionProject` covering the modification of existing `env:Structure`s.
 
 
 
@@ -505,6 +532,167 @@ We provide the following built-in values:
 - building:WoodChipsFlow
 
 - building:WoodPelletsFlow
+
+
+
+
+## ies:Organisation
+
+
+
+**label:** Organisation
+
+**comment:** A ResponsibleActor that is a group of people formed for one or more of purposes – e.g. government organisations, educational organisations, terrorists organisations, religious organisations, etc.
+
+
+
+### env:ClassOfOrganisation
+
+
+**label:** Class Of Organisation
+
+**comment:** The set of all subclasses of `ies:Organisation`.
+
+
+We provide the following built-in values:
+
+
+- env:Family
+
+
+
+
+## ies:PersonState
+
+
+
+**label:** Person State
+
+**comment:** A temporal state of a Person
+
+
+
+### env:ClassOfPersonStateByAge
+
+
+**label:** Class Of Person State By Age
+
+**comment:** A class of person states that groups person states according to their age
+
+
+We provide the following built-in values:
+
+
+- env:Adult
+
+- env:Child
+
+
+
+
+## ies:ResponsibleActorState
+
+
+
+**label:** Responsible Actor State
+
+**comment:** A temporal state of a ResponsibleActor
+
+Note:  this is the superclass of ResponsibleActor (the whole life person or organisation) because the whole-life state is just a special case of a ResponsibleActorState. This pattern is true for all states. 
+
+
+
+### ies:ClassOfResponsibleActorState
+
+
+**label:** Class Of Responsible Actor State
+
+**comment:** A ClassOfState that is the powertype of ResponsibleActorState 
+
+
+We provide the following built-in values:
+
+
+- env:Member
+
+
+
+
+## None
+
+
+
+**label:** None
+
+**comment:** None
+
+
+
+### building:SAPRatingValue
+
+
+**label:** SAP Rating Value
+
+**comment:** A `env:QuantityValue` that is the result of the SAP Rating Calculation
+
+
+We provide the following built-in values:
+
+
+- _:na132992bd81a44a9975e66ab41e97d88b2
+
+- _:na132992bd81a44a9975e66ab41e97d88b3
+
+- _:na132992bd81a44a9975e66ab41e97d88b5
+
+- _:na132992bd81a44a9975e66ab41e97d88b6
+
+- _:na132992bd81a44a9975e66ab41e97d88b8
+
+- _:na132992bd81a44a9975e66ab41e97d88b9
+
+- _:na132992bd81a44a9975e66ab41e97d88b11
+
+- _:na132992bd81a44a9975e66ab41e97d88b12
+
+- _:na132992bd81a44a9975e66ab41e97d88b14
+
+- _:na132992bd81a44a9975e66ab41e97d88b15
+
+- _:na132992bd81a44a9975e66ab41e97d88b17
+
+- _:na132992bd81a44a9975e66ab41e97d88b18
+
+- _:na132992bd81a44a9975e66ab41e97d88b20
+
+- _:na132992bd81a44a9975e66ab41e97d88b21
+
+
+
+### building:UkDomesticEnergyPerformanceBand
+
+
+**label:** A `building:EnergyPerformanceBand
+
+**comment:** A `building:EnergyPerformanceBand` according to UK Domestic SAP.  Note that values tested are rounded before being tested against the band.
+
+
+We provide the following built-in values:
+
+
+- building:UKDomesticEPC_G
+
+- building:UKDomesticEPC_F
+
+- building:UKDomesticEPC_E
+
+- building:UKDomesticEPC_A
+
+- building:UKDomesticEPC_B
+
+- building:UKDomesticEPC_C
+
+- building:UKDomesticEPC_D
 
 
 

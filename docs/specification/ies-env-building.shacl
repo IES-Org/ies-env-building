@@ -1,0 +1,2184 @@
+@prefix building: <http://informationexchangestandard.org/ont/ies/env/building/> .
+@prefix env: <http://informationexchangestandard.org/ont/ies/env/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+env:AdultShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass env:Adult .
+
+env:ArtificialFeatureShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass env:ArtificialFeature .
+
+env:AssetInScenarioShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass env:AssetInScenario .
+
+env:ChildShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass env:Child .
+
+env:ClassOfArtificialFeatureShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass env:ClassOfArtificialFeature .
+
+env:ClassOfCharacteristicShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass env:ClassOfCharacteristic .
+
+env:ClassOfFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass env:ClassOfFlow .
+
+env:ClassOfLocationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass env:ClassOfLocation .
+
+env:ClassOfOrganisationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass env:ClassOfOrganisation .
+
+env:ClassOfPersonStateByAgeShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass env:ClassOfPersonStateByAge .
+
+env:ClassOfQuantityShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass env:ClassOfQuantity .
+
+env:ClassOfStructureShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass env:ClassOfStructure .
+
+env:CountableKindOfQuantityShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass env:CountableKindOfQuantity .
+
+env:FamilyShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass env:Family .
+
+env:FlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass env:Flow .
+
+env:KindOfQuantityShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass env:KindOfQuantity .
+
+env:MemberShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass env:Member .
+
+env:QuantityRangeShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass env:QuantityRange .
+
+env:QuantityShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass env:Quantity .
+
+env:QuantityValueShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass env:QuantityValue .
+
+env:RatioShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass env:Ratio .
+
+env:ScenarioShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass env:Scenario .
+
+env:SiteShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass env:Site .
+
+env:SpaceShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass env:Space .
+
+env:StructureShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass env:Structure .
+
+env:StructureStateShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass env:StructureState .
+
+building:AboveSurfaceLevelShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:AboveSurfaceLevel .
+
+building:AccessPointShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:AccessPoint .
+
+building:AccreditedEnergyAssessorShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:AccreditedEnergyAssessor .
+
+building:AirSourceHeatPumpShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:AirSourceHeatPump .
+
+building:AirTightnessTestValueShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:AirTightnessTestValue .
+
+building:AirTrafficControlTowerShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:AirTrafficControlTower .
+
+building:AnimalTreatmentSiteShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:AnimalTreatmentSite .
+
+building:AnthraciteFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:AnthraciteFlow .
+
+building:AppraisalOfHeritageShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:AppraisalOfHeritage .
+
+building:ArchShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Arch .
+
+building:ArchwayShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Archway .
+
+building:AssemblyConstituencyRegionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:AssemblyConstituencyRegion .
+
+building:AssessConstructionMethodShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:AssessConstructionMethod .
+
+building:AssessFloorConstructionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:AssessFloorConstruction .
+
+building:AssessFloorInsulationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:AssessFloorInsulation .
+
+building:AssessHeatingSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:AssessHeatingSystem .
+
+building:AssessPerformanceOfInsulationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:AssessPerformanceOfInsulation .
+
+building:AssessRoofConstructionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:AssessRoofConstruction .
+
+building:AssessRoofInsulationThicknessShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:AssessRoofInsulationThickness .
+
+building:AssessWallConstructionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:AssessWallConstruction .
+
+building:AssessWallInsulationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:AssessWallInsulation .
+
+building:AssessWindowInsulationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:AssessWindowInsulation .
+
+building:AtSurfaceLevelShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:AtSurfaceLevel .
+
+building:B30KFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:B30KFlow .
+
+building:B30K_BoilerShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:B30K_Boiler .
+
+building:BarrierShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Barrier .
+
+building:BasementShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Basement .
+
+building:BedroomShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Bedroom .
+
+building:BellTowerShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:BellTower .
+
+building:BelowSurfaceLevelShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:BelowSurfaceLevel .
+
+building:BiodieselFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:BiodieselFlow .
+
+building:BiofuelFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:BiofuelFlow .
+
+building:BiogasFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:BiogasFlow .
+
+building:BiomassFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:BiomassFlow .
+
+building:BiomassPowerFacilityShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:BiomassPowerFacility .
+
+building:BituminousCoalFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:BituminousCoalFlow .
+
+building:BoatHouseShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:BoatHouse .
+
+building:BoilerHeatProductionSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:BoilerHeatProductionSystem .
+
+building:BoreHoleShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:BoreHole .
+
+building:BridgeShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Bridge .
+
+building:BritishOverseasTerritoryShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:BritishOverseasTerritory .
+
+building:BuildingInternalDivisionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:BuildingInternalDivision .
+
+building:BuildingOccupierDivisionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:BuildingOccupierDivision .
+
+building:BuildingShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Building .
+
+building:BuildingUnitShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:BuildingUnit .
+
+building:BusStationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:BusStation .
+
+building:CO2EmissionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:CO2Emission .
+
+building:CableBridgeShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:CableBridge .
+
+building:CarbonEmissionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:CarbonEmission .
+
+building:CastleShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Castle .
+
+building:CastleWallingShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:CastleWalling .
+
+building:CentralHeatingSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:CentralHeatingSystem .
+
+building:CentralisedMechanicalExtractVentilationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:CentralisedMechanicalExtractVentilation .
+
+building:CeremonialCountyShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:CeremonialCounty .
+
+building:ChildrensNurseryShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ChildrensNursery .
+
+building:CivilParishOrCommunityAreaShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:CivilParishOrCommunityArea .
+
+building:CivilParishShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:CivilParish .
+
+building:CivilPartnerShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:CivilPartner .
+
+building:CivilPartnershipShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:CivilPartnership .
+
+building:ClassOfAccessPointByAccessModeShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfAccessPointByAccessMode .
+
+building:ClassOfAccessPointByAccessPurposeShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfAccessPointByAccessPurpose .
+
+building:ClassOfAccessPointByObstructionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfAccessPointByObstruction .
+
+building:ClassOfAccessPointShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfAccessPoint .
+
+building:ClassOfBuildingByBuiltStatusShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfBuildingByBuiltStatus .
+
+building:ClassOfBuildingByCompletionStatusShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfBuildingByCompletionStatus .
+
+building:ClassOfBuildingByConnectivityShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfBuildingByConnectivity .
+
+building:ClassOfBuildingByFunctionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfBuildingByFunction .
+
+building:ClassOfBuildingByMaterialShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfBuildingByMaterial .
+
+building:ClassOfBuildingByRiskGradeShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfBuildingByRiskGrade .
+
+building:ClassOfBuildingByTopLevelFeatureShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfBuildingByTopLevelFeature .
+
+building:ClassOfBuildingShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfBuilding .
+
+building:ClassOfBuildingUnitByBuiltFormShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfBuildingUnitByBuiltForm .
+
+building:ClassOfBuildingUnitByDwellingTypeShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfBuildingUnitByDwellingType .
+
+building:ClassOfBuildingUnitByFunctionalPurposeShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfBuildingUnitByFunctionalPurpose .
+
+building:ClassOfBuildingUnitByPresenceOfHeatingShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfBuildingUnitByPresenceOfHeating .
+
+building:ClassOfBuildingUnitByTenureShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfBuildingUnitByTenure .
+
+building:ClassOfBuildingUnitShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfBuildingUnit .
+
+building:ClassOfCoupleShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfCouple .
+
+building:ClassOfDoorWorkShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfDoorWork .
+
+building:ClassOfEnergyCarrierFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfEnergyCarrierFlow .
+
+building:ClassOfEnvelopeShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfEnvelope .
+
+building:ClassOfFlooring-CeilingWorkByVerticalAdjacencyShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfFlooring-CeilingWorkByVerticalAdjacency .
+
+building:ClassOfFlooring-CeilingWorkShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfFlooring-CeilingWork .
+
+building:ClassOfFlooringByConstructionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfFlooringByConstruction .
+
+building:ClassOfFlooringByInsulationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfFlooringByInsulation .
+
+building:ClassOfFlooringShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfFlooring .
+
+building:ClassOfGlazingByPaneCountShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfGlazingByPaneCount .
+
+building:ClassOfGlazingShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfGlazing .
+
+building:ClassOfHeatingControlSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfHeatingControlSystem .
+
+building:ClassOfHouseholdShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfHousehold .
+
+building:ClassOfRenovationProjectShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfRenovationProject .
+
+building:ClassOfRoofingByCompassOrientationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfRoofingByCompassOrientation .
+
+building:ClassOfRoofingByConstructionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfRoofingByConstruction .
+
+building:ClassOfRoofingByInsulationLocationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfRoofingByInsulationLocation .
+
+building:ClassOfRoofingByInsulationThicknessShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfRoofingByInsulationThickness .
+
+building:ClassOfRoofingByMaterialShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfRoofingByMaterial .
+
+building:ClassOfRoofingByShapeShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfRoofingByShape .
+
+building:ClassOfRoofingShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfRoofing .
+
+building:ClassOfStructureByPhysicalStateShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfStructureByPhysicalState .
+
+building:ClassOfStructureByUseShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfStructureByUse .
+
+building:ClassOfTechnicalSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfTechnicalSystem .
+
+building:ClassOfWallingByInsulationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfWallingByInsulation .
+
+building:ClassOfWallingByMaterialShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfWallingByMaterial .
+
+building:ClassOfWallingShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClassOfWalling .
+
+building:ClockTowerShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ClockTower .
+
+building:CoalFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:CoalFlow .
+
+building:CohabitingCoupleShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:CohabitingCouple .
+
+building:CohabitingPartnerShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:CohabitingPartner .
+
+building:ColumbariumShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Columbarium .
+
+building:CombustionVentilationAcceptableShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:CombustionVentilationAcceptable .
+
+building:CommunityCentralHeatingSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:CommunityCentralHeatingSystem .
+
+building:CommunityCentreShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:CommunityCentre .
+
+building:CommunityHeatPumpShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:CommunityHeatPump .
+
+building:ConnectToOrUpgradeDistrictHeatingIncludingShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ConnectToOrUpgradeDistrictHeatingIncluding .
+
+building:ConstituencyRegionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ConstituencyRegion .
+
+building:ConstituentCountryShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ConstituentCountry .
+
+building:ConstructionProjectShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ConstructionProject .
+
+building:ContinuousMechanicalExtractVentilationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ContinuousMechanicalExtractVentilation .
+
+building:CostEstimateShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:CostEstimate .
+
+building:CountNumberOfOpenFireplacesShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:CountNumberOfOpenFireplaces .
+
+building:CountryParkShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:CountryPark .
+
+building:CouplePartnerShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:CouplePartner .
+
+building:CoupleShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Couple .
+
+building:CrematoriumShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Crematorium .
+
+building:CrownDependencyShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:CrownDependency .
+
+building:CryptShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Crypt .
+
+building:DemolitionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Demolition .
+
+building:DescribeHeatingSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:DescribeHeatingSystem .
+
+building:DestructiveTestsConductedShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:DestructiveTestsConducted .
+
+building:DetermineBuildingUnitTypeShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:DetermineBuildingUnitType .
+
+building:DetermineBuiltFormShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:DetermineBuiltForm .
+
+building:DetermineConstructionAgeBandShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:DetermineConstructionAgeBand .
+
+building:DetermineMainPurposeOfUseShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:DetermineMainPurposeOfUse .
+
+building:DetermineRoofInsulationLocationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:DetermineRoofInsulationLocation .
+
+building:DetermineTotalFloorAreaShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:DetermineTotalFloorArea .
+
+building:DetermineTypeOfVentilationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:DetermineTypeOfVentilation .
+
+building:DevolvedParliamentConstituencyRegionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:DevolvedParliamentConstituencyRegion .
+
+building:DomesticEnergyRelatedCostsShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:DomesticEnergyRelatedCosts .
+
+building:DomesticHeatingCostEstimateShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:DomesticHeatingCostEstimate .
+
+building:DomesticLightingCostEstimateShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:DomesticLightingCostEstimate .
+
+building:DomesticWaterHeatingCostEstimateShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:DomesticWaterHeatingCostEstimate .
+
+building:DoorWorkShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:DoorWork .
+
+building:ECOSupplierReferenceShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ECOSupplierReference .
+
+building:ECOSupplierShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ECOSupplier .
+
+building:EPCAssessmentShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:EPCAssessment .
+
+building:EPC_Lodgement_IdentifierShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:EPC_Lodgement_Identifier .
+
+building:ElectricCeilingHeaterShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ElectricCeilingHeater .
+
+building:ElectricHeatProductionSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ElectricHeatProductionSystem .
+
+building:ElectricRadiantHeatingSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ElectricRadiantHeatingSystem .
+
+building:ElectricityDistributionSiteShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ElectricityDistributionSite .
+
+building:ElectricityFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ElectricityFlow .
+
+building:ElectricityGenerationSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ElectricityGenerationSystem .
+
+building:ElectricitySubStationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ElectricitySubStation .
+
+building:ElectricitySupplySystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ElectricitySupplySystem .
+
+building:ElectricitySupportPoleShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ElectricitySupportPole .
+
+building:ElectricityTransmissionLineShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ElectricityTransmissionLine .
+
+building:ElevatorShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Elevator .
+
+building:EmissionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Emission .
+
+building:EnclosedFireplaceShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:EnclosedFireplace .
+
+building:EnclosedSpaceShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:EnclosedSpace .
+
+building:EnergyCarrierFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:EnergyCarrierFlow .
+
+building:EnergyPerformanceAssessmentResultShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:EnergyPerformanceAssessmentResult .
+
+building:EnergyPerformanceAssessmentShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:EnergyPerformanceAssessment .
+
+building:EnergyPerformanceBandShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:EnergyPerformanceBand .
+
+building:EnergyPerformanceCertificateShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:EnergyPerformanceCertificate .
+
+building:EnergyReportReferenceNumberShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:EnergyReportReferenceNumber .
+
+building:EnergySupplierShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:EnergySupplier .
+
+building:EnergySupplyShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:EnergySupply .
+
+building:EnglishAdministrativeCountyShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:EnglishAdministrativeCounty .
+
+building:EnglishCeremonialCountyShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:EnglishCeremonialCounty .
+
+building:EnglishDistrictShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:EnglishDistrict .
+
+building:EnhanceAirtightnessShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:EnhanceAirtightness .
+
+building:EnvelopeShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Envelope .
+
+building:EnvironmentalImpactRatingCalculationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:EnvironmentalImpactRatingCalculation .
+
+building:EnvironmentalImpactRatingValueShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:EnvironmentalImpactRatingValue .
+
+building:EstimateCO2EmissionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:EstimateCO2Emission .
+
+building:ExhaustAirHeatPumpShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ExhaustAirHeatPump .
+
+building:ExposureZoneLocationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ExposureZoneLocation .
+
+building:FAMEFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:FAMEFlow .
+
+building:FamilyHouseholdShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:FamilyHousehold .
+
+building:FamilyUnitMemberShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:FamilyUnitMember .
+
+building:FamilyUnitShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:FamilyUnit .
+
+building:FanCoilUnitShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:FanCoilUnit .
+
+building:FarmyardShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Farmyard .
+
+building:FillingStationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:FillingStation .
+
+building:FireStationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:FireStation .
+
+building:FireplaceShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Fireplace .
+
+building:FisheryShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Fishery .
+
+building:FloatingArtificialFeatureShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:FloatingArtificialFeature .
+
+building:Flooring-CeilingWorkShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Flooring-CeilingWork .
+
+building:FlooringShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Flooring .
+
+building:FogHornShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:FogHorn .
+
+building:FossilElectricityFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:FossilElectricityFlow .
+
+building:FossilFuelPowerFacilityShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:FossilFuelPowerFacility .
+
+building:FurnaceHeatProductionSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:FurnaceHeatProductionSystem .
+
+building:FurtherEducationCollegeShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:FurtherEducationCollege .
+
+building:GantryShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Gantry .
+
+building:GasDistributionFacilityShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:GasDistributionFacility .
+
+building:GasPortableHeaterShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:GasPortableHeater .
+
+building:GasSupplySystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:GasSupplySystem .
+
+building:GateShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Gate .
+
+building:GeopoliticalDependencyShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:GeopoliticalDependency .
+
+building:GeothermalElectricityFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:GeothermalElectricityFlow .
+
+building:GlazingShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Glazing .
+
+building:GreenhouseGasEmissionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:GreenhouseGasEmission .
+
+building:GroundSourceHeatPumpShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:GroundSourceHeatPump .
+
+building:HeatDistributionSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:HeatDistributionSystem .
+
+building:HeatProductionSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:HeatProductionSystem .
+
+building:HeatPumpShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:HeatPump .
+
+building:HeatStorageSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:HeatStorageSystem .
+
+building:HeatingControlSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:HeatingControlSystem .
+
+building:HeatingOilFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:HeatingOilFlow .
+
+building:HeatingSystemOperationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:HeatingSystemOperation .
+
+building:HeatingSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:HeatingSystem .
+
+building:HideShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Hide .
+
+building:HighWindDrivenRainLocationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:HighWindDrivenRainLocation .
+
+building:HillShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Hill .
+
+building:HistoricCountyShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:HistoricCounty .
+
+building:HospitalShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Hospital .
+
+building:HotWaterSupplySystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:HotWaterSupplySystem .
+
+building:HotelShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Hotel .
+
+building:HouseholdShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Household .
+
+building:HydroElectricityFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:HydroElectricityFlow .
+
+building:HydronicHeatDistributionSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:HydronicHeatDistributionSystem .
+
+building:ImproveCavityWallInsulationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ImproveCavityWallInsulation .
+
+building:ImproveFloorInsulationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ImproveFloorInsulation .
+
+building:ImproveLoftInsulationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ImproveLoftInsulation .
+
+building:ImproveParkHomeInsulationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ImproveParkHomeInsulation .
+
+building:ImproveRoomInRoofInsulationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ImproveRoomInRoofInsulation .
+
+building:ImproveSolidWallInsulationExternalShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ImproveSolidWallInsulationExternal .
+
+building:ImproveSolidWallInsulationInternalShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ImproveSolidWallInsulationInternal .
+
+building:IndustrialParkShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:IndustrialPark .
+
+building:InstallAirSourceHeatPumpShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:InstallAirSourceHeatPump .
+
+building:InstallBatteryStorageShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:InstallBatteryStorage .
+
+building:InstallGroundSourceHeatPumpShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:InstallGroundSourceHeatPump .
+
+building:InstallMechanicalExtractVentilationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:InstallMechanicalExtractVentilation .
+
+building:InstallMechanicalVentilationWithHeatRecoveryShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:InstallMechanicalVentilationWithHeatRecovery .
+
+building:InstallOrUpgradeElectricStorageHeatingShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:InstallOrUpgradeElectricStorageHeating .
+
+building:InstallSolarPhotovoltaicsShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:InstallSolarPhotovoltaics .
+
+building:InstallSolarThermalHotWaterShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:InstallSolarThermalHotWater .
+
+building:InstallerShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Installer .
+
+building:InsulateHotWaterCylinderShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:InsulateHotWaterCylinder .
+
+building:IntermittentExtractVentilationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:IntermittentExtractVentilation .
+
+building:KeroseneFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:KeroseneFlow .
+
+building:KilnShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Kiln .
+
+building:LPGFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:LPGFlow .
+
+building:LakeShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Lake .
+
+building:LevelInStructureShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:LevelInStructure .
+
+building:LifeboatStationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:LifeboatStation .
+
+building:LighthouseShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Lighthouse .
+
+building:LiquidBiofuelFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:LiquidBiofuelFlow .
+
+building:LodgerShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Lodger .
+
+building:LowWindDrivenRainLocationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:LowWindDrivenRainLocation .
+
+building:LowerTierLocalAdministrativeRegionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:LowerTierLocalAdministrativeRegion .
+
+building:LychGateShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:LychGate .
+
+building:MainsGasSupplyShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:MainsGasSupply .
+
+building:MarriedCoupleShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:MarriedCouple .
+
+building:MartelloTowerShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:MartelloTower .
+
+building:MechanicalExtractOnlyShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:MechanicalExtractOnly .
+
+building:MechanicalSupplyAndExtractShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:MechanicalSupplyAndExtract .
+
+building:MechanicalVentilationHeatRecoveryShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:MechanicalVentilationHeatRecovery .
+
+building:MethaneEmissionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:MethaneEmission .
+
+building:MetropolitanCountyShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:MetropolitanCounty .
+
+building:MineralFuelFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:MineralFuelFlow .
+
+building:MinorSubstationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:MinorSubstation .
+
+building:MobileHomeShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:MobileHome .
+
+building:ModerateWindDrivenRainLocationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ModerateWindDrivenRainLocation .
+
+building:MortuaryShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Mortuary .
+
+building:MultistoreyCarParkShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:MultistoreyCarPark .
+
+building:NaturalGasFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:NaturalGasFlow .
+
+building:NaturalVentilationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:NaturalVentilation .
+
+building:NatureReserveShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:NatureReserve .
+
+building:NewBuildShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:NewBuild .
+
+building:NonFamilyHouseholdShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:NonFamilyHousehold .
+
+building:NonMetropolitanCountyShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:NonMetropolitanCounty .
+
+building:NonRenewableEnergyCarrierFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:NonRenewableEnergyCarrierFlow .
+
+building:NonTidalWaterbodyShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:NonTidalWaterbody .
+
+building:NormalCalendarYearShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:NormalCalendarYear .
+
+building:NorthernIrelandDistrictShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:NorthernIrelandDistrict .
+
+building:NorthernIrelandLieutenancyAreaShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:NorthernIrelandLieutenancyArea .
+
+building:NuclearElectricityFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:NuclearElectricityFlow .
+
+building:NumberOfOccupantsShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:NumberOfOccupants .
+
+building:NursingHomeShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:NursingHome .
+
+building:OSIDShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:OSID .
+
+building:ObstructionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Obstruction .
+
+building:OpenFireplaceShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:OpenFireplace .
+
+building:OpenGrasslandShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:OpenGrassland .
+
+building:OpenSpaceShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:OpenSpace .
+
+building:OverhangingBuildingEdgeShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:OverhangingBuildingEdge .
+
+building:PagodaShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Pagoda .
+
+building:PartiallyEnclosedSpaceShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:PartiallyEnclosedSpace .
+
+building:PartlyRenewableEnergyCarrierFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:PartlyRenewableEnergyCarrierFlow .
+
+building:PassiveStackVentilationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:PassiveStackVentilation .
+
+building:PergolaShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Pergola .
+
+building:PierShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Pier .
+
+building:PoliceCallBoxShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:PoliceCallBox .
+
+building:PortableHeaterShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:PortableHeater .
+
+building:PositiveInputVentilationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:PositiveInputVentilation .
+
+building:PreRetrofitBlowerDoorAirTightnessTestRatingValueShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:PreRetrofitBlowerDoorAirTightnessTestRatingValue .
+
+building:PreRetrofitPulseAirTightnessTestRatingValueShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:PreRetrofitPulseAirTightnessTestRatingValue .
+
+building:PrimarySchoolShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:PrimarySchool .
+
+building:PublicCarParkShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:PublicCarPark .
+
+building:PublicParkOrGardenShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:PublicParkOrGarden .
+
+building:PylonShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Pylon .
+
+building:QuayShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Quay .
+
+building:RadiantHeatingSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:RadiantHeatingSystem .
+
+building:RadiatorHydronicHeatDistributionSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:RadiatorHydronicHeatDistributionSystem .
+
+building:RadiatorSteamHeatDistributionSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:RadiatorSteamHeatDistributionSystem .
+
+building:RailWeighbridgeShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:RailWeighbridge .
+
+building:RailwayStationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:RailwayStation .
+
+building:RampShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Ramp .
+
+building:RdSAPShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:RdSAP .
+
+building:RdSAPWorkTypeShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:RdSAPWorkType .
+
+building:RenewableEnergyCarrierFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:RenewableEnergyCarrierFlow .
+
+building:RenovationProjectShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:RenovationProject .
+
+building:RenovationProjectTargetShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:RenovationProjectTarget .
+
+building:ReplaceBoilerShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ReplaceBoiler .
+
+building:ReplaceOrServiceAppliancesEfficientModelsShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ReplaceOrServiceAppliancesEfficientModels .
+
+building:RoadVehicleWeighbridgeShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:RoadVehicleWeighbridge .
+
+building:RoofedBandstandShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:RoofedBandstand .
+
+building:RoofedChimneyShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:RoofedChimney .
+
+building:RoofedClockTowerShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:RoofedClockTower .
+
+building:RoofedLeatShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:RoofedLeat .
+
+building:RoofedOutfallShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:RoofedOutfall .
+
+building:RoofedShaftShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:RoofedShaft .
+
+building:RoofedStorageTankShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:RoofedStorageTank .
+
+building:RoofedTowerShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:RoofedTower .
+
+building:RoofedWellShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:RoofedWell .
+
+building:RoofingShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Roofing .
+
+building:RoomShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Room .
+
+building:SAPRatingCalculationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:SAPRatingCalculation .
+
+building:SAPRatingValueShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:SAPRatingValue .
+
+building:ScottishCouncilAreaShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ScottishCouncilArea .
+
+building:ScottishLieutenancyAreaShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ScottishLieutenancyArea .
+
+building:ScottishParliamentConstituencyRegionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ScottishParliamentConstituencyRegion .
+
+building:SecondarySchoolShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:SecondarySchool .
+
+building:SeneddConstituencyRegionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:SeneddConstituencyRegion .
+
+building:SepulchreShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Sepulchre .
+
+building:SevereWindDrivenRainLocationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:SevereWindDrivenRainLocation .
+
+building:ShelterShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Shelter .
+
+building:ShelteredSpaceShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:ShelteredSpace .
+
+building:SignalBoxShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:SignalBox .
+
+building:SingleUnitCentralHeatingSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:SingleUnitCentralHeatingSystem .
+
+building:SlipwayShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Slipway .
+
+building:SmokelessCoalFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:SmokelessCoalFlow .
+
+building:SolarElectricityFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:SolarElectricityFlow .
+
+building:SolarPhotovoltaicSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:SolarPhotovoltaicSystem .
+
+building:SolarPowerFacilityShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:SolarPowerFacility .
+
+building:SovereignCountryShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:SovereignCountry .
+
+building:SpectatorAccommodationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:SpectatorAccommodation .
+
+building:SportsGroundShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:SportsGround .
+
+building:SpouseShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Spouse .
+
+building:StadiumShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Stadium .
+
+building:StairCaseShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:StairCase .
+
+building:StandShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Stand .
+
+building:StandardAssessmentProcedureShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:StandardAssessmentProcedure .
+
+building:SteamHeatDistributionSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:SteamHeatDistributionSystem .
+
+building:StepShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Step .
+
+building:StoreyShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Storey .
+
+building:SupportedRoofedConveyorShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:SupportedRoofedConveyor .
+
+building:TechnicalSystemOperableWithMultipleEnergySourcesShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:TechnicalSystemOperableWithMultipleEnergySources .
+
+building:TechnicalSystemOperableWithOneEnergySourceShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:TechnicalSystemOperableWithOneEnergySource .
+
+building:TechnicalSystemOperationShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:TechnicalSystemOperation .
+
+building:TechnicalSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:TechnicalSystem .
+
+building:TechnicalSystemStateShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:TechnicalSystemState .
+
+building:TelecommunicationsFacilityShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:TelecommunicationsFacility .
+
+building:TelecommunicationsMastShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:TelecommunicationsMast .
+
+building:TelephoneExchangeShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:TelephoneExchange .
+
+building:TenantShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Tenant .
+
+building:TerracesShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Terraces .
+
+building:TertiaryCollegeShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:TertiaryCollege .
+
+building:TidalWaterbodyShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:TidalWaterbody .
+
+building:TombShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Tomb .
+
+building:TowerShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Tower .
+
+building:TravellingCraneShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:TravellingCrane .
+
+building:TrustMarkAssessmentIdentifierShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:TrustMarkAssessmentIdentifier .
+
+building:TrustMarkAssessmentShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:TrustMarkAssessment .
+
+building:TrustMarkInstallerShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:TrustMarkInstaller .
+
+building:TrustMarkLicenceNumberShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:TrustMarkLicenceNumber .
+
+building:TrustMarkLicenceShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:TrustMarkLicence .
+
+building:TunnelShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Tunnel .
+
+building:TurnstileShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Turnstile .
+
+building:UDPRNShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:UDPRN .
+
+building:UKDomesticEPCShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:UKDomesticEPC .
+
+building:UKEnergyPerformanceCertificateShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:UKEnergyPerformanceCertificate .
+
+building:UKLocalAdministrativeRegionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:UKLocalAdministrativeRegion .
+
+building:UKNonDomesticEPCShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:UKNonDomesticEPC .
+
+building:UKParliamentConstituencyRegionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:UKParliamentConstituencyRegion .
+
+building:UK_EPC_IdentifierShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:UK_EPC_Identifier .
+
+building:UPRNShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:UPRN .
+
+building:UkDomesticEnergyPerformanceBandShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:UkDomesticEnergyPerformanceBand .
+
+building:UnderfloorElectricRadiantSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:UnderfloorElectricRadiantSystem .
+
+building:UnderfloorHydronicHeatDistributionSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:UnderfloorHydronicHeatDistributionSystem .
+
+building:UnderfloorSteamHeatDistributionSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:UnderfloorSteamHeatDistributionSystem .
+
+building:UnderpassShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Underpass .
+
+building:UnitaryAuthorityRegionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:UnitaryAuthorityRegion .
+
+building:UpgradeExternalDoorsShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:UpgradeExternalDoors .
+
+building:UpgradeHeatingControlsShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:UpgradeHeatingControls .
+
+building:UpgradeHotWaterSystemOrControlsShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:UpgradeHotWaterSystemOrControls .
+
+building:UpgradeLightingLowEnergyShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:UpgradeLightingLowEnergy .
+
+building:UpgradeSecondaryHeatingShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:UpgradeSecondaryHeating .
+
+building:UpgradeWindowsDoubleOrTripleGlazingShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:UpgradeWindowsDoubleOrTripleGlazing .
+
+building:UpperTierLocalAdministrativeRegionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:UpperTierLocalAdministrativeRegion .
+
+building:VehicleChargingSiteShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:VehicleChargingSite .
+
+building:VehicleDipShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:VehicleDip .
+
+building:VentilationShaftShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:VentilationShaft .
+
+building:VentilationSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:VentilationSystem .
+
+building:WallingShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Walling .
+
+building:WardShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Ward .
+
+building:WarmAirHeatDistributionSystemShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:WarmAirHeatDistributionSystem .
+
+building:WasteDisposalShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:WasteDisposal .
+
+building:WasteWaterTreatmentWorksShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:WasteWaterTreatmentWorks .
+
+building:WaterDistributionShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:WaterDistribution .
+
+building:WaterPumpingChamberShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:WaterPumpingChamber .
+
+building:WaterSourceHeatPumpShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:WaterSourceHeatPump .
+
+building:WaterTowerShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:WaterTower .
+
+building:WaterTreatmentShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:WaterTreatment .
+
+building:WaterbodyShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Waterbody .
+
+building:WaterwheelShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Waterwheel .
+
+building:WeighbridgeShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Weighbridge .
+
+building:WeirShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Weir .
+
+building:WellShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Well .
+
+building:WelshCommunityAreaShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:WelshCommunityArea .
+
+building:WelshPreservedCountyShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:WelshPreservedCounty .
+
+building:WelshPrincipalAreaShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:WelshPrincipalArea .
+
+building:WheelHouseShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:WheelHouse .
+
+building:WindGeneratedElectricityFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:WindGeneratedElectricityFlow .
+
+building:WindPumpShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:WindPump .
+
+building:WindTurbineShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:WindTurbine .
+
+building:WindmillShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Windmill .
+
+building:WoodChipsFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:WoodChipsFlow .
+
+building:WoodFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:WoodFlow .
+
+building:WoodLogsFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:WoodLogsFlow .
+
+building:WoodPelletsFlowShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:WoodPelletsFlow .
+
+building:WoodlandShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Woodland .
+
+building:ZoneShape a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:targetClass building:Zone .
+
+building:assessedInEnergyPerformanceBandDomainShape a sh:NodeShape ;
+    sh:class building:EnergyPerformanceAssessmentResult ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf building:assessedInEnergyPerformanceBand .
+
+building:assessedInEnergyPerformanceBandRangeShape a sh:NodeShape ;
+    sh:class building:EnergyPerformanceBand ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:assessedInEnergyPerformanceBand .
+
+building:assessedSAPRatingDomainShape a sh:NodeShape ;
+    sh:class building:EnergyPerformanceAssessmentResult ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf building:assessedSAPRating .
+
+building:assessedSAPRatingRangeShape a sh:NodeShape ;
+    sh:class building:SAPRatingValue ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:assessedSAPRating .
+
+building:epcValidFromDateDomainShape a sh:NodeShape ;
+    sh:class building:EnergyPerformanceCertificate ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf building:epcValidFromDate .
+
+building:epcValidFromDateRangeShape a sh:NodeShape ;
+    sh:class ies:ParticularPeriod ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:epcValidFromDate .
+
+building:epcValidToDateDomainShape a sh:NodeShape ;
+    sh:class building:EnergyPerformanceCertificate ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf building:epcValidToDate .
+
+building:epcValidToDateRangeShape a sh:NodeShape ;
+    sh:class ies:ParticularPeriod ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:epcValidToDate .
+
+building:hasDomicileInDomainShape a sh:NodeShape ;
+    sh:class ies:PersonState ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf building:hasDomicileIn .
+
+building:hasDomicileInRangeShape a sh:NodeShape ;
+    sh:class ies:Location ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:hasDomicileIn .
+
+building:hasEnergyPerformanceAssessmentReasonDomainShape a sh:NodeShape ;
+    sh:class building:EPCAssessment ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf building:hasEnergyPerformanceAssessmentReason .
+
+building:hasEnergyPerformanceAssessmentReasonRangeShape a sh:NodeShape ;
+    sh:class xsd:string ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:hasEnergyPerformanceAssessmentReason .
+
+building:hasEnvelopeAirtighnessValueDomainShape a sh:NodeShape ;
+    sh:class building:Envelope ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf building:hasEnvelopeAirtighnessValue .
+
+building:hasEnvelopeAirtighnessValueRangeShape a sh:NodeShape ;
+    sh:class building:AirTightnessTestValue ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:hasEnvelopeAirtighnessValue .
+
+building:hasEnvironmentalImpactRatingDomainShape a sh:NodeShape ;
+    sh:class building:EnergyPerformanceAssessmentResult ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf building:hasEnvironmentalImpactRating .
+
+building:hasEnvironmentalImpactRatingRangeShape a sh:NodeShape ;
+    sh:class building:EnvironmentalImpactRatingValue ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:hasEnvironmentalImpactRating .
+
+building:hasEstimatedAnnualHeatingCostDomainShape a sh:NodeShape ;
+    sh:class building:EnergyPerformanceAssessmentResult ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf building:hasEstimatedAnnualHeatingCost .
+
+building:hasEstimatedAnnualHeatingCostRangeShape a sh:NodeShape ;
+    sh:class ies:AmountOfMoney ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:hasEstimatedAnnualHeatingCost .
+
+building:hasEstimatedAnnualLightingCostDomainShape a sh:NodeShape ;
+    sh:class building:EnergyPerformanceAssessmentResult ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf building:hasEstimatedAnnualLightingCost .
+
+building:hasEstimatedAnnualLightingCostRangeShape a sh:NodeShape ;
+    sh:class ies:AmountOfMoney ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:hasEstimatedAnnualLightingCost .
+
+building:hasEstimatedAnnualWaterHeatingCostDomainShape a sh:NodeShape ;
+    sh:class building:EnergyPerformanceAssessmentResult ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf building:hasEstimatedAnnualWaterHeatingCost .
+
+building:hasEstimatedAnnualWaterHeatingCostRangeShape a sh:NodeShape ;
+    sh:class ies:AmountOfMoney ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:hasEstimatedAnnualWaterHeatingCost .
+
+building:hasEstimatedCO2EmissionsDomainShape a sh:NodeShape ;
+    sh:class building:EnergyPerformanceAssessmentResult ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf building:hasEstimatedCO2Emissions .
+
+building:hasEstimatedCO2EmissionsRangeShape a sh:NodeShape ;
+    sh:class ies:Mass ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:hasEstimatedCO2Emissions .
+
+building:hasLodgementDateDomainShape a sh:NodeShape ;
+    sh:class building:EnergyPerformanceCertificate ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf building:hasLodgementDate .
+
+building:hasLodgementDateRangeShape a sh:NodeShape ;
+    sh:class ies:ParticularPeriod ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:hasLodgementDate .
+
+building:hasNumberOfOccupantsDomainShape a sh:NodeShape ;
+    sh:class building:BuildingUnit ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf building:hasNumberOfOccupants .
+
+building:hasNumberOfOccupantsRangeShape a sh:NodeShape ;
+    sh:class building:NumberOfOccupants ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:hasNumberOfOccupants .
+
+building:hasOperationCostDomainShape a sh:NodeShape ;
+    sh:class building:TechnicalSystemOperation ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf building:hasOperationCost .
+
+building:hasOperationCostRangeShape a sh:NodeShape ;
+    sh:class ies:AmountOfMoney ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:hasOperationCost .
+
+building:hasRoofingAreaDomainShape a sh:NodeShape ;
+    sh:class building:Roofing ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf building:hasRoofingArea .
+
+building:hasRoofingAreaRangeShape a sh:NodeShape ;
+    sh:class env:Area ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:hasRoofingArea .
+
+building:hasTMLicenceDomainShape a sh:NodeShape ;
+    sh:class building:TrustMarkInstaller ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf building:hasTMLicence .
+
+building:hasTMLicenceRangeShape a sh:NodeShape ;
+    sh:class building:TrustMarkLicence ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:hasTMLicence .
+
+building:hasTotalFlooringAreaDomainShape a sh:NodeShape ;
+    sh:class building:BuildingUnit ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf building:hasTotalFlooringArea .
+
+building:hasTotalFlooringAreaRangeShape a sh:NodeShape ;
+    sh:class env:Area ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:hasTotalFlooringArea .
+
+building:heatingControlDescriptionDomainShape a sh:NodeShape ;
+    sh:class building:ClassOfHeatingControlSystem ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf building:heatingControlDescription .
+
+building:heatingControlDescriptionRangeShape a sh:NodeShape ;
+    sh:class xsd:string ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:heatingControlDescription .
+
+building:isEquipmentOfDomainShape a sh:NodeShape ;
+    sh:class ies:Element ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf building:isEquipmentOf .
+
+building:isEquipmentOfRangeShape a sh:NodeShape ;
+    sh:class building:TechnicalSystem ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:isEquipmentOf .
+
+building:isGeopoliticalDependencyOfDomainShape a sh:NodeShape ;
+    sh:class building:GeopoliticalDependency ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf building:isGeopoliticalDependencyOf .
+
+building:isGeopoliticalDependencyOfRangeShape a sh:NodeShape ;
+    sh:class building:SovereignCountry ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:isGeopoliticalDependencyOf .
+
+building:isHeatedByRangeShape a sh:NodeShape ;
+    sh:class building:HeatingSystem ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:isHeatedBy .
+
+building:isInstitutionalSuccessorOfDomainShape a sh:NodeShape ;
+    sh:class ies:RegionOfCountry ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf building:isInstitutionalSuccessorOf .
+
+building:isInstitutionalSuccessorOfRangeShape a sh:NodeShape ;
+    sh:class ies:RegionOfCountry ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:isInstitutionalSuccessorOf .
+
+building:isMainlyOperableWithDomainShape a sh:NodeShape ;
+    sh:class building:TechnicalSystem ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf building:isMainlyOperableWith .
+
+building:isMainlyOperableWithRangeShape a sh:NodeShape ;
+    sh:class building:ClassOfEnergyCarrierFlow ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:isMainlyOperableWith .
+
+building:isOperableWithDomainShape a sh:NodeShape ;
+    sh:class building:TechnicalSystem ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf building:isOperableWith .
+
+building:isOperableWithRangeShape a sh:NodeShape ;
+    sh:class building:ClassOfEnergyCarrierFlow ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:isOperableWith .
+
+building:isPrimarilyHeatedByRangeShape a sh:NodeShape ;
+    sh:class building:HeatingSystem ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:isPrimarilyHeatedBy .
+
+building:isSecondarilyHeatedByRangeShape a sh:NodeShape ;
+    sh:class building:HeatingSystem ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:isSecondarilyHeatedBy .
+
+building:isSecondarilyOperableWithDomainShape a sh:NodeShape ;
+    sh:class building:TechnicalSystem ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf building:isSecondarilyOperableWith .
+
+building:isSecondarilyOperableWithRangeShape a sh:NodeShape ;
+    sh:class building:ClassOfEnergyCarrierFlow ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:isSecondarilyOperableWith .
+
+building:isServicedByRangeShape a sh:NodeShape ;
+    sh:class building:TechnicalSystem ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:isServicedBy .
+
+building:residesInDomainShape a sh:NodeShape ;
+    sh:class ies:PersonState ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf building:residesIn .
+
+building:residesInRangeShape a sh:NodeShape ;
+    sh:class ies:Location ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf building:residesIn .
+
+env:eachIsAParticipantInAMemberOfDomainShape a sh:NodeShape ;
+    sh:class ies:ClassOfState ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf env:eachIsAParticipantInAMemberOf .
+
+env:eachIsAParticipantInAMemberOfRangeShape a sh:NodeShape ;
+    sh:class ies:ClassOfEvent ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf env:eachIsAParticipantInAMemberOf .
+
+env:eachIsAStateOfDomainShape a sh:NodeShape ;
+    sh:class ies:ClassOfState ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf env:eachIsAStateOf .
+
+env:eachIsAStateOfRangeShape a sh:NodeShape ;
+    sh:class ies:State ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf env:eachIsAStateOf .
+
+env:eachMemberIsPartOfDomainShape a sh:NodeShape ;
+    sh:class ies:ClassOfElement ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf env:eachMemberIsPartOf .
+
+env:eachMemberIsPartOfRangeShape a sh:NodeShape ;
+    sh:class ies:Element ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf env:eachMemberIsPartOf .
+
+env:hasRankDomainShape a sh:NodeShape ;
+    sh:class env:QuantityValue ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf env:hasRank .
+
+env:hasRankRangeShape a sh:NodeShape ;
+    sh:class xsd:integer ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf env:hasRank .
+
+env:ratioAsNumberDomainShape a sh:NodeShape ;
+    sh:class env:Ratio ;
+    sh:severity sh:Warning ;
+    sh:targetSubjectsOf env:ratioAsNumber .
+
+env:ratioAsNumberRangeShape a sh:NodeShape ;
+    sh:class xsd:float ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf env:ratioAsNumber .
+

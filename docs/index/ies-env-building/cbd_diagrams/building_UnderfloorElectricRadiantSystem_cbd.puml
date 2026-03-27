@@ -1,36 +1,36 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-env-building {
-class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "RadiantHeatingSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "UnderfloorElectricRadiantSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "HeatingSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ElectricRadiantHeatingSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "UnderfloorElectricRadiantSystem": 'comment:\nA `building:ElectricRadiantHeatingSystem` that is installed\nbeneath a floor and radiates heat through the floor surface'
-note bottom of "UnderfloorElectricRadiantSystem": 'label:\nUnderfloor Electric Radiant System'
-}
 package ies {
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "HeatingSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "UnderfloorElectricRadiantSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ElectricRadiantHeatingSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "RadiantHeatingSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "UnderfloorElectricRadiantSystem": 'comment:\nA `building:ElectricRadiantHeatingSystem` that is installed\nbeneath a floor and radiates heat through the floor surface'
+note bottom of "UnderfloorElectricRadiantSystem": 'label:\nUnderfloor Electric Radiant System'
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"State" -[#blue]up-|> "Element"
-"RadiantHeatingSystem" -[#blue]up-|> "HeatingSystem"
-"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
-"ElectricRadiantHeatingSystem" -[#blue]up-|> "RadiantHeatingSystem"
+"Entity" -[#blue]up-|> "Element"
 "Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
+"RadiantHeatingSystem" -[#blue]up-|> "HeatingSystem"
+"ElectricRadiantHeatingSystem" -[#blue]up-|> "RadiantHeatingSystem"
+"UnderfloorElectricRadiantSystem" -[#blue]up-|> "ElectricRadiantHeatingSystem"
 "TechnicalSystemState" -[#blue]up-|> "State"
 "Thing" -[#blue]up-|> "Resource"
-"UnderfloorElectricRadiantSystem" -[#blue]up-|> "ElectricRadiantHeatingSystem"
-"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
-"Entity" -[#blue]up-|> "Element"
-"TechnicalSystem" -[#blue]up-|> "Entity"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
 
 hide members
 @enduml

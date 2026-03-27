@@ -1,36 +1,38 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies-env-building {
-class "Building" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Columbarium" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "Columbarium": 'label:\nColumbarium'
-note bottom of "Columbarium": 'comment:\nA `building:Building` that houses niches for urns containing\nhuman remains and provides access to those niches.'
-}
 package ies {
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package http {
 class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Location" -[#blue]up-|> "Entity"
+package ies-env-building {
+class "Building" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Columbarium" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "Columbarium": 'comment:\nA `building:Building` that houses niches for urns containing\nhuman remains and provides access to those niches.'
+note bottom of "Columbarium": 'label:\nColumbarium'
+}
 "Entity" -[#blue]up-|> "Element"
-"State" -[#blue]up-|> "Element"
-"Columbarium" -[#blue]up-|> "Building"
-"Building" -[#blue]up-|> "ArtificialFeature"
-"Location" -[#blue]up-|> "Feature"
-"Location" -[#blue]up-|> "LocationState"
-"LocationState" -[#blue]up-|> "State"
-"Element" -[#blue]up-|> "Thing"
 "ArtificialFeature" -[#blue]up-|> "Location"
 "Thing" -[#blue]up-|> "Resource"
+"Columbarium" -[#blue]up-|> "Building"
+"State" -[#blue]up-|> "Element"
+"Building" -[#blue]up-|> "ArtificialFeature"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "Entity"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "LocationState"
 
 hide members
 @enduml

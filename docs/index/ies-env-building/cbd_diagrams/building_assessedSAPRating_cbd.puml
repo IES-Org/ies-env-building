@@ -1,23 +1,23 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package http {
-class "ObjectProperty" << (?,#ccccff) >> #eeeeee;text:000000
-}
-package ies-env-building {
-class "EnergyPerformanceAssessmentResult" << (C,#ccccff) rdfsClass >> #daafff;text:000000
-class "assessedSAPRating" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
-class "SAPRatingValue" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-note bottom of "assessedSAPRating": 'comment:\nAn `ies:relationship` that relates a\n`building:EnergyPerformanceAssessmentResult` to a\n`building:SAPRating` that indicates the SAP rating assigned\nto the building.'
-note bottom of "assessedSAPRating": 'label:\nhas SAP Rating'
-}
 package ies {
 class "relationship" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
 }
-"assessedSAPRating" -[#black]up-> "SAPRatingValue" : "<<rdfsRange>>"
-"assessedSAPRating" -[#red]up-> "ObjectProperty" : <<rdfType>>
+package ies-env-building {
+class "assessedSAPRating" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
+class "SAPRatingValue" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "EnergyPerformanceAssessmentResult" << (C,#ccccff) rdfsClass >> #daafff;text:000000
+note bottom of "assessedSAPRating": 'comment:\nAn `ies:relationship` that relates a\n`building:EnergyPerformanceAssessmentResult` to a\n`building:SAPRating` that indicates the SAP rating assigned\nto the building.'
+note bottom of "assessedSAPRating": 'label:\nhas SAP Rating'
+}
+package http {
+class "ObjectProperty" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "assessedSAPRating" -[#black]up-> "relationship" : ""rdfs:subPropertyOf""
 "assessedSAPRating" -[#black]up-> "EnergyPerformanceAssessmentResult" : "<<rdfsDomain>>"
+"assessedSAPRating" -[#red]up-> "ObjectProperty" : <<rdfType>>
+"assessedSAPRating" -[#black]up-> "SAPRatingValue" : "<<rdfsRange>>"
 
 hide members
 @enduml

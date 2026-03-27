@@ -2,35 +2,35 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-}
-package http {
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
 package ies-env-building {
 class "CeremonialCounty" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "ScottishLieutenancyArea" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "ScottishLieutenancyArea": 'comment:\nA `building:CeremonialCounty` that is part of Scotland; each\nScottish Lieutenancy Area has one Lord Lieutenant, but no\nHigh Sheriff'
 note bottom of "ScottishLieutenancyArea": 'label:\nScottish Lieutenancy Area'
+note bottom of "ScottishLieutenancyArea": 'comment:\nA `building:CeremonialCounty` that is part of Scotland; each\nScottish Lieutenancy Area has one Lord Lieutenant, but no\nHigh Sheriff'
 }
-"Location" -[#blue]up-|> "Entity"
-"Location" -[#blue]up-|> "Feature"
-"LocationState" -[#blue]up-|> "State"
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Location" -[#blue]up-|> "LocationState"
+"Element" -[#blue]up-|> "Thing"
 "CeremonialCounty" -[#blue]up-|> "RegionOfCountry"
 "ScottishLieutenancyArea" -[#blue]up-|> "CeremonialCounty"
-"Location" -[#blue]up-|> "LocationState"
-"Thing" -[#blue]up-|> "Resource"
+"LocationState" -[#blue]up-|> "State"
 "Entity" -[#blue]up-|> "Element"
-"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
 "RegionOfCountry" -[#blue]up-|> "Location"
-"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

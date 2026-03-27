@@ -2,29 +2,29 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package ies-env-building {
-class "TechnicalSystemOperableWithOneEnergySource" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystemOperableWithOneEnergySource" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-note bottom of "TechnicalSystemOperableWithOneEnergySource": 'comment:\nA `building:TechnicalSystem` that can operate on only one\nenergy source - for example, a conventional petrol car, or a\nfurnace heating system that operates on gas only'
 note bottom of "TechnicalSystemOperableWithOneEnergySource": 'label:\nTechnical System Operable With One Energy Source'
+note bottom of "TechnicalSystemOperableWithOneEnergySource": 'comment:\nA `building:TechnicalSystem` that can operate on only one\nenergy source - for example, a conventional petrol car, or a\nfurnace heating system that operates on gas only'
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Element" -[#blue]up-|> "Thing"
 "TechnicalSystem" -[#blue]up-|> "Entity"
 "Thing" -[#blue]up-|> "Resource"
 "TechnicalSystemState" -[#blue]up-|> "State"
+"State" -[#blue]up-|> "Element"
+"TechnicalSystemOperableWithOneEnergySource" -[#blue]up-|> "TechnicalSystem"
+"Element" -[#blue]up-|> "Thing"
 "TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
 "Entity" -[#blue]up-|> "Element"
-"TechnicalSystemOperableWithOneEnergySource" -[#blue]up-|> "TechnicalSystem"
-"State" -[#blue]up-|> "Element"
 
 hide members
 @enduml

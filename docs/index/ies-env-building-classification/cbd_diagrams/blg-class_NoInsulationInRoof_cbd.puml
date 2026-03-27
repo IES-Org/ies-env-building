@@ -1,14 +1,20 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+package ies-env {
 class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package ies {
 class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies-env-classification {
 class "NoInsulationInRoof" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
@@ -16,25 +22,21 @@ note bottom of "NoInsulationInRoof": 'label:\nNo Insulation In Roof'
 note bottom of "NoInsulationInRoof": 'comment:\nA Roofing specification in which no insulation is present in\nthe roof'
 }
 package ies-env-building {
-class "ClassOfRoofingByInsulationLocation" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfRoofingByInsulationLocation" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
-package http {
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
-}
-"State" -[#blue]up-|> "Element"
-"Location" -[#blue]up-|> "Entity"
-"LocationState" -[#blue]up-|> "State"
-"Location" -[#blue]up-|> "LocationState"
-"ArtificialFeature" -[#blue]up-|> "Location"
-"NoInsulationInRoof" -[#blue]up-|> "Roofing"
-"NoInsulationInRoof" -[#red]up-> "ClassOfRoofingByInsulationLocation" : <<rdfType>>
 "Entity" -[#blue]up-|> "Element"
 "Element" -[#blue]up-|> "Thing"
-"Roofing" -[#blue]up-|> "ArtificialFeature"
 "Thing" -[#blue]up-|> "Resource"
 "Location" -[#blue]up-|> "Feature"
+"LocationState" -[#blue]up-|> "State"
+"State" -[#blue]up-|> "Element"
+"NoInsulationInRoof" -[#blue]up-|> "Roofing"
+"Location" -[#blue]up-|> "LocationState"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Entity"
+"NoInsulationInRoof" -[#red]up-> "ClassOfRoofingByInsulationLocation" : <<rdfType>>
+"Roofing" -[#blue]up-|> "ArtificialFeature"
 
 hide members
 @enduml

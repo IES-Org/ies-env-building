@@ -2,41 +2,41 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ResponsibleActor" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "OrganisationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Actor" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Organisation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "OrganisationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "ResponsibleActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Actor" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "ActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "ResponsibleActor" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ResponsibleActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 }
 package ies-env-building {
 class "Couple" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "MarriedCouple" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "MarriedCouple": 'label:\nMarried Couple'
 note bottom of "MarriedCouple": 'comment:\nA couple whose members are legally married to each other'
+note bottom of "MarriedCouple": 'label:\nMarried Couple'
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Entity" -[#blue]up-|> "Element"
+"ActorState" -[#blue]up-|> "State"
 "ResponsibleActor" -[#blue]up-|> "ResponsibleActorState"
-"Couple" -[#blue]up-|> "Organisation"
-"Actor" -[#blue]up-|> "ActorState"
 "OrganisationState" -[#blue]up-|> "ResponsibleActorState"
-"State" -[#blue]up-|> "Element"
+"MarriedCouple" -[#blue]up-|> "Couple"
+"Couple" -[#blue]up-|> "Organisation"
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
 "Actor" -[#blue]up-|> "Entity"
+"Organisation" -[#blue]up-|> "ResponsibleActor"
 "Element" -[#blue]up-|> "Thing"
 "Organisation" -[#blue]up-|> "OrganisationState"
-"MarriedCouple" -[#blue]up-|> "Couple"
+"State" -[#blue]up-|> "Element"
 "ResponsibleActor" -[#blue]up-|> "Actor"
-"Thing" -[#blue]up-|> "Resource"
-"Organisation" -[#blue]up-|> "ResponsibleActor"
-"ActorState" -[#blue]up-|> "State"
 "ResponsibleActorState" -[#blue]up-|> "ActorState"
+"Actor" -[#blue]up-|> "ActorState"
 
 hide members
 @enduml

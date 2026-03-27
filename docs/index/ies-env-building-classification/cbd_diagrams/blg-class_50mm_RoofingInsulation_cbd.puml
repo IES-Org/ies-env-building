@@ -2,39 +2,41 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies-env-classification {
 class "50mm_RoofingInsulation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 note bottom of "50mm_RoofingInsulation": 'comment:\nA Roofing specification that has 50mm of insulation\nthickness'
 note bottom of "50mm_RoofingInsulation": 'label:\n50mm Roofing Insulation'
 }
-package http {
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
-}
 package ies-env-building {
+class "ClassOfRoofingByInsulationThickness" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ClassOfRoofingByInsulationThickness" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 }
-"LocationState" -[#blue]up-|> "State"
-"50mm_RoofingInsulation" -[#blue]up-|> "Roofing"
-"Roofing" -[#blue]up-|> "ArtificialFeature"
-"Entity" -[#blue]up-|> "Element"
-"Location" -[#blue]up-|> "Feature"
-"Thing" -[#blue]up-|> "Resource"
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
 "State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Entity"
+"Entity" -[#blue]up-|> "Element"
+"LocationState" -[#blue]up-|> "State"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"50mm_RoofingInsulation" -[#blue]up-|> "Roofing"
 "50mm_RoofingInsulation" -[#red]up-> "ClassOfRoofingByInsulationThickness" : <<rdfType>>
 "Location" -[#blue]up-|> "LocationState"
-"Location" -[#blue]up-|> "Entity"
-"Element" -[#blue]up-|> "Thing"
-"ArtificialFeature" -[#blue]up-|> "Location"
 
 hide members
 @enduml

@@ -2,33 +2,35 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env {
 class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 }
 package ies-env-building {
 class "Farmyard" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "Farmyard": 'comment:\nAn `ies:ArtificialFeature` that is the central working area\nof a farm, typically containing agricultural buildings,\nstorage facilities, and livestock enclosures.'
 note bottom of "Farmyard": 'label:\nFarmyard'
+note bottom of "Farmyard": 'comment:\nAn `ies:ArtificialFeature` that is the central working area\nof a farm, typically containing agricultural buildings,\nstorage facilities, and livestock enclosures.'
 }
 package http {
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Element" -[#blue]up-|> "Thing"
-"Location" -[#blue]up-|> "Entity"
 "Location" -[#blue]up-|> "LocationState"
-"Location" -[#blue]up-|> "Feature"
 "Entity" -[#blue]up-|> "Element"
-"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "Feature"
 "LocationState" -[#blue]up-|> "State"
-"ArtificialFeature" -[#blue]up-|> "Location"
 "State" -[#blue]up-|> "Element"
+"ArtificialFeature" -[#blue]up-|> "Location"
 "Farmyard" -[#blue]up-|> "ArtificialFeature"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

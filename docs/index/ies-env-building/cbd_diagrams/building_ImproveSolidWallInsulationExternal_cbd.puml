@@ -1,30 +1,30 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
 package ies {
-class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package ies-env-building {
 class "EnergyEfficiencyProject" << (I,#ccccff) >> #FFC0CB;text:000000
-class "RenovationProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 class "ConstructionProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 class "ImproveSolidWallInsulationExternal" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-note bottom of "ImproveSolidWallInsulationExternal": 'label:\nImprove solid wall insulation – external (EWI)'
+class "RenovationProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 note bottom of "ImproveSolidWallInsulationExternal": 'comment:\nA `building:EnergyEfficiencyProject` to enhance the thermal\ninsulation of solid walls in a building by adding insulation\nto the external surface.'
 note bottom of "ImproveSolidWallInsulationExternal": 'note:\nCoverage: Both. PAS/TM: Solid Wall Insulation (external);\nRdSAP: Solid wall insulation (external).'
+note bottom of "ImproveSolidWallInsulationExternal": 'label:\nImprove solid wall insulation – external (EWI)'
 }
-package http {
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
-}
-"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
-"Event" -[#blue]up-|> "Element"
 "ImproveSolidWallInsulationExternal" -[#blue]up-|> "EnergyEfficiencyProject"
-"Element" -[#blue]up-|> "Thing"
-"ConstructionProject" -[#blue]up-|> "Event"
-"Thing" -[#blue]up-|> "Resource"
 "RenovationProject" -[#blue]up-|> "ConstructionProject"
+"Event" -[#blue]up-|> "Element"
+"ConstructionProject" -[#blue]up-|> "Event"
+"Element" -[#blue]up-|> "Thing"
+"EnergyEfficiencyProject" -[#blue]up-|> "RenovationProject"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

@@ -1,23 +1,23 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies-env-building {
+class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "hasRoofingArea" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
+note bottom of "hasRoofingArea": 'label:\nhas Roofing Area'
+note bottom of "hasRoofingArea": 'comment:\nAn `ies:relationship` that relates `building:Roofing` to a\n`ies:Area` that is the surface area of the\n`building:Roofing`.'
+}
 package http {
 class "ObjectProperty" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package ies-env-building {
-class "hasRoofingArea" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
-class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "hasRoofingArea": 'comment:\nAn `ies:relationship` that relates `building:Roofing` to a\n`ies:Area` that is the surface area of the\n`building:Roofing`.'
-note bottom of "hasRoofingArea": 'label:\nhas Roofing Area'
-}
 package ies {
-class "relationship" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
 class "Area" << (?,#ccccff) >> #eeeeee;text:000000
+class "relationship" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
 }
-"hasRoofingArea" -[#black]up-> "relationship" : ""rdfs:subPropertyOf""
 "hasRoofingArea" -[#red]up-> "ObjectProperty" : <<rdfType>>
-"hasRoofingArea" -[#black]up-> "Area" : "<<rdfsRange>>"
+"hasRoofingArea" -[#black]up-> "relationship" : ""rdfs:subPropertyOf""
 "hasRoofingArea" -[#black]up-> "Roofing" : "<<rdfsDomain>>"
+"hasRoofingArea" -[#black]up-> "Area" : "<<rdfsRange>>"
 
 hide members
 @enduml

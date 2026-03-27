@@ -1,42 +1,44 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
 package ies-env-building {
 class "Roofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ClassOfRoofingByMaterial" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-}
-package http {
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "ClassOfRoofingByMaterial" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 }
 package ies-env-classification {
 class "ConcreteRoofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
 class "ConcreteOrWaterproofMembraneRoofing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "ConcreteRoofing": 'label:\nConcrete Roofing'
 note bottom of "ConcreteRoofing": 'comment:\nA roofing that is made of concrete tiles'
+note bottom of "ConcreteRoofing": 'label:\nConcrete Roofing'
 }
-"Thing" -[#blue]up-|> "Resource"
-"ConcreteRoofing" -[#blue]up-|> "ConcreteOrWaterproofMembraneRoofing"
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
 "Location" -[#blue]up-|> "Entity"
-"ConcreteRoofing" -[#red]up-> "ClassOfRoofingByMaterial" : <<rdfType>>
-"ArtificialFeature" -[#blue]up-|> "Location"
-"LocationState" -[#blue]up-|> "State"
-"Entity" -[#blue]up-|> "Element"
-"Roofing" -[#blue]up-|> "ArtificialFeature"
 "ConcreteOrWaterproofMembraneRoofing" -[#blue]up-|> "Roofing"
-"State" -[#blue]up-|> "Element"
-"Location" -[#blue]up-|> "Feature"
-"Element" -[#blue]up-|> "Thing"
+"ArtificialFeature" -[#blue]up-|> "Location"
 "Location" -[#blue]up-|> "LocationState"
+"ConcreteRoofing" -[#blue]up-|> "ConcreteOrWaterproofMembraneRoofing"
+"Roofing" -[#blue]up-|> "ArtificialFeature"
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Entity" -[#blue]up-|> "Element"
+"ConcreteRoofing" -[#red]up-> "ClassOfRoofingByMaterial" : <<rdfType>>
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Feature"
 
 hide members
 @enduml

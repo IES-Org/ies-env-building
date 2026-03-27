@@ -1,6 +1,12 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies-env-building {
+class "ClassOfRenovationProject" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "RdSAPWorkType" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+note bottom of "RdSAPWorkType": 'comment:\nA `building:ClassOfRenovationProject` that meet the\nconditions for RdSAP.'
+note bottom of "RdSAPWorkType": 'label:\nRdSAP Work Type'
+}
 package ies {
 class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
 class "ClassOfEvent" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
@@ -9,17 +15,11 @@ class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package ies-env-building {
-class "RdSAPWorkType" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-class "ClassOfRenovationProject" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
-note bottom of "RdSAPWorkType": 'comment:\nA `building:ClassOfRenovationProject` that meet the\nconditions for RdSAP.'
-note bottom of "RdSAPWorkType": 'label:\nRdSAP Work Type'
-}
-"Thing" -[#blue]up-|> "Resource"
 "ClassOfElement" -[#blue]up-|> "Thing"
 "RdSAPWorkType" -[#blue]up-|> "ClassOfRenovationProject"
 "ClassOfRenovationProject" -[#blue]up-|> "ClassOfEvent"
 "ClassOfEvent" -[#blue]up-|> "ClassOfElement"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

@@ -4,23 +4,23 @@ top to bottom direction
 package ies-env-building {
 class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 class "DetermineTotalFloorArea" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-note bottom of "DetermineTotalFloorArea": 'label:\nDetermine Total Floor Area'
 note bottom of "DetermineTotalFloorArea": 'comment:\nA `building:EnergyPerformanceAssessment` which measures or\nestimates the area of flooring of a `building:BuildingUnit`'
+note bottom of "DetermineTotalFloorArea": 'label:\nDetermine Total Floor Area'
 }
 package ies {
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Assessment" -[#blue]up-|> "Event"
 "EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"Assessment" -[#blue]up-|> "Event"
 "Element" -[#blue]up-|> "Thing"
-"Thing" -[#blue]up-|> "Resource"
 "DetermineTotalFloorArea" -[#blue]up-|> "EnergyPerformanceAssessment"
+"Thing" -[#blue]up-|> "Resource"
 "Event" -[#blue]up-|> "Element"
 
 hide members

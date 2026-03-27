@@ -4,7 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog][keep-change-log]
 and this project adheres to [Semantic Versioning][semver].
 
-## [V1.0.0] (unreleased at 2026-03-18)
+## [V1.0.0] (Released 2026-04-01)
+
+## Re-introduced an extension layer
+
+IES Environment Domain Working Group introduced a layer that applies across the whole environment domain.  Consequently, some of the changes proposed of `ies-common` are housed here and will deprecated in favour of `ies-common` classes as `ies-common` evolves.
 
 ### Renamed repo and all associated content to ies-env-building
 

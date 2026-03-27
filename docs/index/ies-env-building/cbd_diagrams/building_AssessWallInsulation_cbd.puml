@@ -2,28 +2,28 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "AssessPerformanceOfInsulation" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "AssessWallInsulation" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+note bottom of "AssessWallInsulation": 'comment:\nA `building:AssessPerformanceOfInsulation` that assesses the\nnature of wall insulation of a `building:BuildingUnit'
+note bottom of "AssessWallInsulation": 'label:\nAssess Wall Insulation'
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package ies-env-building {
-class "AssessPerformanceOfInsulation" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "AssessWallInsulation" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-note bottom of "AssessWallInsulation": 'label:\nAssess Wall Insulation'
-note bottom of "AssessWallInsulation": 'comment:\nA `building:AssessPerformanceOfInsulation` that assesses the\nnature of wall insulation of a `building:BuildingUnit'
-}
-"Assessment" -[#blue]up-|> "Event"
-"Event" -[#blue]up-|> "Element"
-"Element" -[#blue]up-|> "Thing"
-"Thing" -[#blue]up-|> "Resource"
 "AssessWallInsulation" -[#blue]up-|> "AssessPerformanceOfInsulation"
+"Assessment" -[#blue]up-|> "Event"
 "AssessPerformanceOfInsulation" -[#blue]up-|> "EnergyPerformanceAssessment"
+"Element" -[#blue]up-|> "Thing"
+"Event" -[#blue]up-|> "Element"
 "EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"Thing" -[#blue]up-|> "Resource"
 
 hide members
 @enduml

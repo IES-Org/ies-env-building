@@ -1,35 +1,37 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
-package ies {
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
-class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
-}
-package http {
-class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
-class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
-}
 package ies-env-building {
 class "PublicCarPark" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-note bottom of "PublicCarPark": 'altLabel:\nCar Park'
 note bottom of "PublicCarPark": 'comment:\nAn `ies:ArtificialFeature` that provides parking facilities\nfor vehicles available to the public.'
+note bottom of "PublicCarPark": 'altLabel:\nCar Park'
 note bottom of "PublicCarPark": 'label:\nPublic Car Park'
 }
-"Location" -[#blue]up-|> "Entity"
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
 "Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
 "ArtificialFeature" -[#blue]up-|> "Location"
-"Location" -[#blue]up-|> "LocationState"
-"State" -[#blue]up-|> "Element"
-"Entity" -[#blue]up-|> "Element"
 "PublicCarPark" -[#blue]up-|> "ArtificialFeature"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
 "LocationState" -[#blue]up-|> "State"
 "Location" -[#blue]up-|> "Feature"
-"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "LocationState"
+"State" -[#blue]up-|> "Element"
 
 hide members
 @enduml

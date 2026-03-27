@@ -1,6 +1,10 @@
 @startuml
 skinparam linetype ortho
 top to bottom direction 
+package ies {
+class "AmountOfMoney" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "relationship" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
+}
 package ies-env-building {
 class "EnergyPerformanceAssessmentResult" << (C,#ccccff) rdfsClass >> #daafff;text:000000
 class "hasEstimatedAnnualHeatingCost" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
@@ -10,14 +14,10 @@ note bottom of "hasEstimatedAnnualHeatingCost": 'label:\nhas Estimated Annual He
 package http {
 class "ObjectProperty" << (?,#ccccff) >> #eeeeee;text:000000
 }
-package ies {
-class "relationship" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
-class "AmountOfMoney" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
-}
 "hasEstimatedAnnualHeatingCost" -[#black]up-> "EnergyPerformanceAssessmentResult" : "<<rdfsDomain>>"
+"hasEstimatedAnnualHeatingCost" -[#black]up-> "AmountOfMoney" : "<<rdfsRange>>"
 "hasEstimatedAnnualHeatingCost" -[#red]up-> "ObjectProperty" : <<rdfType>>
 "hasEstimatedAnnualHeatingCost" -[#black]up-> "relationship" : ""rdfs:subPropertyOf""
-"hasEstimatedAnnualHeatingCost" -[#black]up-> "AmountOfMoney" : "<<rdfsRange>>"
 
 hide members
 @enduml

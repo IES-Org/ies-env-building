@@ -15,7 +15,7 @@
 
 ## rdfs:subClassOf
 
-- ies:Space
+- [env:Space](./env_Space.md)
 
 ![Generated Diagram](cbd_diagrams/building_EnclosedSpace_cbd.png)
 

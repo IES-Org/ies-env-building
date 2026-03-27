@@ -2,24 +2,24 @@
 skinparam linetype ortho
 top to bottom direction 
 package ies {
-class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
 class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 }
 package ies-env-building {
-class "ConstructionProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 class "Demolition" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
-note bottom of "Demolition": 'comment:\nA `building:ConstructionProject` that covers the destruction\nof existing `building:structure`s.'
+class "ConstructionProject" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
 note bottom of "Demolition": 'label:\nDemolition'
+note bottom of "Demolition": 'comment:\nA `building:ConstructionProject` that covers the destruction\nof existing `building:structure`s.'
 }
 package http {
 class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
 }
-"Element" -[#blue]up-|> "Thing"
 "ConstructionProject" -[#blue]up-|> "Event"
-"Demolition" -[#blue]up-|> "ConstructionProject"
+"Element" -[#blue]up-|> "Thing"
 "Event" -[#blue]up-|> "Element"
 "Thing" -[#blue]up-|> "Resource"
+"Demolition" -[#blue]up-|> "ConstructionProject"
 
 hide members
 @enduml
