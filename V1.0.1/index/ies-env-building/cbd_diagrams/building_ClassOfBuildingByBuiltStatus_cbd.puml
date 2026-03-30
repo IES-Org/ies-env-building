@@ -1,0 +1,17 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "ClassOfArtificialFeature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "ClassOfBuilding" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfBuildingByBuiltStatus" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+note bottom of "ClassOfBuildingByBuiltStatus": 'label:\nClass Of Building By Built Status'
+note bottom of "ClassOfBuildingByBuiltStatus": 'comment:\nThe powertype of `building:Building` by its built status.'
+}
+"ClassOfBuilding" -[#blue]up-|> "ClassOfArtificialFeature"
+"ClassOfBuildingByBuiltStatus" -[#blue]up-|> "ClassOfBuilding"
+
+hide members
+@enduml

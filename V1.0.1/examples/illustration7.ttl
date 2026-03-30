@@ -1,0 +1,24 @@
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix ex: <http://example.com/> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/env/building/> .
+
+ex:Terrace a building:Building .
+
+ex:Terrace_Unit1 a building:BuildingUnit ;
+    ies:isPartOf ex:Terrace .
+
+ex:Terrace_Unit2 a building:BuildingUnit ;
+    ies:isPartOf ex:Terrace .
+
+ex:Envelope_Unit1 a building:Envelope ;
+    ies:isPartOf ex:Terrace_Unit1 .
+
+ex:Envelope_Unit2 a building:Envelope ;
+    ies:isPartOf ex:Terrace_Unit2 .
+
+ex:WallBetweenUnits1_2 a building:Walling ;
+    ies:isPartOf ex:Terrace .
+
+ex:SharedWallSection a building:Walling ;
+    ies:isPartOf ex:WallBetweenUnits1_2, ex:Envelope_Unit1, ex:Envelope_Unit2 .
+

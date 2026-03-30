@@ -1,0 +1,42 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-classification {
+class "AdditionalWallInsulation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "AdditionalWallInsulation": 'label:\nAdditional Wall Insulation'
+note bottom of "AdditionalWallInsulation": 'comment:\nA Walling specification in which additional insulation has\nbeen added'
+}
+package ies-env-building {
+class "Walling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfWallingByInsulation" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+"State" -[#blue]up-|> "Element"
+"AdditionalWallInsulation" -[#red]up-> "ClassOfWallingByInsulation" : <<rdfType>>
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Walling" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "Feature"
+"Location" -[#blue]up-|> "Entity"
+"Thing" -[#blue]up-|> "Resource"
+"Element" -[#blue]up-|> "Thing"
+"Entity" -[#blue]up-|> "Element"
+"LocationState" -[#blue]up-|> "State"
+"AdditionalWallInsulation" -[#blue]up-|> "Walling"
+"Location" -[#blue]up-|> "LocationState"
+
+hide members
+@enduml

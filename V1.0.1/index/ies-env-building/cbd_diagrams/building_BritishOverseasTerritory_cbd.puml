@@ -1,0 +1,34 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "BritishOverseasTerritory" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "GeopoliticalDependency" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "BritishOverseasTerritory": "comment:\nA `building:GeopoliticalDependency` that (i) is a dependency\nof the United Kingdom, (ii) is located outside of the\nBritish Isles, and (iii) is under the rule of the United\nKingdom's government; most British overseas territories are\nformer colonies of the British Empire, but some are not: for\nexample, the British Antarctic Territory and South Georgia\nand the South Sandwich Islands, both of which are mainly\nused for research purposes"
+note bottom of "BritishOverseasTerritory": 'label:\nBritish Overseas Territory'
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies {
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Entity"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Feature"
+"GeopoliticalDependency" -[#blue]up-|> "Location"
+"Element" -[#blue]up-|> "Thing"
+"LocationState" -[#blue]up-|> "State"
+"BritishOverseasTerritory" -[#blue]up-|> "GeopoliticalDependency"
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+
+hide members
+@enduml

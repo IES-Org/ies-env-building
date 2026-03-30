@@ -1,0 +1,23 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "relationship" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
+}
+package ies-env-building {
+class "EnergyPerformanceAssessmentResult" << (C,#ccccff) rdfsClass >> #daafff;text:000000
+class "hasEnvironmentalImpactRating" << (O,#ccccff) owlObjectProperty >> #D3D3D3;text:000000
+class "EnvironmentalImpactRatingValue" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+note bottom of "hasEnvironmentalImpactRating": 'comment:\nAn `ies:relationship` that relates a\n`building:EnergyPerformanceAssessmentResult` to a\n`building:EnvironmentalImpactRating` that indicates the\nenvironmental impact rating assigned to the building.'
+note bottom of "hasEnvironmentalImpactRating": 'label:\nhas Environmental Impact Rating'
+}
+package http {
+class "ObjectProperty" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"hasEnvironmentalImpactRating" -[#black]up-> "relationship" : ""rdfs:subPropertyOf""
+"hasEnvironmentalImpactRating" -[#black]up-> "EnergyPerformanceAssessmentResult" : "<<rdfsDomain>>"
+"hasEnvironmentalImpactRating" -[#black]up-> "EnvironmentalImpactRatingValue" : "<<rdfsRange>>"
+"hasEnvironmentalImpactRating" -[#red]up-> "ObjectProperty" : <<rdfType>>
+
+hide members
+@enduml

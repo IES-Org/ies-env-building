@@ -1,0 +1,44 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package ies-env-classification {
+class "DoubleGlazedBefore2002" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "DoubleGlazed" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "DoubleGlazedBefore2002": 'label:\nDouble Glazed'
+note bottom of "DoubleGlazedBefore2002": 'comment:\nA Glazing specification that has two panes of glass, but\nmanufactured before 2002'
+}
+package ies-env-building {
+class "Glazing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfGlazingByPaneCount" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+"DoubleGlazed" -[#blue]up-|> "Glazing"
+"ArtificialFeature" -[#blue]up-|> "Location"
+"DoubleGlazedBefore2002" -[#red]up-> "ClassOfGlazingByPaneCount" : <<rdfType>>
+"State" -[#blue]up-|> "Element"
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "Entity"
+"LocationState" -[#blue]up-|> "State"
+"Glazing" -[#blue]up-|> "ArtificialFeature"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Feature"
+"DoubleGlazedBefore2002" -[#blue]up-|> "DoubleGlazed"
+
+hide members
+@enduml

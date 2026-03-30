@@ -1,0 +1,23 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "ClassOfElement" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfEntity" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "ClassOfTechnicalSystem" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+note bottom of "ClassOfTechnicalSystem": 'comment:\nThe powertype of `building:TechnicalSystem`.'
+note bottom of "ClassOfTechnicalSystem": 'label:\nClass Of Technical System'
+}
+"ClassOfElement" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"ClassOfEntity" -[#blue]up-|> "ClassOfElement"
+"ClassOfTechnicalSystem" -[#blue]up-|> "ClassOfEntity"
+
+hide members
+@enduml

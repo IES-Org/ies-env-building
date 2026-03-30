@@ -1,0 +1,17 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "ClassOfFlooring" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfFlooringByInsulation" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+note bottom of "ClassOfFlooringByInsulation": 'label:\nClass Of Flooring By Insulation'
+note bottom of "ClassOfFlooringByInsulation": 'comment:\nThe powertype of `building:Roofing` By Insulation.'
+}
+package ies {
+class "ClassOfArtificialFeature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"ClassOfFlooringByInsulation" -[#blue]up-|> "ClassOfFlooring"
+"ClassOfFlooring" -[#blue]up-|> "ClassOfArtificialFeature"
+
+hide members
+@enduml

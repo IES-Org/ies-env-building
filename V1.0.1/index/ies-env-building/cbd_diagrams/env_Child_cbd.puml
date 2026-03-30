@@ -1,0 +1,31 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "PersonState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ResponsibleActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package ies-env {
+class "Child" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ClassOfPersonStateByAge" << (C,#ccccff) rdfsClass >> #34a5eb;text:000000
+note bottom of "Child": 'label:\nChild'
+note bottom of "Child": 'comment:\nA person state who is less than 18 years old'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Child" -[#red]up-> "ClassOfPersonStateByAge" : <<rdfType>>
+"PersonState" -[#blue]up-|> "ResponsibleActorState"
+"ResponsibleActorState" -[#blue]up-|> "ActorState"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"State" -[#blue]up-|> "Element"
+"ActorState" -[#blue]up-|> "State"
+"Child" -[#blue]up-|> "PersonState"
+
+hide members
+@enduml

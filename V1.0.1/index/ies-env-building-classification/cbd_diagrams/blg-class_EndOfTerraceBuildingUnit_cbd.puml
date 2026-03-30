@@ -1,0 +1,42 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies {
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package ies-env-classification {
+class "EndOfTerraceBuildingUnit" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "EndOfTerraceBuildingUnit": 'label:\nEnd Of Terrace Building Unit'
+note bottom of "EndOfTerraceBuildingUnit": 'comment:\nA Building Unit that is a residence located at the end of a\nrow of connected residences, sharing one common wall with\nanother residence.'
+}
+package ies-env-building {
+class "BuildingUnit" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfBuildingUnitByBuiltForm" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+"BuildingUnit" -[#blue]up-|> "ArtificialFeature"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "LocationState"
+"Thing" -[#blue]up-|> "Resource"
+"EndOfTerraceBuildingUnit" -[#blue]up-|> "BuildingUnit"
+"Location" -[#blue]up-|> "Entity"
+"EndOfTerraceBuildingUnit" -[#red]up-> "ClassOfBuildingUnitByBuiltForm" : <<rdfType>>
+"Location" -[#blue]up-|> "Feature"
+"State" -[#blue]up-|> "Element"
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"ArtificialFeature" -[#blue]up-|> "Location"
+
+hide members
+@enduml

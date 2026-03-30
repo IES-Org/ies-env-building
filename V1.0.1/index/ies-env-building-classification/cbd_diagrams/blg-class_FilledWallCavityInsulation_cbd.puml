@@ -1,0 +1,42 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "ClassOfWallingByInsulation" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Walling" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-classification {
+class "FilledWallCavityInsulation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "FilledWallCavityInsulation": 'label:\nFilled Wall Cavity Insulation'
+note bottom of "FilledWallCavityInsulation": 'comment:\nA Walling specification in which the wall cavity has been\nfilled with insulation'
+}
+"Entity" -[#blue]up-|> "Element"
+"FilledWallCavityInsulation" -[#red]up-> "ClassOfWallingByInsulation" : <<rdfType>>
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Thing" -[#blue]up-|> "Resource"
+"Walling" -[#blue]up-|> "ArtificialFeature"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "Feature"
+"LocationState" -[#blue]up-|> "State"
+"FilledWallCavityInsulation" -[#blue]up-|> "Walling"
+"Location" -[#blue]up-|> "LocationState"
+"Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
+
+hide members
+@enduml

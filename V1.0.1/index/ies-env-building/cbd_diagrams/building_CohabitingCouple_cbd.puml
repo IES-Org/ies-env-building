@@ -1,0 +1,42 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "Couple" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "CohabitingCouple" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "CohabitingCouple": 'label:\nCohabiting Couple'
+note bottom of "CohabitingCouple": 'comment:\nA couple whose members are neither married nor in a civil\npartnership, yet cohabit for an indefinite, prolonged period\nof time'
+}
+package ies {
+class "Actor" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Organisation" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ResponsibleActor" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ResponsibleActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "OrganisationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ActorState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"ActorState" -[#blue]up-|> "State"
+"Actor" -[#blue]up-|> "ActorState"
+"ResponsibleActorState" -[#blue]up-|> "ActorState"
+"CohabitingCouple" -[#blue]up-|> "Couple"
+"Organisation" -[#blue]up-|> "OrganisationState"
+"ResponsibleActor" -[#blue]up-|> "ResponsibleActorState"
+"ResponsibleActor" -[#blue]up-|> "Actor"
+"State" -[#blue]up-|> "Element"
+"Actor" -[#blue]up-|> "Entity"
+"Entity" -[#blue]up-|> "Element"
+"Couple" -[#blue]up-|> "Organisation"
+"Thing" -[#blue]up-|> "Resource"
+"OrganisationState" -[#blue]up-|> "ResponsibleActorState"
+"Element" -[#blue]up-|> "Thing"
+"Organisation" -[#blue]up-|> "ResponsibleActor"
+
+hide members
+@enduml

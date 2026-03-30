@@ -1,0 +1,34 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "RegionOfCountry" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-building {
+class "HistoricCounty" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "HistoricCounty": 'comment:\nAn `ies:RegionOfCountry` of the UK that was initially\ninstituted as a feudal or administrative division in a time\nspan that goes from the Early Middle Ages to the Tudor\nperiod; historic counties are linked to cultural and local\nidentities, and are still referred to for certain purposes,\nlike sport initiatives or even judicial purposes'
+note bottom of "HistoricCounty": 'label:\nHistoric County'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Location" -[#blue]up-|> "Feature"
+"HistoricCounty" -[#blue]up-|> "RegionOfCountry"
+"Element" -[#blue]up-|> "Thing"
+"Location" -[#blue]up-|> "LocationState"
+"LocationState" -[#blue]up-|> "State"
+"Location" -[#blue]up-|> "Entity"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"RegionOfCountry" -[#blue]up-|> "Location"
+"State" -[#blue]up-|> "Element"
+
+hide members
+@enduml

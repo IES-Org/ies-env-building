@@ -1,0 +1,38 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "AccessPoint" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "ClassOfAccessPointByAccessMode" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env-classification {
+class "AccessPedestrianOnly" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "AccessPedestrianOnly": 'label:\nAccess Pedestrian Only'
+note bottom of "AccessPedestrianOnly": "comment:\nAn instance of `building:ClassOfAccessPointByAccessMode`\ncorresponding to OS NGD `accessmodevalue` 'Pedestrian' — an\nentrance/exit location for pedestrians only."
+}
+"AccessPedestrianOnly" -[#blue]up-|> "AccessPoint"
+"Entity" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "LocationState"
+"Location" -[#blue]up-|> "Feature"
+"AccessPedestrianOnly" -[#red]up-> "ClassOfAccessPointByAccessMode" : <<rdfType>>
+"Location" -[#blue]up-|> "Entity"
+"Element" -[#blue]up-|> "Thing"
+"AccessPoint" -[#blue]up-|> "Location"
+"LocationState" -[#blue]up-|> "State"
+"State" -[#blue]up-|> "Element"
+
+hide members
+@enduml

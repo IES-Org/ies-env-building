@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "ClassOfFlooring-CeilingWork" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+note bottom of "ClassOfFlooring-CeilingWork": 'comment:\nThe powertype of `building:Roofing-CeilingWork`. Instances\nof this class provide orthogonal categorisations of\nflooring-ceiling work extents, such as by construction\nmethod, acoustic rating, or fire resistance.'
+note bottom of "ClassOfFlooring-CeilingWork": 'label:\nClass Of Flooring-Ceiling Work'
+}
+package ies {
+class "ClassOfArtificialFeature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"ClassOfFlooring-CeilingWork" -[#blue]up-|> "ClassOfArtificialFeature"
+
+hide members
+@enduml

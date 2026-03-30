@@ -1,0 +1,32 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "HeatingSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystemState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "ElectricCeilingHeater" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "TechnicalSystem" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "ElectricCeilingHeater": 'label:\nElectric Ceiling Heater'
+note bottom of "ElectricCeilingHeater": 'comment:\nA `building:HeatingSystem` that is mounted on the ceiling\nand uses electricity to generate heat, typically through\nresistance coils or infrared radiation.'
+}
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"TechnicalSystem" -[#blue]up-|> "Entity"
+"TechnicalSystem" -[#blue]up-|> "TechnicalSystemState"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"Entity" -[#blue]up-|> "Element"
+"HeatingSystem" -[#blue]up-|> "TechnicalSystem"
+"ElectricCeilingHeater" -[#blue]up-|> "HeatingSystem"
+"TechnicalSystemState" -[#blue]up-|> "State"
+"State" -[#blue]up-|> "Element"
+
+hide members
+@enduml

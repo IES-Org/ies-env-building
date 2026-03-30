@@ -1,0 +1,36 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env {
+class "StructureState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Structure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-classification {
+class "MedicalOrHealthStructure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "MedicalOrHealthStructure": 'comment:\nA `ies:Structure` that is primarily used for medical or\nhealth-related purposes, such as hospitals, clinics, or\nhealthcare facilities.'
+note bottom of "MedicalOrHealthStructure": 'label:\nMedical Or Health Structure'
+}
+"MedicalOrHealthStructure" -[#blue]up-|> "Structure"
+"StructureState" -[#blue]up-|> "State"
+"Structure" -[#blue]up-|> "StructureState"
+"Entity" -[#blue]up-|> "Element"
+"MedicalOrHealthStructure" -[#red]up-> "ClassOfStructureByUse" : <<rdfType>>
+"State" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"Thing" -[#blue]up-|> "Resource"
+"Structure" -[#blue]up-|> "Entity"
+
+hide members
+@enduml

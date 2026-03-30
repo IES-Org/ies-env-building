@@ -1,0 +1,36 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package ies-env {
+class "Structure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "StructureState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package ies {
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-classification {
+class "CommercialIndustrialOrManufacturingStructure" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "CommercialIndustrialOrManufacturingStructure": 'comment:\nA `ies:Structure` that is primarily used for commercial\nindustrial or manufacturing purposes, such as factories,\nproduction facilities, or industrial plants.'
+note bottom of "CommercialIndustrialOrManufacturingStructure": 'label:\nCommercial Industrial Or Manufacturing Structure'
+}
+"State" -[#blue]up-|> "Element"
+"CommercialIndustrialOrManufacturingStructure" -[#blue]up-|> "Structure"
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"CommercialIndustrialOrManufacturingStructure" -[#red]up-> "ClassOfStructureByUse" : <<rdfType>>
+"Structure" -[#blue]up-|> "StructureState"
+"Structure" -[#blue]up-|> "Entity"
+"Thing" -[#blue]up-|> "Resource"
+"StructureState" -[#blue]up-|> "State"
+
+hide members
+@enduml

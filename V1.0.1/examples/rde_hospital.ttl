@@ -1,0 +1,156 @@
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/env/building-classification/> .
+@prefix env: <http://informationexchangestandard.org/ont/ies/env/> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/env/building/> .
+@prefix ex: <http://example.com/> .
+@prefix geo: <http://ies.data.gov.uk/ontology/ies-geospatial1#> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix iso8601: <http://iso8601.iso.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:osid_9ca476de-7c93-4335-b58b-83d9752e8058 a building:OSID ;
+    ies:hasRepresentationValue "9ca476de-7c93-4335-b58b-83d9752e8058" .
+
+ex:RDEHospital_Main a building:Building, 
+                        blg-class:BuildingComplete,
+                        blg-class:StandaloneBuilding,
+                        blg-class:MixedUseStructure ;
+    rdfs:label "Royal Devon and Exeter Hospital Main Building" ;
+    ies:isIdentifiedBy ex:osid_9ca476de-7c93-4335-b58b-83d9752e8058 .
+
+ex:osid_d381fe93-c3cb-4a37-89b8-7a9cd6848971 a building:OSID ;
+    ies:hasRepresentationValue "d381fe93-c3cb-4a37-89b8-7a9cd6848971" .
+
+ex:Access_d381fe93 a building:AccessPoint, building:AboveSurfaceLevel ;
+    rdfs:label "An above surface access point" ;
+    ies:isPartOf ex:RDEHospital_Main ;
+    ies:isIdentifiedBy ex:osid_d381fe93-c3cb-4a37-89b8-7a9cd6848971 .
+
+ex:Access_d3_Stairs a building:StairCase ;
+    ies:isPartOf ex:Access_d381fe93 .
+
+ex:osid_3cea02f6 a building:OSID ;
+    ies:hasRepresentationValue "3cea02f6-79bf-46ff-8cae-74e3153ab70c" .
+
+ex:Access_3cea02f6 a building:AtSurfaceLevel, 
+                        blg-class:PublicAccess, 
+                        blg-class:AccessPedestrianOnly ;
+    rdfs:label "An unconstrained access point at RDE Hospital" ;
+    ies:isPartOf ex:RDEHospital_Main .
+
+# #################### Direct OS NGD data ####################
+
+ex:osid_6a22b43f-75b5-48ca-a24e-2a643956b2f7 a building:OSID ;
+    ies:hasRepresentationValue "6a22b43f-75b5-48ca-a24e-2a643956b2f7" .
+
+ex:RDEHospital_PrimarySite a env:Site  ;
+    rdfs:label "The primary site of RDE Hospital" ;
+    ies:isIdentifiedBy ex:osid_6a22b43f-75b5-48ca-a24e-2a643956b2f7 .
+
+ex:RDEHospital_Main ies:isPartOf ex:RDEHospital_PrimarySite .
+
+ex:RDEHospital_Main_Walling a blg-class:MasonryWalling ;
+    ies:isPartOf ex:RDEHospital_Main .
+
+# Instances for all 8 compass orientations using the provided areas (m²)
+
+ex:RDEMain_Roofing a building:Roofing,
+                        blg-class:PitchedRoofing,
+                        blg-class:TileOrStoneOrSlateRoofing ;
+    rdfs:label "RDS Hospital Main Building Roofing" ;
+    ies:isPartOf ex:RDEHospital_Main .
+
+ex:RDEMainNorthFacingRoofing a blg-class:NorthFacingRoofing ;
+    ies:isPartOf ex:RDEMain_Roofing ;
+    building:hasRoofingArea [
+        a env:Area ;
+        qudt:hasUnit unit:M2 ;
+        qudt:numericValue "6499.1"^^xsd:float 
+    ] .
+
+ex:RDEMainNorthEastFacingRoofing a blg-class:NorthEastFacingRoofing ;
+    ies:isPartOf ex:RDEMain_Roofing ;
+    building:hasRoofingArea [
+        a env:Area ;
+        qudt:hasUnit unit:M2 ;
+        qudt:numericValue "93.5"^^xsd:float 
+    ] .
+
+ex:RDEMainEastFacingRoofing a blg-class:EastFacingRoofing ;
+    ies:isPartOf ex:RDEMain_Roofing ;
+    building:hasRoofingArea [
+        a env:Area ;
+        qudt:hasUnit unit:M2 ;
+        qudt:numericValue "8534.2"^^xsd:float 
+    ] .
+
+ex:RDEMainSouthEastFacingRoofing a blg-class:SouthEastFacingRoofing ;
+    ies:isPartOf ex:RDEMain_Roofing ;
+    building:hasRoofingArea [
+        a env:Area ;
+        qudt:hasUnit unit:M2 ;
+        qudt:numericValue "35.1"^^xsd:float 
+    ] .
+
+ex:RDEMainSouthFacingRoofing a blg-class:SouthFacingRoofing ;
+    ies:isPartOf ex:RDEMain_Roofing ;
+    building:hasRoofingArea [
+        a env:Area ;
+        qudt:hasUnit unit:M2 ;
+        qudt:numericValue "5970.6"^^xsd:float 
+    ] .
+
+ex:RDEMainSouthWestFacingRoofing a blg-class:SouthWestFacingRoofing ;
+    ies:isPartOf ex:RDEMain_Roofing ;
+    building:hasRoofingArea [
+        a env:Area ;
+        qudt:hasUnit unit:M2 ;
+        qudt:numericValue "38.3"^^xsd:float 
+    ] .
+
+ex:RDEMainWestFacingRoofing a blg-class:WestFacingRoofing ;
+    ies:isPartOf ex:RDEMain_Roofing ;
+    building:hasRoofingArea [
+        a env:Area ;
+        qudt:hasUnit unit:M2 ;
+        qudt:numericValue "8430.9"^^xsd:float 
+    ] .
+
+ex:RDEMainNorthWestFacingRoofing a blg-class:NorthWestFacingRoofing ;
+    ies:isPartOf ex:RDEMain_Roofing ;
+    building:hasRoofingArea [
+        a env:Area ;
+        qudt:hasUnit unit:M2 ;
+        qudt:numericValue "49.3"^^xsd:float 
+    ] .
+
+ex:GreenPartOfRDEMainRoofing a blg-class:GreenRoofing ;
+  ies:isPartOf ex:RDEMain_Roofing .
+
+ex:RDEHospital_Main_Solar a building:SolarPhotovoltaicSystem ;
+    ies:isPartOf ex:RDEHospital_Main .
+
+# #####################################  Age Period #########################
+iso8601:1959-12-31 a ies:ParticularPeriod ;
+    ies:isRepresentedAs [
+        a ies:Representation ;
+        ies:representationValue "1959-12-31"^^xsd:date
+    ] .
+
+iso8601:1945-01-01 a ies:ParticularPeriod ;
+    ies:isRepresentedAs [
+        a ies:Representation ;
+        ies:representationValue "1945-01-01"^^xsd:date
+    ] .
+
+ex:P_1945-1959 a ies:ArbitraryPeriod ;
+    rdfs:label "1945-1959" ;
+    ies:endsIn iso8601:1959-12-31 ;
+    ies:startsIn iso8601:1945-01-01 .
+
+ex:RDEHospital_Main_Constructed a ies:Created ;
+    ies:inPeriod ex:P_1945-1959 ;
+    ies:isStateOf ex:RDEHospital_Main .

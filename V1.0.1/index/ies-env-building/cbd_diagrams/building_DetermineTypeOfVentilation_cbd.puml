@@ -1,0 +1,27 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "DetermineTypeOfVentilation" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+note bottom of "DetermineTypeOfVentilation": 'label:\nDetermine Type Of Ventilation'
+note bottom of "DetermineTypeOfVentilation": 'comment:\nA `building:EnergyPerformanceAssessment` to establish the\ntype of ventilation of the `building:BuildingUnit`.'
+}
+package ies {
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+}
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"Event" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"DetermineTypeOfVentilation" -[#blue]up-|> "EnergyPerformanceAssessment"
+"Assessment" -[#blue]up-|> "Event"
+"Element" -[#blue]up-|> "Thing"
+
+hide members
+@enduml

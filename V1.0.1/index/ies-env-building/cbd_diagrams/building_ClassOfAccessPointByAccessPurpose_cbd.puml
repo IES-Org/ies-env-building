@@ -1,0 +1,17 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "ClassOfAccessPoint" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ClassOfAccessPointByAccessPurpose" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+note bottom of "ClassOfAccessPointByAccessPurpose": 'label:\nAccess Point by Access Purpose'
+note bottom of "ClassOfAccessPointByAccessPurpose": 'comment:\nThe powertype of `building:AccessPoint` by the principal\nfunction of the access location (Emergency, Primary Public,\nPrivate, or Public), aligned to OS NGD `accesspurposevalue`.'
+}
+package ies {
+class "ClassOfLocation" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"ClassOfAccessPoint" -[#blue]up-|> "ClassOfLocation"
+"ClassOfAccessPointByAccessPurpose" -[#blue]up-|> "ClassOfAccessPoint"
+
+hide members
+@enduml

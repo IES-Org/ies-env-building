@@ -1,0 +1,41 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Crossing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "ArbitraryOverlap" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package https {
+class "buildinglinedescriptionvalue" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "BuildingOccupierDivision" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "BuildingOccupierDivision": 'label:\nBuilding Occupier Division'
+note bottom of "BuildingOccupierDivision": 'comment:\nAn `ies:Location` that denotes the alignment of the division\nbetween two buildings that have different occupiers.'
+}
+"ArbitraryOverlap" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"LocationState" -[#blue]up-|> "State"
+"Entity" -[#blue]up-|> "Element"
+"Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"Thing" -[#blue]up-|> "Resource"
+"Crossing" -[#blue]up-|> "Location"
+"BuildingOccupierDivision" -[#black]up-> "buildinglinedescriptionvalue" : ""dcterms:source""
+"Crossing" -[#blue]up-|> "ArbitraryOverlap"
+"Location" -[#blue]up-|> "Feature"
+"BuildingOccupierDivision" -[#blue]up-|> "Crossing"
+
+hide members
+@enduml

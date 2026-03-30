@@ -1,0 +1,15 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies-env-building {
+class "ClassOfStructureByUse" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+note bottom of "ClassOfStructureByUse": 'comment:\nThe powertype of `ies:Structure` by its primary functional\nuse.'
+note bottom of "ClassOfStructureByUse": 'label:\nClass Of Structure By Use'
+}
+package ies {
+class "ClassOfStructure" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"ClassOfStructureByUse" -[#blue]up-|> "ClassOfStructure"
+
+hide members
+@enduml

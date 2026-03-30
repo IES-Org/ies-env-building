@@ -1,0 +1,18 @@
+@prefix env: <http://informationexchangestandard.org/ont/ies/env/> .
+@prefix building: <http://informationexchangestandard.org/ont/ies/env/building/> .
+@prefix blg-class: <http://informationexchangestandard.org/ont/ies/env/building-classification/> .
+@prefix ex: <http://example.com/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:MyBuilding a building:Building .
+
+ex:MyRoof a blg-class:ThatchedRoofing ;
+    building:hasRoofingArea [
+        a env:Area ;
+        qudt:hasUnit unit:M2 ;
+        qudt:numericValue "2500"^^xsd:integer 
+    ] ;
+    ies:isPartOf ex:MyBuilding .

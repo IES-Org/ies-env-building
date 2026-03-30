@@ -1,0 +1,1351 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:building="http://informationexchangestandard.org/ont/ies/env/building/"
+   xmlns:dcterms="http://purl.org/dc/terms/"
+   xmlns:ies="http://informationexchangestandard.org/ont/ies/common/"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+   xmlns:vann="http://purl.org/vocab/vann/"
+>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/CommercialOtherStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Commercial Other Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that is used for commercial purposes not specifically classified under other categories.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/AccessPedestrianAndVehicular">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfAccessPointByAccessMode"/>
+    <rdfs:label xml:lang="en-gb">Access Pedestrian And Vehicular</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">An instance of `building:ClassOfAccessPointByAccessMode` corresponding to OS NGD `accessmodevalue` 'Pedestrian And Vehicular' — an entrance/exit location for both pedestrians and vehicles.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/AccessPoint"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/SystemBuiltWalling">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWalling"/>
+    <rdfs:label xml:lang="en-gb">System Built Walling</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">Walling that is realised using a standardised, pre-designed construction system, typically involving prefabricated or industrially produced components.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Walling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/CeilingInsulated">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByInsulationLocation"/>
+    <rdfs:label xml:lang="en-gb">Ceiling Insulated</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing specification in which insulation is located at the ceiling level</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/BrickCladWalling">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Brick-Cladded Walling</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A walling that is cladded with bricks</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Walling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/75mm_RoofingInsulation">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByInsulationThickness"/>
+    <rdfs:label xml:lang="en-gb">75mm Roofing Insulation</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing specification that has 75mm of insulation thickness</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/InternalInsulation">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByInsulation"/>
+    <rdfs:label xml:lang="en-gb">Internal Insulation</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Walling specification in which insulation is applied internally</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Walling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/OwnerOccupiedBuildingUnit">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingUnitByTenure"/>
+    <rdfs:label xml:lang="en-gb">Owner Occupied Building Unit</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building Unit that is occupied by the individual or entity that owns it.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/BuildingUnit"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/AnotherDwellingAbove">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfFlooring-CeilingWorkByVerticalAdjacency"/>
+    <rdfs:label xml:lang="en-gb">Another Dwelling Above</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Flooring–Ceiling adjacency condition where another dwelling is located above</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Flooring-CeilingWork"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <owl:versionInfo>1.0.0</owl:versionInfo>
+    <owl:versionIRI rdf:resource="http://informationexchangestandard.org/ont/ies-building-classification/1.0.0"/>
+    <dcterms:title xml:lang="en-gb">IES Domain Ontology - Building Ontology Classification Layer</dcterms:title>
+    <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-03-27</dcterms:modified>
+    <vann:preferredNamespacePrefix>blg-class</vann:preferredNamespacePrefix>
+    <vann:preferredNamespaceUri>http://informationexchangestandard.org/ont/ies/env/building-classification/</vann:preferredNamespaceUri>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/MixedMaterialRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Mixed Material Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A roofing that is made of multiple different materials, with none of those materials accounting for more than 60% of the entire roof</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/LimitedInsulation">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByInsulationLocation"/>
+    <rdfs:label xml:lang="en-gb">Limited Insulation</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing specification with only limited insulation present</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/AdditionalWallInsulation">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByInsulation"/>
+    <rdfs:label xml:lang="en-gb">Additional Wall Insulation</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Walling specification in which additional insulation has been added</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Walling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/StoneRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Stone Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A roofing that is made of tiles or sheets of stone</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building-classification/ClayOrStoneRoofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/CommunityOtherStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Community Other Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that is used for community purposes not specifically classified under other categories.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/BuildingWithMadeSurface">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingByTopLevelFeature"/>
+    <rdfs:label xml:lang="en-gb">Building And Made Surface</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `building:Building` that is a man‑made surface which simultaneously serves as the roof to a Building below.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Building"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/SouthFacingRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByCompassOrientation"/>
+    <rdfs:label xml:lang="en-gb">South Facing Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">Roofing that faces south.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/EmergencyAccess">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfAccessPointByAccessPurpose"/>
+    <rdfs:label xml:lang="en-gb">Emergency Access</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">An instance of `building:ClassOfAccessPointByAccessPurpose` corresponding to OS NGD `accesspurposevalue` 'Emergency' — an entrance/exit location that is solely intended for use in emergencies.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/AccessPoint"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/BuildingWithLight">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingByTopLevelFeature"/>
+    <rdfs:label xml:lang="en-gb">Building And Light</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `building:Building` that is the temporal condition of a Building equipped with a light for illuminating surrounding areas.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Building"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/NoInsulationInRoof">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByInsulationLocation"/>
+    <rdfs:label xml:lang="en-gb">No Insulation In Roof</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing specification in which no insulation is present in the roof</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/Maisonette">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingUnitByDwellingType"/>
+    <rdfs:label xml:lang="en-gb">Maisonette</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `building:BuildingUnit` that is a self-contained residential dwelling that occupies part of a larger `building:Building` and typically spans two or more floors. Maisonettes often have their own private entrance from the outside, rather than a shared hallway or lobby. It combines elements of both a house and an apartment, often featuring internal stairs and sometimes a small outdoor space like a balcony or garden.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/BuildingUnit"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/InsulatedFlooring">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfFlooringByInsulation"/>
+    <rdfs:label xml:lang="en-gb">Insulated Flooring</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Flooring specification in which insulation is present</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Flooring"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/150mm_RoofingInsulation">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByInsulationThickness"/>
+    <rdfs:label xml:lang="en-gb">150mm Roofing Insulation</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing specification that has 150mm of insulation thickness</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/WestFacingRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByCompassOrientation"/>
+    <rdfs:label xml:lang="en-gb">West Facing Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">Roofing that faces west.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/FlatRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByConstruction"/>
+    <rdfs:label xml:lang="en-gb">Flat Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">Roofing that is predominantly comprised of faces with a pitch value of ≤ 15° (OS NGD Roof Shape: Flat).</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/AccessVehicularOnly">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfAccessPointByAccessMode"/>
+    <rdfs:label xml:lang="en-gb">Access Vehicular Only</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">An instance of `building:ClassOfAccessPointByAccessMode` corresponding to OS NGD `accessmodevalue` 'Vehicular' — an entrance/exit location for vehicles only.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/AccessPoint"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/MetalRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Metal Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A roofing that is made of metal panels or sheets</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/GraniteWalling">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Granite Walling</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A stone walling that is made of blocks of granite glued together with mortar</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building-classification/GraniteOrWhinstoneWalling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/StoneOrLimestoneWalling">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Stone or Limestone Walling</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A walling that is made of either stone in general or specifically limestone</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Walling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/AirTransportStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Air Transport Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that is primarily used for air transport purposes, such as airports, hangars, or air traffic control towers.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/EndConnectedBuilding">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingByConnectivity"/>
+    <rdfs:label xml:lang="en-gb">End Connected Building</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building that is connected to one or more of its neighbours at its end</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Building"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/EndOfTerraceBuildingUnit">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingUnitByBuiltForm"/>
+    <rdfs:label xml:lang="en-gb">End Of Terrace Building Unit</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building Unit that is a residence located at the end of a row of connected residences, sharing one common wall with another residence.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/BuildingUnit"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/UtilitiesAndEnvironmentalProtectionStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Utilities And Environmental Protection Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that is primarily used for utilities or environmental protection purposes, such as water treatment plants, power stations, or waste management facilities.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/SlateRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Slate Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A stone roofing that is made of tiles or sheets of slate, which is a fine-grained, foliated, homogenous, metamorphic rock</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/400mm_RoofingInsulation">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByInsulationThickness"/>
+    <rdfs:label xml:lang="en-gb">400mm Roofing Insulation</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing specification that has 400mm of insulation thickness</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/MixedUseStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Mixed Use Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that serves multiple functional purposes, combining different uses such as residential, commercial, and recreational within the same structure.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/EnclosedMidTerrace">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingUnitByBuiltForm"/>
+    <rdfs:label xml:lang="en-gb">Enclosed Mid Terrace</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building Unit that is not at the end of a row, but has one rather than two external walls.  This could be through some addition like a conservatory.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/BuildingUnit"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/270mm_RoofingInsulation">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByInsulationThickness"/>
+    <rdfs:label xml:lang="en-gb">270mm Roofing Insulation</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing specification that has 270mm of insulation thickness</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/CommercialAnimalServicesStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Commercial Animal Services Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that is primarily used for commercial animal services, such as veterinary clinics, pet grooming salons, or animal boarding facilities.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/ResidentialBuildingUnit">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingUnitByFunctionalPurpose"/>
+    <rdfs:label xml:lang="en-gb">Residential Building Unit</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building Unit that is designed and used primarily for residential purposes, providing living accommodations for individuals or families.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/BuildingUnit"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/50mm_RoofingInsulation">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByInsulationThickness"/>
+    <rdfs:label xml:lang="en-gb">50mm Roofing Insulation</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing specification that has 50mm of insulation thickness</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/AsbestosRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Asbestos Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A roofing that is made of tiles or sheets of asbestos</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/AccessPointObstructedByStairs">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfAccessPointByObstruction"/>
+    <rdfs:label xml:lang="en-gb">Access Point Obstructed By Stairs</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">An instance of `building:ClassOfAccessPointByObstruction` corresponding to OS NGD `accessobstructionvalue` 'Stairs' — an entrance/exit location that is partially or fully blocked by stairs.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/AccessPoint"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/PrimaryPublicAccess">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfAccessPointByAccessPurpose"/>
+    <rdfs:label xml:lang="en-gb">Primary Public Access</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">An instance of `building:ClassOfAccessPointByAccessPurpose` corresponding to OS NGD `accesspurposevalue` 'Primary Public' — a principal entrance/exit location that is intended for public use, usually referred to as the ‘Main Entrance’. A given Site/Building may have more than one primary public access location, especially for larger features.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/AccessPoint"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/CommunityReligiousStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Community Religious Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that is primarily used for religious purposes, such as churches, mosques, temples, or synagogues.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/WaterTransportStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Water Transport Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that is primarily used for water transport purposes, such as ports, docks, or marinas.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/AccessPointObstructedByRamp">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfAccessPointByObstruction"/>
+    <rdfs:label xml:lang="en-gb">Access Point Obstructed By Ramp</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">An instance of `building:ClassOfAccessPointByObstruction` corresponding to OS NGD `accessobstructionvalue` 'Ramp' — an entrance/exit location that is partially or fully blocked by a ramp.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/AccessPoint"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/UnoccupiedBuilding">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingByBuiltStatus"/>
+    <rdfs:label xml:lang="en-gb">Unoccupied Building</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building that currently has no occupants</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Building"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/GreenRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Green Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A waterproof membrane roofing whose waterproof membrane that is partly or completely covered with vegetation and a growing medium</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building-classification/WaterproofMembraneRoofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/QuadrupleGlazed">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfGlazingByPaneCount"/>
+    <rdfs:label xml:lang="en-gb">Quadruple Glazed</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Glazing specification that has four panes of glass</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Glazing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/UKCtrl_2106">
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfHeatingControlSystem"/>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/HeatingControlSystem"/>
+    <rdfs:label xml:lang="en-gb">UK Heating Control Code 2106</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">Control code 2106 for `building:StructureUnits` with programmer, room thermostat and TRVs</rdfs:comment>
+    <building:heatingControlDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Programmer, room thermostat and TRVs</building:heatingControlDescription>
+    <rdfs:seeAlso rdf:resource="https://files.bregroup.com/SAP/SAP-2012_9-92.pdf"/>
+    <skos:note>There are a large number of codes as in the link above page 212 table 4e</skos:note>
+    <ies:isIdentifiedBy rdf:nodeID="nc0c7f91f766b4a419be94ece8531cfecb2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/AttractionOrActivityStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Attraction Or Activity Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that is primarily used for attractions or activities, such as amusement parks, museums, or entertainment venues.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/FibreCementCladWalling">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Fibre-Cement-Cladded Walling</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A walling that is cladded with sheets of fibre-cement</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Walling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/UKCtrl_2204">
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfHeatingControlSystem"/>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/HeatingControlSystem"/>
+    <rdfs:label xml:lang="en-gb">UK Heating Control Code 2204</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">Control code 2204 for `building:HeatingControlSystem` with programmer and room thermostat</rdfs:comment>
+    <building:heatingControlDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Programmer and room thermostat</building:heatingControlDescription>
+    <rdfs:seeAlso rdf:resource="https://files.bregroup.com/SAP/SAP-2012_9-92.pdf"/>
+    <skos:note>There are a large number of codes as in the link above page 212 table 4e</skos:note>
+    <ies:isIdentifiedBy rdf:nodeID="nc0c7f91f766b4a419be94ece8531cfecb1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/TraditionalBuilding">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingByRiskGrade"/>
+    <rdfs:label xml:lang="en-gb">Traditional Building</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building that is classified as traditional in terms of its risk grade, typically reflecting historical construction techniques and materials that may present unique preservation and safety challenges.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Building"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/StoneWalling">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Stone Walling</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A walling that is made of blocks of stone glued together with mortar</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building-classification/MasonryWalling"/>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building-classification/StoneOrLimestoneWalling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/SouthWestFacingRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByCompassOrientation"/>
+    <rdfs:label xml:lang="en-gb">Southwest Facing Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">Roofing that faces southwest.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/UnknownNaturalStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Unknown Natural Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` of natural origin whose specific use or function is unknown.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/ConcreteWalling">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Concrete Walling</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A walling that is made of blocks or panels of concrete</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building-classification/MasonryWalling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/TileOrStoneOrSlateRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Tile or Stone or Slate Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing that is made of either tile, stone, or slate</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/ParkHome">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingUnitByDwellingType"/>
+    <rdfs:label xml:lang="en-gb">Park Home</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `building:BuildingUnit` that is a single-storey, detached residential `ies:StructureUnit` situated within private or local authority-run parks.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/BuildingUnit"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/PartiallyInsulatedWalling">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByInsulation"/>
+    <rdfs:label xml:lang="en-gb">Partially Insulated Walling</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Walling specification in which insulation is present but incomplete or limited</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Walling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/SolidFlooring">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfFlooringByConstruction"/>
+    <rdfs:label xml:lang="en-gb">Solid</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Flooring construction that is solid and typically in direct contact with the ground or substrate</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Flooring"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/DoubleGlazedAfter2002">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfGlazingByPaneCount"/>
+    <rdfs:label xml:lang="en-gb">Double Glazed</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Glazing specification that has two panes of glass, but manufactured after 2002</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building-classification/DoubleGlazed"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/CommunityFuneralServicesStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Community Funeral Services Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that is primarily used for community funeral services, such as funeral homes, crematoriums, or cemeteries.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/RoadTrackOrPathTransportStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Road Track Or Path Transport Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that is primarily used for road, track, or path transport purposes, such as roads, bridges, or tunnels.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/Bungalow">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingUnitByDwellingType"/>
+    <rdfs:label xml:lang="en-gb">Bungalow</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `building:BuildingUnit` that is a type of low-rise residential building, typically consisting of a single story or a partial second story built into a sloped roof. Bungalows are characterised by their compact layout, often featuring a broad, covered porch, wide eaves, and a low-pitched roof.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/BuildingUnit"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/BrickWalling">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Brick Walling</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A walling that is made of bricks glued together with mortar</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building-classification/MasonryWalling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/AgricultureAndAquacultureStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Agriculture And Aquaculture Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that is primarily used for agricultural or aquacultural purposes, such as farming, livestock rearing, or fish cultivation.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/GovernmentOrPublicAdministrationStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Government Or Public Administration Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that is primarily used for government or public administration purposes, such as government offices, courthouses, or municipal buildings.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/ThatchRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Thatch Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A roofing that is made of dry plant materials, such as straw, reeds, sedge, rushes, or heathers</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/CommercialDistributionOrStorageStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Commercial Distribution Or Storage Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that is primarily used for commercial distribution or storage purposes, such as warehouses, distribution centers, or logistics hubs.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/NoInsulationInFlooring">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfFlooringByInsulation"/>
+    <rdfs:label xml:lang="en-gb">No Insulation In Flooring</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Flooring specification in which no insulation is present in the floor</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Flooring"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/BuildingUnitNotServicedWithHeating">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingUnitByPresenceOfHeating"/>
+    <rdfs:label xml:lang="en-gb">Building Unit Not Serviced With Heating</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building Unit that does not have a heating system installed or provided.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/BuildingUnit"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/IndustrialBuildingUnit">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingUnitByFunctionalPurpose"/>
+    <rdfs:label xml:lang="en-gb">Industrial Building Unit</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building Unit that is designed and used primarily for industrial purposes, such as manufacturing, warehousing, or distribution.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/BuildingUnit"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/OccupiedBuilding">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingByBuiltStatus"/>
+    <rdfs:label xml:lang="en-gb">Occupied Building</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building that currently has one or more occupants</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Building"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/MidTerraceBuildingUnit">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingUnitByBuiltForm"/>
+    <rdfs:label xml:lang="en-gb">Mid Terrace Building Unit</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building Unit that is a residence located in the middle of a row of connected residences, sharing common walls with two adjacent residences.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/BuildingUnit"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/MoreThan400mm_RoofingInsulation">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByInsulationThickness"/>
+    <rdfs:label xml:lang="en-gb">More Than 400mm Roofing Insulation</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing specification that has more than 400mm of insulation thickness</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/FlooringExposedToExternalAir">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfFlooringByConstruction"/>
+    <rdfs:label xml:lang="en-gb">To External Air</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Flooring construction exposed to external air beneath or around the floor</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Flooring"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/PitchedRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByConstruction"/>
+    <rdfs:label xml:lang="en-gb">Pitched Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">Roofing that is predominantly comprised of faces with a pitch value of &gt; 15° (OS NGD Roof Shape: Pitched).</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/100mm_RoofingInsulation">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByInsulationThickness"/>
+    <rdfs:label xml:lang="en-gb">100mm Roofing Insulation</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing specification that has 100mm of insulation thickness</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/InsulatedWithThatched">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByInsulationLocation"/>
+    <rdfs:label xml:lang="en-gb">Insulated With Thatched</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing specification where thatching material provides insulation</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/StructureUnderConstruction">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByPhysicalState"/>
+    <rdfs:label xml:lang="en-gb">Structure Under Construction</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">An `ies:Structure` that is currently under construction</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/TileRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Tile Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A roofing that is made of tiles - that is, small pieces with a thin, slate-like edge; tiles can be of various materials, such as clay, concrete, or slate</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/PolycarbonateWalling">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Polycarbonate Walling</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A walling that is made of sheets or panels of polycarbonate material</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Walling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/CobWalling">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Cob</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">Walling that is made from a natural building material composed of subsoil, water, fibrous organic material (typically straw), and sometimes lime. Cob is a traditional building method, particularly common in regions with suitable soil, and is known for its durability, thermal mass, and ability to regulate humidity.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Walling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/300mm_RoofingInsulation">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByInsulationThickness"/>
+    <rdfs:label xml:lang="en-gb">300mm Roofing Insulation</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing specification that has 300mm of insulation thickness</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/HistoricBuilding">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingByBuiltStatus"/>
+    <rdfs:label xml:lang="en-gb">Historic Building</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building recognised as historic due to age, heritage, or cultural significance</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Building"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/PublicAccess">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfAccessPointByAccessPurpose"/>
+    <rdfs:label xml:lang="en-gb">Public Access</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">An instance of `building:ClassOfAccessPointByAccessPurpose` corresponding to OS NGD `accesspurposevalue` 'Public' — an entrance/exit location that is intended for public use.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/AccessPoint"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/Flat">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingUnitByDwellingType"/>
+    <rdfs:label xml:lang="en-gb">Flat</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `building:BuildingUnit` that is a unit within a larger building, typically consisting of multiple rooms such as a living area, kitchen, bathroom, and one or more bedrooms. </rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/BuildingUnit"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/DefenceStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Defence Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that is primarily used for defence or military purposes, such as forts, bunkers, or military bases.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/ConventionalBuilding">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingByRiskGrade"/>
+    <rdfs:label xml:lang="en-gb">Conventional Building</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building that is classified as conventional in terms of its risk grade, typically indicating standard construction methods and materials without special risk considerations.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Building"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/GlassOrPolycarbonateRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Glass Or Polycarbonate Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A roofing that is made of sheets of glass or polycarbonate or a combination of both, usually supported by a metal or UPVC frame</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/RailTransportStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Rail Transport Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that is primarily used for rail transport purposes, such as railway stations, rail yards, or maintenance depots.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/SlateCladWalling">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Slate-Cladded Walling</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A walling that is cladded with sheets of slate - which is a fine-grained, foliated, homogenous, metamorphic rock</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Walling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/PolycarbonateRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Polycarbonate Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A roofing that is made of sheets of polycarbonate material, usually supported by a metal or UPVC frame</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building-classification/GlassOrPolycarbonateRoofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/SouthEastFacingRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByCompassOrientation"/>
+    <rdfs:label xml:lang="en-gb">Southeast Facing Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">Roofing that faces southeast.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/BuildingWithCarParkOnRoof">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingByTopLevelFeature"/>
+    <rdfs:label xml:lang="en-gb">Building With Car Park On Roof</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `building:Building` that is the temporal condition of a Building whose roof is used as a car‑parking surface.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Building"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/350mm_RoofingInsulation">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByInsulationThickness"/>
+    <rdfs:label xml:lang="en-gb">350mm Roofing Insulation</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing specification that has 350mm of insulation thickness</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/ConcreteOrWaterproofMembraneRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Concrete Or Waterproof Membrane Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A roofing that is either made of concrete or consists of a solid surface covered with a continuous water-tight barrier</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/UnobstructedAccessPoint">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfAccessPointByObstruction"/>
+    <rdfs:label xml:lang="en-gb">Unobstructed Access Point</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">An instance of `building:ClassOfAccessPointByObstruction` corresponding to OS NGD `accessobstructionvalue` 'Unobstructed' — an entrance/exit location that is free from any physical obstructions.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/AccessPoint"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/25mm_RoofingInsulation">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByInsulationThickness"/>
+    <rdfs:label xml:lang="en-gb">25mm Roofing Insulation</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing specification that has 25mm of insulation thickness</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/DerelictStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByPhysicalState"/>
+    <rdfs:label xml:lang="en-gb">Derelict Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">An `ies:Structure` that is in a derelict or severely neglected condition</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/HistoricOrHeritageStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Historic Or Heritage Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that holds historical or heritage significance, often preserved for its cultural, architectural, or historical value.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/SheetRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Sheet Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A roofing that is made of sheets - that is, large panels; sheets can be of various materials, such as metal, concrete, or polycarbonate</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/ConcreteRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Concrete Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A roofing that is made of concrete tiles</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building-classification/ConcreteOrWaterproofMembraneRoofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/MultiConnectedBuilding">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingByConnectivity"/>
+    <rdfs:label xml:lang="en-gb">Multi Connected Building</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building that is connected to more than one neighbouring Building</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Building"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/DetachedBuildingUnit">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingUnitByBuiltForm"/>
+    <rdfs:label xml:lang="en-gb">Detached Building Unit</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building Unit that is a self-contained residence that does not share any walls with another residence.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/BuildingUnit"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/FilledWallCavityInsulation">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByInsulation"/>
+    <rdfs:label xml:lang="en-gb">Filled Wall Cavity Insulation</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Walling specification in which the wall cavity has been filled with insulation</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Walling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/ThatchedRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByConstruction"/>
+    <rdfs:label xml:lang="en-gb">Thatched Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing construction that uses thatch as the primary covering material</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/ClayRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Clay Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A roofing that is made of clay tiles</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building-classification/ClayOrStoneRoofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/ClayOrStoneRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Clay Or Stone Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A roofing that is made of clay tiles or of sheets or stiles of stone</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/DoubleGlazedBefore2002">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfGlazingByPaneCount"/>
+    <rdfs:label xml:lang="en-gb">Double Glazed</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Glazing specification that has two panes of glass, but manufactured before 2002</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building-classification/DoubleGlazed"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/AdditionalInsulation">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByInsulationLocation"/>
+    <rdfs:label xml:lang="en-gb">Insulated</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing specification that includes some additional insulation without specifying its precise location</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/NorthFacingRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByCompassOrientation"/>
+    <rdfs:label xml:lang="en-gb">North Facing Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">Roofing that faces north.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/CommercialIndustrialOrManufacturingStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Commercial Industrial Or Manufacturing Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that is primarily used for commercial industrial or manufacturing purposes, such as factories, production facilities, or industrial plants.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/MedicalOrHealthStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Medical Or Health Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that is primarily used for medical or health-related purposes, such as hospitals, clinics, or healthcare facilities.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/TripleGlazed">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfGlazingByPaneCount"/>
+    <rdfs:label xml:lang="en-gb">Triple Glazed</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Glazing specification that has three panes of glass</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Glazing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/ProtectedBuilding">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingByRiskGrade"/>
+    <rdfs:label xml:lang="en-gb">Protected Building</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building that is classified as protected in terms of its risk grade, often denoting structures that are legally safeguarded due to their historical, architectural, or cultural significance, which may impose restrictions on modifications and require specialized maintenance.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Building"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/MoreThan300mm_RoofingInsulation">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByInsulationThickness"/>
+    <rdfs:label xml:lang="en-gb">More Than 300mm Roofing Insulation</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing specification that has more than 300mm of insulation thickness</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/12mm_RoofingInsulation">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByInsulationThickness"/>
+    <rdfs:label xml:lang="en-gb">12mm Roofing Insulation</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing specification that has 12mm of insulation thickness</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/StandaloneBuilding">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingByConnectivity"/>
+    <rdfs:label xml:lang="en-gb">Standalone Building</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building that is not connected to any neighbouring Buildings</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Building"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/SemiConnectedBuilding">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingByConnectivity"/>
+    <rdfs:label xml:lang="en-gb">Semi Connected Building</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building that is connected to exactly one neighbouring Building</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Building"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/RoofRooms">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByConstruction"/>
+    <rdfs:label xml:lang="en-gb">Roof Rooms</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing construction that incorporates habitable rooms within the roof structure</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/ResidentialStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Residential Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that is primarily used for residential purposes, providing living accommodations for individuals or families.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/Prebuilding">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingByBuiltStatus"/>
+    <rdfs:label xml:lang="en-gb">Prebuild</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building that is is under construction, reconstruction, or redevelopment.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Building"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/BitumenRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Bitumen Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A waterproof membrane roofing that consists of a solid surface coated with bitumen</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building-classification/ConcreteOrWaterproofMembraneRoofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/NoInsulationInWalling">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByInsulation"/>
+    <rdfs:label xml:lang="en-gb">No Insulation In Walling</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Walling specification in which no insulation is present in the wall</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Walling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/EducationStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Education Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that is primarily used for educational purposes, such as schools, colleges, or universities.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/SolidBrickWalling">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Solid Brick Walling</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A walling that is only bricks and mortar.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Walling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/GlassRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Glass Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A roofing that is made of sheets of glass, usually supported by a metal or UPVC frame</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building-classification/GlassOrPolycarbonateRoofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/RuinedBuilding">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingByCompletionStatus"/>
+    <rdfs:label xml:lang="en-gb">Ruined Building</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building that is the temporal condition of a Building when much of its fabric has decayed or collapsed so it is no longer fully functional.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Building"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/SportsAndRecreationStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Sports And Recreation Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that is primarily used for sports or recreational activities, such as stadiums, gyms, or recreational centers.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/AccessPointObstructedByUnknownObject">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfAccessPointByObstruction"/>
+    <rdfs:label xml:lang="en-gb">Access Point Obstructed By Unknown Object</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">An instance of `building:ClassOfAccessPointByObstruction` corresponding to OS NGD `accessobstructionvalue` 'Other Obstruction' — an entrance/exit location that is partially or fully blocked by an unidentified physical obstruction.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/AccessPoint"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/WaterproofMembraneRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Waterproof Membrane Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A roofing that consists of solid surface covered with a continuous watertight barrier</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building-classification/ConcreteOrWaterproofMembraneRoofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/SemiDetachedBuildingUnit">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingUnitByBuiltForm"/>
+    <rdfs:label xml:lang="en-gb">Semi-Detached Building Unit</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building Unit that is a residence sharing one common wall with another residence.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/BuildingUnit"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/BuildingUnderConstruction">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingByCompletionStatus"/>
+    <rdfs:label xml:lang="en-gb">Building Under Construction</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building that is the temporal condition of a Building while construction is in progress and completion has not yet occurred.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Building"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/FabricRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Fabric Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A roofing that consists of a fabric - such as PVC or canvas - usually stretched over a steel frame; fabric roofing is commonly used in stadium construction</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/LoftInsulation">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByInsulationLocation"/>
+    <rdfs:label xml:lang="en-gb">Loft Insulation</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing specification in which insulation is located within the loft space</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/CommunityEmergencyServicesStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Community Emergency Services Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that is primarily used for community emergency services, such as fire stations, police stations, or emergency response centers.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/ConstructionStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Construction Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that is actively involved in the construction process, such as scaffolding, cranes, or temporary buildings used on construction sites.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/HospitalityAndTemporaryStayStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Hospitality And Temporary Stay Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that is primarily used for hospitality or temporary accommodation purposes, such as hotels, motels, or guesthouses.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/DoubleGlazed">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfGlazingByPaneCount"/>
+    <rdfs:label xml:lang="en-gb">Double Glazed</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Glazing specification that has two panes of glass</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Glazing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/PrivateAccess">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfAccessPointByAccessPurpose"/>
+    <rdfs:label xml:lang="en-gb">Private Access</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">An instance of `building:ClassOfAccessPointByAccessPurpose` corresponding to OS NGD `accesspurposevalue` 'Private' — an entrance/exit location that is not intended for public use.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/AccessPoint"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/NorthWestFacingRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByCompassOrientation"/>
+    <rdfs:label xml:lang="en-gb">Northwest Facing Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">Roofing that faces northwest.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/OtherPremisesAbove">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfFlooring-CeilingWorkByVerticalAdjacency"/>
+    <rdfs:label xml:lang="en-gb">Other Premises Above</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Flooring–Ceiling adjacency condition where non-dwelling premises are located above</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Flooring-CeilingWork"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/WhinstoneWalling">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Whinstone Walling</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A stone walling that is made of blocks of whinstone bonded together with mortar</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building-classification/GraniteOrWhinstoneWalling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/TimberFrameWalling">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Timber Frame Walling</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A walling that consists of a frame of timber studs cladded with various materials</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Walling"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="nc0c7f91f766b4a419be94ece8531cfecb1">
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/common/Identifier"/>
+    <ies:representationValue>2204</ies:representationValue>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/ConstructionTransitionalStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Construction Transitional Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that is temporarily used during the construction phase, serving as a transitional facility before the final structure is completed.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/BuildingWithPathOnRoof">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingByTopLevelFeature"/>
+    <rdfs:label xml:lang="en-gb">Building With Path On Roof</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `building:Building` that is the temporal condition of a Building whose roof provides a pedestrian pathway.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Building"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/MetalCladWalling">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Metal-Cladded Walling</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A walling that is cladded with sheets or panels of metal</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Walling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/200mm_RoofingInsulation">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByInsulationThickness"/>
+    <rdfs:label xml:lang="en-gb">200mm Roofing Insulation</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing specification that has 200mm of insulation thickness</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/BuildingUnitServicedWithHeating">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingUnitByPresenceOfHeating"/>
+    <rdfs:label xml:lang="en-gb">Building Unit Serviced With Heating</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building Unit that has a heating system installed or provided.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/BuildingUnit"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/BuildingComplete">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingByBuiltStatus"/>
+    <rdfs:label xml:lang="en-gb">Building Complete</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building whose construction is complete</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Building"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/Insulated">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByInsulationLocation"/>
+    <rdfs:label xml:lang="en-gb">Insulated</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing specification that includes insulation without specifying its precise location</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/EastFacingRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByCompassOrientation"/>
+    <rdfs:label xml:lang="en-gb">East Facing Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">Roofing that faces east.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/SocialHousingBuildingUnit">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingUnitByTenure"/>
+    <rdfs:label xml:lang="en-gb">Social Housing Building Unit</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building Unit that is provided by government or non-profit organizations to individuals or families in need of affordable housing.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/BuildingUnit"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/0mm_RoofingInsulation">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByInsulationThickness"/>
+    <rdfs:label xml:lang="en-gb">0mm Roofing Insulation</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing specification that has 0mm of insulation thickness</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/LimestoneWalling">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Limestone Walling</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A stone walling that is made of blocks of limestone glued together with mortar</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building-classification/StoneOrLimestoneWalling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/ExternalInsulation">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByInsulation"/>
+    <rdfs:label xml:lang="en-gb">External Insulation</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Walling specification in which insulation is applied externally</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Walling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/CompletedStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByPhysicalState"/>
+    <rdfs:label xml:lang="en-gb">Completed Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">An `ies:Structure` whose construction is complete</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/SuspendedFlooring">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfFlooringByConstruction"/>
+    <rdfs:label xml:lang="en-gb">Suspended Flooring</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Flooring construction that is suspended above the ground or supporting structure</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Flooring"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/GraniteOrWhinstoneWalling">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Granite or Whinstone Walling</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A stone walling that is made of either granite or whinstone blocks bonded together with mortar</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building-classification/StoneWalling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/ThatchedWithAdditionalInsulation">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByInsulationLocation"/>
+    <rdfs:label xml:lang="en-gb">Thatched With Additional Insulation</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing specification where thatching is supplemented with additional insulation</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/TimberCladWalling">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Timber-Cladded Walling</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A walling that is cladded with sheets or boards of timber</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Walling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/MixedRoofing">
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByShape"/>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+    <rdfs:label xml:lang="en-gb">Mixed Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">Roofing that is comprised of multiple faces with different pitch and aspect values; there is no one predominant shape due to near-equal areas of flat (≤ 15°) and pitched (&gt; 15°) faces (OS NGD Roof Shape: Mixed).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/250mm_RoofingInsulation">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByInsulationThickness"/>
+    <rdfs:label xml:lang="en-gb">250mm Roofing Insulation</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing specification that has 250mm of insulation thickness</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/NorthEastFacingRoofing">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByCompassOrientation"/>
+    <rdfs:label xml:lang="en-gb">Northeast Facing Roofing</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">Roofing that faces northeast.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/PrivatelyRentedBuildingUnit">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingUnitByTenure"/>
+    <rdfs:label xml:lang="en-gb">Privately Rented Building Unit</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building Unit that is rented out by a private landlord to tenants.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/BuildingUnit"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="nc0c7f91f766b4a419be94ece8531cfecb2">
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/common/Identifier"/>
+    <ies:representationValue>2106</ies:representationValue>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/HighRiseBuilding">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingByRiskGrade"/>
+    <rdfs:label xml:lang="en-gb">High Rise Building</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building that is classified as high rise in terms of its risk grade, generally defined as a building significantly taller than the surrounding structures, often requiring special safety and evacuation measures.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Building"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/House">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingUnitByDwellingType"/>
+    <rdfs:label xml:lang="en-gb">House</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `building:BuildingUnit` that is a class of self-contained residential dwelling which designed primarily for living purposes, typically intended to accommodate a single household or family.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/BuildingUnit"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/CommercialBuildingUnit">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingUnitByFunctionalPurpose"/>
+    <rdfs:label xml:lang="en-gb">Commercial Building Unit</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building Unit that is designed and used primarily for commercial purposes, such as offices, retail spaces, or service establishments.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/BuildingUnit"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/SystemBuiltBuilding">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingByRiskGrade"/>
+    <rdfs:label xml:lang="en-gb">System-Built Building</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building that is classified as system-built in terms of its risk grade, indicating construction using prefabricated components or modular systems that may influence structural integrity and safety assessments.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Building"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/CommercialRetailStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Commercial Retail Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` that is primarily used for commercial retail purposes, such as shops, malls, or retail outlets.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/AccessPedestrianOnly">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfAccessPointByAccessMode"/>
+    <rdfs:label xml:lang="en-gb">Access Pedestrian Only</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">An instance of `building:ClassOfAccessPointByAccessMode` corresponding to OS NGD `accessmodevalue` 'Pedestrian' — an entrance/exit location for pedestrians only.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/AccessPoint"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/FlooringExposedToUnheatedSpace">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfFlooringByConstruction"/>
+    <rdfs:label xml:lang="en-gb">To Unheated Space</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Flooring construction situated above or adjacent to an unheated space</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Flooring"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/UnknownArtificialStructure">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfStructureByUse"/>
+    <rdfs:label xml:lang="en-gb">Unknown Artificial Structure</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `ies:Structure` of human-made origin whose specific use or function is unknown.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/Structure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/InsulatedAtRafters">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfRoofingByInsulationLocation"/>
+    <rdfs:label xml:lang="en-gb">Insulated At Rafters</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Roofing specification in which insulation is located at the rafters</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Roofing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/EnclosedEndOfTerrace">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingUnitByBuiltForm"/>
+    <rdfs:label xml:lang="en-gb">Enclosed End Of Terrace</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Building Unit that is at the end of a row, but has two rather than three external walls.  This could be through some addition like a conservatory.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/BuildingUnit"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/SandstoneWalling">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Sandstone Walling</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A stone walling that is made of blocks of sandstone glued together with mortar</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building-classification/StoneWalling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/SingleGlazed">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfGlazingByPaneCount"/>
+    <rdfs:label xml:lang="en-gb">Single Glazed</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Glazing specification that has one pane of glass</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Glazing"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/InsulatedWalling">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByInsulation"/>
+    <rdfs:label xml:lang="en-gb">Insulated Walling</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Walling specification in which insulation is present</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Walling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/LimitedFlooringInsulation">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfFlooringByInsulation"/>
+    <rdfs:label xml:lang="en-gb">Limited Flooring Insulation</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Flooring specification with only limited insulation present</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Flooring"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/GlassWalling">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Glass Walling</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A walling that consists of sheets or panels of glass</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Walling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/BuildingWithDovecot">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfBuildingByTopLevelFeature"/>
+    <rdfs:label xml:lang="en-gb">Building And Dovecot</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A `building:Building` that is the temporal condition of a Building equipped with internal provision for dovecote roosting.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Building"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/MasonryWalling">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Brick Or Concrete Or Stone Walling</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A walling that is made of bricks or stones or concrete blocks bound together with mortar</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Walling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/OtherPremisesBelow">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfFlooring-CeilingWorkByVerticalAdjacency"/>
+    <rdfs:label xml:lang="en-gb">Other Premises Below</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Flooring–Ceiling adjacency condition where non-dwelling premises are located below</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Flooring-CeilingWork"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/SteelFrameWalling">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfWallingByMaterial"/>
+    <rdfs:label xml:lang="en-gb">Steel Frame Walling</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A walling that consists of a frame of steel studs cladded with various materials</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Walling"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://informationexchangestandard.org/ont/ies/env/building-classification/AnotherDwellingBelow">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+    <rdf:type rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/ClassOfFlooring-CeilingWorkByVerticalAdjacency"/>
+    <rdfs:label xml:lang="en-gb">Another Dwelling Below</rdfs:label>
+    <rdfs:comment xml:lang="en-gb">A Flooring–Ceiling adjacency condition where another dwelling is located below</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://informationexchangestandard.org/ont/ies/env/building/Flooring-CeilingWork"/>
+  </rdf:Description>
+</rdf:RDF>

@@ -1,0 +1,28 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Assessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Event" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "EnergyPerformanceAssessment" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+class "RdSAP" << (C,#ccccff) rdfsClass >> #FFC0CB;text:000000
+note bottom of "RdSAP": 'label:\nReduced Data Standard Assessment Procedure'
+note bottom of "RdSAP": 'note:\nOften abbreviated rdSAP'
+note bottom of "RdSAP": 'comment:\nA `building:EnergyPerformanceAssessment` that uses the\nReduced Data Standard Assessment Procedure (RdSAP) - a\nsimplified version of the SAP - used for residential\nproperties.'
+}
+"Element" -[#blue]up-|> "Thing"
+"Assessment" -[#blue]up-|> "Event"
+"RdSAP" -[#blue]up-|> "EnergyPerformanceAssessment"
+"EnergyPerformanceAssessment" -[#blue]up-|> "Assessment"
+"Event" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+
+hide members
+@enduml

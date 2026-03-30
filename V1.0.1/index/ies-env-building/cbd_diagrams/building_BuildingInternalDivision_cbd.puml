@@ -1,0 +1,41 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "ArbitraryOverlap" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "Crossing" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-building {
+class "BuildingInternalDivision" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "BuildingInternalDivision": 'comment:\nAn `ies:Location` that denotes the alignment of a division\ninternal to a building complex—either between two buildings\nwith the same occupier, between individual garages within a\nblock, or between buildings that have an overhanging outline\nor a shared occupation.'
+note bottom of "BuildingInternalDivision": 'label:\nBuilding Internal Division'
+}
+package http {
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package https {
+class "buildinglinedescriptionvalue" << (?,#ccccff) >> #eeeeee;text:000000
+}
+"Element" -[#blue]up-|> "Thing"
+"ArbitraryOverlap" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "Entity"
+"Location" -[#blue]up-|> "Feature"
+"BuildingInternalDivision" -[#blue]up-|> "Crossing"
+"Crossing" -[#blue]up-|> "Location"
+"Thing" -[#blue]up-|> "Resource"
+"Location" -[#blue]up-|> "LocationState"
+"LocationState" -[#blue]up-|> "State"
+"Entity" -[#blue]up-|> "Element"
+"Crossing" -[#blue]up-|> "ArbitraryOverlap"
+"BuildingInternalDivision" -[#black]up-> "buildinglinedescriptionvalue" : ""dcterms:source""
+"State" -[#blue]up-|> "Element"
+
+hide members
+@enduml

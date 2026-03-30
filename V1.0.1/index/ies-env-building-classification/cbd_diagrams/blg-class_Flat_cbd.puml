@@ -1,0 +1,42 @@
+@startuml
+skinparam linetype ortho
+top to bottom direction 
+package ies {
+class "Location" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Entity" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+class "Element" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "LocationState" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+class "Thing" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "State" << (C,#ccccff) rdfsClass >> #f5c720;text:000000
+}
+package http {
+class "Feature" << (?,#ccccff) >> #eeeeee;text:000000
+class "Resource" << (?,#ccccff) >> #eeeeee;text:000000
+}
+package ies-env-building {
+class "ClassOfBuildingUnitByDwellingType" << (C,#ccccff) rdfsClass >> #eeeeee;text:000000
+class "BuildingUnit" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env {
+class "ArtificialFeature" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+}
+package ies-env-classification {
+class "Flat" << (C,#ccccff) rdfsClass >> #ebe134;text:000000
+note bottom of "Flat": 'label:\nFlat'
+note bottom of "Flat": 'comment:\nA `building:BuildingUnit` that is a unit within a larger\nbuilding, typically consisting of multiple rooms such as a\nliving area, kitchen, bathroom, and one or more bedrooms.'
+}
+"Location" -[#blue]up-|> "Feature"
+"Flat" -[#red]up-> "ClassOfBuildingUnitByDwellingType" : <<rdfType>>
+"ArtificialFeature" -[#blue]up-|> "Location"
+"Location" -[#blue]up-|> "Entity"
+"LocationState" -[#blue]up-|> "State"
+"BuildingUnit" -[#blue]up-|> "ArtificialFeature"
+"Entity" -[#blue]up-|> "Element"
+"Location" -[#blue]up-|> "LocationState"
+"Element" -[#blue]up-|> "Thing"
+"State" -[#blue]up-|> "Element"
+"Thing" -[#blue]up-|> "Resource"
+"Flat" -[#blue]up-|> "BuildingUnit"
+
+hide members
+@enduml
