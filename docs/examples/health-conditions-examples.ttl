@@ -1,0 +1,73 @@
+@prefix building: <http://informationexchangestandard.org/ont/ies/env/building/> .
+@prefix ex: <http://example.com/> .
+@prefix env: <http://informationexchangestandard.org/ont/ies/env/> .
+@prefix ies: <http://informationexchangestandard.org/ont/ies/common/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:158_Constable_Avenue a building:Building ;
+    ies:inLocation ex:Saffron_Walden .
+
+ex:160_Russell_Way a building:Building ;
+    ies:inLocation ex:Saffron_Walden .
+
+ex:Saffron_Walden a building:CivilParish .
+
+ex:158_Constable_Avenue_2025 a building:Building, ies:State ;
+    rdfs:comment "The state of 158 Constable Avenue that exists during 2025" ;
+    ies:isStateOf ex:158_Constable_Avenue ;
+    ies:inPeriod ex:year_2025 .
+
+ex:160_Russell_Way_2025 a building:Building, ies:State ;
+    rdfs:comment "The state of 160 Russell Way that exists during 2025" ;
+    ies:isStateOf ex:160_Russell_Way ;
+    ies:inPeriod ex:year_2025 .
+
+ex:158_Constable_Avenue_Household a building:FamilyHousehold ;
+    rdfs:comment "The household that consists of the Smiths in the period during which they reside at 158 Constable Avenue" .
+
+ex:160_Russell_Way_Household a building:FamilyHousehold ;
+    rdfs:comment "The household that consists of Bob and Helena Russell in the period during which they reside at 160 Russell Way" .
+
+ex:158_Constable_Avenue_Household_2025 a ies:OrganisationState ;
+    rdfs:comment "The state of the 158 Constable Avenue Smith household that exists during 2025" ;
+    ies:isState ex:158_Constable_Avenue_Household ;
+    ies:inPeriod ex:year_2025 ;
+    ies:residesIn ex:158_Constable_Avenue_2025 .
+
+ex:160_Russell_Way_Household_2025 a ies:OrganisationState ;
+    rdfs:comment "The state of the 160 Russell Way household that exists during 2025" ;
+    ies:isState ex:160_Russell_Way_Household ;
+    ies:inPeriod ex:year_2025 ;
+    ies:residesIn ex:160_Russell_Way_2025 .
+
+ex:Jack_Smith a ies:Person .
+
+ex:Jill_Smith a ies:Person .
+
+ex:year_2025 a ies:PeriodOfTime .
+
+ex:Jack_2025 a env:Member, building:PersonStateWithRespiratoryDisease ;
+    rdfs:comment "The state of Jack that exists in 2025" ;
+    ies:isPartOf ex:158_Constable_Avenue_Household_2025 ;
+    ies:isState ex:Jack_Smith ;
+    ies:inPeriod ex:year_2025 .
+
+ex:Jill_2025 a env:Member ;
+    rdfs:comment "The state of Jill that exists in 2025" ;
+    ies:isPartOf ex:158_Constable_Avenue_Household_2025 ;
+    ies:isState ex:Jill_Smith ;
+    ies:inPeriod ex:year_2025 .
+
+ex:Bob_Carpenter a ies:Person .
+
+ex:Bob_Carpenter_2025 a env:Member ;
+    rdfs:comment "The state of Bob Carpenter that exists during 2025" ;
+    ies:isStateOf ex:Bob_Carpenter ;
+    ies:isPartOf ex:160_Russell_Way_Household_2025 .
+
+ex:Helena_Carpenter a ies:Person .
+
+ex:Helena_2025 a env:Member, building:PersonStateSensitiveToColdSpaces ;
+    rdfs:comment "The state of Helena Carpenter that exists during 2025" ;
+    ies:isStateOf ex:Helena_Carpenter ;
+    ies:isPartOf ex:160_Russell_Way_Household_2025 .

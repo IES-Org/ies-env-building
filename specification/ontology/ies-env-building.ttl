@@ -3188,3 +3188,41 @@ building:Lodger a rdfs:Class ;
 Note: in the United Kingdom, lodging is regulated by lodger agreements, which are different from tenancy agreements; lodgers typically enjoy less legal protection compared to tenants"""@en-gb ;
    rdfs:subClassOf ies:Member, ies:PersonState .
 
+
+#####################
+# Health Conditions #
+#####################
+
+building:ClassOfPersonStateByHealthCondition a rdfs:Class, ies:ClassOfClassOfElement ;
+   rdfs:label "Class Of Person State By Health Condition" ;
+   rdfs:comment """A class of person states that groups person states based on their health conditions
+
+Note: health conditions include physical or mental diseases, disorders, impairments, injuries, traumas, and risk states""" ;
+   rdfs:subClassOf ies:ClassOfPersonState .
+
+building:PersonStateSensitiveToColdSpaces a rdfs:Class, building:ClassOfPersonStateByHealthCondition ;
+   rdfs:label "Person State Sensitive To Cold Spaces" ;
+   rdfs:comment "A person state who is disposed to be adversely affected by living in cold spaces" ;
+   rdfs:subClassOf ies:PersonState .
+
+building:PersonStateWithCardiovascularCondition a rdfs:Class, building:ClassOfPersonStateByHealthCondition ;
+   rdfs:label "Person State With Cardiovascular Condition" ;
+   rdfs:comment "A person state who has a disease, a disorder, or a risk state that affects the functioning of their heart and/or their blood vessels" ;
+   rdfs:subClassOf building:PersonStateSensitiveToColdSpaces .
+
+building:PersonStateWithRespiratoryDisease a rdfs:Class, building:ClassOfPersonStateByHealthCondition ;
+   rdfs:label "Person State With Respiratory Disease" ;
+   rdfs:comment "A person state who has a disease that affects their respiratory system, making their respiration difficult" ;
+   rdfs:subClassOf building:PersonStateSensitiveToColdSpaces .
+
+building:PersonStateWithLimitedMobility a rdfs:Class, building:ClassOfPersonStateByHealthCondition ;
+   rdfs:label "Person State With Limited Mobility" ;
+   rdfs:comment "A person state who has a reduced ability to move their body or parts of their body in the context of every-day activities" ;
+   rdfs:subClassOf building:PersonStateSensitiveToColdSpaces .
+
+building:PersonStateWithImmunosuppression a rdfs:Class, building:ClassOfPersonStateByHealthCondition ;
+   rdfs:label "Person State With Immunosuppression" ;
+   rdfs:comment """A person state whose immune system is characterised by a reduced activity or efficacy
+   
+Note: immunosuppression can be due either to natural causes - e.g. immunodeficiency disorders, aging - or to the use of immunosuppressive medications""" ;
+   rdfs:subClassOf building:PersonStateSensitiveToColdSpaces .
