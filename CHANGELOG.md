@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog][keep-change-log]
 and this project adheres to [Semantic Versioning][semver].
 
+## [v1.0.1]
+- HOTFIX missed examples, change `ies:Area` to `env:Area`
+
 ## [V1.0.0] (Released 2026-04-01)
 
 ## Re-introduced an extension layer
