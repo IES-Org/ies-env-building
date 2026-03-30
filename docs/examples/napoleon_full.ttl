@@ -1,3 +1,4 @@
+@prefix env: <http://informationexchangestandard.org/ont/ies/env/> .
 @prefix blg-class: <http://informationexchangestandard.org/ont/ies/env/building-classification/> .
 @prefix building: <http://informationexchangestandard.org/ont/ies/env/building/> .
 @prefix ex: <http://example.com/> .
@@ -32,7 +33,7 @@ ex:Unit12NapoleonConstructed a ies:Created ;
 ex:Unit12NapoleonIn2010 a blg-class:Flat,
                     blg-class:MidTerraceBuildingUnit ;
     building:hasTotalFlooringArea [
-        a ies:Area ;
+        a env:Area ;
         qudt:hasNumericValue "75.26"^^xsd:float ;
         qudt:hasUnit unit:M2 ;
     ] ;
