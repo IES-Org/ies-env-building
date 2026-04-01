@@ -42,7 +42,7 @@ If you need to escalate an issue that has not been addressed within a reasonable
 ---
 
 ## Updating this File
-Maintainer details may change over time. If you are an authorised maintainer and need to update this file, please request changes through the IES GitHub administrators via **[common@informationexchangestandard.org](mailto:common@informationexchangestandard.org)**.
+Maintainer details may change over time. If you are an authorised maintainer and need to update this file, please request changes through the IES GitHub administrators via **[ies-env@informationexchangestandard.org](mailto:common@informationexchangestandard.org)**.
 
 ---
 
