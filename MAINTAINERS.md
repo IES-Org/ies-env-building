@@ -23,11 +23,11 @@ The Information Exchange Standard does not accept public code contributions, but
 
 ## Current Maintainers
  
-| Name      | Organisation          | Role | Contact                          |
-|-----------|-----------------------|------|----------------------------------|
-| Alex Luck | Environment DWG Chair | Lead Maintainer | https://github.com/IES-Org/ndtpd |
-| Alex Luck | Environment DWG Chair | Security Contact | https://github.com/IES-Org/ndtpd |
-| Alex Luck | Environment DWG Chair | Documentation Lead | https://github.com/IES-Org/ndtpd |
+| Name      | Organisation          | Role | Contact                  |
+|-----------|-----------------------|------|--------------------------|
+| Alex Luck | Environment DWG Chair | Lead Maintainer | https://github.com/ndtpd |
+| Alex Luck | Environment DWG Chair | Security Contact | https://github.com/ndtpd |
+| Alex Luck | Environment DWG Chair | Documentation Lead | https://github.com/ndtpd |
 
 For general issues, please **open a GitHub issue** rather than contacting maintainers directly.
 
