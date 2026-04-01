@@ -23,11 +23,11 @@ The Information Exchange Standard does not accept public code contributions, but
 
 ## Current Maintainers
  
-| Name      | Organisation | Role | Contact                          |
-|-----------|--------------|------|----------------------------------|
-| Alex Luck | IES-SG Chair | Lead Maintainer | https://github.com/IES-Org/ndtpd |
-| Alex Luck | IES-SG Chair | Security Contact | https://github.com/IES-Org/ndtpd |
-| Alex Luck | IES-SG Chair | Documentation Lead | https://github.com/IES-Org/ndtpd |
+| Name      | Organisation          | Role | Contact                          |
+|-----------|-----------------------|------|----------------------------------|
+| Alex Luck | Environment DWG Chair | Lead Maintainer | https://github.com/IES-Org/ndtpd |
+| Alex Luck | Environment DWG Chair | Security Contact | https://github.com/IES-Org/ndtpd |
+| Alex Luck | Environment DWG Chair | Documentation Lead | https://github.com/IES-Org/ndtpd |
 
 For general issues, please **open a GitHub issue** rather than contacting maintainers directly.
 
@@ -36,7 +36,7 @@ For general issues, please **open a GitHub issue** rather than contacting mainta
 ## Escalation Contacts
 If you need to escalate an issue that has not been addressed within a reasonable time:
 1. **Security vulnerabilities** – Follow the responsible disclosure process in [SECURITY.md](SECURITY.md).
-2. **Governance and policy queries** – Contact DBT at **[common@informationexchangestandard.org](mailto:common@informationexchangestandard.org)**.
+2. **Governance and policy queries** – Contact DBT at **[ies-env@informationexchangestandard.org](mailto:ies-env@informationexchangestandard.org)**.
 3. **Urgent operational issues** – Contact the **Lead Maintainer** listed above.
 
 ---
