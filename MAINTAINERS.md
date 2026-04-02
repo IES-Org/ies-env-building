@@ -25,9 +25,9 @@ The Information Exchange Standard does not accept public code contributions, but
  
 | Name      | Organisation          | Role | Contact                  |
 |-----------|-----------------------|------|--------------------------|
-| Alex Luck | Environment DWG Chair | Lead Maintainer | https://github.com/ndtpd |
-| Alex Luck | Environment DWG Chair | Security Contact | https://github.com/ndtpd |
-| Alex Luck | Environment DWG Chair | Documentation Lead | https://github.com/ndtpd |
+| Alex Luck | Environment DWG Chair | Lead Maintainer | https://github.com/ndtppd |
+| Alex Luck | Environment DWG Chair | Security Contact | https://github.com/ndtppd |
+| Alex Luck | Environment DWG Chair | Documentation Lead | https://github.com/ndtppd |
 
 For general issues, please **open a GitHub issue** rather than contacting maintainers directly.
 
