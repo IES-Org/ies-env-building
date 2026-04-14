@@ -15,19 +15,16 @@ For full terms, see [OGL_LICENSE.md](OGL_LICENSE.md).
 ## Table of Contents
 
 - docs - Documentation
-    -  assets
-    -  diagrams
+    - assets
+    - diagrams
     - examples
-    - sparql
+    - competencies
     - specification
     - user-guides
 - hooks - CI/CD Helpers
 - imports
-- project_history 
-    - design - Design choices in narrative form
-- specification - Complete specification
+- specification - ontology specification
     - competencies
-    - data
     - ontology
 
 ## Licensing
