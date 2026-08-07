@@ -26,9 +26,9 @@ We welcome **bug reports, feature suggestions, documentation improvements, and c
 
 | Name | Organisation | Role | Contact |
 | --- | --- | --- | --- |
-| Alex Luck | [Organisation Name] | Lead Maintainer | alex.luck@businessandtrade.gov.uk |
-| Alex Luck | [Organisation Name] | Security Contact | alex.luck@businessandtrade.gov.uk |
-| Alex Luck | [Organisation Name] | Documentation Lead | alex.luck@businessandtrade.gov.uk |
+| Alex Luck | Department for Business, Innovation, Science and Trade (BIST) | Lead Maintainer | alex.luck@businessandtrade.gov.uk |
+| Alex Luck | Department for Business, Innovation, Science and Trade (BIST) | Security Contact | alex.luck@businessandtrade.gov.uk |
+| Alex Luck | Department for Business, Innovation, Science and Trade (BIST) | Documentation Lead | alex.luck@businessandtrade.gov.uk |
 
 For general issues, please **open a GitHub issue** rather than contacting maintainers directly.
 
