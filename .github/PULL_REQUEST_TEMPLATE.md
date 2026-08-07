@@ -23,5 +23,5 @@ Describe the scope of your change including:
 
 # Checklist
 
-- [] If these changes involve ontology content, modelling principles, serialisation, implementation artefacts, or technical coherence, I have followed the applicable [governance processes](https://github.com/IES-Org/ies-governance/tree/main/processes/proposals#ontology-and-technical-proposals).
-- [] If this pull request includes a software modification, I have functionally tested the change locally.
+- [ ] If these changes involve ontology content, modelling principles, serialisation, implementation artefacts, or technical coherence, I have followed the applicable [governance processes](https://github.com/IES-Org/ies-governance/tree/main/processes/proposals#ontology-and-technical-proposals).
+- [ ] If this pull request includes a software modification, I have functionally tested the change locally.
