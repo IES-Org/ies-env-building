@@ -3,7 +3,7 @@
 **Repository:** `ies-env-building`  
 **Description:** `This repository contains the development artifacts for the IES Environment Building ontology module.`
 
-This repository contains the development artifacts for the IES Environment Building ontology module. It follows the standard IES ontology development repository structure and incorporates shared IES tools and GitHub workflows.
+This repository contains the development artifacts for the IES Environment Building ontology module.
 
 > This repository is public and forms part of the Information Exchange Standard initiative and is currently under the custodianship of the Department for Business, Innovation, Science and Trade (UK), acting on behalf of a cross-government group of stakeholders.
 
