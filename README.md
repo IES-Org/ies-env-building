@@ -1,10 +1,11 @@
-[![IES Logo](docs/assets/images/logos/IES-logo-dark.png)](docs/assets/images/logos/IES-logo-dark.png)
+# <img src="./assets/images/IES-logo-dark.png" alt="IES Logo" width="50" align="absmiddle"> IES Environment Building
 
-## IES Environment Building
+**Repository:** `ies-env-building`  
+**Description:** `This repository contains the development artifacts for the IES Environment Building ontology module.`
 
 This repository contains the development artifacts for the IES Environment Building ontology module. It follows the standard IES ontology development repository structure and incorporates shared IES tools and GitHub workflows.
 
-> This repository is public and forms part of the Information Exchange Standard initiative and is currently under the custodianship of the Department for Business and Trade (UK), acting on behalf of a cross-government group of stakeholders.
+> This repository is public and forms part of the Information Exchange Standard initiative and is currently under the custodianship of the Department for Business, Innovation, Science and Trade (UK), acting on behalf of a cross-government group of stakeholders.
 
 This code is licensed under the MIT License (see [LICENSE.md](LICENSE.md)).
 
@@ -27,37 +28,38 @@ For full terms, see [OGL_LICENSE.md](OGL_LICENSE.md).
     - competencies
     - ontology
 
-## Licensing
-
-This repository contains **both source code and documentation**, each covered by different licences:
-
-- **Code**: Licensed under the **[MIT License](LICENSE.md)**
-- **Documentation**: Licensed under the **[Open Government Licence v3.0 (OGL-UK-3.0)](OGL_LICENSE.md)**
-
-By contributing to this repository, you agree that your contributions will be licensed under these terms.
-
-© Crown copyright (2020–2026)
-
-## Attribution
-
-When using this ontology, you must include the attribution: [© Crown Copyright 2024-2026 (Department for Business and Trade)](https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/).
-
 ## Acknowledgements
 
 This repository has benefited from collaboration with various organisations. For a list of acknowledgments, see [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md).
-
-## Third Party Components
-
-This project includes third party software and tools under different licenses. See individual dependency documentation for details.
 
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md) for a list of changes in each release.
 
-## Version
+## Contributions and Feedback
 
-Current version information is maintained in the [VERSION](VERSION) file.
+We welcome:
 
-## Vulnerability Disclosure
+- Feedback and structured suggestions
+- Bug reports and clarifications
+- Requests for extensions or additional documentation
 
-GOV.UK Pay aims to stay secure for everyone. If you are a security researcher and have discovered a security vulnerability in this repository, we appreciate your help in disclosing it to us in a responsible manner. Please refer to our [vulnerability disclosure policy](https://www.gov.uk/help/report-vulnerability) and our [security.txt](https://vdp.cabinetoffice.gov.uk/.well-known/security.txt) file for details.
+Please see:
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for expected behaviour and reporting concerns
+- [MAINTAINERS.md](MAINTAINERS.md) for maintainer contact information
+
+## Security and Responsible Disclosure
+
+We take security seriously. If you believe you have found a security vulnerability in this repository, please follow our responsible disclosure process outlined in [SECURITY.md](SECURITY.md).
+
+---
+
+**Maintained as part of the Information Exchange Standard initiative.**
+
+© Crown Copyright. This work forms part of the Information Exchange Standard initiative and is currently under the custodianship of the UK's Department for Business, Innovation, Science and Trade (BIST), acting on behalf of a cross-government group of stakeholders.
+  
+Licensed under the Open Government Licence v3.0.
+
+For full licensing terms, see [OGL_LICENSE.md](OGL_LICENSE.md).

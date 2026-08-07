@@ -1,30 +1,32 @@
 # Contribution Guidelines
 
-**Repository:** `Information Exchange Standard (IES) Environment Building`  
+**Repository:** `ies-env-building`    
 **Description:** `Guidelines for issue reporting, documentation suggestions, and the IES controlled contribution model.`
 
 Thank you for your interest in this repository.
-The Information Exchange Standard (IES) is developed and maintained as a cross-government initiative with contributions from various UK government organisations and technical support from approved suppliers and subject matter specialists.
 
-The Department for Business and Trade (DBT) is the current custodian of this repository and the GitHub organisation, acting on behalf of a broader group of stakeholders.
+The Information Exchange Standard (IES) is developed and maintained as a cross-government initiative with contributions from UK government organisations, industry, academia, and the wider community.
 
-IES follows an **open-source governance model**, where all code is **publicly available** under open-source licences, and collaboration is invited from **approved contributors**. While direct code contributions from the general public are not currently accepted, we **welcome feedback, issue reporting, and documentation suggestions**.
+The Department for Business, Innovation, Science and Trade (BIST) is the current custodian of this repository and the GitHub organisation, acting on behalf of a broader group of stakeholders.
 
-To see a list of contributing organisations and individuals, refer to [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) and the GitHub contributor insights page at [Contributors](https://github.com/IES-Org/ies-env-building/graphs/contributors).
+IES follows an **open-source governance model**, where all code is **publicly available** under open-source licences and collaboration from the community is encouraged. We welcome bug reports, documentation improvements, feature suggestions, and code contributions through GitHub. All contributions are reviewed by maintainers to ensure they align with the objectives and standards of the Information Exchange Standard.
+
+To see a list of contributing organisations and individuals, refer to [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) and the GitHub contributor insights page at [Contributors](../../graphs/contributors).
 
 ---
 
 ## How You Can Contribute
 
-Public users and contributors are encouraged to engage in the following ways:
+Community members are encouraged to contribute in the following ways:
 
-- **Reporting bugs and issues** – If you find a problem, please open a GitHub issue.
-- **Suggesting documentation improvements** – Propose clarifications or additions to existing documentation.
-- **Providing structured feedback** – Use GitHub Issues to share ideas and enhancement suggestions.
+- **Reporting bugs and issues** - If you find a problem, please open a GitHub Issue.
+- **Suggesting documentation improvements** - Propose clarifications or additions to existing documentation.
+- **Providing feature ideas and enhancements** - Use GitHub Issues to share suggestions and discuss improvements.
+- **Submitting pull requests** - Propose documentation or code changes for review by the maintainers.
 
-All input is welcome and will be reviewed by maintainers, but prioritisation is subject to IES goals and delivery timelines.
+All contributions are welcome and will be reviewed by maintainers. Acceptance and prioritisation are guided by the objectives, roadmap, and quality standards of the Information Exchange Standard.
 
-At this time, IES does not accept **public pull requests (PRs)** or **direct code contributions**. Contributions are limited to **approved government contributors and suppliers** working under formal arrangements.
+  
 For contact details, refer to [MAINTAINERS.md](MAINTAINERS.md).
 
 ---
@@ -33,10 +35,10 @@ For contact details, refer to [MAINTAINERS.md](MAINTAINERS.md).
 
 If you encounter a bug, error, or inconsistency, please follow these steps:
 
-1. Check for an existing issue under [Issues](https://github.com/IES-Org/ies-env-building/issues).
+1. Check for an existing issue under [Issues](../../issues).
 2. Open a new issue if none exists. Use one of the available templates.
 3. Provide a clear and detailed description, including steps to reproduce if applicable.
-4. Use labels (bug, documentation, enhancement, etc.) where appropriate.
+4. Apply labels (bug, documentation, enhancement, etc.) where appropriate.
 
 For security-related concerns, do not submit a public issue. Follow our [Responsible Disclosure process](SECURITY.md).
 
@@ -46,19 +48,20 @@ For security-related concerns, do not submit a public issue. Follow our [Respons
 
 If you find an error, need clarification, or have suggestions for improving documentation:
 
-1. Open a GitHub issue using the `documentation` label.
+1. Open a GitHub Issue using the documentation label.
 2. Describe the suggestion clearly, referencing specific content where possible.
-3. Structured, specific feedback helps us respond more effectively.
+3. Where appropriate, you are welcome to submit a pull request alongside your suggestion.
 
-Documentation updates are prioritised based on user impact and strategic relevance.
+Structured, specific feedback helps us review and respond more effectively.
 
 ---
 
 ## IES Approach to Open-Source Development
 
-- **All code is published under open-source licences.**
-- **Development is led by contributors from government and approved suppliers.**
-- **Feedback is welcome and helps shape ongoing development.**
+- All code is published under open-source licences.
+- Community participation is encouraged through issues, discussions, and pull requests.  
+Maintainers review contributions to ensure quality, consistency, and alignment with project objectives.
+- Feedback from users and contributors helps shape ongoing development.
 
 ---
 
@@ -70,25 +73,26 @@ This repository contains released versions of IES only and development is manage
 
 ## Contribution Licensing
 
-By submitting feedback, documentation suggestions, or issue reports, you acknowledge that any resulting contributions will be licensed under the same terms as this repository:
+By submitting feedback, documentation suggestions, issue reports, or pull requests, you acknowledge that accepted contributions will be licensed under the same terms as this repository:
 
 - Code (if applicable) is licensed under the **MIT License** (see [LICENSE.md](LICENSE.md)).
 - Documentation is licensed under the **Open Government Licence v3.0 (OGL v3.0)**.
 
-All contributions are considered Crown copyright.
+Accepted contributions are incorporated into the project under these licensing terms.
 
 ---
 
 ## Repository Maintainers
 
 For current maintainers and contact information, refer to [MAINTAINERS.md](MAINTAINERS.md).
-Maintainers review issues, guide contributions, and ensure alignment with programme objectives.
+
+Maintainers review issues and pull requests, support contributors, and help ensure that accepted changes align with the project's objectives and quality standards.
 
 ---
 
 **Maintained as part of the Information Exchange Standard initiative.**
 
-© Crown Copyright 2026. This work is currently under the custodianship of the Department for Business and Trade (UK), acting on behalf of a cross-government group of stakeholders.
+© Crown Copyright. This work is currently under the custodianship of the UK's Department for Business, Innovation, Science and Trade (BIST), acting on behalf of a cross-government group of stakeholders.  
 Licensed under the Open Government Licence v3.0.
 
 For full licensing terms, see [OGL_LICENSE.md](OGL_LICENSE.md).
